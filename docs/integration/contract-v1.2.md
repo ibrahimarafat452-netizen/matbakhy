@@ -28,3 +28,10 @@ Status: candidate (branch `readiness/candidate`), not on main. Wire schema is un
 2. 429 with `reason: DEVICE_DAILY`: line 2 with the number built from `quota.limit`: «الـ${limit} وصفات بتاعة النهارده خلصوا — الساعة 12 بالليل العداد بيرجع من الأول، ومستنيك بكرة بأكلات جديدة.»
 3. `AI_UNAVAILABLE` / `AI_TIMEOUT`: line 3 («النار عالية شوية دلوقتي — ادهن الطاسة وارجع بعد شوية، والأكلة هتكون جاهزة.»), already the server retryHint.
 Other refusals (GLOBAL_DAILY, BURST, IP_DAILY) keep their own text and must never say the user's own quota ran out.
+
+## What the newcomer reserve can and cannot enforce (release note)
+- It is a FINITE reserve, not a guarantee. Counters live in Workers KV, which is eventually consistent and has no atomic increment (read, then write). Under concurrent requests a device or the global counter can overshoot by about the number of requests in flight (a test with 12 parallel requests on one device admitted all 12 in default mode and 6 in lean mode). KV free also allows only 1,000 writes per day, so the caps (proposed 300 global, 180 extras) are set below provider capacity (about 450/day, estimate) to leave margin for that overshoot.
+- It can: stop normal users from using more than their daily limit, keep most of the last part of the daily global budget for first-of-day requests, and refuse honestly instead of crashing.
+- It cannot: give an exact count, or stop a determined client that fires many parallel requests (each still needs a fresh Turnstile token, which slows that down).
+- If counters cannot be read, a request is never treated as first-of-day; it is refused with the service-wide reason (busy, try later), never with the user's own quota message. Failed KV writes are kept in isolate memory so counters do not silently become unlimited.
+- D1 (or a Durable Object) would add an atomic conditional increment (UPDATE ... WHERE n < limit), making the limits exact under concurrency and removing the 1,000 writes/day wall. It needs an owner action (token permission or creating the database).

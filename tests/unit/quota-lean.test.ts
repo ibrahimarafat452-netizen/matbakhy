@@ -77,3 +77,14 @@ describe('quota.pressure', () => {
     expect((await reserve(kv, 'c', 'ic', off, now)).quota.pressure).toBeUndefined();
   });
 });
+
+describe('unreadable counters', () => {
+  it('KV get rejects: refuse with the service-wide reason, never as first-of-day (flags on or off)', async () => {
+    const base = memKv(); const down: KV = { get: () => Promise.reject(new Error('kv down')), put: (k, v, o) => base.put(k, v, o), delete: (k) => base.delete(k) };
+    const on = env({ QUOTA_LEAN: '1', GLOBAL_DAILY_CAP: '10', GLOBAL_EXTRAS_CAP: '5' });
+    const r = await reserve(down, 'newdev', 'ipx', on, now);
+    expect(r.ok).toBe(false); expect(r.reason).toBe('global');
+    const legacy = await reserve(down, 'newdev2', 'ipy', env(), now);
+    expect(legacy.ok).toBe(false); expect(legacy.reason).toBe('global');
+  });
+});
