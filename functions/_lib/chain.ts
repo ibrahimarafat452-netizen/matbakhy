@@ -63,7 +63,8 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
   const parked: string[] = [];
 
   for (const [pi, p] of providers.entries()) {
-    const isLast = pi === providers.length - 1;
+    let isLast = true; // true when no later provider is currently usable (parked ones do not count)
+    for (const q of providers.slice(pi + 1)) if ((await opts.health.allowed(q.name)).ok) { isLast = false; break; }
     if (attempts >= maxAttempts) break;
     const allowed = await opts.health.allowed(p.name);
     if (!allowed.ok) {
