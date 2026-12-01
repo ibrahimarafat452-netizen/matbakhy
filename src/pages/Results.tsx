@@ -8,11 +8,9 @@ import { useRequest } from '@/features/recipe-generation/requestStore';
 import { isFavorite, toggleFavorite } from '@/services/storage';
 import { resultsShareText, shareText } from '@/lib/recipes/share';
 import { t } from '@/lib/strings';
+import { cairoTime } from '@/lib/time';
 import type { ApiError } from '@/lib/api/client';
 import type { Recipe } from '@/lib/recipe-engine/schema';
-
-const cairoTime = (epochSec: number) =>
-  new Date(epochSec * 1000).toLocaleTimeString('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit', timeZone: 'Africa/Cairo' });
 
 function GenError({ error, onRetry }: { error: ApiError; onRetry: () => void }) {
   const code = error.code;
