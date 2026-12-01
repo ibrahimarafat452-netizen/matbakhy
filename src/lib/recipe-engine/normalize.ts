@@ -71,7 +71,18 @@ export function normalizeAiOutput(raw: unknown): unknown {
     if (!r || typeof r !== 'object' || Array.isArray(r)) return r;
     const rec = stripTo({ ...(r as Record<string, unknown>) }, RECIPE_KEYS);
     if (Array.isArray(rec.steps)) rec.steps = rec.steps.map(normalizeStep);
-    if (Array.isArray(rec.ingredients)) rec.ingredients = rec.ingredients.map((i) => (i && typeof i === 'object' && !Array.isArray(i) ? stripTo(i as Record<string, unknown>, INGREDIENT_KEYS) : i));
+    if (Array.isArray(rec.ingredients)) rec.ingredients = rec.ingredients.map((i) => {
+      if (!i || typeof i !== 'object' || Array.isArray(i)) return i;
+      const ing = stripTo(i as Record<string, unknown>, INGREDIENT_KEYS);
+      // gpt-oss fills optional text fields with "" instead of omitting them; an empty optional
+      // string fails min(1) for no content reason (real groq failure: ingredients.N.note x3 recipes).
+      if (typeof ing.note === 'string' && !ing.note.trim()) delete ing.note;
+      return ing;
+    });
+    if (typeof rec.id === 'string' && !rec.id.trim()) delete rec.id;
+    // Required collection fields the model sometimes omits entirely; [] is their neutral value
+    // (real groq failure: optionalAdditions/matchedIngredients missing on the feedback retry).
+    for (const k of ['tips', 'optionalAdditions', 'matchedIngredients']) if (rec[k] === undefined) rec[k] = [];
     return rec;
   }) };
 }

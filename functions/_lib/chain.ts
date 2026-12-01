@@ -82,7 +82,7 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
           await opts.health.reportOk(p.name);
           return { ok: true, recipes: valid, provider: p.name, model: p.model, attempts };
         }
-        console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => x.code)) }));
+        console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => (x.detail ? `${x.code}:${x.detail}` : x.code))) }));
         if (out.data.recipes.length === 0) return { ok: false, code: 'NO_VALID_RECIPES', attempts, parked }; // AI says insufficient; no retry
         feedback = reasonsSummary(rejected); // reason codes only, never model text
         // validation retry: same provider, feedback attached (loop continues while attempts remain)
