@@ -17,6 +17,8 @@ export interface Env {
   PROVIDER_TIMEOUT_MS?: string;
   OVERALL_TIMEOUT_MS?: string;
   TURNSTILE_SECRET?: string;
+  /** "1" = skip the challenge only when Cloudflare siteverify is unreachable (limits still apply). Default off. */
+  TURNSTILE_FAIL_OPEN?: string;
   MOCK_SCENARIO?: string;
   MOCK_DELAY_MS?: string; // deterministic mock latency for e2e; test env only
   GEMINI_API_KEY?: string;

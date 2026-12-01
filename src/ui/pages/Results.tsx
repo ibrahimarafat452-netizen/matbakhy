@@ -46,6 +46,7 @@ export default function Results() {
   if (busy || anotherBusy || forced === 'loading') body = <ResultsSkeleton />;
   else if (offline || rec.genError === 'NETWORK') body = <StateView icon={WifiOff} tone="tomato" title={S.errors.offline.title} text={S.errors.offline.text} action={S.errors.offline.action} onAction={retry} />;
   else if (rec.genError === 'RATE_GLOBAL') body = <StateView icon={Hourglass} title={S.errors.rateGlobal.title} text={S.errors.rateGlobal.text} action={S.errors.rateGlobal.action} onAction={() => nav('/favorites')} />;
+  else if (rec.genError === 'CHALLENGE') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.challenge.title} text={S.errors.challenge.text} action={S.errors.challenge.action} onAction={retry} />;
   else if (rec.genError === 'RATE_BURST') body = <StateView icon={Hourglass} title={S.errors.rateBurst.title} text={S.errors.rateBurst.text} action={S.errors.rateBurst.action} onAction={retry} />;
   else if (rec.genError === 'RATE_IP') body = <StateView icon={Hourglass} title={S.errors.rateIp.title} text={S.errors.rateIp.text} action={S.errors.rateIp.action} onAction={() => nav('/favorites')} />;
   else if (rec.genError === 'RATE_DEVICE' && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quota.text} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;

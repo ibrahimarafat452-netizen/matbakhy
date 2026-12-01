@@ -14,6 +14,7 @@ function toError(e: unknown): { error: GenError | 'ABORTED'; quota?: QuotaInfo }
   const quota = e.quota;
   const q = quota ? { quota } : {};
   if (e.code === 'NETWORK') return { error: 'NETWORK' };
+  if (e.code === 'CHALLENGE_REQUIRED') return { error: 'CHALLENGE', ...q };
   if (e.code === 'NO_VALID_RECIPES') return { error: 'NO_RECIPES', ...q };
   if (e.code === 'RATE_LIMITED') {
     // `reason` is a field of the RATE_LIMITED error, not a separate code
@@ -67,7 +68,7 @@ export function useRecipes() {
     if (out.ok) set((s) => ({ results: out.recipes, round: fresh ? 0 : s.round + 1, genError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
     else if (out.error !== 'ABORTED') {
       // a failed "another" keeps the recipes already on screen
-      if (!fresh && c.results.length) pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : S.toast.genFailed);
+      if (!fresh && c.results.length) pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed);
       else set({ genError: out.error });
     }
     return out;
@@ -81,7 +82,7 @@ export function useRecipes() {
     if (out.ok && out.recipes[0]) {
       const next = out.recipes[0];
       set((s) => ({ results: s.results.map((r, i) => (i === index ? next : r)), shownNames: [...s.shownNames, next.name].slice(-MAX_EXCLUDED) }));
-    } else if (!out.ok && out.error !== 'ABORTED') pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : S.toast.swapFailed);
+    } else if (!out.ok && out.error !== 'ABORTED') pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.swapFailed);
     return out;
   }, [run, set, pushToast]);
 

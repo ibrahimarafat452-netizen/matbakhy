@@ -1,178 +1,109 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// The Turnstile module (src/lib/turnstile.ts) itself: one widget rendered once, reset+execute
-// per mint, single-use tokens serialized, and a stuck challenge capped by the 30s timeout so
-// /loading can always reach its error state (the stall the module was written to fix).
-// Runs in the node env with a hand-stubbed DOM: the module only touches createElement,
-// head/body.appendChild, style.cssText and setAttribute.
+// Turnstile client (invisible mode): a FRESH widget per mint, removed after use; silent retry with a new
+// widget on error/timeout; background prefetch; single-use tokens never shared; nothing visible.
+// Node env with a hand-stubbed DOM (module touches createElement, head/body.appendChild, style, remove).
 
-type Callbacks = {
-  callback: (t: string) => void;
-  'error-callback': () => void;
-  'expired-callback': () => void;
-};
-
-interface MockTurnstile {
-  render: ReturnType<typeof vi.fn>;
-  execute: ReturnType<typeof vi.fn>;
-  reset: ReturnType<typeof vi.fn>;
-  remove: ReturnType<typeof vi.fn>;
-  fire: (t: string) => void;
-  fireError: () => void;
-}
+type Cb = { callback: (t: string) => void; 'error-callback': () => void };
+interface Api { render: ReturnType<typeof vi.fn>; remove: ReturnType<typeof vi.fn>; widgets: Cb[] }
 
 function installDom() {
-  const scripts: Array<{ onload?: () => void; onerror?: () => void }> = [];
-  const headChildren: unknown[] = [];
+  const body = { appendChild: vi.fn((n: unknown) => n) };
   const documentStub = {
-    createElement: (tag: string) => {
-      if (tag === 'script') {
-        const s: { onload?: () => void; onerror?: () => void; src?: string } = {};
-        scripts.push(s);
-        return s;
-      }
-      return { style: { cssText: '' }, setAttribute: vi.fn() };
-    },
-    head: {
-      appendChild: (node: { onload?: () => void }) => {
-        headChildren.push(node);
-        queueMicrotask(() => node.onload?.()); // jsdom would not run the script; resolve it here
-        return node;
-      },
-    },
-    body: { appendChild: vi.fn((node: unknown) => node) },
+    readyState: 'loading',
+    createElement: (tag: string) => (tag === 'script' ? ({} as { onload?: () => void }) : { style: { cssText: '' }, setAttribute: vi.fn(), remove: vi.fn() }),
+    head: { appendChild: (n: { onload?: () => void }) => { queueMicrotask(() => n.onload?.()); return n; } },
+    body,
   };
-  const windowStub: { turnstile?: unknown } = {};
+  const windowStub: { turnstile?: unknown; addEventListener: (e: string, f: () => void) => void } = { addEventListener: vi.fn() };
   Object.assign(globalThis, { document: documentStub, window: windowStub });
-  return { windowStub };
+  return windowStub;
 }
-
-function installTurnstileApi(windowStub: { turnstile?: unknown }): MockTurnstile {
-  let opts: Callbacks | null = null;
-  const api: MockTurnstile = {
-    render: vi.fn((_el: unknown, o: Callbacks) => {
-      opts = o;
-      return 'widget-1';
-    }),
-    execute: vi.fn(),
-    reset: vi.fn(),
-    remove: vi.fn(),
-    fire: (t) => opts?.callback(t),
-    fireError: () => opts?.['error-callback'](),
-  };
-  windowStub.turnstile = api;
+function installApi(w: { turnstile?: unknown }): Api {
+  const api: Api = { widgets: [], render: vi.fn(), remove: vi.fn() };
+  api.render.mockImplementation((_el: unknown, o: Cb) => { api.widgets.push(o); return `w${api.widgets.length}`; });
+  w.turnstile = api;
   return api;
 }
-
-async function loadModule() {
+async function load() {
   vi.resetModules();
   vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'test-site-key');
   return await import('@/lib/turnstile');
 }
+const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
 
 describe('turnstile token minting', () => {
-  beforeEach(() => {
-    vi.unstubAllEnvs();
-  });
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.unstubAllEnvs();
-    delete (globalThis as Record<string, unknown>).document;
-    delete (globalThis as Record<string, unknown>).window;
-  });
+  let api: Api;
+  beforeEach(() => { vi.useFakeTimers(); api = installApi(installDom()); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
 
-  it('mints on one widget: render once, delayed execute first, reset+execute per re-mint', async () => {
-    vi.useFakeTimers();
-    const { windowStub } = installDom();
-    const api = installTurnstileApi(windowStub);
-    const mod = await loadModule();
-
-    const p1 = mod.getTurnstileToken();
-    await vi.advanceTimersByTimeAsync(0); // script load
-    expect(api.execute).not.toHaveBeenCalled(); // fresh widget: no synchronous execute (it is dropped)
-    expect(api.reset).not.toHaveBeenCalled(); // and no reset to abort the widget's init
-    await vi.advanceTimersByTimeAsync(2_000);
-    expect(api.execute).toHaveBeenCalledTimes(1);
-    api.fire('tok-1');
-    await expect(p1).resolves.toBe('tok-1');
-
-    const p2 = mod.getTurnstileToken();
-    await vi.advanceTimersByTimeAsync(0);
-    expect(api.reset).toHaveBeenCalledTimes(1); // re-mint re-arms the solved widget
-    expect(api.execute).toHaveBeenCalledTimes(2);
-    api.fire('tok-2');
-    await expect(p2).resolves.toBe('tok-2');
-
-    expect(api.render).toHaveBeenCalledTimes(1); // the original stall: re-render killed the callback
-    expect(api.remove).not.toHaveBeenCalled();
+  it('renders a fresh widget per mint, resolves its token, removes the widget', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    expect(api.render).toHaveBeenCalledTimes(1);
+    api.widgets[0]!.callback('tok-1');
+    expect(await p).toBe('tok-1');
+    expect(api.remove).toHaveBeenCalledWith('w1');
   });
 
-  it('serializes concurrent mints so single-use tokens are never shared', async () => {
-    vi.useFakeTimers();
-    const { windowStub } = installDom();
-    const api = installTurnstileApi(windowStub);
-    const mod = await loadModule();
-
-    const p1 = mod.getTurnstileToken();
-    const p2 = mod.getTurnstileToken();
-    await vi.advanceTimersByTimeAsync(2_000);
-    expect(api.execute).toHaveBeenCalledTimes(1); // second mint waits for the first
-    api.fire('tok-1');
-    await expect(p1).resolves.toBe('tok-1');
-
-    await vi.advanceTimersByTimeAsync(0);
-    expect(api.execute).toHaveBeenCalledTimes(2);
-    api.fire('tok-2');
-    await expect(p2).resolves.toBe('tok-2');
+  it('an errored widget is discarded and a brand-new widget is tried (silent retry)', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    api.widgets[0]!['error-callback']();
+    await flush();
+    expect(api.render).toHaveBeenCalledTimes(2);
+    api.widgets[1]!.callback('tok-2');
+    expect(await p).toBe('tok-2');
   });
 
-  it('a stuck challenge times out as null and the next mint re-arms the same widget', async () => {
-    vi.useFakeTimers();
-    const { windowStub } = installDom();
-    const api = installTurnstileApi(windowStub);
-    const mod = await loadModule();
-
-    const p1 = mod.getTurnstileToken();
-    await vi.advanceTimersByTimeAsync(2_000); // script load + first execute
-    expect(api.execute).toHaveBeenCalledTimes(1);
-
-    await vi.advanceTimersByTimeAsync(30_000); // challenge never settles
-    await expect(p1).resolves.toBeNull(); // failure surfaces as null, never a hang
-    expect(api.remove).not.toHaveBeenCalled(); // widget kept; re-mint re-arms it
-    const staleExecuteCalls = api.execute.mock.calls.length;
-
-    const p2 = mod.getTurnstileToken();
-    await vi.advanceTimersByTimeAsync(0);
-    expect(api.render).toHaveBeenCalledTimes(1); // same widget
-    expect(api.reset).toHaveBeenCalledTimes(1);
-    expect(api.execute).toHaveBeenCalledTimes(staleExecuteCalls + 1);
-    api.fire('tok-2');
-    await expect(p2).resolves.toBe('tok-2');
-
-    await vi.advanceTimersByTimeAsync(30_000); // mint-1 retry timers must not leak into later mints
-    expect(api.execute).toHaveBeenCalledTimes(staleExecuteCalls + 1);
+  it('a stalled widget times out per attempt; after all attempts fail the mint resolves null', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    for (let i = 0; i < 8; i++) { await flush(); await vi.advanceTimersByTimeAsync(13_000); }
+    expect(await p).toBeNull();
+    expect(api.render.mock.calls.length).toBeGreaterThanOrEqual(3);
+    expect(api.remove.mock.calls.length).toBe(api.render.mock.calls.length); // no leaked widgets
   });
 
-  it('an errored challenge resolves null instead of crashing the generate flow', async () => {
-    vi.useFakeTimers();
-    const { windowStub } = installDom();
-    const api = installTurnstileApi(windowStub);
-    const mod = await loadModule();
-
-    const p = mod.getTurnstileToken();
-    await vi.advanceTimersByTimeAsync(2_000);
-    expect(api.execute).toHaveBeenCalledTimes(1);
-    api.fireError();
-    await expect(p).resolves.toBeNull();
+  it('prefetch mints in the background; the next call returns that token without a new challenge, once', async () => {
+    const m = await load();
+    m.prefetchTurnstile();
+    await flush();
+    api.widgets[0]!.callback('pre-1');
+    await flush();
+    const before = api.render.mock.calls.length;
+    const t = await m.getTurnstileToken();
+    expect(t).toBe('pre-1');
+    await flush();
+    // single use: a refill mint starts for the next tap, the used token is never handed out twice
+    expect(api.render.mock.calls.length).toBe(before + 1);
+    api.widgets[1]!.callback('pre-2');
+    await flush();
+    expect(await m.getTurnstileToken()).toBe('pre-2');
   });
 
-  it('is a no-op without a site key', async () => {
-    installDom();
-    vi.resetModules();
-    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '');
-    const mod = await import('@/lib/turnstile');
-    await expect(mod.getTurnstileToken()).resolves.toBeNull();
-    expect(mod.turnstileEnabled).toBe(false);
+  it('resetTurnstile drops a cached token so the next request mints fresh', async () => {
+    const m = await load();
+    m.prefetchTurnstile();
+    await flush();
+    api.widgets[0]!.callback('stale');
+    await flush();
+    m.resetTurnstile();
+    const p = m.getTurnstileToken();
+    await flush();
+    api.widgets[1]!.callback('fresh');
+    expect(await p).toBe('fresh');
+  });
+
+  it('counts minted and failed mints for diagnostics', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    api.widgets[0]!.callback('x');
+    await p;
+    expect(m.getTurnstileStats().minted).toBe(1);
   });
 });

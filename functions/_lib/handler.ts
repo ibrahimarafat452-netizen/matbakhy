@@ -22,18 +22,30 @@ export interface HandleDeps {
   now?: () => number;
 }
 
-async function verifyTurnstile(env: Env, request: Request): Promise<boolean> {
+// 'ok' valid token; 'fail' missing/invalid token; 'unavailable' siteverify itself unreachable (Cloudflare outage).
+async function verifyTurnstile(env: Env, request: Request): Promise<'ok' | 'fail' | 'unavailable'> {
   const token = request.headers.get('x-turnstile-token');
-  if (!token || token.length > 2048) return false;
+  if (!token || token.length > 2048) return 'fail';
   try {
     const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET!, response: token });
     const ip = request.headers.get('cf-connecting-ip');
     if (ip) body.set('remoteip', ip);
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body, signal: AbortSignal.timeout(5_000) });
     const out = (await res.json()) as { success?: boolean };
-    return out.success === true;
+    return out.success === true ? 'ok' : 'fail';
   } catch {
-    return false;
+    return 'unavailable';
+  }
+}
+
+// Daily challenge-failure counter (KV, 3-day TTL, read via CF API; no user data) so false positives are visible.
+async function bumpChallengeFailure(env: Env, ts: number, kind: string): Promise<void> {
+  try {
+    const key = `m:chal:${kind}:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
+    const n = Number(await env.QUOTA_KV?.get(key)) || 0;
+    await env.QUOTA_KV?.put(key, String(n + 1), { expirationTtl: 3 * 86400 });
+  } catch {
+    /* metric must never break the response */
   }
 }
 
@@ -72,7 +84,16 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
   const ctx: Context = buildContext(clean);
   if (ctx.selected.length === 0) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
 
-  if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, request))) return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
+  if (env.TURNSTILE_SECRET) {
+    const v = await verifyTurnstile(env, request);
+    // Optional fail-open ONLY when Cloudflare's verifier is unreachable (env TURNSTILE_FAIL_OPEN=1, default off):
+    // device/IP/burst limits below still apply. A missing or invalid token always fails closed.
+    const open = v === 'unavailable' && env.TURNSTILE_FAIL_OPEN === '1';
+    if (v !== 'ok' && !open) {
+      await bumpChallengeFailure(env, now(), v);
+      return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
+    }
+  }
 
   const ip = await ipHash(request, env);
   const r = await reserve(env.QUOTA_KV, device.id, ip, env, now());
