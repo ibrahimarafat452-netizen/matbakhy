@@ -61,13 +61,13 @@ const noLeaks = (name, text) => check(`${name}: no key material in response`, !K
   noLeaks('generate', text);
 }
 
-// 4. CORS: configured origin allowed, arbitrary origin not reflected
+// 4. CORS: the preflight reflects ONLY the configured origin (plain GETs carry no ACAO by design)
 {
   const url = new URL(base);
-  const good = await fetch(`${base}/api/health`, { headers: { origin: url.origin } });
+  const good = await fetch(`${base}/api/recipes/generate`, { method: 'OPTIONS', headers: { origin: url.origin, 'access-control-request-method': 'POST' } });
   const goodAllow = good.headers.get('access-control-allow-origin');
-  check('CORS allows the app origin', goodAllow === url.origin, goodAllow ?? 'no header');
-  const evil = await fetch(`${base}/api/health`, { headers: { origin: 'https://evil.example' } });
+  check('CORS preflight allows the app origin', good.status === 204 && goodAllow === url.origin, `status ${good.status}, ${goodAllow ?? 'no header'}`);
+  const evil = await fetch(`${base}/api/recipes/generate`, { method: 'OPTIONS', headers: { origin: 'https://evil.example', 'access-control-request-method': 'POST' } });
   const evilAllow = evil.headers.get('access-control-allow-origin');
   check('CORS does not reflect an arbitrary origin', evilAllow !== 'https://evil.example' && evilAllow !== '*', evilAllow ?? 'no header');
 }
