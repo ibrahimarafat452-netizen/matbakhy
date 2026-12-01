@@ -1,5 +1,4 @@
 import { useReducer, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Button, useToast } from '@/components/ui';
 import {
   clearAllData,
@@ -161,12 +160,6 @@ export default function Settings() {
                 : t.settingsPage.installUnavailable}
           </p>
         )}
-      </Section>
-
-      <Section title={t.settingsPage.privacy} hint={t.settingsPage.privacyHint}>
-        <Link to="/privacy" className="font-semibold text-primary underline underline-offset-4" data-testid="privacy-link">
-          {t.settingsPage.privacy}
-        </Link>
       </Section>
 
       <Section title={t.settingsPage.about}>

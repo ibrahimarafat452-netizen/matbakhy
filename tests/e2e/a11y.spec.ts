@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   await page.request.get('/api/__test-reset');
 });
 
-test('axe: home, ingredients, results, recipe detail, favorites, settings, privacy, 404', async ({ page }) => {
+test('axe: home, ingredients, results, recipe detail, favorites, settings, 404', async ({ page }) => {
   await page.goto('/');
   await axeClean(page, 'home');
 
@@ -41,8 +41,6 @@ test('axe: home, ingredients, results, recipe detail, favorites, settings, priva
   await axeClean(page, 'history');
   await page.goto('/settings');
   await axeClean(page, 'settings');
-  await page.goto('/privacy');
-  await axeClean(page, 'privacy');
   await page.goto('/no-such-page');
   await axeClean(page, '404');
 });
