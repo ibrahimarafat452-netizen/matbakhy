@@ -42,6 +42,15 @@ const asProviderError = (e: unknown): ProviderError => {
   return new ProviderError('UNAVAILABLE', 'provider call failed');
 };
 
+/** Daily counter (KV, 3-day TTL, no user data): m:hedge:<day>. A hedged request can use 2 provider calls, so watch the rate. */
+async function bumpDaily(env: Env, ts: number, kind: string): Promise<void> {
+  try {
+    const key = `m:${kind}:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
+    const n = Number(await env.QUOTA_KV?.get(key)) || 0;
+    await env.QUOTA_KV?.put(key, String(n + 1), { expirationTtl: 3 * 86400 });
+  } catch { /* metric must never break the chain */ }
+}
+
 function emit(opts: ChainOptions, e: Record<string, unknown>): void {
   console.info(JSON.stringify(e));
   try { opts.onEvent?.(e); } catch { /* evidence collection must never break the chain */ }
@@ -53,19 +62,20 @@ function emit(opts: ChainOptions, e: Record<string, unknown>): void {
  * and take whichever answers first (a slow but valid answer is never thrown away). The loser is aborted.
  * Both calls share the overall budget (`remaining`). If both fail, the first provider's error is thrown.
  */
-function hedgedCall(p: AiProvider, fb: AiProvider | undefined, input: AiInput, remaining: number, hedgeAfterMs: number, onWinner: (q: AiProvider) => void, onHedge: (q: AiProvider) => void): Promise<unknown> {
+function hedgedCall(p: AiProvider, fb: AiProvider | undefined, input: AiInput, remaining: number, hedgeAfterMs: number, onWinner: (q: AiProvider) => void, onHedge: (q: AiProvider) => void, onFail: (q: AiProvider, e: unknown) => void): Promise<unknown> {
   const ca = new AbortController();
   const stopA = setTimeout(() => ca.abort(new DOMException('provider call aborted', 'TimeoutError')), remaining);
   if (!fb) return p.generateRecipes(input, { signal: ca.signal }).finally(() => clearTimeout(stopA));
   return new Promise((resolve, reject) => {
     let done = false, aDone = false, bDone = false, hedged = false;
-    let aErr: unknown, bErr: unknown;
+    let aErr: unknown;
     let cb: AbortController | undefined;
+    let winner: 'a' | 'b' | undefined;
     let timerB: ReturnType<typeof setTimeout> | undefined;
     const cleanup = () => { clearTimeout(stopA); clearTimeout(timerB); };
     const win = (v: unknown, who: 'a' | 'b') => {
       if (done) return;
-      done = true; cleanup();
+      done = true; winner = who; cleanup();
       if (who === 'a') cb?.abort(); else { ca.abort(); onWinner(fb); }
       resolve(v);
     };
@@ -73,13 +83,13 @@ function hedgedCall(p: AiProvider, fb: AiProvider | undefined, input: AiInput, r
       if (done || !aDone || (hedged && !bDone)) return;
       done = true; cleanup(); reject(aErr);
     };
-    p.generateRecipes(input, { signal: ca.signal }).then((v) => win(v, 'a'), (e) => { aErr = e; aDone = true; maybeFail(); });
+    p.generateRecipes(input, { signal: ca.signal }).then((v) => win(v, 'a'), (e) => { aErr = e; aDone = true; if (winner === 'b' && asProviderError(e).code !== 'TIMEOUT') onFail(p, e); /* our own abort of the loser is not a failure */ maybeFail(); }); // late error of the first provider after the hedge won
     timerB = setTimeout(() => {
       if (done || aDone) return;
       hedged = true; onHedge(fb);
       cb = new AbortController();
       const stopB = setTimeout(() => cb?.abort(new DOMException('provider call aborted', 'TimeoutError')), Math.max(0, remaining - hedgeAfterMs));
-      fb.generateRecipes(input, { signal: cb.signal }).then((v) => { clearTimeout(stopB); win(v, 'b'); }, (e) => { clearTimeout(stopB); bErr = e; bDone = true; void bErr; maybeFail(); });
+      fb.generateRecipes(input, { signal: cb.signal }).then((v) => { clearTimeout(stopB); win(v, 'b'); }, (e) => { clearTimeout(stopB); bDone = true; if (!(done && asProviderError(e).code === 'TIMEOUT')) onFail(fb, e); maybeFail(); });
     }, hedgeAfterMs);
   });
 }
@@ -125,7 +135,8 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
           { system, user: buildUserPrompt({ request: opts.request, count: opts.count, attempt: attempts, feedback }), schema, request: opts.request, count: opts.count, attempt: attempts },
           remaining, per,
           (q) => { answeredBy = q; },
-          (q) => { hedgedOut.add(q.name); emit(opts, { event: 'chain_hedge', provider: q.name, after_ms: per }); },
+          (q) => { hedgedOut.add(q.name); emit(opts, { event: 'chain_hedge', provider: q.name, after_ms: per }); void bumpDaily(opts.env, now(), 'hedge'); },
+          (q, e) => { const pe = asProviderError(e); void opts.health.reportFail(q.name, pe.code, pe.retryAfterMs); }, // hedge/late failures park exhausted providers too
         );
         const out = aiOutputSchema.safeParse(normalizeAiOutput(raw, { mealType: opts.request.mealType, selectedNames: opts.request.ingredients.map((i) => i.name), pantryNames: opts.request.pantryIngredients }));
         if (!out.success) throw new ProviderError('BAD_OUTPUT', 'output did not match the envelope schema');

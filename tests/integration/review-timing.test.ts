@@ -45,3 +45,18 @@ describe('hedged chain timing (reviewer probes, f4f75e0)', () => {
     expect(Date.now() - t0).toBeLessThan(8000);
   }, 30000);
 });
+
+describe('hedge health reporting', () => {
+  it('a hedge provider that fails with EXHAUSTED gets parked; the hedge is counted per day', async () => {
+    const e = env();
+    const slowFirst = new StubProvider('workersai', 'm', [slow(7000) as never]);
+    const gem = exhausted();
+    const res = await handleGenerate(postGenerate(validBody({ count: 1 })), e, { providers: [slowFirst, gem] });
+    expect(res.status).toBe(200);
+    const day = new Date(Date.now() + 2 * 3600_000).toISOString().slice(0, 10);
+    expect(Number(await e.QUOTA_KV!.get(`m:hedge:${day}`))).toBe(1);
+    const res2 = await handleGenerate(postGenerate(validBody({ count: 1 })), e, { providers: [new StubProvider('workersai', 'm', [((i: never) => valid(i)) as never]), gem] });
+    expect(res2.status).toBe(200);
+    expect(gem.calls).toBe(1); // parked after the first EXHAUSTED, not called again
+  }, 30000);
+});
