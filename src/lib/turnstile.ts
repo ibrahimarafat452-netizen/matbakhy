@@ -15,7 +15,7 @@ const MAX_ATTEMPTS = 3; // fresh widgets per mint
 const TOKEN_TTL_MS = 240_000; // prefetched token is dropped after 4 min (Turnstile expires at 5)
 
 interface TurnstileApi {
-  render(el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; 'error-callback': () => void; 'expired-callback': () => void; 'timeout-callback'?: () => void }): string | undefined;
+  render(el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; 'error-callback': (code?: unknown) => boolean | void; 'expired-callback': () => void; 'timeout-callback'?: () => void }): string | undefined;
   remove?(el: HTMLElement | string): void;
 }
 declare global {
@@ -54,6 +54,16 @@ function makeContainer(): HTMLElement {
   return el;
 }
 
+let lastError: string | null = null;
+const note = (code: unknown): void => {
+  lastError = String(code ?? 'error').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'error';
+  try { console.warn('[turnstile] mint failed:', lastError); } catch { /* console may be missing */ }
+};
+/** Last failure code of a mint (Turnstile's own error code, or timeout/render/script). null when the last mint worked. */
+export function getTurnstileLastError(): string | null {
+  return lastError;
+}
+
 /** One fresh widget -> one token. Always removes its widget and container. */
 function attempt(api: TurnstileApi): Promise<string> {
   return new Promise<string>((resolve, reject) => {
@@ -75,16 +85,17 @@ function attempt(api: TurnstileApi): Promise<string> {
       cleanup();
       fn();
     };
-    const timer = setTimeout(() => finish(() => reject(new Error('turnstile attempt timed out'))), ATTEMPT_TIMEOUT_MS);
+    const timer = setTimeout(() => { note('timeout'); finish(() => reject(new Error('turnstile attempt timed out'))); }, ATTEMPT_TIMEOUT_MS);
     try {
       widgetId = api.render(el, {
         sitekey: SITE_KEY!,
         callback: (t) => finish(() => resolve(t)),
-        'error-callback': () => finish(() => reject(new Error('turnstile error'))),
+        'error-callback': (code?: unknown) => { note(code); finish(() => reject(new Error('turnstile error'))); return true; },
         'expired-callback': () => finish(() => reject(new Error('turnstile expired'))),
         'timeout-callback': () => finish(() => reject(new Error('turnstile interactive timeout'))),
       });
     } catch (e) {
+      note('render');
       finish(() => reject(e instanceof Error ? e : new Error('turnstile render failed')));
     }
   });
@@ -120,6 +131,7 @@ function startMint(): Promise<string | null> {
       .then((t) => {
         if (t) {
           stats.minted += 1;
+          lastError = null;
           ready = { token: t, at: Date.now() };
         } else stats.failed += 1;
         return t;

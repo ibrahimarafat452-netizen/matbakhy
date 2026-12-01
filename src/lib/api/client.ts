@@ -1,7 +1,7 @@
 // Typed client for the Loqma API. Mirrors the backend's typed errors; supports AbortController cancel
 // and a single automatic retry on pure network failures (never on typed server errors).
 import type { ErrorCode, GenerateRequest, GenerateResponse, QuotaInfo, RateLimitReason } from '@/lib/recipe-engine/schema';
-import { getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
+import { getTurnstileLastError, getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
 
 export class ApiError extends Error {
   constructor(
@@ -34,7 +34,7 @@ async function post(path: string, body: unknown, signal?: AbortSignal, turnstile
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        ...(turnstileToken ? { 'x-turnstile-token': turnstileToken } : {}),
+        ...(turnstileToken ? { 'x-turnstile-token': turnstileToken } : turnstileEnabled && getTurnstileLastError() ? { 'x-turnstile-diag': getTurnstileLastError()! } : {}),
       },
       body: JSON.stringify(body),
       signal: signal ?? null,

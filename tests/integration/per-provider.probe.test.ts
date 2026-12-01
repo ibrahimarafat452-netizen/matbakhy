@@ -17,12 +17,14 @@ const SETS: string[][] = [['فراخ', 'بطاطس', 'طماطم'], ['بيض', '
 describe('per-provider probe', () => {
   run('each provider alone', async () => {
     const env = loadEnv(); const want = (process.env.PROVIDERS ?? 'workersai,gemini').split(','); const n = Number(process.env.N ?? 2);
-    for (const p of buildProviders(env).filter((x) => want.includes(x.name))) {
+    const groups = process.env.CHAIN ? [buildProviders(env).filter((x) => want.includes(x.name))] : buildProviders(env).filter((x) => want.includes(x.name)).map((x) => [x]);
+    const per = Number(process.env.PER_MS ?? 24000), overall = Number(process.env.OVERALL_MS ?? 30000);
+    for (const grp of groups) {
       for (const names of SETS.slice(Number(process.env.S0 ?? 0), Number(process.env.S0 ?? 0) + n)) {
         const request: GenerateRequest = { ingredients: names.map((name) => ({ name })), pantryIngredients: ['ملح', 'فلفل أسود', 'زيت', 'بصل', 'ثوم'], mealType: 'lunch', servings: 2, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: Number(process.env.COUNT ?? 3) as 1 | 3 };
         const ev: Record<string, unknown>[] = []; const t0 = Date.now();
-        const r = await runChain([p], { request, ctx: buildContext(request), count: request.count, env, health: new ProviderHealth(undefined), budgets: { perProviderMs: 24000, overallMs: 30000 }, onEvent: (e) => ev.push(e) });
-        console.log('PROV', p.name, p.model, names.join('+'), 'ms', Date.now() - t0, 'valid', r.ok ? r.recipes.length : 0, r.ok ? '' : (r as { code: string }).code, JSON.stringify(ev.map((e) => ({ r: e.result, v: e.valid, rej: e.rejected, c: ((e.codes as string[]) ?? []).slice(0,3) }))));
+        const r = await runChain(grp, { request, ctx: buildContext(request), count: request.count, env, health: new ProviderHealth(undefined), budgets: { perProviderMs: per, overallMs: overall }, onEvent: (e) => ev.push(e) });
+        console.log('PROV', grp.map((g) => g.name).join('>'), names.join('+'), 'ms', Date.now() - t0, 'valid', r.ok ? r.recipes.length : 0, r.ok ? '' : (r as { code: string }).code, JSON.stringify(ev.map((e) => ({ r: e.result, v: e.valid, rej: e.rejected, c: ((e.codes as string[]) ?? []).slice(0,3) }))));
         await new Promise((res) => setTimeout(res, Number(process.env.GAP ?? 20000)));
       }
     }

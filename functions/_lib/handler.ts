@@ -97,6 +97,9 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
     const open = v === 'unavailable' && env.TURNSTILE_FAIL_OPEN === '1';
     if (v !== 'ok' && !open) {
       await bumpChallengeFailure(env, now(), v);
+      // the client reports why its last mint failed (Turnstile error code, timeout, render): a counter only, no user data
+      const diag = (request.headers.get('x-turnstile-diag') ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
+      if (diag) await bumpChallengeFailure(env, now(), `code-${diag}`);
       return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
     }
   }

@@ -120,3 +120,21 @@ describe('turnstile token minting', () => {
     expect(await p).toBeNull();
   });
 });
+
+describe('turnstile diagnostics', () => {
+  it('records the error-callback code for the phone test (console + header), clears on success', async () => {
+    vi.useFakeTimers();
+    const api = installApi(installDom());
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    (api.widgets[0]!['error-callback'] as (c?: unknown) => void)('300030');
+    await flush();
+    expect(m.getTurnstileLastError()).toBe('300030');
+    api.widgets[1]!.callback('ok');
+    expect(await p).toBe('ok');
+    expect(m.getTurnstileLastError()).toBeNull();
+    vi.useRealTimers();
+  });
+});
