@@ -45,6 +45,16 @@ let widgetEl: HTMLElement | null = null;
 // The compat build of api.js can return undefined from render(); reset/execute/remove
 // also accept the container element, so keep that as the fallback target.
 let widgetTarget: string | HTMLElement | null = null;
+// True right after a fresh render: the widget needs a moment before it accepts execute(),
+// so the first mint drives it on a retry schedule instead of one synchronous call.
+let widgetFresh = false;
+// Bumped per mint so a stale retry timer from an earlier mint never fires execute()
+// into a later one.
+let mintEpoch = 0;
+// execute() fired before the widget initializes is silently dropped; re-issue it on a
+// widening schedule inside the challenge window. Extra calls while a challenge runs are
+// ignored by the widget.
+const FIRST_EXECUTE_DELAYS_MS = [2_000, 8_000, 16_000, 24_000] as const;
 // The widget's callbacks are registered once at render; they dispatch to the in-flight mint.
 let pending: { resolve: (t: string) => void; reject: (e: Error) => void } | null = null;
 
@@ -79,6 +89,7 @@ function ensureWidget(api: TurnstileApi): string | HTMLElement {
       },
     });
     widgetTarget = id ?? widgetEl;
+    widgetFresh = true;
   }
   return widgetTarget;
 }
@@ -91,7 +102,6 @@ function mintOnce(): Promise<string | null> {
     return await new Promise<string>((resolve, reject) => {
       const timer = setTimeout(() => {
         pending = null;
-        resetTurnstile(); // drop the stuck widget so the next mint renders fresh
         reject(new Error('turnstile challenge timed out'));
       }, CHALLENGE_TIMEOUT_MS);
       pending = {
@@ -106,12 +116,28 @@ function mintOnce(): Promise<string | null> {
       };
       try {
         const target = ensureWidget(api);
-        api.reset(target); // re-arm the (possibly solved/expired) widget, then challenge again
-        api.execute(target);
+        const epoch = ++mintEpoch;
+        if (widgetFresh) {
+          // First challenge on a fresh widget: execute only, on the retry schedule.
+          // A reset() here aborts the widget's own initialization challenge.
+          widgetFresh = false;
+          for (const ms of FIRST_EXECUTE_DELAYS_MS) {
+            setTimeout(() => {
+              if (!pending || epoch !== mintEpoch) return;
+              try {
+                api.execute(target);
+              } catch {
+                /* retried on the next delay */
+              }
+            }, ms);
+          }
+        } else {
+          api.reset(target); // re-arm the (solved/expired) widget, then challenge again
+          api.execute(target);
+        }
       } catch (e) {
         clearTimeout(timer);
         pending = null;
-        resetTurnstile();
         reject(e instanceof Error ? e : new Error('turnstile render failed'));
       }
     });

@@ -82,71 +82,87 @@ describe('turnstile token minting', () => {
     delete (globalThis as Record<string, unknown>).window;
   });
 
-  it('re-mints on the same widget: render once, reset+execute per mint, each mint its own token', async () => {
-    const { windowStub } = installDom();
-    const api = installTurnstileApi(windowStub);
-    const mod = await loadModule();
-
-    const p1 = mod.getTurnstileToken();
-    await vi.waitFor(() => expect(api.execute).toHaveBeenCalledTimes(1));
-    api.fire('tok-1');
-    await expect(p1).resolves.toBe('tok-1');
-
-    const p2 = mod.getTurnstileToken();
-    await vi.waitFor(() => expect(api.execute).toHaveBeenCalledTimes(2));
-    api.fire('tok-2');
-    await expect(p2).resolves.toBe('tok-2');
-
-    expect(api.render).toHaveBeenCalledTimes(1); // the original stall: re-render killed the callback
-    expect(api.reset).toHaveBeenCalledTimes(2); // re-armed once per mint
-    expect(api.remove).not.toHaveBeenCalled();
-  });
-
-  it('serializes concurrent mints so single-use tokens are never shared', async () => {
-    const { windowStub } = installDom();
-    const api = installTurnstileApi(windowStub);
-    const mod = await loadModule();
-
-    const p1 = mod.getTurnstileToken();
-    const p2 = mod.getTurnstileToken();
-    await vi.waitFor(() => expect(api.execute).toHaveBeenCalledTimes(1));
-    expect(api.execute).toHaveBeenCalledTimes(1); // second mint waits for the first
-    api.fire('tok-1');
-    await expect(p1).resolves.toBe('tok-1');
-
-    await vi.waitFor(() => expect(api.execute).toHaveBeenCalledTimes(2));
-    api.fire('tok-2');
-    await expect(p2).resolves.toBe('tok-2');
-  });
-
-  it('a stuck challenge times out, drops the widget, and the next mint renders fresh', async () => {
+  it('mints on one widget: render once, delayed execute first, reset+execute per re-mint', async () => {
     vi.useFakeTimers();
     const { windowStub } = installDom();
     const api = installTurnstileApi(windowStub);
     const mod = await loadModule();
 
     const p1 = mod.getTurnstileToken();
-    await vi.advanceTimersByTimeAsync(0); // let the script load + execute fire
+    await vi.advanceTimersByTimeAsync(0); // script load
+    expect(api.execute).not.toHaveBeenCalled(); // fresh widget: no synchronous execute (it is dropped)
+    expect(api.reset).not.toHaveBeenCalled(); // and no reset to abort the widget's init
+    await vi.advanceTimersByTimeAsync(2_000);
     expect(api.execute).toHaveBeenCalledTimes(1);
-
-    await vi.advanceTimersByTimeAsync(30_000); // challenge never settles
-    await expect(p1).resolves.toBeNull(); // failure surfaces as null, never a hang
-    expect(api.remove).toHaveBeenCalledWith('widget-1'); // stuck widget dropped
+    api.fire('tok-1');
+    await expect(p1).resolves.toBe('tok-1');
 
     const p2 = mod.getTurnstileToken();
     await vi.advanceTimersByTimeAsync(0);
-    expect(api.render).toHaveBeenCalledTimes(2); // fresh render after the drop
+    expect(api.reset).toHaveBeenCalledTimes(1); // re-mint re-arms the solved widget
+    expect(api.execute).toHaveBeenCalledTimes(2);
+    api.fire('tok-2');
+    await expect(p2).resolves.toBe('tok-2');
+
+    expect(api.render).toHaveBeenCalledTimes(1); // the original stall: re-render killed the callback
+    expect(api.remove).not.toHaveBeenCalled();
+  });
+
+  it('serializes concurrent mints so single-use tokens are never shared', async () => {
+    vi.useFakeTimers();
+    const { windowStub } = installDom();
+    const api = installTurnstileApi(windowStub);
+    const mod = await loadModule();
+
+    const p1 = mod.getTurnstileToken();
+    const p2 = mod.getTurnstileToken();
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(api.execute).toHaveBeenCalledTimes(1); // second mint waits for the first
+    api.fire('tok-1');
+    await expect(p1).resolves.toBe('tok-1');
+
+    await vi.advanceTimersByTimeAsync(0);
+    expect(api.execute).toHaveBeenCalledTimes(2);
     api.fire('tok-2');
     await expect(p2).resolves.toBe('tok-2');
   });
 
+  it('a stuck challenge times out as null and the next mint re-arms the same widget', async () => {
+    vi.useFakeTimers();
+    const { windowStub } = installDom();
+    const api = installTurnstileApi(windowStub);
+    const mod = await loadModule();
+
+    const p1 = mod.getTurnstileToken();
+    await vi.advanceTimersByTimeAsync(2_000); // script load + first execute
+    expect(api.execute).toHaveBeenCalledTimes(1);
+
+    await vi.advanceTimersByTimeAsync(30_000); // challenge never settles
+    await expect(p1).resolves.toBeNull(); // failure surfaces as null, never a hang
+    expect(api.remove).not.toHaveBeenCalled(); // widget kept; re-mint re-arms it
+    const staleExecuteCalls = api.execute.mock.calls.length;
+
+    const p2 = mod.getTurnstileToken();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(api.render).toHaveBeenCalledTimes(1); // same widget
+    expect(api.reset).toHaveBeenCalledTimes(1);
+    expect(api.execute).toHaveBeenCalledTimes(staleExecuteCalls + 1);
+    api.fire('tok-2');
+    await expect(p2).resolves.toBe('tok-2');
+
+    await vi.advanceTimersByTimeAsync(30_000); // mint-1 retry timers must not leak into later mints
+    expect(api.execute).toHaveBeenCalledTimes(staleExecuteCalls + 1);
+  });
+
   it('an errored challenge resolves null instead of crashing the generate flow', async () => {
+    vi.useFakeTimers();
     const { windowStub } = installDom();
     const api = installTurnstileApi(windowStub);
     const mod = await loadModule();
 
     const p = mod.getTurnstileToken();
-    await vi.waitFor(() => expect(api.execute).toHaveBeenCalledTimes(1));
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(api.execute).toHaveBeenCalledTimes(1);
     api.fireError();
     await expect(p).resolves.toBeNull();
   });
