@@ -18,7 +18,7 @@ TURNSTILE_SITEKEY = "0x4AAAAAAGbRmw_4IzQm6qad"      # public site key (also the 
 QUOTA_PER_DAY = "5"          # generations per device per day (swap / suggest-others count too)
 IP_DAILY_LIMIT = "60"        # per-IP hashed-fingerprint daily cap
 BURST_PER_MIN = "6"          # per-device burst limit per minute
-PROVIDER_TIMEOUT_MS = "13000" # owner ceiling 15s total: one provider attempt may use at most 13s (measured Workers AI count=1: 4.7-9.5s)
+PROVIDER_TIMEOUT_MS = "9000" # owner ceiling 15s total: a hanging provider is cut at 9s, leaving ~6s for a fallback (Workers AI count=1 typical 5-7s)
 OVERALL_TIMEOUT_MS = "15000" # whole failover chain budget (owner: hard ceiling about 15s)
 # GLOBAL_DAILY_CAP = "2000"  # uncomment to cap total generations/day across all users
 

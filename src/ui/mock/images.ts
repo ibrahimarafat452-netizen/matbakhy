@@ -35,7 +35,7 @@ export const PHOTO_TAGS: Record<string, Tag> = {
   'eggs-1': { all: ['eggs', 'tomato'] }, 'eggs-2': { all: ['eggs', 'tomato'] }, 'eggs-3': { all: ['eggs'] },
   'pasta-1': { all: ['pasta'], any: ['beef', 'minced_beef'] }, 'pasta-2': { all: ['pasta'], any: ['beef', 'minced_beef'] }, 'pasta-3': { all: ['pasta'], any: ['beef', 'minced_beef'] },
   'fish-1': { all: ['fish'] }, 'fish-2': { all: ['fish'] }, 'fish-3': { all: ['fish'] },
-  'soup-1': { all: ['lentils'] }, 'soup-2': { any: ['carrot', 'potato', 'zucchini'] }, 'soup-3': { all: ['carrot'] },
+  'soup-1': { all: ['lentils'] }, 'soup-2': { all: ['lentils', 'carrot'] }, 'soup-3': { all: ['carrot'] },
   'salad-1': { all: ['cucumber'] }, 'salad-2': { all: ['tomato'] },
   'sandwich-1': { any: ['fava', 'chickpeas'] }, 'sandwich-2': { any: ['chicken', 'beef', 'minced_beef'] }, 'sandwich-3': { any: ['white_cheese', 'romi_cheese', 'mozzarella'] },
   'dip-2': { all: ['eggplant'] }, 'dip-3': { any: ['chickpeas', 'tahini'] },

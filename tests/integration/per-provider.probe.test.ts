@@ -18,6 +18,7 @@ describe('per-provider probe', () => {
   run('each provider alone', async () => {
     const env = loadEnv(); const want = (process.env.PROVIDERS ?? 'workersai,gemini').split(','); const n = Number(process.env.N ?? 2);
     const groups = process.env.CHAIN ? [buildProviders(env).filter((x) => want.includes(x.name))] : buildProviders(env).filter((x) => want.includes(x.name)).map((x) => [x]);
+    if (process.env.HANG) { const hang = { name: 'hang', model: 'sim', generateRecipes: (_i: unknown, o: { signal: AbortSignal }) => new Promise((_, rej) => o.signal.addEventListener('abort', () => rej(new Error('aborted')))) }; groups[0] = [hang as never, ...groups[0]!.filter((x) => x.name === 'workersai')]; }
     const per = Number(process.env.PER_MS ?? 24000), overall = Number(process.env.OVERALL_MS ?? 30000);
     for (const grp of groups) {
       for (const names of SETS.slice(Number(process.env.S0 ?? 0), Number(process.env.S0 ?? 0) + n)) {
