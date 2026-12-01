@@ -119,7 +119,10 @@ export default function Home() {
         </section>
       </div>
 
-      <div className="flex justify-center pt-4"><Link to="/credits" className="touch inline-flex min-h-12 items-center px-4 text-sm text-ink-soft underline">{S.settings.rights}</Link></div>
+      <footer className="flex flex-col items-center gap-0.5 pb-2 pt-6">
+        <p className="text-xs text-ink-soft/70">{S.home.footerCredit}</p>
+        <Link to="/credits" className="touch inline-flex min-h-8 items-center px-3 text-[11px] text-ink-soft/45 underline decoration-ink-soft/25 underline-offset-2">{S.settings.rights}</Link>
+      </footer>
 
       <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto h-[220px] max-w-[430px] bg-gradient-to-t from-cream via-cream to-transparent" />
       <div className="fixed inset-x-0 bottom-[92px] z-40 mx-auto max-w-[430px] bg-cream px-4 pt-3 pb-1">

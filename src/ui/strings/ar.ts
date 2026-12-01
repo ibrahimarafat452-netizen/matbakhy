@@ -14,7 +14,7 @@ export const S = {
     meal: 'الوجبة', have: 'عندك إيه؟', haveEmpty: 'لسه مفيش حاجة.. يلا نبدأ', addIngredients: 'ضيف مكونات',
     count: (n: number) => (n === 1 ? 'مكوّن واحد' : n === 2 ? 'مكوّنين' : n <= 10 ? `${n} مكونات` : `${n} مكوّن`),
     forHowMany: 'هنطبخ لكام واحد؟', prefs: 'تفضيلات', optional: 'اختياري',
-    suggest: 'اقترحلي أكلات', needIngredients: 'اختار مكوّن واحد على الأقل الأول', quotaLeft: (n: number, of: number) => `متبقي لك النهارده ${n} من ${of}`,
+    suggest: 'اقترحلي أكلات', needIngredients: 'اختار مكوّن واحد على الأقل الأول', quotaLeft: (n: number, of: number) => `متبقي لك النهارده ${n} من ${of}`, footerCredit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات',
     plate: (i: number) => `طبق ${i}`,
   },
   meals: { breakfast: 'فطار', lunch: 'غدا', dinner: 'عشا', snack: 'سناك', any: 'أي وقت' },
