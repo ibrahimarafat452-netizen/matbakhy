@@ -60,6 +60,12 @@ jobs:
       # Checkout is required: wrangler picks up Pages Functions from functions/ in the repo root.
       # Without it the deploy ships static-only and /api/* falls through to the SPA (405 on POST).
       - uses: actions/checkout@v4
+      # wrangler bundles functions/ at deploy time; it needs the project's dependencies installed.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - uses: actions/download-artifact@v4
         with:
           name: dist
