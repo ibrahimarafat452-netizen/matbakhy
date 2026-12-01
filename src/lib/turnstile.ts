@@ -10,6 +10,7 @@
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const ATTEMPT_TIMEOUT_MS = 12_000; // one widget attempt
+const WAIT_BUDGET_MS = 20_000; // longest a tap waits for a token before sending without one (server answers 403, no charge)
 const MAX_ATTEMPTS = 3; // fresh widgets per mint
 const TOKEN_TTL_MS = 240_000; // prefetched token is dropped after 4 min (Turnstile expires at 5)
 
@@ -140,6 +141,9 @@ export function prefetchTurnstile(): void {
 /** Returns a fresh single-use token, or null when Turnstile is not configured or could not be minted. */
 export async function getTurnstileToken(): Promise<string | null> {
   if (!SITE_KEY) return null;
+  // Never make a real user wait long: use a ready token, else wait for the in-flight/new mint for at most
+  // WAIT_BUDGET_MS. The mint keeps running in the background, so the next tap usually finds a token.
+  const deadline = Date.now() + WAIT_BUDGET_MS;
   for (let i = 0; i < 2; i++) {
     if (ready && Date.now() - ready.at < TOKEN_TTL_MS) {
       const t = ready.token;
@@ -147,7 +151,9 @@ export async function getTurnstileToken(): Promise<string | null> {
       queueMicrotask(prefetchTurnstile); // have the next one ready for the next tap
       return t;
     }
-    await startMint();
+    const left = deadline - Date.now();
+    if (left <= 0) break;
+    await Promise.race([startMint(), new Promise<null>((r) => setTimeout(() => r(null), left))]);
   }
   return null;
 }

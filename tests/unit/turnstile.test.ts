@@ -106,4 +106,17 @@ describe('turnstile token minting', () => {
     await p;
     expect(m.getTurnstileStats().minted).toBe(1);
   });
+
+  it('a tap never waits longer than the 20s budget for a token (then sends without; server answers 403, no charge)', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    let done = false;
+    void p.then(() => { done = true; });
+    await flush();
+    await vi.advanceTimersByTimeAsync(19_000);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(1_500);
+    expect(done).toBe(true);
+    expect(await p).toBeNull();
+  });
 });
