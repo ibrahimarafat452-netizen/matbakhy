@@ -1,0 +1,96 @@
+// Core of POST /api/recipes/generate, dependency-injectable for integration tests.
+// Pipeline: size/JSON/schema checks -> sanitise -> context -> optional Turnstile -> quota reserve ->
+// failover chain -> commit (keep reservation) on success / refund on failure. Typed errors only.
+import { runChain } from './chain';
+import { generateRequestSchema, buildContext, type GenerateResponse, type Context } from './engine';
+import { apiError, corsHeaders, json, log, newRequestId } from './http';
+import { buildProviders } from './providers';
+import { ensureDevice, deviceCookie, signDevice, ipHash, reserve } from './quota';
+import { sanitizeRequest } from './sanitize';
+import { ProviderHealth } from './state';
+import { t } from '../../src/lib/strings';
+import type { AiProvider, Env } from './types';
+
+const MAX_BODY = 16 * 1024;
+
+export interface HandleDeps {
+  providers?: AiProvider[];
+  health?: ProviderHealth;
+  budgets?: { perProviderMs: number; overallMs: number };
+  maxAttempts?: number;
+  now?: () => number;
+}
+
+async function verifyTurnstile(env: Env, request: Request): Promise<boolean> {
+  const token = request.headers.get('x-turnstile-token');
+  if (!token || token.length > 2048) return false;
+  try {
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET!, response: token });
+    const ip = request.headers.get('cf-connecting-ip');
+    if (ip) body.set('remoteip', ip);
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body, signal: AbortSignal.timeout(5_000) });
+    const out = (await res.json()) as { success?: boolean };
+    return out.success === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function handleGenerate(request: Request, env: Env, deps: HandleDeps = {}): Promise<Response> {
+  const requestId = newRequestId();
+  const now = deps.now ?? Date.now;
+  const started = now();
+  const device = await ensureDevice(request, env);
+  const headers: Record<string, string> = {
+    ...corsHeaders(env, request),
+    ...(device.isNew ? { 'set-cookie': deviceCookie(device, env, await signDevice(device.id, env)) } : {}),
+  };
+  const fail = (code: Parameters<typeof apiError>[0], status: number, extra: Parameters<typeof apiError>[3] = {}) => {
+    log('generate', { requestId, outcome: code, ms: now() - started });
+    return apiError(code, requestId, status, { ...extra, headers });
+  };
+
+  const len = Number(request.headers.get('content-length')) || 0;
+  if (len > MAX_BODY) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  }
+  const parsed = generateRequestSchema.safeParse(raw);
+  if (!parsed.success) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  const clean = sanitizeRequest(parsed.data);
+  const ctx: Context = buildContext(clean);
+  if (ctx.selected.length === 0) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
+
+  if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, request))) return fail('INVALID_REQUEST', 403, { hint: t.api.turnstileHint });
+
+  const ip = await ipHash(request, env);
+  const r = await reserve(env.STATE, device.id, ip, env, now());
+  if (!r.ok) {
+    return fail('RATE_LIMITED', 429, {
+      quota: r.quota,
+      hint: r.reason === 'burst' ? t.api.burstHint : r.reason === 'global' ? t.api.globalHint : t.api.quotaHint,
+    });
+  }
+
+  const providers = deps.providers ?? buildProviders(env);
+  const health = deps.health ?? new ProviderHealth(env.STATE, now);
+  const result = await runChain(providers, { request: clean, ctx, count: clean.count, env, health, now, budgets: deps.budgets, maxAttempts: deps.maxAttempts });
+
+  if (!result.ok) {
+    await r.refund();
+    const status = result.code === 'NO_VALID_RECIPES' ? 422 : result.code === 'AI_TIMEOUT' ? 504 : 503;
+    return fail(result.code, status, { hint: result.code === 'NO_VALID_RECIPES' ? t.api.noValidHint : t.api.retryHint });
+  }
+
+  const quota = { ...r.quota };
+  const body: GenerateResponse = {
+    recipes: result.recipes,
+    metadata: { model: result.model, attempts: result.attempts, requestId },
+    quota,
+  };
+  log('generate', { requestId, outcome: 'ok', provider: result.provider, model: result.model, attempts: result.attempts, kept: result.recipes.length, ms: now() - started });
+  return json(body, 200, headers);
+}

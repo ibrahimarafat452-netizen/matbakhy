@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X, Search } from 'lucide-react';
+import { X, Search, ChevronUp, ChevronDown } from 'lucide-react';
 import { t } from '@/lib/strings';
 import { Button, Chip, Sheet, useToast } from '@/components/ui';
 import { useRequest, fromCatalog } from '@/features/recipe-generation/requestStore';
@@ -17,6 +17,7 @@ export default function Ingredients() {
   const toast = useToast();
   const nav = useNavigate();
   const [q, setQ] = useState('');
+  const [open, setOpen] = useState(false);
   const [cat, setCat] = useState<Category | 'all'>('all');
   const [pending, setPending] = useState<{ id: string; nameAr: string } | null>(null);
   const results = useMemo(() => searchCatalog(q, cat === 'all' ? undefined : cat), [q, cat]);
@@ -97,74 +98,101 @@ export default function Ingredients() {
           {t.sel.addCustom(trimmed)}
         </Button>
       )}
-
       <section
         aria-label={t.sel.trayTitle(r.req.selected.length)}
-        className="sticky bottom-[4.5rem] z-20 flex flex-col gap-3 rounded-lg border border-border-strong bg-surface p-3 md:bottom-4"
+        className="sticky bottom-[4.5rem] z-20 flex flex-col gap-2 rounded-lg border border-border-strong bg-surface p-3 md:bottom-4"
         data-testid="tray"
       >
-        <div className="flex items-center justify-between gap-2">
-          <p className="font-bold" aria-live="polite">
-            {t.sel.trayTitle(r.req.selected.length)}
-          </p>
-          <div className="flex flex-wrap justify-end gap-1">
-            {r.req.selected.length > 0 && (
-              <Button variant="ghost" className="min-h-11 px-3" onClick={r.clear}>
-                {t.sel.clear}
-              </Button>
-            )}
-            {r.canRestore && (
-              <Button variant="ghost" className="min-h-11 px-3" onClick={r.restore}>
-                {t.sel.restore}
-              </Button>
-            )}
-          </div>
-        </div>
-        {r.req.selected.length > 0 && (
-          <ul className="flex flex-wrap gap-2">
-            {r.req.selected.map((i) => (
-              <li key={i.id}>
-                <button
-                  type="button"
-                  aria-label={t.sel.remove(i.nameAr)}
-                  onClick={() => r.remove(i.id)}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border-strong bg-herb-tint px-3 text-[0.9375rem] font-semibold text-herb-ink hover:bg-border"
-                >
-                  {i.nameAr}
-                  {i.role === 'secondary' && <span className="text-text-soft">({t.sel.secondaryTag})</span>}
-                  <X aria-hidden size={14} />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="flex flex-wrap gap-2">
-          {r.usual.length > 0 && (
-            <Button
-              variant="secondary"
-              onClick={() => {
-                r.loadUsual();
-                toast(t.sel.loadedUsual, 'success');
-              }}
-            >
-              {t.sel.loadUsual}
-            </Button>
-          )}
-          {r.req.selected.length > 0 && (
-            <Button
-              variant="secondary"
-              onClick={() => {
-                r.saveUsual();
-                toast(t.sel.savedUsual, 'success');
-              }}
-            >
-              {t.sel.saveUsual}
-            </Button>
-          )}
-          <Button className="ms-auto" onClick={() => nav('/')}>
-            {t.common.done}
-          </Button>
-        </div>
+        {(() => {
+          const n = r.req.selected.length;
+          const expanded = open || n === 0;
+          return (
+            <>
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-bold" aria-live="polite">
+                  {t.sel.trayTitle(n)}
+                </p>
+                <div className="flex items-center gap-1">
+                  {r.canRestore && n === 0 && (
+                    <Button variant="ghost" className="min-h-11 px-3" onClick={r.restore}>
+                      {t.sel.restore}
+                    </Button>
+                  )}
+                  {n > 0 && (
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setOpen(!open)}
+                      className="inline-flex min-h-11 items-center gap-1 rounded-md px-3 font-semibold text-primary hover:bg-herb-tint"
+                    >
+                      {open ? t.sel.collapse : t.sel.expand}
+                      {open ? <ChevronDown aria-hidden size={16} /> : <ChevronUp aria-hidden size={16} />}
+                    </button>
+                  )}
+                  <Button className="min-h-11 px-5" onClick={() => nav('/')}>
+                    {t.common.done}
+                  </Button>
+                </div>
+              </div>
+              {n > 0 && (
+                <ul className={expanded ? 'flex max-h-24 flex-wrap gap-2 overflow-y-auto' : 'flex gap-2 overflow-x-auto pb-1'}>
+                  {r.req.selected.map((i) => (
+                    <li key={i.id} className="shrink-0">
+                      <button
+                        type="button"
+                        aria-label={t.sel.remove(i.nameAr)}
+                        onClick={() => r.remove(i.id)}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border-strong bg-herb-tint px-3 text-[0.9375rem] font-semibold text-herb-ink hover:bg-border"
+                      >
+                        {i.nameAr}
+                        {i.role === 'secondary' && (
+                          <span className="text-text-soft">({t.sel.secondaryTag})</span>
+                        )}
+                        <X aria-hidden size={14} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {expanded && (
+                <div className="flex flex-wrap gap-2">
+                  {n > 0 && (
+                    <Button variant="ghost" className="px-3" onClick={r.clear}>
+                      {t.sel.clear}
+                    </Button>
+                  )}
+                  {r.canRestore && n > 0 && (
+                    <Button variant="ghost" className="px-3" onClick={r.restore}>
+                      {t.sel.restore}
+                    </Button>
+                  )}
+                  {r.usual.length > 0 && (
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        r.loadUsual();
+                        toast(t.sel.loadedUsual, 'success');
+                      }}
+                    >
+                      {t.sel.loadUsual}
+                    </Button>
+                  )}
+                  {n > 0 && (
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        r.saveUsual();
+                        toast(t.sel.savedUsual, 'success');
+                      }}
+                    >
+                      {t.sel.saveUsual}
+                    </Button>
+                  )}
+                </div>
+              )}
+            </>
+          );
+        })()}
       </section>
 
       <Sheet open={!!pending} title={t.sel.askRoleTitle} onClose={() => finish('main')}>

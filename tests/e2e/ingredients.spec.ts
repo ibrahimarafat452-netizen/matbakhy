@@ -2,6 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const chip = (p: Page, name: string) => p.getByTestId('catalog').getByRole('button', { name, exact: true });
 const tray = (p: Page) => p.getByTestId('tray');
+const expand = async (p: Page) => {
+  const b = tray(p).getByRole('button', { name: 'عرض الكل' });
+  if (await b.count()) await b.click();
+};
 
 test('select, search, add custom, remove, reload: state restored', async ({ page }) => {
   await page.goto('/ingredients');
@@ -45,11 +49,13 @@ test('clear all, restore previous, save and load usual ingredients', async ({ pa
   await page.goto('/ingredients');
   await chip(page, 'بطاطس').click();
   await chip(page, 'بيض').click();
+  await expand(page);
   await tray(page).getByRole('button', { name: 'احفظها كمكوناتي المعتادة' }).click();
   await tray(page).getByRole('button', { name: 'امسح الكل' }).click();
   await expect(tray(page)).toContainText('لسه مااخترتش حاجة');
   await tray(page).getByRole('button', { name: 'رجّع اللي كان' }).click();
   await expect(tray(page)).toContainText('اخترت 2');
+  await expand(page);
   await tray(page).getByRole('button', { name: 'امسح الكل' }).click();
   await tray(page).getByRole('button', { name: 'حمّل مكوناتي المعتادة' }).click();
   await expect(tray(page)).toContainText('اخترت 2');
@@ -113,10 +119,15 @@ test('keyboard only: tab to a chip, select with Space/Enter, remove from the tra
   await expect(tray(page)).toContainText('لسه مااخترتش حاجة');
   await page.keyboard.press('Space');
   await page.keyboard.press('Tab');
-  await expect(tray(page).getByRole('button', { name: 'امسح الكل' })).toBeFocused();
+  await expect(tray(page).getByRole('button', { name: 'عرض الكل' })).toBeFocused();
+  await page.keyboard.press('Tab'); // done
+  await page.keyboard.press('Tab');
+  await expect(tray(page).getByRole('button', { name: 'شيل بطاطس' })).toBeFocused();
   // focus ring is visible (outline set by :focus-visible)
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement as Element).outlineStyle);
   expect(outline).toBe('solid');
+  await page.keyboard.press('Enter'); // remove from the tray with the keyboard
+  await expect(tray(page)).toContainText('لسه مااخترتش حاجة');
 });
 
 test('no horizontal overflow on the selector at 360 and 1280', async ({ page }) => {

@@ -1,0 +1,216 @@
+// Integration tests: the real handler + real chain + real validator against scripted providers and
+// in-memory KV. Covers the 7 backend scenarios, count=1 swap, every failover scenario, and the quota.
+import { describe, expect, it } from 'vitest';
+import { handleGenerate } from '../../functions/_lib/handler';
+import { onRequestGet as quotaGet } from '../../functions/api/quota';
+import { ProviderError } from '../../functions/_lib/errors';
+import { mockValidRecipes } from '../../functions/_lib/mock';
+import { dayKey } from '../../functions/_lib/quota';
+import type { Env } from '../../functions/_lib/types';
+import type { GenerateResponse, ApiError } from '../../src/lib/recipe-engine/schema';
+import { memKv } from '../helpers/kv';
+import { StubProvider, validBody, postGenerate, cookieFrom, hanging } from '../helpers/stubs';
+
+const makeEnv = (): Env => ({
+  APP_ENV: 'test',
+  DEVICE_SECRET: 'test-secret',
+  IP_SALT: 'test-salt',
+  ALLOWED_ORIGIN: 'https://loqma.pages.dev',
+  STATE: memKv(),
+});
+
+const valid = (input: { request: Parameters<typeof mockValidRecipes>[0]; count: number }) => ({ recipes: mockValidRecipes(input.request, input.count) });
+const ok = (name = 'stub', model = 'm-ok') => new StubProvider(name, model, [(input) => valid(input)]);
+const bodyJson = async <T>(res: Response) => (await res.json()) as T;
+
+describe('the 7 backend scenarios', () => {
+  it('1 invalid request: schema violation and malformed JSON -> 400 INVALID_REQUEST', async () => {
+    const env = makeEnv();
+    const bad = await handleGenerate(postGenerate(validBody({ count: 2 })), env, { providers: [ok()] });
+    expect(bad.status).toBe(400);
+    expect((await bodyJson<ApiError>(bad)).error.code).toBe('INVALID_REQUEST');
+    const notJson = await handleGenerate(postGenerate('{ nope'), env, { providers: [ok()] });
+    expect(notJson.status).toBe(400);
+    expect((await bodyJson<ApiError>(notJson)).error.code).toBe('INVALID_REQUEST');
+    const noMains = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: '!!' }] })), env, { providers: [ok()] });
+    expect(noMains.status).toBe(400);
+  });
+  it('1b oversized body (>16KB) is rejected before parsing', async () => {
+    const env = makeEnv();
+    const big = validBody({ excludedRecipeNames: ['x'.repeat(20_000)] });
+    const res = await handleGenerate(postGenerate(big), env, { providers: [ok()] });
+    expect(res.status).toBe(400);
+    expect((await bodyJson<ApiError>(res)).error.code).toBe('INVALID_REQUEST');
+  });
+  it('2 rate limit: device at the daily cap -> 429 RATE_LIMITED with quota', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    const cookie = cookieFrom(first);
+    const id = cookie.split('=')[1]!.split('.')[0]!;
+    await env.STATE!.put(`q:d:${id}:${dayKey(Date.now())}`, '5', { expirationTtl: 90000 });
+    const res = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
+    expect(res.status).toBe(429);
+    const body = await bodyJson<ApiError>(res);
+    expect(body.error.code).toBe('RATE_LIMITED');
+    expect(body.quota).toMatchObject({ limit: 5, remaining: 0 });
+  });
+  it('3 timeout: a provider that never answers inside the budget -> 504 AI_TIMEOUT', async () => {
+    const env = makeEnv();
+    const slow = new StubProvider('slow', 'm-slow', [hanging]);
+    const res = await handleGenerate(postGenerate(validBody()), env, { providers: [slow], budgets: { perProviderMs: 50, overallMs: 80 } });
+    expect(res.status).toBe(504);
+    expect((await bodyJson<ApiError>(res)).error.code).toBe('AI_TIMEOUT');
+  });
+  it('4 malformed response from every provider -> 503 AI_UNAVAILABLE (retry + failover happened)', async () => {
+    const env = makeEnv();
+    const p1 = new StubProvider('p1', 'm1', [() => '{ not json']);
+    const p2 = new StubProvider('p2', 'm2', [() => '{ not json']);
+    const res = await handleGenerate(postGenerate(validBody()), env, { providers: [p1, p2] });
+    expect(res.status).toBe(503);
+    expect((await bodyJson<ApiError>(res)).error.code).toBe('AI_UNAVAILABLE');
+    expect(p1.calls).toBe(2); // one same-provider retry
+    expect(p2.calls).toBe(1); // then the next provider, until the 3-attempt budget ran out
+  });
+  it('5 validation failure feeds reason codes back and retries -> success on attempt 2', async () => {
+    const env = makeEnv();
+    const forbidden = (input: Parameters<typeof valid>[0]) => ({
+      recipes: mockValidRecipes(input.request, input.count).map((r) => ({
+        ...r,
+        ingredients: [...r.ingredients, { name: 'لحمة', quantity: 1, unit: 'piece' as const, ingredientType: 'optional' as const, optional: true }],
+        optionalAdditions: ['لحمة'],
+      })),
+    });
+    const p = new StubProvider('p1', 'm1', [forbidden, (input) => valid(input)]);
+    const res = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    expect(res.status).toBe(200);
+    const body = await bodyJson<GenerateResponse>(res);
+    expect(body.metadata.attempts).toBe(2);
+    expect(body.recipes.length).toBeGreaterThan(0);
+    expect(p.inputs[1]!.user).toContain('FORBIDDEN_MAIN'); // feedback carries reason CODES only
+    expect(p.inputs[1]!.user).not.toContain('لحمة مفرومة');
+  });
+  it('6 empty result with a reason -> 422 NO_VALID_RECIPES, no retry, quota refunded', async () => {
+    const env = makeEnv();
+    const p = new StubProvider('p1', 'm1', [() => ({ recipes: [], reason: 'مش كفاية' })]);
+    const res = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    expect(res.status).toBe(422);
+    const body = await bodyJson<ApiError>(res);
+    expect(body.error.code).toBe('NO_VALID_RECIPES');
+    expect(JSON.stringify(body)).not.toContain('مش كفاية'); // raw AI text never leaks
+    expect(p.calls).toBe(1);
+    const id = cookieFrom(res).split('=')[1]!.split('.')[0]!;
+    expect(await env.STATE!.get(`q:d:${id}:${dayKey(Date.now())}`)).toBe('0'); // refunded
+  });
+  it('7 count=1 swap: exactly one recipe, different from excludedRecipeNames, one quota unit', async () => {
+    const env = makeEnv();
+    const res = await handleGenerate(postGenerate(validBody({ count: 1, excludedRecipeNames: ['فراخ مع رز'] })), env, { providers: [ok()] });
+    expect(res.status).toBe(200);
+    const body = await bodyJson<GenerateResponse>(res);
+    expect(body.recipes).toHaveLength(1);
+    expect(body.recipes[0]!.name).not.toBe('فراخ مع رز');
+    expect(body.quota).toMatchObject({ limit: 5, used: 1, remaining: 4 });
+  });
+});
+
+describe('failover chain', () => {
+  it('provider 1 EXHAUSTED -> provider 2 serves', async () => {
+    const env = makeEnv();
+    const p1 = new StubProvider('gemini', 'g', [() => Promise.reject(new ProviderError('EXHAUSTED', 'daily', 3_600_000))]);
+    const p2 = ok('groq', 'g2');
+    const res = await handleGenerate(postGenerate(validBody()), env, { providers: [p1, p2] });
+    expect(res.status).toBe(200);
+    expect((await bodyJson<GenerateResponse>(res)).metadata.model).toBe('g2');
+    expect(p1.calls).toBe(1); // no same-provider retry on EXHAUSTED
+  });
+  it('all providers out -> 503 AI_UNAVAILABLE', async () => {
+    const env = makeEnv();
+    const dead = (n: string) => new StubProvider(n, n, [() => Promise.reject(new ProviderError('EXHAUSTED', 'daily'))]);
+    const res = await handleGenerate(postGenerate(validBody()), env, { providers: [dead('p1'), dead('p2')] });
+    expect(res.status).toBe(503);
+    expect((await bodyJson<ApiError>(res)).error.code).toBe('AI_UNAVAILABLE');
+  });
+  it('a transient error gets ONE retry on the same provider, then the next provider serves', async () => {
+    const env = makeEnv();
+    const p1 = new StubProvider('p1', 'm1', [() => Promise.reject(new ProviderError('UNAVAILABLE', '500'))]);
+    const p2 = ok('p2', 'm2');
+    const res = await handleGenerate(postGenerate(validBody()), env, { providers: [p1, p2] });
+    expect(res.status).toBe(200);
+    expect(p1.calls).toBe(2); // original + one retry
+    expect(p2.calls).toBe(1);
+  });
+  it('CONFIG parks the provider; the NEXT request skips it entirely', async () => {
+    const env = makeEnv();
+    const p1 = new StubProvider('p1', 'm1', [() => Promise.reject(new ProviderError('CONFIG', 'bad key'))]);
+    const p2 = ok('p2', 'm2');
+    const cookie = cookieFrom(await handleGenerate(postGenerate(validBody()), env, { providers: [p1, p2] }));
+    expect(p1.calls).toBe(1);
+    const second = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p1, p2] });
+    expect(second.status).toBe(200);
+    expect(p1.calls).toBe(1); // parked: not called again
+    expect(p2.calls).toBe(2);
+  });
+});
+
+describe('quota', () => {
+  it('5 generations per phone per day; the 6th is RATE_LIMITED', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    const cookie = cookieFrom(first);
+    for (let i = 0; i < 4; i++) {
+      const res = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
+      expect(res.status).toBe(200);
+    }
+    const sixth = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
+    expect(sixth.status).toBe(429);
+    expect((await bodyJson<ApiError>(sixth)).error.code).toBe('RATE_LIMITED');
+  });
+  it('a failed generation is refunded', async () => {
+    const env = makeEnv();
+    const failing = new StubProvider('p1', 'm1', [() => Promise.reject(new ProviderError('UNAVAILABLE', '500'))]);
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [failing] });
+    expect(first.status).toBe(503);
+    const cookie = cookieFrom(first);
+    const id = cookie.split('=')[1]!.split('.')[0]!;
+    expect(await env.STATE!.get(`q:d:${id}:${dayKey(Date.now())}`)).toBe('0'); // refunded
+    const res = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [ok()] });
+    expect((await bodyJson<GenerateResponse>(res)).quota.used).toBe(1); // failure cost nothing
+  });
+  it('the signed device cookie is minted once and re-used; a forged cookie is replaced', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    const cookie = cookieFrom(first);
+    const second = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
+    expect(second.headers.get('set-cookie')).toBeNull(); // same device, no re-mint
+    expect((await bodyJson<GenerateResponse>(second)).quota.used).toBe(2); // quota follows the device
+    const forged = await handleGenerate(postGenerate(validBody(), { cookie: 'loqma_did=aaaaaaaaaaaaaaaaaa.forgedsig' }), env, { providers: [p] });
+    expect(forged.headers.get('set-cookie')).toContain('loqma_did='); // replaced
+    expect((await bodyJson<GenerateResponse>(forged)).quota.used).toBe(1); // fresh device, fresh quota
+  });
+  it('GET /api/quota returns the counter shape and never increments', async () => {
+    const env = makeEnv();
+    const first = await quotaGet({ request: new Request('https://loqma.test/api/quota'), env });
+    expect(first.status).toBe(200);
+    const q1 = (await first.json()) as { limit: number; used: number; remaining: number; resetAt: number };
+    expect(q1).toMatchObject({ limit: 5, used: 0, remaining: 5 });
+    expect(q1.resetAt).toBeGreaterThan(Date.now() / 1000);
+    const cookie = cookieFrom(first);
+    await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [ok()] });
+    const second = await quotaGet({ request: new Request('https://loqma.test/api/quota', { headers: { cookie } }), env });
+    expect((await second.json()) as typeof q1).toMatchObject({ limit: 5, used: 1, remaining: 4 });
+    const third = await quotaGet({ request: new Request('https://loqma.test/api/quota', { headers: { cookie } }), env });
+    expect((await third.json()) as typeof q1).toMatchObject({ used: 1 }); // still 1: reads are free
+  });
+});
+
+describe('CORS', () => {
+  it('only the app origin is allowed', async () => {
+    const env = makeEnv();
+    const good = await handleGenerate(postGenerate(validBody()), env, { providers: [ok()] });
+    expect(good.headers.get('access-control-allow-origin')).toBe('https://loqma.pages.dev');
+    const evil = await handleGenerate(postGenerate(validBody(), { origin: 'https://evil.example' }), env, { providers: [ok()] });
+    expect(evil.headers.get('access-control-allow-origin')).toBeNull();
+  });
+});

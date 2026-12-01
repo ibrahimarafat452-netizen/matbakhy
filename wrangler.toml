@@ -1,0 +1,29 @@
+name = "loqma"
+compatibility_date = "2026-11-15"
+pages_build_output_dir = "dist"
+
+# Deploy:
+#   npm run build
+#   npx wrangler pages deploy dist --project-name loqma
+# Secrets (never commit): npx wrangler pages secret put GEMINI_API_KEY --project-name loqma
+#   (same for GROQ_API_KEY, WORKERSAI_TOKEN, DEVICE_SECRET, IP_SALT, TURNSTILE_SECRET)
+# Plain vars (APP_ENV, ALLOWED_ORIGIN, models, limits) go in the Pages project settings or below.
+
+[vars]
+APP_ENV = "production"
+ALLOWED_ORIGIN = "https://loqma.pages.dev"
+GEMINI_MODEL = "gemini-3.8-flash"
+GROQ_MODEL = "openai/gpt-oss-20b"
+WORKERSAI_MODEL = "@cf/openai/gpt-oss-20b"
+QUOTA_PER_DAY = "5"
+IP_DAILY_LIMIT = "60"
+BURST_PER_MIN = "6"
+PROVIDER_TIMEOUT_MS = "8000"
+OVERALL_TIMEOUT_MS = "25000"
+
+# KV namespace for provider health + quota counters. Create with:
+#   npx wrangler kv namespace create LOQMA_STATE
+# then paste the returned id below.
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

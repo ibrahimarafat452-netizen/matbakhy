@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'node:url';
-import { appConfig } from './src/app/config';
+import { appConfig } from './src/app/config.ts';
 
 // Page title and PWA manifest name come from src/app/config.ts (single source of the app name).
 const fromConfig = () => ({

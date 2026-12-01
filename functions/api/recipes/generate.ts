@@ -1,2 +1,22 @@
-// POST /api/recipes/generate: implemented in Phase 3. Until then it answers honestly that it is not ready.
-export const onRequestPost = () => new Response(JSON.stringify({ error: 'not_implemented' }), { status: 501, headers: { 'content-type': 'application/json' } });
+// POST /api/recipes/generate (Pages Function). Logic lives in _lib/handler.ts for testability.
+import { handleGenerate } from '../../_lib/handler';
+import { corsHeaders } from '../../_lib/http';
+import type { Env } from '../../_lib/types';
+
+interface PagesContext<E> {
+  request: Request;
+  env: E;
+}
+
+export const onRequestPost = ({ request, env }: PagesContext<Env>) => handleGenerate(request, env);
+
+export const onRequestOptions = ({ request, env }: PagesContext<Env>) =>
+  new Response(null, {
+    status: 204,
+    headers: {
+      ...corsHeaders(env, request),
+      'access-control-allow-methods': 'POST, OPTIONS',
+      'access-control-allow-headers': 'content-type, x-turnstile-token',
+      'access-control-max-age': '86400',
+    },
+  });
