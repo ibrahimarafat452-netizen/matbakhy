@@ -18,6 +18,7 @@ Recipe rules (strict):
 - Use ONLY the user-selected main ingredients as main ingredients. You may never add a main ingredient the user did not select.
 - Pantry items are allowed freely (type "pantry").
 - You may add small optional additions, but ONLY from the allowed secondary list, in small quantities, each flagged ingredientType "optional", optional true, and listed by name in optionalAdditions.
+- Optional-addition consistency (checked mechanically): an ingredient is either a selected one (ingredientType "selected", optional false), a pantry one (type "pantry", optional false), or an allowed secondary addition (type "optional" AND optional true AND its exact name also appears in optionalAdditions). Any ingredient that is not selected and not pantry (for example lemon, parsley, fresh herbs) is an addition: it MUST be type "optional", optional true, and listed in optionalAdditions with the SAME name. optionalAdditions must contain only names that appear in ingredients. If unsure, leave the extra ingredient out.
 - Quantities must be realistic for the requested servings. Units come from the closed unit enum only.
 - Steps: 2 to 15 steps, ordered from 1, clear and practical, Egyptian dialect.
 - Times must be realistic; totalTimeMinutes must equal prepTimeMinutes + cookTimeMinutes. If "quick" is true, total must be <= 30 minutes.
