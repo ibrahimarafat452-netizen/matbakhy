@@ -15,7 +15,7 @@ import { aiOutputSchema, aiJsonSchema, type Context, validateRecipes, reasonsSum
 import { ProviderError } from './errors';
 import { buildSystemPrompt, buildUserPrompt } from './prompt';
 import type { ProviderHealth } from './state';
-import type { AiProvider, Env } from './types';
+import type { AiInput, AiProvider, Env } from './types';
 
 export interface ChainOptions {
   request: GenerateRequest;
@@ -47,6 +47,43 @@ function emit(opts: ChainOptions, e: Record<string, unknown>): void {
   try { opts.onEvent?.(e); } catch { /* evidence collection must never break the chain */ }
 }
 
+
+/**
+ * Hedged call: start `p`; if it has not answered after `hedgeAfterMs` and a usable fallback exists, start the fallback too
+ * and take whichever answers first (a slow but valid answer is never thrown away). The loser is aborted.
+ * Both calls share the overall budget (`remaining`). If both fail, the first provider's error is thrown.
+ */
+function hedgedCall(p: AiProvider, fb: AiProvider | undefined, input: AiInput, remaining: number, hedgeAfterMs: number, onWinner: (q: AiProvider) => void, onHedge: (q: AiProvider) => void): Promise<unknown> {
+  const ca = new AbortController();
+  const stopA = setTimeout(() => ca.abort(new DOMException('provider call aborted', 'TimeoutError')), remaining);
+  if (!fb) return p.generateRecipes(input, { signal: ca.signal }).finally(() => clearTimeout(stopA));
+  return new Promise((resolve, reject) => {
+    let done = false, aDone = false, bDone = false, hedged = false;
+    let aErr: unknown, bErr: unknown;
+    let cb: AbortController | undefined;
+    let timerB: ReturnType<typeof setTimeout> | undefined;
+    const cleanup = () => { clearTimeout(stopA); clearTimeout(timerB); };
+    const win = (v: unknown, who: 'a' | 'b') => {
+      if (done) return;
+      done = true; cleanup();
+      if (who === 'a') cb?.abort(); else { ca.abort(); onWinner(fb); }
+      resolve(v);
+    };
+    const maybeFail = () => {
+      if (done || !aDone || (hedged && !bDone)) return;
+      done = true; cleanup(); reject(aErr);
+    };
+    p.generateRecipes(input, { signal: ca.signal }).then((v) => win(v, 'a'), (e) => { aErr = e; aDone = true; maybeFail(); });
+    timerB = setTimeout(() => {
+      if (done || aDone) return;
+      hedged = true; onHedge(fb);
+      cb = new AbortController();
+      const stopB = setTimeout(() => cb?.abort(new DOMException('provider call aborted', 'TimeoutError')), Math.max(0, remaining - hedgeAfterMs));
+      fb.generateRecipes(input, { signal: cb.signal }).then((v) => { clearTimeout(stopB); win(v, 'b'); }, (e) => { clearTimeout(stopB); bErr = e; bDone = true; void bErr; maybeFail(); });
+    }, hedgeAfterMs);
+  });
+}
+
 export async function runChain(providers: AiProvider[], opts: ChainOptions): Promise<ChainResult> {
   const now = opts.now ?? Date.now;
   // Workers AI's real latency is ~8s; below ~12s per provider it dies at the budget edge (production UNAVAILABLE).
@@ -61,10 +98,13 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
   let attempts = 0;
   let feedback: string | undefined;
   const parked: string[] = [];
+  const hedgedOut = new Set<string>();
 
   for (const [pi, p] of providers.entries()) {
-    let isLast = true; // true when no later provider is currently usable (parked ones do not count)
-    for (const q of providers.slice(pi + 1)) if ((await opts.health.allowed(q.name)).ok) { isLast = false; break; }
+    if (hedgedOut.has(p.name)) continue; // already raced as a hedge and failed in this request
+    let fallback: AiProvider | undefined; // first later provider that is currently usable (parked ones do not count)
+    for (const q of providers.slice(pi + 1)) if (!hedgedOut.has(q.name) && (await opts.health.allowed(q.name)).ok) { fallback = q; break; }
+    const isLast = !fallback;
     if (attempts >= maxAttempts) break;
     const allowed = await opts.health.allowed(p.name);
     if (!allowed.ok) {
@@ -77,22 +117,25 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
       const remaining = deadline - now();
       if (remaining <= MIN_BUDGET_MS) return { ok: false, code: 'AI_TIMEOUT', attempts, parked };
       attempts += 1;
-      const signal = AbortSignal.timeout(isLast ? remaining : Math.min(per, remaining)); // the last provider has no fallback behind it: it may use the whole remaining budget
+      let answeredBy: AiProvider = p;
       try {
         const t0 = now();
-        const raw = await p.generateRecipes(
+        const raw = await hedgedCall(
+          p, fallback,
           { system, user: buildUserPrompt({ request: opts.request, count: opts.count, attempt: attempts, feedback }), schema, request: opts.request, count: opts.count, attempt: attempts },
-          { signal },
+          remaining, per,
+          (q) => { answeredBy = q; },
+          (q) => { hedgedOut.add(q.name); emit(opts, { event: 'chain_hedge', provider: q.name, after_ms: per }); },
         );
         const out = aiOutputSchema.safeParse(normalizeAiOutput(raw, { mealType: opts.request.mealType, selectedNames: opts.request.ingredients.map((i) => i.name), pantryNames: opts.request.pantryIngredients }));
         if (!out.success) throw new ProviderError('BAD_OUTPUT', 'output did not match the envelope schema');
         const { valid, rejected } = validateRecipes(out.data.recipes, opts.ctx);
         if (valid.length > 0) {
-          emit(opts, { event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'ok', valid: valid.length, rejected: rejected.length });
-          await opts.health.reportOk(p.name);
-          return { ok: true, recipes: valid, provider: p.name, model: p.model, attempts };
+          emit(opts, { event: 'chain_attempt', provider: answeredBy.name, model: answeredBy.model, attempt: attempts, ms: now() - t0, result: 'ok', valid: valid.length, rejected: rejected.length });
+          await opts.health.reportOk(answeredBy.name);
+          return { ok: true, recipes: valid, provider: answeredBy.name, model: answeredBy.model, attempts };
         }
-        emit(opts, { event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => (x.detail ? `${x.code}:${x.detail}` : x.code))) });
+        emit(opts, { event: 'chain_attempt', provider: answeredBy.name, model: answeredBy.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => (x.detail ? `${x.code}:${x.detail}` : x.code))) });
         if (out.data.recipes.length === 0) return { ok: false, code: 'NO_VALID_RECIPES', attempts, parked }; // AI says insufficient; no retry
         feedback = reasonsSummary(rejected); // reason codes only, never model text
         // validation retry: same provider, feedback attached (loop continues while attempts remain)
