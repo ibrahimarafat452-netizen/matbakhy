@@ -148,7 +148,7 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
   const burstKey = `${deviceId}:${Math.floor(now / 60_000)}`;
   const [d, i, kb, g] = await Promise.all([getCount(kv, k.device), getCount(kv, k.ip), L.lean ? Promise.resolve(0) : getCount(kv, k.burst), gk ? getCount(kv, gk) : Promise.resolve(0)]);
   const b = L.lean ? memBurst.get(burstKey) ?? 0 : kb; // lean: burst is per isolate memory (0 KV writes); best effort
-  const quota: QuotaInfo = { limit: L.perDay, used: d, remaining: Math.max(0, L.perDay - d), resetAt: resetAtSec(now) };
+  const quota: QuotaInfo = { limit: L.perDay, used: d, remaining: Math.max(0, L.perDay - d), resetAt: resetAtSec(now), ...(gk && L.globalCap && L.extrasCap && g >= L.extrasCap ? { pressure: true } : {}) };
   const noop = async () => {};
   if (d >= L.perDay) return { ok: false, quota, reason: 'device', refund: noop };
   // Lean mode: the IP counter counts NEW devices per IP per day (written only on a device's first generation of the day), so a
@@ -198,12 +198,14 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
       gk ? putCount(kv, gk, gc - 1, ttl) : Promise.resolve(),
     ]);
   };
-  return { ok: true, quota: { ...quota, used: d + 1, remaining: Math.max(0, L.perDay - d - 1) }, refund };
+  const pressure = !!(gk && L.globalCap && L.extrasCap && g + 1 >= L.extrasCap);
+  return { ok: true, quota: { ...quota, used: d + 1, remaining: Math.max(0, L.perDay - d - 1), ...(pressure ? { pressure: true } : {}) }, refund };
 }
 
 /** Read-only quota view for GET /api/quota. */
 export async function quotaInfo(kv: KV | undefined, deviceId: string, env: Env, now = Date.now()): Promise<QuotaInfo> {
   const L = limits(env);
   const used = await getCount(kv, `q:d:${deviceId}:${dayKey(now)}`);
-  return { limit: L.perDay, used: Math.min(used, L.perDay), remaining: Math.max(0, L.perDay - used), resetAt: resetAtSec(now) };
+  const g = L.globalCap && L.extrasCap ? await getCount(kv, `q:g:${dayKey(now)}`) : 0;
+  return { limit: L.perDay, used: Math.min(used, L.perDay), remaining: Math.max(0, L.perDay - used), resetAt: resetAtSec(now), ...(L.globalCap && L.extrasCap && g >= L.extrasCap ? { pressure: true } : {}) };
 }

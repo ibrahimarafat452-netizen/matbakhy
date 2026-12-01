@@ -21,3 +21,10 @@ Status: candidate (branch `readiness/candidate`), not on main. Wire schema is un
 
 ## Library JSON
 `src/data/dish-library.json`: `{ version, purpose, dishes[{ id, name, dishType, mealType, mainIngredients[] }] }`. `dishType` and `mealType` use the contract enums. The dish names and ingredient lists were written by the developer from general knowledge of Egyptian home cooking, not from a licensed source: the owner should skim the list before it ships.
+
+## quota.pressure (v1.2 additive, optional)
+`QuotaInfo.pressure?: true` is present only when `GLOBAL_DAILY_CAP` and `GLOBAL_EXTRAS_CAP` are set and shared use has reached the extras cap. It comes on GET /api/quota, on every generate response and on 429. UI plan:
+1. `pressure` and `used === 0`: show line 1 («المطبخ زحمة شوية النهارده، بس مكانك محجوز — اطلب وصفتك الأولى وهنحضرها ليك على مهلك.») as a quiet note; generation still works (first-of-day always passes until the global cap).
+2. 429 with `reason: DEVICE_DAILY`: line 2 with the number built from `quota.limit`: «الـ${limit} وصفات بتاعة النهارده خلصوا — الساعة 12 بالليل العداد بيرجع من الأول، ومستنيك بكرة بأكلات جديدة.»
+3. `AI_UNAVAILABLE` / `AI_TIMEOUT`: line 3 («النار عالية شوية دلوقتي — ادهن الطاسة وارجع بعد شوية، والأكلة هتكون جاهزة.»), already the server retryHint.
+Other refusals (GLOBAL_DAILY, BURST, IP_DAILY) keep their own text and must never say the user's own quota ran out.

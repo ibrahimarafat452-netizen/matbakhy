@@ -62,3 +62,18 @@ describe('openrouter adapter', () => {
     expect(buildProviders({ APP_ENV: 'production', GROQ_API_KEY: 'g' } as unknown as Env).map((p) => p.name)).toEqual(['groq']);
   });
 });
+
+import { quotaInfo } from '../../functions/_lib/quota';
+describe('quota.pressure', () => {
+  it('appears only when the extras cap is configured and reached; absent otherwise', async () => {
+    const kv = memKv(); const on = env({ QUOTA_LEAN: '1', GLOBAL_DAILY_CAP: '10', GLOBAL_EXTRAS_CAP: '2' });
+    expect((await quotaInfo(kv, 'n1', on, now)).pressure).toBeUndefined();
+    await reserve(kv, 'a', 'ia', on, now);
+    const r = await reserve(kv, 'b', 'ib', on, now); // global 2 = extras cap
+    expect(r.quota.pressure).toBe(true);
+    expect((await quotaInfo(kv, 'n1', on, now)).pressure).toBe(true);
+    const off = env(); // flags off: never present
+    expect((await quotaInfo(kv, 'n1', off, now)).pressure).toBeUndefined();
+    expect((await reserve(kv, 'c', 'ic', off, now)).quota.pressure).toBeUndefined();
+  });
+});

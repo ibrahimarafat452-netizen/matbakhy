@@ -49,9 +49,36 @@ async function bumpChallengeFailure(env: Env, ts: number, kind: string): Promise
   }
 }
 
-export async function handleGenerate(request: Request, env: Env, deps: HandleDeps = {}): Promise<Response> {
+
+// Real KV write counter (free KV allows 1,000 writes/day): every put through the wrapped namespace is counted in
+// isolate memory and flushed to m:kvw:<cairo-day> once per 20 writes (so the counter costs about 5% extra writes).
+// An isolate that is recycled can lose up to 19 counts: treat the figure as a slight undercount.
+let kvwPending = 0;
+function countKvWrites(env: Env, ts: number): Env {
+  const kv = env.QUOTA_KV;
+  if (!kv) return env;
+  const key = `m:kvw:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
+  return {
+    ...env,
+    QUOTA_KV: {
+      get: (k: string) => kv.get(k),
+      delete: (k: string) => kv.delete(k),
+      put: async (k: string, v: string, o?: { expirationTtl?: number }) => {
+        kvwPending += 1;
+        if (kvwPending >= 20 && k !== key) {
+          const add = kvwPending + 1; kvwPending = 0;
+          try { await kv.put(key, String((Number(await kv.get(key)) || 0) + add), { expirationTtl: 3 * 86400 }); } catch { /* metric only */ }
+        }
+        return kv.put(k, v, o);
+      },
+    },
+  };
+}
+
+export async function handleGenerate(request: Request, rawEnv: Env, deps: HandleDeps = {}): Promise<Response> {
   const requestId = newRequestId();
   const now = deps.now ?? Date.now;
+  const env = countKvWrites(rawEnv, now());
   const started = now();
   const device = await ensureDevice(request, env);
   const headers: Record<string, string> = {

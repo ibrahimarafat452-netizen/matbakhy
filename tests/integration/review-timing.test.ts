@@ -85,3 +85,16 @@ describe('single-recipe contract v1.2: suggest-another deducts quota', () => {
     expect(((await r4.json()) as { quota: { used: number } }).quota.used).toBe(3); // the failed request was refunded
   }, 30000);
 });
+
+describe('kv write counter', () => {
+  it('flushes m:kvw:<day> every 20 counted writes', async () => {
+    const e = env();
+    const kv = e.QUOTA_KV!;
+    for (let n = 0; n < 12; n += 1) {
+      const r = await handleGenerate(postGenerate(validBody({ count: 1 }), {}), e, { providers: [new StubProvider('p', 'm', [((i: never) => valid(i)) as never])] });
+      expect([200, 429]).toContain(r.status);
+    }
+    const day = new Date(Date.now() + 2 * 3600_000).toISOString().slice(0, 10);
+    expect(Number(await kv.get(`m:kvw:${day}`))).toBeGreaterThanOrEqual(20);
+  }, 30000);
+});

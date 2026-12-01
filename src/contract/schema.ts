@@ -82,7 +82,8 @@ export const generateRequestSchema = z.strictObject({
 export type GenerateRequest = z.infer<typeof generateRequestSchema>;
 
 export interface GenerateResponse { recipes: Recipe[]; metadata: { model: string; attempts: number; requestId: string }; quota: QuotaInfo }
-export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number }
+/** pressure: present (true) only when the global newcomer reserve is active and shared capacity is nearly used; the UI shows the reassurance line to devices that have not used any generation yet. */
+export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number; pressure?: boolean }
 export type ErrorCode = (typeof ERROR_CODES)[number];
 export interface ApiError { error: { code: ErrorCode; message: string; hint?: string; requestId: string; reason?: RateLimitReason }; quota?: QuotaInfo }
 
