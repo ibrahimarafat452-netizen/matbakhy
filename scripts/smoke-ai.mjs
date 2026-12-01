@@ -66,7 +66,7 @@ if (env.GROQ_API_KEY) {
         model,
         messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: USER }],
         response_format: { type: 'json_schema', json_schema: { name: 'loqma_smoke', schema: SCHEMA, strict: false } },
-        max_tokens: 1024,
+        max_tokens: 4096,
       }),
       signal: AbortSignal.timeout(30_000),
     });
@@ -86,7 +86,7 @@ if (env.WORKERSAI_ID && env.WORKERSAI_TOKEN) {
         model,
         messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: USER }],
         response_format: { type: 'json_schema', json_schema: { name: 'loqma_smoke', schema: SCHEMA, strict: false } },
-        max_tokens: 1024,
+        max_tokens: 4096,
       }),
       signal: AbortSignal.timeout(30_000),
     });

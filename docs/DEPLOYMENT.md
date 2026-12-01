@@ -70,7 +70,7 @@ The failover order and defaults live in `functions/_lib/providers.ts`.
 
 ```sh
 npm ci
-VITE_TURNSTILE_SITE_KEY=<site-key> npm run build   # tsc + vite + service-worker generation
+VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGbRmw_4IzQm6qad npm run build   # tsc + vite + service-worker generation
 npx wrangler pages deploy dist --project-name matbakhy
 ```
 
