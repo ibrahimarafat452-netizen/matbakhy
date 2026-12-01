@@ -86,7 +86,19 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
 
   const providers = deps.providers ?? buildProviders(env);
   const health = deps.health ?? new ProviderHealth(env.QUOTA_KV, now);
-  const result = await runChain(providers, { request: clean, ctx, count: clean.count, env, health, now, budgets: deps.budgets, maxAttempts: deps.maxAttempts });
+  const chainEvents: Record<string, unknown>[] = [];
+  const result = await runChain(providers, { request: clean, ctx, count: clean.count, env, health, now, budgets: deps.budgets, maxAttempts: deps.maxAttempts, onEvent: (e) => chainEvents.push(e) });
+
+  // Persist chain evidence for post-hoc debugging (console logs are not retained on Pages free).
+  // Internal-only: readable via the Cloudflare KV API, never exposed by a public route. No user data:
+  // provider/model/attempt/timing/rejection-path codes only.
+  try {
+    await env.QUOTA_KV?.put(
+      result.ok ? 'chainlog:lastok' : 'chainlog:lastfail',
+      JSON.stringify({ ts: now(), requestId, outcome: result.ok ? 'ok' : result.code, ingredients: clean.ingredients.length, events: chainEvents }),
+      { expirationTtl: 86400 },
+    );
+  } catch { /* evidence must never break the response */ }
 
   if (!result.ok) {
     await r.refund();

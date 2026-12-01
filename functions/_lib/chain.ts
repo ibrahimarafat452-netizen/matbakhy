@@ -25,6 +25,8 @@ export interface ChainOptions {
   health: ProviderHealth;
   now?: () => number;
   budgets?: { perProviderMs: number; overallMs: number };
+  /** Receives every chain event object (also console.info'd). Used to persist failure evidence to KV. */
+  onEvent?: (e: Record<string, unknown>) => void;
   maxAttempts?: number;
 }
 
@@ -39,6 +41,11 @@ const asProviderError = (e: unknown): ProviderError => {
   if (e instanceof Error && (e.name === 'AbortError' || e.name === 'TimeoutError')) return new ProviderError('TIMEOUT', 'provider call aborted');
   return new ProviderError('UNAVAILABLE', 'provider call failed');
 };
+
+function emit(opts: ChainOptions, e: Record<string, unknown>): void {
+  console.info(JSON.stringify(e));
+  try { opts.onEvent?.(e); } catch { /* evidence collection must never break the chain */ }
+}
 
 export async function runChain(providers: AiProvider[], opts: ChainOptions): Promise<ChainResult> {
   const now = opts.now ?? Date.now;
@@ -78,17 +85,17 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
         if (!out.success) throw new ProviderError('BAD_OUTPUT', 'output did not match the envelope schema');
         const { valid, rejected } = validateRecipes(out.data.recipes, opts.ctx);
         if (valid.length > 0) {
-          console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'ok', valid: valid.length, rejected: rejected.length }));
+          emit(opts, { event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'ok', valid: valid.length, rejected: rejected.length });
           await opts.health.reportOk(p.name);
           return { ok: true, recipes: valid, provider: p.name, model: p.model, attempts };
         }
-        console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => (x.detail ? `${x.code}:${x.detail}` : x.code))) }));
+        emit(opts, { event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => (x.detail ? `${x.code}:${x.detail}` : x.code))) });
         if (out.data.recipes.length === 0) return { ok: false, code: 'NO_VALID_RECIPES', attempts, parked }; // AI says insufficient; no retry
         feedback = reasonsSummary(rejected); // reason codes only, never model text
         // validation retry: same provider, feedback attached (loop continues while attempts remain)
       } catch (e) {
         const err = asProviderError(e);
-        console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, result: err.code }));
+        emit(opts, { event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, result: err.code });
         await opts.health.reportFail(p.name, err.code, err.retryAfterMs);
         if (deadline - now() <= MIN_BUDGET_MS) return { ok: false, code: 'AI_TIMEOUT', attempts, parked };
         if (err.code === 'EXHAUSTED' || err.code === 'CONFIG' || err.code === 'RATE_LIMIT' || err.code === 'BAD_INPUT') {
@@ -111,6 +118,6 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
     : deadline - now() <= 0 && attempts > 0
       ? { ok: false, code: 'AI_TIMEOUT', attempts, parked }
       : { ok: false, code: 'AI_UNAVAILABLE', attempts, parked };
-  console.info(JSON.stringify({ event: 'chain_result', ok: final.ok, ...(final.ok ? {} : { code: final.code }), attempts, parked }));
+  emit(opts, { event: 'chain_result', ok: final.ok, ...(final.ok ? {} : { code: final.code }), attempts, parked });
   return final;
 }
