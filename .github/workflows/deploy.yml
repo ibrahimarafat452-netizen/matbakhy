@@ -61,5 +61,5 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: npx --yes wrangler@4 pages deploy dist --project-name=matbakhy --branch=main --commit-hash=${{ github.sha }}
       - name: Deploy preview
-        if: !(github.event_name == 'push' && github.ref == 'refs/heads/main')
+        if: "!(github.event_name == 'push' && github.ref == 'refs/heads/main')"
         run: npx --yes wrangler@4 pages deploy dist --project-name=matbakhy --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
