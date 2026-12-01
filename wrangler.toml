@@ -18,7 +18,7 @@ TURNSTILE_SITEKEY = "0x4AAAAAAGbRmw_4IzQm6qad"      # public site key (also the 
 QUOTA_PER_DAY = "5"          # generations per device per day (swap / suggest-others count too)
 IP_DAILY_LIMIT = "60"        # per-IP hashed-fingerprint daily cap
 BURST_PER_MIN = "6"          # per-device burst limit per minute
-PROVIDER_TIMEOUT_MS = "12000" # per-provider attempt budget (Workers AI gpt-oss needs ~8-12s even at low reasoning effort)
+PROVIDER_TIMEOUT_MS = "24000" # per-provider attempt budget. MEASURED Workers AI gpt-oss-20b (low effort, full prompt): 12.4s, 20.3s, 12.7s per call, so 12s timed out about half the time
 OVERALL_TIMEOUT_MS = "30000" # whole failover chain budget
 # GLOBAL_DAILY_CAP = "2000"  # uncomment to cap total generations/day across all users
 

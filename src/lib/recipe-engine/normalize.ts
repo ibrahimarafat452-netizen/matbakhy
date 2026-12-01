@@ -8,6 +8,7 @@
 // "matchedIngredients") fails the whole recipe. Strip keys the schema does not declare
 // at each strict level; this drops annotations, never content the validator checks.
 import { aiRecipeSchema, recipeIngredientSchema, recipeStepSchema } from './schema';
+import { DISH_TYPES, MEAL_TYPES, UNITS } from '../../contract/schema';
 
 const shapeKeys = (s: { shape: Record<string, unknown> }): Set<string> => new Set(Object.keys(s.shape));
 const RECIPE_KEYS = shapeKeys(aiRecipeSchema as never);
@@ -53,7 +54,48 @@ function normalizeStep(raw: unknown, index: number): unknown {
 }
 
 /** Returns a structurally repaired copy of the provider payload (envelope + steps only). */
-export function normalizeAiOutput(raw: unknown): unknown {
+// Enum labels. Providers that ignore response_format (Workers AI) answer with Arabic or free-form labels
+// ("طاجن", "main", a missing mealType). Map a label to its enum value when it is clearly the same thing;
+// a dishType nothing recognises becomes the neutral 'generic' (shown with the neutral photo), a missing mealType
+// is the REQUEST's own mealType. No recipe content is ever invented.
+const DISH_SYNONYMS: [RegExp, (typeof DISH_TYPES)[number]][] = [
+  [/طاجن|يخني|حلة|طبيخ|كاري|stew|casserole|tagine|curry/i, 'stew'],
+  [/مشو|شوي|فرن|grill|roast|bake/i, 'grill'],
+  [/محش|stuff/i, 'stuffed'],
+  [/فطير|معجنات|pastr|pie|bake?d? goods/i, 'pastry'],
+  [/شورب|soup/i, 'soup'],
+  [/مقل|تحمير|fried|fry/i, 'fried'],
+  [/سلطة|salad/i, 'salad'],
+  [/بيض|eggs?|omelet|عجة|شكشوكة/i, 'eggs'],
+  [/حلو|dessert|sweet/i, 'dessert'],
+  [/مكرون|باستا|pasta|noodle/i, 'pasta'],
+  [/عدس|فول|حمص|بقول|legume|lentil|bean/i, 'legumes'],
+  [/رز|أرز|ارز|كشري|rice|pilaf/i, 'rice'],
+  [/سمك|fish|seafood|جمبري/i, 'fish'],
+  [/ساندوتش|سندوتش|sandwich|wrap/i, 'sandwich'],
+  [/ديب|dip|مقبلات|سلطات صغيرة/i, 'dip'],
+];
+const MEAL_SYNONYMS: [RegExp, (typeof MEAL_TYPES)[number]][] = [
+  [/فطار|breakfast|morning/i, 'breakfast'], [/غدا|غداء|lunch|main/i, 'lunch'], [/عشا|عشاء|dinner|supper/i, 'dinner'],
+  [/سناك|snack|تسالي/i, 'snack'], [/أي وقت|اي وقت|any/i, 'any'],
+];
+const UNIT_SYNONYMS: [RegExp, (typeof UNITS)[number]][] = [
+  [/^(جرام|جم|غرام|grams?|gr)$/i, 'g'], [/^(كيلو|كجم|كيلوجرام|kilograms?)$/i, 'kg'], [/^(مل|ملي|ملليلتر|milliliters?)$/i, 'ml'], [/^(لتر|liters?|litres?)$/i, 'l'],
+  [/^(كوب|كوباية|فنجان|cups?)$/i, 'cup'], [/ملعقة كبيرة|معلقة كبيرة|معلقة أكل|ملعقة أكل|tablespoons?/i, 'tbsp'], [/ملعقة صغيرة|معلقة صغيرة|معلقة شاي|ملعقة شاي|teaspoons?/i, 'tsp'],
+  [/^(حبة|حبات|قطعة|قطع|حبه|pieces?|pcs?|whole)$/i, 'piece'], [/^(فص|فصوص|cloves?)$/i, 'clove'], [/^(رشة|رشه|pinches|pinch)$/i, 'pinch'],
+  [/^(علبة|علبه|cans?)$/i, 'can'], [/^(حزمة|ربطة|bunch(es)?)$/i, 'bunch'], [/^(كف|handfuls?)$/i, 'handful'],
+];
+const DIFF_SYNONYMS: [RegExp, 'easy' | 'medium' | 'hard'][] = [[/سهل|easy|simple|beginner/i, 'easy'], [/متوسط|medium|moderate|intermediate/i, 'medium'], [/صعب|hard|difficult|advanced/i, 'hard']];
+const ING_TYPE_SYNONYMS: [RegExp, 'selected' | 'pantry' | 'optional'][] = [[/selected|main|primary|رئيسي|أساسي|اساسي/i, 'selected'], [/pantry|staple|مخزن|بهار|أساسيات/i, 'pantry'], [/optional|secondary|extra|إضافي|اضافي|اختياري/i, 'optional']];
+const pickEnum = <T extends string>(v: unknown, values: readonly T[], syn: [RegExp, T][]): T | undefined => {
+  if (typeof v !== 'string') return undefined;
+  const t = v.trim().toLowerCase();
+  const exact = values.find((x) => x === t);
+  if (exact) return exact;
+  return syn.find(([re]) => re.test(v))?.[1];
+};
+
+export function normalizeAiOutput(raw: unknown, hints: { mealType?: string } = {}): unknown {
   let cur = raw;
   for (let i = 0; i < 2 && typeof cur === 'string'; i++) {
     const parsed = tryParse(cur);
@@ -77,12 +119,33 @@ export function normalizeAiOutput(raw: unknown): unknown {
       // gpt-oss fills optional text fields with "" instead of omitting them; an empty optional
       // string fails min(1) for no content reason (real groq failure: ingredients.N.note x3 recipes).
       if (typeof ing.note === 'string' && !ing.note.trim()) delete ing.note;
+      if (typeof ing.unit === 'string') {
+        const t = ing.unit.trim();
+        ing.unit = t === '' ? null : (pickEnum(t, UNITS, UNIT_SYNONYMS) ?? ing.unit);
+      }
+      const it = pickEnum(ing.ingredientType, ['selected', 'pantry', 'optional'] as const, ING_TYPE_SYNONYMS);
+      if (it) ing.ingredientType = it;
+      if (typeof ing.quantity === 'string' && ing.quantity.trim() !== '' && Number.isFinite(Number(ing.quantity))) ing.quantity = Number(ing.quantity);
+      if (typeof ing.optional !== 'boolean' && ing.optional !== undefined) ing.optional = ing.optional === 'true' || ing.optional === 1;
       return ing;
     });
     if (typeof rec.id === 'string' && !rec.id.trim()) delete rec.id;
+    {
+      const df = pickEnum(rec.difficulty, ['easy', 'medium', 'hard'] as const, DIFF_SYNONYMS);
+      if (df) rec.difficulty = df;
+      const dt = pickEnum(rec.dishType, DISH_TYPES, DISH_SYNONYMS);
+      if (dt) rec.dishType = dt;
+      else if (typeof rec.dishType === 'string' || rec.dishType === undefined) rec.dishType = 'generic';
+      const mt = pickEnum(rec.mealType, MEAL_TYPES, MEAL_SYNONYMS) ?? pickEnum(hints.mealType, MEAL_TYPES, MEAL_SYNONYMS);
+      if (mt) rec.mealType = mt;
+    }
     // Required collection fields the model sometimes omits entirely; [] is their neutral value
     // (real groq failure: optionalAdditions/matchedIngredients missing on the feedback retry).
-    for (const k of ['tips', 'optionalAdditions', 'matchedIngredients']) if (rec[k] === undefined) rec[k] = [];
+    for (const k of ['tips', 'optionalAdditions', 'matchedIngredients']) {
+      // a single string where a list is expected (real Workers AI failure for tips): same words, as a list
+      if (typeof rec[k] === 'string') rec[k] = (rec[k] as string).split(/\n+|[،؛;]\s*/).map((x) => x.trim()).filter(Boolean);
+      if (rec[k] === undefined || rec[k] === null || (typeof rec[k] === 'string')) rec[k] = [];
+    }
     return rec;
   }) };
 }

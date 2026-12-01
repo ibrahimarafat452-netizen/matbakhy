@@ -3,7 +3,7 @@ import { normalizeAiOutput } from '@/lib/recipe-engine/normalize';
 
 const recipe = { name: 'x', steps: [{ order: 1, instruction: 'اقطع' }] };
 // omitted required collections are filled with [] by the normalizer
-const recipeFilled = { ...recipe, tips: [], optionalAdditions: [], matchedIngredients: [] };
+const recipeFilled = { ...recipe, dishType: 'generic', tips: [], optionalAdditions: [], matchedIngredients: [] }; // unknown dishType -> neutral 'generic'
 
 describe('normalizeAiOutput', () => {
   it('unwraps a double-encoded envelope', () => {
@@ -70,4 +70,41 @@ describe('strict-key stripping', () => {
     expect(out.recipes[0]!.id).toBe('r1');
     expect(out.recipes[0]!.ingredients[0]!.note).toBe('منقوعة');
   });
+});
+
+describe('enum label repair (real Workers AI failure: Arabic dishType, missing mealType)', () => {
+  const base = { name: 'x', description: 'd', ingredients: [], steps: [] };
+  const run = (r: Record<string, unknown>, mealType = 'lunch') =>
+    ((normalizeAiOutput({ recipes: [{ ...base, ...r }] }, { mealType }) as { recipes: Record<string, unknown>[] }).recipes[0])!;
+  it('missing mealType takes the request mealType', () => expect(run({ dishType: 'stew' }, 'dinner').mealType).toBe('dinner'));
+  it('Arabic dish labels map to the enum', () => {
+    expect(run({ dishType: 'طاجن' }).dishType).toBe('stew');
+    expect(run({ dishType: 'مشوي' }).dishType).toBe('grill');
+    expect(run({ dishType: 'كاري' }).dishType).toBe('stew');
+  });
+  it('exact enum values and case are kept; unknown labels become generic', () => {
+    expect(run({ dishType: 'Rice' }).dishType).toBe('rice');
+    expect(run({ dishType: 'zzz' }).dishType).toBe('generic');
+    expect(run({}).dishType).toBe('generic');
+  });
+  it('a valid mealType from the model is kept over the request one', () => expect(run({ mealType: 'breakfast' }, 'dinner').mealType).toBe('breakfast'));
+});
+
+describe('difficulty, unit and ingredientType label repair', () => {
+  const ing = (o: Record<string, unknown>) => ({ name: 'a', quantity: 1, unit: 'g', ingredientType: 'selected', optional: false, ...o });
+  const out = (r: Record<string, unknown>) => (normalizeAiOutput({ recipes: [{ name: 'x', steps: [], ingredients: [ing({})], ...r }] }) as { recipes: Record<string, unknown>[] }).recipes[0]!;
+  it('difficulty', () => { expect(out({ difficulty: 'سهل' }).difficulty).toBe('easy'); expect(out({ difficulty: 'Medium' }).difficulty).toBe('medium'); expect(out({ difficulty: 'zzz' }).difficulty).toBe('zzz'); });
+  it('unit and type labels', () => {
+    const r = out({ ingredients: [ing({ unit: 'جرام', ingredientType: 'main' }), ing({ unit: 'ملعقة كبيرة', ingredientType: 'staple' }), ing({ unit: '' }), ing({ unit: 'فص', quantity: '2' })] }).ingredients as Record<string, unknown>[];
+    expect(r.map((x) => x.unit)).toEqual(['g', 'tbsp', null, 'clove']);
+    expect(r.map((x) => x.ingredientType)).toEqual(['selected', 'pantry', 'selected', 'selected']);
+    expect(r[3]!.quantity).toBe(2);
+  });
+  it('an unknown unit is left alone so the validator still rejects it', () => expect(((out({ ingredients: [ing({ unit: 'barrel' })] }).ingredients as Record<string, unknown>[])[0]!).unit).toBe('barrel'));
+});
+
+it('a string where a list is expected becomes a list of the same words', () => {
+  const r = (normalizeAiOutput({ recipes: [{ name: 'x', steps: [], tips: 'نصيحة واحدة', optionalAdditions: 'خل،ليمون' }] }) as { recipes: Record<string, unknown>[] }).recipes[0]!;
+  expect(r.tips).toEqual(['نصيحة واحدة']);
+  expect(r.optionalAdditions).toEqual(['خل', 'ليمون']);
 });
