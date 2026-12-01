@@ -40,6 +40,10 @@ jobs:
       - name: e2e (ui)
         run: npm run test:e2e
       - run: npm run build
+        env:
+          # Public Turnstile site key (same value as TURNSTILE_SITEKEY in wrangler.toml);
+          # without it the client ships with the challenge disabled and every generate is 403.
+          VITE_TURNSTILE_SITE_KEY: 0x4AAAAAAGbRmw_4IzQm6qad
       - name: Upload dist
         uses: actions/upload-artifact@v4
         with:
