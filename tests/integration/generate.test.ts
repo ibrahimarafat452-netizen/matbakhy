@@ -69,8 +69,8 @@ describe('the 7 backend scenarios', () => {
     const res = await handleGenerate(postGenerate(validBody()), env, { providers: [p1, p2] });
     expect(res.status).toBe(503);
     expect((await bodyJson<ApiError>(res)).error.code).toBe('AI_UNAVAILABLE');
-    expect(p1.calls).toBe(2); // one same-provider retry
-    expect(p2.calls).toBe(1); // then the next provider, until the 3-attempt budget ran out
+    expect(p1.calls).toBe(1); // fallback exists: move on at once
+    expect(p2.calls).toBe(2); // the last provider gets one retry
   });
   it('5 validation failure feeds reason codes back and retries -> success on attempt 2', async () => {
     const env = makeEnv();
@@ -130,13 +130,13 @@ describe('failover chain', () => {
     expect(res.status).toBe(503);
     expect((await bodyJson<ApiError>(res)).error.code).toBe('AI_UNAVAILABLE');
   });
-  it('a transient error gets ONE retry on the same provider, then the next provider serves', async () => {
+  it('a transient error on a provider with a fallback moves straight to the next provider (15s budget); the last provider gets one retry', async () => {
     const env = makeEnv();
     const p1 = new StubProvider('p1', 'm1', [() => Promise.reject(new ProviderError('UNAVAILABLE', '500'))]);
     const p2 = ok('p2', 'm2');
     const res = await handleGenerate(postGenerate(validBody()), env, { providers: [p1, p2] });
     expect(res.status).toBe(200);
-    expect(p1.calls).toBe(2); // original + one retry
+    expect(p1.calls).toBe(1); // no same-provider retry when a fallback exists
     expect(p2.calls).toBe(1);
   });
   it('CONFIG parks the provider; the NEXT request skips it entirely', async () => {

@@ -5,8 +5,8 @@ export default {
     extend: {
       colors: {
         olive: { DEFAULT: '#354B35', 700: '#2B3E2B', 600: '#415A41', 500: '#4C694C', 100: '#E4EADF', 50: '#F0F3EC' },
-        herb: { DEFAULT: '#6E8658', 700: '#5A7147', 100: '#E3EAD9' },
-        tomato: { DEFAULT: '#C9664B', 700: '#A9503A', 100: '#F7E2DB' },
+        herb: { DEFAULT: '#6E8658', 700: '#586F46', 100: '#E3EAD9' },
+        tomato: { DEFAULT: '#C9664B', 700: '#A44E38', 100: '#F7E2DB' },
         golden: { DEFAULT: '#E7B85E', 600: '#D4A247', 100: '#FAF0D7' },
         cream: { DEFAULT: '#F8F5EC', 200: '#F1ECDD', 300: '#EAE4D2' },
         line: '#E8E2D8',

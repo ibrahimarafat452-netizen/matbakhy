@@ -62,7 +62,8 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
   let feedback: string | undefined;
   const parked: string[] = [];
 
-  for (const p of providers) {
+  for (const [pi, p] of providers.entries()) {
+    const isLast = pi === providers.length - 1;
     if (attempts >= maxAttempts) break;
     const allowed = await opts.health.allowed(p.name);
     if (!allowed.ok) {
@@ -75,7 +76,7 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
       const remaining = deadline - now();
       if (remaining <= MIN_BUDGET_MS) return { ok: false, code: 'AI_TIMEOUT', attempts, parked };
       attempts += 1;
-      const signal = AbortSignal.timeout(Math.min(per, remaining));
+      const signal = AbortSignal.timeout(isLast ? remaining : Math.min(per, remaining)); // the last provider has no fallback behind it: it may use the whole remaining budget
       try {
         const t0 = now();
         const raw = await p.generateRecipes(
@@ -103,8 +104,8 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
           providerFailed = true;
           break; // straight to the next provider
         }
-        if (!transientRetried) {
-          transientRetried = true; // one same-provider retry for transient failures
+        if (!transientRetried && isLast) {
+          transientRetried = true; // one same-provider retry for transient failures, only on the last provider; with a fallback behind it we move on (15s budget)
           continue;
         }
         providerFailed = true;
