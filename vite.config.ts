@@ -78,7 +78,22 @@ const fromConfig = () => ({
     this.emitFile({
       type: 'asset',
       fileName: 'manifest.webmanifest',
-      source: JSON.stringify({ name: appConfig.name, short_name: appConfig.name, lang: 'ar-EG', dir: 'rtl', display: 'standalone', start_url: '/', background_color: '#f8f5ec', theme_color: '#f8f5ec' }),
+      source: JSON.stringify({
+        name: appConfig.name,
+        short_name: appConfig.name,
+        lang: 'ar-EG',
+        dir: 'rtl',
+        display: 'standalone',
+        start_url: '/',
+        background_color: '#f8f5ec',
+        theme_color: '#f8f5ec',
+        icons: [
+          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: '/icons/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      }),
     });
   },
 });

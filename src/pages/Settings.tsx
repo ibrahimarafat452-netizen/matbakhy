@@ -12,6 +12,7 @@ import {
   usualStore,
 } from '@/services/storage';
 import { t } from '@/lib/strings';
+import { promptInstall, useInstallState } from '@/lib/pwa';
 
 function Section({ title, hint, children, testId }: { title: string; hint?: string; children: React.ReactNode; testId?: string }) {
   return (
@@ -51,6 +52,7 @@ function ConfirmButton({ label, confirm, onConfirm, testId }: { label: string; c
 export default function Settings() {
   const [v, bump] = useReducer((n: number) => n + 1, 0);
   const toast = useToast();
+  const installState = useInstallState();
   void v;
   const pantryOn = pantryStore.load();
   const usual = usualStore.load();
@@ -143,6 +145,22 @@ export default function Settings() {
             }}
           />
         </div>
+      </Section>
+
+      <Section title={t.settingsPage.install} hint={t.settingsPage.installHint} testId="install-section">
+        {installState === 'native' ? (
+          <Button variant="secondary" data-testid="install-btn" onClick={() => void promptInstall()}>
+            {t.settingsPage.installBtn}
+          </Button>
+        ) : (
+          <p className="text-sm text-text-soft" data-testid="install-note">
+            {installState === 'ios'
+              ? t.settingsPage.installIos
+              : installState === 'installed'
+                ? t.settingsPage.installInstalled
+                : t.settingsPage.installUnavailable}
+          </p>
+        )}
       </Section>
 
       <Section title={t.settingsPage.privacy} hint={t.settingsPage.privacyHint}>
