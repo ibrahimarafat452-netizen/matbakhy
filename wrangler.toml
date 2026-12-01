@@ -27,5 +27,5 @@ OVERALL_TIMEOUT_MS = "25000" # whole failover chain budget
 # Without this binding the app still runs, but state is per-isolate memory only (weaker limits).
 [[kv_namespaces]]
 binding = "QUOTA_KV"
-id = "REPLACE_WITH_PRODUCTION_NAMESPACE_ID"
-preview_id = "REPLACE_WITH_PREVIEW_NAMESPACE_ID"
+id = "862793666a31490a84f7cd01bce89962"
+preview_id = "a20fc6fb0eef4dfe976f8fbb0b817706"

@@ -36,8 +36,8 @@ sed -i "s|ALLOWED_ORIGIN = \"https://.*\.pages\.dev\"|ALLOWED_ORIGIN = \"https:/
 echo "==> 2. creating KV namespaces"
 PROD_JSON=$(npx wrangler kv namespace create QUOTA_KV 2>&1)
 PREV_JSON=$(npx wrangler kv namespace create QUOTA_KV_PREVIEW 2>&1)
-PROD_ID=$(echo "$PROD_JSON" | grep -oE '"id": "[a-f0-9]+"' | head -1 | cut -d'"' -f4)
-PREV_ID=$(echo "$PREV_JSON" | grep -oE '"id": "[a-f0-9]+"' | head -1 | cut -d'"' -f4)
+PROD_ID=$(echo "$PROD_JSON" | grep -oE 'id = "[a-f0-9]+"' | head -1 | cut -d'"' -f2)
+PREV_ID=$(echo "$PREV_JSON" | grep -oE 'id = "[a-f0-9]+"' | head -1 | cut -d'"' -f2)
 [ -n "$PROD_ID" ] && [ -n "$PREV_ID" ] || { echo "FAIL: could not parse namespace IDs:"; echo "$PROD_JSON"; echo "$PREV_JSON"; exit 1; }
 sed -i "s/id = \"REPLACE_WITH_PRODUCTION_NAMESPACE_ID\"/id = \"$PROD_ID\"/" wrangler.toml
 sed -i "s/preview_id = \"REPLACE_WITH_PREVIEW_NAMESPACE_ID\"/preview_id = \"$PREV_ID\"/" wrangler.toml
@@ -62,6 +62,17 @@ put_secret() {
 for k in GEMINI_API_KEY GROQ_API_KEY CF_AI_TOKEN TURNSTILE_SECRET DEVICE_SECRET IP_SALT; do
   put_secret "$k"
 done
+
+# wrangler pages secret put covers PRODUCTION only. Preview needs the dashboard API
+# (found the hard way: a preview deploy without this step ran with NO Turnstile gate).
+echo "==> 4b. mirroring secrets into the PREVIEW deployment config via the API"
+jq -n --rawfile dv .dev.vars '
+  ($dv | split("\n") | map(select(length > 0 and (startswith("#") | not)) | split("=") | {key: .[0], value: (.[1:] | join("="))}) | map({(.key): {type: "secret_text", value: .value}}) | add) as $vars
+  | {deployment_configs: {preview: {env_vars: $vars}}}' > /tmp/mbk-preview-cfg.json
+curl -s -X PATCH "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" \
+  -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "content-type: application/json" \
+  --data @/tmp/mbk-preview-cfg.json | grep -o '"success":[^,]*' || true
+rm -f /tmp/mbk-preview-cfg.json
 
 # --- 5. build + preview deploy + smoke --------------------------------------------------
 echo "==> 5. build"
