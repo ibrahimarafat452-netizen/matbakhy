@@ -4,14 +4,14 @@
 import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import type { GenerateRequest, QuotaInfo, Recipe } from '@/lib/recipe-engine/schema';
-import { cacheRecipes, cachedRecipe, sessionStore, type RequestState } from '@/services/storage';
+import { cacheRecipes, cachedRecipe, pantryNames, sessionStore, type RequestState } from '@/services/storage';
 
 const EXCLUDED_CAP = 20; // schema cap on excludedRecipeNames
 
 export function toGenerateRequest(req: RequestState, excludedRecipeNames: string[], count: 1 | 3, servings?: number): GenerateRequest {
   return {
     ingredients: req.selected.map((i) => ({ name: i.nameAr, ...(i.custom ? { role: i.role } : {}) })),
-    pantryIngredients: [],
+    pantryIngredients: pantryNames(), // Settings -> مكونات البيت; the validator treats these as allowed pantry
     mealType: req.mealType,
     servings: servings ?? req.servings,
     preferences: { light: req.light, quick: req.within30, difficulty: req.difficulty },

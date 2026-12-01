@@ -12,6 +12,7 @@ const Cook = lazy(() => import('@/pages/Cook'));
 const Favorites = lazy(() => import('@/pages/Favorites'));
 const History = lazy(() => import('@/pages/History'));
 const Settings = lazy(() => import('@/pages/Settings'));
+const Privacy = lazy(() => import('@/pages/Privacy'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 export default function App() {
   return (
@@ -36,6 +37,7 @@ export default function App() {
                 <Route path="favorites" element={<Favorites />} />
                 <Route path="history" element={<History />} />
                 <Route path="settings" element={<Settings />} />
+                <Route path="privacy" element={<Privacy />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>

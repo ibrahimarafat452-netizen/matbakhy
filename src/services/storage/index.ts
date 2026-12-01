@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { aiRecipeSchema } from '@/lib/recipe-engine/schema';
+import { CATALOG, getById } from '@/lib/ingredients/taxonomy';
 import { createStore } from './versionedStore';
 export { createStore } from './versionedStore';
 export type { Backend } from './versionedStore';
@@ -82,7 +83,8 @@ export function cacheRecipes(recipes: StoredRecipe[]): void {
   if (keys.length > RECIPE_CACHE_CAP) for (const k of keys.slice(0, keys.length - RECIPE_CACHE_CAP)) delete all[k];
   recipeCacheStore.save(all);
 }
-export const cachedRecipe = (id: string): StoredRecipe | undefined => recipeCacheStore.load()[id] ?? favoritesStore.load()[id];
+export const cachedRecipe = (id: string): StoredRecipe | undefined =>
+  recipeCacheStore.load()[id] ?? favoritesStore.load()[id] ?? historyStore.load().find((e) => e.recipe.id === id)?.recipe;
 
 /** Favorites keep the full recipe so they work offline. */
 export const favoritesStore = createStore<RecipeRecord>({
@@ -133,3 +135,48 @@ export function setCookStep(recipeId: string, step: number): void {
   cookStore.save({ ...cookStore.load(), [recipeId]: step });
 }
 export const cookStepOf = (recipeId: string): number => cookStore.load()[recipeId] ?? 0;
+
+// --- Pantry availability (Settings) and history (Phase 5) ---
+
+/** Ids of pantry staples the user actually has; the generate request sends only these. Default: all. */
+export const pantryStore = createStore<string[]>({
+  key: 'loqma.pantry',
+  version: 1,
+  schema: z.array(z.string().min(1).max(60)).max(30),
+  defaults: () => CATALOG.filter((i) => i.role === 'pantry').map((i) => i.id),
+});
+export const pantryItems = () => CATALOG.filter((i) => i.role === 'pantry');
+export const pantryNames = (): string[] =>
+  pantryStore.load().map((id) => getById(id)?.nameAr).filter((n): n is string => !!n);
+export function togglePantry(id: string): string[] {
+  const cur = pantryStore.load();
+  const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+  pantryStore.save(next);
+  return next;
+}
+
+/** Opened recipes, newest first, capped at 50 with oldest evicted. Full recipe stored so it opens offline. */
+export interface HistoryEntry {
+  recipe: StoredRecipe;
+  at: number;
+}
+export const HISTORY_CAP = 50;
+export const historyStore = createStore<HistoryEntry[]>({
+  key: 'loqma.history',
+  version: 1,
+  schema: z.array(z.strictObject({ recipe: storedRecipeSchema, at: z.number() })).max(HISTORY_CAP),
+  defaults: () => [],
+});
+export function recordHistory(recipe: StoredRecipe, at = Date.now()): void {
+  const rest = historyStore.load().filter((e) => e.recipe.id !== recipe.id);
+  historyStore.save([{ recipe, at }, ...rest].slice(0, HISTORY_CAP));
+}
+export const removeHistory = (id: string): void => {
+  historyStore.save(historyStore.load().filter((e) => e.recipe.id !== id));
+};
+export const clearHistory = (): void => void historyStore.save([]);
+
+/** Wipes every app store (Settings -> clear all data). */
+export function clearAllData(): void {
+  for (const s of [requestStore, usualStore, sessionStore, recipeCacheStore, favoritesStore, checklistStore, cookStore, pantryStore, historyStore]) s.clear();
+}

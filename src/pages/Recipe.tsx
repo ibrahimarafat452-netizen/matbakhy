@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Clock, Heart, Share2 } from 'lucide-react';
 import { EmptyState, Stepper, useToast } from '@/components/ui';
 import { StepTimer } from '@/components/recipe';
-import { cachedRecipe, checkedOf, cookStepOf, isFavorite, toggleCheck, toggleFavorite } from '@/services/storage';
+import { cachedRecipe, checkedOf, cookStepOf, isFavorite, recordHistory, toggleCheck, toggleFavorite } from '@/services/storage';
 import { dishImage } from '@/lib/recipes/images';
 import { recipeShareText, shareText } from '@/lib/recipes/share';
 import { formatQuantity, scaleRecipe, TO_TASTE } from '@/lib/recipe-engine';
@@ -17,6 +17,14 @@ export default function RecipePage() {
   const [fav, setFav] = useState(() => isFavorite(id));
   const [checked, setChecked] = useState<number[]>(() => checkedOf(id));
   const scaled = useMemo(() => (base ? scaleRecipe(base, target) : undefined), [base, target]);
+  // Opening a recipe records it in the history (once per id per mount).
+  const recorded = useRef('');
+  useEffect(() => {
+    if (base && recorded.current !== base.id) {
+      recorded.current = base.id;
+      recordHistory(base);
+    }
+  }, [base]);
 
   if (!base || !scaled) {
     return (

@@ -62,8 +62,10 @@ export function mockValidRecipes(request: GenerateRequest, count: number): AiRec
       difficulty: 'easy',
       ingredients: [
         ...mains.map((m) => ing(m, 'selected', { quantity: 200, unit: 'g' as const })),
-        ing('ملح', 'pantry'),
-        ing('زيت', 'pantry', { quantity: 2, unit: 'tbsp' as const }),
+        // pantry staples only when the client says the user has them (Settings -> مكونات البيت)
+        ...(['ملح', 'زيت'] as const)
+          .filter((n) => request.pantryIngredients.some((p) => normalizeText(p) === normalizeText(n)))
+          .map((n) => ing(n, 'pantry', n === 'زيت' ? { quantity: 2, unit: 'tbsp' as const } : {})),
       ],
       steps: [
         { order: 1, instruction: `جهّز ${first} وقطّعه.`, durationMinutes: 5 },
