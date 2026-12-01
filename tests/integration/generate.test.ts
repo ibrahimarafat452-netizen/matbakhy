@@ -267,3 +267,54 @@ describe('Phase 5 reviewer items', () => {
     expect(okCount).toBeLessThanOrEqual(N);
   });
 });
+
+describe('contract v1.1', () => {
+  it('RATE_LIMITED carries error.reason: DEVICE_DAILY at the device cap, BURST at the per-minute cap', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    const cookie = cookieFrom(first);
+    const id = cookie.split('=')[1]!.split('.')[0]!;
+    await env.STATE!.put(`q:d:${id}:${dayKey(Date.now())}`, '5', { expirationTtl: 90000 });
+    const daily = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
+    expect((await bodyJson<ApiError>(daily)).error.reason).toBe('DEVICE_DAILY');
+
+    const env2 = makeEnv();
+    const f2 = await handleGenerate(postGenerate(validBody()), env2, { providers: [ok()] });
+    const c2 = cookieFrom(f2);
+    const id2 = c2.split('=')[1]!.split('.')[0]!;
+    await env2.STATE!.put(`q:b:${id2}:${Math.floor(Date.now() / 60_000)}`, '6', { expirationTtl: 120 });
+    const burst = await handleGenerate(postGenerate(validBody(), { cookie: c2 }), env2, { providers: [ok()] });
+    expect(burst.status).toBe(429);
+    const bb = await bodyJson<ApiError>(burst);
+    expect(bb.error.code).toBe('RATE_LIMITED');
+    expect(bb.error.reason).toBe('BURST');
+  });
+  it('failed Turnstile check -> 403 CHALLENGE_REQUIRED (not INVALID_REQUEST)', async () => {
+    const { vi } = await import('vitest');
+    vi.stubGlobal('fetch', async () => ({ json: async () => ({ success: false }) }));
+    try {
+      const env = { ...makeEnv(), TURNSTILE_SECRET: 'ts-secret' };
+      const res = await handleGenerate(postGenerate(validBody(), { 'x-turnstile-token': 'bad' }), env, { providers: [ok()] });
+      expect(res.status).toBe(403);
+      expect((await bodyJson<ApiError>(res)).error.code).toBe('CHALLENGE_REQUIRED');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+  it('a known catalog id wins over the name; matchedIngredients are taxonomy ids', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const res = await handleGenerate(
+      postGenerate(validBody({ ingredients: [{ name: 'اسم غلط تماما', id: 'garlic' }, { name: 'رز' }] })),
+      env,
+      { providers: [p] },
+    );
+    expect(res.status).toBe(200);
+    const body = await bodyJson<GenerateResponse>(res);
+    // garlic resolved by id (a main), so generation succeeded with one "wrong" name
+    for (const r of body.recipes) {
+      for (const m of r.matchedIngredients) expect(m).toMatch(/^([a-z_]+|custom:.+)$/);
+    }
+  });
+});

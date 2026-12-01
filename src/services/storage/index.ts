@@ -46,6 +46,8 @@ export const usualStore = createStore({
 
 // --- Generation session, recipe cache, favorites, checklist, cooking progress (Phase 4) ---
 
+import { savedRecipeSchema, type SavedRecipe } from '@/contract/storage';
+
 const storedRecipeSchema = aiRecipeSchema.extend({
   id: z.string().min(1),
   matchStatus: z.enum(['fully_matched', 'needs_small_addition']),
@@ -86,12 +88,19 @@ export function cacheRecipes(recipes: StoredRecipe[]): void {
 export const cachedRecipe = (id: string): StoredRecipe | undefined =>
   recipeCacheStore.load()[id] ?? favoritesStore.load()[id] ?? historyStore.load().find((e) => e.recipe.id === id)?.recipe;
 
-/** Favorites keep the full recipe so they work offline. */
-export const favoritesStore = createStore<RecipeRecord>({
+/** Favorites keep the full recipe so they work offline (contract v1.1 SavedRecipe). */
+export const favoritesStore = createStore<Record<string, SavedRecipe>>({
   key: 'loqma.favorites',
-  version: 1,
-  schema: recipeRecord,
+  version: 2,
+  schema: z.record(z.string(), savedRecipeSchema),
   defaults: () => ({}),
+  migrations: {
+    // v1 -> v2: add savedAt (0 = saved before v1.1, exact time unknown)
+    1: (old: unknown) =>
+      Object.fromEntries(
+        Object.entries((old ?? {}) as Record<string, StoredRecipe>).map(([k, r]) => [k, { ...r, savedAt: 0 }]),
+      ),
+  },
 });
 export const isFavorite = (id: string): boolean => id in favoritesStore.load();
 export function toggleFavorite(recipe: StoredRecipe): boolean {
@@ -101,7 +110,7 @@ export function toggleFavorite(recipe: StoredRecipe): boolean {
     favoritesStore.save(all);
     return false;
   }
-  all[recipe.id] = recipe;
+  all[recipe.id] = { ...recipe, savedAt: Date.now() };
   favoritesStore.save(all);
   return true;
 }
@@ -157,19 +166,24 @@ export function togglePantry(id: string): string[] {
 
 /** Opened recipes, newest first, capped at 50 with oldest evicted. Full recipe stored so it opens offline. */
 export interface HistoryEntry {
-  recipe: StoredRecipe;
+  recipe: SavedRecipe;
   at: number;
 }
 export const HISTORY_CAP = 50;
 export const historyStore = createStore<HistoryEntry[]>({
   key: 'loqma.history',
-  version: 1,
-  schema: z.array(z.strictObject({ recipe: storedRecipeSchema, at: z.number() })).max(HISTORY_CAP),
+  version: 2,
+  schema: z.array(z.strictObject({ recipe: savedRecipeSchema, at: z.number() })).max(HISTORY_CAP),
   defaults: () => [],
+  migrations: {
+    // v1 -> v2: recipe gains savedAt (= the time it entered the history)
+    1: (old: unknown) =>
+      ((old ?? []) as { recipe: StoredRecipe; at: number }[]).map((e) => ({ ...e, recipe: { ...e.recipe, savedAt: e.at } })),
+  },
 });
 export function recordHistory(recipe: StoredRecipe, at = Date.now()): void {
   const rest = historyStore.load().filter((e) => e.recipe.id !== recipe.id);
-  historyStore.save([{ recipe, at }, ...rest].slice(0, HISTORY_CAP));
+  historyStore.save([{ recipe: { ...recipe, savedAt: at }, at }, ...rest].slice(0, HISTORY_CAP));
 }
 export const removeHistory = (id: string): void => {
   historyStore.save(historyStore.load().filter((e) => e.recipe.id !== id));

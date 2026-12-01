@@ -2,6 +2,7 @@
 // and the UI never learns whether output came from it (the UI must not present mock output as real).
 // Scenarios (env.MOCK_SCENARIO): valid (default) | forbidden-main | duplicate | malformed | timeout | empty
 import { normalizeText } from '../../src/lib/ingredients/normalize';
+import { customId, matchCatalog } from '../../src/lib/ingredients/taxonomy';
 import type { AiRecipe, GenerateRequest } from '../../src/lib/recipe-engine/schema';
 import { ProviderError } from './errors';
 import type { AiInput, AiProvider } from './types';
@@ -73,7 +74,7 @@ export function mockValidRecipes(request: GenerateRequest, count: number): AiRec
       ],
       tips: [],
       optionalAdditions: [],
-      matchedIngredients: mains,
+      matchedIngredients: mains.map((n) => matchCatalog(n)?.id ?? customId(n)), // contract v1.1: ids (the engine recomputes this anyway)
     });
   }
   return out;

@@ -119,6 +119,7 @@ test('privacy page is linked from settings and states the facts', async ({ page 
   await page.getByTestId('privacy-link').click();
   await expect(page).toHaveURL(/\/privacy/);
   await expect(page.getByRole('heading', { name: 'الخصوصية' })).toBeVisible();
-  await expect(page.locator('main')).toContainText('Google Gemini');
   await expect(page.locator('main')).toContainText('مفيش حسابات');
+  await expect(page.locator('main')).toContainText('بصمة مشفّرة');
+  await expect(page.locator('main')).not.toContainText('Gemini'); // provider-agnostic wording
 });

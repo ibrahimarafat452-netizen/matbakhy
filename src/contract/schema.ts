@@ -4,7 +4,10 @@ import { z } from 'zod';
 export const UNITS = ['g', 'kg', 'ml', 'l', 'cup', 'tbsp', 'tsp', 'piece', 'clove', 'pinch', 'can', 'bunch', 'handful', 'none'] as const;
 export const DISH_TYPES = ['stew', 'grill', 'stuffed', 'pastry', 'soup', 'generic', 'fried', 'dip', 'sandwich', 'salad', 'eggs', 'dessert', 'pasta', 'legumes', 'rice', 'fish'] as const;
 export const MEAL_TYPES = ['breakfast', 'lunch', 'dinner', 'snack', 'any'] as const;
-export const ERROR_CODES = ['INVALID_REQUEST', 'RATE_LIMITED', 'AI_TIMEOUT', 'AI_UNAVAILABLE', 'NO_VALID_RECIPES'] as const;
+export const ERROR_CODES = ['INVALID_REQUEST', 'RATE_LIMITED', 'CHALLENGE_REQUIRED', 'AI_TIMEOUT', 'AI_UNAVAILABLE', 'NO_VALID_RECIPES'] as const;
+/** Why a request was rate-limited. DEVICE_DAILY: this phone hit its daily cap. IP_DAILY: the shared network hit its cap. GLOBAL_DAILY: the service-wide daily cap. BURST: too many requests in one minute. */
+export const RATE_LIMIT_REASONS = ['DEVICE_DAILY', 'IP_DAILY', 'GLOBAL_DAILY', 'BURST'] as const;
+export type RateLimitReason = (typeof RATE_LIMIT_REASONS)[number];
 
 export const unitSchema = z.enum(UNITS);
 export const dishTypeSchema = z.enum(DISH_TYPES);
@@ -62,6 +65,8 @@ export type Recipe = Omit<AiRecipe, 'id'> & { id: string; matchStatus: MatchStat
 
 export const requestIngredientSchema = z.strictObject({
   name: txt(40),
+  /** catalog id (taxonomy). When present and known, it wins over `name`; `name` stays for display/custom */
+  id: txt(60).optional(),
   /** only honoured for custom (non-catalog) names; catalog names always use the taxonomy role */
   role: z.enum(['main', 'secondary']).optional(),
 });
@@ -79,7 +84,7 @@ export type GenerateRequest = z.infer<typeof generateRequestSchema>;
 export interface GenerateResponse { recipes: Recipe[]; metadata: { model: string; attempts: number; requestId: string }; quota: QuotaInfo }
 export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number }
 export type ErrorCode = (typeof ERROR_CODES)[number];
-export interface ApiError { error: { code: ErrorCode; message: string; hint?: string; requestId: string }; quota?: QuotaInfo }
+export interface ApiError { error: { code: ErrorCode; message: string; hint?: string; requestId: string; reason?: RateLimitReason }; quota?: QuotaInfo }
 
 /** JSON Schema sent to providers that support structured output (derived from the same Zod schema). */
 export const aiJsonSchema = () => z.toJSONSchema(z.strictObject({ recipes: z.array(aiRecipeSchema).max(6), reason: txt(200).optional() }), { target: 'draft-7' });

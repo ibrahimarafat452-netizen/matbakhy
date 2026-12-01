@@ -206,7 +206,7 @@ describe('batch rules: duplicates, match status, ids', () => {
     expect(r.rejected).toEqual([]);
     expect(r.valid.map((x) => x.id)).toEqual(['id1', 'id2', 'id3']);
     expect(r.valid.every((x) => x.matchStatus === 'fully_matched')).toBe(true);
-    expect(r.valid[0]!.matchedIngredients).toEqual(['فراخ', 'رز', 'بصل']);
+    expect(r.valid[0]!.matchedIngredients).toEqual(['chicken', 'rice', 'onion']); // contract v1.1: taxonomy ids
   });
   it('10 needs_small_addition when optional additions exist (the AI does not decide)', () => {
     const lemon = recipe({

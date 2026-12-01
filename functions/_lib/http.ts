@@ -1,7 +1,7 @@
 // Response helpers: security headers, CORS restricted to the app origin, typed error bodies.
 // All user-facing error text comes from the single strings module (Egyptian Arabic).
 import { t } from '../../src/lib/strings';
-import type { ApiError, ErrorCode, QuotaInfo } from './engine';
+import type { ApiError, ErrorCode, QuotaInfo, RateLimitReason } from './engine';
 import type { Env } from './types';
 
 export function securityHeaders(): Record<string, string> {
@@ -35,9 +35,9 @@ export function apiError(
   code: ErrorCode,
   requestId: string,
   status: number,
-  extra: { hint?: string; quota?: QuotaInfo; headers?: Record<string, string> } = {},
+  extra: { hint?: string; quota?: QuotaInfo; reason?: RateLimitReason; headers?: Record<string, string> } = {},
 ): Response {
-  const body: ApiError = { error: { code, message: t.api.errors[code], requestId, ...(extra.hint ? { hint: extra.hint } : {}) }, ...(extra.quota ? { quota: extra.quota } : {}) };
+  const body: ApiError = { error: { code, message: t.api.errors[code], requestId, ...(extra.hint ? { hint: extra.hint } : {}), ...(extra.reason ? { reason: extra.reason } : {}) }, ...(extra.quota ? { quota: extra.quota } : {}) };
   return json(body, status, extra.headers);
 }
 

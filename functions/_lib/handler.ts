@@ -9,6 +9,7 @@ import { ensureDevice, deviceCookie, signDevice, ipHash, reserve } from './quota
 import { sanitizeRequest } from './sanitize';
 import { ProviderHealth } from './state';
 import { t } from '../../src/lib/strings';
+import { getById } from '../../src/lib/ingredients/taxonomy';
 import type { AiProvider, Env } from './types';
 
 const MAX_BODY = 16 * 1024;
@@ -63,16 +64,22 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
   const parsed = generateRequestSchema.safeParse(raw);
   if (!parsed.success) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
   const clean = sanitizeRequest(parsed.data);
+  // Contract v1.1: a known catalog id wins over the name, so providers and the validator see the canonical name.
+  clean.ingredients = clean.ingredients.map((i) => {
+    const hit = i.id ? getById(i.id) : undefined;
+    return hit ? { ...i, name: hit.nameAr } : i;
+  });
   const ctx: Context = buildContext(clean);
   if (ctx.selected.length === 0) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
 
-  if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, request))) return fail('INVALID_REQUEST', 403, { hint: t.api.turnstileHint });
+  if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, request))) return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
 
   const ip = await ipHash(request, env);
   const r = await reserve(env.STATE, device.id, ip, env, now());
   if (!r.ok) {
     return fail('RATE_LIMITED', 429, {
       quota: r.quota,
+      reason: r.reason === 'device' ? 'DEVICE_DAILY' : r.reason === 'ip' ? 'IP_DAILY' : r.reason === 'burst' ? 'BURST' : 'GLOBAL_DAILY',
       hint: r.reason === 'burst' ? t.api.burstHint : r.reason === 'global' ? t.api.globalHint : t.api.quotaHint,
     });
   }

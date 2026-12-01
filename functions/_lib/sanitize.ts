@@ -9,10 +9,10 @@ export function sanitizeName(input: unknown, max = 40): string {
 }
 
 /** Sanitise every free-text field of a parsed request in place-safe fashion (returns a new object). */
-export function sanitizeRequest<T extends { ingredients: { name: string }[]; pantryIngredients: string[]; excludedRecipeNames: string[] }>(req: T): T {
+export function sanitizeRequest<T extends { ingredients: { name: string; id?: string }[]; pantryIngredients: string[]; excludedRecipeNames: string[] }>(req: T): T {
   return {
     ...req,
-    ingredients: req.ingredients.map((i) => ({ ...i, name: sanitizeName(i.name) })),
+    ingredients: req.ingredients.map((i) => ({ ...i, name: sanitizeName(i.name), ...(i.id !== undefined ? { id: sanitizeName(i.id, 60) } : {}) })),
     pantryIngredients: req.pantryIngredients.map((p) => sanitizeName(p)),
     excludedRecipeNames: req.excludedRecipeNames.map((n) => sanitizeName(n, 80)),
   };

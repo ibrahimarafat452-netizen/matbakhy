@@ -23,7 +23,8 @@ export function buildContext(req: GenerateRequest): Context {
   const selected: Selected[] = [];
   const seen = new Set<string>();
   for (const i of req.ingredients) {
-    const r = resolveInput(i.name);
+    const byId = i.id ? getById(i.id) : undefined; // contract v1.1: a known catalog id wins over the name
+    const r = byId ? { kind: 'catalog' as const, ingredient: byId } : resolveInput(i.name);
     if (r.kind === 'invalid') continue;
     const s: Selected = r.kind === 'catalog' ? { key: r.ingredient.id, role: r.ingredient.role, nameAr: r.ingredient.nameAr } : { key: r.id, role: i.role ?? 'main', nameAr: r.nameAr };
     if (!seen.has(s.key)) { seen.add(s.key); selected.push(s); }
@@ -111,7 +112,7 @@ export function validateRecipes(raws: unknown[], ctx: Context, newId: () => stri
     if (reasons.length || !v.recipe) { rejected.push({ index, name, reasons }); return; }
     kept.push(v.recipe);
     const matchStatus: MatchStatus = v.recipe.optionalAdditions.length === 0 ? 'fully_matched' : 'needs_small_addition';
-    const matched = ctx.selected.filter((s) => v.usedSelected.includes(s.key)).map((s) => s.nameAr);
+    const matched = ctx.selected.filter((s) => v.usedSelected.includes(s.key)).map((s) => s.key); // contract v1.1: ids, not names
     valid.push({ ...v.recipe, id: newId(), matchedIngredients: matched, matchStatus });
   });
   return { valid, rejected };

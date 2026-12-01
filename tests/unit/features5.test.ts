@@ -84,7 +84,7 @@ describe('clearAllData', () => {
   it('wipes every store', () => {
     clearAllData();
     recordHistory(stored('x'));
-    favoritesStore.save({ x: stored('x') });
+    favoritesStore.save({ x: { ...stored('x'), savedAt: 1 } });
     togglePantry('salt');
     clearAllData();
     expect(historyStore.load()).toHaveLength(0);
