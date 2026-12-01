@@ -34,7 +34,7 @@ export default function Cooking() {
   });
   if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} /></div>;
   const step = recipe.steps[i];
-  if (!step) return null;
+  if (!step && !done) return null; // done: last step passed, step is undefined but the finish screen must still render
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-olive text-cream">
       <div className="pointer-events-none absolute inset-y-0 start-0 w-12 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }} aria-hidden><TilePattern id="cook-tile" opacity={0.06} size={64} /></div>
@@ -63,9 +63,9 @@ export default function Cooking() {
           ) : (
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
               custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex flex-1 touch-pan-y flex-col justify-center py-8">
-              <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step.order}</span>
-              <p className="relative text-[30px] font-medium leading-[1.55]">{step.instruction}</p>
-              {step.timerSeconds ? <StepTimerBlock key={i} seconds={step.timerSeconds} /> : null}
+              <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
+              <p className="relative text-[30px] font-medium leading-[1.55]">{step?.instruction}</p>
+              {step?.timerSeconds ? <StepTimerBlock key={i} seconds={step.timerSeconds} /> : null}
             </motion.div>
           )}
         </AnimatePresence>

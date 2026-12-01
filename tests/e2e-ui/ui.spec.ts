@@ -94,7 +94,7 @@ test('CHALLENGE_REQUIRED shows a retryable error, retry succeeds once the challe
   let blocked = true;
   await p.route('**/api/recipes/generate', (r) => (blocked ? r.fulfill(apiError(403, 'CHALLENGE_REQUIRED')) : r.continue()));
   await home(p); await suggest(p);
-  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible();
+  await expect(p.getByText('التحقق مكمّلش').first()).toBeVisible(); // dedicated challenge copy, not the generic error
   blocked = false;
   await p.getByRole('button', { name: 'جرّب تاني' }).click();
   await expect(cards(p)).toHaveCount(3);
@@ -217,4 +217,20 @@ test('credits page renders the list, and fails loudly when credits.json is broke
   await p.getByRole('link', { name: 'الحقوق' }).click();
   await expect(p.getByRole('alert')).toBeVisible();
   await expect(p.getByText('قايمة الحقوق مش متاحة دلوقتي')).toBeVisible();
+});
+
+test('cooking mode: after the last step the finish screen shows (not a blank page)', async ({ page: p }) => {
+  await home(p);
+  await suggest(p);
+  await expect(cards(p)).toHaveCount(3);
+  await cards(p).first().getByRole('link').first().click();
+  await p.getByRole('button', { name: 'ابدأ الطبخ' }).click();
+  const next = p.getByRole('button', { name: 'التالي' });
+  const m = (await p.getByText(/خطوة \d+ من \d+/).first().innerText()).match(/من (\d+)/);
+  const total = Number(m![1]);
+  for (let n = 1; n <= total; n++) {
+    await expect(p.getByText(`خطوة ${n} من ${total}`)).toBeVisible();
+    await next.click();
+  }
+  await expect(p.getByRole('heading', { name: 'بالهنا والشفا' })).toBeVisible();
 });
