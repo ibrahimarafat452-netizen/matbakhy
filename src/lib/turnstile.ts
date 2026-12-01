@@ -9,7 +9,7 @@ const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render
 const CHALLENGE_TIMEOUT_MS = 30_000;
 
 interface TurnstileApi {
-  render(el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; 'error-callback': () => void; 'expired-callback': () => void }): string;
+  render(el: HTMLElement, opts: { sitekey: string; execution?: 'render' | 'execute'; callback: (t: string) => void; 'error-callback': () => void; 'expired-callback': () => void }): string | undefined;
   execute(el: HTMLElement | string): void;
   reset(el: HTMLElement | string): void;
   remove?(el: HTMLElement | string): void;
@@ -42,20 +42,26 @@ function loadScript(): Promise<void> {
 }
 
 let widgetEl: HTMLElement | null = null;
-let widgetId: string | null = null;
+// The compat build of api.js can return undefined from render(); reset/execute/remove
+// also accept the container element, so keep that as the fallback target.
+let widgetTarget: string | HTMLElement | null = null;
 // The widget's callbacks are registered once at render; they dispatch to the in-flight mint.
 let pending: { resolve: (t: string) => void; reject: (e: Error) => void } | null = null;
 
-function ensureWidget(api: TurnstileApi): string {
+function ensureWidget(api: TurnstileApi): string | HTMLElement {
   if (!widgetEl) {
     widgetEl = document.createElement('div');
     widgetEl.style.cssText = 'position:fixed;bottom:0;inset-inline-end:0;z-index:60';
     widgetEl.setAttribute('aria-hidden', 'true');
     document.body.appendChild(widgetEl);
   }
-  if (widgetId === null) {
-    widgetId = api.render(widgetEl, {
+  if (widgetTarget === null) {
+    // execution:'execute' is load-bearing: with the default ('render') the challenge
+    // auto-starts on render, and the reset we issue to re-arm for this mint aborts it
+    // before it can settle — the callback never fires and the mint times out.
+    const id = api.render(widgetEl, {
       sitekey: SITE_KEY!,
+      execution: 'execute',
       callback: (t) => {
         const p = pending;
         pending = null;
@@ -72,8 +78,9 @@ function ensureWidget(api: TurnstileApi): string {
         p?.reject(new Error('turnstile token expired'));
       },
     });
+    widgetTarget = id ?? widgetEl;
   }
-  return widgetId;
+  return widgetTarget;
 }
 
 function mintOnce(): Promise<string | null> {
@@ -98,9 +105,9 @@ function mintOnce(): Promise<string | null> {
         },
       };
       try {
-        const id = ensureWidget(api);
-        api.reset(id); // re-arm the (possibly solved/expired) widget, then challenge again
-        api.execute(id);
+        const target = ensureWidget(api);
+        api.reset(target); // re-arm the (possibly solved/expired) widget, then challenge again
+        api.execute(target);
       } catch (e) {
         clearTimeout(timer);
         pending = null;
@@ -124,12 +131,12 @@ export function getTurnstileToken(): Promise<string | null> {
 
 /** Drop the widget so the next token request starts a fresh challenge. */
 export function resetTurnstile(): void {
-  if (widgetId !== null && window.turnstile) {
+  if (widgetTarget !== null && window.turnstile) {
     try {
-      window.turnstile.remove?.(widgetId);
+      window.turnstile.remove?.(widgetTarget);
     } catch {
       /* already gone */
     }
   }
-  widgetId = null;
+  widgetTarget = null;
 }
