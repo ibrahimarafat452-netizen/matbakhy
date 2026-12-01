@@ -70,3 +70,31 @@ jobs:
       - name: Deploy preview
         if: "!(github.event_name == 'push' && github.ref == 'refs/heads/main')"
         run: npx --yes wrangler@4 pages deploy dist --project-name=matbakhy --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
+      - name: Verify the deployment actually serves the API
+        run: |
+          set -e
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            BASE="https://matbakhy.pages.dev"
+          else
+            BRANCH=$(echo "${{ github.head_ref || github.ref_name }}" | tr '/' '-')
+            BASE="https://${BRANCH}.matbakhy.pages.dev"
+          fi
+          # Propagation can take a moment; retry before declaring failure.
+          for i in $(seq 1 18); do
+            CT=$(curl -s -o /tmp/health.json -w '%{content_type}' "$BASE/api/health" || true)
+            if echo "$CT" | grep -q 'application/json' && jq -e '.ok == true' /tmp/health.json >/dev/null 2>&1; then
+              break
+            fi
+            if [ "$i" = "18" ]; then
+              echo "::error::$BASE/api/health did not return JSON {ok:true} (got content-type '$CT') — functions/ likely missing from the deploy"
+              exit 1
+            fi
+            sleep 10
+          done
+          # The generate function must answer with a typed error (400/403), never 405 (static fallback).
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/api/recipes/generate" -H 'content-type: application/json' --data '{}')
+          if [ "$CODE" = "405" ]; then
+            echo "::error::POST $BASE/api/recipes/generate returned 405 — the function is not deployed"
+            exit 1
+          fi
+          echo "API live at $BASE (health JSON ok, generate answered $CODE)"
