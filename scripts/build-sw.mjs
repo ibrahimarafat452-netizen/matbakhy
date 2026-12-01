@@ -16,7 +16,8 @@ const files = walk(DIST).filter(
     !f.endsWith('sw.js') &&
     !f.endsWith('_headers') &&
     !f.endsWith('_routes.json') &&
-    !f.endsWith('.gitkeep'),
+    !f.endsWith('.gitkeep') &&
+    !f.startsWith('/img/'), // dish/ingredient photos: runtime-cached on first view, not precached (keeps install small)
 );
 const version = createHash('sha256')
   .update(files.map((f) => f + readFileSync(join(DIST, f)).length).join('|'))
@@ -64,7 +65,7 @@ self.addEventListener('fetch', (e) => {
       (hit) =>
         hit ||
         fetch(e.request).then((res) => {
-          if (res.ok && /\\.(js|css|png|svg|woff2?|webmanifest)$/.test(url.pathname)) {
+          if (res.ok && /\\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifest)$/.test(url.pathname)) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(e.request, copy));
           }

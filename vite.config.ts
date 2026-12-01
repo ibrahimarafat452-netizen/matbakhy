@@ -73,7 +73,10 @@ function apiDevPlugin(): Plugin {
 // Page title and PWA manifest name come from src/app/config.ts (single source of the app name).
 const fromConfig = () => ({
   name: 'app-name-from-config',
-  transformIndexHtml: (html: string) => html.replace('%APP_NAME%', appConfig.name),
+  transformIndexHtml: {
+    order: 'pre' as const,
+    handler: (html: string) => html.replace(/%APP_NAME%/g, appConfig.name),
+  },
   generateBundle(this: { emitFile: (f: { type: 'asset'; fileName: string; source: string }) => void }) {
     this.emitFile({
       type: 'asset',
