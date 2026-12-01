@@ -14,11 +14,11 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'VITE_NEW_UI=true npx vite build --outDir dist-ui-prod && npx vite preview --outDir dist-ui-prod --port 4174 --strictPort --host 127.0.0.1 --bypass-lock',
+      command: 'npx vite build --outDir dist-ui-prod && npx vite preview --outDir dist-ui-prod --port 4174 --strictPort --host 127.0.0.1 --bypass-lock',
       url: 'http://127.0.0.1:4174', reuseExistingServer: !!process.env.REUSE, timeout: 120_000,
     },
     {
-      command: 'VITE_NEW_UI=true npx vite build --mode demo --outDir dist-ui-demo && npx vite preview --outDir dist-ui-demo --port 4175 --strictPort --host 127.0.0.1 --bypass-lock',
+      command: 'npx vite build --mode demo --outDir dist-ui-demo && npx vite preview --outDir dist-ui-demo --port 4175 --strictPort --host 127.0.0.1 --bypass-lock',
       url: 'http://127.0.0.1:4175', reuseExistingServer: !!process.env.REUSE, timeout: 120_000,
     },
   ],

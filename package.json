@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test -c playwright.ui.config.ts",
     "check:contrast": "node scripts/contrast.mjs",
     "smoke:ai": "node scripts/smoke-ai.mjs",
     "smoke:prod": "node scripts/smoke-prod.mjs"

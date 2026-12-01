@@ -34,8 +34,8 @@ Errors: JSON `{ error: { code, message, hint?, requestId, reason? }, quota? }`.
 `.hint`, `.quota`. Codes: `INVALID_REQUEST`, `RATE_LIMITED`, `CHALLENGE_REQUIRED`,
 `AI_TIMEOUT`, `AI_UNAVAILABLE`, `NO_VALID_RECIPES`. `RATE_LIMITED` (429) carries
 `error.reason`: `DEVICE_DAILY` | `IP_DAILY` | `GLOBAL_DAILY` | `BURST`.
-What the UI must render distinctly (Arabic strings in the old UI's
-`src/lib/strings.ts` if wording reference is needed):
+What the UI must render distinctly (server-side Arabic strings live in
+`src/lib/strings.ts`, shared with the API handlers):
 
 - `RATE_LIMITED` + `reason: DEVICE_DAILY` (this phone hit the 5/day cap) vs `reason: GLOBAL_DAILY` (service-wide cap) — different texts; the plan's "DEVICE_DAILY/GLOBAL_DAILY codes" means this pair.
 - `CHALLENGE_REQUIRED` (403) — handled inside the client (widget reset + one retry with a fresh token); it only reaches you if the retry also fails.
@@ -90,8 +90,8 @@ function handlers with `APP_ENV=test`:
 - Demo badge stays behind `VITE_DEMO_MODE` (`src/ui/mock/flag.ts` reads it);
   `.env.production` sets it false. Both states must build and be tested.
 - **App name confirmed by Ibrahim: مطبخي (Matbakhy).** `src/app/config.ts` is updated
-  and is the single source for the old UI + manifest + title. The new UI's own
-  strings/wordmark still say لُقمة — update them in your pass.
+  and is the single source for the manifest + title; the UI reads it via
+  `src/ui/strings/ar.ts` (APP_NAME).
 - **No privacy page** (owner decision): already removed in p8-3f74d895. Do not add
   any privacy notice or claims about data handling anywhere in the UI.
 - Photo credits: small "الحقوق" link at the bottom of Home (already in p8-3f74d895,
