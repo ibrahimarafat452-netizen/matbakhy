@@ -1,4 +1,4 @@
-import { ChevronLeft, Download, Image, Info, ShieldCheck, Trash2, X, Plus } from 'lucide-react';
+import { ChevronLeft, Download, Info, Trash2, X, Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TopBar } from '../components/layout/TopBar';
@@ -41,8 +41,6 @@ export default function Settings() {
           <div className="flex flex-wrap gap-2">{CATALOG.map((c) => <ToggleChip key={c.id} selected={s.usual.includes(c.id)} onClick={() => s.toggleUsual(c.id)}>{c.nameAr}</ToggleChip>)}</div>
         </section>
         <section className="overflow-hidden rounded-card border border-line bg-surface" aria-label="المزيد">
-          <Row icon={ShieldCheck} label={S.settings.privacy} to="/settings/privacy" />
-          <Row icon={Image} label={S.settings.credits} to="/settings/credits" />
           <Row icon={Download} label={S.settings.install} onClick={() => setInstall((x) => !x)} />
           {install && <p className="border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft">{S.settings.installText}</p>}
           <Row icon={Info} label={S.settings.about} onClick={() => setAbout((x) => !x)} />

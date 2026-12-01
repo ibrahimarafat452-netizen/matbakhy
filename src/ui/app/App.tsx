@@ -16,7 +16,6 @@ const Cooking = lazy(() => import('../pages/Cooking'));
 const Favorites = lazy(() => import('../pages/Favorites'));
 const History = lazy(() => import('../pages/History'));
 const Settings = lazy(() => import('../pages/Settings'));
-const Privacy = lazy(() => import('../pages/Privacy'));
 const Credits = lazy(() => import('../pages/Credits'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
@@ -52,8 +51,7 @@ export function App() {
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/history" element={<History />} />
                 <Route path="/settings" element={<Settings />} />
-                <Route path="/settings/privacy" element={<Privacy />} />
-                <Route path="/settings/credits" element={<Credits />} />
+                <Route path="/credits" element={<Credits />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Page>

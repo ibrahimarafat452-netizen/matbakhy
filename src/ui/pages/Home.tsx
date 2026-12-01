@@ -3,7 +3,7 @@
 // arrays, seeded mocks). Re-baseline and remove when the UI becomes the sole app.
 import { ArrowLeft, Check, Leaf, Minus, Plus, Smile, Timer } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { MealType } from '../contract';
 import { GearButton, Wordmark } from '../components/layout/TopBar';
 import { Button, IconButton } from '../components/ui/Button';
@@ -82,9 +82,9 @@ export default function Home() {
           <motion.button type="button" onClick={() => nav('/ingredients')} whileTap={{ scale: 0.98 }} className="flex min-h-[104px] w-full items-center gap-4 rounded-card border border-line bg-surface p-4 text-start">
             {n === 0 ? (
               <>
-                <div className="flex shrink-0" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className="-ms-4 h-14 w-14 rounded-full border-2 border-dashed border-line bg-cream-200 first:ms-0" />)}</div>
-                <p className="flex-1 text-base text-ink-soft">{S.home.haveEmpty}</p>
-                <span className="inline-flex h-12 items-center rounded-full bg-olive px-5 text-base font-bold text-cream">{S.home.addIngredients}</span>
+                <div className="hidden" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className="-ms-4 h-14 w-14 rounded-full border-2 border-dashed border-line bg-cream-200 first:ms-0" />)}</div>
+                <p className="min-w-0 flex-1 text-base text-ink-soft">{S.home.haveEmpty}</p>
+                <span className="inline-flex h-12 shrink-0 items-center whitespace-nowrap rounded-full bg-olive px-4 text-base font-bold text-cream">{S.home.addIngredients}</span>
               </>
             ) : (
               <>
@@ -121,6 +121,8 @@ export default function Home() {
           </div>
         </section>
       </div>
+
+      <div className="flex justify-center pt-4"><Link to="/credits" className="touch inline-flex min-h-12 items-center px-4 text-sm text-ink-soft underline">{S.settings.rights}</Link></div>
 
       <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto h-[220px] max-w-[430px] bg-gradient-to-t from-cream via-cream to-transparent" />
       <div className="fixed inset-x-0 bottom-[92px] z-40 mx-auto max-w-[430px] bg-cream px-4 pt-3 pb-1">
