@@ -8,6 +8,8 @@
 // "matchedIngredients") fails the whole recipe. Strip keys the schema does not declare
 // at each strict level; this drops annotations, never content the validator checks.
 import { aiRecipeSchema, recipeIngredientSchema, recipeStepSchema } from './schema';
+import { matchCatalog } from '../ingredients/taxonomy';
+import { normalizeText } from '../ingredients/normalize';
 import { DISH_TYPES, MEAL_TYPES, UNITS } from '../../contract/schema';
 
 const shapeKeys = (s: { shape: Record<string, unknown> }): Set<string> => new Set(Object.keys(s.shape));
@@ -95,7 +97,7 @@ const pickEnum = <T extends string>(v: unknown, values: readonly T[], syn: [RegE
   return syn.find(([re]) => re.test(v))?.[1];
 };
 
-export function normalizeAiOutput(raw: unknown, hints: { mealType?: string } = {}): unknown {
+export function normalizeAiOutput(raw: unknown, hints: { mealType?: string; selectedNames?: string[]; pantryNames?: string[] } = {}): unknown {
   let cur = raw;
   for (let i = 0; i < 2 && typeof cur === 'string'; i++) {
     const parsed = tryParse(cur);
@@ -141,6 +143,22 @@ export function normalizeAiOutput(raw: unknown, hints: { mealType?: string } = {
     }
     // Required collection fields the model sometimes omits entirely; [] is their neutral value
     // (real groq failure: optionalAdditions/matchedIngredients missing on the feedback retry).
+    // The model adds a catalog SECONDARY ingredient (lemon, parsley) it was not given but forgets the optional flags.
+    // Flag it for the model (type optional, optional true, listed in optionalAdditions, same name). The validator still
+    // decides: a non-secondary extra stays FORBIDDEN_MAIN, and a user-selected or pantry item is never touched.
+    if (Array.isArray(rec.ingredients) && hints.selectedNames) {
+      const given = new Set([...(hints.selectedNames ?? []), ...(hints.pantryNames ?? [])].map((n) => matchCatalog(n)?.id ?? `t:${normalizeText(n)}`));
+      const added: string[] = Array.isArray(rec.optionalAdditions) ? [...(rec.optionalAdditions as string[])] : typeof rec.optionalAdditions === 'string' ? [] : [];
+      for (const ing of rec.ingredients as Record<string, unknown>[]) {
+        if (!ing || typeof ing.name !== 'string') continue;
+        const hit = matchCatalog(ing.name);
+        if (!hit || hit.role !== 'secondary' || given.has(hit.id)) continue;
+        ing.ingredientType = 'optional';
+        ing.optional = true;
+        if (!added.some((n) => normalizeText(n) === normalizeText(ing.name as string))) added.push(ing.name);
+      }
+      if (typeof rec.optionalAdditions !== 'string') rec.optionalAdditions = added.slice(0, 6);
+    }
     for (const k of ['tips', 'optionalAdditions', 'matchedIngredients']) {
       // a single string where a list is expected (real Workers AI failure for tips): same words, as a list
       if (typeof rec[k] === 'string') rec[k] = (rec[k] as string).split(/\n+|[،؛;]\s*/).map((x) => x.trim()).filter(Boolean);

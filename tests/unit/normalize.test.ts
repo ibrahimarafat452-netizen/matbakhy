@@ -108,3 +108,20 @@ it('a string where a list is expected becomes a list of the same words', () => {
   expect(r.tips).toEqual(['نصيحة واحدة']);
   expect(r.optionalAdditions).toEqual(['خل', 'ليمون']);
 });
+
+describe('auto-flag of a recognised optional addition', () => {
+  const ing = (name: string, o: Record<string, unknown> = {}) => ({ name, quantity: 1, unit: 'piece', ingredientType: 'selected', optional: false, ...o });
+  const run = (ingredients: unknown[], hints: Record<string, unknown>) => (normalizeAiOutput({ recipes: [{ name: 'x', steps: [], ingredients, optionalAdditions: [] }] }, hints) as { recipes: { ingredients: Record<string, unknown>[]; optionalAdditions: string[] }[] }).recipes[0]!;
+  it('flags lemon the model added without flags, and lists it', () => {
+    const r = run([ing('فراخ'), ing('ليمون', { ingredientType: 'pantry' })], { selectedNames: ['فراخ'], pantryNames: [] });
+    expect(r.ingredients[1]).toMatchObject({ ingredientType: 'optional', optional: true });
+    expect(r.optionalAdditions).toEqual(['ليمون']);
+  });
+  it('never touches a selected ingredient or a non-secondary extra', () => {
+    const r = run([ing('فراخ'), ing('ليمون')], { selectedNames: ['فراخ', 'ليمون'], pantryNames: [] });
+    expect(r.ingredients[1]).toMatchObject({ ingredientType: 'selected', optional: false });
+    expect(r.optionalAdditions).toEqual([]);
+    const r2 = run([ing('فراخ'), ing('لحمة مفرومة')], { selectedNames: ['فراخ'], pantryNames: [] });
+    expect(r2.ingredients[1]).toMatchObject({ ingredientType: 'selected' }); // validator will reject it as before
+  });
+});

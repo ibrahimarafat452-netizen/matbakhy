@@ -82,7 +82,7 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
           { system, user: buildUserPrompt({ request: opts.request, count: opts.count, attempt: attempts, feedback }), schema, request: opts.request, count: opts.count, attempt: attempts },
           { signal },
         );
-        const out = aiOutputSchema.safeParse(normalizeAiOutput(raw, { mealType: opts.request.mealType }));
+        const out = aiOutputSchema.safeParse(normalizeAiOutput(raw, { mealType: opts.request.mealType, selectedNames: opts.request.ingredients.map((i) => i.name), pantryNames: opts.request.pantryIngredients }));
         if (!out.success) throw new ProviderError('BAD_OUTPUT', 'output did not match the envelope schema');
         const { valid, rejected } = validateRecipes(out.data.recipes, opts.ctx);
         if (valid.length > 0) {
