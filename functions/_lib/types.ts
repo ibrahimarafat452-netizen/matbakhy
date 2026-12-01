@@ -14,6 +14,8 @@ export interface Env {
   IP_DAILY_LIMIT?: string;
   BURST_PER_MIN?: string;
   GLOBAL_DAILY_CAP?: string;
+  GLOBAL_EXTRAS_CAP?: string;
+  QUOTA_LEAN?: string;
   PROVIDER_TIMEOUT_MS?: string;
   OVERALL_TIMEOUT_MS?: string;
   TURNSTILE_SECRET?: string;
@@ -26,6 +28,8 @@ export interface Env {
   GEMINI_MODEL?: string;
   GROQ_API_KEY?: string;
   GROQ_MODEL?: string;
+  OPENROUTER_API_KEY?: string;
+  OPENROUTER_MODEL?: string;
   CF_ACCOUNT_ID?: string;
   CF_AI_TOKEN?: string;
   WORKERSAI_MODEL?: string;

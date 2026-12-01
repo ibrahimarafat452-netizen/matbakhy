@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { reserve } from '../../functions/_lib/quota';
+import type { Env, KV } from '../../functions/_lib/types';
+import { memKv } from '../helpers/kv';
+
+const counting = () => { const kv = memKv(); let puts = 0; const w: KV = { get: (k) => kv.get(k), put: (k, v, o) => { puts += 1; return kv.put(k, v, o); }, delete: (k) => kv.delete(k) }; return { kv: w, puts: () => puts }; };
+const now = Date.parse('2026-12-02T10:00:00Z');
+const env = (o: Record<string, string> = {}) => ({ APP_ENV: 'test', QUOTA_PER_DAY: '3', ...o }) as unknown as Env;
+
+describe('lean KV quota mode', () => {
+  it('uses at most 3 KV writes for a first generation and 1 for the next (no reservation key, no burst key)', async () => {
+    const c = counting(); const e = env({ QUOTA_LEAN: '1', GLOBAL_DAILY_CAP: '400' });
+    await reserve(c.kv, 'devA', 'ipA', e, now);
+    expect(c.puts()).toBe(3); // device + ip + global
+    const before = c.puts();
+    await reserve(c.kv, 'devA', 'ipA', e, now);
+    expect(c.puts() - before).toBe(2); // device + global
+  });
+  it('default mode keeps the old behaviour (more writes)', async () => {
+    const c = counting();
+    await reserve(c.kv, 'devB', 'ipB', env(), now);
+    expect(c.puts()).toBe(4); // device, ip, burst, reservation
+  });
+  it('refund is idempotent and restores device + global', async () => {
+    const c = counting(); const e = env({ QUOTA_LEAN: '1', GLOBAL_DAILY_CAP: '400' });
+    const r = await reserve(c.kv, 'devC', 'ipC', e, now);
+    await r.refund(); await r.refund();
+    const r2 = await reserve(c.kv, 'devC', 'ipC', e, now);
+    expect(r2.quota.used).toBe(1);
+  });
+  it('newcomer reserve: past the extras cap only a first generation of the day passes', async () => {
+    const kv = memKv(); const e = env({ QUOTA_LEAN: '1', GLOBAL_DAILY_CAP: '4', GLOBAL_EXTRAS_CAP: '2' });
+    expect((await reserve(kv, 'd1', 'i1', e, now)).ok).toBe(true); // global 1
+    expect((await reserve(kv, 'd1', 'i1', e, now)).ok).toBe(true); // extra, global 2
+    const extra = await reserve(kv, 'd1', 'i1', e, now); // extra at the extras cap
+    expect(extra.ok).toBe(false); expect(extra.reason).toBe('global');
+    expect((await reserve(kv, 'd2', 'i2', e, now)).ok).toBe(true); // newcomer still passes, global 3
+    expect((await reserve(kv, 'd3', 'i3', e, now)).ok).toBe(true); // global 4
+    expect((await reserve(kv, 'd4', 'i4', e, now)).ok).toBe(false); // global cap
+  });
+  it('a failing KV write does not make the counter unlimited (in-memory fallback)', async () => {
+    const base = memKv(); const broken: KV = { get: (k) => base.get(k), put: () => Promise.reject(new Error('limit')), delete: (k) => base.delete(k) };
+    const e = env();
+    for (let n = 0; n < 3; n += 1) expect((await reserve(broken, 'devZ', 'ipZ', e, now)).ok).toBe(true);
+    const r = await reserve(broken, 'devZ', 'ipZ', e, now);
+    expect(r.ok).toBe(false); expect(r.reason).toBe('device');
+  });
+});
+
+import { classifyHttp } from '../../functions/_lib/classify';
+import { buildProviders } from '../../functions/_lib/providers';
+describe('openrouter adapter', () => {
+  it('upstream shared-pool 429 is a short RATE_LIMIT, the free-model daily limit is EXHAUSTED until UTC midnight', () => {
+    const up = classifyHttp('openrouter', 429, undefined, JSON.stringify({ error: { message: 'Provider returned error', code: 429, metadata: { raw: 'x is temporarily rate-limited upstream', provider_error_code: 'tpm_rate_limit_exceeded' } } }));
+    expect(up.code).toBe('RATE_LIMIT');
+    const day = classifyHttp('openrouter', 429, undefined, JSON.stringify({ error: { message: 'Rate limit exceeded: free-models-per-day', code: 429 } }));
+    expect(day.code).toBe('EXHAUSTED');
+  });
+  it('is in the chain only with a key, after Groq and Workers AI and before Gemini', () => {
+    const e = { APP_ENV: 'production', GROQ_API_KEY: 'g', CF_ACCOUNT_ID: 'a', CF_AI_TOKEN: 't', OPENROUTER_API_KEY: 'o', GEMINI_API_KEY: 'm' } as unknown as Env;
+    expect(buildProviders(e).map((p) => p.name)).toEqual(['groq', 'workersai', 'openrouter', 'gemini']);
+    expect(buildProviders({ APP_ENV: 'production', GROQ_API_KEY: 'g' } as unknown as Env).map((p) => p.name)).toEqual(['groq']);
+  });
+});

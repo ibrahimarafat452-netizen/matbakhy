@@ -11,6 +11,7 @@ const run = process.env.RUN_LIVE_PROBE === '1' ? it : it.skip;
 function loadEnv(): Env {
   const env: Record<string, string> = { APP_ENV: 'production', CF_ACCOUNT_ID: 'd6a3743e50da5ad2035ca05fbd449d4e' };
   for (const line of readFileSync('.dev.vars', 'utf8').split('\n')) { const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m && !line.trim().startsWith('#')) env[m[1]!] = m[2]!; }
+  if (process.env.OPENROUTER_MODEL) env.OPENROUTER_MODEL = process.env.OPENROUTER_MODEL;
   return env as Env;
 }
 const SETS: string[][] = [['فراخ', 'بطاطس', 'طماطم'], ['بيض', 'طماطم', 'بصل'], ['مكرونة', 'لبن', 'جبنة'], ['عدس', 'بصل', 'ثوم'], ['سمك', 'ليمون', 'بطاطس'], ['كوسة', 'لحمة مفرومة', 'رز'], ['فول', 'طماطم', 'بصل', 'ثوم'], ['باذنجان', 'طماطم', 'جبنة'], ['بطاطس', 'بيض'], ['فراخ', 'رز']];

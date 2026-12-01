@@ -123,7 +123,9 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
   // Internal-only: readable via the Cloudflare KV API, never exposed by a public route. No user data:
   // provider/model/attempt/timing/rejection-path codes only.
   try {
-    await env.QUOTA_KV?.put(
+    // lean KV mode: a successful single-attempt run is logged about 1 time in 20 (free KV: 1,000 writes/day); failures and retries always
+    const skipLog = env.QUOTA_LEAN === '1' && result.ok && result.attempts <= 1 && Math.random() > 0.05;
+    if (!skipLog) await env.QUOTA_KV?.put(
       result.ok ? 'chainlog:lastok' : 'chainlog:lastfail',
       JSON.stringify({ ts: now(), requestId, outcome: result.ok ? 'ok' : result.code, ingredients: clean.ingredients.length, events: chainEvents }),
       { expirationTtl: 86400 },

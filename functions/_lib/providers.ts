@@ -75,7 +75,7 @@ export class OpenAiCompatProvider implements AiProvider {
     private baseUrl: string,
     private key: string,
     readonly model: string,
-    private classifier: 'groq' | 'workersai',
+    private classifier: 'groq' | 'workersai' | 'openrouter',
   ) {}
   async generateRecipes(input: AiInput, opts: { signal: AbortSignal }): Promise<unknown> {
     let res: Response;
@@ -95,7 +95,7 @@ export class OpenAiCompatProvider implements AiProvider {
           max_tokens: 4096,
           // gpt-oss is a reasoning model: at default/medium effort a 3-recipe full-schema answer takes
           // 13-30s+ and dies at the budget edge (the production UNAVAILABLEs). Low effort: ~1s Groq, ~8s Workers AI.
-          reasoning_effort: 'low',
+          ...(this.classifier === 'openrouter' ? { reasoning: { effort: 'low' } } : { reasoning_effort: 'low' }),
         }),
       });
     } catch (e) {
@@ -122,6 +122,8 @@ export function buildProviders(env: Env): AiProvider[] {
   if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
   if (env.CF_ACCOUNT_ID && env.CF_AI_TOKEN && !isTest)
     out.push(new OpenAiCompatProvider('workersai', `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/v1`, env.CF_AI_TOKEN, env.WORKERSAI_MODEL ?? '@cf/openai/gpt-oss-20b', 'workersai'));
+  // OpenRouter free models (id ending :free): 20 RPM and 50 requests/day until credits are bought (https://openrouter.ai/docs/api-reference/limits). Third pool, after Groq and Workers AI.
+  if (env.OPENROUTER_API_KEY && !isTest) out.push(new OpenAiCompatProvider('openrouter', 'https://openrouter.ai/api/v1', env.OPENROUTER_API_KEY, env.OPENROUTER_MODEL ?? 'baidu/ernie-5.5-flash-preview:free', 'openrouter'));
   if (env.GEMINI_API_KEY && !isTest) out.push(new GeminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL ?? 'gemini-3.8-flash'));
   // Test-only chain scenarios: browser-visible via the x-mock-scenario header in dev/preview.
   if (isTest && env.MOCK_SCENARIO === 'chain-429')
