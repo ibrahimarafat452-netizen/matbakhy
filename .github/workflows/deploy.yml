@@ -57,6 +57,9 @@ jobs:
     needs: gate
     runs-on: ubuntu-latest
     steps:
+      # Checkout is required: wrangler picks up Pages Functions from functions/ in the repo root.
+      # Without it the deploy ships static-only and /api/* falls through to the SPA (405 on POST).
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: dist
