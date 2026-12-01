@@ -2,7 +2,7 @@
 import { appConfig } from '@/app/config';
 export const APP_NAME: string = appConfig.name;
 export const S = {
-  app: { name: APP_NAME, tagline: 'النهارده هتاكل إيه؟', demo: 'عرض تجريبي', credit: 'تطوير المهندس إبراهيم عرفات' },
+  app: { name: APP_NAME, tagline: 'النهارده هتاكل إيه؟', demo: 'عرض تجريبي', credit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات' },
   nav: { home: 'الرئيسية', favorites: 'المفضلة', history: 'آخر وصفات', settings: 'الإعدادات', back: 'رجوع' },
   common: {
     ok: 'تمام', fewer: 'قلّل عدد الأفراد', more: 'زوّد عدد الأفراد', cancel: 'إلغاء', delete: 'مسح', clearAll: 'مسح الكل', undo: 'تراجع', close: 'قفل', retry: 'جرّب تاني', edit: 'تعديل',

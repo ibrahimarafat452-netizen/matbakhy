@@ -149,7 +149,7 @@ export const t = {
     update: 'فيه نسخة جديدة من التطبيق',
     updateBtn: 'حدّث',
   },
-  credit: 'تطوير المهندس إبراهيم عرفات',
+  credit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات',
   quota: {
     pill: (remaining: number, limit: number) => `متبقي لك النهارده ${remaining} من ${limit}`,
     unknown: 'عداد النهارده مش متاح دلوقتي',
