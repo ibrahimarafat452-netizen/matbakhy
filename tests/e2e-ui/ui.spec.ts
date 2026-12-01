@@ -234,3 +234,15 @@ test('cooking mode: after the last step the finish screen shows (not a blank pag
   }
   await expect(p.getByRole('heading', { name: 'بالهنا والشفا' })).toBeVisible();
 });
+
+test('a failed "suggest others" keeps the cards AND shows a persistent inline message (never silent)', async ({ page: p }) => {
+  await home(p); await suggest(p);
+  await expect(cards(p)).toHaveCount(3);
+  await p.route('**/api/recipes/generate', (r) => r.fulfill(apiError(403, 'CHALLENGE_REQUIRED')));
+  await p.getByRole('button', { name: ANOTHER }).click();
+  const msg = p.getByRole('alert').filter({ hasText: 'التحقق مكمّلش' });
+  await expect(msg).toBeVisible();
+  await p.waitForTimeout(6000); // longer than any toast: the inline message must still be there
+  await expect(msg).toBeVisible();
+  await expect(cards(p)).toHaveCount(3);
+});

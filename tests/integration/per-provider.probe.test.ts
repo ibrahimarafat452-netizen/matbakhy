@@ -13,12 +13,12 @@ function loadEnv(): Env {
   for (const line of readFileSync('.dev.vars', 'utf8').split('\n')) { const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/); if (m && !line.trim().startsWith('#')) env[m[1]!] = m[2]!; }
   return env as Env;
 }
-const SETS: string[][] = [['فراخ', 'بطاطس', 'طماطم'], ['بيض', 'طماطم', 'بصل'], ['مكرونة', 'لبن', 'جبنة'], ['عدس', 'بصل', 'ثوم'], ['سمك', 'ليمون', 'بطاطس']];
+const SETS: string[][] = [['فراخ', 'بطاطس', 'طماطم'], ['بيض', 'طماطم', 'بصل'], ['مكرونة', 'لبن', 'جبنة'], ['عدس', 'بصل', 'ثوم'], ['سمك', 'ليمون', 'بطاطس'], ['كوسة', 'لحمة مفرومة', 'رز'], ['فول', 'طماطم', 'بصل', 'ثوم'], ['باذنجان', 'طماطم', 'جبنة'], ['بطاطس', 'بيض'], ['فراخ', 'رز']];
 describe('per-provider probe', () => {
   run('each provider alone', async () => {
     const env = loadEnv(); const want = (process.env.PROVIDERS ?? 'workersai,gemini').split(','); const n = Number(process.env.N ?? 2);
     for (const p of buildProviders(env).filter((x) => want.includes(x.name))) {
-      for (const names of SETS.slice(0, n)) {
+      for (const names of SETS.slice(Number(process.env.S0 ?? 0), Number(process.env.S0 ?? 0) + n)) {
         const request: GenerateRequest = { ingredients: names.map((name) => ({ name })), pantryIngredients: ['ملح', 'فلفل أسود', 'زيت', 'بصل', 'ثوم'], mealType: 'lunch', servings: 2, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: Number(process.env.COUNT ?? 3) as 1 | 3 };
         const ev: Record<string, unknown>[] = []; const t0 = Date.now();
         const r = await runChain([p], { request, ctx: buildContext(request), count: request.count, env, health: new ProviderHealth(undefined), budgets: { perProviderMs: 24000, overallMs: 30000 }, onEvent: (e) => ev.push(e) });

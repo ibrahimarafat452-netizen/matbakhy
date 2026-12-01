@@ -22,7 +22,7 @@ export type GenError = 'NETWORK' | 'RATE_DEVICE' | 'RATE_IP' | 'RATE_GLOBAL' | '
 interface State {
   selection: SelectedIngredient[]; lastSelection: SelectedIngredient[]; mealType: MealType; servings: number; prefs: Prefs;
   favorites: SavedRecipe[]; history: HistoryEntry[]; pantry: string[]; usual: string[]; quota: QuotaInfo;
-  results: Recipe[]; round: number; shownNames: string[]; genError: GenError | null;
+  results: Recipe[]; round: number; shownNames: string[]; genError: GenError | null; softError: string | null;
   dev: Record<DevScreen, ViewState>; toasts: Toast[]; splashSeen: boolean;
 }
 export const toSaved = (r: Recipe): SavedRecipe => ({ ...r, savedAt: Date.now() });
@@ -46,7 +46,7 @@ export const init = (): State => {
     prefs: { healthy: req.healthy, quick: req.quick },
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
-    quota: placeholderQuota(), results: [], round: 0, shownNames: [], genError: null,
+    quota: placeholderQuota(), results: [], round: 0, shownNames: [], genError: null, softError: null,
     dev: { ingredients: 'normal', results: 'normal', detail: 'normal', favorites: 'normal', history: 'normal' }, toasts: [], splashSeen: false,
   };
 };

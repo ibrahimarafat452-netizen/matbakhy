@@ -64,11 +64,12 @@ export function useRecipes() {
   const generate = useCallback(async (fresh = true): Promise<GenOutcome> => {
     const c = ref.current;
     if (c.selection.length) set({ lastSelection: c.selection });
+    set({ softError: null });
     const out = await run(3, fresh ? [] : c.shownNames);
-    if (out.ok) set((s) => ({ results: out.recipes, round: fresh ? 0 : s.round + 1, genError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
+    if (out.ok) set((s) => ({ results: out.recipes, round: fresh ? 0 : s.round + 1, genError: null, softError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
     else if (out.error !== 'ABORTED') {
       // a failed "another" keeps the recipes already on screen
-      if (!fresh && c.results.length) pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed);
+      if (!fresh && c.results.length) { const msg = out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed; set({ softError: msg }); pushToast(msg); }
       else set({ genError: out.error });
     }
     return out;
@@ -78,15 +79,16 @@ export function useRecipes() {
   /** Replace only card `index` with one new recipe (count 1). The other cards and the old name are excluded. */
   const swap = useCallback(async (index: number): Promise<GenOutcome> => {
     const c = ref.current;
+    set({ softError: null });
     const out = await run(1, [...c.shownNames, ...c.results.map((r) => r.name)]);
     if (out.ok && out.recipes[0]) {
       const next = out.recipes[0];
       set((s) => ({ results: s.results.map((r, i) => (i === index ? next : r)), shownNames: [...s.shownNames, next.name].slice(-MAX_EXCLUDED) }));
-    } else if (!out.ok && out.error !== 'ABORTED') pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.swapFailed);
+    } else if (!out.ok && out.error !== 'ABORTED') { const msg = out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.swapFailed; set({ softError: msg }); pushToast(msg); }
     return out;
   }, [run, set, pushToast]);
 
   const cancel = useCallback(() => { inflight?.abort(); }, []);
   const getById = useCallback((id: string): Recipe | undefined => results.find((r) => r.id === id) ?? st.favorites.find((r) => r.id === id) ?? st.history.find((h) => h.recipe.id === id)?.recipe ?? cachedRecipe(id), [results, st.favorites, st.history]);
-  return { results, generate, another, swap, cancel, getById, genError: st.genError, state: st.dev.results, detailState: st.dev.detail, servings: st.servings, setServings: (n: number) => set({ servings: Math.min(12, Math.max(1, n)) }) };
+  return { results, generate, another, swap, cancel, getById, genError: st.genError, softError: st.softError, state: st.dev.results, detailState: st.dev.detail, servings: st.servings, setServings: (n: number) => set({ servings: Math.min(12, Math.max(1, n)) }) };
 }

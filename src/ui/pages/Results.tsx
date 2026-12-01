@@ -72,6 +72,7 @@ export default function Results() {
         <ActionPill icon={ListFilter} label={S.results.changeIngredients} onClick={() => nav('/ingredients')} />
         <ActionPill icon={Users} label={S.results.changeServings} onClick={() => setSheet(true)} />
       </div>
+      {rec.softError && rec.results.length > 0 && !busy && !anotherBusy && <p role="alert" className="mx-6 mb-3 rounded-card border border-tomato/40 bg-tomato/10 px-4 py-3 text-base font-medium text-ink">{rec.softError}</p>}
       {body}
       <Sheet open={sheet} onClose={() => setSheet(false)} title={S.results.servingsSheet}>
         <div className="flex items-center justify-between rounded-card bg-cream-200 p-4">
