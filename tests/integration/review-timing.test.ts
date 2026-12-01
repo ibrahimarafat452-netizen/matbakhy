@@ -60,3 +60,28 @@ describe('hedge health reporting', () => {
     expect(gem.calls).toBe(1); // parked after the first EXHAUSTED, not called again
   }, 30000);
 });
+
+describe('single-recipe contract v1.2: suggest-another deducts quota', () => {
+  it('count=1 costs one quota unit; "suggest another" (count=1 + excluded names) costs one more and returns a different name; a failed one is refunded', async () => {
+    const e = env();
+    const prov = () => new StubProvider('p', 'm', [((i: never) => valid(i)) as never]);
+    const r1 = await handleGenerate(postGenerate(validBody({ count: 1 })), e, { providers: [prov()] });
+    expect(r1.status).toBe(200);
+    const b1 = (await r1.json()) as { recipes: { name: string }[]; quota: { used: number } };
+    expect(b1.recipes).toHaveLength(1);
+    expect(b1.quota.used).toBe(1);
+    const cookie = (r1.headers.get('set-cookie') ?? '').split(';')[0]!;
+    const r2 = await handleGenerate(postGenerate(validBody({ count: 1, excludedRecipeNames: [b1.recipes[0]!.name] }), { cookie }), e, { providers: [prov()] });
+    expect(r2.status).toBe(200);
+    const b2 = (await r2.json()) as { recipes: { name: string }[]; quota: { used: number } };
+    expect(b2.recipes[0]!.name).not.toBe(b1.recipes[0]!.name);
+    expect(b2.quota.used).toBe(2);
+    const down = new StubProvider('p', 'm', [() => Promise.reject(new ProviderError('UNAVAILABLE', 'x'))]);
+    const r3 = await handleGenerate(postGenerate(validBody({ count: 1 }), { cookie }), e, { providers: [down] });
+    expect(r3.status).toBe(503);
+    const q = (await r3.json()) as { quota?: { used: number } };
+    void q;
+    const r4 = await handleGenerate(postGenerate(validBody({ count: 1 }), { cookie }), e, { providers: [prov()] });
+    expect(((await r4.json()) as { quota: { used: number } }).quota.used).toBe(3); // the failed request was refunded
+  }, 30000);
+});

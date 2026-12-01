@@ -1,0 +1,23 @@
+# Contract v1.2: one recipe per request
+
+Status: candidate (branch `readiness/candidate`), not on main. Wire schema is unchanged from v1.1:
+`count` stays `1 | 3` in `src/contract/schema.ts`. v1.2 changes how the UI uses it.
+
+## Product rules
+- One full recipe per request: `count: 1`. The UI no longer asks for 3.
+- "اقترح غيرها" (suggest another): a normal `count: 1` request with `excludedRecipeNames` = every recipe name already shown this session (the server accepts at most 20 names; send the latest 20). It is a new generation and **costs one quota unit**.
+- The wheel «فاجئني» is fully local. It reads `src/data/dish-library.json` (names + main ingredients only, no steps), makes **no request** and **never touches quota**. A wheel result is never labelled as an AI recipe. If the user wants the full recipe for the dish the wheel picked, that is a normal `count: 1` request (costs one unit) with the dish name as a hint in the UI flow.
+- Provider recipes stay honest: no fake or library fallback when the AI chain fails.
+
+## Quota (server, `functions/_lib/quota.ts`)
+- One reservation per request regardless of `count`: device 5/day (`QUOTA_PER_DAY`), IP and burst counters, optional global cap.
+- Failed generations (`AI_UNAVAILABLE`, `AI_TIMEOUT`, `NO_VALID_RECIPES`) are refunded. Covered by `tests/integration/review-timing.test.ts` ("suggest-another deducts quota"): used 1 after the first recipe, 2 after "suggest another", a failed request is refunded.
+- `QuotaInfo { limit, remaining, used, resetAt }` comes back on every response and on 429; the UI shows `remaining`.
+
+## Timing
+- `OVERALL_TIMEOUT_MS=15000`. `PROVIDER_TIMEOUT_MS=6000` is the hedge delay: if the first provider has not answered at 6s and a usable fallback exists, the fallback starts too and the first valid answer wins (late answers are never discarded). Failures are reported to provider health (exhausted providers get parked). Counter `m:hedge:<day>` in KV.
+- No same-provider retry when a fallback exists; the last usable provider gets one retry.
+- Errors are honest and unchanged: `RATE_LIMITED` (+reason), `CHALLENGE_REQUIRED`, `AI_TIMEOUT`, `AI_UNAVAILABLE`, `NO_VALID_RECIPES`.
+
+## Library JSON
+`src/data/dish-library.json`: `{ version, purpose, dishes[{ id, name, dishType, mealType, mainIngredients[] }] }`. `dishType` and `mealType` use the contract enums. The dish names and ingredient lists were written by the developer from general knowledge of Egyptian home cooking, not from a licensed source: the owner should skim the list before it ships.

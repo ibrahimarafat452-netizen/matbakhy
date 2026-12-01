@@ -1,0 +1,1122 @@
+{
+ "version": 1,
+ "purpose": "Local list of well-known Egyptian dishes for the 'فاجئني' wheel only. Names and main ingredients, NO steps, NOT AI recipes, no nutrition, no health claims, no ratings. Never sent to or from the server, never consumes quota.",
+ "dishes": [
+  {
+   "id": "lib-001",
+   "name": "كشري",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "مكرونة",
+    "عدس",
+    "حمص",
+    "بصل",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-002",
+   "name": "ملوخية بالفراخ",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "ملوخية",
+    "فراخ",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-003",
+   "name": "ملوخية بالأرانب",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "ملوخية",
+    "أرانب",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-004",
+   "name": "محشي كرنب",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "كرنب",
+    "رز",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-005",
+   "name": "محشي ورق عنب",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "ورق عنب",
+    "رز"
+   ]
+  },
+  {
+   "id": "lib-006",
+   "name": "محشي كوسة",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "كوسة",
+    "رز",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-007",
+   "name": "محشي باذنجان",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "باذنجان",
+    "رز",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-008",
+   "name": "محشي فلفل",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "فلفل",
+    "رز",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-009",
+   "name": "محشي طماطم",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "طماطم",
+    "رز"
+   ]
+  },
+  {
+   "id": "lib-010",
+   "name": "فراخ مشوية",
+   "dishType": "grill",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "فراخ",
+    "ليمون",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-011",
+   "name": "كفتة مشوية",
+   "dishType": "grill",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "لحمة مفرومة",
+    "بصل",
+    "بقدونس"
+   ]
+  },
+  {
+   "id": "lib-012",
+   "name": "كباب مشوي",
+   "dishType": "grill",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "لحمة",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-013",
+   "name": "أرانب مشوية",
+   "dishType": "grill",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "أرانب",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-014",
+   "name": "سمك مشوي",
+   "dishType": "fish",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "سمك",
+    "ليمون",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-015",
+   "name": "سمك مقلي",
+   "dishType": "fish",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "سمك",
+    "دقيق"
+   ]
+  },
+  {
+   "id": "lib-016",
+   "name": "صيادية سمك",
+   "dishType": "fish",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "سمك",
+    "رز",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-017",
+   "name": "جمبري مشوي",
+   "dishType": "fish",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "جمبري",
+    "ثوم",
+    "ليمون"
+   ]
+  },
+  {
+   "id": "lib-018",
+   "name": "سجق بالطماطم",
+   "dishType": "stew",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "سجق",
+    "طماطم",
+    "فلفل"
+   ]
+  },
+  {
+   "id": "lib-019",
+   "name": "كبدة إسكندراني",
+   "dishType": "fried",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "كبدة",
+    "فلفل",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-020",
+   "name": "كبدة مقلية",
+   "dishType": "fried",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "كبدة",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-021",
+   "name": "طعمية",
+   "dishType": "fried",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "فول",
+    "بقدونس",
+    "كزبرة"
+   ]
+  },
+  {
+   "id": "lib-022",
+   "name": "فول مدمس",
+   "dishType": "legumes",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "فول",
+    "زيت",
+    "ليمون"
+   ]
+  },
+  {
+   "id": "lib-023",
+   "name": "فول بالطحينة",
+   "dishType": "legumes",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "فول",
+    "طحينة"
+   ]
+  },
+  {
+   "id": "lib-024",
+   "name": "فول بالزيت الحار",
+   "dishType": "legumes",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "فول",
+    "زيت",
+    "شطة"
+   ]
+  },
+  {
+   "id": "lib-025",
+   "name": "بيض بالبسطرمة",
+   "dishType": "eggs",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "بيض",
+    "بسطرمة"
+   ]
+  },
+  {
+   "id": "lib-026",
+   "name": "أومليت بالجبنة",
+   "dishType": "eggs",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "بيض",
+    "جبنة"
+   ]
+  },
+  {
+   "id": "lib-027",
+   "name": "شكشوكة",
+   "dishType": "eggs",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "بيض",
+    "طماطم",
+    "فلفل"
+   ]
+  },
+  {
+   "id": "lib-028",
+   "name": "بيض بالطماطم",
+   "dishType": "eggs",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "بيض",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-029",
+   "name": "بيض بالبصل",
+   "dishType": "eggs",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "بيض",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-030",
+   "name": "جبنة قريش بالطماطم",
+   "dishType": "salad",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "جبنة قريش",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-031",
+   "name": "باذنجان مخلل",
+   "dishType": "salad",
+   "mealType": "snack",
+   "mainIngredients": [
+    "باذنجان",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-032",
+   "name": "بابا غنوج",
+   "dishType": "dip",
+   "mealType": "snack",
+   "mainIngredients": [
+    "باذنجان",
+    "طحينة"
+   ]
+  },
+  {
+   "id": "lib-033",
+   "name": "متبل",
+   "dishType": "dip",
+   "mealType": "snack",
+   "mainIngredients": [
+    "باذنجان",
+    "طحينة"
+   ]
+  },
+  {
+   "id": "lib-034",
+   "name": "حمص بالطحينة",
+   "dishType": "dip",
+   "mealType": "snack",
+   "mainIngredients": [
+    "حمص",
+    "طحينة"
+   ]
+  },
+  {
+   "id": "lib-035",
+   "name": "بصارة",
+   "dishType": "dip",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "فول",
+    "ملوخية"
+   ]
+  },
+  {
+   "id": "lib-036",
+   "name": "سلطة بلدي",
+   "dishType": "salad",
+   "mealType": "any",
+   "mainIngredients": [
+    "خيار",
+    "طماطم",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-037",
+   "name": "سلطة خضراء",
+   "dishType": "salad",
+   "mealType": "any",
+   "mainIngredients": [
+    "خس",
+    "خيار",
+    "جرجير"
+   ]
+  },
+  {
+   "id": "lib-038",
+   "name": "سلطة طحينة",
+   "dishType": "dip",
+   "mealType": "any",
+   "mainIngredients": [
+    "طحينة",
+    "ليمون"
+   ]
+  },
+  {
+   "id": "lib-039",
+   "name": "سلطة زبادي بالخيار",
+   "dishType": "salad",
+   "mealType": "any",
+   "mainIngredients": [
+    "زبادي",
+    "خيار"
+   ]
+  },
+  {
+   "id": "lib-040",
+   "name": "سلطة الجرجير",
+   "dishType": "salad",
+   "mealType": "any",
+   "mainIngredients": [
+    "جرجير",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-041",
+   "name": "سلطة التبولة",
+   "dishType": "salad",
+   "mealType": "any",
+   "mainIngredients": [
+    "بقدونس",
+    "برغل",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-042",
+   "name": "مكرونة بالبشاميل",
+   "dishType": "pasta",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "مكرونة",
+    "لحمة مفرومة",
+    "لبن"
+   ]
+  },
+  {
+   "id": "lib-043",
+   "name": "مكرونة بالصلصة",
+   "dishType": "pasta",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "مكرونة",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-044",
+   "name": "مكرونة بالجبنة",
+   "dishType": "pasta",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "مكرونة",
+    "جبنة"
+   ]
+  },
+  {
+   "id": "lib-045",
+   "name": "مكرونة بالفراخ",
+   "dishType": "pasta",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "مكرونة",
+    "فراخ"
+   ]
+  },
+  {
+   "id": "lib-046",
+   "name": "مكرونة بالخضار",
+   "dishType": "pasta",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "مكرونة",
+    "كوسة",
+    "جزر"
+   ]
+  },
+  {
+   "id": "lib-047",
+   "name": "مكرونة بالتونة",
+   "dishType": "pasta",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "مكرونة",
+    "تونة"
+   ]
+  },
+  {
+   "id": "lib-048",
+   "name": "مكرونة وايت صوص",
+   "dishType": "pasta",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "مكرونة",
+    "لبن",
+    "جبنة"
+   ]
+  },
+  {
+   "id": "lib-049",
+   "name": "رز بالشعرية",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "شعرية"
+   ]
+  },
+  {
+   "id": "lib-050",
+   "name": "رز بالخلطة",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "لحمة مفرومة",
+    "مكسرات"
+   ]
+  },
+  {
+   "id": "lib-051",
+   "name": "رز معمر",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "لبن",
+    "سمن"
+   ]
+  },
+  {
+   "id": "lib-052",
+   "name": "رز بالفراخ",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "فراخ"
+   ]
+  },
+  {
+   "id": "lib-053",
+   "name": "رز بالخضار",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "جزر",
+    "بسلة"
+   ]
+  },
+  {
+   "id": "lib-054",
+   "name": "فتة لحمة",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "عيش",
+    "لحمة"
+   ]
+  },
+  {
+   "id": "lib-055",
+   "name": "فتة شاورما",
+   "dishType": "rice",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "رز",
+    "عيش",
+    "فراخ"
+   ]
+  },
+  {
+   "id": "lib-056",
+   "name": "شوربة عدس",
+   "dishType": "soup",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "عدس",
+    "بصل",
+    "جزر"
+   ]
+  },
+  {
+   "id": "lib-057",
+   "name": "شوربة خضار",
+   "dishType": "soup",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "جزر",
+    "كوسة",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-058",
+   "name": "شوربة فراخ",
+   "dishType": "soup",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "فراخ",
+    "جزر"
+   ]
+  },
+  {
+   "id": "lib-059",
+   "name": "شوربة شوفان",
+   "dishType": "soup",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "شوفان",
+    "جزر"
+   ]
+  },
+  {
+   "id": "lib-060",
+   "name": "شوربة طماطم",
+   "dishType": "soup",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "طماطم",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-061",
+   "name": "شوربة لسان عصفور",
+   "dishType": "soup",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "لسان عصفور",
+    "فراخ"
+   ]
+  },
+  {
+   "id": "lib-062",
+   "name": "شوربة كوارع",
+   "dishType": "soup",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "كوارع",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-063",
+   "name": "طاجن بامية",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "بامية",
+    "لحمة",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-064",
+   "name": "طاجن فاصوليا",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "فاصوليا",
+    "لحمة",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-065",
+   "name": "طاجن بسلة",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "بسلة",
+    "لحمة",
+    "جزر"
+   ]
+  },
+  {
+   "id": "lib-066",
+   "name": "طاجن بطاطس",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "بطاطس",
+    "لحمة",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-067",
+   "name": "طاجن بطاطس بالفراخ",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "بطاطس",
+    "فراخ"
+   ]
+  },
+  {
+   "id": "lib-068",
+   "name": "طاجن كوسة",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "كوسة",
+    "لحمة",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-069",
+   "name": "طاجن سبانخ",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "سبانخ",
+    "لحمة",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-070",
+   "name": "طاجن لحمة بالخضار",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "لحمة",
+    "جزر",
+    "بطاطس"
+   ]
+  },
+  {
+   "id": "lib-071",
+   "name": "طاجن عكاوي",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "عكاوي",
+    "بصل",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-072",
+   "name": "طاجن قرنبيط",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "قرنبيط",
+    "لحمة"
+   ]
+  },
+  {
+   "id": "lib-073",
+   "name": "طاجن باذنجان",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "باذنجان",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-074",
+   "name": "فراخ بالبطاطس في الفرن",
+   "dishType": "grill",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "فراخ",
+    "بطاطس"
+   ]
+  },
+  {
+   "id": "lib-075",
+   "name": "بطاطس مقلية",
+   "dishType": "fried",
+   "mealType": "snack",
+   "mainIngredients": [
+    "بطاطس",
+    "زيت"
+   ]
+  },
+  {
+   "id": "lib-076",
+   "name": "بطاطس بالفرن",
+   "dishType": "fried",
+   "mealType": "snack",
+   "mainIngredients": [
+    "بطاطس",
+    "ثوم"
+   ]
+  },
+  {
+   "id": "lib-077",
+   "name": "بطاطس مهروسة",
+   "dishType": "fried",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "بطاطس",
+    "لبن"
+   ]
+  },
+  {
+   "id": "lib-078",
+   "name": "كوسة مقلية",
+   "dishType": "fried",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "كوسة",
+    "دقيق"
+   ]
+  },
+  {
+   "id": "lib-079",
+   "name": "باذنجان مقلي",
+   "dishType": "fried",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "باذنجان",
+    "دقيق"
+   ]
+  },
+  {
+   "id": "lib-080",
+   "name": "قرنبيط مقلي",
+   "dishType": "fried",
+   "mealType": "snack",
+   "mainIngredients": [
+    "قرنبيط",
+    "دقيق"
+   ]
+  },
+  {
+   "id": "lib-081",
+   "name": "بطاطس بالبيض",
+   "dishType": "eggs",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "بطاطس",
+    "بيض"
+   ]
+  },
+  {
+   "id": "lib-082",
+   "name": "سندوتش فول",
+   "dishType": "sandwich",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "عيش",
+    "فول"
+   ]
+  },
+  {
+   "id": "lib-083",
+   "name": "سندوتش طعمية",
+   "dishType": "sandwich",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "عيش",
+    "طعمية",
+    "سلطة"
+   ]
+  },
+  {
+   "id": "lib-084",
+   "name": "سندوتش كبدة",
+   "dishType": "sandwich",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "عيش",
+    "كبدة"
+   ]
+  },
+  {
+   "id": "lib-085",
+   "name": "سندوتش بيض",
+   "dishType": "sandwich",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "عيش",
+    "بيض"
+   ]
+  },
+  {
+   "id": "lib-086",
+   "name": "سندوتش جبنة رومي",
+   "dishType": "sandwich",
+   "mealType": "snack",
+   "mainIngredients": [
+    "عيش",
+    "جبنة رومي"
+   ]
+  },
+  {
+   "id": "lib-087",
+   "name": "سندوتش شاورما فراخ",
+   "dishType": "sandwich",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "عيش",
+    "فراخ",
+    "طحينة"
+   ]
+  },
+  {
+   "id": "lib-088",
+   "name": "سندوتش حواوشي",
+   "dishType": "sandwich",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "عيش",
+    "لحمة مفرومة",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-089",
+   "name": "سندوتش سجق",
+   "dishType": "sandwich",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "عيش",
+    "سجق"
+   ]
+  },
+  {
+   "id": "lib-090",
+   "name": "فطير مشلتت",
+   "dishType": "pastry",
+   "mealType": "breakfast",
+   "mainIngredients": [
+    "دقيق",
+    "سمن"
+   ]
+  },
+  {
+   "id": "lib-091",
+   "name": "فطير بالجبنة",
+   "dishType": "pastry",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "دقيق",
+    "جبنة"
+   ]
+  },
+  {
+   "id": "lib-092",
+   "name": "بيتزا بالجبنة",
+   "dishType": "pastry",
+   "mealType": "dinner",
+   "mainIngredients": [
+    "دقيق",
+    "جبنة",
+    "طماطم"
+   ]
+  },
+  {
+   "id": "lib-093",
+   "name": "سمبوسة بالجبنة",
+   "dishType": "pastry",
+   "mealType": "snack",
+   "mainIngredients": [
+    "دقيق",
+    "جبنة"
+   ]
+  },
+  {
+   "id": "lib-094",
+   "name": "بسبوسة",
+   "dishType": "dessert",
+   "mealType": "snack",
+   "mainIngredients": [
+    "سميد",
+    "سكر",
+    "زبادي"
+   ]
+  },
+  {
+   "id": "lib-095",
+   "name": "كنافة",
+   "dishType": "dessert",
+   "mealType": "snack",
+   "mainIngredients": [
+    "كنافة",
+    "سمن",
+    "سكر"
+   ]
+  },
+  {
+   "id": "lib-096",
+   "name": "أم علي",
+   "dishType": "dessert",
+   "mealType": "snack",
+   "mainIngredients": [
+    "عجين",
+    "لبن",
+    "مكسرات"
+   ]
+  },
+  {
+   "id": "lib-097",
+   "name": "أرز باللبن",
+   "dishType": "dessert",
+   "mealType": "snack",
+   "mainIngredients": [
+    "رز",
+    "لبن",
+    "سكر"
+   ]
+  },
+  {
+   "id": "lib-098",
+   "name": "مهلبية",
+   "dishType": "dessert",
+   "mealType": "snack",
+   "mainIngredients": [
+    "لبن",
+    "نشا",
+    "سكر"
+   ]
+  },
+  {
+   "id": "lib-099",
+   "name": "كحك",
+   "dishType": "dessert",
+   "mealType": "snack",
+   "mainIngredients": [
+    "دقيق",
+    "سمن",
+    "سكر"
+   ]
+  },
+  {
+   "id": "lib-100",
+   "name": "عدس أصفر",
+   "dishType": "legumes",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "عدس",
+    "بصل",
+    "كمون"
+   ]
+  },
+  {
+   "id": "lib-101",
+   "name": "لوبيا بالصلصة",
+   "dishType": "legumes",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "لوبيا",
+    "طماطم",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-102",
+   "name": "فاصوليا بيضاء",
+   "dishType": "legumes",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "فاصوليا",
+    "طماطم",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-103",
+   "name": "لحمة بالبصل",
+   "dishType": "stew",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "لحمة",
+    "بصل"
+   ]
+  },
+  {
+   "id": "lib-104",
+   "name": "حمام محشي",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "حمام",
+    "فريك"
+   ]
+  },
+  {
+   "id": "lib-105",
+   "name": "ممبار محشي",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "ممبار",
+    "رز"
+   ]
+  },
+  {
+   "id": "lib-106",
+   "name": "ورق عنب باللحمة",
+   "dishType": "stuffed",
+   "mealType": "lunch",
+   "mainIngredients": [
+    "ورق عنب",
+    "لحمة",
+    "رز"
+   ]
+  }
+ ]
+}
