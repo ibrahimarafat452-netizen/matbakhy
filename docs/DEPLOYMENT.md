@@ -142,3 +142,23 @@ Vite dev middleware).
 | Quota resets when isolates restart | KV binding `QUOTA_KV` missing — set the namespace IDs in `wrangler.toml` |
 | Widget does not render | `VITE_TURNSTILE_SITE_KEY` missing at build time, or CSP blocks (check `_headers`) |
 | `wrangler` 401/403 | `CLOUDFLARE_API_TOKEN` missing or lacks Pages/KV edit on the account |
+
+## 9. CI/CD (GitHub Actions)
+
+`.github/workflows/deploy.yml` runs on every push and pull request:
+typecheck -> lint -> vitest -> secret scan -> e2e (Playwright) -> build, then deploy.
+A failing step blocks the deploy; there is no path around the gate.
+
+- Push to `main` deploys **production** (project `matbakhy`, branch `main`).
+- Pushes to other branches and pull requests deploy **preview** only, under their branch name.
+- Deploys use `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from GitHub Actions secrets (set via the API, never committed or printed).
+- Cloudflare Pages deployments are atomic: visitors keep the previous deployment until the new one is fully promoted, so a deploy never disrupts in-flight users.
+
+### Rollback (one command)
+
+Pages keeps every previous deployment. Two options:
+
+1. One command, goes through CI: `git revert <bad-sha> && git push origin main` — the gate runs and the reverted build deploys.
+2. Instant, no CI: Cloudflare dashboard -> Pages -> `matbakhy` -> Deployments -> pick the previous production deployment -> "Rollback to this deployment".
+
+Option 2 leaves the repo unchanged; follow it with option 1 so `main` matches what users see.

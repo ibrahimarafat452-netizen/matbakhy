@@ -1,0 +1,65 @@
+name: deploy
+
+# CI/CD for مطبخي (matbakhy).
+# Push to main -> full gate -> production deploy.
+# Push to any other branch and pull requests -> full gate -> preview deploy only.
+# Any failing step blocks the deploy. Cloudflare Pages deployments are atomic:
+# users keep the old version until the new one is fully uploaded and promoted.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  gate:
+    name: typecheck, lint, unit, secret scan, e2e, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: bash scripts/secret-scan.sh
+      - name: e2e (ui)
+        run: npm run test:e2e
+      - run: npm run build
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: deploy to Cloudflare Pages
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Deploy production
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npx --yes wrangler@4 pages deploy dist --project-name=matbakhy --branch=main --commit-hash=${{ github.sha }}
+      - name: Deploy preview
+        if: !(github.event_name == 'push' && github.ref == 'refs/heads/main')
+        run: npx --yes wrangler@4 pages deploy dist --project-name=matbakhy --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
