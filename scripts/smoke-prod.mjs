@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+// npm run smoke:prod -- https://matbakhy.pages.dev
+// Post-deploy HTTP smoke against the LIVE site. Sends no secrets, runs no real
+// generation (the tokenless generate probe must be rejected before quota is touched).
+// Exit 0 only if every check passes.
+const base = (process.argv[2] || '').replace(/\/+$/, '');
+if (!/^https:\/\//.test(base) && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(base)) {
+  console.error('usage: node scripts/smoke-prod.mjs https://<pages-domain>');
+  process.exit(2);
+}
+
+let failures = 0;
+const check = (name, ok, detail = '') => {
+  console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${detail ? `  (${detail})` : ''}`);
+  if (!ok) failures++;
+};
+const KEY_PATTERNS = [/AIza[0-9A-Za-z_-]{10,}/, /gsk_[0-9A-Za-z]{10,}/];
+const noLeaks = (name, text) => check(`${name}: no key material in response`, !KEY_PATTERNS.some((p) => p.test(text)));
+
+// 1. health
+{
+  const res = await fetch(`${base}/api/health`);
+  const text = await res.text();
+  let ok = false;
+  try { ok = res.status === 200 && JSON.parse(text).ok === true; } catch { /* not json */ }
+  check('GET /api/health -> 200 { ok: true }', ok, `status ${res.status}`);
+  noLeaks('health', text);
+}
+
+// 2. quota shape + device cookie
+{
+  const res = await fetch(`${base}/api/quota`);
+  const text = await res.text();
+  let q = null;
+  try { q = JSON.parse(text); } catch { /* not json */ }
+  const shape = q && ['limit', 'remaining', 'used', 'resetAt'].every((k) => typeof q[k] === 'number');
+  check('GET /api/quota -> QuotaInfo shape', res.status === 200 && !!shape, `status ${res.status}`);
+  const cookie = res.headers.get('set-cookie') ?? '';
+  check('quota sets HttpOnly device cookie', /loqma_did=/.test(cookie) && /httponly/i.test(cookie), cookie ? 'cookie present' : 'NO set-cookie');
+  noLeaks('quota', text);
+}
+
+// 3. tokenless generate must be rejected BEFORE quota is consumed (Turnstile gate).
+//    If Turnstile is not configured yet this returns something else; that is a FAIL
+//    for a production check (the challenge must be on at launch).
+{
+  const res = await fetch(`${base}/api/recipes/generate`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      ingredients: [{ name: 'فراخ', role: 'main' }],
+      mealType: 'any', servings: 2,
+      preferences: { light: false, quick: false, difficulty: 'any' },
+      excludedRecipeNames: [], count: 1,
+    }),
+  });
+  const text = await res.text();
+  let code = '';
+  try { code = JSON.parse(text)?.error?.code ?? ''; } catch { /* not json */ }
+  check('POST /api/recipes/generate without token -> 403 CHALLENGE_REQUIRED', res.status === 403 && code === 'CHALLENGE_REQUIRED', `status ${res.status}, code ${code || 'none'}`);
+  noLeaks('generate', text);
+}
+
+// 4. CORS: configured origin allowed, arbitrary origin not reflected
+{
+  const url = new URL(base);
+  const good = await fetch(`${base}/api/health`, { headers: { origin: url.origin } });
+  const goodAllow = good.headers.get('access-control-allow-origin');
+  check('CORS allows the app origin', goodAllow === url.origin, goodAllow ?? 'no header');
+  const evil = await fetch(`${base}/api/health`, { headers: { origin: 'https://evil.example' } });
+  const evilAllow = evil.headers.get('access-control-allow-origin');
+  check('CORS does not reflect an arbitrary origin', evilAllow !== 'https://evil.example' && evilAllow !== '*', evilAllow ?? 'no header');
+}
+
+// 5. security headers on the shell
+{
+  const res = await fetch(`${base}/`);
+  const csp = res.headers.get('content-security-policy') ?? '';
+  check('CSP present on /', csp.length > 0 && /default-src/.test(csp));
+  check('Turnstile origin in CSP', /challenges\.cloudflare\.com/.test(csp));
+}
+
+console.log(failures === 0 ? '\nall smoke checks passed' : `\n${failures} check(s) FAILED`);
+process.exit(failures === 0 ? 0 : 1);

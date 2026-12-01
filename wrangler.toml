@@ -1,15 +1,15 @@
-# Cloudflare Pages project config for Loqma (لُقمة).
+# Cloudflare Pages project config for Matbakhy (مطبخي).
 # Static assets come from `npm run build` (dist/); the API lives in functions/ (Pages Functions convention).
-name = "loqma"
+name = "matbakhy"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-15"
 
 # Non-secret config. Secrets (API keys, TURNSTILE_SECRET, salts) NEVER go here:
 # local dev uses .dev.vars (gitignored, see .dev.vars.example);
-# production uses `wrangler pages secret put <NAME> --project-name loqma`.
+# production uses `wrangler pages secret put <NAME> --project-name matbakhy`.
 [vars]
 APP_ENV = "production"
-ALLOWED_ORIGIN = "https://loqma.pages.dev"  # CORS allowlist for the API; set to the final domain
+ALLOWED_ORIGIN = "https://matbakhy.pages.dev"  # CORS allowlist for the API; set to the final domain
 GEMINI_MODEL = "gemini-3.8-flash"
 GROQ_MODEL = "openai/gpt-oss-20b"
 WORKERSAI_MODEL = "@cf/openai/gpt-oss-20b"
