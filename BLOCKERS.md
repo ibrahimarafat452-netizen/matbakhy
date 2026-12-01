@@ -5,7 +5,7 @@ Everything below needs the owner or a human action. Work continues against the m
 ## 1. Credentials needed (via vault links, arranged by main)
 - [ ] `GEMINI_API_KEY` — Google AI Studio key, restricted to the Gemini API (unrestricted keys are rejected since 2026-06-19, https://discuss.ai.google.dev/t/188396).
 - [ ] `GROQ_API_KEY` — console.groq.com free key.
-- [ ] `WORKERSAI_ID` + `WORKERSAI_TOKEN` — Cloudflare account ID + API token with Workers AI permission.
+- [ ] `CF_ACCOUNT_ID` + `CF_AI_TOKEN` — Cloudflare account ID + API token with Workers AI permission.
 - [ ] `TURNSTILE_SECRET` — Cloudflare Turnstile secret key (Managed site on the app hostname).
 - [ ] `TURNSTILE_SITE_KEY` — same site; public by design, chat is fine. Needed at build time as `VITE_TURNSTILE_SITE_KEY`.
 - `DEVICE_SECRET` and `IP_SALT` are random values generated at deploy time — NOT needed from him.

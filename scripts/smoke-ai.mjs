@@ -76,12 +76,12 @@ if (env.GROQ_API_KEY) {
     return text;
   })]);
 }
-if (env.WORKERSAI_ID && env.WORKERSAI_TOKEN) {
+if (env.CF_ACCOUNT_ID && env.CF_AI_TOKEN) {
   const model = env.WORKERSAI_MODEL || '@cf/openai/gpt-oss-20b';
   checks.push(['workersai/' + model, () => probe(`workersai (${model})`, async () => {
-    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.WORKERSAI_ID}/ai/v1/chat/completions`, {
+    const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/v1/chat/completions`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${env.WORKERSAI_TOKEN}` },
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${env.CF_AI_TOKEN}` },
       body: JSON.stringify({
         model,
         messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: USER }],

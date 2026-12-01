@@ -4,8 +4,8 @@
 # --- AI provider chain (failover in this order; each app gets its own keys, no pooling) ---
 GEMINI_API_KEY=          # aistudio.google.com API key (primary)
 # GROQ_API_KEY=          # console.groq.com key (fallback 1)
-# WORKERSAI_ID=          # Cloudflare account ID (fallback 2)
-# WORKERSAI_TOKEN=       # Cloudflare API token with Workers AI read
+# CF_ACCOUNT_ID=          # Cloudflare account ID (fallback 2)
+# CF_AI_TOKEN=       # Cloudflare API token with Workers AI read
 # Optional model overrides (defaults in functions/_lib/providers.ts):
 # GEMINI_MODEL=
 # GROQ_MODEL=

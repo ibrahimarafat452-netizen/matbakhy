@@ -12,12 +12,17 @@ with an API token (drag-and-drop does not deploy Functions).
 | `CLOUDFLARE_ACCOUNT_ID` | Wrangler auth (asked in chat, not secret) |
 | `GEMINI_API_KEY` | AI provider 1 (Google AI Studio; new keys are authorization keys, sent as `x-goog-api-key` header — already supported) |
 | `GROQ_API_KEY` | AI fallback 1 |
-| `WORKERSAI_ID` + `WORKERSAI_TOKEN` | AI fallback 2 (account ID + token with Workers AI read) |
+| `CF_ACCOUNT_ID` + `CF_AI_TOKEN` | AI fallback 2 (account ID + token with Workers AI read) |
 | `TURNSTILE_SECRET` | anti-abuse challenge (server side) |
 | Turnstile **site key** | public, build-time var `VITE_TURNSTILE_SITE_KEY` (asked in chat) |
 
-Also generate locally at deploy time (no owner input): `DEVICE_SECRET`, `IP_SALT` —
-random 32+ chars each.
+Also generated locally at deploy time (no owner input, never printed): `DEVICE_SECRET`,
+`IP_SALT` — random 64 hex chars each (the lead's "DEVICE_COOKIE_SECRET"/"IP_HASH_SALT";
+the code names are `DEVICE_SECRET`/`IP_SALT`).
+
+The scripted path does all of it: `bash scripts/deploy-prod.sh` (project create with
+fallback names, KV namespaces, secrets, preview then production deploy, HTTP smoke).
+The manual commands below document the same steps.
 
 Export the auth vars in every shell that runs Wrangler:
 
@@ -30,21 +35,26 @@ export CLOUDFLARE_ACCOUNT_ID=<account-id>
 
 ```sh
 npx wrangler pages project create matbakhy --production-branch main   # alt names: matbakhy-app, matbakhy-eg
-npx wrangler kv namespace create STATE            # production
-npx wrangler kv namespace create STATE --preview  # preview
+npx wrangler kv namespace create QUOTA_KV          # production
+npx wrangler kv namespace create QUOTA_KV_PREVIEW  # preview
 ```
 
 Put the two namespace IDs into `wrangler.toml` under `[[kv_namespaces]]`
 (`id` and `preview_id`). Without the binding the API still works, but quota, rate
 limits, and the provider circuit breaker fall back to per-isolate memory — weaker.
 
+Decision record (2026-12-01, accepted by the owner): stay on Pages + KV. KV counters are
+non-atomic, so under high concurrency a device can slightly exceed its daily quota (a race
+window of one request); the documented upgrade path is Workers + Durable Objects (SQLite
+backed, on the free plan: https://developers.cloudflare.com/durable-objects/platform/pricing/).
+
 ## 2. Set secrets (production)
 
 ```sh
 npx wrangler pages secret put GEMINI_API_KEY   --project-name matbakhy
 npx wrangler pages secret put GROQ_API_KEY     --project-name matbakhy   # fallback 1
-npx wrangler pages secret put WORKERSAI_ID     --project-name matbakhy   # fallback 2 (account ID)
-npx wrangler pages secret put WORKERSAI_TOKEN  --project-name matbakhy   # fallback 2 (API token)
+npx wrangler pages secret put CF_ACCOUNT_ID     --project-name matbakhy   # fallback 2 (account ID)
+npx wrangler pages secret put CF_AI_TOKEN  --project-name matbakhy   # fallback 2 (API token)
 npx wrangler pages secret put TURNSTILE_SECRET --project-name matbakhy
 npx wrangler pages secret put DEVICE_SECRET    --project-name matbakhy   # random 32+ chars
 npx wrangler pages secret put IP_SALT          --project-name matbakhy   # random 32+ chars

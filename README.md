@@ -1,4 +1,4 @@
-# Loqma (لُقمة)
+# Matbakhy (مطبخي)
 
 Egyptian-Arabic web app: pick the ingredients you have, get 3 dishes you can actually cook
 today. No accounts, no payments, no ads. React + Vite frontend, Cloudflare Pages Functions

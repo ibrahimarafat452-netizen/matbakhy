@@ -80,5 +80,16 @@ const noLeaks = (name, text) => check(`${name}: no key material in response`, !K
   check('Turnstile origin in CSP', /challenges\.cloudflare\.com/.test(csp));
 }
 
+// 6. deployed JS bundles carry no key material
+{
+  const html = await (await fetch(`${base}/`)).text();
+  const srcs = [...html.matchAll(/<script[^>]+src="([^"]+\.js)"/g)].map((m) => m[1]);
+  check('shell references at least one JS bundle', srcs.length > 0, `${srcs.length} bundle(s)`);
+  for (const src of srcs) {
+    const js = await (await fetch(new URL(src, base))).text();
+    noLeaks(`bundle ${src.split('/').pop()}`, js);
+  }
+}
+
 console.log(failures === 0 ? '\nall smoke checks passed' : `\n${failures} check(s) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

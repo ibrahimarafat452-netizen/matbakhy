@@ -23,10 +23,10 @@ export interface Env {
   GEMINI_MODEL?: string;
   GROQ_API_KEY?: string;
   GROQ_MODEL?: string;
-  WORKERSAI_ID?: string;
-  WORKERSAI_TOKEN?: string;
+  CF_ACCOUNT_ID?: string;
+  CF_AI_TOKEN?: string;
   WORKERSAI_MODEL?: string;
-  STATE?: KV;
+  QUOTA_KV?: KV;
 }
 
 /** What a provider receives. `request` is the sanitised, validated request (mock providers use it to build fixtures). */

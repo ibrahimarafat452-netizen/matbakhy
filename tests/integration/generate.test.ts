@@ -16,7 +16,7 @@ const makeEnv = (): Env => ({
   DEVICE_SECRET: 'test-secret',
   IP_SALT: 'test-salt',
   ALLOWED_ORIGIN: 'https://loqma.pages.dev',
-  STATE: memKv(),
+  QUOTA_KV: memKv(),
 });
 
 const valid = (input: { request: Parameters<typeof mockValidRecipes>[0]; count: number }) => ({ recipes: mockValidRecipes(input.request, input.count) });
@@ -48,7 +48,7 @@ describe('the 7 backend scenarios', () => {
     const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
     const cookie = cookieFrom(first);
     const id = cookie.split('=')[1]!.split('.')[0]!;
-    await env.STATE!.put(`q:d:${id}:${dayKey(Date.now())}`, '5', { expirationTtl: 90000 });
+    await env.QUOTA_KV!.put(`q:d:${id}:${dayKey(Date.now())}`, '5', { expirationTtl: 90000 });
     const res = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
     expect(res.status).toBe(429);
     const body = await bodyJson<ApiError>(res);
@@ -100,7 +100,7 @@ describe('the 7 backend scenarios', () => {
     expect(JSON.stringify(body)).not.toContain('مش كفاية'); // raw AI text never leaks
     expect(p.calls).toBe(1);
     const id = cookieFrom(res).split('=')[1]!.split('.')[0]!;
-    expect(await env.STATE!.get(`q:d:${id}:${dayKey(Date.now())}`)).toBe('0'); // refunded
+    expect(await env.QUOTA_KV!.get(`q:d:${id}:${dayKey(Date.now())}`)).toBe('0'); // refunded
   });
   it('7 count=1 swap: exactly one recipe, different from excludedRecipeNames, one quota unit', async () => {
     const env = makeEnv();
@@ -173,7 +173,7 @@ describe('quota', () => {
     expect(first.status).toBe(503);
     const cookie = cookieFrom(first);
     const id = cookie.split('=')[1]!.split('.')[0]!;
-    expect(await env.STATE!.get(`q:d:${id}:${dayKey(Date.now())}`)).toBe('0'); // refunded
+    expect(await env.QUOTA_KV!.get(`q:d:${id}:${dayKey(Date.now())}`)).toBe('0'); // refunded
     const res = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [ok()] });
     expect((await bodyJson<GenerateResponse>(res)).quota.used).toBe(1); // failure cost nothing
   });
@@ -253,7 +253,7 @@ describe('Phase 5 reviewer items', () => {
     const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
     const cookie = cookieFrom(first);
     const id = cookie.split('=')[1]!.split('.')[0]!;
-    await env.STATE!.put(`q:d:${id}:${dayKey(Date.now())}`, '4', { expirationTtl: 90000 }); // one slot left
+    await env.QUOTA_KV!.put(`q:d:${id}:${dayKey(Date.now())}`, '4', { expirationTtl: 90000 }); // one slot left
     const N = 6;
     const results = await Promise.all(
       Array.from({ length: N }, () => handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] })),
@@ -262,7 +262,7 @@ describe('Phase 5 reviewer items', () => {
     for (const r of results) expect([200, 429]).toContain(r.status); // never a 5xx from contention
     expect(okCount).toBeGreaterThanOrEqual(1);
     // Non-atomic read-increment-write may let a concurrent batch through, but never more than the batch size.
-    const used = Number(await env.STATE!.get(`q:d:${id}:${dayKey(Date.now())}`));
+    const used = Number(await env.QUOTA_KV!.get(`q:d:${id}:${dayKey(Date.now())}`));
     expect(used).toBeLessThanOrEqual(4 + N); // cap + at most the in-flight overshoot
     expect(okCount).toBeLessThanOrEqual(N);
   });
@@ -275,7 +275,7 @@ describe('contract v1.1', () => {
     const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
     const cookie = cookieFrom(first);
     const id = cookie.split('=')[1]!.split('.')[0]!;
-    await env.STATE!.put(`q:d:${id}:${dayKey(Date.now())}`, '5', { expirationTtl: 90000 });
+    await env.QUOTA_KV!.put(`q:d:${id}:${dayKey(Date.now())}`, '5', { expirationTtl: 90000 });
     const daily = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
     expect((await bodyJson<ApiError>(daily)).error.reason).toBe('DEVICE_DAILY');
 
@@ -283,7 +283,7 @@ describe('contract v1.1', () => {
     const f2 = await handleGenerate(postGenerate(validBody()), env2, { providers: [ok()] });
     const c2 = cookieFrom(f2);
     const id2 = c2.split('=')[1]!.split('.')[0]!;
-    await env2.STATE!.put(`q:b:${id2}:${Math.floor(Date.now() / 60_000)}`, '6', { expirationTtl: 120 });
+    await env2.QUOTA_KV!.put(`q:b:${id2}:${Math.floor(Date.now() / 60_000)}`, '6', { expirationTtl: 120 });
     const burst = await handleGenerate(postGenerate(validBody(), { cookie: c2 }), env2, { providers: [ok()] });
     expect(burst.status).toBe(429);
     const bb = await bodyJson<ApiError>(burst);

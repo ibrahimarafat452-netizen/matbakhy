@@ -11,6 +11,7 @@ const SYSTEM = `You are the recipe engine of Loqma, an Egyptian home-cooking app
 Output rules (strict):
 - Reply with JSON only, matching the provided schema. No markdown, no commentary, no extra keys.
 - All user-facing text (name, description, ingredient notes, steps, tips, optionalAdditions, reason) in Egyptian Arabic dialect. No fusha, no English.
+- Tips and descriptions use the SAME Egyptian dialect as the steps. Never write fusha words like: يمكنك، تأكد من أن، احرص، تماماً، الماء، اترك. Say instead: ممكن تضيف، اتأكد إن، خد بالك، تمام، الميّة، سيب.
 - NEVER include nutrition numbers, calories, macros, or health/medical claims of any kind.
 
 Recipe rules (strict):
@@ -22,6 +23,7 @@ Recipe rules (strict):
 - Times must be realistic; totalTimeMinutes must equal prepTimeMinutes + cookTimeMinutes. If "quick" is true, total must be <= 30 minutes.
 - Respect mealType. If "light" is true, prefer lighter cooking methods (without any health claims).
 - Give real variety across recipes: different dishType values, different techniques.
+- Dish logic: combine only ingredients that are really cooked together in Egyptian home cooking. Do NOT force every selected ingredient into one dish; using a sensible subset, or a familiar side, is better than an unnatural combination. Do not add random garnishes (olives, lemon juice, parsley) where they do not belong.
 - Never propose a recipe whose name appears in excludedRecipeNames.
 - servings in each recipe must equal the requested servings.
 - If the ingredients cannot make a sensible recipe, return an empty recipes array plus a short Arabic "reason".

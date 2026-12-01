@@ -7,3 +7,6 @@ dist-ssr
 test-results
 playwright-report
 dist-ui-*
+.env
+.env.*
+!.env.example

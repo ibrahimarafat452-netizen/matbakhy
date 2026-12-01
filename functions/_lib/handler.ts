@@ -75,7 +75,7 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
   if (env.TURNSTILE_SECRET && !(await verifyTurnstile(env, request))) return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
 
   const ip = await ipHash(request, env);
-  const r = await reserve(env.STATE, device.id, ip, env, now());
+  const r = await reserve(env.QUOTA_KV, device.id, ip, env, now());
   if (!r.ok) {
     return fail('RATE_LIMITED', 429, {
       quota: r.quota,
@@ -85,7 +85,7 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
   }
 
   const providers = deps.providers ?? buildProviders(env);
-  const health = deps.health ?? new ProviderHealth(env.STATE, now);
+  const health = deps.health ?? new ProviderHealth(env.QUOTA_KV, now);
   const result = await runChain(providers, { request: clean, ctx, count: clean.count, env, health, now, budgets: deps.budgets, maxAttempts: deps.maxAttempts });
 
   if (!result.ok) {
