@@ -1,0 +1,38 @@
+/* Loqma design tokens. Brand palette from the product spec; derived tints verified by `npm run check:contrast`. */
+@theme {
+  --color-primary: #354b35;
+  --color-primary-hover: #2b3e2b;
+  --color-primary-pressed: #223222;
+  --color-on-primary: #f8f5ec;
+  --color-herb: #6e8658;
+  --color-herb-ink: #4a5f38;
+  --color-herb-tint: #e6ecdc;
+  --color-tomato: #c9664b;
+  --color-tomato-ink: #9c4128;
+  --color-tomato-tint: #f6e1da;
+  --color-on-tomato: #1f1a14;
+  --color-golden: #e7b85e;
+  --color-golden-ink: #6b4a0b;
+  --color-golden-tint: #f8ecd0;
+  --color-bg: #f8f5ec;
+  --color-surface: #ffffff;
+  --color-border: #e8e2d8;
+  --color-border-strong: #8a8474;
+  --color-text: #292820;
+  /* Spec #817B6D fails AA for body-size text on #F8F5EC (see contrast check); darkened to #6b6558. */
+  --color-text-soft: #6b6558;
+  --color-error: #a63a24;
+  --color-error-tint: #f9e3dd;
+  --color-success: #2f6b3a;
+  --color-success-tint: #dcefdf;
+  --color-disabled: #ece7dc;
+  --color-disabled-ink: #6f6a5d;
+  --color-focus: #1f5fbf;
+
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --spacing-gutter: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
