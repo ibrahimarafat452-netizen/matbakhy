@@ -84,6 +84,12 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
   const ctx: Context = buildContext(clean);
   if (ctx.selected.length === 0) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
 
+  // Fail closed: in production a missing secret must never silently turn the challenge off.
+  // (Tests/dev run with APP_ENV != production and no secret; the site key is only configured where the challenge is expected.)
+  if (env.APP_ENV === 'production' && env.TURNSTILE_SITEKEY && !env.TURNSTILE_SECRET) {
+    await bumpChallengeFailure(env, now(), 'misconfig');
+    return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
+  }
   if (env.TURNSTILE_SECRET) {
     const v = await verifyTurnstile(env, request);
     // Optional fail-open ONLY when Cloudflare's verifier is unreachable (env TURNSTILE_FAIL_OPEN=1, default off):

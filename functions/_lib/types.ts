@@ -17,6 +17,7 @@ export interface Env {
   PROVIDER_TIMEOUT_MS?: string;
   OVERALL_TIMEOUT_MS?: string;
   TURNSTILE_SECRET?: string;
+  TURNSTILE_SITEKEY?: string;
   /** "1" = skip the challenge only when Cloudflare siteverify is unreachable (limits still apply). Default off. */
   TURNSTILE_FAIL_OPEN?: string;
   MOCK_SCENARIO?: string;

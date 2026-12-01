@@ -318,3 +318,22 @@ describe('contract v1.1', () => {
     }
   });
 });
+
+describe('Turnstile fails closed', () => {
+  const prod = (extra: Partial<Env>): Env => ({ ...makeEnv(), APP_ENV: 'production', ...extra });
+  it('production with a site key but NO secret rejects (403 CHALLENGE_REQUIRED), never skips the check', async () => {
+    const calls = { n: 0 };
+    const p = new StubProvider('stub', 'm', [(input) => { calls.n++; return valid(input); }]);
+    const res = await handleGenerate(postGenerate(validBody()), prod({ TURNSTILE_SITEKEY: 'k' }), { providers: [p] });
+    expect(res.status).toBe(403);
+    expect((await bodyJson<ApiError>(res)).error.code).toBe('CHALLENGE_REQUIRED');
+    expect(calls.n).toBe(0); // no provider call, so no quota or provider spend
+  });
+  it('secret present but no token header -> 403, provider never called', async () => {
+    const calls = { n: 0 };
+    const p = new StubProvider('stub', 'm', [(input) => { calls.n++; return valid(input); }]);
+    const res = await handleGenerate(postGenerate(validBody()), prod({ TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 's' }), { providers: [p] });
+    expect(res.status).toBe(403);
+    expect(calls.n).toBe(0);
+  });
+});
