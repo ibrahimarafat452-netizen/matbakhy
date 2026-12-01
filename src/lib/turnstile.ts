@@ -1,10 +1,12 @@
 // Cloudflare Turnstile client. Active only when VITE_TURNSTILE_SITE_KEY is set at build time
 // (the site key is public by design; the secret stays server-side). When unset — local dev,
 // mock runs, tests — every function is a no-op and requests go out without a token.
-// Flow: lazy-load api.js once, render one managed widget offscreen, execute per request,
-// reset after each use (tokens are single-use and expire).
+// Flow: lazy-load api.js once, render one managed widget offscreen ONCE, then reset+execute
+// per request (tokens are single-use and expire). A challenge that never settles is capped
+// by a timeout so the generate flow always reaches its error state instead of spinning forever.
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const CHALLENGE_TIMEOUT_MS = 30_000;
 
 interface TurnstileApi {
   render(el: HTMLElement, opts: { sitekey: string; callback: (t: string) => void; 'error-callback': () => void; 'expired-callback': () => void }): string;
@@ -41,33 +43,83 @@ function loadScript(): Promise<void> {
 
 let widgetEl: HTMLElement | null = null;
 let widgetId: string | null = null;
+// The widget's callbacks are registered once at render; they dispatch to the in-flight mint.
+let pending: { resolve: (t: string) => void; reject: (e: Error) => void } | null = null;
 
-/** Returns a fresh single-use token, or null when Turnstile is not configured or unavailable. */
-export async function getTurnstileToken(): Promise<string | null> {
-  if (!SITE_KEY) return null;
-  try {
+function ensureWidget(api: TurnstileApi): string {
+  if (!widgetEl) {
+    widgetEl = document.createElement('div');
+    widgetEl.style.cssText = 'position:fixed;bottom:0;inset-inline-end:0;z-index:60';
+    widgetEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(widgetEl);
+  }
+  if (widgetId === null) {
+    widgetId = api.render(widgetEl, {
+      sitekey: SITE_KEY!,
+      callback: (t) => {
+        const p = pending;
+        pending = null;
+        p?.resolve(t);
+      },
+      'error-callback': () => {
+        const p = pending;
+        pending = null;
+        p?.reject(new Error('turnstile challenge failed'));
+      },
+      'expired-callback': () => {
+        const p = pending;
+        pending = null;
+        p?.reject(new Error('turnstile token expired'));
+      },
+    });
+  }
+  return widgetId;
+}
+
+function mintOnce(): Promise<string | null> {
+  return (async () => {
     await loadScript();
     const api = window.turnstile;
     if (!api) return null;
     return await new Promise<string>((resolve, reject) => {
-      if (!widgetEl) {
-        widgetEl = document.createElement('div');
-        widgetEl.style.cssText = 'position:fixed;bottom:0;inset-inline-end:0;z-index:60';
-        widgetEl.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(widgetEl);
+      const timer = setTimeout(() => {
+        pending = null;
+        resetTurnstile(); // drop the stuck widget so the next mint renders fresh
+        reject(new Error('turnstile challenge timed out'));
+      }, CHALLENGE_TIMEOUT_MS);
+      pending = {
+        resolve: (t) => {
+          clearTimeout(timer);
+          resolve(t);
+        },
+        reject: (e) => {
+          clearTimeout(timer);
+          reject(e);
+        },
+      };
+      try {
+        const id = ensureWidget(api);
+        api.reset(id); // re-arm the (possibly solved/expired) widget, then challenge again
+        api.execute(id);
+      } catch (e) {
+        clearTimeout(timer);
+        pending = null;
+        resetTurnstile();
+        reject(e instanceof Error ? e : new Error('turnstile render failed'));
       }
-      if (widgetId !== null) api.reset(widgetId);
-      widgetId = api.render(widgetEl, {
-        sitekey: SITE_KEY,
-        callback: (t) => resolve(t),
-        'error-callback': () => reject(new Error('turnstile challenge failed')),
-        'expired-callback': () => reject(new Error('turnstile token expired')),
-      });
-      api.execute(widgetId);
     });
-  } catch {
-    return null; // a failed challenge must not crash the flow; the server will answer CHALLENGE_REQUIRED
-  }
+  })().catch(() => null); // a failed challenge must not crash the flow; the server answers CHALLENGE_REQUIRED
+}
+
+// Tokens are single-use, so concurrent callers must not share one: serialize mints.
+let tail: Promise<unknown> = Promise.resolve();
+
+/** Returns a fresh single-use token, or null when Turnstile is not configured or unavailable. */
+export function getTurnstileToken(): Promise<string | null> {
+  if (!SITE_KEY) return Promise.resolve(null);
+  const p = tail.then(mintOnce);
+  tail = p.catch(() => undefined);
+  return p;
 }
 
 /** Drop the widget so the next token request starts a fresh challenge. */
