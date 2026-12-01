@@ -126,7 +126,7 @@ export default function Home() {
 
       <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 z-30 mx-auto h-[220px] max-w-[430px] bg-gradient-to-t from-cream via-cream to-transparent" />
       <div className="fixed inset-x-0 bottom-[92px] z-40 mx-auto max-w-[430px] bg-cream px-4 pt-3 pb-1">
-        <p className="mb-2 text-center text-[15px] text-ink-soft" aria-live="polite">{S.home.quotaLeft(quota.remaining, quota.limit)}</p>
+        <p className="mb-2 text-center text-[15px] text-ink-soft" aria-live="polite">{S.home.quotaLeft(quota.remaining)}</p>
         <motion.button type="button" disabled={!enabled} onClick={go} whileTap={enabled ? { scale: 0.97 } : undefined} key={String(enabled)}
           className={`h-14 w-full rounded-[28px] text-lg font-bold transition-colors ${enabled ? 'animate-pulseOnce bg-olive text-cream' : 'bg-cream-300 text-ink-soft/70'}`}>{S.home.suggest}</motion.button>
       </div>

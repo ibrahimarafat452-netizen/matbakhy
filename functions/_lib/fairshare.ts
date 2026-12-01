@@ -11,6 +11,7 @@
 //   guaranteed drops to GUARANTEED_MIN when the reserved pool cannot cover new devices
 //   4 Cairo time slices with carry-over; recompute per slice, nothing stored per device.
 import { resetAtSec } from './quota';
+import type { Env } from './types';
 
 export const GUARANTEED = 3;
 export const GUARANTEED_MIN = 2;
@@ -49,6 +50,8 @@ export interface FairShareConfig {
   safety: number;
   pressureClose: number;
   slicesPerDay: number;
+  /** Test/dev override: skip the capacity math and offer this many extra (still capped by maxExtra). */
+  fixedAllowance?: number;
 }
 export const defaultConfig = (): FairShareConfig => ({
   budgets: DEFAULT_BUDGETS,
@@ -62,6 +65,16 @@ export const defaultConfig = (): FairShareConfig => ({
   pressureClose: PRESSURE_CLOSE,
   slicesPerDay: SLICES_PER_DAY,
 });
+
+/** Env overrides (e2e/dev determinism); production runs on the measured defaults. */
+export const configFromEnv = (env: Env): FairShareConfig => {
+  const cfg = defaultConfig();
+  if (env.QUOTA_GUARANTEED) cfg.guaranteed = Math.max(1, Number(env.QUOTA_GUARANTEED) || cfg.guaranteed);
+  if (env.QUOTA_DEVICE_CAP) cfg.deviceCap = Math.max(cfg.guaranteed, Number(env.QUOTA_DEVICE_CAP) || cfg.deviceCap);
+  if (env.QUOTA_MAX_EXTRA !== undefined) cfg.maxExtra = Math.max(0, Number(env.QUOTA_MAX_EXTRA) || 0);
+  if (env.FAIRSHARE_FIXED_ALLOWANCE !== undefined) cfg.fixedAllowance = Math.max(0, Number(env.FAIRSHARE_FIXED_ALLOWANCE) || 0);
+  return cfg;
+};
 
 /** Which 6h Cairo slice (0..3) the instant falls in. */
 export const sliceIndex = (now: number, slicesPerDay = SLICES_PER_DAY): number => {
@@ -103,6 +116,7 @@ export function extraAllowance(args: {
   cfg?: FairShareConfig;
 }): number {
   const cfg = args.cfg ?? defaultConfig();
+  if (cfg.fixedAllowance !== undefined) return Math.min(cfg.maxExtra, cfg.fixedAllowance);
   const total = cfg.budgets.reduce((s, b) => s + b.dailyBudget, 0);
   const slice = sliceIndex(args.now, cfg.slicesPerDay);
   const cumulativeTarget = (total * (slice + 1)) / cfg.slicesPerDay;
@@ -116,6 +130,7 @@ export function extraAllowance(args: {
 /** Extra tier closes under pressure: general pool below PRESSURE_CLOSE of its daily size. */
 export function extraTierClosed(args: { devicesSeen: number; generalSpentToday: number; cfg?: FairShareConfig }): boolean {
   const cfg = args.cfg ?? defaultConfig();
+  if (cfg.fixedAllowance !== undefined) return cfg.fixedAllowance <= 0;
   const pool = generalPoolSize(args.devicesSeen, cfg);
   if (pool <= 0) return true;
   return pool - args.generalSpentToday < pool * cfg.pressureClose;

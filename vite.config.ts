@@ -28,6 +28,9 @@ function apiDevPlugin(): Plugin {
     PROVIDER_TIMEOUT_MS: '1500',
     OVERALL_TIMEOUT_MS: '3000',
     MOCK_DELAY_MS: '200', // deterministic mock latency so e2e can assert loading/skeleton states
+    FAIRSHARE_FIXED_ALLOWANCE: '2', // deterministic e2e: 3 guaranteed + 2 extra = 5/day, no capacity math
+    BURST_10MIN: '60', // e2e drains the daily quota in one sitting; burst limits are tested separately
+    IP_PER_MIN: '60',
     QUOTA_KV: STATE, // handlers read env.QUOTA_KV; STATE is the in-memory KV shim
   };
   const handle = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {

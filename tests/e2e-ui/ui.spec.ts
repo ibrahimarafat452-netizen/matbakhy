@@ -18,7 +18,7 @@ async function suggest(p: Page, names = ['فراخ', 'رز', 'بصل']) {
 }
 const ANOTHER = 'اقترح غيرهم';
 const cards = (p: Page) => p.locator('article');
-const quotaText = (p: Page) => p.getByText(/متبقي لك النهارده/);
+const quotaText = (p: Page) => p.getByText(/باقي لك/);
 
 test.beforeEach(async ({ page }, ti) => { ti.setTimeout(60_000); await page.request.get('/api/__test-reset'); });
 
@@ -36,7 +36,7 @@ test('no demo badge in the production build, and no external requests', async ({
 test('full journey: quota from server, generate, detail, favorite + history persist across reload', async ({ page: p }) => {
   const errs: string[] = []; p.on('pageerror', (e) => { if (!/ServiceWorker/.test(String(e))) errs.push(String(e)); }); // sw.js is built by the full build script, not by this vite-only build
   await home(p);
-  await expect(quotaText(p)).toContainText('5 من 5');
+  await expect(quotaText(p)).toContainText('5 تجارب');
   await suggest(p);
   await expect(cards(p)).toHaveCount(3);
   expect((await serverQuota(p)).remaining).toBe(4);
@@ -48,7 +48,7 @@ test('full journey: quota from server, generate, detail, favorite + history pers
   await p.reload();
   await expect(p.getByRole('button', { name: 'ابدأ الطبخ' })).toBeVisible(); // recipe survives reload via cache
   await home(p);
-  await expect(quotaText(p)).toContainText('4 من 5'); // quota restored from /api/quota on load
+  await expect(quotaText(p)).toContainText('4 تجارب'); // quota restored from /api/quota on load
   await p.getByRole('link', { name: 'المفضلة' }).click();
   await expect(p.getByText(first).first()).toBeVisible();
   await p.getByRole('link', { name: 'آخر وصفات' }).click();
@@ -68,7 +68,7 @@ test('quota runs 5 to 0 through the UI, then the DEVICE_DAILY state', async ({ p
   // 6th request: the server refuses with RATE_LIMITED / DEVICE_DAILY; the UI keeps the recipes and says so
   await p.getByRole('button', { name: ANOTHER }).click().catch(() => {});
   await p.getByRole('link', { name: 'الرئيسية' }).click().catch(() => {});
-  await expect(quotaText(p)).toContainText('0 من 5');
+  await expect(quotaText(p)).toContainText('0 تجارب');
 });
 
 test('RATE_LIMITED reason picks the text: DEVICE_DAILY vs GLOBAL_DAILY vs BURST', async ({ page: p }) => {

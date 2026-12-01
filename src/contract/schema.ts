@@ -82,7 +82,10 @@ export const generateRequestSchema = z.strictObject({
 export type GenerateRequest = z.infer<typeof generateRequestSchema>;
 
 export interface GenerateResponse { recipes: Recipe[]; metadata: { model: string; attempts: number; requestId: string }; quota: QuotaInfo }
-export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number }
+export const QUOTA_TIERS = ['guaranteed', 'extra', 'closed'] as const;
+export type QuotaTier = (typeof QUOTA_TIERS)[number];
+/** limit: today's ceiling for this device (3 guaranteed + extra consumed, cap 7). remaining: what it can still do right now. tier: guaranteed | extra | closed (reason: extra-closed under pressure, device-cap at the ceiling). */
+export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number; tier?: QuotaTier; reason?: 'extra-closed' | 'device-cap' }
 export type ErrorCode = (typeof ERROR_CODES)[number];
 export interface ApiError { error: { code: ErrorCode; message: string; hint?: string; requestId: string; reason?: RateLimitReason }; quota?: QuotaInfo }
 

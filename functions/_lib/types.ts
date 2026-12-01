@@ -10,9 +10,14 @@ export interface Env {
   ALLOWED_ORIGIN?: string;
   DEVICE_SECRET?: string;
   IP_SALT?: string;
-  QUOTA_PER_DAY?: string;
+  QUOTA_GUARANTEED?: string; // guaranteed generations per device per Cairo day (default 3)
+  QUOTA_DEVICE_CAP?: string; // hard ceiling per device per day (default 7)
+  QUOTA_MAX_EXTRA?: string; // max extra beyond guaranteed (default 4)
+  FAIRSHARE_FIXED_ALLOWANCE?: string; // test/dev: skip capacity math, offer this many extra
   IP_DAILY_LIMIT?: string;
-  BURST_PER_MIN?: string;
+  BURST_10MIN?: string; // generations per 10 minutes per device (default 3)
+  IP_PER_MIN?: string; // requests per minute per IP (default 5)
+  CONCURRENT_PER_DEVICE?: string; // in-flight generations per device (default 1)
   GLOBAL_DAILY_CAP?: string;
   PROVIDER_TIMEOUT_MS?: string;
   OVERALL_TIMEOUT_MS?: string;

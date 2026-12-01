@@ -4,6 +4,7 @@
 // tradeoff (Cloudflare Rate Limiting rules remain the stricter option once the account exists; see BLOCKERS.md).
 import type { Env, KV } from './types';
 import type { QuotaInfo } from '../../src/lib/recipe-engine/schema';
+import { configFromEnv, deviceTier, effectiveDevices, type FairShareConfig, type QuotaTier } from './fairshare';
 
 export const COOKIE_NAME = 'loqma_did';
 const FALLBACK_SECRET = 'loqma-dev-insecure-secret'; // local dev only; production must set DEVICE_SECRET
@@ -86,29 +87,51 @@ export async function ipHash(request: Request, env: Env): Promise<string> {
 }
 
 export interface Limits {
-  perDay: number;
   ipPerDay: number;
-  burstPerMin: number;
+  burst10Min: number; // generations per 10 minutes per device (lead: 3)
+  ipPerMin: number; // requests per minute per IP (lead: 5)
+  concurrent: number; // in-flight generations per device (lead: 1)
   globalCap?: number;
 }
 export const limits = (env: Env): Limits => ({
-  perDay: Math.max(1, Number(env.QUOTA_PER_DAY) || 5),
   ipPerDay: Math.max(1, Number(env.IP_DAILY_LIMIT) || 60),
-  burstPerMin: Math.max(1, Number(env.BURST_PER_MIN) || 6),
+  burst10Min: Math.max(1, Number(env.BURST_10MIN) || 3),
+  ipPerMin: Math.max(1, Number(env.IP_PER_MIN) || 5),
+  concurrent: Math.max(1, Number(env.CONCURRENT_PER_DEVICE) || 1),
   ...(env.GLOBAL_DAILY_CAP ? { globalCap: Math.max(1, Number(env.GLOBAL_DAILY_CAP)) } : {}),
 });
 
 interface CounterKeys {
   device: string;
   ip: string;
-  burst: string;
+  w10: string; // 10-minute generation window per device
+  ipm: string; // per-minute request window per IP
+  conc: string; // in-flight marker per device
+  seen: string; // first-seen-today marker per device
+  devs: string; // distinct devices seen today (planning input)
+  gen: string; // general-pool generations spent today
   global?: string;
 }
 const keys = (deviceId: string, ip: string, now: number): CounterKeys => ({
   device: `q:d:${deviceId}:${dayKey(now)}`,
   ip: `q:ip:${ip}:${dayKey(now)}`,
-  burst: `q:b:${deviceId}:${Math.floor(now / 60_000)}`,
+  w10: `q:w10:${deviceId}:${Math.floor(now / 600_000)}`,
+  ipm: `q:ipm:${ip}:${Math.floor(now / 60_000)}`,
+  conc: `q:conc:${deviceId}`,
+  seen: `q:seen:${deviceId}:${dayKey(now)}`,
+  devs: `q:devs:${dayKey(now)}`,
+  gen: `q:gen:${dayKey(now)}`,
 });
+
+/** What the device could still do right now, and the honest number the UI counts down. */
+const view = (d: number, devicesSeen: number, gen: number, now: number, cfg: FairShareConfig) => {
+  const t = deviceTier({ usedToday: d, now, devicesSeen, generalSpentToday: gen, cfg });
+  const guaranteedLeft = Math.max(0, cfg.guaranteed - d);
+  const extraLeft = t.tier === 'closed' ? 0 : Math.max(0, Math.min(t.extraAllowance, cfg.deviceCap) - Math.max(0, d - cfg.guaranteed));
+  const remaining = Math.max(0, Math.min(cfg.deviceCap - d, guaranteedLeft + extraLeft));
+  const quota: QuotaInfo = { limit: t.limit, used: Math.min(d, t.limit), remaining, resetAt: resetAtSec(now), tier: t.tier as QuotaTier, ...(t.reason ? { reason: t.reason } : {}) };
+  return { t, quota };
+};
 
 const getCount = async (kv: KV | undefined, key: string): Promise<number> => {
   try {
@@ -125,39 +148,81 @@ const putCount = async (kv: KV | undefined, key: string, n: number, ttlSec: numb
   }
 };
 
-/** Reserves one generation across device/IP/burst(/global) counters. Call refund() if the generation fails. */
-export async function reserve(kv: KV | undefined, deviceId: string, ip: string, env: Env, now = Date.now()): Promise<{ ok: boolean; quota: QuotaInfo; reason?: 'device' | 'ip' | 'burst' | 'global'; refund: () => Promise<void> }> {
+export interface ReserveResult {
+  ok: boolean;
+  quota: QuotaInfo;
+  reason?: 'device' | 'ip' | 'burst' | 'global';
+  /** Marks the reservation consumed: clears the in-flight marker and charges the general pool on the extra tier. */
+  commit: () => Promise<void>;
+  /** Returns the reservation (generation failed): restores counters, clears the in-flight marker. */
+  refund: () => Promise<void>;
+}
+
+/** Reserves one generation across fair-share/device/IP/burst(/global) counters. Call refund() if the generation fails, commit() when it succeeds. */
+export async function reserve(kv: KV | undefined, deviceId: string, ip: string, env: Env, now = Date.now()): Promise<ReserveResult> {
   const L = limits(env);
+  const cfg = configFromEnv(env);
   const k = keys(deviceId, ip, now);
   const gk = L.globalCap ? `q:g:${dayKey(now)}` : undefined;
-  const [d, i, b, g] = await Promise.all([getCount(kv, k.device), getCount(kv, k.ip), getCount(kv, k.burst), gk ? getCount(kv, gk) : Promise.resolve(0)]);
-  const quota: QuotaInfo = { limit: L.perDay, used: d, remaining: Math.max(0, L.perDay - d), resetAt: resetAtSec(now) };
+  const [d, i, w10, ipm, conc, seen, devs, gen, g] = await Promise.all([
+    getCount(kv, k.device),
+    getCount(kv, k.ip),
+    getCount(kv, k.w10),
+    getCount(kv, k.ipm),
+    getCount(kv, k.conc),
+    getCount(kv, k.seen),
+    getCount(kv, k.devs),
+    getCount(kv, k.gen),
+    gk ? getCount(kv, gk) : Promise.resolve(0),
+  ]);
+  const devicesSeen = effectiveDevices(devs + (seen ? 0 : 1), cfg); // this device counts even on its first contact
+  const { t, quota } = view(d, devicesSeen, gen, now, cfg);
   const noop = async () => {};
-  if (d >= L.perDay) return { ok: false, quota, reason: 'device', refund: noop };
-  if (i >= L.ipPerDay) return { ok: false, quota, reason: 'ip', refund: noop };
-  if (b >= L.burstPerMin) return { ok: false, quota, reason: 'burst', refund: noop };
-  if (gk && L.globalCap && g >= L.globalCap) return { ok: false, quota, reason: 'global', refund: noop };
+  const deny = (reason: ReserveResult['reason']): ReserveResult => ({ ok: false, quota, reason, commit: noop, refund: noop });
+  if (conc >= L.concurrent) return deny('burst'); // one generation at a time per device
+  if (w10 >= L.burst10Min) return deny('burst');
+  if (ipm >= L.ipPerMin) return deny('burst');
+  if (t.tier === 'closed') return deny('device');
+  if (i >= L.ipPerDay) return deny('ip');
+  if (gk && L.globalCap && g >= L.globalCap) return deny('global');
   const ttl = Math.ceil((resetAtSec(now) * 1000 - now) / 1000) + 3600;
   await Promise.all([
     putCount(kv, k.device, d + 1, ttl),
     putCount(kv, k.ip, i + 1, ttl),
-    putCount(kv, k.burst, b + 1, 120),
+    putCount(kv, k.w10, w10 + 1, 1200),
+    putCount(kv, k.ipm, ipm + 1, 120),
+    putCount(kv, k.conc, 1, 60), // backstop TTL; commit/refund clear it
+    ...(seen ? [] : [putCount(kv, k.seen, 1, ttl), putCount(kv, k.devs, devs + 1, ttl)]),
     gk ? putCount(kv, gk, g + 1, ttl) : Promise.resolve(),
   ]);
+  const clearConc = async () => {
+    try {
+      await kv?.delete(k.conc);
+    } catch {
+      /* marker expires on its own within 60s */
+    }
+  };
+  const commit = async () => {
+    await clearConc();
+    if (t.tier === 'extra') await putCount(kv, k.gen, gen + 1, ttl); // extra-tier generations spend the general pool
+  };
   const refund = async () => {
+    await clearConc();
     await Promise.all([
       putCount(kv, k.device, d, ttl),
       putCount(kv, k.ip, i, ttl),
-      putCount(kv, k.burst, b, 120),
+      putCount(kv, k.w10, w10, 1200),
+      putCount(kv, k.ipm, ipm, 120),
       gk ? putCount(kv, gk, g, ttl) : Promise.resolve(),
     ]);
   };
-  return { ok: true, quota: { ...quota, used: d + 1, remaining: Math.max(0, L.perDay - d - 1) }, refund };
+  return { ok: true, quota: view(d + 1, devicesSeen, gen + (t.tier === 'extra' ? 1 : 0), now, cfg).quota, commit, refund };
 }
 
 /** Read-only quota view for GET /api/quota. */
 export async function quotaInfo(kv: KV | undefined, deviceId: string, env: Env, now = Date.now()): Promise<QuotaInfo> {
-  const L = limits(env);
-  const used = await getCount(kv, `q:d:${deviceId}:${dayKey(now)}`);
-  return { limit: L.perDay, used: Math.min(used, L.perDay), remaining: Math.max(0, L.perDay - used), resetAt: resetAtSec(now) };
+  const cfg = configFromEnv(env);
+  const day = dayKey(now);
+  const [d, devs, gen] = await Promise.all([getCount(kv, `q:d:${deviceId}:${day}`), getCount(kv, `q:devs:${day}`), getCount(kv, `q:gen:${day}`)]);
+  return view(d, effectiveDevices(devs, cfg), gen, now, cfg).quota;
 }

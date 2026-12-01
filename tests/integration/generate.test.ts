@@ -17,6 +17,11 @@ const makeEnv = (): Env => ({
   IP_SALT: 'test-salt',
   ALLOWED_ORIGIN: 'https://loqma.pages.dev',
   QUOTA_KV: memKv(),
+  // Deterministic quota: 3 guaranteed + 2 extra = 5/day, capacity math off; burst windows wide open
+  // (the burst tests below set their own counters), concurrency stays at the real default of 1.
+  FAIRSHARE_FIXED_ALLOWANCE: '2',
+  BURST_10MIN: '60',
+  IP_PER_MIN: '60',
 });
 
 const valid = (input: { request: Parameters<typeof mockValidRecipes>[0]; count: number }) => ({ recipes: mockValidRecipes(input.request, input.count) });
@@ -109,7 +114,7 @@ describe('the 7 backend scenarios', () => {
     const body = await bodyJson<GenerateResponse>(res);
     expect(body.recipes).toHaveLength(1);
     expect(body.recipes[0]!.name).not.toBe('فراخ مع رز');
-    expect(body.quota).toMatchObject({ limit: 5, used: 1, remaining: 4 });
+    expect(body.quota).toMatchObject({ limit: 3, used: 1, remaining: 4 }); // limit = 3 guaranteed until extra is consumed
   });
 });
 
@@ -194,14 +199,46 @@ describe('quota', () => {
     const first = await quotaGet({ request: new Request('https://loqma.test/api/quota'), env });
     expect(first.status).toBe(200);
     const q1 = (await first.json()) as { limit: number; used: number; remaining: number; resetAt: number };
-    expect(q1).toMatchObject({ limit: 5, used: 0, remaining: 5 });
+    expect(q1).toMatchObject({ limit: 3, used: 0, remaining: 5 }); // remaining counts guaranteed + fixed extra (3+2)
     expect(q1.resetAt).toBeGreaterThan(Date.now() / 1000);
     const cookie = cookieFrom(first);
     await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [ok()] });
     const second = await quotaGet({ request: new Request('https://loqma.test/api/quota', { headers: { cookie } }), env });
-    expect((await second.json()) as typeof q1).toMatchObject({ limit: 5, used: 1, remaining: 4 });
+    expect((await second.json()) as typeof q1).toMatchObject({ limit: 3, used: 1, remaining: 4 });
     const third = await quotaGet({ request: new Request('https://loqma.test/api/quota', { headers: { cookie } }), env });
     expect((await third.json()) as typeof q1).toMatchObject({ used: 1 }); // still 1: reads are free
+  });
+  it('one generation at a time per device: an in-flight marker makes the next request BURST', async () => {
+    const env = makeEnv();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [ok()] });
+    const cookie = cookieFrom(first);
+    const id = cookie.split('=')[1]!.split('.')[0]!;
+    await env.QUOTA_KV!.put(`q:conc:${id}`, '1', { expirationTtl: 60 });
+    const res = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [ok()] });
+    expect(res.status).toBe(429);
+    expect((await bodyJson<ApiError>(res)).error.reason).toBe('BURST');
+    // and the marker is gone once the in-flight request commits/refunds, so sequential use is unaffected
+    await env.QUOTA_KV!.delete(`q:conc:${id}`);
+    const after = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [ok()] });
+    expect(after.status).toBe(200);
+  });
+  it('extra tier: generation 4 charges the general pool; guaranteed generations do not', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    expect(first.status).toBe(200);
+    const cookie = cookieFrom(first);
+    const id = cookie.split('=')[1]!.split('.')[0]!;
+    const day = dayKey(Date.now());
+    expect(await env.QUOTA_KV!.get(`q:gen:${day}`)).toBeNull(); // guaranteed tier spends the reserved pool only
+    expect(((await first.json()) as GenerateResponse).quota.tier).toBe('guaranteed');
+    await env.QUOTA_KV!.put(`q:d:${id}:${day}`, '3', { expirationTtl: 90000 }); // 3 guaranteed consumed
+    const fourth = await handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] });
+    expect(fourth.status).toBe(200);
+    expect(((await fourth.json()) as GenerateResponse).quota.tier).toBe('extra');
+    expect(await env.QUOTA_KV!.get(`q:gen:${day}`)).toBe('1'); // extra tier spends the general pool
+    const view = await quotaGet({ request: new Request('https://loqma.test/api/quota', { headers: { cookie } }), env });
+    expect(((await view.json()) as { tier?: string }).tier).toBe('extra');
   });
 });
 
@@ -283,7 +320,7 @@ describe('contract v1.1', () => {
     const f2 = await handleGenerate(postGenerate(validBody()), env2, { providers: [ok()] });
     const c2 = cookieFrom(f2);
     const id2 = c2.split('=')[1]!.split('.')[0]!;
-    await env2.QUOTA_KV!.put(`q:b:${id2}:${Math.floor(Date.now() / 60_000)}`, '6', { expirationTtl: 120 });
+    await env2.QUOTA_KV!.put(`q:w10:${id2}:${Math.floor(Date.now() / 600_000)}`, '60', { expirationTtl: 1200 });
     const burst = await handleGenerate(postGenerate(validBody(), { cookie: c2 }), env2, { providers: [ok()] });
     expect(burst.status).toBe(429);
     const bb = await bodyJson<ApiError>(burst);

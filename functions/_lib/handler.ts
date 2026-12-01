@@ -94,6 +94,7 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
     return fail(result.code, status, { hint: result.code === 'NO_VALID_RECIPES' ? t.api.noValidHint : t.api.retryHint });
   }
 
+  await r.commit(); // reservation consumed: clears the in-flight marker, charges the general pool on the extra tier
   const quota = { ...r.quota };
   const body: GenerateResponse = {
     recipes: result.recipes,
