@@ -139,6 +139,6 @@ Vite dev middleware).
 | `AI_UNAVAILABLE` on every request | no provider key set, or every provider's breaker is parked (re-probes ~2h) |
 | `RATE_LIMITED` with `reason` | quota hit: `DEVICE_DAILY` (5/day per device), `IP_DAILY`, `GLOBAL_DAILY`, or `BURST`; reset at midnight Africa/Cairo |
 | `CHALLENGE_REQUIRED` | Turnstile on, token missing/expired/failed — client retries once automatically |
-| Quota resets when isolates restart | KV binding `STATE` missing — set the namespace IDs in `wrangler.toml` |
+| Quota resets when isolates restart | KV binding `QUOTA_KV` missing — set the namespace IDs in `wrangler.toml` |
 | Widget does not render | `VITE_TURNSTILE_SITE_KEY` missing at build time, or CSP blocks (check `_headers`) |
 | `wrangler` 401/403 | `CLOUDFLARE_API_TOKEN` missing or lacks Pages/KV edit on the account |

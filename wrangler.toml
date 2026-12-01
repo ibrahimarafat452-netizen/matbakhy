@@ -23,7 +23,7 @@ OVERALL_TIMEOUT_MS = "25000" # whole failover chain budget
 # GLOBAL_DAILY_CAP = "2000"  # uncomment to cap total generations/day across all users
 
 # Rate-limit / quota / circuit-breaker state. Namespace IDs come from the Cloudflare dashboard
-# (Workers & Pages > KV) or `wrangler kv namespace create STATE` — one per environment.
+# (Workers & Pages > KV) or `wrangler kv namespace create QUOTA_KV` — one per environment.
 # Without this binding the app still runs, but state is per-isolate memory only (weaker limits).
 [[kv_namespaces]]
 binding = "QUOTA_KV"
