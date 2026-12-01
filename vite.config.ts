@@ -103,5 +103,19 @@ const fromConfig = () => ({
 export default defineConfig({
   plugins: [react(), tailwindcss(), fromConfig(), apiDevPlugin()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
+  build: {
+    rollupOptions: {
+      output: {
+        // Split heavy vendors into parallel-loaded chunks: lower TBT (smaller parse/execute tasks)
+        // without lengthening the module chain (static chunks are modulepreloaded in parallel).
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils')) return 'motion';
+          if (id.includes('react')) return 'react';
+          return undefined;
+        },
+      },
+    },
+  },
   test: { include: ['tests/unit/**/*.test.ts', 'tests/integration/**/*.test.ts'] },
 });

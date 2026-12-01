@@ -15,8 +15,9 @@ export function Photo({ src, alt = '', className = '', imgClassName = '', layout
         <div role="img" aria-label={alt || 'صورة'} className="absolute inset-0 flex items-center justify-center text-ink-soft"><ImageOff size={24} aria-hidden /></div>
       ) : (
         <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false}
+          fetchPriority={eager ? 'high' : undefined}
           onLoad={() => setState('ok')} onError={() => setState('err')}
-          className={`h-full w-full object-cover transition-opacity duration-500 ${blend ? 'mix-blend-multiply' : ''} ${state === 'ok' ? 'opacity-100' : 'opacity-0'} ${imgClassName}`} />
+          className={`h-full w-full object-cover ${eager ? 'opacity-100' : `transition-opacity duration-500 ${state === 'ok' ? 'opacity-100' : 'opacity-0'}`} ${blend ? 'mix-blend-multiply' : ''} ${imgClassName}`} />
       )}
     </Wrap>
   );

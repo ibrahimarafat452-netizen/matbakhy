@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import Home from '../pages/Home';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { BottomNav } from '../components/layout/BottomNav';
@@ -7,7 +8,6 @@ import { Splash } from '../pages/Splash';
 import { useStore } from './store';
 import { HIDE_NAV } from '../components/layout/BottomNav';
 
-const Home = lazy(() => import('../pages/Home'));
 const Ingredients = lazy(() => import('../pages/Ingredients'));
 const Loading = lazy(() => import('../pages/Loading'));
 const Results = lazy(() => import('../pages/Results'));
@@ -21,8 +21,13 @@ const NotFound = lazy(() => import('../pages/NotFound'));
 
 function Page({ children, plain }: { children: React.ReactNode; plain?: boolean }) {
   const reduce = useReducedMotion();
+  // The very first page mounts already visible (the HTML may be prerendered): skip the
+  // entrance fade when this is the app's initial location (StaticRouter has no key, and
+  // the browser history's initial entry key is "default"). Later route changes fade in.
+  const locKey = useLocation().key;
+  const isFirst = !locKey || locKey === 'default';
   return (
-    <motion.div initial={{ opacity: 0, y: reduce || plain ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ duration: 0.24, ease: 'easeOut' }}>
+    <motion.div initial={isFirst ? false : { opacity: 0, y: reduce || plain ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ duration: 0.24, ease: 'easeOut' }}>
       {children}
     </motion.div>
   );

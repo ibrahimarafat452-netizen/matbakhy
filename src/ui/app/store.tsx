@@ -17,7 +17,7 @@ export type DevScreen = 'ingredients' | 'results' | 'detail' | 'favorites' | 'hi
 export interface Prefs { light: boolean; quick: boolean; easy: boolean }
 export interface Toast { id: number; text: string; actionLabel?: string; onAction?: () => void }
 /** Why the last generation failed; Results renders the matching state view. */
-export type GenError = 'NETWORK' | 'RATE_DEVICE' | 'RATE_GLOBAL' | 'RATE_BURST' | 'NO_RECIPES' | 'UNAVAILABLE';
+export type GenError = 'NETWORK' | 'RATE_DEVICE' | 'RATE_IP' | 'RATE_GLOBAL' | 'RATE_BURST' | 'NO_RECIPES' | 'UNAVAILABLE';
 
 interface State {
   selection: SelectedIngredient[]; lastSelection: SelectedIngredient[]; mealType: MealType; servings: number; prefs: Prefs;

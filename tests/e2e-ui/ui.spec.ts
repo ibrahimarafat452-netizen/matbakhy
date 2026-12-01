@@ -1,4 +1,6 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 
 // New UI (src/ui) end to end against the real handler + mock provider. Server quota is the truth:
 // we read /api/quota with the page's own cookie jar.
@@ -179,4 +181,40 @@ test('all simulated providers down (chain-down): AI_UNAVAILABLE state, quota ref
   await home(p); await suggest(p);
   await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible({ timeout: 20_000 });
   expect((await serverQuota(p)).remaining).toBe(5); // failed generation is refunded
+});
+
+test('every local image has a credit and loads', async ({ request }) => {
+  // credits.json must parse and validate (the credits page fails loudly otherwise)
+  const credits = JSON.parse(readFileSync('public/credits.json', 'utf8')) as { file: string; author: string; license: string; source: string }[];
+  const files: string[] = [];
+  const walk = (d: string) => readdirSync(d).forEach((f) => { const q = join(d, f); if (statSync(q).isDirectory()) walk(q); else files.push(q.replace(/^public\//, '')); });
+  walk('public/img');
+  expect(files.length).toBe(110);
+  expect(credits.length).toBe(110);
+  for (const f of files) {
+    const c = credits.find((x) => x.file === f);
+    expect(c, `credit for ${f}`).toBeTruthy();
+    expect(c!.author.length).toBeGreaterThan(0);
+    expect(c!.license).toMatch(/CC|Public/);
+    expect(c!.source).toMatch(/^https:/);
+  }
+  for (const f of files) {
+    const r = await request.get('/' + f);
+    expect(r.status(), f).toBe(200);
+    expect(r.headers()['content-type']).toContain('image/webp');
+  }
+  // no dangling entries: every credited file exists
+  for (const c of credits) expect(files, c.file).toContain(c.file);
+});
+
+test('credits page renders the list, and fails loudly when credits.json is broken', async ({ page: p }) => {
+  await p.goto('/credits');
+  const items = p.locator('main').getByRole('listitem');
+  await expect(items.first()).toBeVisible();
+  expect(await items.count()).toBe(110);
+  await p.route('**/credits.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{broken' }));
+  await p.goto('/');
+  await p.getByRole('link', { name: 'الحقوق' }).click();
+  await expect(p.getByRole('alert')).toBeVisible();
+  await expect(p.getByText('قايمة الحقوق مش متاحة دلوقتي')).toBeVisible();
 });

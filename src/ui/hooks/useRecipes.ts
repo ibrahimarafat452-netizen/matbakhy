@@ -17,7 +17,8 @@ function toError(e: unknown): { error: GenError | 'ABORTED'; quota?: QuotaInfo }
   if (e.code === 'NO_VALID_RECIPES') return { error: 'NO_RECIPES', ...q };
   if (e.code === 'RATE_LIMITED') {
     // `reason` is a field of the RATE_LIMITED error, not a separate code
-    if (e.reason === 'DEVICE_DAILY' || e.reason === 'IP_DAILY') return { error: 'RATE_DEVICE', ...q };
+    if (e.reason === 'DEVICE_DAILY') return { error: 'RATE_DEVICE', ...q };
+    if (e.reason === 'IP_DAILY') return { error: 'RATE_IP', ...q };
     if (e.reason === 'GLOBAL_DAILY') return { error: 'RATE_GLOBAL', ...q };
     return { error: 'RATE_BURST', ...q };
   }

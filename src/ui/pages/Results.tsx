@@ -47,6 +47,7 @@ export default function Results() {
   else if (offline || rec.genError === 'NETWORK') body = <StateView icon={WifiOff} tone="tomato" title={S.errors.offline.title} text={S.errors.offline.text} action={S.errors.offline.action} onAction={retry} />;
   else if (rec.genError === 'RATE_GLOBAL') body = <StateView icon={Hourglass} title={S.errors.rateGlobal.title} text={S.errors.rateGlobal.text} action={S.errors.rateGlobal.action} onAction={() => nav('/favorites')} />;
   else if (rec.genError === 'RATE_BURST') body = <StateView icon={Hourglass} title={S.errors.rateBurst.title} text={S.errors.rateBurst.text} action={S.errors.rateBurst.action} onAction={retry} />;
+  else if (rec.genError === 'RATE_IP') body = <StateView icon={Hourglass} title={S.errors.rateIp.title} text={S.errors.rateIp.text} action={S.errors.rateIp.action} onAction={() => nav('/favorites')} />;
   else if (rec.genError === 'RATE_DEVICE' && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quota.text} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
   else if (rec.genError === 'NO_RECIPES') body = <StateView icon={CircleSlash} title={S.errors.noRecipes.title} text={S.errors.noRecipes.text} action={S.errors.noRecipes.action} onAction={() => nav('/ingredients')} />;
   else if (forced === 'error' || rec.genError === 'UNAVAILABLE') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.generic.title} text={S.errors.generic.text} action={S.errors.generic.action} onAction={retry} />;
