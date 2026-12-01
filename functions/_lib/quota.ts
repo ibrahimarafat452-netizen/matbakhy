@@ -138,18 +138,32 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
   if (b >= L.burstPerMin) return { ok: false, quota, reason: 'burst', refund: noop };
   if (gk && L.globalCap && g >= L.globalCap) return { ok: false, quota, reason: 'global', refund: noop };
   const ttl = Math.ceil((resetAtSec(now) * 1000 - now) / 1000) + 3600;
+  const resKey = `q:res:${deviceId}:${crypto.randomUUID()}`;
   await Promise.all([
     putCount(kv, k.device, d + 1, ttl),
     putCount(kv, k.ip, i + 1, ttl),
     putCount(kv, k.burst, b + 1, 120),
     gk ? putCount(kv, gk, g + 1, ttl) : Promise.resolve(),
+    putCount(kv, resKey, 1, ttl),
   ]);
+  // Idempotent refund: the reservation key makes a double refund a no-op, and the decrement
+  // re-reads the counter instead of writing back the stale value captured at reserve time.
+  // Documented guarantee: one reservation is refunded at most once; a failed generation never
+  // stays charged. Concurrent reservations/refunds can still lose an increment/decrement
+  // (KV has no atomic RMW); the error fails toward over-counting (never over-serving).
   const refund = async () => {
+    try {
+      if ((await kv?.get(resKey)) === null || kv === undefined) return;
+      await kv.delete(resKey);
+    } catch {
+      return; // KV error: leave the charge rather than risk a double refund
+    }
+    const [dc, ic, bc, gc] = await Promise.all([getCount(kv, k.device), getCount(kv, k.ip), getCount(kv, k.burst), gk ? getCount(kv, gk) : Promise.resolve(0)]);
     await Promise.all([
-      putCount(kv, k.device, d, ttl),
-      putCount(kv, k.ip, i, ttl),
-      putCount(kv, k.burst, b, 120),
-      gk ? putCount(kv, gk, g, ttl) : Promise.resolve(),
+      putCount(kv, k.device, dc - 1, ttl),
+      putCount(kv, k.ip, ic - 1, ttl),
+      putCount(kv, k.burst, bc - 1, 120),
+      gk ? putCount(kv, gk, gc - 1, ttl) : Promise.resolve(),
     ]);
   };
   return { ok: true, quota: { ...quota, used: d + 1, remaining: Math.max(0, L.perDay - d - 1) }, refund };

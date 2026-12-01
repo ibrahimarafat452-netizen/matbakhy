@@ -1,5 +1,5 @@
-// Failover chain: Gemini first, then free fallbacks.
-// Rules (agreed with the owner):
+// Failover chain: Groq first (same model, ~4x faster), then Workers AI, Gemini last.
+// Failover rules:
 //  - EXHAUSTED / CONFIG / RATE_LIMIT (and providers parked in KV) -> skip straight to the next provider.
 //  - Transient failure (UNAVAILABLE / TIMEOUT / BAD_OUTPUT) -> ONE retry on the same provider, then the next.
 //  - A short circuit breaker opens in KV only after repeated consecutive failures (see state.ts).
@@ -50,8 +50,9 @@ function emit(opts: ChainOptions, e: Record<string, unknown>): void {
 export async function runChain(providers: AiProvider[], opts: ChainOptions): Promise<ChainResult> {
   const now = opts.now ?? Date.now;
   // Workers AI's real latency is ~8s; below ~12s per provider it dies at the budget edge (production UNAVAILABLE).
-  const per = opts.budgets?.perProviderMs ?? Math.min(12_000, Number(opts.env.PROVIDER_TIMEOUT_MS) || 12_000);
-  const overall = opts.budgets?.overallMs ?? Math.min(25_000, Number(opts.env.OVERALL_TIMEOUT_MS) || 25_000);
+  // wrangler.toml values win verbatim; the defaults only apply when no env value is set.
+  const per = opts.budgets?.perProviderMs ?? (Number(opts.env.PROVIDER_TIMEOUT_MS) || 12_000);
+  const overall = opts.budgets?.overallMs ?? (Number(opts.env.OVERALL_TIMEOUT_MS) || 30_000);
   const maxAttempts = Math.max(1, opts.maxAttempts ?? 3);
   const deadline = now() + overall;
   const system = buildSystemPrompt();
