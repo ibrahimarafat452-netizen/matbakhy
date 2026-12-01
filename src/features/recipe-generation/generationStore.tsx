@@ -14,7 +14,7 @@ export function toGenerateRequest(req: RequestState, excludedRecipeNames: string
     pantryIngredients: pantryNames(), // Settings -> مكونات البيت; the validator treats these as allowed pantry
     mealType: req.mealType,
     servings: servings ?? req.servings,
-    preferences: { light: req.light, quick: req.within30, difficulty: req.difficulty },
+    preferences: { healthy: req.healthy, quick: req.quick },
     excludedRecipeNames: excludedRecipeNames.slice(-EXCLUDED_CAP),
     count,
   };

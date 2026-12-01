@@ -48,13 +48,8 @@ export const t = {
   servings: 'عدد الأفراد',
   prefs: {
     label: 'تفضيلات (اختياري)',
-    light: 'أخف',
-    within30: 'خلال 30 دقيقة',
-    difficulty: 'الصعوبة',
-    easy: 'سهل',
-    medium: 'متوسط',
-    hard: 'صعب',
-    any: 'أي مستوى',
+    healthy: 'صحي',
+    quick: 'سريعة',
   },
   selectedPreview: {
     label: 'مكوناتك',

@@ -75,7 +75,7 @@ export const generateRequestSchema = z.strictObject({
   pantryIngredients: z.array(txt(40)).max(20).default([]),
   mealType: mealTypeSchema,
   servings: z.number().int().min(1).max(12),
-  preferences: z.strictObject({ light: z.boolean(), quick: z.boolean(), difficulty: z.enum(['easy', 'medium', 'any']) }),
+  preferences: z.strictObject({ healthy: z.boolean(), quick: z.boolean() }),
   excludedRecipeNames: z.array(txt(80)).max(20).default([]),
   count: z.union([z.literal(1), z.literal(3)]),
 });

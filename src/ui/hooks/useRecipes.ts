@@ -39,7 +39,7 @@ export function useRecipes() {
     const c = ref.current;
     const body: GenerateRequest = {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
-      preferences: { light: c.prefs.light, quick: c.prefs.quick, difficulty: c.prefs.easy ? 'easy' : 'any' },
+      preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick },
       excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), count,
     };
     inflight?.abort();

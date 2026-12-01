@@ -26,7 +26,7 @@ const request: GenerateRequest = {
   pantryIngredients: ['ملح', 'فلفل أسود', 'زيت', 'بصل', 'ثوم', 'طماطم'],
   mealType: 'lunch',
   servings: 2,
-  preferences: { light: false, quick: false, difficulty: 'any' },
+  preferences: { healthy: false, quick: false },
   excludedRecipeNames: [],
   count: 3,
 };

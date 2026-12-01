@@ -25,7 +25,7 @@ export const validBody = (over: Record<string, unknown> = {}) => ({
   pantryIngredients: [],
   mealType: 'lunch',
   servings: 2,
-  preferences: { light: false, quick: false, difficulty: 'any' },
+  preferences: { healthy: false, quick: false },
   excludedRecipeNames: [],
   count: 3,
   ...over,

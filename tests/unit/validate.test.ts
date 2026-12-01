@@ -140,10 +140,10 @@ describe('validator rules', () => {
   });
   it('6 total time must equal prep + cook; quick mode caps at 30', () => {
     has(recipe({ totalTimeMinutes: 40 }), 'TIME_MISMATCH');
-    has(recipe(), 'QUICK_TOO_LONG', { preferences: { light: false, quick: true, difficulty: 'any' } });
+    has(recipe(), 'QUICK_TOO_LONG', { preferences: { healthy: false, quick: true } });
     expect(
       codes(recipe({ prepTimeMinutes: 5, cookTimeMinutes: 20, totalTimeMinutes: 25 }), {
-        preferences: { light: false, quick: true, difficulty: 'any' },
+        preferences: { healthy: false, quick: true },
       }),
     ).toEqual([]);
   });

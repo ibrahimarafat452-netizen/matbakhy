@@ -17,23 +17,21 @@ export const requestSchema = z.object({
   selected: z.array(selectedItemSchema).max(60),
   mealType: z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'any']),
   servings: z.number().int().min(1).max(12),
-  light: z.boolean(),
-  within30: z.boolean(),
-  difficulty: z.enum(['easy', 'medium', 'any']),
+  healthy: z.boolean(),
+  quick: z.boolean(),
 });
 export type RequestState = z.infer<typeof requestSchema>;
 export const defaultRequest = (): RequestState => ({
   selected: [],
   mealType: 'any',
   servings: 2,
-  light: false,
-  within30: false,
-  difficulty: 'any',
+  healthy: false,
+  quick: false,
 });
 
 export const requestStore = createStore({
   key: 'loqma.request',
-  version: 1,
+  version: 2, // shape changed: healthy/quick replace light/within30/difficulty
   schema: requestSchema,
   defaults: defaultRequest,
 });

@@ -14,7 +14,7 @@ import {
 export interface SelectedIngredient { id: string; nameAr: string; custom?: boolean }
 export type ViewState = 'normal' | 'loading' | 'empty' | 'error';
 export type DevScreen = 'ingredients' | 'results' | 'detail' | 'favorites' | 'history';
-export interface Prefs { light: boolean; quick: boolean; easy: boolean }
+export interface Prefs { healthy: boolean; quick: boolean }
 export interface Toast { id: number; text: string; actionLabel?: string; onAction?: () => void }
 /** Why the last generation failed; Results renders the matching state view. */
 export type GenError = 'NETWORK' | 'RATE_DEVICE' | 'RATE_IP' | 'RATE_GLOBAL' | 'RATE_BURST' | 'NO_RECIPES' | 'UNAVAILABLE';
@@ -43,7 +43,7 @@ export const init = (): State => {
   const last = req.selected.map(fromItem);
   return {
     selection: [], lastSelection: last, mealType: req.mealType, servings: req.servings,
-    prefs: { light: req.light, quick: req.within30, easy: req.difficulty === 'easy' },
+    prefs: { healthy: req.healthy, quick: req.quick },
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
     quota: placeholderQuota(), results: [], round: 0, shownNames: [], genError: null,
@@ -77,7 +77,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => { usualStore.save(s.usual.flatMap((id) => { const c = CATALOG.find((x) => x.id === id); return c ? [toItem({ id, nameAr: c.nameAr })] : []; })); }, [s.usual]);
   useEffect(() => {
     requestStore.save({ ...defaultRequest(), selected: s.lastSelection.map(toItem), mealType: s.mealType, servings: s.servings,
-      light: s.prefs.light, within30: s.prefs.quick, difficulty: s.prefs.easy ? 'easy' : 'any' });
+      healthy: s.prefs.healthy, quick: s.prefs.quick });
   }, [s.lastSelection, s.mealType, s.servings, s.prefs]);
 
   const value = useMemo(() => ({ ...s, set, pushToast, dismissToast }), [s, set, pushToast, dismissToast]);

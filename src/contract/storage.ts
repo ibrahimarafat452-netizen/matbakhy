@@ -21,8 +21,7 @@ export type HistoryEntry = z.infer<typeof historyEntrySchema>;
 export const userPrefsSchema = z.strictObject({
   mealType: mealTypeSchema,
   servings: z.number().int().min(1).max(12),
-  light: z.boolean(),
-  within30: z.boolean(),
-  difficulty: z.enum(['easy', 'medium', 'any']),
+  healthy: z.boolean(),
+  quick: z.boolean(),
 });
 export type UserPrefs = z.infer<typeof userPrefsSchema>;

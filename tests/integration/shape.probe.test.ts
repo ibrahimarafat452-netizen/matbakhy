@@ -10,7 +10,7 @@ const run = process.env.RUN_LIVE_PROBE === '1' ? it : it.skip;
 const request = {
   ingredients: [{ name: 'فراخ' }, { name: 'بطاطس' }, { name: 'طماطم' }],
   pantryIngredients: ['ملح', 'زيت'], mealType: 'lunch', servings: 2,
-  preferences: { light: false, quick: false, difficulty: 'any' }, excludedRecipeNames: [], count: 3,
+  preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 3,
 } as unknown as GenerateRequest;
 
 describe('shape probe', () => {

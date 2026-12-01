@@ -20,7 +20,7 @@ const req = (pantry: string[] = ['ملح', 'زيت']): GenerateRequest => ({
   pantryIngredients: pantry,
   mealType: 'lunch',
   servings: 2,
-  preferences: { light: false, quick: false, difficulty: 'any' },
+  preferences: { healthy: false, quick: false },
   excludedRecipeNames: [],
   count: 3,
 });

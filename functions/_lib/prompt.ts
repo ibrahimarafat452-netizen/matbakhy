@@ -21,7 +21,7 @@ Recipe rules (strict):
 - Quantities must be realistic for the requested servings. Units come from the closed unit enum only.
 - Steps: 2 to 15 steps, ordered from 1, clear and practical, Egyptian dialect.
 - Times must be realistic; totalTimeMinutes must equal prepTimeMinutes + cookTimeMinutes. If "quick" is true, total must be <= 30 minutes.
-- Respect mealType. If "light" is true, prefer lighter cooking methods (without any health claims).
+- Respect mealType. If "healthy" is true, prefer healthier cooking methods (oven, grill or boil over frying) and lighter sauces, without any health or nutrition claims.
 - Give real variety across recipes: different dishType values, different techniques.
 - Dish logic: combine only ingredients that are really cooked together in Egyptian home cooking. Do NOT force every selected ingredient into one dish; using a sensible subset, or a familiar side, is better than an unnatural combination. Do not add random garnishes (olives, lemon juice, parsley) where they do not belong.
 - Never propose a recipe whose name appears in excludedRecipeNames.

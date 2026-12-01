@@ -18,7 +18,7 @@ export const S = {
     plate: (i: number) => `طبق ${i}`,
   },
   meals: { breakfast: 'فطار', lunch: 'غدا', dinner: 'عشا', snack: 'سناك', any: 'أي وقت' },
-  prefs: { light: 'أخف', quick: 'خلال 30 دقيقة', easy: 'سهل' },
+  prefs: { healthy: 'صحي', quick: 'سريعة' },
   ingredients: {
     title: 'اختار المكونات', search: 'دوّر على مكوّن', usual: 'مكوناتي المعتادة', restore: 'رجّع آخر اختيار',
     restored: 'رجّعنالك آخر اختيار', usualAdded: 'ضفنا مكوناتك المعتادة', usualEmpty: 'لسه مفيش مكونات معتادة. حدّدها من الإعدادات.',

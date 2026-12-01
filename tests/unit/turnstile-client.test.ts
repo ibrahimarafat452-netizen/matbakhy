@@ -30,9 +30,8 @@ const req = {
   ingredients: [{ id: 'chicken', nameAr: 'فراخ', role: 'main' as const }],
   servings: 2,
   mealType: 'lunch' as const,
-  difficulty: 'any' as const,
-  light: false,
-  within30: false,
+  healthy: false,
+  quick: false,
   previousNames: [],
 };
 

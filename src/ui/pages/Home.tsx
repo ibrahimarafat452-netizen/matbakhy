@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Leaf, Minus, Plus, Smile, Timer } from 'lucide-react';
+import { ArrowLeft, Check, Leaf, Minus, Plus, Timer } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import type { MealType } from '../contract';
@@ -50,7 +50,7 @@ export default function Home() {
   const sel = ing.selection.slice(0, 3);
   const enabled = n > 0;
   const bump = (d: number) => { st.set({ servings: Math.min(12, Math.max(1, st.servings + d)) }); if ('vibrate' in navigator) navigator.vibrate(10); };
-  const setP = (k: 'light' | 'quick' | 'easy') => st.set({ prefs: { ...st.prefs, [k]: !st.prefs[k] } });
+  const setP = (k: 'healthy' | 'quick') => st.set({ prefs: { ...st.prefs, [k]: !st.prefs[k] } });
   const go = () => { ing.commit(); nav('/loading'); };
   return (
     <div className="pb-[190px]">
@@ -112,9 +112,8 @@ export default function Home() {
         <section className="mt-8" aria-labelledby="pref-h">
           <h2 id="pref-h" className="section-title mb-4">{S.home.prefs} <span className="text-base font-normal text-ink-soft">({S.home.optional})</span></h2>
           <div className="flex flex-wrap gap-3">
-            <ToggleChip selected={st.prefs.light} onClick={() => setP('light')} icon={<Leaf size={18} aria-hidden />}>{S.prefs.light}</ToggleChip>
+            <ToggleChip selected={st.prefs.healthy} onClick={() => setP('healthy')} icon={<Leaf size={18} aria-hidden />}>{S.prefs.healthy}</ToggleChip>
             <ToggleChip selected={st.prefs.quick} onClick={() => setP('quick')} icon={<Timer size={18} aria-hidden />}>{S.prefs.quick}</ToggleChip>
-            <ToggleChip selected={st.prefs.easy} onClick={() => setP('easy')} icon={<Smile size={18} aria-hidden />}>{S.prefs.easy}</ToggleChip>
           </div>
         </section>
       </div>
