@@ -5,16 +5,46 @@
 import type { Env, KV } from './types';
 import type { QuotaInfo } from '../../src/lib/recipe-engine/schema';
 
-const DAY = 86_400_000;
 export const COOKIE_NAME = 'loqma_did';
 const FALLBACK_SECRET = 'loqma-dev-insecure-secret'; // local dev only; production must set DEVICE_SECRET
 
-export const dayKey = (now: number) => {
-  const d = new Date(now);
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}`;
+// The quota day is the Africa/Cairo calendar day: the counter resets at midnight Cairo (designer copy:
+// "بعد منتصف الليل بتوقيت القاهرة"), DST-aware. ICU resolves the offset, including transition days.
+const cairoFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Africa/Cairo',
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+});
+interface CairoParts { year: number; month: number; day: number; hour: number; minute: number; second: number }
+const cairoParts = (t: number): CairoParts => {
+  const o: Record<string, number> = {};
+  for (const p of cairoFmt.formatToParts(new Date(t))) if (p.type !== 'literal') o[p.type] = Number(p.value);
+  return o as unknown as CairoParts;
 };
-export const resetAtSec = (now: number) => Math.floor((now - (now % DAY) + DAY) / 1000);
+/** How far the Cairo wall clock is ahead of UTC at instant t (ms, second precision). */
+const cairoOffsetMs = (t: number) => {
+  const p = cairoParts(t);
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(t / 1000) * 1000;
+};
+
+/** Cairo calendar day key (yyyyMMdd) scoping the quota counters. */
+export const dayKey = (now: number) => {
+  const p = cairoParts(now);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${p.year}${pad(p.month)}${pad(p.day)}`;
+};
+/** Epoch seconds of the next midnight in Africa/Cairo. Fixed-point on the offset: constant within an hour, so it converges in <=2 steps even across a DST switch. */
+export const resetAtSec = (now: number) => {
+  const p = cairoParts(now);
+  const wall = Date.UTC(p.year, p.month - 1, p.day + 1); // tomorrow 00:00 Cairo, read as if UTC (Date.UTC rolls month/year overflow)
+  let t = wall - cairoOffsetMs(now);
+  for (let i = 0; i < 3; i++) {
+    const corrected = wall - cairoOffsetMs(t);
+    if (corrected === t) break;
+    t = corrected;
+  }
+  return Math.floor(t / 1000);
+};
 
 const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 async function hmac(secret: string, msg: string): Promise<string> {

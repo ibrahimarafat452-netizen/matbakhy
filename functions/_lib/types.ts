@@ -18,6 +18,7 @@ export interface Env {
   OVERALL_TIMEOUT_MS?: string;
   TURNSTILE_SECRET?: string;
   MOCK_SCENARIO?: string;
+  MOCK_DELAY_MS?: string; // deterministic mock latency for e2e; test env only
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   GROQ_API_KEY?: string;

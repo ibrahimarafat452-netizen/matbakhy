@@ -27,6 +27,7 @@ function apiDevPlugin(): Plugin {
     ALLOWED_ORIGIN: 'http://localhost:4173',
     PROVIDER_TIMEOUT_MS: '1500',
     OVERALL_TIMEOUT_MS: '3000',
+    MOCK_DELAY_MS: '200', // deterministic mock latency so e2e can assert loading/skeleton states
     STATE,
   };
   const handle = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {

@@ -120,6 +120,6 @@ export function buildProviders(env: Env): AiProvider[] {
   if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
   if (env.WORKERSAI_ID && env.WORKERSAI_TOKEN && !isTest)
     out.push(new OpenAiCompatProvider('workersai', `https://api.cloudflare.com/client/v4/accounts/${env.WORKERSAI_ID}/ai/v1`, env.WORKERSAI_TOKEN, env.WORKERSAI_MODEL ?? '@cf/openai/gpt-oss-20b', 'workersai'));
-  if (isTest || out.length === 0) out.push(new MockProvider(env.MOCK_SCENARIO ?? 'valid'));
+  if (isTest || out.length === 0) out.push(new MockProvider(env.MOCK_SCENARIO ?? 'valid', Number(env.MOCK_DELAY_MS) || 0));
   return out;
 }

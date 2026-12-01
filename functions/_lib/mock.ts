@@ -80,8 +80,10 @@ export function mockValidRecipes(request: GenerateRequest, count: number): AiRec
 export class MockProvider implements AiProvider {
   readonly name = 'mock';
   readonly model = 'mock-fixtures';
-  constructor(private scenario: string = 'valid') {}
+  // delayMs: deterministic latency for e2e (loading/skeleton states are otherwise too fast to assert).
+  constructor(private scenario: string = 'valid', private delayMs = 0) {}
   async generateRecipes(input: AiInput, opts: { signal: AbortSignal }): Promise<unknown> {
+    if (this.delayMs && this.scenario !== 'timeout') await new Promise((r) => setTimeout(r, this.delayMs));
     const { request, count } = input;
     switch (this.scenario) {
       case 'forbidden-main': {
