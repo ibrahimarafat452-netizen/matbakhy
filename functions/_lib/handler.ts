@@ -52,6 +52,8 @@ export async function handleGenerate(request: Request, env: Env, deps: HandleDep
 
   const len = Number(request.headers.get('content-length')) || 0;
   if (len > MAX_BODY) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  const ctype = request.headers.get('content-type') ?? '';
+  if (!ctype.toLowerCase().includes('application/json')) return fail('INVALID_REQUEST', 415, { hint: t.api.invalidHint });
   let raw: unknown;
   try {
     raw = await request.json();

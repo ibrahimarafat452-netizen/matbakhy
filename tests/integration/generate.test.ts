@@ -214,3 +214,56 @@ describe('CORS', () => {
     expect(evil.headers.get('access-control-allow-origin')).toBeNull();
   });
 });
+
+describe('Phase 5 reviewer items', () => {
+  it('wrong or missing content-type -> 415 typed INVALID_REQUEST (before parsing)', async () => {
+    const env = makeEnv();
+    const plain = await handleGenerate(postGenerate(validBody(), { 'content-type': 'text/plain' }), env, { providers: [ok()] });
+    expect(plain.status).toBe(415);
+    expect((await bodyJson<ApiError>(plain)).error.code).toBe('INVALID_REQUEST');
+    const none = await handleGenerate(postGenerate(validBody(), { 'content-type': '' }), env, { providers: [ok()] });
+    expect(none.status).toBe(415);
+  });
+  it('31 ingredients -> 400 INVALID_REQUEST (cap is 30)', async () => {
+    const env = makeEnv();
+    const many = validBody({ ingredients: Array.from({ length: 31 }, (_, i) => ({ name: `مكون رقم ${i + 1}` })) });
+    const res = await handleGenerate(postGenerate(many), env, { providers: [ok()] });
+    expect(res.status).toBe(400);
+    expect((await bodyJson<ApiError>(res)).error.code).toBe('INVALID_REQUEST');
+  });
+  it('suggest-others (count=3 with excluded names) consumes exactly one generation', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    const cookie = cookieFrom(first);
+    expect((await bodyJson<GenerateResponse>(first)).quota.used).toBe(1);
+    const again = await handleGenerate(
+      postGenerate(validBody({ excludedRecipeNames: ['فراخ مع رز', 'فراخ بالصلصة', 'فراخ على الطريقة البيتي'] }), { cookie }),
+      env,
+      { providers: [p] },
+    );
+    const body = await bodyJson<GenerateResponse>(again);
+    expect(body.quota.used).toBe(2); // one more, not three
+    expect(body.recipes).toHaveLength(3);
+    for (const r of body.recipes) expect(['فراخ مع رز', 'فراخ بالصلصة', 'فراخ على الطريقة البيتي']).not.toContain(r.name);
+  });
+  it('concurrency: overshoot past the daily cap is bounded by the in-flight count (documented best-effort)', async () => {
+    const env = makeEnv();
+    const p = ok();
+    const first = await handleGenerate(postGenerate(validBody()), env, { providers: [p] });
+    const cookie = cookieFrom(first);
+    const id = cookie.split('=')[1]!.split('.')[0]!;
+    await env.STATE!.put(`q:d:${id}:${dayKey(Date.now())}`, '4', { expirationTtl: 90000 }); // one slot left
+    const N = 6;
+    const results = await Promise.all(
+      Array.from({ length: N }, () => handleGenerate(postGenerate(validBody(), { cookie }), env, { providers: [p] })),
+    );
+    const okCount = results.filter((r) => r.status === 200).length;
+    for (const r of results) expect([200, 429]).toContain(r.status); // never a 5xx from contention
+    expect(okCount).toBeGreaterThanOrEqual(1);
+    // Non-atomic read-increment-write may let a concurrent batch through, but never more than the batch size.
+    const used = Number(await env.STATE!.get(`q:d:${id}:${dayKey(Date.now())}`));
+    expect(used).toBeLessThanOrEqual(4 + N); // cap + at most the in-flight overshoot
+    expect(okCount).toBeLessThanOrEqual(N);
+  });
+});
