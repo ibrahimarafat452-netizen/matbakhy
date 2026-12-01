@@ -22,14 +22,27 @@ describe('normalizeAiOutput', () => {
 
   it('accepts instruction under alternate keys (text/step/content)', () => {
     const out = normalizeAiOutput({ recipes: [{ ...recipe, steps: [{ text: 'قدّم' }] }] }) as { recipes: { steps: unknown[] }[] };
-    expect(out.recipes[0]!.steps[0]!).toEqual({ order: 1, text: 'قدّم', instruction: 'قدّم' });
+    expect(out.recipes[0]!.steps[0]!).toEqual({ order: 1, instruction: 'قدّم' });
   });
 
   it('leaves well-formed output untouched and never invents content', () => {
     const good = { recipes: [recipe], extra: 1 };
-    expect(normalizeAiOutput(good)).toEqual(good);
+    expect(normalizeAiOutput(good)).toEqual({ recipes: [recipe] }); // unknown envelope keys are stripped (strict schema)
     expect(normalizeAiOutput('not json')).toBe('not json');
     expect(normalizeAiOutput(null)).toBeNull();
     expect(normalizeAiOutput(42)).toBe(42);
+  });
+});
+
+describe('strict-key stripping', () => {
+  it('drops extra keys the strict schema rejects, keeps declared ones', () => {
+    const good = { name: 'x', bogusKey: 1, matchedIngredients: ['فراخ'], steps: [{ order: 1, instruction: 'اقطع', extra: true }], ingredients: [{ name: 'فراخ', bogus: 1 }] };
+    const out = normalizeAiOutput({ recipes: [good], matchedIngredients: ['x'], reason: '' }) as { recipes: Record<string, unknown>[]; matchedIngredients?: unknown; reason?: string };
+    expect(out).not.toHaveProperty('matchedIngredients'); // envelope-level extras stripped (real groq failure)
+    expect(out).not.toHaveProperty('reason'); // empty-string reason dropped
+    expect(out.recipes[0]).not.toHaveProperty('bogusKey');
+    expect(out.recipes[0]).toHaveProperty('matchedIngredients'); // declared on aiRecipeSchema: kept
+    expect(out.recipes[0]!.steps).toEqual([{ order: 1, instruction: 'اقطع' }]);
+    expect((out.recipes[0]!.ingredients as Record<string, unknown>[])[0]).not.toHaveProperty('bogus');
   });
 });

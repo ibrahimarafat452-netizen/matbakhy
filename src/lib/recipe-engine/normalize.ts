@@ -4,6 +4,19 @@
 // string like "{\"instruction\":\"...\"}". Repair the shape; never invent content.
 // Anything still malformed after repair falls through to the normal validator rejections.
 
+// All AI-facing schemas are strictObject: a single extra key (gpt-oss loves adding
+// "matchedIngredients") fails the whole recipe. Strip keys the schema does not declare
+// at each strict level; this drops annotations, never content the validator checks.
+import { aiRecipeSchema, recipeIngredientSchema, recipeStepSchema } from './schema';
+
+const shapeKeys = (s: { shape: Record<string, unknown> }): Set<string> => new Set(Object.keys(s.shape));
+const RECIPE_KEYS = shapeKeys(aiRecipeSchema as never);
+const INGREDIENT_KEYS = shapeKeys(recipeIngredientSchema as never);
+const STEP_KEYS = shapeKeys(recipeStepSchema as never);
+
+const stripTo = (o: Record<string, unknown>, keys: Set<string>): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(o).filter(([k]) => keys.has(k)));
+
 const tryParse = (s: string): unknown => {
   const t = s.trim();
   if (!t.startsWith('{') && !t.startsWith('[')) return undefined;
@@ -21,11 +34,12 @@ function normalizeStep(raw: unknown, index: number): unknown {
     step = parsed && typeof parsed === 'object' ? parsed : { instruction: step };
   }
   if (!step || typeof step !== 'object' || Array.isArray(step)) return { order: index + 1, instruction: String(step ?? '') };
-  const o = { ...(step as Record<string, unknown>) };
-  if (typeof o.instruction !== 'string') {
-    const alt = o.text ?? o.step ?? o.content;
-    if (typeof alt === 'string') o.instruction = alt;
+  const widened = { ...(step as Record<string, unknown>) };
+  if (typeof widened.instruction !== 'string') {
+    const alt = widened.text ?? widened.step ?? widened.content;
+    if (typeof alt === 'string') widened.instruction = alt;
   }
+  const o = stripTo(widened, STEP_KEYS);
   if (typeof o.instruction === 'string') {
     const inner = tryParse(o.instruction);
     if (inner && typeof inner === 'object' && !Array.isArray(inner)) {
@@ -49,10 +63,15 @@ export function normalizeAiOutput(raw: unknown): unknown {
   if (!cur || typeof cur !== 'object' || Array.isArray(cur)) return cur;
   const obj = cur as Record<string, unknown>;
   if (!Array.isArray(obj.recipes)) return cur;
-  return { ...obj, recipes: obj.recipes.map((r) => {
+  // the envelope is a strictObject too: gpt-oss sometimes adds siblings (matchedIngredients,
+  // optionalAdditions) or an empty-string reason — both fail the schema for no content reason
+  const envelope: Record<string, unknown> = { recipes: obj.recipes };
+  if (typeof obj.reason === 'string' && obj.reason.trim()) envelope.reason = obj.reason;
+  return { ...envelope, recipes: obj.recipes.map((r) => {
     if (!r || typeof r !== 'object' || Array.isArray(r)) return r;
-    const rec = { ...(r as Record<string, unknown>) };
+    const rec = stripTo({ ...(r as Record<string, unknown>) }, RECIPE_KEYS);
     if (Array.isArray(rec.steps)) rec.steps = rec.steps.map(normalizeStep);
+    if (Array.isArray(rec.ingredients)) rec.ingredients = rec.ingredients.map((i) => (i && typeof i === 'object' && !Array.isArray(i) ? stripTo(i as Record<string, unknown>, INGREDIENT_KEYS) : i));
     return rec;
   }) };
 }

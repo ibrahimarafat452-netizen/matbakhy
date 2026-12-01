@@ -18,8 +18,8 @@ TURNSTILE_SITEKEY = "0x4AAAAAAGbRmw_4IzQm6qad"      # public site key (also the 
 QUOTA_PER_DAY = "5"          # generations per device per day (swap / suggest-others count too)
 IP_DAILY_LIMIT = "60"        # per-IP hashed-fingerprint daily cap
 BURST_PER_MIN = "6"          # per-device burst limit per minute
-PROVIDER_TIMEOUT_MS = "8000" # per-provider attempt budget
-OVERALL_TIMEOUT_MS = "25000" # whole failover chain budget
+PROVIDER_TIMEOUT_MS = "12000" # per-provider attempt budget (Workers AI gpt-oss needs ~8-12s even at low reasoning effort)
+OVERALL_TIMEOUT_MS = "30000" # whole failover chain budget
 # GLOBAL_DAILY_CAP = "2000"  # uncomment to cap total generations/day across all users
 
 # Rate-limit / quota / circuit-breaker state. Namespace IDs come from the Cloudflare dashboard

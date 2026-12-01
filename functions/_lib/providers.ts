@@ -93,6 +93,9 @@ export class OpenAiCompatProvider implements AiProvider {
           response_format: { type: 'json_schema', json_schema: { name: 'loqma_recipes', schema: input.schema, strict: false } },
           temperature: 0.7,
           max_tokens: 4096,
+          // gpt-oss is a reasoning model: at default/medium effort a 3-recipe full-schema answer takes
+          // 13-30s+ and dies at the budget edge (the production UNAVAILABLEs). Low effort: ~1s Groq, ~8s Workers AI.
+          reasoning_effort: 'low',
         }),
       });
     } catch (e) {
@@ -112,13 +115,13 @@ export class OpenAiCompatProvider implements AiProvider {
   }
 }
 
-/** Chain order: Workers AI first (Gemini's 20 RPD free quota exhausts early daily), then Groq, Gemini last. Mock only outside production or when nothing is configured. */
+/** Chain order: Groq first (same gpt-oss-20b model as Workers AI but ~2s vs ~8-12s, both at reasoning_effort low), Workers AI second, Gemini last (20 RPD free quota exhausts early daily). Mock only outside production or when nothing is configured. */
 export function buildProviders(env: Env): AiProvider[] {
   const out: AiProvider[] = [];
   const isTest = env.APP_ENV === 'test';
+  if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
   if (env.CF_ACCOUNT_ID && env.CF_AI_TOKEN && !isTest)
     out.push(new OpenAiCompatProvider('workersai', `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/v1`, env.CF_AI_TOKEN, env.WORKERSAI_MODEL ?? '@cf/openai/gpt-oss-20b', 'workersai'));
-  if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
   if (env.GEMINI_API_KEY && !isTest) out.push(new GeminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL ?? 'gemini-3.8-flash'));
   // Test-only chain scenarios: browser-visible via the x-mock-scenario header in dev/preview.
   if (isTest && env.MOCK_SCENARIO === 'chain-429')
