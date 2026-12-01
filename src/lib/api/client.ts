@@ -1,6 +1,7 @@
 // Typed client for the Loqma API. Mirrors the backend's typed errors; supports AbortController cancel
 // and a single automatic retry on pure network failures (never on typed server errors).
 import type { ErrorCode, GenerateRequest, GenerateResponse, QuotaInfo } from '@/lib/recipe-engine/schema';
+import { getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
 
 export class ApiError extends Error {
   constructor(
@@ -26,11 +27,14 @@ async function parseError(res: Response): Promise<ApiError> {
   return new ApiError('AI_UNAVAILABLE', '', res.status);
 }
 
-async function post(path: string, body: unknown, signal?: AbortSignal): Promise<Response> {
+async function post(path: string, body: unknown, signal?: AbortSignal, turnstileToken?: string | null): Promise<Response> {
   try {
     return await fetch(path, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        ...(turnstileToken ? { 'x-turnstile-token': turnstileToken } : {}),
+      },
       body: JSON.stringify(body),
       signal: signal ?? null,
     });
@@ -50,11 +54,21 @@ const sleep = (ms: number, signal?: AbortSignal) =>
   });
 
 export async function generateRecipes(req: GenerateRequest, signal?: AbortSignal): Promise<GenerateResponse> {
-  let res = await post('/api/recipes/generate', req, signal);
+  // Turnstile tokens are single-use: every attempt (including retries) gets a fresh one.
+  const freshToken = () => (turnstileEnabled ? getTurnstileToken() : Promise.resolve(null));
+  let res = await post('/api/recipes/generate', req, signal, await freshToken());
+  if (!res.ok && res.status === 403 && turnstileEnabled) {
+    // CHALLENGE_REQUIRED: reset the widget and retry once with a fresh challenge
+    const err = await parseError(res.clone());
+    if (err.code === 'CHALLENGE_REQUIRED') {
+      resetTurnstile();
+      res = await post('/api/recipes/generate', req, signal, await freshToken());
+    }
+  }
   if (!res.ok && res.status >= 500) {
     // one automatic retry on server-side failure, then surface the typed error
     await sleep(800, signal);
-    res = await post('/api/recipes/generate', req, signal);
+    res = await post('/api/recipes/generate', req, signal, await freshToken());
   }
   if (!res.ok) throw await parseError(res);
   return (await res.json()) as GenerateResponse;
