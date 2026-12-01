@@ -71,7 +71,7 @@ export default function RecipeDetail() {
   if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} /></div>;
 
   const groups = (t: string) => recipe.ingredients.map((ing, i) => ({ i, ing })).filter((x) => x.ing.ingredientType === t);
-  const toggle = (i: number) => setChecked((c) => { const n = new Set(c); n.has(i) ? n.delete(i) : n.add(i); return n; });
+  const toggle = (i: number) => setChecked((c) => { const n = new Set(c); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const share = async () => {
     const data = { title: recipe.name, text: recipe.description, url: window.location.href };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); pushToast(S.common.shareCopied); } } catch { /* cancelled */ }

@@ -1,6 +1,8 @@
 // Deterministic mock provider for tests and APP_ENV=test/dev. Never used when real keys exist in production,
 // and the UI never learns whether output came from it (the UI must not present mock output as real).
 // Scenarios (env.MOCK_SCENARIO): valid (default) | forbidden-main | duplicate | malformed | timeout | empty
+// Chain scenarios (buildProviders, test env only): chain-429 (two simulated providers exhaust, mock
+// answers third) | chain-down (all simulated providers fail -> AI_UNAVAILABLE).
 import { normalizeText } from '../../src/lib/ingredients/normalize';
 import { customId, matchCatalog } from '../../src/lib/ingredients/taxonomy';
 import type { AiRecipe, GenerateRequest } from '../../src/lib/recipe-engine/schema';
@@ -78,6 +80,16 @@ export function mockValidRecipes(request: GenerateRequest, count: number): AiRec
     });
   }
   return out;
+}
+
+/** Test-only provider that always fails with one fixed error. Used to exercise the failover chain in a browser. */
+export class SimulatedFailProvider implements AiProvider {
+  readonly model = 'sim-fail';
+  constructor(readonly name: string, private code: ProviderError['code']) {}
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  async generateRecipes(_input: AiInput, _opts: { signal: AbortSignal }): Promise<unknown> {
+    throw new ProviderError(this.code, `${this.name} simulated ${this.code}`);
+  }
 }
 
 export class MockProvider implements AiProvider {

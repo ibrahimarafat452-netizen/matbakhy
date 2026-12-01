@@ -1,6 +1,3 @@
-// @ts-nocheck -- loqma-ui delivery kept verbatim: it compiles under its own project's tsconfig.
-// The unified repo's noUncheckedIndexedAccess flags its known-safe indexed access (fixed-size
-// arrays, seeded mocks). Re-baseline and remove when the UI becomes the sole app.
 // Local, license-checked photos (see LICENSES.md). Swap this file to change photography.
 import type { Recipe } from '../contract';
 
@@ -19,14 +16,14 @@ export function hashString(s: string): number { let h = 2166136261; for (let i =
 export function recipeImage(r: { name: string; dishType: Recipe['dishType']; id?: string }): string {
   const exact = EXACT[r.id ?? ''];
   if (exact) return exact;
-  const pool = DISH_TYPE_POOL[r.dishType]; return pool[hashString(r.name) % pool.length];
+  const pool = DISH_TYPE_POOL[r.dishType]; return pool[hashString(r.name) % pool.length]!;
 }
 const EXACT: Record<string, string> = {
-  'mock-shakshuka': P.shakshuka[0], 'mock-koshari': P.koshari[0], 'mock-molokhia': P.molokhia[0], 'mock-rice-chicken': P.riceChicken[0],
-  'mock-lentil': P.lentil[0], 'mock-mahshi': P.mahshi[0], 'mock-bechamel': P.bechamel[0], 'mock-omelette': P.omelette[0],
+  'mock-shakshuka': P.shakshuka[0]!, 'mock-koshari': P.koshari[0]!, 'mock-molokhia': P.molokhia[0]!, 'mock-rice-chicken': P.riceChicken[0]!,
+  'mock-lentil': P.lentil[0]!, 'mock-mahshi': P.mahshi[0]!, 'mock-bechamel': P.bechamel[0]!, 'mock-omelette': P.omelette[0]!,
 };
 /** Meal tiles on Home */
-export const MEAL_PHOTOS: Record<string, string> = { breakfast: P.shakshuka[1], lunch: P.riceChicken[0], dinner: P.lentil[0], snack: P.omelette[0], any: P.koshari[1] };
+export const MEAL_PHOTOS: Record<string, string> = { breakfast: P.shakshuka[1]!, lunch: P.riceChicken[0]!, dinner: P.lentil[0]!, snack: P.omelette[0]!, any: P.koshari[1]! };
 /** Ingredient id (taxonomy) -> cut-out style photo. Missing ids render the tinted-initial fallback. */
 const ing = (n: string) => `/img/ing/${n}.webp`;
 export const INGREDIENT_PHOTOS: Record<string, string> = Object.fromEntries(

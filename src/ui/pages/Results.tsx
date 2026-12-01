@@ -1,9 +1,6 @@
-// @ts-nocheck -- loqma-ui delivery kept verbatim: it compiles under its own project's tsconfig.
-// The unified repo's noUncheckedIndexedAccess flags its known-safe indexed access (fixed-size
-// arrays, seeded mocks). Re-baseline and remove when the UI becomes the sole app.
 import { CircleSlash, RefreshCw, TriangleAlert, Users, WifiOff, Hourglass, ListFilter, Plus, Minus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { CompactRecipeCard, HeroRecipeCard } from '../components/recipe/cards';
 import { GearButton, TopBar } from '../components/layout/TopBar';
 import { Button, IconButton } from '../components/ui/Button';
@@ -17,38 +14,46 @@ import { useHistory } from '../hooks/useHistory';
 import { useIngredients } from '../hooks/useIngredients';
 import { useQuota } from '../hooks/useQuota';
 import { useRecipes } from '../hooks/useRecipes';
+import type { Recipe } from '../contract';
 import { S } from '../strings/ar';
 
 export default function Results() {
   const nav = useNavigate();
-  const loc = useLocation();
   const rec = useRecipes();
   const fav = useFavorites();
   const hist = useHistory();
   const ing = useIngredients();
   const quota = useQuota();
-  const [pending, setPending] = useState(Boolean((loc.state as { pending?: boolean } | null)?.pending));
+  const mounted = useRef(true);
+  const [busy, setBusy] = useState(() => !rec.results.length && !rec.genError && ing.selection.length > 0 && quota.remaining > 0);
   const [swapping, setSwapping] = useState<number | null>(null);
   const [anotherBusy, setAnotherBusy] = useState(false);
   const [sheet, setSheet] = useState(false);
-  const t = useRef<number[]>([]);
-  useEffect(() => { if (pending) { const id = window.setTimeout(() => setPending(false), 1000); t.current.push(id); } return () => t.current.forEach(clearTimeout); }, [pending]);
-  useEffect(() => { if (!rec.results.length && !pending && ing.selection.length && quota.remaining > 0) rec.generate(0); /* direct visit */ // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+  useEffect(() => {
+    // direct visit (reload) with a selection but nothing shown yet: ask for suggestions
+    if (busy) void rec.generate(true).then(() => { if (mounted.current) setBusy(false); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const swap = (i: number) => { if (quota.remaining <= 0) return; setSwapping(i); t.current.push(window.setTimeout(() => { rec.swap(i); setSwapping(null); }, 900)); };
-  const another = () => { if (quota.remaining <= 0) return; setAnotherBusy(true); t.current.push(window.setTimeout(() => { rec.another(); setAnotherBusy(false); }, 900)); };
+  const swap = (i: number) => { if (quota.remaining <= 0 || swapping !== null) return; setSwapping(i); void rec.swap(i).then(() => { if (mounted.current) setSwapping(null); }); };
+  const another = () => { if (quota.remaining <= 0 || anotherBusy) return; setAnotherBusy(true); void rec.another().then(() => { if (mounted.current) setAnotherBusy(false); }); };
+  const retry = () => { setBusy(true); void rec.generate(true).then(() => { if (mounted.current) setBusy(false); }); };
 
   const forced = rec.state;
   const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
   let body;
-  if (pending || anotherBusy || forced === 'loading') body = <ResultsSkeleton />;
-  else if (offline) body = <StateView icon={WifiOff} tone="tomato" title={S.errors.offline.title} text={S.errors.offline.text} action={S.errors.offline.action} onAction={() => window.location.reload()} />;
-  else if (forced === 'error') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.generic.title} text={S.errors.generic.text} action={S.errors.generic.action} onAction={() => rec.generate(0)} />;
+  if (busy || anotherBusy || forced === 'loading') body = <ResultsSkeleton />;
+  else if (offline || rec.genError === 'NETWORK') body = <StateView icon={WifiOff} tone="tomato" title={S.errors.offline.title} text={S.errors.offline.text} action={S.errors.offline.action} onAction={retry} />;
+  else if (rec.genError === 'RATE_GLOBAL') body = <StateView icon={Hourglass} title={S.errors.rateGlobal.title} text={S.errors.rateGlobal.text} action={S.errors.rateGlobal.action} onAction={() => nav('/favorites')} />;
+  else if (rec.genError === 'RATE_BURST') body = <StateView icon={Hourglass} title={S.errors.rateBurst.title} text={S.errors.rateBurst.text} action={S.errors.rateBurst.action} onAction={retry} />;
+  else if (rec.genError === 'RATE_DEVICE' && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quota.text} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
+  else if (rec.genError === 'NO_RECIPES') body = <StateView icon={CircleSlash} title={S.errors.noRecipes.title} text={S.errors.noRecipes.text} action={S.errors.noRecipes.action} onAction={() => nav('/ingredients')} />;
+  else if (forced === 'error' || rec.genError === 'UNAVAILABLE') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.generic.title} text={S.errors.generic.text} action={S.errors.generic.action} onAction={retry} />;
   else if (quota.remaining <= 0 && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quota.text} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
   else if (forced === 'empty' || !rec.results.length) body = <StateView icon={CircleSlash} title={S.errors.noRecipes.title} text={S.errors.noRecipes.text} action={S.errors.noRecipes.action} onAction={() => nav('/ingredients')} />;
   else {
-    const [a, ...rest] = rec.results;
+    const [a, ...rest] = rec.results as [Recipe, ...Recipe[]];
     const open = (r: typeof a) => () => hist.record(r);
     body = (
       <div className="space-y-4 px-6 pt-2">

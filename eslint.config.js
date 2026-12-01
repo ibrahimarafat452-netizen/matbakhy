@@ -4,7 +4,7 @@ import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', '.wrangler', 'src/ui'] }, // src/ui: delivered loqma-ui, verbatim; builder owns it,
+  { ignores: ['dist', 'dist-ui-*', 'test-results', 'node_modules', '.wrangler'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

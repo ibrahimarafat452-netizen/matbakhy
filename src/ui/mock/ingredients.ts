@@ -1,6 +1,3 @@
-// @ts-nocheck -- loqma-ui delivery kept verbatim: it compiles under its own project's tsconfig.
-// The unified repo's noUncheckedIndexedAccess flags its known-safe indexed access (fixed-size
-// arrays, seeded mocks). Re-baseline and remove when the UI becomes the sole app.
 import { TAXONOMY, type TaxonomyCategory } from '../contract/taxonomy';
 import { INGREDIENT_PHOTOS } from './images';
 
@@ -16,9 +13,9 @@ const SELECTABLE: string[] = [
 const TINTS = ['#F3E3C8', '#E3EAD9', '#F7E2DB', '#FAF0D7', '#E4EADF', '#F1E6D6'];
 export const CATALOG: CatalogIngredient[] = SELECTABLE.map((id, i) => {
   const t = TAXONOMY.find((x) => x.id === id)!;
-  return { id, nameAr: t.nameAr, category: t.category, image: INGREDIENT_PHOTOS[id], tint: TINTS[i % TINTS.length] };
+  return { id, nameAr: t.nameAr, category: t.category, image: INGREDIENT_PHOTOS[id], tint: TINTS[i % TINTS.length]! };
 });
 export const CATEGORIES: TaxonomyCategory[] = ['vegetables', 'protein', 'carbs', 'dairy', 'extras'];
 export const PANTRY_DEFAULT = TAXONOMY.filter((t) => t.role === 'pantry').map((t) => ({ id: t.id, nameAr: t.nameAr }));
 export const USUAL_DEFAULT = ['onion', 'tomato', 'garlic', 'eggs', 'rice'];
-export const TINT_FOR = (key: string) => TINTS[[...key].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length];
+export const TINT_FOR = (key: string) => TINTS[[...key].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length]!;

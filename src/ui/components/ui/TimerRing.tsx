@@ -4,7 +4,8 @@ import { S } from '../../strings/ar';
 
 export function useCountdown(totalSec: number, onDone?: () => void) {
   const [left, setLeft] = useState(totalSec); const [running, setRunning] = useState(false);
-  const done = useRef(onDone); done.current = onDone;
+  const done = useRef(onDone);
+  useEffect(() => { done.current = onDone; });
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => setLeft((l) => { if (l <= 1) { clearInterval(t); setRunning(false); done.current?.(); return 0; } return l - 1; }), 1000);

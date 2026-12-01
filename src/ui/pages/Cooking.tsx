@@ -1,6 +1,3 @@
-// @ts-nocheck -- loqma-ui delivery kept verbatim: it compiles under its own project's tsconfig.
-// The unified repo's noUncheckedIndexedAccess flags its known-safe indexed access (fixed-size
-// arrays, seeded mocks). Re-baseline and remove when the UI becomes the sole app.
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
@@ -37,6 +34,7 @@ export default function Cooking() {
   });
   if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} /></div>;
   const step = recipe.steps[i];
+  if (!step) return null;
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-olive text-cream">
       <div className="pointer-events-none absolute inset-y-0 start-0 w-12 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }} aria-hidden><TilePattern id="cook-tile" opacity={0.06} size={64} /></div>

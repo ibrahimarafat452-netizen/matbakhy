@@ -1,0 +1,182 @@
+import { expect, test, type Page, type Route } from '@playwright/test';
+
+// New UI (src/ui) end to end against the real handler + mock provider. Server quota is the truth:
+// we read /api/quota with the page's own cookie jar.
+const home = async (p: Page) => { await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click(); };
+const pick = async (p: Page, names: string[]) => { for (const n of names) await p.getByRole('button', { name: n, exact: true }).click(); };
+const serverQuota = async (p: Page) => (await (await p.request.get('/api/quota')).json()) as { limit: number; used: number; remaining: number; resetAt: number };
+const scenario = (p: Page, name: string) => p.route('**/api/recipes/generate', (r: Route) => r.continue({ headers: { ...r.request().headers(), 'x-mock-scenario': name } }));
+const apiError = (status: number, code: string, extra: Record<string, unknown> = {}, quota?: object) =>
+  ({ status, contentType: 'application/json', body: JSON.stringify({ error: { code, message: code, requestId: 'req_test', ...extra }, ...(quota ? { quota } : {}) }) });
+async function suggest(p: Page, names = ['فراخ', 'رز', 'بصل']) {
+  await p.getByRole('button', { name: 'يلا نختار المكونات' }).click();
+  await pick(p, names);
+  await p.getByRole('button', { name: 'تمام', exact: true }).click();
+  await p.getByRole('button', { name: 'اقترحلي أكلات' }).click();
+}
+const ANOTHER = 'اقترح غيرهم';
+const cards = (p: Page) => p.locator('article');
+const quotaText = (p: Page) => p.getByText(/متبقي لك النهارده/);
+
+test.beforeEach(async ({ page }, ti) => { ti.setTimeout(60_000); await page.request.get('/api/__test-reset'); });
+
+test('no demo badge in the production build, and no external requests', async ({ page: p }) => {
+  const external: string[] = [];
+  p.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost'].includes(u.hostname) && u.protocol.startsWith('http')) external.push(r.url()); });
+  await home(p);
+  await expect(p.getByText('عرض تجريبي')).toHaveCount(0);
+  await suggest(p);
+  await expect(cards(p)).toHaveCount(3);
+  await expect(p.getByText('عرض تجريبي')).toHaveCount(0);
+  expect(external).toEqual([]);
+});
+
+test('full journey: quota from server, generate, detail, favorite + history persist across reload', async ({ page: p }) => {
+  const errs: string[] = []; p.on('pageerror', (e) => { if (!/ServiceWorker/.test(String(e))) errs.push(String(e)); }); // sw.js is built by the full build script, not by this vite-only build
+  await home(p);
+  await expect(quotaText(p)).toContainText('5 من 5');
+  await suggest(p);
+  await expect(cards(p)).toHaveCount(3);
+  expect((await serverQuota(p)).remaining).toBe(4);
+  const first = (await cards(p).first().locator('h2').innerText()).trim();
+  expect(first).toBe('فراخ مع رز');
+  await cards(p).first().locator('button[aria-pressed]').first().click();
+  await cards(p).first().getByRole('link').first().click();
+  await expect(p.getByRole('button', { name: 'ابدأ الطبخ' })).toBeVisible();
+  await p.reload();
+  await expect(p.getByRole('button', { name: 'ابدأ الطبخ' })).toBeVisible(); // recipe survives reload via cache
+  await home(p);
+  await expect(quotaText(p)).toContainText('4 من 5'); // quota restored from /api/quota on load
+  await p.getByRole('link', { name: 'المفضلة' }).click();
+  await expect(p.getByText(first).first()).toBeVisible();
+  await p.getByRole('link', { name: 'آخر وصفات' }).click();
+  await expect(p.getByText(first).first()).toBeVisible();
+  expect(errs).toEqual([]);
+});
+
+test('quota runs 5 to 0 through the UI, then the DEVICE_DAILY state', async ({ page: p }) => {
+  await home(p); await suggest(p);
+  await expect(cards(p)).toHaveCount(3);
+  expect((await serverQuota(p)).remaining).toBe(4);
+  for (let left = 3; left >= 0; left--) {
+    await p.getByRole('button', { name: ANOTHER }).click();
+    await expect(async () => expect((await serverQuota(p)).remaining).toBe(left)).toPass();
+    await expect(cards(p)).toHaveCount(3);
+  }
+  // 6th request: the server refuses with RATE_LIMITED / DEVICE_DAILY; the UI keeps the recipes and says so
+  await p.getByRole('button', { name: ANOTHER }).click().catch(() => {});
+  await p.getByRole('link', { name: 'الرئيسية' }).click().catch(() => {});
+  await expect(quotaText(p)).toContainText('0 من 5');
+});
+
+test('RATE_LIMITED reason picks the text: DEVICE_DAILY vs GLOBAL_DAILY vs BURST', async ({ page: p }) => {
+  const q = { limit: 5, used: 5, remaining: 0, resetAt: Date.now() + 3600_000 };
+  await p.route('**/api/recipes/generate', (r) => r.fulfill(apiError(429, 'RATE_LIMITED', { reason: 'DEVICE_DAILY' }, q)));
+  await home(p); await suggest(p);
+  await expect(p.getByText('خلّصت اقتراحات النهارده')).toBeVisible();
+  await expect(p.getByText('الخدمة زحمة النهارده')).toHaveCount(0);
+
+  await p.unroute('**/api/recipes/generate');
+  await p.route('**/api/recipes/generate', (r) => r.fulfill(apiError(429, 'RATE_LIMITED', { reason: 'GLOBAL_DAILY' }, { ...q, used: 1, remaining: 4 })));
+  await home(p); await suggest(p);
+  await expect(p.getByText('الخدمة زحمة النهارده')).toBeVisible();
+  await expect(p.getByText('خلّصت اقتراحات النهارده')).toHaveCount(0);
+
+  await p.unroute('**/api/recipes/generate');
+  await p.route('**/api/recipes/generate', (r) => r.fulfill(apiError(429, 'RATE_LIMITED', { reason: 'BURST' }, { ...q, used: 1, remaining: 4 })));
+  await home(p); await suggest(p);
+  await expect(p.getByText('استنى لحظة')).toBeVisible();
+});
+
+test('CHALLENGE_REQUIRED shows a retryable error, retry succeeds once the challenge passes', async ({ page: p }) => {
+  let blocked = true;
+  await p.route('**/api/recipes/generate', (r) => (blocked ? r.fulfill(apiError(403, 'CHALLENGE_REQUIRED')) : r.continue()));
+  await home(p); await suggest(p);
+  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible();
+  blocked = false;
+  await p.getByRole('button', { name: 'جرّب تاني' }).click();
+  await expect(cards(p)).toHaveCount(3);
+});
+
+test('offline: NETWORK error shows the offline state, retry works when back online', async ({ page: p }) => {
+  await home(p);
+  await p.route('**/api/recipes/generate', (r) => r.abort('internetdisconnected')); // fetch rejects like an offline phone
+  await suggest(p);
+  await expect(p.getByText('مفيش اتصال بالنت')).toBeVisible();
+  await p.unroute('**/api/recipes/generate');
+  await p.getByRole('button', { name: 'جرّب تاني' }).click();
+  await expect(cards(p)).toHaveCount(3);
+});
+
+test('swap (count 1) and suggest-others (count 3) each deduct one generation; only the swapped card changes', async ({ page: p }) => {
+  await home(p); await suggest(p);
+  await expect(cards(p)).toHaveCount(3);
+  const names = await p.locator('article h2').allTextContents();
+  expect((await serverQuota(p)).remaining).toBe(4);
+  await p.getByRole('button', { name: 'بدّلها' }).nth(1).click();
+  await expect(async () => expect((await serverQuota(p)).remaining).toBe(3)).toPass();
+  await expect(cards(p)).toHaveCount(3);
+  const after = await p.locator('article h2').allTextContents();
+  expect(after[0]).toBe(names[0]);
+  expect(after[1]).not.toBe(names[1]);
+  expect(after[2]).toBe(names[2]);
+  await p.getByRole('button', { name: ANOTHER }).click();
+  await expect(async () => expect((await serverQuota(p)).remaining).toBe(2)).toPass();
+});
+
+test('failed generation is refunded (provider returns malformed output)', async ({ page: p }) => {
+  await scenario(p, 'malformed');
+  await home(p); await suggest(p);
+  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible({ timeout: 20_000 });
+  expect((await serverQuota(p)).remaining).toBe(5);
+});
+
+test('all providers down: AI_UNAVAILABLE state with retry, nothing deducted', async ({ page: p }) => {
+  let down = true;
+  await p.route('**/api/recipes/generate', (r) => (down ? r.fulfill(apiError(503, 'AI_UNAVAILABLE')) : r.continue()));
+  await home(p); await suggest(p);
+  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible({ timeout: 15_000 });
+  expect((await serverQuota(p)).remaining).toBe(5);
+  down = false;
+  await p.getByRole('button', { name: 'جرّب تاني' }).click();
+  await expect(cards(p)).toHaveCount(3);
+});
+
+test('NO_VALID_RECIPES shows the empty state; credits link present, no privacy page', async ({ page: p }) => {
+  await scenario(p, 'empty');
+  await home(p); await suggest(p);
+  await expect(p.getByText('مفيش أكلة طلعت')).toBeVisible({ timeout: 15_000 });
+  await home(p);
+  await expect(p.getByRole('link', { name: 'الحقوق' })).toBeVisible();
+  await expect(p.getByText(/الخصوصية/)).toHaveCount(0);
+});
+
+test('app name comes from one place', async ({ page: p }) => {
+  await home(p);
+  await expect(p.getByText('مطبخي').first()).toBeVisible();
+  await expect(p.getByText('لُقمة')).toHaveCount(0);
+});
+
+test('dev-states panel is not available in the production build', async ({ page: p }) => {
+  await home(p);
+  await p.getByRole('button', { name: 'الإعدادات' }).click();
+  for (let i = 0; i < 6; i++) await p.getByRole('button', { name: /الإصدار|0\.1/ }).click();
+  await expect(p.getByText('حالات الشاشات')).toHaveCount(0);
+});
+
+test('chained 429: two simulated providers exhaust, the third answers (failover visible in metadata)', async ({ page: p }) => {
+  await scenario(p, 'chain-429');
+  const seen = p.waitForResponse('**/api/recipes/generate');
+  await home(p); await suggest(p);
+  const body = (await (await seen).json()) as { recipes: unknown[]; metadata: { model: string; attempts: number } };
+  await expect(cards(p)).toHaveCount(3);
+  expect(body.metadata.attempts).toBe(3); // sim-primary 429, sim-fallback 429, mock answers
+  expect(body.metadata.model).toBe('mock-fixtures');
+});
+
+test('all simulated providers down (chain-down): AI_UNAVAILABLE state, quota refunded', async ({ page: p }) => {
+  await scenario(p, 'chain-down');
+  await home(p); await suggest(p);
+  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible({ timeout: 20_000 });
+  expect((await serverQuota(p)).remaining).toBe(5); // failed generation is refunded
+});

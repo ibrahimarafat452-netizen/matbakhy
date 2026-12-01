@@ -1,6 +1,3 @@
-// @ts-nocheck -- loqma-ui delivery kept verbatim: it compiles under its own project's tsconfig.
-// The unified repo's noUncheckedIndexedAccess flags its known-safe indexed access (fixed-size
-// arrays, seeded mocks). Re-baseline and remove when the UI becomes the sole app.
 import { ArrowLeft, Check, Leaf, Minus, Plus, Smile, Timer } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
@@ -36,9 +33,9 @@ function Hero() {
         <Button variant="golden" size="lg" className="mt-6 w-full gap-3" onClick={() => nav('/ingredients')}>{S.home.cta}<ArrowLeft size={22} aria-hidden /></Button>
       </div>
       <div className="absolute inset-x-0 bottom-0 flex translate-y-1/2 items-center justify-center" aria-hidden>
-        <motion.div style={{ y: y2 }} className="absolute start-[-28px] top-[8px] h-[112px] w-[112px]"><Photo src={DISH_PHOTOS.shakshuka[1]} className="h-full w-full rounded-full border-4 border-cream" eager /></motion.div>
-        <motion.div style={{ y: y2 }} className="absolute end-[-28px] top-[96px] h-[112px] w-[112px]"><Photo src={DISH_PHOTOS.lentil[0]} className="h-full w-full rounded-full border-4 border-cream" eager /></motion.div>
-        <motion.div style={{ y }} className="relative h-[300px] w-[300px] rounded-full border-[6px] border-cream"><Photo src={DISH_PHOTOS.koshari[0]} className="h-full w-full animate-spinSlow rounded-full" eager /></motion.div>
+        <motion.div style={{ y: y2 }} className="absolute start-[-28px] top-[8px] h-[112px] w-[112px]"><Photo src={DISH_PHOTOS.shakshuka[1]!} className="h-full w-full rounded-full border-4 border-cream" eager /></motion.div>
+        <motion.div style={{ y: y2 }} className="absolute end-[-28px] top-[96px] h-[112px] w-[112px]"><Photo src={DISH_PHOTOS.lentil[0]!} className="h-full w-full rounded-full border-4 border-cream" eager /></motion.div>
+        <motion.div style={{ y }} className="relative h-[300px] w-[300px] rounded-full border-[6px] border-cream"><Photo src={DISH_PHOTOS.koshari[0]!} className="h-full w-full animate-spinSlow rounded-full" eager /></motion.div>
       </div>
     </section>
   );
@@ -67,7 +64,7 @@ export default function Home() {
               return (
                 <li key={m} className="snap-start">
                   <motion.button type="button" role="radio" aria-checked={on} onClick={() => st.set({ mealType: m })} whileTap={{ scale: 0.97 }} className={`relative block h-[150px] w-[120px] overflow-hidden rounded-[20px] ${on ? 'ring-[3px] ring-golden ring-offset-2 ring-offset-cream' : ''}`}>
-                    <Photo src={MEAL_PHOTOS[m]} className="absolute inset-0" />
+                    <Photo src={MEAL_PHOTOS[m]!} className="absolute inset-0" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-3 pt-8 text-start text-base font-bold text-white">{S.meals[m]}</span>
                     {on && <span className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-golden text-olive"><Check size={16} aria-hidden /></span>}
                   </motion.button>

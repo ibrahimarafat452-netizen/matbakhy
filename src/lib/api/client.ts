@@ -1,6 +1,6 @@
 // Typed client for the Loqma API. Mirrors the backend's typed errors; supports AbortController cancel
 // and a single automatic retry on pure network failures (never on typed server errors).
-import type { ErrorCode, GenerateRequest, GenerateResponse, QuotaInfo } from '@/lib/recipe-engine/schema';
+import type { ErrorCode, GenerateRequest, GenerateResponse, QuotaInfo, RateLimitReason } from '@/lib/recipe-engine/schema';
 import { getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
 
 export class ApiError extends Error {
@@ -11,6 +11,7 @@ export class ApiError extends Error {
     public requestId?: string,
     public hint?: string,
     public quota?: QuotaInfo,
+    public reason?: RateLimitReason,
   ) {
     super(message || code);
     this.name = 'ApiError';
@@ -19,8 +20,8 @@ export class ApiError extends Error {
 
 async function parseError(res: Response): Promise<ApiError> {
   try {
-    const b = (await res.json()) as { error?: { code?: ErrorCode; message?: string; requestId?: string; hint?: string }; quota?: QuotaInfo };
-    if (b?.error?.code) return new ApiError(b.error.code, b.error.message ?? '', res.status, b.error.requestId, b.error.hint, b.quota);
+    const b = (await res.json()) as { error?: { code?: ErrorCode; message?: string; requestId?: string; hint?: string; reason?: RateLimitReason }; quota?: QuotaInfo };
+    if (b?.error?.code) return new ApiError(b.error.code, b.error.message ?? '', res.status, b.error.requestId, b.error.hint, b.quota, b.error.reason);
   } catch {
     /* fall through to generic */
   }

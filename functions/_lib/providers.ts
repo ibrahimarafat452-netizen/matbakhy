@@ -7,7 +7,7 @@
 // Workers AI: account-level OpenAI-compatible endpoint, https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/
 import { classifyHttp, classifyWorkersAi } from './classify';
 import { ProviderError } from './errors';
-import { MockProvider } from './mock';
+import { MockProvider, SimulatedFailProvider } from './mock';
 import type { AiInput, AiProvider, Env } from './types';
 
 const asError = (e: unknown, fallback: string): ProviderError => {
@@ -120,6 +120,11 @@ export function buildProviders(env: Env): AiProvider[] {
   if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
   if (env.WORKERSAI_ID && env.WORKERSAI_TOKEN && !isTest)
     out.push(new OpenAiCompatProvider('workersai', `https://api.cloudflare.com/client/v4/accounts/${env.WORKERSAI_ID}/ai/v1`, env.WORKERSAI_TOKEN, env.WORKERSAI_MODEL ?? '@cf/openai/gpt-oss-20b', 'workersai'));
+  // Test-only chain scenarios: browser-visible via the x-mock-scenario header in dev/preview.
+  if (isTest && env.MOCK_SCENARIO === 'chain-429')
+    return [new SimulatedFailProvider('sim-primary', 'EXHAUSTED'), new SimulatedFailProvider('sim-fallback', 'EXHAUSTED'), new MockProvider('valid', Number(env.MOCK_DELAY_MS) || 0)];
+  if (isTest && env.MOCK_SCENARIO === 'chain-down')
+    return [new SimulatedFailProvider('sim-primary', 'EXHAUSTED'), new SimulatedFailProvider('sim-fallback', 'UNAVAILABLE')];
   if (isTest || out.length === 0) out.push(new MockProvider(env.MOCK_SCENARIO ?? 'valid', Number(env.MOCK_DELAY_MS) || 0));
   return out;
 }

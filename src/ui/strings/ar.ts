@@ -1,5 +1,6 @@
 // All user-facing text lives here. Egyptian Arabic, short and warm.
-export const APP_NAME = 'لُقمة';
+import { appConfig } from '@/app/config';
+export const APP_NAME: string = appConfig.name;
 export const S = {
   app: { name: APP_NAME, tagline: 'النهارده هتاكل إيه؟', demo: 'عرض تجريبي', credit: 'تطوير المهندس إبراهيم عرفات' },
   nav: { home: 'الرئيسية', favorites: 'المفضلة', history: 'آخر وصفات', settings: 'الإعدادات', back: 'رجوع' },
@@ -39,6 +40,8 @@ export const S = {
     offline: { title: 'مفيش اتصال بالنت', text: 'اتأكد من النت وجرّب تاني.', action: 'جرّب تاني' },
     noRecipes: { title: 'مفيش أكلة طلعت', text: 'المكونات دي لوحدها مش كفاية. ضيف مكوّن أو اتنين.', action: 'غيّر المكونات' },
     quota: { title: 'خلّصت اقتراحات النهارده', text: 'هتتجدد بعد منتصف الليل بتوقيت القاهرة. وفي الوقت ده وصفاتك المحفوظة معاك.', action: 'افتح المفضلة' },
+    rateGlobal: { title: 'الخدمة زحمة النهارده', text: 'الاقتراحات اليومية للكل خلصت. جرّب تاني بكرة، ووصفاتك المحفوظة معاك.', action: 'افتح المفضلة' },
+    rateBurst: { title: 'استنى لحظة', text: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.', action: 'جرّب تاني' },
     notFound: { title: 'الوصفة مش موجودة', text: 'يمكن اتمسحت أو اللينك غلط.', action: 'ارجع للرئيسية' },
   },
   detail: {
@@ -59,12 +62,12 @@ export const S = {
   settings: {
     title: 'الإعدادات', pantry: 'أساسيات المطبخ', pantryHint: 'حاجات بنفترض إنها موجودة عندك دايمًا.', usual: 'مكوناتي المعتادة', usualHint: 'بنضيفها بضغطة واحدة وقت اختيار المكونات.',
     addHint: 'ضيف حاجة', clear: 'امسح بيانات التطبيق', clearTitle: 'تمسح كل بياناتك؟', clearText: 'هيتمسح المفضلة والسجل والاختيارات. ده مش بيرجع.', cleared: 'اتمسح كل حاجة',
-    about: 'عن لُقمة', install: 'ثبّت التطبيق', installText: 'من قايمة المتصفح اختار "إضافة إلى الشاشة الرئيسية" وهتفتحه زي أي تطبيق.',
+    about: `عن ${APP_NAME}`, install: 'ثبّت التطبيق', installText: 'من قايمة المتصفح اختار "إضافة إلى الشاشة الرئيسية" وهتفتحه زي أي تطبيق.',
     version: 'الإصدار', dev: 'حالات الشاشات (للتجربة)', devHint: 'غيّر حالة أي شاشة عشان تشوف التحميل والفاضي والخطأ.',
     devStates: { normal: 'عادي', loading: 'تحميل', empty: 'فاضي', error: 'خطأ' },
     devScreens: { ingredients: 'المكونات', results: 'الاقتراحات', detail: 'الوصفة', favorites: 'المفضلة', history: 'السجل' },
-        aboutBody: 'لُقمة بتساعدك تطبخ من اللي عندك في البيت. ده عرض تجريبي ببيانات تجريبية.', credits: 'حقوق الصور', rights: 'الحقوق', creditSource: 'صفحة الصورة', creditsText: 'الصور من ويكيميديا كومنز وفليكر وrawpixel، برخص مفتوحة. كل صورة معاها اسم صاحبها ورخصتها. الصور اللي اتقصّت أو اتغيّر حجمها متعلّم عليها بكلمة معدّلة.', creditModified: 'معدّلة (قص وتغيير حجم)',
+        aboutBody: `${APP_NAME} بتساعدك تطبخ من اللي عندك في البيت.`, aboutBodyDemo: `${APP_NAME} بتساعدك تطبخ من اللي عندك في البيت. ده عرض تجريبي.`, credits: 'حقوق الصور', rights: 'الحقوق', creditSource: 'صفحة الصورة', creditsText: 'الصور من ويكيميديا كومنز وفليكر وrawpixel، برخص مفتوحة. كل صورة معاها اسم صاحبها ورخصتها. الصور اللي اتقصّت أو اتغيّر حجمها متعلّم عليها بكلمة معدّلة.', creditModified: 'معدّلة (قص وتغيير حجم)',
   },
   states: { emptyTitle: 'فاضي هنا', errorTitle: 'حصلت مشكلة', errorText: 'جرّب تاني بعد شوية.' },
-  toast: { favAdded: 'اتحفظت في المفضلة', favRemoved: 'اتشالت من المفضلة' },
+  toast: { genFailed: 'مقدرناش نجيب اقتراحات. جرّب تاني', swapFailed: 'مقدرناش نبدّل الأكلة. جرّب تاني', quotaDone: 'خلّصت اقتراحات النهارده', favAdded: 'اتحفظت في المفضلة', favRemoved: 'اتشالت من المفضلة' },
 } as const;

@@ -9,6 +9,7 @@ import { useSettings } from '../hooks/useSettings';
 import { useStore, type DevScreen, type ViewState } from '../app/store';
 import { CATALOG } from '../mock/ingredients';
 import { S } from '../strings/ar';
+import { USING_MOCK } from '../mock/flag';
 
 function Row({ icon: I, label, to, onClick }: { icon: typeof Info; label: string; to?: string; onClick?: () => void }) {
   const inner = <><I size={20} aria-hidden className="text-olive" /><span className="flex-1 text-base font-medium">{label}</span><ChevronLeft size={18} aria-hidden className="text-ink-soft" /></>;
@@ -23,7 +24,7 @@ export default function Settings() {
   const [v, setV] = useState('');
   const [about, setAbout] = useState(false);
   const [install, setInstall] = useState(false);
-  const devShown = taps >= 5;
+  const devShown = USING_MOCK && taps >= 5;
   const screens = Object.keys(S.settings.devScreens) as DevScreen[];
   return (
     <div className="min-h-dvh pb-16">
@@ -44,7 +45,7 @@ export default function Settings() {
           <Row icon={Download} label={S.settings.install} onClick={() => setInstall((x) => !x)} />
           {install && <p className="border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft">{S.settings.installText}</p>}
           <Row icon={Info} label={S.settings.about} onClick={() => setAbout((x) => !x)} />
-          {about && <div className="space-y-2 border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft"><p>{S.settings.aboutBody}</p><p className="text-ink">{S.app.credit}</p></div>}
+          {about && <div className="space-y-2 border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft"><p>{USING_MOCK ? S.settings.aboutBodyDemo : S.settings.aboutBody}</p><p className="text-ink">{S.app.credit}</p></div>}
           <Row icon={Trash2} label={S.settings.clear} onClick={() => setClear(true)} />
         </section>
         <button type="button" onClick={() => setTaps((t) => t + 1)} className="touch mx-auto block text-base text-ink-soft">{S.app.name} · {S.settings.version} 0.1</button>

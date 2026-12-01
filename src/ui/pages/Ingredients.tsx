@@ -1,6 +1,3 @@
-// @ts-nocheck -- loqma-ui delivery kept verbatim: it compiles under its own project's tsconfig.
-// The unified repo's noUncheckedIndexedAccess flags its known-safe indexed access (fixed-size
-// arrays, seeded mocks). Re-baseline and remove when the UI becomes the sole app.
 import { Search, SearchX, TriangleAlert, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -17,7 +14,7 @@ export default function Ingredients() {
   const nav = useNavigate();
   const ing = useIngredients();
   const [q, setQ] = useState('');
-  const [cat, setCat] = useState(ing.categories[0]);
+  const [cat, setCat] = useState(ing.categories[0]!);
   const [flights, setFlights] = useState<Flight[]>([]);
   const fk = useRef(0);
   const refs = useRef<Record<string, HTMLElement | null>>({});

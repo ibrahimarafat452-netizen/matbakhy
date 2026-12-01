@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { TilePattern } from '../components/ui/TilePattern';
@@ -6,22 +6,27 @@ import { IngredientCircle } from '../components/ui/IngredientCircle';
 import { Button } from '../components/ui/Button';
 import { useIngredients } from '../hooks/useIngredients';
 import { useRecipes } from '../hooks/useRecipes';
-import { useQuota } from '../hooks/useQuota';
 import { CATALOG } from '../mock/ingredients';
 import { S } from '../strings/ar';
 
 export default function Loading() {
   const nav = useNavigate();
   const { selection } = useIngredients();
-  const { generate } = useRecipes();
-  const quota = useQuota();
+  const { generate, cancel } = useRecipes();
+  const started = useRef(false);
+  const mounted = useRef(true);
   const [m, setM] = useState(0);
   const items = useMemo(() => selection.slice(0, 8), [selection]);
   useEffect(() => { const t = setInterval(() => setM((x) => (x + 1) % S.loading.msgs.length), 1200); return () => clearInterval(t); }, []);
   useEffect(() => {
+    mounted.current = true;
     if (!selection.length) { nav('/', { replace: true }); return; }
-    const t = setTimeout(() => { if (quota.remaining > 0) generate(0); nav('/results', { replace: true, state: { pending: true } }); }, 1500);
-    return () => clearTimeout(t);
+    if (!started.current) {
+      started.current = true;
+      // the real request: Results renders either the recipes or the matching error state
+      void generate(true).then((o) => { if (mounted.current && (o.ok || o.error !== 'ABORTED')) nav('/results', { replace: true }); });
+    }
+    return () => { mounted.current = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const R = 118;
@@ -44,7 +49,7 @@ export default function Loading() {
         </div>
       </div>
       <div className="relative mt-12 h-8 text-xl font-medium"><motion.p key={m} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{S.loading.msgs[m]}</motion.p></div>
-      <Button variant="outlineLight" className="mt-12" onClick={() => nav('/', { replace: true })}>{S.loading.cancel}</Button>
+      <Button variant="outlineLight" className="mt-12" onClick={() => { cancel(); nav('/', { replace: true }); }}>{S.loading.cancel}</Button>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useStore, type DevScreen, type ViewState } from '../app/store';
 import { init } from '../app/reset';
+import { clearAllData } from '@/services/storage';
 export function useSettings() {
   const st = useStore();
   const { set } = st;
@@ -9,6 +10,6 @@ export function useSettings() {
     removePantry: (n: string) => set({ pantry: st.pantry.filter((p) => p !== n) }),
     toggleUsual: (id: string) => set({ usual: st.usual.includes(id) ? st.usual.filter((u) => u !== id) : [...st.usual, id] }),
     setDev: (k: DevScreen, v: ViewState) => set({ dev: { ...st.dev, [k]: v } }),
-    clearAll: () => set(init()),
+    clearAll: () => { clearAllData(); set({ ...init(), quota: st.quota }); },
   };
 }
