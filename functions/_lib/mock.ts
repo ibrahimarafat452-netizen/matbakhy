@@ -6,8 +6,22 @@ import type { AiRecipe, GenerateRequest } from '../../src/lib/recipe-engine/sche
 import { ProviderError } from './errors';
 import type { AiInput, AiProvider } from './types';
 
-const DISH_ROTATION = ['rice', 'soup', 'fried'] as const;
-const STYLE = ['بالصلصة', 'على الطريقة البيتي', 'المحشي'] as const;
+const DISH_ROTATION = ['rice', 'soup', 'fried', 'stew', 'eggs', 'pasta'] as const;
+// Name patterns x mains give enough distinct candidates for many suggest-others rounds.
+const PATTERNS = [
+  (a: string, b?: string) => (b ? `${a} مع ${b}` : `${a} بالصلصة`),
+  (a: string) => `${a} بالصلصة`,
+  (a: string) => `${a} على الطريقة البيتي`,
+  (a: string) => `طاجن ${a}`,
+  (a: string) => `${a} بالفرن`,
+  (a: string) => `شوربة ${a}`,
+  (a: string) => `${a} مقلي`,
+  (a: string) => `${a} بالخضار`,
+  (a: string) => `محشي ${a}`,
+  (a: string) => `${a} على الفحم`,
+  (a: string) => `فتة ${a}`,
+  (a: string, b?: string) => (b ? `طاجن ${a} و${b}` : `${a} بالخلطة`),
+] as const;
 
 const ing = (name: string, type: 'selected' | 'pantry' | 'optional', over: Partial<AiRecipe['ingredients'][number]> = {}) => ({
   name,
@@ -21,13 +35,20 @@ const ing = (name: string, type: 'selected' | 'pantry' | 'optional', over: Parti
 /** Builds request-adaptive valid recipes: names rotate and always dodge excludedRecipeNames. */
 export function mockValidRecipes(request: GenerateRequest, count: number): AiRecipe[] {
   const mains = request.ingredients.map((i) => i.name);
-  const first = mains[0] ?? 'أكلة';
-  const second = mains[1];
   const excluded = new Set(request.excludedRecipeNames.map(normalizeText));
+  const candidates: string[] = [];
+  for (const m of mains.length ? mains : ['أكلة']) {
+    const b = mains.find((x) => x !== m);
+    for (const p of PATTERNS) candidates.push(p(m, b));
+  }
   const out: AiRecipe[] = [];
-  for (let i = 0; i < 12 && out.length < count; i++) {
-    const name = second && i === 0 ? `${first} مع ${second}` : `${first} ${STYLE[i % STYLE.length]}`;
-    if (excluded.has(normalizeText(name))) continue;
+  const seen = new Set<string>();
+  for (const name of candidates) {
+    if (out.length >= count) break;
+    const norm = normalizeText(name);
+    if (excluded.has(norm) || seen.has(norm)) continue;
+    seen.add(norm);
+    const first = name.split(' ')[0] ?? name;
     const dishType = DISH_ROTATION[out.length % DISH_ROTATION.length]!;
     out.push({
       name,
@@ -45,7 +66,7 @@ export function mockValidRecipes(request: GenerateRequest, count: number): AiRec
         ing('زيت', 'pantry', { quantity: 2, unit: 'tbsp' as const }),
       ],
       steps: [
-        { order: 1, instruction: `جهّز ${first} وقطّعه.` },
+        { order: 1, instruction: `جهّز ${first} وقطّعه.`, durationMinutes: 5 },
         { order: 2, instruction: 'سخّن الزيت وحمّر المكونات لحد ما تستوي.', durationMinutes: 20 },
       ],
       tips: [],

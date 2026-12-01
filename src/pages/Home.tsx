@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { t } from '@/lib/strings';
 import { Button, Chip, Stepper } from '@/components/ui';
+import { QuotaPill } from '@/components/recipe';
 import { useRequest } from '@/features/recipe-generation/requestStore';
 import type { RequestState } from '@/services/storage';
 
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-7 py-6">
       <section className="flex flex-col gap-3">
+        <QuotaPill />
         <h1 className="text-4xl font-bold leading-tight text-primary">{t.home.headline}</h1>
         <p className="max-w-md text-lg text-text-soft">{t.home.sub}</p>
         <Link
@@ -120,6 +122,8 @@ export default function Home() {
           </p>
         )}
       </section>
+
+      <p className="pt-4 text-center text-sm text-text-soft">{t.credit}</p>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { Layout } from '@/components/layout/Layout';
 import { ToastProvider, Skeleton } from '@/components/ui';
 import Home from '@/pages/Home';
 import { RequestProvider } from '@/features/recipe-generation/requestStore';
+import { GenerationProvider } from '@/features/recipe-generation/generationStore';
 const Ingredients = lazy(() => import('@/pages/Ingredients'));
 const Results = lazy(() => import('@/pages/Results'));
 const Recipe = lazy(() => import('@/pages/Recipe'));
@@ -16,7 +17,8 @@ export default function App() {
   return (
     <ToastProvider>
       <RequestProvider>
-        <BrowserRouter>
+        <GenerationProvider>
+          <BrowserRouter>
           <Suspense
             fallback={
               <div className="p-4">
@@ -38,7 +40,8 @@ export default function App() {
               </Route>
             </Routes>
           </Suspense>
-        </BrowserRouter>
+          </BrowserRouter>
+        </GenerationProvider>
       </RequestProvider>
     </ToastProvider>
   );

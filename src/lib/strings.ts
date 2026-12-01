@@ -1,5 +1,5 @@
 // All user-facing strings (Egyptian Arabic). UI never hard-codes copy.
-import { appConfig } from '@/app/config';
+import { appConfig } from '../app/config';
 export const t = {
   appName: appConfig.name,
   tagline: appConfig.tagline,
@@ -52,6 +52,7 @@ export const t = {
     difficulty: 'الصعوبة',
     easy: 'سهل',
     medium: 'متوسط',
+    hard: 'صعب',
     any: 'أي مستوى',
   },
   selectedPreview: {
@@ -96,5 +97,78 @@ export const t = {
     favorites: 'الوصفات اللي هتحفظها هتظهر هنا.',
     history: 'آخر وصفات طلعتلك هتظهر هنا.',
     settings: 'الإعدادات.',
+  },
+  credit: 'تطوير المهندس إبراهيم عرفات',
+  quota: {
+    pill: (remaining: number, limit: number) => `متبقي لك النهارده ${remaining} من ${limit}`,
+    unknown: 'عداد النهارده مش متاح دلوقتي',
+  },
+  loading: {
+    messages: ['بنفتش في مكوناتك...', 'بنراجع اللي ينفع يتعمل بيها...', 'ثواني ونخلّص...'],
+    sub: 'ثواني ونرجعلك بالأكلات.',
+    cancel: 'إلغاء',
+  },
+  results: {
+    title: 'اقتراحاتنا',
+    swap: 'غيّرها',
+    swapping: 'بنجيب بديلها...',
+    suggestOthers: 'اقترح غيرهم',
+    matchFull: 'بالمكونات اللي عندك',
+    matchAdd: 'تحتاج إضافة بسيطة',
+    addNote: (items: string) => `إضافة اختيارية: ${items}.`,
+    minutes: (n: number) => `${n} دقيقة`,
+    people: (n: number) => `${n} أفراد`,
+    share: 'شارك الاقتراحات',
+    shareCopied: 'اتنسخت قايمة الاقتراحات',
+    changeServings: 'عدد الأفراد',
+    rerun: 'طبّق',
+  },
+  fav: {
+    add: 'احفظها في المفضلة',
+    remove: 'شيلها من المفضلة',
+    added: 'اتحفظت في المفضلة',
+    removed: 'اتشالت من المفضلة',
+  },
+  detail: {
+    ingredients: 'المكونات',
+    steps: 'الخطوات',
+    optional: 'اختياري',
+    startCook: 'ابدأ الطبخ',
+    resumeCook: 'كمّل الطبخ',
+    stepMinutes: (n: number) => `(${n} دقايق)`,
+    share: 'شارك الوصفة',
+    shareCopied: 'الوصفة اتنسخت، ابعتها لحد يجرّبها',
+    missing: 'الوصفة دي مش موجودة على الجهاز ده.',
+    missingHint: 'ممكن تتكون اتمسحت أو اتولّدت على جهاز تاني.',
+  },
+  cook: {
+    stepOf: (n: number, total: number) => `خطوة ${n} من ${total}`,
+    next: 'التالي',
+    prev: 'السابق',
+    exit: 'ارجع للوصفة',
+    startTimer: 'ابدأ المؤقت',
+    pauseTimer: 'وقّف',
+    resetTimer: 'من الأول',
+    timerDone: 'المؤقت خلص!',
+    finish: 'خلّصت الأكلة',
+    finishedTitle: 'بالهنا والشفا!',
+    finishedHint: 'الأكلة خلصت. تحب ترجع للوصفة ولا للرئيسية؟',
+  },
+  genError: {
+    NETWORK: { title: 'مفيش اتصال بالنت', hint: 'وصفاتك المحفوظة ووضع الطبخ شغالين. الاقتراحات الجديدة محتاجة نت.' },
+    RATE_LIMITED: {
+      title: 'خلّصت اقتراحات النهارده',
+      hint: (time: string) => `ده حد يومي عشان الخدمة تفضل مجانية. هيتجدد الساعة ${time} بتوقيت القاهرة، وتقدر تفتح وصفاتك المحفوظة في أي وقت.`,
+      savedCta: 'وصفاتي المحفوظة',
+    },
+    NO_VALID_RECIPES: {
+      title: 'مفيش أكلات مناسبة',
+      hint: 'المكونات دي مش كفاية لوصفة كاملة. جرّب تضيف مكوّن كمان أو خفّف الشروط.',
+      addCta: 'ضيف مكوّن',
+      relaxCta: 'عدّل الشروط',
+    },
+    AI_TIMEOUT: { title: 'الرد اتأخر أوي', hint: 'الخدمة واخدة وقت أطول من المعتاد. جرّب تاني.' },
+    AI_UNAVAILABLE: { title: 'الخدمة مش متاحة دلوقتي', hint: 'في مشكلة عند مزوّد الاقتراحات. جرّب تاني بعد شوية.' },
+    INVALID_REQUEST: { title: 'الطلب فيه حاجة مش مظبوطة', hint: 'راجع المكونات وجرّب تاني.' },
   },
 } as const;

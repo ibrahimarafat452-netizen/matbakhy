@@ -1,5 +1,5 @@
 // Serving scaler with per-unit rounding. Pure functions; no AI involved.
-import { matchCatalog } from '@/lib/ingredients/taxonomy';
+import { matchCatalog } from '../ingredients/taxonomy';
 import type { Recipe, Unit } from './schema';
 
 const nearest = (v: number, step: number) => Math.round(v / step) * step;

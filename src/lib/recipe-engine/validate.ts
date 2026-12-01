@@ -1,6 +1,6 @@
 // Deterministic recipe validator. Ingredient roles come from the taxonomy; the AI is never asked to judge them.
-import { CATALOG, customId, getById, matchCatalog, resolveInput, type Role } from '@/lib/ingredients/taxonomy';
-import { normalizeText } from '@/lib/ingredients/normalize';
+import { CATALOG, customId, getById, matchCatalog, resolveInput, type Role } from '../ingredients/taxonomy';
+import { normalizeText } from '../ingredients/normalize';
 import { aiRecipeSchema, type AiRecipe, type GenerateRequest, type MatchStatus, type Recipe } from './schema';
 
 export type RejectReason =
