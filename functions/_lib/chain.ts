@@ -11,7 +11,7 @@
 //  - Every provider failing on infrastructure -> AI_UNAVAILABLE.
 //  - Overall deadline reached with no result -> AI_TIMEOUT.
 // Typed errors only: provider messages and stack traces never reach the response.
-import { aiOutputSchema, aiJsonSchema, type Context, validateRecipes, reasonsSummary, type GenerateRequest, type Recipe } from './engine';
+import { aiOutputSchema, aiJsonSchema, type Context, validateRecipes, reasonsSummary, normalizeAiOutput, type GenerateRequest, type Recipe } from './engine';
 import { ProviderError } from './errors';
 import { buildSystemPrompt, buildUserPrompt } from './prompt';
 import type { ProviderHealth } from './state';
@@ -42,7 +42,8 @@ const asProviderError = (e: unknown): ProviderError => {
 
 export async function runChain(providers: AiProvider[], opts: ChainOptions): Promise<ChainResult> {
   const now = opts.now ?? Date.now;
-  const per = opts.budgets?.perProviderMs ?? Math.min(8_000, Number(opts.env.PROVIDER_TIMEOUT_MS) || 8_000);
+  // Workers AI's real latency is ~8s; below ~12s per provider it dies at the budget edge (production UNAVAILABLE).
+  const per = opts.budgets?.perProviderMs ?? Math.min(12_000, Number(opts.env.PROVIDER_TIMEOUT_MS) || 12_000);
   const overall = opts.budgets?.overallMs ?? Math.min(25_000, Number(opts.env.OVERALL_TIMEOUT_MS) || 25_000);
   const maxAttempts = Math.max(1, opts.maxAttempts ?? 3);
   const deadline = now() + overall;
@@ -68,22 +69,26 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
       attempts += 1;
       const signal = AbortSignal.timeout(Math.min(per, remaining));
       try {
+        const t0 = now();
         const raw = await p.generateRecipes(
           { system, user: buildUserPrompt({ request: opts.request, count: opts.count, attempt: attempts, feedback }), schema, request: opts.request, count: opts.count, attempt: attempts },
           { signal },
         );
-        const out = aiOutputSchema.safeParse(raw);
+        const out = aiOutputSchema.safeParse(normalizeAiOutput(raw));
         if (!out.success) throw new ProviderError('BAD_OUTPUT', 'output did not match the envelope schema');
         const { valid, rejected } = validateRecipes(out.data.recipes, opts.ctx);
         if (valid.length > 0) {
+          console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'ok', valid: valid.length, rejected: rejected.length }));
           await opts.health.reportOk(p.name);
           return { ok: true, recipes: valid, provider: p.name, model: p.model, attempts };
         }
+        console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => x.code)) }));
         if (out.data.recipes.length === 0) return { ok: false, code: 'NO_VALID_RECIPES', attempts, parked }; // AI says insufficient; no retry
         feedback = reasonsSummary(rejected); // reason codes only, never model text
         // validation retry: same provider, feedback attached (loop continues while attempts remain)
       } catch (e) {
         const err = asProviderError(e);
+        console.info(JSON.stringify({ event: 'chain_attempt', provider: p.name, model: p.model, attempt: attempts, result: err.code }));
         await opts.health.reportFail(p.name, err.code, err.retryAfterMs);
         if (deadline - now() <= MIN_BUDGET_MS) return { ok: false, code: 'AI_TIMEOUT', attempts, parked };
         if (err.code === 'EXHAUSTED' || err.code === 'CONFIG' || err.code === 'RATE_LIMIT' || err.code === 'BAD_INPUT') {
@@ -101,7 +106,11 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
     if (!providerFailed && attempts >= maxAttempts) break;
   }
 
-  if (feedback) return { ok: false, code: 'NO_VALID_RECIPES', attempts, parked };
-  if (deadline - now() <= 0 && attempts > 0) return { ok: false, code: 'AI_TIMEOUT', attempts, parked };
-  return { ok: false, code: 'AI_UNAVAILABLE', attempts, parked };
+  const final: ChainResult = feedback
+    ? { ok: false, code: 'NO_VALID_RECIPES', attempts, parked }
+    : deadline - now() <= 0 && attempts > 0
+      ? { ok: false, code: 'AI_TIMEOUT', attempts, parked }
+      : { ok: false, code: 'AI_UNAVAILABLE', attempts, parked };
+  console.info(JSON.stringify({ event: 'chain_result', ok: final.ok, ...(final.ok ? {} : { code: final.code }), attempts, parked }));
+  return final;
 }

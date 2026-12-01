@@ -112,14 +112,14 @@ export class OpenAiCompatProvider implements AiProvider {
   }
 }
 
-/** Chain order: Gemini first, then free fallbacks. Mock only outside production or when nothing is configured. */
+/** Chain order: Workers AI first (Gemini's 20 RPD free quota exhausts early daily), then Groq, Gemini last. Mock only outside production or when nothing is configured. */
 export function buildProviders(env: Env): AiProvider[] {
   const out: AiProvider[] = [];
   const isTest = env.APP_ENV === 'test';
-  if (env.GEMINI_API_KEY && !isTest) out.push(new GeminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL ?? 'gemini-3.8-flash'));
-  if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
   if (env.CF_ACCOUNT_ID && env.CF_AI_TOKEN && !isTest)
     out.push(new OpenAiCompatProvider('workersai', `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/v1`, env.CF_AI_TOKEN, env.WORKERSAI_MODEL ?? '@cf/openai/gpt-oss-20b', 'workersai'));
+  if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
+  if (env.GEMINI_API_KEY && !isTest) out.push(new GeminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL ?? 'gemini-3.8-flash'));
   // Test-only chain scenarios: browser-visible via the x-mock-scenario header in dev/preview.
   if (isTest && env.MOCK_SCENARIO === 'chain-429')
     return [new SimulatedFailProvider('sim-primary', 'EXHAUSTED'), new SimulatedFailProvider('sim-fallback', 'EXHAUSTED'), new MockProvider('valid', Number(env.MOCK_DELAY_MS) || 0)];
