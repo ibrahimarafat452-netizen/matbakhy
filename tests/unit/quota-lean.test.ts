@@ -88,3 +88,14 @@ describe('unreadable counters', () => {
     expect(legacy.ok).toBe(false); expect(legacy.reason).toBe('global');
   });
 });
+
+describe('read failure is per call (no shared flag)', () => {
+  it('a concurrent healthy request is not refused, and the failing one is, even when interleaved', async () => {
+    const base = memKv();
+    const flaky: KV = { get: async (k) => { await new Promise((r) => setTimeout(r, k.includes('bad') ? 5 : 1)); if (k.includes('bad')) throw new Error('down'); return base.get(k); }, put: (k, v, o) => base.put(k, v, o), delete: (k) => base.delete(k) };
+    const e = env();
+    const [bad, good] = await Promise.all([reserve(flaky, 'bad-dev', 'ip1', e, now), reserve(flaky, 'good-dev', 'ip2', e, now)]);
+    expect(bad.ok).toBe(false); expect(bad.reason).toBe('global');
+    expect(good.ok).toBe(true);
+  });
+});

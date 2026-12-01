@@ -120,17 +120,18 @@ const keys = (deviceId: string, ip: string, now: number): CounterKeys => ({
 // so counters degrade to "per isolate" instead of silently becoming unlimited.
 const memCounts = new Map<string, number>();
 const memBurst = new Map<string, number>();
-let lastReadFailed = false; // set by getCount when a KV read throws (per call, read right after the Promise.all in reserve)
-const getCount = async (kv: KV | undefined, key: string): Promise<number> => {
+/** Reads a counter and reports whether the KV read failed (then only the in-memory count, if any, is known). No shared state: safe under concurrency. */
+const readCount = async (kv: KV | undefined, key: string): Promise<{ n: number; failed: boolean }> => {
   let v = 0;
+  let failed = false;
   try {
     v = Number(await kv?.get(key)) || 0;
   } catch {
-    v = 0;
-    if (!memCounts.has(key)) lastReadFailed = true;
+    failed = !memCounts.has(key);
   }
-  return Math.max(v, memCounts.get(key) ?? 0);
+  return { n: Math.max(v, memCounts.get(key) ?? 0), failed };
 };
+const getCount = async (kv: KV | undefined, key: string): Promise<number> => (await readCount(kv, key)).n;
 const putCount = async (kv: KV | undefined, key: string, n: number, ttlSec: number) => {
   const v = Math.max(0, n);
   try {
@@ -148,9 +149,9 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
   const k = keys(deviceId, ip, now);
   const gk = L.globalCap ? `q:g:${dayKey(now)}` : undefined;
   const burstKey = `${deviceId}:${Math.floor(now / 60_000)}`;
-  lastReadFailed = false;
-  const [d, i, kb, g] = await Promise.all([getCount(kv, k.device), getCount(kv, k.ip), L.lean ? Promise.resolve(0) : getCount(kv, k.burst), gk ? getCount(kv, gk) : Promise.resolve(0)]);
-  const readFailed = lastReadFailed; // counters could not be read: NEVER treat this request as a first-of-day one
+  const [dr, ir, kbr, gr] = await Promise.all([readCount(kv, k.device), readCount(kv, k.ip), L.lean ? Promise.resolve({ n: 0, failed: false }) : readCount(kv, k.burst), gk ? readCount(kv, gk) : Promise.resolve({ n: 0, failed: false })]);
+  const [d, i, kb, g] = [dr.n, ir.n, kbr.n, gr.n];
+  const readFailed = dr.failed || ir.failed || kbr.failed || gr.failed; // counters could not be read: NEVER treat this request as a first-of-day one
   const b = L.lean ? memBurst.get(burstKey) ?? 0 : kb; // lean: burst is per isolate memory (0 KV writes); best effort
   const quota: QuotaInfo = { limit: L.perDay, used: d, remaining: Math.max(0, L.perDay - d), resetAt: resetAtSec(now), ...(gk && L.globalCap && L.extrasCap && g >= L.extrasCap ? { pressure: true } : {}) };
   const noop = async () => {};
