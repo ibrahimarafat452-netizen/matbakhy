@@ -13,16 +13,36 @@ export function Layout() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col">
       <header className="flex items-center justify-between gap-3 px-4 py-3">
-        <Link to="/" className="text-2xl font-bold text-primary">{t.appName}</Link>
+        <Link to="/" className="text-2xl font-bold text-primary">
+          {t.appName}
+        </Link>
         <nav aria-label={t.appName} className="hidden items-center gap-1 md:flex">
-          {tabs.map(({ to, label, end }) => (<NavLink key={to} to={to} end={end} className={linkCls}>{label}</NavLink>))}
+          {tabs.map(({ to, label, end }) => (
+            <NavLink key={to} to={to} end={end} className={linkCls}>
+              {label}
+            </NavLink>
+          ))}
         </nav>
-        <Link to="/settings" aria-label={t.settings} className="grid size-11 place-items-center rounded-full text-primary hover:bg-herb-tint"><Settings aria-hidden size={22} /></Link>
+        <Link
+          to="/settings"
+          aria-label={t.settings}
+          className="grid size-11 place-items-center rounded-full text-primary hover:bg-herb-tint"
+        >
+          <Settings aria-hidden size={22} />
+        </Link>
       </header>
-      <main className="flex-1 px-4 pb-28 md:pb-10"><Outlet /></main>
-      <nav aria-label={t.appName} className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
+      <main className="flex-1 px-4 pb-28 md:pb-10">
+        <Outlet />
+      </main>
+      <nav
+        aria-label={t.appName}
+        className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+      >
         {tabs.map(({ to, label, Icon, end }) => (
-          <NavLink key={to} to={to} end={end} className={linkCls}><Icon aria-hidden size={22} />{label}</NavLink>
+          <NavLink key={to} to={to} end={end} className={linkCls}>
+            <Icon aria-hidden size={22} />
+            {label}
+          </NavLink>
         ))}
       </nav>
     </div>

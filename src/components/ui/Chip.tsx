@@ -1,7 +1,12 @@
 import type { ButtonHTMLAttributes } from 'react';
 import { Check } from 'lucide-react';
 // Selected state is shown by fill AND a check mark (never colour alone).
-export function Chip({ selected = false, children, className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean }) {
+export function Chip({
+  selected = false,
+  children,
+  className = '',
+  ...p
+}: ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean }) {
   return (
     <button
       type="button"

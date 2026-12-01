@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from '@/components/layout/Layout';
 import { ToastProvider, Skeleton } from '@/components/ui';
 import Home from '@/pages/Home';
+import { RequestProvider } from '@/features/recipe-generation/requestStore';
 const Ingredients = lazy(() => import('@/pages/Ingredients'));
 const Results = lazy(() => import('@/pages/Results'));
 const Recipe = lazy(() => import('@/pages/Recipe'));
@@ -14,23 +15,31 @@ const NotFound = lazy(() => import('@/pages/NotFound'));
 export default function App() {
   return (
     <ToastProvider>
-      <BrowserRouter>
-        <Suspense fallback={<div className="p-4"><Skeleton className="h-8 w-40" /></div>}>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="ingredients" element={<Ingredients />} />
-              <Route path="results" element={<Results />} />
-              <Route path="recipe/:id" element={<Recipe />} />
-              <Route path="cook/:id" element={<Cook />} />
-              <Route path="favorites" element={<Favorites />} />
-              <Route path="history" element={<History />} />
-              <Route path="settings" element={<Settings />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
+      <RequestProvider>
+        <BrowserRouter>
+          <Suspense
+            fallback={
+              <div className="p-4">
+                <Skeleton className="h-8 w-40" />
+              </div>
+            }
+          >
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<Home />} />
+                <Route path="ingredients" element={<Ingredients />} />
+                <Route path="results" element={<Results />} />
+                <Route path="recipe/:id" element={<Recipe />} />
+                <Route path="cook/:id" element={<Cook />} />
+                <Route path="favorites" element={<Favorites />} />
+                <Route path="history" element={<History />} />
+                <Route path="settings" element={<Settings />} />
+                <Route path="*" element={<NotFound />} />
+              </Route>
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </RequestProvider>
     </ToastProvider>
   );
 }

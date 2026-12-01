@@ -6,7 +6,11 @@ const styles: Record<Variant, string> = {
   ghost: 'bg-transparent text-primary hover:bg-herb-tint',
   danger: 'bg-error-tint text-error border border-error hover:brightness-95',
 };
-export function Button({ variant = 'primary', className = '', ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
+export function Button({
+  variant = 'primary',
+  className = '',
+  ...p
+}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   return (
     <button
       type="button"
