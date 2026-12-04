@@ -87,7 +87,11 @@ export const ART_CLASS_BY_ID: Record<string, string> = {
   'wd-060': 'pizza', 'wd-061': 'pizza', 'wd-062': 'pizza', 'wd-006': 'pizza', 'wd-078': 'sushi', 'eg-544': 'artichoke', 'wd-079': 'cashew',
   'eg-554': 'fatteh', 'eg-565': 'potatotomato', 'eg-566': 'zucchini', 'eg-572': 'pickles', 'eg-573': 'pickles', 'eg-574': 'pickles', 'eg-575': 'pickles',
 };
-export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles'];
+Object.assign(ART_CLASS_BY_ID, { 'gl-020': 'oats-with-milk', 'hm-022': 'vegetable-side', 'tb-001': 'vegetable-side', 'hm-041': 'vegetable-side', 'tb-025': 'vegetable-side', 'tb-042': 'vegetable-side', 'hm-043': 'vegetable-side', 'mt-034': 'vegetable-side', 'wd-058': 'potato-side', 'wd-059': 'potato-side', 'hm-046': 'potato-side' });
+/** Variants that show DIFFERENT dishes are pinned per dish id (never by name hash): vegetable-side 1 zucchini, 2 cabbage/cauliflower, 3 peas+carrots; potato-side 1 wedges, 2 mashed, 3 sweet potato. */
+export const ART_VARIANT_BY_ID: Record<string, number> = { 'wd-058': 1, 'wd-059': 2, 'hm-046': 3, 'hm-022': 1, 'tb-001': 1, 'hm-041': 2, 'tb-025': 2, 'tb-042': 2, 'hm-043': 3, 'mt-034': 3 };
+Object.assign(ART_CLASS_BY_ID, { 'tb-034': 'bakedtray', 'tb-120': 'ratatouille', 'tb-124': 'freekeh', 'tb-126': 'turnip' });
+export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip'];
 const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic','fried','dip','sandwich','salad','eggs','dessert','pasta','legumes','rice','fish']);
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a
  *  hash of the dish name so neighbours of the same type differ). Shamshon's inventions always get the fantasy card, never a real photo. */
@@ -95,7 +99,7 @@ export const FANTASY_CARD = '/art/dish-types/dish-fantasy.webp';
 export function stoveCardImage(r: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }): string {
   if (r.inventedBy) return FANTASY_CARD;
   const cls = r.id ? ART_CLASS_BY_ID[r.id] : undefined;
-  if (cls) return `/art/dish-types/dish-type-${cls}-${(hashString(r.name) % 3) + 1}.webp`;
+  if (cls) return `/art/dish-types/dish-type-${cls}-${ART_VARIANT_BY_ID[r.id!] ?? (hashString(r.name) % 3) + 1}.webp`;
   const src = recipeImage({ ...r, dishType: r.dishType as Recipe['dishType'] });
   if (!isPlaceholder(src)) return src;
   const t = DISH_TYPE_ART.has(r.dishType) ? r.dishType : 'generic';

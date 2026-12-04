@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ART_CLASS_BY_ID, ART_CLASSES, stoveCardImage } from '@/ui/mock/images';
+import { ART_CLASS_BY_ID, ART_CLASSES, ART_VARIANT_BY_ID, stoveCardImage } from '@/ui/mock/images';
 // New dish-art classes (Ibrahim 2026-12-04, "wrong picture" fix): generated art per class, 3 variants each, never a lookalike class.
 describe('dish art classes', () => {
   it('every class has its 3 files', () => {
@@ -15,5 +15,13 @@ describe('dish art classes', () => {
       expect(src, id).toMatch(new RegExp(`dish-type-${cls}-[123]\\.webp$`));
       expect(existsSync(`public${src}`), src).toBe(true);
     }
+  });
+  it('pinned variants resolve to the right file (different dishes never share a name-hash variant)', () => {
+    const want: Record<string, string> = { 'wd-058': 'potato-side-1', 'wd-059': 'potato-side-2', 'hm-046': 'potato-side-3', 'hm-022': 'vegetable-side-1', 'tb-001': 'vegetable-side-1', 'hm-041': 'vegetable-side-2', 'tb-025': 'vegetable-side-2', 'tb-042': 'vegetable-side-2', 'hm-043': 'vegetable-side-3', 'mt-034': 'vegetable-side-3' };
+    for (const [id, f] of Object.entries(want)) {
+      expect(ART_VARIANT_BY_ID[id], id).toBe(Number(f.slice(-1)));
+      expect(stoveCardImage({ id, name: 'x' + id, dishType: 'side' }), id).toBe(`/art/dish-types/dish-type-${f}.webp`);
+    }
+    expect(stoveCardImage({ id: 'gl-020', name: 'شوفان باللبن والعسل', dishType: 'generic' })).toMatch(/dish-type-oats-with-milk-[123]\.webp$/);
   });
 });
