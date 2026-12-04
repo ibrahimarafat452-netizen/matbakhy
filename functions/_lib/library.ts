@@ -4,6 +4,7 @@
 //   LIBRARY_COUNTS_QUOTA=1       owner decision (a) pending: a library serve uses one of the device's 3/day
 //   LIBRARY_SERVE_UNREVIEWED=1   owner decision (b) pending: serve dishes the reviewer has not passed yet
 import { normalizeText, stripArticle } from '../../src/lib/ingredients/normalize';
+import { admitDraft } from './dish-gate';
 import { CATALOG, customId, getById, matchCatalog } from '../../src/lib/ingredients/taxonomy';
 import type { Recipe } from '../../src/lib/recipe-engine/schema';
 import { defOf, scoreDish } from './scoring';
@@ -639,6 +640,8 @@ export async function intakeLibrary(kv: KV | undefined, index: LibraryIndexEntry
     if (!realCore) continue;
     const dish = { id, name: r.name, coreIds, dishType: r.dishType, ...(r.mealType !== 'any' ? { mealTypes: [r.mealType] } : {}), recipe: aiRecipe, reviewed: false, source: 'live' as const, addedAt: new Date(now).toISOString() };
     if (!libraryDishSchema.safeParse(dish).success) continue;
+    // Content gate before storage (main 2026-12-04): a dish that fails is not written and its reason codes are logged.
+    if (!admitDraft(r, known).ok) continue;
     batch[id] = dish;
     pending.push({ id, name: r.name, coreIds, reviewed: false, dishType: r.dishType, batch: batchId, ...(r.mealType !== 'any' ? { mealTypes: [r.mealType] } : {}) });
     known.add(norm);

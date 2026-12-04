@@ -23,8 +23,9 @@ const entry = (over: Partial<LibraryIndexEntry>): LibraryIndexEntry => ({
 const aiRecipe = {
   name: 'كشري', description: 'كشري، طبق مصري', mealType: 'any', dishType: 'generic',
   servings: 4, prepTimeMinutes: 0, cookTimeMinutes: 0, totalTimeMinutes: 60, difficulty: 'medium',
-  ingredients: [{ name: 'كوب أرز', quantity: null, unit: null, ingredientType: 'selected', core: true, optional: false }],
-  steps: [{ order: 1, instruction: 'اسلق الأرز.' }],
+  // a realistic dish: the draft gate (main 2026-12-04) refuses a one-ingredient, one-step record, so the fixture is a dish
+  ingredients: [{ name: 'كوب أرز', quantity: null, unit: null, ingredientType: 'selected', core: true, optional: false }, { name: 'شعيرية', quantity: null, unit: null, ingredientType: 'selected', core: true, optional: false }],
+  steps: [{ order: 1, instruction: 'اسلق الأرز في مية بملح.' }, { order: 2, instruction: 'حمر الشعيرية في السمن وضيفها على الأرز.' }],
   tips: [], optionalAdditions: [], matchedIngredients: [],
 } as const;
 
