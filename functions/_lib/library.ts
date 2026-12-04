@@ -194,6 +194,20 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
     || idx.get(a.e.id)! - idx.get(b.e.id)!);
 }
 const typeOf = (e: LibraryIndexEntry): string => e.dishType ?? 'generic';
+/** How far a dish sits from the meal the cook chose: 0 = this meal (or unclassified), 1 = the nearest meal, 2 = another one. */
+const NEAR_MEAL: Record<string, string[]> = { dinner: ['lunch', 'snack'], lunch: ['dinner', 'snack'], breakfast: ['snack'], snack: ['breakfast', 'dinner', 'lunch'] };
+const mealRankOf = (e: LibraryIndexEntry, meal: Context['mealType']): number => {
+  const ms = (e.mealTypes ?? []).filter((m) => (m as string) !== 'pickles');
+  if (!ms.length || ms.includes(meal as never)) return 0;
+  return (NEAR_MEAL[meal ?? ''] ?? []).some((m) => ms.includes(m as never)) ? 1 : 2;
+};
+/** Main ruling 2026-12-05 (QA 4): a dish of another meal never sits in the served list while a dish of this meal (or the
+ *  nearest one) is there. When neither has anything, the answer stands rather than emptying the screen. */
+const narrowToMeal = <T extends { e: LibraryIndexEntry }>(list: T[], meal: Context['mealType']): T[] => {
+  if (!meal || meal === 'any') return list;
+  if (!list.some((c) => mealRankOf(c.e, meal) <= 1)) return list;
+  return list.filter((c) => mealRankOf(c.e, meal) <= 1);
+};
 /** Exclusion key: the name with punctuation and brackets dropped. The client sends back the names it was served, and
  *  sanitizeName strips brackets, so «أرز كون بويو (أرز أصفر بالفراخ)» came back as «أرز كون بويو أرز أصفر بالفراخ» and the
  *  dish was served again on the next «غيرهم» (QA step 3, exhaustion). */
@@ -251,14 +265,18 @@ export function diversify(ranked: Cand[], limit: number, avoidTypes: Set<string>
  *  answer «مفيش أكلة» - either the meal pool is empty, or no dish of that meal uses any of the picks (shrimp has five
  *  dishes and none of them is tagged dinner). The ranking still prefers dishes that fit the meal. */
 const MIN_POOL = 1;
-const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean): LibraryIndexEntry[] => {
+const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, hearty = false): LibraryIndexEntry[] => {
   const excluded = new Set(ctx.excluded.map(exclusionKey));
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   // A sweet is never offered for غدا or عشا, not even when the pool widens to other meals: «دقيق» for lunch used to come
   // back with شباكية. A pick that NAMES the sweet is an explicit ask and is honoured (the cook typed كنافة).
   const sweetOk = ctx.mealType === 'breakfast' || ctx.mealType === 'snack' || ctx.mealType === 'any';
   const typed = ctx.selected.map((s) => normalizeText(s.nameAr ?? ''));
-  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && isSweet(e) && [...sel, ...typed].some((k) => dishNameScore(k, e.name) > 0);
+  // A pick NAMES the sweet only when it is the dish's own head word (كنافة -> «كنافة بالكريمة»). A pantry word that merely
+  // appears inside the name («دقيق» in «عصيدة دقيق باللبن») is not an ask for a dessert: that is how dinner دقيق+لبن+شوفان
+  // came back with عصيدة for a main meal (QA 4 2026-12-05).
+  const headOf = (name: string): string => stripArticle(normalizeText(name).split(' ')[0] ?? '');
+  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && isSweet(e) && [...sel, ...typed].some((k) => { const p = stripArticle(normalizeText(k)); return p.length >= 3 && (headOf(e.name) === p || normalizeText(e.name) === p); });
   const have = haveSet(ctx);
   // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
   const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!isSweet(e) || sweetOk || namedSweet(e)));
@@ -268,16 +286,26 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   // Main ruling 2026-12-05 (owner's morning authority): the widened pool still answers, but never with a dessert for a main
   // meal, and a dish of the nearest meal comes first. A dessert the cook named is still honoured (namedSweet above).
   const meal: NonNullable<Context['mealType']> = ctx.mealType;
-  const near: Record<string, string[]> = { dinner: ['lunch', 'snack'], lunch: ['dinner', 'snack'], breakfast: ['snack'], snack: ['breakfast', 'dinner', 'lunch'] };
-  const mealRank = (e: LibraryIndexEntry): number => {
-    const ms = (e.mealTypes ?? []).filter((m) => (m as string) !== 'pickles');
-    if (!ms.length || ms.includes(meal)) return 0; // unclassified, or a dish of this meal
-    return (near[meal] ?? []).some((m) => ms.includes(m as (typeof ms)[number])) ? 1 : 2;
-  };
-  const widened = (list: LibraryIndexEntry[]): LibraryIndexEntry[] => {
-    const usable = list.filter((e) => !(e.dishType === 'dessert' && !namedSweet(e)));
-    return (usable.length ? usable : list).slice().sort((a, b) => mealRank(a) - mealRank(b));
-  };
+  const mealRank = (e: LibraryIndexEntry): number => mealRankOf(e, meal);
+  // A widened pool never answers a main meal with a dessert (QA 4 2026-12-05: dinner دقيق+لبن+شوفان came back with عصيدة),
+  // and the dish of the meal the cook chose leads, then the nearest meal. Narrowing away the other meals happens where the
+  // served list is assembled (narrowToMeal), after the pick filters: doing it here dropped the only labneh dish at dinner.
+  const widened = (list: LibraryIndexEntry[]): LibraryIndexEntry[] =>
+    list.filter((e) => !isSweet(e) || namedSweet(e)).slice().sort((a, b) => mealRank(a) - mealRank(b));
+  // «سفرة» (QA 4 2026-12-05): the strict pool for dinner held only soups, so a hearty request fell out of the pool and
+  // came back as soup-with-a-note while nine ready rice and legume dishes sat one press away. A spread is a hearty
+  // family, so widening happens INSIDE the hearty families: this meal's hearty dishes first, then the nearest meal's.
+  if (hearty) {
+    // The same tests the caller applies (it uses a pick, it uses every protein the cook picked, it is not hidden for a
+    // defining missing ingredient): judging "this meal already has a hearty dish" on a looser set returned two dishes that
+    // the caller then dropped, and the request fell back to the light pool with the «مفيش سفرة» note.
+    const proteins = pickedProteins(sel);
+    const fits = (e: LibraryIndexEntry): boolean =>
+      spreadAnchorOk(e, ctx.mealType) && (e.allIds ?? e.coreIds).some((id) => sel.has(id)) && usesPickedProtein(e, proteins) && !hiddenFor(e, have);
+    const own = strict.filter(fits);
+    if (own.length) return own;
+    return widened(base.filter((e) => spreadAnchorOk(e, ctx.mealType)));
+  }
   // the pick itself decides: widen for every pick this meal does not cover. Judged per pick, not for the whole set -
   // «جمبري + رز» at dinner used to widen on nothing, because the rice dishes satisfied "some strict dish uses a pick",
   // and the shrimp (five dishes, all lunch-tagged) was silently dropped: the cook got a rice dish with no shrimp in it.
@@ -488,7 +516,7 @@ const namedPicks = (name: string, sel: ReadonlySet<string>): number => {
 export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, strongLimit = 8, nearLimit = 6, prefs?: PrefFlags): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; dropped: string[] } {
   const have = haveSet(ctx);
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
-  const makeCands = (hearty: boolean): Cand[] => pool(ctx, index, serveUnreviewed)
+  const makeCands = (hearty: boolean): Cand[] => pool(ctx, index, serveUnreviewed, hearty)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter(({ e, used }) => used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && !hiddenFor(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
@@ -515,6 +543,8 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   let near = rankForDay(cands.filter((c) => c.missing > 0 && c.missing <= 2), ctx, seed)
     .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing)
     .sort(byZone); // zones first (stable): 1 missing, then 2; the order above holds inside each zone
+  strong = narrowToMeal(strong, ctx.mealType);
+  near = narrowToMeal(near, ctx.mealType);
   let dropped: string[] = heartyDropped ? ['hearty'] : [];
   if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
     // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
