@@ -1,0 +1,133 @@
+{
+  "id": "eg-089",
+  "name": "بقلاوة",
+  "recipe": {
+    "name": "بقلاوة",
+    "description": "بقلاوة، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "عبوة عجينة جلاش",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مجروشة (فستق وجوز وكاجو حسب الرغبة)",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة مذابة",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصرة ليمون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة (اختياري)",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط المكسرات مع القرفة وشوية سكر للحشوة."
+      },
+      {
+        "order": 2,
+        "instruction": "ادهن قالب فرن بالزبدة، وافرد طبقة جلاش وادهنها بالزبدة وكرر لحد نص الكمية."
+      },
+      {
+        "order": 3,
+        "instruction": "وزع المكسرات بالتساوي وغطيها بباقي طبقات الجلاش مع دهن كل طبقة بالزبدة."
+      },
+      {
+        "order": 4,
+        "instruction": "قطعها مربعات أو معينات قبل الفرن."
+      },
+      {
+        "order": 5,
+        "instruction": "اخبزها في فرن سخن 180 درجة 30-35 دقيقة لحد ما تتحمر كويس (الجلاش ياخد لون دهبي ويقرمش)."
+      },
+      {
+        "order": 6,
+        "instruction": "للشربات: اغلي المية مع السكر وضيف العسل وعصرة الليمون وسيبه يبرد شوية."
+      },
+      {
+        "order": 7,
+        "instruction": "اصب الشربات على البقلاوة وهي سخنة بالتدريج لحد ما تتشرب، وسيبها تبرد قبل التقديم."
+      }
+    ],
+    "tips": [
+      "قطّع البقلاوة مربعات بالسكينة قبل الفرن مش بعده، بعد السوا العجينة بتتكسر والتقطيع بيبوظ الطبقات المورقة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-089"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.878Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4127331"
+  ],
+  "coreIds": [
+    "phyllo",
+    "mixed_nuts",
+    "butter"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "eg-060",
+  "name": "عجة",
+  "recipe": {
+    "name": "عجة",
+    "description": "عجة، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيضات بحرارة الجو",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم كبيرة مكعبات صغيرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي متقطع صغير",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس ونص حزمة شبت مفرومين",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيكنج بودر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون وكزبرة ناشفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمنة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شوح البصل في شوية من الزيت 5-7 دقايق لحد ما يدبل وياخد لون دهبي فاتح."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفلفل والطماطم وسبّك لحد ما الطماطم تنشف خالص، وصفي أي عصارة زيادة."
+      },
+      {
+        "order": 3,
+        "instruction": "اطفي النار وانقل التسبيكة في طبق وسيبها تبرد تمامًا ربع ساعة على الأقل — دي أهم خطوة."
+      },
+      {
+        "order": 4,
+        "instruction": "اخفق البيض مع الملح والفلفل والكمون والكزبرة لحد ما لونه يفتح ويعمل رغوة خفيفة."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الدقيق والبيكنج بودر وقلب بالراحة لحد ما يختفي من غير كتل."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف التسبيكة الباردة والبقدونس والشبت وقلب خفيف من تحت لفوق."
+      },
+      {
+        "order": 7,
+        "instruction": "ادهن صينية فرن بباقي الزيت وصب الخليط، وادخلها فرن ساخن 180 درجة على الرف الأوسط 20-25 دقيقة لحد ما تعلى وجوانبها تتحمر وعود الخشب يطلع نضيف من نصها."
+      },
+      {
+        "order": 8,
+        "instruction": "سخّن الفرن على 180 درجة، وماتفتحش بابه أول ربع ساعة، وسيبها تهدى شوية وتقطع وتتقدم."
+      }
+    ],
+    "tips": [
+      "اخلط الدقيق مع البيض كويس من غير تكتلات، ولما تصب العجة في الطاسة غطيها على نار هادية عشان تستوي من فوق من غير قلب."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-060"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.872Z",
+  "sources": [
+    "https://eltaybat.com/egyptian-egga/"
+  ],
+  "coreIds": [
+    "eggs",
+    "parsley",
+    "flour"
+  ],
+  "cuisine": "مصري",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

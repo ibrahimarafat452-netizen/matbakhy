@@ -1,0 +1,118 @@
+{
+  "id": "gl-017",
+  "name": "أرز بالخضار على الطريقة الآسيوية",
+  "cuisine": "indian",
+  "coreIds": [
+    "rice",
+    "eggs",
+    "carrot",
+    "peas"
+  ],
+  "recipe": {
+    "name": "أرز بالخضار على الطريقة الآسيوية",
+    "description": "أرز مقلي بالخضار والبيض.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز مسلوق بارد",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الجزر مكعبات صغيرة.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الجزر والبسلة 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "اكسر البيض وقلّبه 2 دقيقة لحد ما يستوي.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الأرز والصويا صوص والملح وقلّب 4 دقايق على نار عالية.",
+        "durationMinutes": 4
+      }
+    ],
+    "tips": [
+      "الأرز لازم يتسلق قبلها بيوم ويتبرد عشان حبّاته تفرط في الطاسة السخنة مع البيض والخضار."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-017"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

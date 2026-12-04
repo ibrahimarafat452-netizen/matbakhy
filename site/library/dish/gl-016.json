@@ -1,0 +1,120 @@
+{
+  "id": "gl-016",
+  "name": "دال عدس بالكاري",
+  "cuisine": "indian",
+  "coreIds": [
+    "lentils",
+    "onion",
+    "tomato"
+  ],
+  "recipe": {
+    "name": "دال عدس بالكاري",
+    "description": "عدس هندي بالكاري.",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس أصفر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق العدس مع الكركم في 3 كوبايات ماية 20 دقيقة.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والثوم والكاري 5 دقايق وضيف الطماطم 3 دقايق.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط التقلية مع العدس وسيبها 5 دقايق.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "الدال الأصفر ينتهي بتتبيلة التمبير في السمنة والكاري على الوش، وماتزودش مية العدس بعد ما يسخن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-016"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

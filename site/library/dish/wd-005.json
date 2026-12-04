@@ -1,0 +1,196 @@
+{
+  "id": "wd-005",
+  "name": "لازانيا باللحمة",
+  "recipe": {
+    "name": "لازانيا باللحمة",
+    "description": "لازانيا باللحمة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 5,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باكو أوراق لازانيا (مسلوقة نص سلقة)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعتر ناشف",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بارميزان مبشور",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "موتزاريلا مبشورة",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للبشاميل"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للبشاميل"
+      },
+      {
+        "name": "لبن",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للبشاميل"
+      },
+      {
+        "name": "ملح وفلفل وجوزة الطيب",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "للحشوة: سخن الزيت وقلب البصل لحد ما يدبل، وضيف الثوم واللحمة المفرومة."
+      },
+      {
+        "order": 2,
+        "instruction": "قلب اللحمة لحد ما تستوي ويتغير لونها وميبقاش فيها وردي (حوالي 8-10 دقايق)."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف صلصة الطماطم والمعجون والملح والفلفل والزعتر، وسيبها على نار هادية 15 دقيقة لحد ما تتسبك."
+      },
+      {
+        "order": 4,
+        "instruction": "للبشاميل: دوب الزبدة وضيف الدقيق وقلب لحد ما لونه دهبي فاتح."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف اللبن بالتدريج مع التقليب المستمر عشان ميتكتلش، ونكه بالملح والفلفل وجوزة الطيب لحد ما الصوص يتقل."
+      },
+      {
+        "order": 6,
+        "instruction": "في طاسة فرن حط طبقة خفيفة بشاميل وبعدها طبقة أوراق لازانيا."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف طبقة لحمة وبعدها بشاميل وطبقة بارميزان وموتزاريلا، وكرر لحد ما الكمية تخلص."
+      },
+      {
+        "order": 8,
+        "instruction": "سخن الفرن على 180 درجة."
+      },
+      {
+        "order": 9,
+        "instruction": "ادخل الطاسة الفرن على 190 درجة لمدة 30 دقيقة لحد ما الوش يتحمر والصوص يغلي على الأطراف، وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "حمّر اللحمة المفرومة مع الزعتر الناشف قبل الصلصة، وخلّي آخر طبقة جبنة بارميزان عشان الوش يحمّر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-005"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.888Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/38258/%D9%84%D8%A7%D8%B2%D8%A7%D9%86%D9%8A%D8%A7-%D9%84%D8%AD%D9%85%D8%A9-%D9%85%D9%81%D8%B1%D9%88%D9%85%D8%A9-%D8%A8%D8%B5%D9%84%D8%B5%D8%A9-%D8%A7%D9%84%D8%A8%D8%B4%D8%A7%D9%85%D9%8A%D9%84/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%D9%8A%D8%A9"
+  ],
+  "coreIds": [
+    "pasta",
+    "minced_beef",
+    "milk",
+    "mozzarella",
+    "butter",
+    "flour"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

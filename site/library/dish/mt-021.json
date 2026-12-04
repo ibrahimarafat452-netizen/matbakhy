@@ -1,0 +1,125 @@
+{
+  "id": "mt-021",
+  "name": "سمك مشوي بالطماطم والبصل",
+  "recipe": {
+    "name": "سمك مشوي بالطماطم والبصل",
+    "description": "سمك في الفرن فوق الخضار.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سمك",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نظّف السمك واعمل فيه شقوق وتبّله بملح وكمون وليمون."
+      },
+      {
+        "order": 2,
+        "instruction": "رص البصل والطماطم شرائح في صينية."
+      },
+      {
+        "order": 3,
+        "instruction": "حط السمك فوقهم ورشه بزيت."
+      },
+      {
+        "order": 4,
+        "instruction": "ادخل الفرن 200 درجة 25 دقيقة — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      },
+      {
+        "order": 5,
+        "instruction": "اقلبه نص المدة لو سميك، وتأكد إنه استوى."
+      }
+    ],
+    "tips": [
+      "اتبل السمك قبل ما يدخل الفرن، ورصه فوق شرايح الطماطم والبصل عشان مايلزقش في الصينية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-021"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

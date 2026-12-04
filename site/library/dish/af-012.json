@@ -1,0 +1,175 @@
+{
+  "id": "af-012",
+  "name": "شوربة الفول السوداني الغانية",
+  "recipe": {
+    "name": "شوربة الفول السوداني الغانية",
+    "description": "شوربة الفول السوداني الغانية، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 75,
+    "totalTimeMinutes": 95,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قطع فراخ",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فول سوداني محمص",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة فول سوداني",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل مبشور",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة",
+        "quantity": 6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح ومعلقة فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ مع نص البصل والثوم والزنجبيل في مية تغمرها 25 لـ30 دقيقة لحد ما تستوي تمامًا، واحتفظ بالمرقة."
+      },
+      {
+        "order": 2,
+        "instruction": "طلع الفراخ وقطعها وحطها على جنب."
+      },
+      {
+        "order": 3,
+        "instruction": "شوح باقي البصل والثوم في زيت الزيتون لحد ما يصفروا."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفلفل الأحمر وبعدين صلصة الطماطم وزبدة الفول السوداني والملح والفلفل والمرقة والأرز وسيب الشوربة تغلي 30 لـ40 دقيقة لحد ما الأرز يستوي والشوربة تتقل."
+      },
+      {
+        "order": 5,
+        "instruction": "ارجع الفراخ للشوربة واضرب الخليط بالخلاط لحد ما يبقى ناعم (أو سيب قطع الفراخ صحيحة حسب الرغبة)."
+      },
+      {
+        "order": 6,
+        "instruction": "رجعها على النار 5 دقايق."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمها مزينة بالفول السوداني المحمص والبقدونس."
+      }
+    ],
+    "tips": [
+      "دوّب زبدة الفول السوداني في مية سخنة على جنب وصفّيها على الشوربة، عشان القوام يطلع حريري من غير تكتلات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-012"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.923Z",
+  "sources": [
+    "https://www.taabkh.com/وصفة/شوربة/528-شوربة-الفول-السوداني",
+    "https://tchahit.com/kitchen/ghana/groundnut-soup"
+  ],
+  "coreIds": [
+    "peanuts",
+    "tomato",
+    "onion",
+    "chicken"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

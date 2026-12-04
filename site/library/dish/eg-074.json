@@ -1,0 +1,104 @@
+{
+  "id": "eg-074",
+  "name": "بليلة",
+  "recipe": {
+    "name": "بليلة",
+    "description": "بليلة، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 135,
+    "totalTimeMinutes": 150,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "قمح بليلة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية للسلق",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر حسب الرغبة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مشكلة مجروشة للتزيين",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كريمة خفق أو قشطة للتزيين (اختياري)",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نقي القمح واغسله كويس وانقعه في مية ليلة كاملة، وبعدين صفيه."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق القمح في المية على نار هادية ساعة أو أكتر لحد ما يستوي تمامًا ويتفتح وينفش."
+      },
+      {
+        "order": 3,
+        "instruction": "في حلة تانية اغلي اللبن مع القمح المسلوق والسكر."
+      },
+      {
+        "order": 4,
+        "instruction": "اغرف البليلة في أكواب التقديم وزينها بالمكسرات والكريمة، وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اسلق قمح البليلة في مية كتير لحد ما الحبة تفتح وتطرى، وبعدين كمّل سواه في اللبن، كده بيشرب طعم اللبن لجوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-074"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.870Z",
+  "sources": [
+    "https://www.masrtimes.com/448724"
+  ],
+  "coreIds": [
+    "wheat",
+    "milk"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

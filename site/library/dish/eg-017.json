@@ -1,0 +1,160 @@
+{
+  "id": "eg-017",
+  "name": "محشي فلفل",
+  "recipe": {
+    "name": "محشي فلفل",
+    "description": "محشي فلفل، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 70,
+    "totalTimeMinutes": 80,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فلفل رومي أو ألوان متوسط",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مغسول",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة (اختيارية)",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وكزبرة وشبت مفرومين",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود وبهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مهروسة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة للسلق",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اقطع راس الفلفل ونضف البذور من غير ما تكسر الحبة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن السمنة وشوح البصل والثوم، واخلط الأرز مع اللحمة والصلصة والخضرة والبهارات والبصل المشوح."
+      },
+      {
+        "order": 3,
+        "instruction": "احش الفلفل 3/4 ورصه واقف في الحلة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف طماطم مهروسة مع شوربة سخنة تغطي ثلثي الفلفل."
+      },
+      {
+        "order": 5,
+        "instruction": "اغلي 10 دقايق ثم وطي النار 40-50 دقيقة لحد ما يستوي."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه سخن مع شوية من الشوربة."
+      },
+      {
+        "order": 7,
+        "instruction": "لو هتعملها من غير لحمة، استخدم شوربة خضار في السلق."
+      }
+    ],
+    "tips": [
+      "شوّح حبات الفلفل المحشي وشها لتحت دقيقة في زيت سخن قبل الرص في الحلة، كده الحشوة يتقفل عليها ومتهربش في السوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "meatOptional": true,
+    "id": "eg-017"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.846Z",
+  "sources": [
+    "https://food52.com/recipes/88684-egyptian-stuffed-vegetables-ma7shi"
+  ],
+  "coreIds": [
+    "pepper",
+    "rice",
+    "tomato",
+    "parsley",
+    "dill"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

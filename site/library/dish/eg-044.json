@@ -1,0 +1,173 @@
+{
+  "id": "eg-044",
+  "name": "طاجن كبدة",
+  "recipe": {
+    "name": "طاجن كبدة",
+    "description": "طاجن كبدة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 70,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كبدة (جملي أو عجالي) شرايح طولية",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلات شرايح",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل أبيض",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعتر مطحون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة حمرا حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم شرايح",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع الكبدة شرايح طولية واغسلها كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "سيبها في الخل وعصير الليمون حوالي 30 دقيقة."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الملح والفلفل والكاري والبابريكا والزعتر والشطة وزيت الزيتون."
+      },
+      {
+        "order": 4,
+        "instruction": "حط الكبدة في طاجن واسع وفوقها البصل والطماطم شرايح."
+      },
+      {
+        "order": 5,
+        "instruction": "صب خليط الزيت والبهارات على الوش."
+      },
+      {
+        "order": 6,
+        "instruction": "سخن الفرن على 180 درجة وحط الطاجن حوالي 20 دقيقة، واتأكد إن الكبدة استوت تمامًا من جوه ومتبقاش حمرا نية (لو سميكة زوّد شوية) — الكبدة تستوي من جوه ومفيش دم أحمر."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمه سخن مع أرز أو عيش طازج."
+      }
+    ],
+    "tips": [
+      "بعد ما تتبل الكبدة بالليمون والكمون سيبها بس ربع ساعة، أكتر من كده الليمون بيبتدي يطبخها وبطلها الناشف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-044"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.867Z",
+  "sources": [
+    "https://www.foodtodayeg.com/Section-1/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B7%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%83%D8%A8%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86-26940"
+  ],
+  "coreIds": [
+    "liver",
+    "onion",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

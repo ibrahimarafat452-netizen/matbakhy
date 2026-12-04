@@ -1,0 +1,100 @@
+{
+  "id": "eg-056",
+  "name": "رنجة",
+  "recipe": {
+    "name": "رنجة",
+    "description": "رنجة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رنجة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون شرايح للتقديم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود مجروش",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضف السمك كويس وشيل راسه بالسكينة، وشيل القشر اللي على الجلد."
+      },
+      {
+        "order": 2,
+        "instruction": "افتح السمك نصين من النص وقطعه أجزاء صغيرة."
+      },
+      {
+        "order": 3,
+        "instruction": "اقليه في زيت على النار حوالي 3-5 دقايق لحد ما يستوي وياخد لون."
+      },
+      {
+        "order": 4,
+        "instruction": "صب عليه عصير الليمون."
+      },
+      {
+        "order": 5,
+        "instruction": "صفيه من الزيت ورصه في طبق التقديم مع شرايح الليمون."
+      }
+    ],
+    "tips": [
+      "اشطف الرنجة كويس تحت مية جارية ونشّفها قبل القلي، واقليها جلد لتحت الأول عشان الوش الدهبي ييجي على اللحم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-056"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.872Z",
+  "sources": [
+    "https://elbaladtv.net/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B1%D9%86%D8%AC%D8%A9-%D9%88%D8%A7%D9%84%D9%81%D8%B3%D9%8A%D8%AE-%D8%A8%D8%A7%D9%84%D8%B2%D9%8A%D8%AA-%D9%88%D8%A7%D9%84%D9%84%D9%8A"
+  ],
+  "coreIds": [
+    "renga",
+    "oil"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

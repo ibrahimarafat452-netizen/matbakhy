@@ -1,0 +1,137 @@
+{
+  "id": "eg-076",
+  "name": "أم علي",
+  "recipe": {
+    "name": "أم علي",
+    "description": "أم علي، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رقائق جلاش (أو رقاق جاف أو كرواسون)",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "l",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قشطة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوز هند مبشور",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لوز أو فستق أو بندق",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 180 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "قطع الجلاش قطع صغيرة وحمصه في الفرن على 190 درجة أو في طاسة مع شوية زبدة لحد ما ياخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "رص الجلاش في صينية فرن ووزع عليه الزبيب وجوز الهند والمكسرات."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن اللبن مع السكر والفانيليا على النار لحد ما السكر يدوب (من غير ما يغلي)."
+      },
+      {
+        "order": 5,
+        "instruction": "اصب اللبن السخن على الجلاش، وحط القشطة معالق موزعة على الوش."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخلها الفرن على 180 درجة لمدة 15-20 دقيقة لحد ما الجلاش يتشرب اللبن والوش يتحمر (الوش يبقى دهبي)."
+      }
+    ],
+    "tips": [
+      "حمّص رقائق الجلاش في الفرن الأول لحد ما تاخد لون ذهبي، وصب اللبن المغلي عليها وهي سخنة، كده بتشرب اللبن وتفضل مورقة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-076"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.875Z",
+  "sources": [
+    "https://www.dostor.org/5456934"
+  ],
+  "coreIds": [
+    "phyllo",
+    "milk",
+    "mixed_nuts"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

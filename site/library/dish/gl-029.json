@@ -1,0 +1,97 @@
+{
+  "id": "gl-029",
+  "name": "ساندوتش تونة بالخيار المخلل",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "bread",
+    "tuna",
+    "pickles"
+  ],
+  "recipe": {
+    "name": "ساندوتش تونة بالخيار المخلل",
+    "description": "ساندوتش تونة سريع.",
+    "mealType": "breakfast",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 6,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 6,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "تونة معلّبة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيار مخلل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "صفّي التونة وفتّتها.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 2,
+        "instruction": "اخلطها بالمخلل المفروم والمايونيز.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "حشيها في العيش.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "فرّط التونة بشوكة وانشفها من النقيع، وقطّع المخلل شرايح صغيرة عشان الحشو يتلزق كويس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-029"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

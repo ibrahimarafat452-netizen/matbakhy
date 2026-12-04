@@ -1,0 +1,96 @@
+{
+  "id": "hm-011",
+  "name": "جبنة بيضاء بالطماطم والزيت الحار",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "white_cheese",
+    "tomato"
+  ],
+  "recipe": {
+    "name": "جبنة بيضاء بالطماطم والزيت الحار",
+    "description": "طبق فطار جاهز من غير طبخ.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 5,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الجبنة مكعبات والطماطم شرايح.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "رصّهم في طبق وحط الشطة والزيت.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "قدّمها مع العيش."
+      }
+    ],
+    "tips": [
+      "الزيت الحار يتحط على الجبنة البيضا آخر حاجة، وسيب الطماطم تتقطع مكعبات صغيرة عشان تتوزع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-011"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

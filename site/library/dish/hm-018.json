@@ -1,0 +1,112 @@
+{
+  "id": "hm-018",
+  "name": "سمك مشوي في الفرن بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "fish",
+    "tomato",
+    "onion"
+  ],
+  "recipe": {
+    "name": "سمك مشوي في الفرن بالطماطم",
+    "description": "سمك في الفرن على سرير طماطم وبصل.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 3,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك",
+        "quantity": 700,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضّف السمك وتبّله بالملح والثوم والليمون.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "رص البصل والطماطم شرايح في صينية وحط السمك فوقها.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "رش الزيت وادخلها فرن 200 درجة 25 دقيقة لحد ما السمك يتفتّت بالشوكة — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي.",
+        "durationMinutes": 25
+      }
+    ],
+    "tips": [
+      "رتب شرايح الطماطم والبصل تحت السمكة في الصينية عشان تشرب عصارتها، وغطيها بالقصدير أول الشوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-018"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

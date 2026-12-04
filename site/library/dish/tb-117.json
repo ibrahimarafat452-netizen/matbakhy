@@ -1,0 +1,126 @@
+{
+  "id": "tb-117",
+  "name": "بامية بالزيت والكزبرة على الطريقة الشامية",
+  "cuisine": "شامي",
+  "coreIds": [
+    "okra",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-117",
+    "name": "بامية بالزيت والكزبرة على الطريقة الشامية",
+    "description": "بامية في صلصة طماطم بالزيت والثوم والكزبرة من غير لحمة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 29,
+    "totalTimeMinutes": 44,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بامية",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البصل والطماطم، وانضّف البامية.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البامية في ملعقتين زيت 8 دقايق وارفعها.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر البصل 4 دقايق وضيف الثوم المهروس مع الكزبرة المفرومة وقلّب نص دقيقة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والملح وسيبها 6 دقايق، وبعدين رجّع البامية وسيبها 15 دقيقة على نار هادية.",
+        "durationMinutes": 21
+      },
+      {
+        "order": 5,
+        "instruction": "اعصر الليمون وقدّمها بالرز."
+      }
+    ],
+    "tips": [
+      "اغسل البامية وناشّفها كويس قبل التحمير، وحط عصير الليمون في الآخر عشان تقلّل اللزوجة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,1 @@
+import{c as e}from"./motion-BtiI9uYp.js";var t=e();function n({className:e=``}){return(0,t.jsx)(`div`,{className:`relative overflow-hidden bg-cream-300 ${e}`,"aria-hidden":!0,children:(0,t.jsx)(`div`,{className:`absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent`,style:{animationDirection:`reverse`}})})}export{n as t};

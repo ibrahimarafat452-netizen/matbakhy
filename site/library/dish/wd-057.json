@@ -1,0 +1,147 @@
+{
+  "id": "wd-057",
+  "name": "لبنة بالزعتر وزيت الزيتون",
+  "recipe": {
+    "name": "لبنة بالزعتر وزيت الزيتون",
+    "description": "لبنة بالزعتر وزيت الزيتون، طبق لبناني",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لبنة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زعتر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نعناع مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سماق (اختياري)",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "خيار شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم كرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خبز بيتا دافي",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط اللبنة في طبق تقديم واسع، ولو فيها مية زيادة صفّيها شوية."
+      },
+      {
+        "order": 2,
+        "instruction": "افرد اللبنة بضهر معلقة بحركة دايرية وسيب فيها تموجات خفيفة"
+      },
+      {
+        "order": 3,
+        "instruction": "صب زيت الزيتون على اللبنة ووزعه في التموجات."
+      },
+      {
+        "order": 4,
+        "instruction": "رش الزعتر والنعناع والبقدونس والسماق، وقدّمها مع الخيار والطماطم والزيتون والخبز الدافي."
+      }
+    ],
+    "tips": [
+      "صفّي اللبنة في قماشة ساعة عشان تتخن، وحط عليها زيت الزيتون والزعتر قبل التقديم مباشرة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-057"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T23:11:20.456Z",
+  "sources": [
+    "https://www.healthymezze.com/ar/recipes/labneh-zaatar-olive-oil"
+  ],
+  "coreIds": [
+    "labneh",
+    "thyme",
+    "olive_oil"
+  ],
+  "cuisine": "لبناني",
+  "servedAsIs": true,
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "snack"
+  ]
+}

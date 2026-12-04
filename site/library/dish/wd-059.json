@@ -1,0 +1,107 @@
+{
+  "id": "wd-059",
+  "name": "بطاطس مهروسة بالزبدة",
+  "recipe": {
+    "name": "بطاطس مهروسة بالزبدة",
+    "description": "بطاطس مهروسة بالزبدة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرق فراخ",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "زبدة بدرجة حرارة الغرفة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر البطاطس وقطّعها دوائر واغسلها، واسلقها مع مكعب المرق لحد ما تستوي."
+      },
+      {
+        "order": 2,
+        "instruction": "صفّي البطاطس واهرسها، وضيف الزبدة واللبن."
+      },
+      {
+        "order": 3,
+        "instruction": "تبّل بالملح والفلفل الأسود وقلّب كويس لحد ما يتجانس."
+      },
+      {
+        "order": 4,
+        "instruction": "حطها في طبق التقديم وقدّمها جنب المشويات."
+      }
+    ],
+    "tips": [
+      "اسلق البطاطس مقطّعة بمية مملّحة، وصفّيها واهرسها وهي سخنة قبل اللبن والزبدة عشان تبقى ناعمة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-059"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T05:02:03.910Z",
+  "sources": [
+    "https://yummy.layalina.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%B7%D8%A7%D8%B7%D8%B3-%D9%85%D9%87%D8%B1%D9%88%D8%B3%D8%A9-%D8%A8%D8%A7%D9%84%D8%B2%D8%A8%D8%AF%D8%A9-500780.html"
+  ],
+  "coreIds": [
+    "potato",
+    "butter",
+    "milk"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

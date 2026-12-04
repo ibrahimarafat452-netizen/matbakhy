@@ -1,0 +1,190 @@
+{
+  "id": "eg-033",
+  "name": "كفتة بطاطس",
+  "recipe": {
+    "name": "كفتة بطاطس",
+    "description": "كفتة بطاطس، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس مسلوقة ومهروسة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وشبت وكزبرة خضرا مفرومين",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة (للخليط)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقسماط (للخليط)",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكنج بودر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيض مخفوق للتغطية",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقسماط للتغطية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط كل المكونات لحد ما تبقى عجينة متماسكة.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "شكلها أصابع.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "غمسها في بيض مخفوق وبعدين بقسماط.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "اقليها في زيت سخن لحد ما تاخد لون دهبي من الناحيتين (3-4 دقايق للدفعة)، وقدمها سخنة.",
+        "durationMinutes": 25
+      }
+    ],
+    "tips": [
+      "اعصر البطاطس المسلوقة وهي سخنة واتركها تنشف شوية قبل الهرس، الرطوبة الزيادة بتخلي الكفتة تهري ومتتمسكش في القلي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-033"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.865Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4202181"
+  ],
+  "coreIds": [
+    "potato",
+    "eggs",
+    "breadcrumbs",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

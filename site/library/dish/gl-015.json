@@ -1,0 +1,96 @@
+{
+  "id": "gl-015",
+  "name": "جواكامولي بالطماطم",
+  "cuisine": "mexican",
+  "coreIds": [
+    "tomato"
+  ],
+  "recipe": {
+    "name": "جواكامولي بالطماطم",
+    "description": "صوص أفوكادو.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أفوكادو",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 0.25,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اهرس الأفوكادو بالشوكة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الطماطم والبصل ناعم واخلطهم.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الليمون والملح وقدّمه مع العيش.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "اهرس الأفوكادو بالشوكة مش بالخلاط عشان يفضل فيه قطع، وانزل الليمون فوراً عشان لونه مايسوّدش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-015"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "mt-040",
+  "name": "محشي كرنب باللحمة",
+  "recipe": {
+    "name": "محشي كرنب باللحمة",
+    "description": "لفائف كرنب محشية باللحمة والأرز.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 100,
+    "totalTimeMinutes": 120,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "كرنبة صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وشبت",
+        "quantity": 0.25,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سلّق ورق الكرنب في مية سخنة لحد ما يطرى وقصّه شرائح."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط اللحمة والأرز والطماطم والبقدونس والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "حط معلقة حشو على كل ورقة ولفّها."
+      },
+      {
+        "order": 4,
+        "instruction": "رص اللفائف في حلة وغطّيها بطبق مقلوب — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      },
+      {
+        "order": 5,
+        "instruction": "صب مية فيها ليمون وملح حتى تغطيها واتركها 50 دقيقة على نار هادية."
+      }
+    ],
+    "tips": [
+      "ورق الكرنب يتسلق ثواني لحد ما يطرى، ويتلف على الحشو بإحكام ويتحط وفتحة اللفة لتحت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-040"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "cabbage",
+    "minced_beef",
+    "rice",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

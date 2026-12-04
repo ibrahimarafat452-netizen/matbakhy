@@ -1,0 +1,158 @@
+{
+  "id": "ar-012",
+  "name": "يبرق نباتي (ورق عنب بالزيت)",
+  "recipe": {
+    "name": "يبرق نباتي (ورق عنب بالزيت)",
+    "description": "يبرق نباتي (ورق عنب بالزيت)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 105,
+    "totalTimeMinutes": 120,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "ورق عنب مكبوس مغسول بمية دافية",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري قصير مغسول ومنقوع ربع ساعة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة ناعم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس ونعناع طازج مفرومة ناعم",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دبس رمان",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون بكر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس وطماطم شرايح لقاع الحلة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "راس ثوم مقشر فصوص",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق ورق العنب في مية مغلية 3 دقايق بس لحد ما يطري، وصفيه واقطع العروق القصيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الأرز المصفى مع البصل والطماطم والبقدونس والنعناع ودبس الرمان ونص كمية زيت الزيتون والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "افرد الورقة بحيث الوش الخشن لفوق، وحط معلقة صغيرة من الحشوة في النص واطو الجانبين ولفها بإحكام على شكل إصبع رفيع."
+      },
+      {
+        "order": 4,
+        "instruction": "في قاع حلة عميقة رتب ورق زيادة وشرايح البطاطس والطماطم، ورص الأصابع في طبقات متراصة مع توزيع فصوص الثوم."
+      },
+      {
+        "order": 5,
+        "instruction": "حط طبق تقيل مقلوب فوق الورق واسكب حوالي 700 مل مية مغلية مملحة مع عصير الليمون وباقي زيت الزيتون."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبها على أهدى نار 75 دقيقة لحد ما الورق يستوي تمامًا ويذوب في البق."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمها باردة كمقبلات مع عصرة ليمون زيادة."
+      }
+    ],
+    "tips": [
+      "لف ورقة العنب من غير ما تشدّه قوي، وحط طبق تقيل فوق المحشي وهو بيستوي عشان اللفايف متفكش في المرق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-012"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.911Z",
+  "sources": [
+    "https://halafood.eu/ar/rezepte/warak-enab"
+  ],
+  "coreIds": [
+    "grape_leaves",
+    "rice",
+    "parsley",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

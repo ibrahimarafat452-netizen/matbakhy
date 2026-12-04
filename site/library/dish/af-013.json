@@ -1,0 +1,130 @@
+{
+  "id": "af-013",
+  "name": "ميسير وات (عدس إثيوبي)",
+  "recipe": {
+    "name": "ميسير وات (عدس إثيوبي)",
+    "description": "ميسير وات (عدس إثيوبي)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 55,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس أصفر (أحمر) مغسول",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة ناعم جدًا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل طازج مبشور",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ونص خلطة بربرية أو بديلها",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية أو مرقة خضار",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اطبخ البصل في حلة من غير زيت على نار متوسطة لهادية 10 دقايق وبعدين ضيف الزيت وكمل 5 دقايق لحد ما البصل يطري ويدبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والزنجبيل والبربرية ومعجون الطماطم وقلب دقيقة لدقيقتين لحد ما الروايح تفوح."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف العدس والمية وسيب الخليط يغلي وبعدين خفض النار 20 لـ25 دقيقة مع التقليب المتكرر لحد ما العدس يستوي ويتفتت والقوام يبقى تقيل وكريمي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الملح في الآخر وقدمه سخن مع عيش أو أرز."
+      }
+    ],
+    "tips": [
+      "قلّب العدس الأصفر على نار هادية وزوّد مية سخنة كل ما يتقل، لأنه بيمص ميته بسرعة وبيلزق في قاع الحلة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-013"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.924Z",
+  "sources": [
+    "https://cookmagz.com/ethiopian-misir-wot-spicy-red-lentil-stew/?lang=ar"
+  ],
+  "coreIds": [
+    "lentils",
+    "onion",
+    "garlic",
+    "oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

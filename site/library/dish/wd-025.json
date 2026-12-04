@@ -1,0 +1,152 @@
+{
+  "id": "wd-025",
+  "name": "نودلز بالخضار",
+  "recipe": {
+    "name": "نودلز بالخضار",
+    "description": "نودلز بالخضار، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "نودلز أرز مجففة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل أخضر مفروم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جزر شرايح طولية رفيعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بازلاء",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر بني",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كرنب شرايح",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق النودلز في حلة مية مملحة مع شوية زيت (حوالي 6-8 دقايق) وصفها كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في طاسة على نار متوسطة وضيف الثوم والبصل الأخضر وقلب 2-3 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الجزر والبازلاء والكرنب والسكر البني والصويا صوص وقلب لحد ما يتجانسوا."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف النودلز للطاسة واخلط المكونات دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "تبل بالملح والفلفل وزين الوش ببصل أخضر زيادة وقدمها"
+      }
+    ],
+    "tips": [
+      "انقع نودلز الأرز في مية سخنة بدل السلق، وقلّبها مع الخضار سريع عشان ما تتقطّعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-025"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.893Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/24916/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%86%D9%88%D8%AF%D9%84%D8%B2-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1"
+  ],
+  "coreIds": [
+    "pasta",
+    "carrot",
+    "peas",
+    "soy_sauce",
+    "cabbage"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

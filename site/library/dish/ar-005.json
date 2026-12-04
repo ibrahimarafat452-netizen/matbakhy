@@ -1,0 +1,142 @@
+{
+  "id": "ar-005",
+  "name": "تبولة",
+  "recipe": {
+    "name": "تبولة",
+    "description": "تبولة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بقدونس مفرومة ناعم",
+        "quantity": 0.25,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نعناع مفرومة ناعم",
+        "quantity": 0.25,
+        "unit": "bunch",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم كبار مفرومة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "برغل ناعم مغسول",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دبس رمان",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة ناعمة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وبهارات حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع البرغل في عصير الليمون شوية لحد ما يطري، وبعدين طلعه واحتفظ بالليمون."
+      },
+      {
+        "order": 2,
+        "instruction": "افرك البصل المفروم بالبهارات والقرفة الناعمة."
+      },
+      {
+        "order": 3,
+        "instruction": "في وعاء عميق قلب البقدونس والنعناع والطماطم والبصل والبرغل مع بعض."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف دبس الرمان والملح وقلب، وظبط الحموضة بعصير الليمون اللي على جنب حسب مزاجك."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف زيت الزيتون قبل التقديم مباشرة وقدم التبولة."
+      }
+    ],
+    "tips": [
+      "اعصر البرغل الناعم كويس جدًا من ميته بعد الغسيل، التبولة لازم تطلع ناشفة وخضرا مش غرقانة مية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-005"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.907Z",
+  "sources": [
+    "https://www.fatafeat.com/article/20923-طريقة-عمل-التبولة-اللبنانية-والتي-تعتبر-من-أشهر-السلطات-حول-العالم"
+  ],
+  "coreIds": [
+    "parsley",
+    "bulgur",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

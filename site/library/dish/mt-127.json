@@ -1,0 +1,144 @@
+{
+  "id": "mt-127",
+  "name": "رز بالفراخ والمكسرات والزبيب",
+  "recipe": {
+    "name": "رز بالفراخ والمكسرات والزبيب",
+    "description": "رز بالفراخ مع مكسرات وزبيب، أكلة مناسبة للعزومة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1.2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز مصري",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لوز وصنوبر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ في المية والبصلة والملح 35 دقيقة لحد ما الفراخ تستوي من جوه."
+      },
+      {
+        "order": 2,
+        "instruction": "طلّع الفراخ وحمّرها في ملعقة سمن في فرن 220 درجة 10 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر اللوز والصنوبر في ملعقة سمن دقيقتين وضيف الزبيب."
+      },
+      {
+        "order": 4,
+        "instruction": "سخّن باقي السمن وقلّب الرز المغسول والقرفة دقيقتين."
+      },
+      {
+        "order": 5,
+        "instruction": "اسكب 3 أكواب من مرق الفراخ وملح وفلفل واتركه على نار هادية 15 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم الرز وفوقه الفراخ والمكسرات."
+      }
+    ],
+    "tips": [
+      "حمّر المكسرات على نار هادية وقلّب على طول، وشيلها من الطاسة أول ما تلمع لأن حرارة الطاسة بتكمّل تحميرها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-127"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:00:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

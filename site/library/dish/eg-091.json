@@ -1,0 +1,122 @@
+{
+  "id": "eg-091",
+  "name": "فطير مشلتت",
+  "recipe": {
+    "name": "فطير مشلتت",
+    "description": "فطير مشلتت، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 85,
+    "totalTimeMinutes": 95,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "دقيق أبيض",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية دافية (تقريبي)",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة بلدي سايحة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة سايحة (اختياري)",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل أسود وطحينة أو جبنة قديمة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والملح وضيف المية بالتدريج واعجن 10 دقايق لحد ما تبقى عجينة طرية جدًا وناعمة."
+      },
+      {
+        "order": 2,
+        "instruction": "قسم العجينة 4 كور وادهنهم سمنة وغطيهم وسيبهم يرتاحوا نص ساعة على الأقل."
+      },
+      {
+        "order": 3,
+        "instruction": "على رخامة مدهونة سمنة افرد كورة لحد ما تبقى رقيقة جدًا لدرجة إنك تشوف الرخامة من تحتها."
+      },
+      {
+        "order": 4,
+        "instruction": "رش السمنة على الرقاقة واطويها من الجوانب للنص على شكل مربع."
+      },
+      {
+        "order": 5,
+        "instruction": "افرد كورة تانية وحط المربع الأول في نصها واطويها حواليه."
+      },
+      {
+        "order": 6,
+        "instruction": "كرر مع باقي الكور، وسيب الفطيرة ترتاح 15 دقيقة وبعدين افردها بالراحة في صينية مدهونة."
+      },
+      {
+        "order": 7,
+        "instruction": "ادهن الوش سمنة وادخلها فرن 220 درجة على الرف الأوسط 30-35 دقيقة لحد ما تحمر وتنفش."
+      },
+      {
+        "order": 8,
+        "instruction": "أول ما تطلع رش عليها شوية سمنة سايحة وغطيها بفوطة 5 دقايق."
+      }
+    ],
+    "tips": [
+      "ادهن كل لفة بالسمنة البلدي بسخاء وانت بتفرد وبتطوي، السمنة بين الطبقات هي اللي بتخلي الفطير يفك طبقات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-091"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.855Z",
+  "sources": [
+    "https://eltaybat.com/feteer-meshaltet/"
+  ],
+  "coreIds": [
+    "flour",
+    "ghee",
+    "water"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

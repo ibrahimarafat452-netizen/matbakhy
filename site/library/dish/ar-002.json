@@ -1,0 +1,120 @@
+{
+  "id": "ar-002",
+  "name": "متبل باذنجان",
+  "recipe": {
+    "name": "متبل باذنجان",
+    "description": "متبل باذنجان، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "باذنجان كبيرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن زبادي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل شقوق في حبات الباذنجان بالسكينة واشويها في فرن على 190 درجة لمدة 30 لـ40 دقيقة لحد ما تطري خالص من جوه."
+      },
+      {
+        "order": 2,
+        "instruction": "قشر الباذنجان المشوي وصبي عليه شوية من عصير الليمون عشان يحافظ على لونه."
+      },
+      {
+        "order": 3,
+        "instruction": "اهرس الباذنجان بالشوكة في طبق عميق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الملح والثوم المهروس والطحينة والزبادي وباقي عصير الليمون وقلب لحد ما المكونات تتجانس."
+      },
+      {
+        "order": 5,
+        "instruction": "اسكب المتبل في طبق التقديم وقدمه مع عيش محمص حسب الرغبة."
+      }
+    ],
+    "tips": [
+      "اشوي الباذنجانة على النار المباشرة لحد ما القشر يتفحم، الطعم المدخن ده هو روح المتبل ومفيش بديل ليه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-002"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.906Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/14292/متبل-باذنجان/المقبلات/وصفات"
+  ],
+  "coreIds": [
+    "eggplant",
+    "tahini",
+    "yogurt",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

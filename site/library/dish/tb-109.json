@@ -1,0 +1,114 @@
+{
+  "id": "tb-109",
+  "name": "مجدرة برغل بالبصل المحمّر",
+  "cuisine": "شامي",
+  "coreIds": [
+    "lentils",
+    "bulgur",
+    "onion"
+  ],
+  "recipe": {
+    "id": "tb-109",
+    "name": "مجدرة برغل بالبصل المحمّر",
+    "description": "برغل مطبوخ مع عدس وبصل محمّر على الطريقة الشامية.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 32,
+    "totalTimeMinutes": 42,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "برغل",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العدس وسيبه يغلي في 3 أكواب مية 15 دقيقة.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البصل شرائح وحمّره في الزيت 15 دقيقة لحد ما يبقى بني، وشيل نصه.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البرغل والملح والكمون ومية لو محتاج وسيبه 12 دقيقة على نار هادية مغطّي.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 4,
+        "instruction": "قدّمه والبصل المحمّر فوقه."
+      }
+    ],
+    "tips": [
+      "حمّر البصل لحد ما يبقى بني غامق وقرمشة، واستخدم نصه فوق الطبق عشان ريحة المجدرة تفوح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

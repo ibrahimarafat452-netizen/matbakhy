@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="شارة: المستوى 5">
+<title>المستوى 5</title>
+<circle cx="36" cy="36" r="31" fill="rgba(255,182,39,.16)" stroke="#0F5B3A" stroke-width="3"/>
+<circle cx="36" cy="36" r="25" stroke="#0F5B3A" stroke-width="1.6" stroke-dasharray="2.5 4" opacity=".55"/>
+<circle cx="36" cy="32" r="12" stroke="#0F5B3A" stroke-width="3" fill="#FFB627"/><path d="M7.5 0.5 h-6.2 v4.2 h4.2 a3.2 3.2 0 0 1 0 6.4 h-4.7" transform="translate(33.25 26.5)" stroke="#0F5B3A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 42l-4 12 11-6 11 6-4-12" stroke="#0F5B3A" stroke-width="3" fill="#FFF4E0"/>
+</svg>

@@ -1,0 +1,187 @@
+{
+  "id": "ar-009",
+  "name": "مقلوبة بالدجاج",
+  "recipe": {
+    "name": "مقلوبة بالدجاج",
+    "description": "مقلوبة بالدجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز مغسول",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرق فراخ أو مية",
+        "quantity": 3.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فرخة كاملة متقطعة (أو صدور مخلية)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "باذنجان كبار شرايح طولية",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة مطحونة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقات لورا",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس شرايح مقلية",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن 4 معالق زيت وشوح شرايح الباذنجان من الوشين لحد ما تاخد لون دهبي، وطلعها على جنب، واقلي شرايح البطاطس بنفس الطريقة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن باقي الزيت وقلب البصل لحد ما يدبل، وضيف قطع الفراخ مع ملح وفلفل وقلبها 5 لـ8 دقايق لحد ما تتشوح من بره."
+      },
+      {
+        "order": 3,
+        "instruction": "في وعاء كبير قلب المرق مع الملح والفلفل والكركم والقرفة المطحونة والحبهان والبهارات."
+      },
+      {
+        "order": 4,
+        "instruction": "رص شرايح الباذنجان والبطاطس في قاع وحواف حلة غير لاصقة، وحط فوقها خليط الفراخ والبصل."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف نص الأرز وورقتي لورا وعود قرفة، وبعدين باقي الأرز."
+      },
+      {
+        "order": 6,
+        "instruction": "صب خليط المرق فوق الأرز وسيبه يغلي."
+      },
+      {
+        "order": 7,
+        "instruction": "غطي الحلة وسيبها على أهدى نار 45 لـ55 دقيقة لحد ما الأرز يستوي والفراخ تستوي تمامًا ويتغير لونها من جوه جنب العظم."
+      },
+      {
+        "order": 8,
+        "instruction": "اقلب الحلة على طبق تقديم واسع وقدمها سخنة مع سلطة أو زبادي."
+      }
+    ],
+    "tips": [
+      "رص الباذنجان المقلي في قاع الحلة واضغط طبقات الأرز والفراخ كويس، عشان لما تقلب المقلوبة تطلع قالب متماسك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-009"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.909Z",
+  "sources": [
+    "https://www.supermama.me/posts/مقلوبة-الدجاج"
+  ],
+  "coreIds": [
+    "rice",
+    "chicken",
+    "eggplant",
+    "onion",
+    "potato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

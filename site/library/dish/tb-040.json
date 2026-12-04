@@ -1,0 +1,123 @@
+{
+  "id": "tb-040",
+  "name": "كبدة بالطماطم والفلفل",
+  "cuisine": "مصري",
+  "coreIds": [
+    "liver",
+    "pepper",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-040",
+    "name": "كبدة بالطماطم والفلفل",
+    "description": "كبدة مع فلفل وطماطم في طاسة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 21,
+    "totalTimeMinutes": 31,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كبدة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكبدة مكعبات صغيرة والفلفل والبصل والطماطم.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الكبدة وقلّب 8 دقايق لحد ما تتغير لونها بالكامل.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفلفل والثوم والملح والكمون وقلّب 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم وسيبها 8 دقايق لحد ما تتسبك والكبدة تبقى مستوية من جوه — الكبدة تستوي من جوه ومفيش دم أحمر.",
+        "durationMinutes": 8
+      }
+    ],
+    "tips": [
+      "سيب الكبدة تاخد لون في طاسة ساخنة وبعدين اضيف الفلفل والطماطم، وماتسيبهاش تغلي كتير عشان ماتنشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

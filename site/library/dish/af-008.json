@@ -1,0 +1,196 @@
+{
+  "id": "af-008",
+  "name": "أرز جولوف",
+  "recipe": {
+    "name": "أرز جولوف",
+    "description": "أرز جولوف، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 65,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز بسمتي مغسول كويس",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قطع فراخ مكعبات",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم ناضجة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي أحمر",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 40,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر حار أو حسب الرغبة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل مبشور",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعتر ناشف",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة غار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ خفيفة الملح",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبل مكعبات الفراخ بنص الثوم والزنجبيل ورشة ملح وفلفل وسيبها 10 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "اخفق الطماطم والفلفل الرومي والفلفل الحار ونص البصل في الخلاط لحد ما تحصل على خليط ناعم."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن نص الزيت في حلة تقيلة وحمر الفراخ 3 لـ4 دقايق لحد ما تاخد لون دهبي وطلعها على جنب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف باقي الزيت وباقي البصل والثوم والزنجبيل وقلب دقيقتين، وبعدين معجون الطماطم وقلبه دقيقتين لحد ما يغمق."
+      },
+      {
+        "order": 5,
+        "instruction": "صب خليط الطماطم وضيف الزعتر والكاري وورق الغار واطبخها على نار متوسطة 10 دقايق مع التقليب لحد ما تتقل والزيت يطلع على الوش."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الأرز المغسول وقلبه يتلون بالصلصة وارجع الفراخ وصب المرقة وظبط الملح."
+      },
+      {
+        "order": 7,
+        "instruction": "غطي الحلة بإحكام على أهدى نار 20 لـ25 دقيقة لحد ما الأرز يتشرب كل السائل ويستوي والفراخ تستوي تمامًا من غير ما تفتح الغطا كتير."
+      },
+      {
+        "order": 8,
+        "instruction": "ارفع من النار وشيل ورق الغار وقلب برفق بشوكة وسيبه مغطى 5 دقايق وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "اضرب الطماطم والفلفل الرومي والبصل في الخلاط ناعم خالص، دي قاعدة صلصة الجولوف وهي اللي بتديه لونه وطعمه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-008"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.923Z",
+  "sources": [
+    "https://eeina.com/recipes/jollof-rice-chicken.html"
+  ],
+  "coreIds": [
+    "rice",
+    "tomato",
+    "tomato_paste",
+    "onion",
+    "chicken"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

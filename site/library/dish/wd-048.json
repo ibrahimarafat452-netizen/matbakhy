@@ -1,0 +1,213 @@
+{
+  "id": "wd-048",
+  "name": "شوربة فو بالدجاج",
+  "recipe": {
+    "name": "شوربة فو بالدجاج",
+    "description": "شوربة فو بالدجاج، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 6,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أفخاذ فراخ بالعظم",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متقطعة نصين",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل طازج شرايح",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نجمات يانسون نجمي",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرنفل",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بذور شمر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بذور كزبرة",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرة صغيرة بسيقانها",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صوص سمك",
+        "quantity": 8,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نودلز أرز رفيعة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "براعم فول",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "ريحان ونعناع",
+        "quantity": 1,
+        "unit": "handful",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمص نصين البصل والزنجبيل في الحلة على النار لحد ما يتفحموا شوية، وده سر عمق المرق ولونه."
+      },
+      {
+        "order": 2,
+        "instruction": "حمص البهارات الناشفة دقيقة لحد ما تفوح ريحتها."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المية والفراخ والبهارات والكزبرة وسيبها تغلي بهدوء حوالي 45 دقيقة مع شيل الرغوة كل ما تظهر."
+      },
+      {
+        "order": 4,
+        "instruction": "الفراخ استوت لما اللحم يتفكك بسهولة من العظم من غير أي وردي جنب العضم."
+      },
+      {
+        "order": 5,
+        "instruction": "طلع الفراخ وفكك لحمها، وصفي المرق من البهارات."
+      },
+      {
+        "order": 6,
+        "instruction": "تبل المرق بصوص السمك والسكر والملح لحد ما يتعادل المالح مع الحلو."
+      },
+      {
+        "order": 7,
+        "instruction": "اسلق نودلز الأرز لحد ما تطرى وصفيها، ووزعها على الأطباق مع الدجاج المفكك."
+      },
+      {
+        "order": 8,
+        "instruction": "اسكب المرق السخن فوق النودلز والفراخ وقدمها مع براعم الفول والريحان والنعناع وعصرة ليمون."
+      }
+    ],
+    "tips": [
+      "حمّر البصل والزنجبيل لحد ما يتفحّما قبل المرقة، وسيب مرقة الفو تتسبّك على نار هادية جداً ساعتين."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-048"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.903Z",
+  "sources": [
+    "https://eeina.com/recipes/chicken-pho.html"
+  ],
+  "coreIds": [
+    "chicken",
+    "pasta",
+    "ginger",
+    "spices"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

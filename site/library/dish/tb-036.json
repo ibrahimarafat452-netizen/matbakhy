@@ -1,0 +1,122 @@
+{
+  "id": "tb-036",
+  "name": "رز باللبن والخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+    "rice",
+    "milk"
+  ],
+  "recipe": {
+    "id": "tb-036",
+    "name": "رز باللبن والخضار",
+    "description": "رز مطبوخ بالخضار واللبن، وجبة خفيفة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 23,
+    "totalTimeMinutes": 33,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الجزر والبصل صغير واغسل الرز.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة وسوّح البصل والجزر 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الرز والبسلة وقلّب دقيقة، وبعدين اللبن والمية والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي على نار هادية 20 دقيقة وقلّب كل شوية لحد ما الرز يستوي ويتسبك.",
+        "durationMinutes": 20
+      }
+    ],
+    "tips": [
+      "استخدم اللبن بالتدريج وحرّك الرز على نار هادية، لأنه بيشرب بسرعة وبيلزق في قاع الحلة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

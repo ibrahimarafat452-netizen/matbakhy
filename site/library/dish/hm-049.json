@@ -1,0 +1,95 @@
+{
+  "id": "hm-049",
+  "name": "فول بالطحينة والليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "fava",
+    "tahini"
+  ],
+  "recipe": {
+    "name": "فول بالطحينة والليمون",
+    "description": "فول مدمس بالطحينة.",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 8,
+    "totalTimeMinutes": 13,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفول 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الطحينة مع الليمون وشوية ماية.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "اسكب الفول وحط الطحينة فوقه.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "الفول المدمس يتهرس نص هرس، والطحينة بالليمون تتخفف بالمية وتتحط عليه بعد السخونة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-049"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "tb-102",
+ "name": "شوربة العدس الأحمر بالكركم والليمون",
+ "cuisine": "شامي",
+ "coreIds": [
+  "lentils",
+  "potato"
+ ],
+ "recipe": {
+  "id": "tb-102",
+  "name": "شوربة العدس الأحمر بالكركم والليمون",
+  "description": "شوربة عدس ناعمة بلون دهبي ونكهة ليمون.",
+  "mealType": "dinner",
+  "dishType": "soup",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 30,
+  "totalTimeMinutes": 40,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عدس",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بطاطس",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 3,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كركم",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية",
+    "quantity": 6,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ليمون",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اغسل العدس وقطّع البطاطس والبصل.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 2,
+    "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الثوم والكركم والكمون نص دقيقة.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف العدس والبطاطس والمية والملح وسيبها تغلي، وبعدين وطّي النار 25 دقيقة لحد ما كل حاجة تطرى.",
+    "durationMinutes": 27
+   },
+   {
+    "order": 4,
+    "instruction": "اضربها بالمضرب لحد ما تنعم وقدّمها بعصير الليمون.",
+    "durationMinutes": 3
+   }
+  ],
+  "tips": [
+   "حمّر الكركم مع الثوم في الأول عشان لونه يفتح في الزيت، وضيف الليمون على الآخر وقت التقديم عشان طعمه يفضل طازج."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03T12:30:00.000Z",
+ "sources": [],
+ "dishType": "soup",
+ "mealTypes": [
+  "dinner"
+ ]
+}

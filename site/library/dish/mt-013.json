@@ -1,0 +1,126 @@
+{
+  "id": "mt-013",
+  "name": "محشي فلفل ألوان",
+  "recipe": {
+    "name": "محشي فلفل ألوان",
+    "description": "فلفل محشي أرز ولحمة.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 100,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "فلفل رومي",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شبت وبقدونس",
+        "quantity": 0.25,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قصّ رؤوس الفلفل وشيل البذور واحتفظ بالغطاء."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط اللحمة والأرز والطماطم المفرومة والشبت والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "احشي الفلفل لحد ثلثيه وقفله بالغطا."
+      },
+      {
+        "order": 4,
+        "instruction": "رصه واقفاً في حلة وصب مية وصلصة لحد ثلثه."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّه واتركه 40 دقيقة على نار هادية — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "املا الفلفل الرومي لتلت وقت وسيب مكان للأرز يتشرب، واطبخ المحشي ع النار الهادية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-013"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "pepper",
+    "minced_beef",
+    "rice",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

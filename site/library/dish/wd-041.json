@@ -1,0 +1,191 @@
+{
+  "id": "wd-041",
+  "name": "دجاج تيرياكي بالسمسم",
+  "recipe": {
+    "name": "دجاج تيرياكي بالسمسم",
+    "description": "دجاج تيرياكي بالسمسم، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور فراخ فيليه مكعبات",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صوص تيرياكي للتتبيل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل للتتبيل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل طازج مبشور",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا للتتبيل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "تيرياكي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "مية",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "نشا",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "سمسم للتزيين",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أسياخ خشب للشوي",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع الأسياخ الخشب في مية ربع ساعة عشان ما تحترقش على الشواية."
+      },
+      {
+        "order": 2,
+        "instruction": "قلب مكعبات الفراخ مع التيرياكي والعسل والزنجبيل والنشا والفلفل الأسود لحد ما تتغطى كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "شك الفراخ في الأسياخ واشويها على الشواية 8 لـ12 دقيقة مع التقليب لحد ما تستوي من كل الجهات."
+      },
+      {
+        "order": 4,
+        "instruction": "الفراخ استوت لما تقطع أكبر قطعة وتلاقيها بيضا من جوه من غير أي لون وردي."
+      },
+      {
+        "order": 5,
+        "instruction": "اعمل الصوص: قلب التيرياكي والعسل والمية والصويا والنشا في حلة على نار متوسطة لحد ما يغلي ويتقل."
+      },
+      {
+        "order": 6,
+        "instruction": "ادهن الأسياخ بالصوص ورش السمسم وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اتبّل الفراخ في صوص التيرياكي والعسل نص ساعة، وحمّرها على نار عالية قبل ما تسيّح الصوص عليها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-041"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.900Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/19711/دجاج-تيرياكي-بالسمسم/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "chicken",
+    "custom:teriyaki_sauce",
+    "honey",
+    "sesame"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

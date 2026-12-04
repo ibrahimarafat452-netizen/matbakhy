@@ -1,0 +1,166 @@
+{
+  "id": "wd-046",
+  "name": "ناسي جورينج إندونيسي",
+  "recipe": {
+    "name": "ناسي جورينج إندونيسي",
+    "description": "ناسي جورينج إندونيسي، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز مطبوخ بارد من اليوم اللي فات",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فراخ متقطعة صغير (أو جمبري)",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل أحمر صغير (أو بصلة صغيرة)",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كيجاب مانيس (صويا حلو كثيف)",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص عادي",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون روبيان (اختياري)",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضات",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيار وطماطم للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "فرط الأرز البارد بإيدك لحد ما كل حبة تفصل، الأرز الملزق مش هيستقلي كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "اطحن الثوم والبصل الأحمر والفلفل الحار (ومعجون الروبيان لو موجود) لحد ما يبقوا معجون."
+      },
+      {
+        "order": 3,
+        "instruction": "اقلي المعجون في الزيت على نار متوسطة دقيقتين لحد ما تفوح ريحته."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفراخ وقلب على نار عالية 4 لـ6 دقايق لحد ما تستوي تمامًا ويتغير لونها من جوه من غير وردي."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الأرز وقلب بقوة على أعلى نار، وبعدين صب الكيجاب مانيس والصويا وقلب 3 دقايق لحد ما كل حبة تاخد اللون البني."
+      },
+      {
+        "order": 6,
+        "instruction": "اقلي البيض في طاسة تانية بحيث البياض يستوي والصفار يفضل سايح."
+      },
+      {
+        "order": 7,
+        "instruction": "قدم الأرز وفوقه بيضة مقلية وجنبه شرايح خيار وطماطم."
+      }
+    ],
+    "tips": [
+      "قلّي الأرز البارد من امبارح على نار عالية، وضيف الكيجاب مانيس في الآخر عشان يلمّع الحبّات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-046"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.902Z",
+  "sources": [
+    "https://hanakoleah.com/المطبخ-الاندونيسي/طريقه-عمل-الناسي-جورينج-الاندونيسي"
+  ],
+  "coreIds": [
+    "rice",
+    "chicken",
+    "custom:kecap_manis",
+    "eggs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

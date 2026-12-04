@@ -1,0 +1,263 @@
+{
+  "id": "ar-018",
+  "name": "صفيحة لحمة",
+  "recipe": {
+    "name": "صفيحة لحمة",
+    "description": "صفيحة لحمة، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق قوي",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "خميرة جافة سريعة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "مية فاترة",
+        "quantity": 0.6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "لحمة ضاني أو بقري مفرومة قليلة الدهن",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "فلفل حلب وكمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "قرفة مطحونة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "بصلة صغيرة مفرومة ناعم جدًا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "فلفلة مفرومة ناعم جدًا",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "قشر ليمونة مبشور",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للوش"
+      },
+      {
+        "name": "بصلة حمرا شرايح رفيعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للوش"
+      },
+      {
+        "name": "سماق",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "شرايح ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "ملح للحشوة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "زيت زيتون للحشوة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والخميرة والسكر، وضيف الملح وزيت الزيتون والمية الفاترة بالتدريج لحد ما يتكون عجين لزج شوية، واعجنه لحد ما ينعم ويبقى مرن."
+      },
+      {
+        "order": 2,
+        "instruction": "غطي العجين بفوطة مبللة وسيبه في مكان دافي حوالي ساعة لحد ما ينتفخ (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط زيت الزيتون مع معجون الطماطم والفلفل الحلب والكمون والقرفة والملح والفلفل، وضيف البصل والفلفل والثوم ونص البقدونس واللحمة المفرومة وقلب كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن الفرن على 220 درجة وجوه صينيتين كبار."
+      },
+      {
+        "order": 5,
+        "instruction": "قسم العجين 4 قطع وافرد كل قطعة بأرق ما تقدر لحد ما توصل 20 لـ25 سم قطر."
+      },
+      {
+        "order": 6,
+        "instruction": "وزع الحشوة بالتساوي على الأرغفة ورش فوقها قشر الليمون، وقلب البصل الأحمر مع شوية زيت ووزعه فوقها."
+      },
+      {
+        "order": 7,
+        "instruction": "انقل كل صفيحة على الصينية السخنة واخبزها 7 لـ10 دقايق لحد ما أطراف العجين تتحمص والحشوة تستوي تمامًا ويتغير لونها من غير أي وردي."
+      },
+      {
+        "order": 8,
+        "instruction": "رش السماق وباقي البقدونس وقدمها مع شرايح الليمون."
+      }
+    ],
+    "tips": [
+      "اعصر البصل المفروم من ميته قبل خلطه باللحمة، مية البصل بتطرّي عجينة الصفيحة من تحت وبتخلي القاع يفك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-018"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.914Z",
+  "sources": [
+    "https://www.isithalal.food/ar/recipes/lamb-sfiha-halal/"
+  ],
+  "coreIds": [
+    "flour",
+    "minced_beef",
+    "tomato_paste",
+    "onion"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

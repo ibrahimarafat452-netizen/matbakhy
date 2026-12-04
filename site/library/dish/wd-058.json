@@ -1,0 +1,109 @@
+{
+  "id": "wd-058",
+  "name": "بطاطس ودجز بالفرن",
+  "recipe": {
+    "name": "بطاطس ودجز بالفرن",
+    "description": "بطاطس ودجز بالفرن، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 35,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس مقطعة ودجز",
+        "quantity": 800,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثلج",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط البطاطس في إناء مع ثلج وسيبها حوالي نص ساعة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الفرن على 220 درجة."
+      },
+      {
+        "order": 3,
+        "instruction": "صفّي البطاطس وانشفها كويس على فوطة."
+      },
+      {
+        "order": 4,
+        "instruction": "حطها في إناء وضيف الملح والفلفل وثوم البودرة والزيت وقلّبها."
+      },
+      {
+        "order": 5,
+        "instruction": "رص البطاطس في صينية وادخلها الفرن على 190 درجة لمدة حوالي 30 دقيقة لحد ما تستوي، وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "نشّف شرايح البطاطس بعد تقطيعها ودهنها بشوية زيت، واتركها على صينية من غير تكديس عشان تحمّر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-058"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T23:08:28.206Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%a8%d8%b7%d8%a7%d8%b7%d8%b3-%d9%88%d8%af%d8%ac%d8%b2-%d9%85%d9%82%d8%b1%d9%85%d8%b4%d8%a9-1478978"
+  ],
+  "coreIds": [
+    "potato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner",
+    "snack"
+  ]
+}

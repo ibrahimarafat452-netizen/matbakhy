@@ -1,0 +1,130 @@
+{
+  "id": "mt-067",
+  "name": "مقلوبة لحمة بالباذنجان",
+  "recipe": {
+    "id": "mt-067",
+    "name": "مقلوبة لحمة بالباذنجان",
+    "description": "طبقات لحمة وباذنجان وأرز تتقلب في الطبق.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 100,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "لحمة مكعبات",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "باذنجان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق اللحمة بالملح والبهارات لحد ما تطرى، حوالي ساعة، واحتفظ بالمرق."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الباذنجان شرائح وحمّره في زيت لحد ما ياخد لون."
+      },
+      {
+        "order": 3,
+        "instruction": "في حلة عميقة رص الطماطم شرائح في القاع، وفوقها الباذنجان ثم اللحمة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الأرز المغسول فوق الطبقات وصب مرق اللحمة بحيث يغمر الأرز بأصبعين."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي واتركها على نار هادية 25 دقيقة — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      },
+      {
+        "order": 6,
+        "instruction": "اقلبها في طبق كبير وقدمها."
+      }
+    ],
+    "tips": [
+      "رصّ الباذنجان المحمّر في قاع الحلة قبل اللحمة والأرز، وسيبها ترتاح شوية قبل ما تقلبها على الطبق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "eggplant",
+    "rice",
+    "tomato"
+  ],
+  "cuisine": "فلسطيني",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "id": "mt-125",
+  "name": "رز بالشعرية والفراخ والبسلة",
+  "recipe": {
+    "name": "رز بالشعرية والفراخ والبسلة",
+    "description": "رز بالشعرية مع قطع فراخ صغيرة وبسلة، أكلة ثقيلة شوية ومشبعة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ مقطعة مكعبات",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز مصري",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شعرية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 3.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن السمن وحمّر الشعرية لحد ما تبقى بنية فاتحة، وطلّع نصها لو حابب تزينها."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البصل المفروم والفراخ وقلّب 6 دقايق وملح وفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الرز المغسول والبسلة وقلّب دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "اسكب المية المغلية وملح وغطّي على نار هادية 18 دقيقة، لحد ما الفراخ تستوي من جوه."
+      },
+      {
+        "order": 5,
+        "instruction": "سيبه يرتاح 5 دقايق وقدمه."
+      }
+    ],
+    "tips": [
+      "حمّر الشعرية في سمنة سخنة وقلّبها بسرعة لحد ما تبقى دهبي، وارفعها قبل ما تحمّر زيادة لأنها بتكمّل سوا في الرز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-125"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:00:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "peas",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

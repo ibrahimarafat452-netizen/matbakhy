@@ -1,0 +1,138 @@
+{
+  "id": "wd-051",
+  "name": "جمبري بالثوم الإسباني",
+  "recipe": {
+    "name": "جمبري بالثوم الإسباني",
+    "description": "جمبري بالثوم الإسباني، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 6,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جمبري مغسولة كويس",
+        "quantity": 20,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 120,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مقشر شرايح",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رقائق فلفل حار",
+        "quantity": 1,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل حلو (بابريكا)",
+        "quantity": 1,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 5,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أبيض",
+        "quantity": 1,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط زيت الزيتون مع الثوم في طاسة على النار."
+      },
+      {
+        "order": 2,
+        "instruction": "أول ما الزيت يبدأ يزيز حط الجمبري وتبله بالملح والفلفل الأبيض ورقائق الفلفل الحار."
+      },
+      {
+        "order": 3,
+        "instruction": "اقلي الجمبري من الوشين دقيقتين لكل جهة تقريبًا لحد ما لونه يبقى وردي معتم ويقفل."
+      },
+      {
+        "order": 4,
+        "instruction": "الجمبري استوى لما لونه يبقى وردي معتم من الطرفين ويلتف على نفسه وميبقاش شفاف، وميتطولش على النار عشان ميبقاش مطاطي."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف البابريكا وعصير الليمون."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه في طبق مع شوية من صوصه وزينه بالبقدونس المفروم."
+      }
+    ],
+    "tips": [
+      "سخّن زيت الزيتون على نار هادية مع الثوم لحد ما يفوح، وضيف الجمبري دقيقتين بس لكل جنب."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-051"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.904Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/29861/جامباس-آل-أجيلو-جمبري-سوتيه-مع-الثوم-والفلفل-الحار/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "shrimp",
+    "garlic",
+    "olive_oil",
+    "chili"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "eg-072",
+  "name": "كشك مصري",
+  "recipe": {
+    "name": "كشك مصري",
+    "description": "كشك مصري، طبق مصري",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "كشك مطحون",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرقة دجاج",
+        "quantity": 6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع الكشك في المية لحد ما يكبر حجمه."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكشك واللبن للمرقة على النار."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الدقيق المدوب في شوية مية لخليط الكشك."
+      },
+      {
+        "order": 4,
+        "instruction": "شوح البصل المفروم في السمنة على النار لحد ما يدهّب، وضيف جزء منه للكشك وقلب."
+      },
+      {
+        "order": 5,
+        "instruction": "سيب الخليط لحد ما يستوي، وقدمه وزين الوش بالبصل المحمر."
+      }
+    ],
+    "tips": [
+      "حمّر الدقيق في السمن لحد ما ياخد لون ذهبي فاتح وريحة تحمص قبل اللبن، ده اللي بيدي الكشك طعمه ولونه المميز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-072"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.875Z",
+  "sources": [
+    "https://www.masrawy.com/howa_w_hya/cooking-recipes/details/2020/1/8/1702153/%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%83%D8%B4%D9%83-%D8%A7%D9%84%D8%B5%D8%B9%D9%8A%D8%AF%D9%8A"
+  ],
+  "coreIds": [
+    "flour",
+    "milk",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

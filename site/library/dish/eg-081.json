@@ -1,0 +1,153 @@
+{
+  "id": "eg-081",
+  "name": "بلح الشام",
+  "recipe": {
+    "name": "بلح الشام",
+    "description": "بلح الشام، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة بدرجة حرارة الغرفة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شربات تقيل بارد",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فستق مطحون للتزيين",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في كسرولة حط المية والزيت ورشة ملح وسخنهم على النار."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الدقيق والنشا وقلب على النار لحد ما العجينة تتماسك."
+      },
+      {
+        "order": 3,
+        "instruction": "شيلها من النار وسيبها تبرد في بولة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف البيض واحدة واحدة مع التقليب الكويس لحد ما يتجانس."
+      },
+      {
+        "order": 5,
+        "instruction": "حط العجينة في كيس حلواني."
+      },
+      {
+        "order": 6,
+        "instruction": "سخن زيت غزير في كسرولة على النار."
+      },
+      {
+        "order": 7,
+        "instruction": "شكل أصابع البلح في الزيت وقليها على الوشين لحد ما تاخد لون دهبي (حوالي 3 دقايق لكل دفعة)."
+      },
+      {
+        "order": 8,
+        "instruction": "ارفعها على الشربات البارد على طول، وبعدين رصها في طبق التقديم وزين بالفستق المطحون."
+      }
+    ],
+    "tips": [
+      "اضرب العجينة كويس بعد كل بيضة، واختبر حرارة الزيت بنقطة صغيرة: لو طلعت فوق بسرعة يبقى جاهز للقلي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-081"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.852Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4207229"
+  ],
+  "coreIds": [
+    "flour",
+    "eggs",
+    "oil"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

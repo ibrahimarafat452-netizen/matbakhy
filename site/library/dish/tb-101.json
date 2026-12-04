@@ -1,0 +1,158 @@
+{
+ "id": "tb-101",
+ "name": "شوربة مينسترون بالخضار والمكرونة",
+ "cuisine": "إيطالي",
+ "coreIds": [
+  "carrot",
+  "potato",
+  "zucchini",
+  "tomato",
+  "white_beans",
+  "pasta"
+ ],
+ "recipe": {
+  "id": "tb-101",
+  "name": "شوربة مينسترون بالخضار والمكرونة",
+  "description": "شوربة إيطالية بالخضار والفاصوليا البيضاء والمكرونة الصغيرة.",
+  "mealType": "dinner",
+  "dishType": "soup",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 30,
+  "totalTimeMinutes": 45,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "جزر",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بطاطس",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "كوسة",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فاصوليا بيضاء",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "مكرونة",
+    "quantity": 0.5,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 2,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية",
+    "quantity": 6,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع كل الخضار مكعبات صغيرة.",
+    "durationMinutes": 10
+   },
+   {
+    "order": 2,
+    "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الثوم والجزر والبطاطس وقلّب 4 دقايق.",
+    "durationMinutes": 8
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الطماطم والمية والملح والفلفل وسيبها تغلي، وبعدين وطّي النار 15 دقيقة.",
+    "durationMinutes": 17
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف الكوسة والفاصوليا المسلوقة والمكرونة وسيبها 10 دقايق لحد ما المكرونة تستوي.",
+    "durationMinutes": 10
+   }
+  ],
+  "tips": [
+   "ضيف الفاصوليا المسلوقة مع الكوسة والمكرونة في آخر 10 دقايق، عشان كل حاجة تستوي مع بعضها من غير ما تدوب."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03T12:30:00.000Z",
+ "sources": [],
+ "dishType": "soup",
+ "mealTypes": [
+  "dinner"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "hm-015",
+  "name": "لحمة مفرومة بالأرز",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "minced_beef",
+    "rice",
+    "onion"
+  ],
+  "recipe": {
+    "name": "لحمة مفرومة بالأرز",
+    "description": "أرز بالمفرومة في حلة واحدة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الأرز وصفّيه.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في السمنة 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف اللحمة وقلّبها 8 دقايق لحد ما تستوي تمامًا.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الأرز والملح و3 كوبايات ماية، وسيبها تغلي ثم قلل النار وغطّي 18 دقيقة.",
+        "durationMinutes": 18
+      },
+      {
+        "order": 5,
+        "instruction": "سيبها 5 دقايق مقفولة قبل التقديم.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "اشرب الأرز مرقة اللحمة المفرومة قبل الغطا، وخلي المية مستوى إصبع فوق الأرز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-015"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "id": "mt-043",
+  "name": "طاجن تونة بالمكرونة",
+  "recipe": {
+    "id": "mt-043",
+    "name": "طاجن تونة بالمكرونة",
+    "description": "مكرونة بالتونة وصلصة الطماطم.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "تونة",
+        "quantity": 2,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة في مية مغلية وملح 8 دقايق وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "في حلة حمّر البصل والثوم في الزيت 3 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المبشورة والملح والفلفل واتركها على نار هادية 8 دقايق لحد ما تتسبك."
+      },
+      {
+        "order": 4,
+        "instruction": "صفّي التونة وضيفها للصلصة وقلّب دقيقة بس عشان متنشفش."
+      },
+      {
+        "order": 5,
+        "instruction": "اخلط الصلصة بالمكرونة وقدمها سخنة"
+      }
+    ],
+    "tips": [
+      "مكرونة التونة بالطاجن تتسلق نص سلقة، والتونة تتحط مع الصلصة قبل الفرن عشان تتشرب الطعم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "tuna",
+    "pasta",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- hands-sprite v1 — مطبخي cooking-mode spot art
+       8 symbols, viewBox 0 0 48 48 each. Style: thin-stroke, #0F5B3A on transparent,
+       stroke-width 2, round caps/joins, no faces, no fill except tiny accents.
+       Use: <svg class="hand-ic"><use href="hands-sprite.svg#h-chop"/></svg> -->
+  <defs>
+    <g id="h-hand"><!-- reusable mitt hand: cuff + paw, reused via <use> per symbol --></g>
+  </defs>
+
+  <symbol id="h-chop" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 38h30"/><!-- board -->
+    <path d="M10 38v3M32 38v3"/><!-- board feet -->
+    <path d="M12 38a4.5 4.5 0 0 1 9 0" fill="#FFF4E0"/><!-- veg dome on board -->
+    <path d="M16.5 33.5V38" stroke-dasharray="1.5 3"/><!-- cut line -->
+    <path d="M26 10l-7 22"/><!-- knife edge -->
+    <path d="M26 10l9 4-16 18z" fill="#FFF4E0"/><!-- blade -->
+    <path d="M26 10l5-5q3-2 5 0t0 5l-6 6"/><!-- hand gripping handle -->
+    <path d="M31 5l4 4"/>
+  </symbol>
+
+  <symbol id="h-stir" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 26h32v6q0 8-8 8H16q-8 0-8-8z"/><!-- pot -->
+    <path d="M8 26q16 5 32 0"/><!-- rim -->
+    <path d="M14 31q5 3 10 0" opacity=".6"/><!-- swirl -->
+    <path d="M36 6L26 24"/><!-- spoon handle -->
+    <ellipse cx="24.6" cy="25.6" rx="3" ry="1.8" transform="rotate(35 24.6 25.6)" fill="#FFF4E0"/><!-- spoon head -->
+    <path d="M36 6q1-3 4-2t2 4l-4 5"/><!-- hand -->
+    <path d="M40 4l3 3"/>
+  </symbol>
+
+  <symbol id="h-season" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 36h28a14 7 0 0 1-28 0z" fill="#FFF4E0"/><!-- bowl -->
+    <path d="M10 36h28"/>
+    <path d="M30 8q5-3 7 0t-1 6l-6 3"/><!-- pinching hand -->
+    <path d="M30 8q-2 1-1 4"/>
+    <circle cx="26" cy="22" r="1.2" fill="#0F5B3A" stroke="none"/>
+    <circle cx="21" cy="27" r="1.2" fill="#0F5B3A" stroke="none"/>
+    <circle cx="30" cy="28" r="1.2" fill="#0F5B3A" stroke="none"/>
+    <circle cx="24" cy="33" r="1.2" fill="#0F5B3A" stroke="none"/>
+  </symbol>
+
+  <symbol id="h-knead" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="24" cy="39" rx="14" ry="5.5" fill="#FFF4E0"/><!-- dough -->
+    <path d="M10 39q14-4 28 0"/>
+    <path d="M8 12q-3 9 3 12l7 3q4 1 5-3"/><!-- left hand -->
+    <path d="M8 12q4-3 8-1l4 7"/>
+    <path d="M40 12q3 9-3 12l-7 3q-4 1-5-3"/><!-- right hand -->
+    <path d="M40 12q-4-3-8-1l-4 7"/>
+    <path d="M20 30q-2 2-1 4M28 30q2 2 1 4" opacity=".6"/><!-- press marks -->
+  </symbol>
+
+  <symbol id="h-bake" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 34h30v6H6z" fill="#FFF4E0"/><!-- tray -->
+    <path d="M12 34a9 8 0 0 1 18 0"/><!-- loaf dome -->
+    <path d="M18 28l4 3M26 28l-4 3" opacity=".6"/><!-- scoring -->
+    <path d="M36 32q4-4 7-2t0 7l-6 3"/><!-- mitt hand on tray edge -->
+    <path d="M42 30l3 3"/>
+  </symbol>
+
+  <symbol id="h-fry" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 28h24v4q0 6-6 6H12q-6 0-6-6z" fill="#FFF4E0"/><!-- pan -->
+    <path d="M30 30h8"/><!-- handle -->
+    <path d="M38 27q4-2 6 1t-1 6l-5 2"/><!-- hand on handle -->
+    <circle cx="14" cy="22" r="1.6"/><!-- bubbles -->
+    <circle cx="20" cy="18" r="1.3"/>
+    <circle cx="25" cy="23" r="1.1"/>
+  </symbol>
+
+  <symbol id="h-serve" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="23" cy="38" rx="16" ry="4.5" fill="#FFF4E0"/><!-- plate -->
+    <path d="M11 38a12 11 0 0 1 24 0"/><!-- cloche -->
+    <path d="M23 27v-3"/><!-- knob stem -->
+    <path d="M20 17q3-5 7-3t1 7l-6 3"/><!-- hand lifting knob -->
+    <circle cx="23" cy="23" r="1.6" fill="#0F5B3A" stroke="none"/>
+    <path d="M6 42h34" opacity=".6"/>
+  </symbol>
+
+  <symbol id="h-wash" viewBox="0 0 48 48" fill="none" stroke="#0F5B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 8h14q6 0 6 6v4"/><!-- faucet body -->
+    <path d="M34 18h-6"/><!-- spout lip -->
+    <path d="M29 24v3M31.5 30v3M29 36v3" stroke-dasharray="2 3"/><!-- water -->
+    <path d="M14 40q6-8 14-6q6 2 8 6"/><!-- cupped hand -->
+    <path d="M14 40q10 4 22 0" opacity=".6"/>
+  </symbol>
+</svg>

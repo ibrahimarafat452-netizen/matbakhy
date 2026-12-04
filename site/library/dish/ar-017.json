@@ -1,0 +1,159 @@
+{
+  "id": "ar-017",
+  "name": "مناقيش زعتر",
+  "recipe": {
+    "name": "مناقيش زعتر",
+    "description": "مناقيش زعتر، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 6,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 35,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "خميرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "مية سخنة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "زيت زيتون ونص صغيرة سكر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "زعتر أخضر طازج مفروم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "سماق",
+        "quantity": 0.67,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "سمسم محمص",
+        "quantity": 0.67,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الزعتر مع السماق والسمسم وزيت الزيتون والملح لحد ما يتجانسوا وسيب الحشوة جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "ذوب الخميرة والسكر في المية السخنة وسيبها 10 دقايق لحد ما تعمل رغوة."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الدقيق مع خليط الخميرة وزيت الزيتون واعجن لحد ما تتكون عجينة متماسكة طرية."
+      },
+      {
+        "order": 4,
+        "instruction": "غطي العجينة وسيبها ترتاح حوالي ساعة في حرارة الأوضة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 5,
+        "instruction": "قسم العجينة كرات متساوية وافردها دواير، وادهن كل دايرة بحوالي 2 معلقة كبيرة من حشوة الزعتر."
+      },
+      {
+        "order": 6,
+        "instruction": "ادهن صينية فرن بالزيت النباتي ورص الدواير واخبزها في فرن على 220 درجة لمدة حوالي 20 دقيقة لحد ما الأطراف تاخد لون دهبي."
+      },
+      {
+        "order": 7,
+        "instruction": "قدم المناقيش سخنة."
+      }
+    ],
+    "tips": [
+      "بلّل العجينة بزيت الزيتون واعمل حفر صغيرة بصوابعك قبل ما توزع خليط الزعتر، عشان يمسك في العجين وميقعش بعد الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-017"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.913Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/31706/منقوشة-الزعتر-في-البيت/معجنات/وصفات"
+  ],
+  "coreIds": [
+    "flour",
+    "thyme",
+    "olive_oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

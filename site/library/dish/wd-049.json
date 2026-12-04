@@ -1,0 +1,254 @@
+{
+  "id": "wd-049",
+  "name": "بان مي دجاج",
+  "recipe": {
+    "name": "بان مي دجاج",
+    "description": "بان مي دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 55,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أفخاذ فراخ مخلية من العظم والجلد",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش باجيت متوسط",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خل أرز وتلت كوب سكر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للمخلل"
+      },
+      {
+        "name": "جزر",
+        "quantity": 125,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للمخلل"
+      },
+      {
+        "name": "فجل أبيض أصابع رفيعة",
+        "quantity": 125,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للمخلل"
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "خل أرز",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "صوص سمك",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "عسل",
+        "quantity": 3,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "عشب ليمون مفروم ناعم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "ثوم مفروم ونص بصلة حمرا صغيرة مفرومة",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "زيت سمسم",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "زبدة طرية",
+        "quantity": 4,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 6,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خيار منزوع البذور أصابع رفيعة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "كزبرة ونعناع",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "عود بصل أخضر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "فلفلة حمرا حارة شرايح",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل المخلل: سخن خل الأرز مع السكر لحد ما يذوب وسيبه يبرد خالص، وبعدين اسكبه على الجزر والفجل في برطمان نضيف ودخله التلاجة من ساعة لـ3 (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 2,
+        "instruction": "قلب مكونات التتبيلة كلها مع الفراخ لحد ما تتغطى، وسيبها في التلاجة 3 ساعات على الأقل أو بالليل (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن الفرن على 180 درجة، طلع الفراخ من التتبيلة وانفض الزيادة واحتفظ بالتتبيلة."
+      },
+      {
+        "order": 4,
+        "instruction": "ادهن صينية بالزبدة واشوي الفراخ 25 لـ30 دقيقة لحد ما تستوي تمامًا وتبقى بيضا من جوه من غير وردي، وبعدين قطعها شرايح كبيرة."
+      },
+      {
+        "order": 5,
+        "instruction": "سخن الزيت النباتي في طاسة واسكب باقي التتبيلة وسيبها تغلي بهدوء، وضيف شرايح الفراخ وقلبها حوالي 5 دقايق مع تقليب كتير لحد ما تدهب وتلمع من غير ما الصوص يتحرق."
+      },
+      {
+        "order": 6,
+        "instruction": "دفي الباجيت دقيقتين لـ3، افتحه وشيل شوية من لبه عشان الحشو يركب."
+      },
+      {
+        "order": 7,
+        "instruction": "ادهن الزبدة والمايونيز على جهة، وحط الخيار ومعلقتين كبار من المخلل لكل شطيرة، وبعدين الفراخ والأعشاب والبصل الأخضر والفلفل الحار."
+      }
+    ],
+    "tips": [
+      "مرّر الباجيت في الفرن دقيقتين قبل الحشو، وخلّي الجزر والفجل مخلل في الخل مع السكر قبل التقديم بساعة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-049"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.903Z",
+  "sources": [
+    "https://www.isithalal.food/ar/recipes/chicken-banh-mi/"
+  ],
+  "coreIds": [
+    "chicken",
+    "bread",
+    "custom:pickled_carrot",
+    "radish"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

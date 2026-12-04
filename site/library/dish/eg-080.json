@@ -1,0 +1,163 @@
+{
+  "id": "eg-080",
+  "name": "بسبوسة",
+  "recipe": {
+    "name": "بسبوسة",
+    "description": "بسبوسة، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 10,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 55,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سميد",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوز هند مبشور",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة مذابة",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قشطة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لوز حبات للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر للشيرة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشيرة"
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشيرة"
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشيرة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط السميد والسكر والبيكنج باودر وجوز الهند في بولة كبيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الزبدة المذابة والزبادي والقشطة واخلط كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "ادعك بإيدك لحد ما تبقى عجينة لينة ومتماسكة."
+      },
+      {
+        "order": 4,
+        "instruction": "ادهن صينية فرن بشوية طحينة ورص العجينة فيها."
+      },
+      {
+        "order": 5,
+        "instruction": "قسمها مربعات أو معينات وحط حبة لوز في وسط كل قطعة."
+      },
+      {
+        "order": 6,
+        "instruction": "اخبزها في فرن على 180 درجة لمدة حوالي 35 دقيقة لحد ما الوش يتحمر وياخد لون دهبي."
+      },
+      {
+        "order": 7,
+        "instruction": "للشيرة: دوب السكر في المية على النار وسيبه يغلي وضيف الليمون، وسيبه يبرد."
+      },
+      {
+        "order": 8,
+        "instruction": "اصب الشيرة وهي على القوام المناسب على البسبوسة السخنة."
+      }
+    ],
+    "tips": [
+      "صب الشربات الدافي على البسبوسة وهي لسه سخنة من الفرن، الفرق في الحرارة هو اللي بيخليها تشرب الشربات لجوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-080"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.877Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d8%a8%d8%b3%d8%a8%d9%88%d8%b3%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-1497746"
+  ],
+  "coreIds": [
+    "semolina",
+    "yogurt"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

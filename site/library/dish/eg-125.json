@@ -1,0 +1,160 @@
+{
+  "id": "eg-125",
+  "name": "كفتة بالصلصة في الفرن",
+  "recipe": {
+    "name": "كفتة بالصلصة في الفرن",
+    "description": "كفتة بالصلصة في الفرن، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس (للكفتة)",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "فلفل أخضر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم (للصلصة)",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة المفرومة مع البصل المبشور والثوم والبقدونس والتوابل كويس لحد ما الخلطة تتجانس."
+      },
+      {
+        "order": 2,
+        "instruction": "شكّل الخلطة أصابع كفتة متوسطة ورصها في صينية فرن."
+      },
+      {
+        "order": 3,
+        "instruction": "حضّر الصلصة: قلّب الطماطم المفرومة مع الثوم والفلفل الأخضر في شوية زيت لحد ما تتكاثف."
+      },
+      {
+        "order": 4,
+        "instruction": "اسكب الصلصة على الكفتة بحيث تغطيها جزئيًا."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخل الصينية فرن على حرارة متوسطة 180–190° من 30 لـ 35 دقيقة لحد ما الكفتة تستوي، وقدّمها سخنة مع رز أو عيش."
+      }
+    ],
+    "tips": [
+      "شكّل الكفتة بإيد مبلولة عشان ماتلزقش، وحمّرها سريع في الفرن قبل ما تغطيها بالصلصة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-125"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T23:06:47.447Z",
+  "sources": [
+    "https://tchahit.com/kitchen/egypt/kofta-bel-salsa"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "onion",
+    "tomato",
+    "pepper"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "tb-005",
+ "name": "باذنجان بالصلصة",
+ "cuisine": "مصري",
+ "coreIds": [
+  "eggplant",
+  "onion"
+ ],
+ "recipe": {
+  "id": "tb-005",
+  "name": "باذنجان بالصلصة",
+  "description": "باذنجان مقطّع يتسبّك في صلصة طماطم وثوم.",
+  "mealType": "lunch",
+  "dishType": "stew",
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 23,
+  "totalTimeMinutes": 38,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "باذنجان",
+    "quantity": 1,
+    "unit": "kg",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "صلصة طماطم",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 4,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 0.5,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الباذنجان مكعبات وحطه في مية وملح 10 دقايق، وبعدين اشطفه وانشّفه.",
+    "durationMinutes": 10
+   },
+   {
+    "order": 2,
+    "instruction": "سخّن الزيت وحمّر الباذنجان على دفعات 8 دقايق لحد ما يلوّن.",
+    "durationMinutes": 8
+   },
+   {
+    "order": 3,
+    "instruction": "في حلة تانية حمّر البصل 4 دقايق، ضيف الثوم والصلصة وقلّب دقيقة.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف الباذنجان والمية والملح والكمون وسيبه على نار هادية 15 دقيقة.",
+    "durationMinutes": 15
+   },
+   {
+    "order": 5,
+    "instruction": "قدّمه سخن مع رز أو عيش."
+   }
+  ],
+  "tips": [
+   "انقع الباذنجان في مية وملح 10 دقايق، واشطفه وانشّفه كويس قبل التحمير عشان ميشرّبش زيت كتير."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03T12:30:00.000Z",
+ "sources": [],
+ "dishType": "stew",
+ "mealTypes": [
+  "lunch"
+ ]
+}

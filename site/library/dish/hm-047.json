@@ -1,0 +1,94 @@
+{
+  "id": "hm-047",
+  "name": "بطاطس مسلوقة بالكمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "potato"
+  ],
+  "recipe": {
+    "name": "بطاطس مسلوقة بالكمون",
+    "description": "بطاطس سلق بسيطة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر البطاطس وقطّعها أرباع.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "اسلقها في ماية بملح 15 دقيقة لحد ما تطرى وصفّيها.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 3,
+        "instruction": "قلّبها مع الكمون والليمون والزيت.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "البطاطس المسلوقة تتحط في مية باردة وملح، والكمون يتفرك فوقها وهي سخنة عشان ريحته تفتح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-047"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

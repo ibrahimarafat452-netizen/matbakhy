@@ -1,0 +1,121 @@
+{
+  "id": "mt-114",
+  "name": "قرنبيط بالفراخ في الفرن",
+  "recipe": {
+    "id": "mt-114",
+    "name": "قرنبيط بالفراخ في الفرن",
+    "description": "فراخ وقرنبيط وبطاطس مشوية.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أوراك فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قرنبيط",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الفراخ بالملح والكمون والثوم والزيت."
+      },
+      {
+        "order": 2,
+        "instruction": "قسّم القرنبيط زهرات وقطّع البطاطس."
+      },
+      {
+        "order": 3,
+        "instruction": "رص الخضار في صينية والفراخ فوقها."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي بقصدير وادخلها فرن 200 درجة 35 دقيقة — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا 20 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن الفراخ استوت."
+      }
+    ],
+    "tips": [
+      "حمّر زهرات القرنبيط في الفرن الأول لحد ما تغمق أطرافها، وبعدين حطها حوالين الأوراك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "cauliflower",
+    "potato"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

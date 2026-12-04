@@ -1,0 +1,124 @@
+{
+  "id": "gl-005",
+  "name": "فلافل بالحمص",
+  "cuisine": "levantine",
+  "coreIds": [
+    "chickpeas",
+    "onion"
+  ],
+  "recipe": {
+    "name": "فلافل بالحمص",
+    "description": "فلافل شامية بالحمص.",
+    "mealType": "breakfast",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 35,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "حمص ناشف منقوع",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع الحمص 12 ساعة وصفّيه من غير سلق."
+      },
+      {
+        "order": 2,
+        "instruction": "فرمه مع البصل والثوم والبقدونس والكمون والملح.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الدقيق وشكّل أقراص صغيرة.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "حمّرها في الزيت السخن 3 دقايق من كل ناحية.",
+        "durationMinutes": 7
+      }
+    ],
+    "tips": [
+      "خلّي الحمص نيّ ومنقوع ومايتسلقش قبل الفرم، وزيت القلي لازم يبقى سخن عشان الفلافل ماتفرطش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-005"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "fried",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "tb-019",
+  "name": "مكرونة بالكوسة",
+  "cuisine": "مصري",
+  "coreIds": [
+    "pasta",
+    "zucchini"
+  ],
+  "recipe": {
+    "id": "tb-019",
+    "name": "مكرونة بالكوسة",
+    "description": "مكرونة مع كوسة محمرة وثوم.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة في مية وملح 10 دقايق وصفّيها وسيب شوية من مية السلق.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الكوسة رفيعة وحمّرها في الزيت 6 دقايق.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم والطماطم المقطّعة وسيبهم 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط المكرونة بالخضار وشوية مية السلق دقيقتين، ورش جبنة رومي مبشورة.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "قطّع الكوسة حلقات رفيعة وحمّرها لوحدها قبل الصلصة، عشان ماتنزّش مية وتخلّي المكرونة تسيح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "wd-035",
+  "name": "أومليت فرنسي",
+  "recipe": {
+    "name": "أومليت فرنسي",
+    "description": "أومليت فرنسي، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض كبار",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طرخون مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم معمر مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في وعاء صغير اكسر البيض واخفقه مع رشة الملح."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة غير لاصقة على نار متوسطة لهادية دوب الزبدة من غير ما يتغير لونها للبني."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البيض وبشوكة حرك نص الطاسة لحد ما البيض يتجمع قطع صغيرة."
+      },
+      {
+        "order": 4,
+        "instruction": "لما أغلب البيض يستوي (ميبقاش فيه سايل شغال)، اطو الأومليت وضيف الأعشاب المفرومة."
+      },
+      {
+        "order": 5,
+        "instruction": "اطوها للتالت وانقلها لطبق التقديم."
+      }
+    ],
+    "tips": [
+      "اخفق البيض بالشوكة بخفة وسوّيه على نار متوسطة، ولفّه نص لفة في ثواني عشان يبقى طري من جوه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-035"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.897Z",
+  "sources": [
+    "https://justfood.nawa3em.com/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/18699/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A3%D9%88%D9%85%D9%84%D9%8A%D8%AA-%D9%81%D8%B1%D9%86%D8%B3%D9%8A-%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A"
+  ],
+  "coreIds": [
+    "eggs",
+    "butter",
+    "parsley"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

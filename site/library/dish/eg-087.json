@@ -1,0 +1,141 @@
+{
+  "id": "eg-087",
+  "name": "لقمة القاضي",
+  "recipe": {
+    "name": "لقمة القاضي",
+    "description": "لقمة القاضي، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خميرة فورية",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية دافية",
+        "quantity": 1.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قطر بارد",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فستق مطحون للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والنشا والخميرة والسكر والملح في بولة عميقة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف المية الدافية بالتدريج مع الخلط لحد ما تبقى عجينة سايلة تقيلة ومطاطية."
+      },
+      {
+        "order": 3,
+        "instruction": "غطيها وسيبها في مكان دافي حوالي ساعة لحد ما تختمر ويتضاعف حجمها ."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن الزيت في طاسة عميقة على نار متوسطة."
+      },
+      {
+        "order": 5,
+        "instruction": "شكل كرات صغيرة متساوية واقليها في الزيت مع التقليب من وقت للتاني لحد ما تبقى دهبية ومقرمشة من كل الجهات (حوالي دقايق للدفعة)."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفعها من الزيت وحطها في القطر البارد على طول."
+      },
+      {
+        "order": 7,
+        "instruction": "رصها في طبق التقديم وزين بالفستق المطحون."
+      }
+    ],
+    "tips": [
+      "خلي العجينة سايلة تقيلة، واقطّرها في زيت متوسط الحرارة، الزيت البارد بيشربها زيت والسخن أوي بيحمّرها من بره وهي نية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-087"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.878Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/37734/%D9%84%D9%82%D9%85%D8%A9-%d8%a7%d9%84%d9%82%d8%a7%d8%b6%d9%8a-%d8%a7%d9%84%d9%85%d9%82%d8%b1%d9%85%d8%b4%d8%a9/%d8%ad%d9%84%d9%88%d9%8a%d8%a7%d8%aa/%d9%88%d8%b5%d9%81%d8%a7%d8%aa"
+  ],
+  "coreIds": [
+    "flour",
+    "cornstarch",
+    "oil"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "gl-037",
+  "name": "مكرونة بالكوسة والطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "pasta",
+    "zucchini",
+    "tomato"
+  ],
+  "recipe": {
+    "name": "مكرونة بالكوسة والطماطم",
+    "description": "مكرونة بالخضار.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة 10 دقايق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الكوسة والثوم 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم 5 دقايق واخلطها بالمكرونة.",
+        "durationMinutes": 6
+      }
+    ],
+    "tips": [
+      "رشّح الكوسة بعد ما تتقطع بملح خفيف عشان تطلع ميتها، وبعدين تتسبك مع الطماطم وتتحط ع المكرونة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-037"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

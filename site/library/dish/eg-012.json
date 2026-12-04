@@ -1,0 +1,119 @@
+{
+  "id": "eg-012",
+  "name": "ملوخية بالأرانب",
+  "recipe": {
+    "name": "ملوخية بالأرانب",
+    "description": "ملوخية بالأرانب، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرنب كامل مقطع (حوالي كيلو ونص)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملوخية",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة وحبهان وورق لورا للشوربة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 15,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن بلدي",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الأرنب مع البصل والحبهان وورق اللورا 45 إلى 60 دقيقة لحد ما يبقى طري ويسيب العضم، وصف الشوربة."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر قطع الأرنب في السمن لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الملوخية على الشوربة السخنة وقلب على نار هادية 5-8 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل طشة الثوم بالكزبرة في السمن وصبها على الملوخية."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها مع أرز أبيض وقطع الأرنب المحمرة."
+      }
+    ],
+    "tips": [
+      "اسلق الأرنب لوحده مع البصل والحبهان الأول وشيل أي رغوة، وبعدين استخدم شوربته صافية للملوخية عشان الطعم ييجي نضيف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-012"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.844Z",
+  "sources": [
+    "https://www.masrawy.com/ramadan/cooking-recepies/details/2025/3/15/2744039/"
+  ],
+  "coreIds": [
+    "rabbit",
+    "molokhia",
+    "garlic",
+    "dried_coriander",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

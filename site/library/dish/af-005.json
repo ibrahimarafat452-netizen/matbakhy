@@ -1,0 +1,148 @@
+{
+  "id": "af-005",
+  "name": "مكرونة تونسية حارة بالدجاج",
+  "recipe": {
+    "name": "مكرونة تونسية حارة بالدجاج",
+    "description": "مكرونة تونسية حارة بالدجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ مكعبات صغيرة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مهروسة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر أو شطة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع صدور الفراخ مكعبات صغيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في طاسة وشوح البصل والثوم لحد ما يدبلوا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف مكعبات الفراخ وشوحها 8 لـ10 دقايق لحد ما تاخد لون دهبي وتستوي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف معجون الطماطم والطماطم المهروسة والكمون والفلفل الأحمر والملح وسيب الخليط يغلي على نار هادية 15 دقيقة لحد ما الصلصة تتسبك."
+      },
+      {
+        "order": 5,
+        "instruction": "اسلق المكرونة في مية مملحة حسب المكتوب على العبوة وبعدين صفيها."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف المكرونة على صلصة الفراخ وقلب كويس لحد ما تتجانس وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اسلق المكرونة لحد نص استوى وبعدين كمّلها في صلصة الشطة بشوية من مية السلق، عشان تشرب الطعم الحار لجوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-005"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.922Z",
+  "sources": [
+    "https://wasafatic.com/اكلات-تونسية/طريقة-عمل-المكرونة-التونسية-بالدجاج/"
+  ],
+  "coreIds": [
+    "pasta",
+    "chicken",
+    "tomato_paste",
+    "chili"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

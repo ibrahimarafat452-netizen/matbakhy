@@ -1,0 +1,87 @@
+{
+  "id": "hm-046",
+  "name": "بطاطا حلوة بالفرن",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "sweet_potato"
+  ],
+  "recipe": {
+    "name": "بطاطا حلوة بالفرن",
+    "description": "بطاطا مشوية تتاكل سخنة.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 3,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 42,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطا حلوة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل البطاطا وانشفها وغرز فيها بالشوكة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "ادخلها فرن 200 درجة 40 دقيقة لحد ما تطرى.",
+        "durationMinutes": 40
+      },
+      {
+        "order": 3,
+        "instruction": "افتحها وحط الزبدة والعسل.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "اغسل البطاطا الحلوة وخرّمها بالشوكة قبل الفرن، وسيبها لحد ما العسل يطلع من جنبها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-046"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

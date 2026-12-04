@@ -1,0 +1,226 @@
+{
+  "id": "ar-022",
+  "name": "برياني دجاج",
+  "recipe": {
+    "name": "برياني دجاج",
+    "description": "برياني دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز بسمتي",
+        "quantity": 2.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 3.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل مبشور",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صدور فراخ مقطعة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة فراخ",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مهروسة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن زبادي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جرام ماسالا",
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا مفرومة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نعناع مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعفران منقوع في ربع كوب مية",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الأرز والمية في حلة على نار متوسطة وقلب شوية وسيبه يغلي."
+      },
+      {
+        "order": 2,
+        "instruction": "غطي الحلة وسيب الأرز 15 دقيقة وبعدين صفيه وسيبه يبرد."
+      },
+      {
+        "order": 3,
+        "instruction": "سيح السمنة في حلة على نار متوسطة وشوح البصل لحد ما يدبل وياخد لون دهبي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الثوم والزنجبيل وقلب كويس."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الفراخ وقلبها 15 لـ20 دقيقة لحد ما تستوي تمامًا ويتغير لونها."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف مكعبات المرقة والطماطم والزبادي وعصير الليمون ومعجون الطماطم والجرام ماسالا والكركم والملح وقلب."
+      },
+      {
+        "order": 7,
+        "instruction": "سيب الخليط يغلي وبعدين اطفي النار."
+      },
+      {
+        "order": 8,
+        "instruction": "حط نص كمية الأرز في حلة عميقة وعليه الفراخ بشوية من صلصتها وبعدين الكزبرة والنعناع."
+      },
+      {
+        "order": 9,
+        "instruction": "غطي المكونات بباقي الأرز وصب الزعفران بميته وغطي الحلة."
+      },
+      {
+        "order": 10,
+        "instruction": "سيب الحلة على نار هادية 30 دقيقة لحد ما الأرز يستوي وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "انقع البسمتي نص ساعة واسلقه نص سلقة بس قبل ترصه على الفراخ، لو استوى كامل في الأول هيعجن في البخار."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-022"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.915Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/36612/برياني-الدجاج-بأسهل-طريقة/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "chicken",
+    "rice",
+    "spices",
+    "yogurt"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

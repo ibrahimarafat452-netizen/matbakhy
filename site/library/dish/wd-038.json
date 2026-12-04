@@ -1,0 +1,114 @@
+{
+  "id": "wd-038",
+  "name": "فرنش توست",
+  "recipe": {
+    "name": "فرنش توست",
+    "description": "فرنش توست، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "شرايح توست",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.33,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوية زيت للطاسة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "ادهن الطاسة بشوية زيت وسخنها."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط البيض واللبن والسكر والفانيليا والقرفة في وعاء."
+      },
+      {
+        "order": 3,
+        "instruction": "غمس شرايح التوست في الخليط وحطها في الطاسة على الوشين لحد ما تاخد لون دهبي (حوالي دقيقتين للوش)."
+      },
+      {
+        "order": 4,
+        "instruction": "زينها بالقرفة وقدمها."
+      }
+    ],
+    "tips": [
+      "سيب شرايح التوست في خليط البيض واللبن ثواني بس على كل وش، وحمّرها في زبدة على نار متوسطة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-038"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.898Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/5435/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%81%D8%B1%D9%86%D8%B4-%D8%AA%D9%88%D8%B3%D8%AA"
+  ],
+  "coreIds": [
+    "bread",
+    "eggs",
+    "milk",
+    "cinnamon"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

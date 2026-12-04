@@ -1,0 +1,136 @@
+{
+  "id": "mt-072",
+  "name": "طاجين لحم بالبصل والبرقوق",
+  "recipe": {
+    "id": "mt-072",
+    "name": "طاجين لحم بالبصل والبرقوق",
+    "description": "لحمة بالبرقوق والبصل المكرمل.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 125,
+    "totalTimeMinutes": 145,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مكعبات",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "برقوق",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر اللحمة في الزيت مع الملح والفلفل والزنجبيل 8 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف نص البصل مفروماً والقرفة وغطّي بالمية — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      },
+      {
+        "order": 3,
+        "instruction": "اتركها على نار هادية ساعة ونص لحد ما اللحمة تطرى."
+      },
+      {
+        "order": 4,
+        "instruction": "حمّر باقي البصل شرائح مع العسل 10 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف البرقوق والبصل المحمّر على اللحمة."
+      },
+      {
+        "order": 6,
+        "instruction": "اتركها 15 دقيقة وقدمها مع عيش."
+      }
+    ],
+    "tips": [
+      "سيب اللحمة على نار هادية لحد ما تطرى، وضيف البرقوق في آخر ربع ساعة بس عشان ماينحلّش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "onion"
+  ],
+  "cuisine": "مغربي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

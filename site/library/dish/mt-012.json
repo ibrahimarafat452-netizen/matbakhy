@@ -1,0 +1,126 @@
+{
+  "id": "mt-012",
+  "name": "باذنجان صغير محشي بصلصة الطماطم",
+  "recipe": {
+    "name": "باذنجان صغير محشي بصلصة الطماطم",
+    "description": "باذنجان محشي لحمة وأرز.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 100,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "باذنجان صغير",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افرّغ الباذنجان وحمّره في زيت سخن دقيقتين من كل ناحية عشان ياخد لون."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط اللحمة والأرز والبقدونس والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "احشي الباذنجان لحد ثلثيه."
+      },
+      {
+        "order": 4,
+        "instruction": "رصه في حلة وصب الطماطم المبشورة بكوبين مية وملح."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّه واتركه على نار هادية 40 دقيقة لحد ما الأرز واللحمة يستووا — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "الباذنجان الصغير يتقلى قشره الأول قبل الحشو، وصلصة الطماطم ترفع الحشو وهو بيتسوّى."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-012"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "eggplant",
+    "minced_beef",
+    "rice",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

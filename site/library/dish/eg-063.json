@@ -1,0 +1,131 @@
+{
+  "id": "eg-063",
+  "name": "أومليت بالخضار",
+  "recipe": {
+    "name": "أومليت بالخضار",
+    "description": "أومليت بالخضار، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر مقطع",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاتشب للتقديم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخفق البيض مع الملح والفلفل والكزبرة الناشفة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في طاسة وشوح البصل والفلفل لحد ما يدبلوا، وضيف الطماطم."
+      },
+      {
+        "order": 3,
+        "instruction": "صب البيض المخفوق على الخضار وسيبه على نار هادية لحد ما يستوي ويتماسك."
+      },
+      {
+        "order": 4,
+        "instruction": "اقلبه أو اطويه وقدمه سخن مع كاتشب حسب الرغبة."
+      }
+    ],
+    "tips": [
+      "اضرب البيض كويس بشوكة لحد ما يتجانس، وشوّح الخضار الأول لحد ما تدبل عشان ميتها متنزلش في الأومليت وهو بيستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-063"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.873Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%a3%d9%88%d9%85%d9%84%d9%8a%d8%aa-%d8%a8%d8%a7%d9%84%d8%ae%d8%b6%d8%a7%d8%b1-1497862"
+  ],
+  "coreIds": [
+    "eggs",
+    "tomato",
+    "onion",
+    "pepper"
+  ],
+  "cuisine": "مصري",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

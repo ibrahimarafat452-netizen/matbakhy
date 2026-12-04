@@ -1,0 +1,106 @@
+{
+  "id": "eg-005",
+  "name": "فول بالزيت الحار",
+  "recipe": {
+    "name": "فول بالزيت الحار",
+    "description": "فول بالزيت الحار، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت حار (زيت بذرة الكتان)",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 0.5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وكمون وفلفل حار حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم وجرجير للتقديم (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفول واهرسه هرص خشن."
+      },
+      {
+        "order": 2,
+        "instruction": "تبله بالثوم والليمون والكمون والملح."
+      },
+      {
+        "order": 3,
+        "instruction": "صب الزيت الحار على الوش وهو سخن وقلب خفيف."
+      },
+      {
+        "order": 4,
+        "instruction": "قدمه مع عيش بلدي وطماطم وبصل شرايح."
+      }
+    ],
+    "tips": [
+      "سخّن زيت بذرة الكتان ثواني بس على نار هادية، لو سخن أوي بيطلع ريحة نفاذة تبوظ الفول، وصبّه على الفول في الآخر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-005"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.839Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D9%81%D9%88%D9%84-%D8%A8%D8%A7%D9%84%D8%B2%D9%8A%D8%AA-%D8%A7%D9%84%D8%AD%D8%A7%D8%B1"
+  ],
+  "coreIds": [
+    "fava",
+    "oil",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

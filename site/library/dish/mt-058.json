@@ -1,0 +1,102 @@
+{
+  "id": "mt-058",
+  "name": "عيش بالجزر والبيض",
+  "recipe": {
+    "id": "mt-058",
+    "name": "عيش بالجزر والبيض",
+    "description": "حشو جزر وبيض.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جزرة مبشورة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر الجزر المبشور في زيت 3 دقايق لحد ما يطرى."
+      },
+      {
+        "order": 2,
+        "instruction": "اخفق البيض بالملح وصبه على الجزر."
+      },
+      {
+        "order": 3,
+        "instruction": "اتركه على نار هادية 3 دقايق وقلّبه لحد ما يستوي."
+      },
+      {
+        "order": 4,
+        "instruction": "افتح الأرغفة."
+      },
+      {
+        "order": 5,
+        "instruction": "احشيها بالخليط وقدمها."
+      }
+    ],
+    "tips": [
+      "الجزر المبشور يتشوّح قبل البيض، وبعدين يتحط في العيش البلدي ويتقلى سريع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "carrot",
+    "eggs",
+    "bread"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

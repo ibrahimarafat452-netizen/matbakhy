@@ -1,0 +1,138 @@
+{
+  "id": "af-002",
+  "name": "مسمن (فطير مغربي)",
+  "recipe": {
+    "name": "مسمن (فطير مغربي)",
+    "description": "مسمن (فطير مغربي)، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سميد ناعم وزيادة للطي",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية دافية (كوب وربع)",
+        "quantity": 300,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للتشكيل (نص كوب)",
+        "quantity": 100,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة طرية",
+        "quantity": 80,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل للتقديم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والسميد والملح وضيف المية الدافية بالتدريج؛ العجينة هتبقى رخوة ولزجة شوية وده طبيعي متزودش دقيق."
+      },
+      {
+        "order": 2,
+        "instruction": "اعجن 10 لـ15 دقيقة بضرب العجينة على السطح وطيها لحد ما تبقى ملسا ومرنة وبطراوة شحمة الوذن."
+      },
+      {
+        "order": 3,
+        "instruction": "قسمها 8 كور ودهن كل واحدة زيت ورصها متباعدة على صينية مدهونة وغطيها وارتاحها نص ساعة على الأقل (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 4,
+        "instruction": "ادهن سطح الشغل زيت بسخاء ومن غير دقيق خالص."
+      },
+      {
+        "order": 5,
+        "instruction": "افرد كورة براحتين مزيتتين من النص لبره لحد ما تبقى رقاقة شفافة تشوف إيدك من وراها."
+      },
+      {
+        "order": 6,
+        "instruction": "وزع حوالي 10 جرام زبدة طرية على الرقاقة ورش سميد ناعم على كله."
+      },
+      {
+        "order": 7,
+        "instruction": "اطوي الرقاقة تلاتة زي الخطاب، وادهنها ورش سميد تاني واطويها تلاتة في الاتجاه التاني لحد ما تبقى مربع، وارتاح المربعات 10 دقايق (وقت سلبي)."
+      },
+      {
+        "order": 8,
+        "instruction": "بسط كل مربع براحتين برفق لحد ما يوصل حوالي 12 سم من غير ما تدوس بقوة تدمج الطبقات."
+      },
+      {
+        "order": 9,
+        "instruction": "اقلي على صاج أو طاسة تقيلة على نار متوسطة 3 دقايق للوش الأول مع الضغط على الحواف، وبعدين اقلبه 2 لـ3 دقايق للوش التاني."
+      },
+      {
+        "order": 10,
+        "instruction": "اقلبه مرة اتنين كمان لحد ما الوشين يتنمروا دهبي والمربع يبقى خفيف ومجوف في إيدك، وكدس الجاهز تحت فوطة وقدمه سخن مع عسل وزبدة سيحة."
+      }
+    ],
+    "tips": [
+      "رش سميد بين كل طية والتانية وانت بتفرد العجينة بالزيت، عشان المسمن يطلع مورق والطبقات تفك من بعضها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-002"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.921Z",
+  "sources": [
+    "https://suhtayn.com/ar/dish/msemen/ma"
+  ],
+  "coreIds": [
+    "flour",
+    "semolina",
+    "ghee",
+    "oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

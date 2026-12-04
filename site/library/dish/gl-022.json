@@ -1,0 +1,86 @@
+{
+  "id": "gl-022",
+  "name": "بطاطس بالفرن بالزعتر",
+  "cuisine": "western",
+  "coreIds": [
+    "potato"
+  ],
+  "recipe": {
+    "name": "بطاطس بالفرن بالزعتر",
+    "description": "بطاطس محمّرة في الفرن.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زعتر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البطاطس أرباع.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "اخلطها بالزيت والزعتر والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "ادخلها فرن 220 درجة 35 دقيقة وقلّبها مرة في النص.",
+        "durationMinutes": 35
+      }
+    ],
+    "tips": [
+      "البطاطس بالزعتر تتقطع أرباع وتتقلب في الزيت قبل الفرن، والزعتر ينزل في آخر عشر دقايق عشان مايتحرقش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-022"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

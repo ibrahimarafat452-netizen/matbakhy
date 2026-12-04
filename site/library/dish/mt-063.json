@@ -1,0 +1,109 @@
+{
+  "id": "mt-063",
+  "name": "طاجن لحمة مفرومة بالباذنجان",
+  "recipe": {
+    "id": "mt-063",
+    "name": "طاجن لحمة مفرومة بالباذنجان",
+    "description": "لحمة مفرومة بالباذنجان في الطاجن.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "باذنجان",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الباذنجان وحمّره في زيت 6 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر اللحمة المفرومة مع البصل 8 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "رص الباذنجان واللحمة والطماطم المقطعة في طاجن."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف نص كوب مية وملح."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخله فرن 200 درجة 20 دقيقة — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "قلّي شرايح الباذنجان الأول أو حمّرها في الفرن عشان ماتشربش زيت كتير وتفضل متماسكة فوق اللحمة المفرومة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "eggplant",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

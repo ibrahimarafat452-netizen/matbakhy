@@ -1,0 +1,133 @@
+{
+  "id": "mt-014",
+  "name": "كفتة داوود باشا",
+  "recipe": {
+    "name": "كفتة داوود باشا",
+    "description": "كور كفتة في صلصة طماطم.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات لحمة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع بصل مبشور وبقدونس وملح وفلفل وبهارات وشكلها كور صغيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّرها في زيت سخن 5 دقايق وشيلها."
+      },
+      {
+        "order": 3,
+        "instruction": "في نفس الحلة حمّر الثوم وضيف الطماطم المبشورة والملح واتركها 10 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ارجع الكفتة للصلصة وضيف نص كوب مية."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي واتركها 15 دقيقة على نار هادية لحد ما الكفتة تستوي."
+      }
+    ],
+    "tips": [
+      "الكفتة داوود باشا تتقلى حبات صغيرة بحجم الجوزة، وبعدين تتغمس في صلصة الطماطم ع النار الهادية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-014"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

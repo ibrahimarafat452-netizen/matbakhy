@@ -1,0 +1,169 @@
+{
+  "id": "wd-027",
+  "name": "دجاج سويت آند ساور",
+  "recipe": {
+    "name": "دجاج سويت آند ساور",
+    "description": "دجاج سويت آند ساور، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدر فراخ مكعبات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر شرايح",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أناناس معلب متقطع ومصفى",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير الأناناس المعلب",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر بني",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل أرز",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية لتذويب النشا",
+        "quantity": 4,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نكه مكعبات الفراخ بالملح والفلفل الأسود."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في حلة على نار متوسطة وضيف الفراخ وقلبها لحد ما تستوي."
+      },
+      {
+        "order": 3,
+        "instruction": "الفراخ استوت لما تقطع أكبر مكعب وتلاقيه أبيض من جوه من غير وردي (حوالي 6-8 دقايق)."
+      },
+      {
+        "order": 4,
+        "instruction": "ارفع الفراخ وحطها جنب."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الفلفل الأحمر والبصل في نفس الحلة وقلبهم دقيقة لحد ما يدبلوا."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الأناناس وعصيره والسكر البني والخل والمرقة وحرك لحد الغليان."
+      },
+      {
+        "order": 7,
+        "instruction": "صب مزيج النشا وحرك كويس، وضيف الفراخ واطبخ الخليط 5 دقايق."
+      },
+      {
+        "order": 8,
+        "instruction": "قدمه مع أرز أبيض."
+      }
+    ],
+    "tips": [
+      "قلّب الفراخ في النشا قبل القلي عشان الصوص يلزق عليها، وضيف عصير الأناناس والسكر البني في آخر دقيقتين."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-027"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.893Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/31702/%D8%AF%D8%AC%D8%A7%D8%AC-%D8%B3%D9%88%D9%8A%D8%AA-%D8%A2%D9%86%D8%AF-%D8%B3%D8%A7%D9%88%D8%B1/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "chicken",
+    "pineapple",
+    "vinegar"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

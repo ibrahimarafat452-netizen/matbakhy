@@ -1,0 +1,114 @@
+{
+  "id": "tb-014",
+  "name": "شوربة جزر مع عيش محمص",
+  "cuisine": "مصري",
+  "coreIds": [
+    "carrot",
+    "bread"
+  ],
+  "recipe": {
+    "id": "tb-014",
+    "name": "شوربة جزر مع عيش محمص",
+    "description": "شوربة جزر ناعمة تتقدم بعيش محمص مقرمش.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 24,
+    "totalTimeMinutes": 34,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جزر",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الجزر والبصل. دوّب الزبدة وسوّح البصل 4 دقايق.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الجزر والمية والملح والكمون وسيبها تغلي 20 دقيقة لحد ما الجزر يطرى.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 3,
+        "instruction": "اضرب الشوربة بالمضرب لحد ما تنعم.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "قطّع العيش مكعبات وحمّصه في الفرن على 190 درجة أو الطاسة 5 دقايق لحد ما يقرمش وقدّمه فوق الشوربة.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "حمّص العيش في الفرن لحد ما يبقى قرمشة، وحطه على وش الشوربة وقت التقديم عشان مايبلّش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

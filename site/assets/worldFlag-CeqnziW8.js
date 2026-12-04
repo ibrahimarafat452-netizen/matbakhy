@@ -1,0 +1,1 @@
+var e=/^\/(fridge|stove|fageny|daftar|loading)?$/;export{e as t};

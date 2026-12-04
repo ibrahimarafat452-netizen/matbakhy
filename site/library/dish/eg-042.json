@@ -1,0 +1,201 @@
+{
+  "id": "eg-042",
+  "name": "طاجن عكاوي",
+  "recipe": {
+    "name": "طاجن عكاوي",
+    "description": "طاجن عكاوي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 195,
+    "totalTimeMinutes": 210,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "عكاوي مقطعة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة للسلق",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفرومة",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مرق لحمة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات لحمة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل للغسيل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العكاوي بالمية والخل واشطفها."
+      },
+      {
+        "order": 2,
+        "instruction": "حطها في مية مغلية 5 دقايق وصفيها، وبعدين غطيها بمية جديدة مع اللورا والحبهان والبصلة والملح على نار هادية ساعة لساعة ونص لحد ما تطرى، واحتفظ بالمرق؛ ولو لسه مش طرية كمّل سلق، أو حوالي 45 دقيقة في حلة الضغط ."
+      },
+      {
+        "order": 3,
+        "instruction": "اعمل الصلصة: شوح البصل في السمن لحد ما يدبل ويدهّب، وضيف الثوم ثواني."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم المبشورة والصلصة والبهارات وسيبها على نار هادية لحد ما الصلصة تتسبك."
+      },
+      {
+        "order": 5,
+        "instruction": "رص العكاوي في طاجن فرن مع الفلفل، وصب الصلصة فوقها وضيف كوب لكوبين من مرق السلق حسب كمية الصوص اللي عايزها."
+      },
+      {
+        "order": 6,
+        "instruction": "غطي الطاجن بفويل وادخله فرن ساخن 180 درجة 30-40 دقيقة، وشيل الفويل في آخر 10 دقايق عشان الوش ياخد لون — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      }
+    ],
+    "tips": [
+      "شوّح قطع العكاوي على نار عالية من كل الجهات قبل الصلصة، التحميرة دي بتقفل العصارة جوه وبتدي المرقة لونها الغامق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-042"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.866Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4184835"
+  ],
+  "coreIds": [
+    "oxtail",
+    "onion",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

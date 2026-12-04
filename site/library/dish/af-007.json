@@ -1,0 +1,129 @@
+{
+  "id": "af-007",
+  "name": "مسفوف (كسكس حلو)",
+  "recipe": {
+    "name": "مسفوف (كسكس حلو)",
+    "description": "مسفوف (كسكس حلو)، طبق عالمي",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سميد كسكس رفيع",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "تمر منزوع النوى مقطع",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فواكه مجففة مشكلة (مشمش وتين)",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة أو سمنة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ماء ورد",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "رش على السميد شوية مية وافركه بإيدك تفكك الحبيبات."
+      },
+      {
+        "order": 2,
+        "instruction": "بخره فوق حلة مية مغلية 15 دقيقة."
+      },
+      {
+        "order": 3,
+        "instruction": "طلعه في صينية وضيف شوية من الزبدة السيحة وافركه تاني لحد ما ينعم وبخره مرة تانية 15 دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "انقع الفواكه المجففة والزبيب في مية دافية 10 دقايق وبعدين صفيهم."
+      },
+      {
+        "order": 5,
+        "instruction": "اخلط السميد المتبخر السخن مع التمر والفواكه المجففة والقرفة وماء الورد والسكر."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه دافي أو ساقع وممكن معلقة قشطة على الوش حسب الرغبة."
+      }
+    ],
+    "tips": [
+      "بخّر الكسكس على مرتين وبينهم فكّك حبيباته بإيدك مع السمنة، عشان المسفوف يطلع مفلفل مش متكتل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-007"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.922Z",
+  "sources": [
+    "https://tchahit.com/kitchen/tunisia/masfouf-tunisien"
+  ],
+  "coreIds": [
+    "couscous",
+    "raisins",
+    "butter"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

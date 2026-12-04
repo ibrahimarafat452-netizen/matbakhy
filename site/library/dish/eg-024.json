@@ -1,0 +1,156 @@
+{
+  "id": "eg-024",
+  "name": "ممبار",
+  "recipe": {
+    "name": "ممبار",
+    "description": "ممبار، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 105,
+    "totalTimeMinutes": 120,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "ممبار (أمعاء ضاني) متنضف",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مغسول",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة بقري مفرومة (اختيارية)",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وشبت وكزبرة مفرومين",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون وكزبرة ناشفة وقرفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضف الممبار: اقلبه وادعكه بدقيق وليمون وملح واشطفه لحد ما المية تصفى."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الأرز مع اللحمة والبصل والطماطم والخضرة والثوم والبهارات."
+      },
+      {
+        "order": 3,
+        "instruction": "احش الممبار بالحشو من غير امتلاء زيادة (الأرز بيكبر) واقفل الأطراف."
+      },
+      {
+        "order": 4,
+        "instruction": "اسلقه في مية مغلية متبلة 30 إلى 40 دقيقة على الأقل، واتأكد إن الأرز واللحمة جوه استووا."
+      },
+      {
+        "order": 5,
+        "instruction": "قطعه حلقات واقليه في زيت ساخن لحد ما يتحمر من بره — ولو حطيت لحمة مفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه سخن مع سلطة خضرا وعيش."
+      }
+    ],
+    "tips": [
+      "بل الممبار من جوه بالخل والدقيق واقلبه على الوشين في التنضيف، واحشيه للتلات ترباع بس لأن الأرز بينفش جوه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-024"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.848Z",
+  "sources": [
+    "https://egyptianrecipe.com/mombar-egyptian-sausage/"
+  ],
+  "coreIds": [
+    "mumbar",
+    "rice",
+    "onion",
+    "tomato",
+    "parsley",
+    "dill"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

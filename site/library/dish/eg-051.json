@@ -1,0 +1,146 @@
+{
+  "id": "eg-051",
+  "name": "سمك مقلي",
+  "recipe": {
+    "name": "سمك مقلي",
+    "description": "سمك مقلي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 100,
+    "totalTimeMinutes": 110,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سمك فيليه أبيض (بوري أو بلطي أو قد) متقطع قطع وسط",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "ملح وفلفل أسود وربع كوب عصير ليمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نشا أو دقيق ذرة (اختياري للقرمشة)",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل وكمون وبابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "معلقة صغيرة من كل نوع"
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضف الفيليه واغسله ونشفه كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "اضرب البصل والثوم والكمون والملح والفلفل والليمون في الخلاط لحد ما تبقى خلطة ناعمة."
+      },
+      {
+        "order": 3,
+        "instruction": "تبّل السمك بالخلطة من كل الجهات، وغطيه ودخله التلاجة ساعة لساعتين."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط الدقيق مع النشا (لو بتستخدمه) والملح والفلفل والكمون والبابريكا."
+      },
+      {
+        "order": 5,
+        "instruction": "قلّب قطع السمك في خليط الدقيق لحد ما تتغطى كويس وانفض الزيادة."
+      },
+      {
+        "order": 6,
+        "instruction": "سخن الزيت على نار متوسطة عالية واقلي السمك لحد ما ياخد لون دهبي من الوشين ويستوي تمامًا من جوه (اللحم يتفكك بسهولة بالشوكة وميبقاش شفاف) — حوالي 3-4 دقايق على الوش حسب السماكة ."
+      },
+      {
+        "order": 7,
+        "instruction": "صفي على ورق مطبخ وقدمه مع ليمون وسلطة أو أرز صيادية."
+      }
+    ],
+    "tips": [
+      "نشّف قطع السمك كويس ودقّقها قبل القلي مباشرة مش بدري، الدقيق لما يبتل بيطلع عجينة والقشرة بتفك في الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-051"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.869Z",
+  "sources": [
+    "https://food52.com/recipes/83426-egyptian-fried-fish-fillets"
+  ],
+  "coreIds": [
+    "fish",
+    "flour",
+    "cumin"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

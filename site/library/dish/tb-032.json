@@ -1,0 +1,143 @@
+{
+  "id": "tb-032",
+  "name": "محشي طماطم بالرز",
+  "cuisine": "مصري",
+  "coreIds": [
+    "tomato",
+    "rice"
+  ],
+  "recipe": {
+    "id": "tb-032",
+    "name": "محشي طماطم بالرز",
+    "description": "طماطم محشية رز بالأعشاب تتسوّى على النار.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 35,
+    "cookTimeMinutes": 28,
+    "totalTimeMinutes": 63,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "طماطم",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شبت",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اقطع غطا كل طماطمة وفضّيها بالمعلقة واحتفظ باللب.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الرز المغسول مع البصل والبقدونس والشبت المفروم والملح والكمون ولب الطماطم وملعقتين زيت.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "املا الطماطم ثلثين بالحشو وقفّلها بالغطا.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "رصها في حلة وصب فوقها المية والصلصة وباقي الزيت.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي واطبخ على نار هادية 35 دقيقة لحد ما الرز يستوي.",
+        "durationMinutes": 35
+      }
+    ],
+    "tips": [
+      "املا الطماطم لحد تلتين بس، لأن الأرز بيكبر وهو بيستوي، واقفلها بالغطا اللي قطعته من فوق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

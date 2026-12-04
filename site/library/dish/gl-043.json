@@ -1,0 +1,111 @@
+{
+  "id": "gl-043",
+  "name": "كيكة الزبادي بالسميد",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "yogurt",
+    "semolina",
+    "flour",
+    "eggs"
+  ],
+  "recipe": {
+    "name": "كيكة الزبادي بالسميد",
+    "description": "كيكة إسفنجية بسيطة.",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سميد",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الزبادي والسكر والبيض والزيت.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف السميد والدقيق والبيكنج باودر.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "صب في صينية مدهونة وادخلها فرن 180 درجة 35 دقيقة.",
+        "durationMinutes": 35
+      }
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-043",
+    "tips": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

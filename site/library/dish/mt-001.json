@@ -1,0 +1,134 @@
+{
+  "id": "mt-001",
+  "name": "طاجن بامية باللحمة",
+  "recipe": {
+    "name": "طاجن بامية باللحمة",
+    "description": "طاجن بامية بالصلصة واللحمة الطرية، من أشهر أكلات الغدا في البيت المصري.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 95,
+    "totalTimeMinutes": 115,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مقطعة مكعبات",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بامية",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سلّق اللحمة في مية وبصلة وملح لحد ما تطرى، حوالي ساعة، واحتفظ بالمرق."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والثوم في الزيت في طاسة، ضيف الطماطم المبشورة والكزبرة وقلّب لحد ما تتسبك."
+      },
+      {
+        "order": 3,
+        "instruction": "قلّب البامية في شوية زيت 5 دقايق عشان تقل لزوجتها."
+      },
+      {
+        "order": 4,
+        "instruction": "في طاجن رص اللحمة وفوقها البامية وصب الصلصة وكوبين من مرق اللحمة."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخله فرن متوسط الحرارة على 190 درجة لمدة 30 دقيقة لحد ما البامية تستوي والصلصة تتسبك."
+      }
+    ],
+    "tips": [
+      "اللحمة تتسلق الأول لحد ما تقارب الاستواء، والبامية تتقلب في زيت سخن قبل ما تتحط في الطاجن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-001"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "onion",
+    "tomato",
+    "okra"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

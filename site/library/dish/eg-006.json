@@ -1,0 +1,90 @@
+{
+  "id": "eg-006",
+  "name": "فول بالزبدة",
+  "recipe": {
+    "name": "فول بالزبدة",
+    "description": "فول بالزبدة، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة مخففة بمية وليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون وملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سيح الزبدة على نار هادية لحد ما تسخن كويس من غير ما تحترق."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الفول واهرسه هرص خشن وتبله بالكمون والملح والليمون."
+      },
+      {
+        "order": 3,
+        "instruction": "اسكب الزبدة السايحة على الفول السخن."
+      },
+      {
+        "order": 4,
+        "instruction": "قدمه مع الطحينة على الوش وعيش بلدي."
+      }
+    ],
+    "tips": [
+      "سيّح الزبدة على نار هادية لحد ما تفور، وخفّف الطحينة بمية وليمون قبلها، عشان لما تتقلب على الفول تنساب وتغطيه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-006"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.842Z",
+  "sources": [
+    "https://www.elbalad.news/6872966"
+  ],
+  "coreIds": [
+    "fava",
+    "butter",
+    "tahini"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

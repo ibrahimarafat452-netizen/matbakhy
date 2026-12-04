@@ -1,0 +1,114 @@
+{
+  "id": "tb-004",
+  "name": "كوسة مقلية بالزبادي والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+    "zucchini",
+    "yogurt"
+  ],
+  "recipe": {
+    "id": "tb-004",
+    "name": "كوسة مقلية بالزبادي والثوم",
+    "description": "حلقات كوسة محمرة مع صوص زبادي بالثوم، عشا خفيف.",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 7,
+    "totalTimeMinutes": 17,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كوسة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكوسة حلقات رفيعة وقلّبها في الدقيق والملح.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت وحمّر الكوسة على دفعات، دقيقتين لكل وش، لحد ما تبقى دهبية.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "اهرس الثوم مع الملح واخلطه في الزبادي مع الكمون.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "رص الكوسة في طبق وصب الزبادي فوقها وقدّمها على طول."
+      }
+    ],
+    "tips": [
+      "قلّي شرايح الكوسة في زيت سخن بعد ما تغطّيها بدقيق خفيف، وصب الزبادي بالثوم عليها وقت التقديم بس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

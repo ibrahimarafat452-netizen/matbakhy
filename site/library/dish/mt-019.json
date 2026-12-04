@@ -1,0 +1,117 @@
+{
+  "id": "mt-019",
+  "name": "أرز باللحمة المفرومة والمكسرات",
+  "recipe": {
+    "name": "أرز باللحمة المفرومة والمكسرات",
+    "description": "أرز بلحمة مفرومة ومكسرات.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات وزبيب",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل في السمن وضيف اللحمة وقلّبها 8 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الملح والفلفل والمكسرات."
+      },
+      {
+        "order": 3,
+        "instruction": "اغسل الأرز وضيفه وقلّبه دقيقتين."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف 3 كوب مية سخنة."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي على نار هادية 20 دقيقة — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "حمّر اللحمة المفرومة مع البصل، وحمّص المكسرات في السمنة لوحدها وحطها ع الأرز في الآخر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-019"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "rice",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

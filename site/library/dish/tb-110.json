@@ -1,0 +1,139 @@
+{
+ "id": "tb-110",
+ "name": "رز مكسيكي بالطماطم والبسلة",
+ "cuisine": "لاتيني",
+ "coreIds": [
+  "rice",
+  "tomato",
+  "peas"
+ ],
+ "recipe": {
+  "id": "tb-110",
+  "name": "رز مكسيكي بالطماطم والبسلة",
+  "description": "رز أحمر بالطماطم والبسلة والجزر على الطريقة المكسيكية.",
+  "mealType": "lunch",
+  "dishType": "rice",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 21,
+  "totalTimeMinutes": 31,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "رز",
+    "quantity": 1.5,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بسلة",
+    "quantity": 0.5,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "جزر",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 2,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية",
+    "quantity": 3,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اغسل الرز وصفّيه. اهرس الطماطم مع البصل والثوم في الخلاط.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 2,
+    "instruction": "سخّن الزيت وحمّر الرز 5 دقايق لحد ما يلوّن شوية.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف خليط الطماطم والمية والملح والكمون والجزر المقطع صغير والبسلة وسيبها تغلي.",
+    "durationMinutes": 3
+   },
+   {
+    "order": 4,
+    "instruction": "غطّي وطّي النار 18 دقيقة لحد ما الرز يستوي وينشّف، وبعدين فكّه بالشوكة.",
+    "durationMinutes": 18
+   }
+  ],
+  "tips": [
+   "قلّي الرز في الزيت قبل ما تضيف خليط الطماطم، وغطّيه 18 دقيقة من غير تقليب عشان الحبة تفضل مفلفلة."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03T12:30:00.000Z",
+ "sources": [],
+ "dishType": "rice",
+ "mealTypes": [
+  "lunch"
+ ]
+}

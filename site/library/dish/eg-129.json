@@ -1,0 +1,90 @@
+{
+  "id": "eg-129",
+  "name": "زبادي بالعسل والمكسرات",
+  "recipe": {
+    "name": "زبادي بالعسل والمكسرات",
+    "description": "زبادي بالعسل والمكسرات، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "dessert",
+    "servings": 1,
+    "prepTimeMinutes": 0,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 5,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "زبادي طبيعي أو زبادي يوناني",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل نحل (لحد معلقتين حسب الرغبة)",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات متنوعة (لوز، جوز، كاجو، بندق)",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رشة قرفة (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الزبادي في وعاء وحرّكه شوية لحد ما يبقى قوامه ناعم."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف العسل فوق الزبادي وحرّكه برفق من غير ما القوام الكريمي يتأثر."
+      },
+      {
+        "order": 3,
+        "instruction": "رش المكسرات المفرومة على الوش، وممكن رشة قرفة."
+      },
+      {
+        "order": 4,
+        "instruction": "قدّمه على طول، أو سيبه في التلاجة كام ساعة لو عايزه أتخن وأبرد."
+      }
+    ],
+    "tips": [
+      "حط الزبادي في طبق وصبّ العسل فوقيه في آخر لحظة، والمكسرات تتحمّص في طاسة ناشفة قبل ما تتقدم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-129"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T05:02:51.654Z",
+  "sources": [
+    "https://www.dostor.org/5388600"
+  ],
+  "coreIds": [
+    "yogurt",
+    "mixed_nuts"
+  ],
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "dishType": "dessert",
+  "mealTypes": [
+    "breakfast",
+    "snack"
+  ]
+}

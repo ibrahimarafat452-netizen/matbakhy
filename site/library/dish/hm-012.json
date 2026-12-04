@@ -1,0 +1,79 @@
+{
+  "id": "hm-012",
+  "name": "عيش بالجبنة في الفرن",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "bread",
+    "romi_cheese"
+  ],
+  "recipe": {
+    "name": "عيش بالجبنة في الفرن",
+    "description": "عيش محمّر بالجبنة الذايبة.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 13,
+    "totalTimeMinutes": 18,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 200 درجة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "افتح العيش ودهنه بالزبدة وحط الجبنة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "احطه في الفرن على 190 درجة لمدة 10 دقايق لحد ما الجبنة تدوب.",
+        "durationMinutes": 10
+      }
+    ],
+    "tips": [
+      "لف الجبنة الرومي بين طبقتين عيش وحطها في فرن سخن لحد ما تسيح وتحمر الحواف من فوق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-012"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "hm-007",
+  "name": "سلطة تونة بالليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "tuna",
+    "cucumber",
+    "tomato"
+  ],
+  "recipe": {
+    "name": "سلطة تونة بالليمون",
+    "description": "سلطة سريعة تتاكل مع العيش.",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "تونة معلّبة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الخيار والطماطم مكعبات صغيرة والبصل ناعم.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "صفّي التونة وفتّتها.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط كل حاجة مع الليمون والزيت والملح وقدّمها فورًا.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "التونة تتصفى وتتفتت بالشوكة، والليمون يتحط في الآخر عشان الطماطم والخيار مايعومش في الصوص."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-007"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

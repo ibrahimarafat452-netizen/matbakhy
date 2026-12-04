@@ -1,0 +1,100 @@
+{
+  "id": "eg-085",
+  "name": "مهلبية",
+  "recipe": {
+    "name": "مهلبية",
+    "description": "مهلبية، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لبن",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية باردة لإذابة النشا",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ماء زهر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط اللبن والسكر في حلة على نار هادية مع التقليب المستمر لحد ما يغلي."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف النشا المذاب في المية الباردة مع التقليب السريع عشان ميتكتلش."
+      },
+      {
+        "order": 3,
+        "instruction": "استمر في التقليب في نفس الاتجاه لحد ما يغلي ويبقى قوامه تقيل جدًا."
+      },
+      {
+        "order": 4,
+        "instruction": "ارفع الحلة من النار وضيف ماء الزهر."
+      },
+      {
+        "order": 5,
+        "instruction": "صبها في أطباق التقديم وسيبها تبرد وادخلها التلاجة."
+      }
+    ],
+    "tips": [
+      "دوّب النشا في مية باردة تمامًا قبل ما تضيفه للبن السخن، وقلّب باستمرار لحد ما يتقل، أي توقف هيلزق في القاع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-085"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.854Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d9%85%d9%87%d9%84%d8%a8%d9%8a%d8%a9-%d8%a8%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b3%d9%87%d9%84%d8%a9"
+  ],
+  "coreIds": [
+    "milk",
+    "cornstarch"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

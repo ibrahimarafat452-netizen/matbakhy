@@ -1,0 +1,96 @@
+{
+  "id": "hm-057",
+  "name": "مكرونة بالزبادي والثوم",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "pasta",
+    "yogurt"
+  ],
+  "recipe": {
+    "name": "مكرونة بالزبادي والثوم",
+    "description": "مكرونة بصوص زبادي.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 17,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة 10 دقايق وصفّيها.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الزبادي بالثوم المهروس والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "اسكب الزبادي على المكرونة وحط زيت سخن فوقه.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "اخلط الثوم المدقوق في الزبادي، وانزل المكرونة السخنة فوقه بعد ما تطفي النار عشان مايتقطّعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-057"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "mt-054",
+  "name": "بيض بالعيش المحمّص",
+  "recipe": {
+    "id": "mt-054",
+    "name": "بيض بالعيش المحمّص",
+    "description": "فتة بيض بالعيش.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيضات",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش بلدي",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع العيش مكعبات وحمّصه في زيت سخن 3 دقايق لحد ما ينشف."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم المقطعة وقلّب دقيقتين."
+      },
+      {
+        "order": 3,
+        "instruction": "اكسر البيض فوق العيش والطماطم."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الملح والفلفل وقلّب برفق."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركه دقيقتين لحد ما البيض يستوي وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "العيش البلدي يتحمص في الفرن وتتحط عليه الطماطم، والبيض يتكسر عليهم قبل ما تدخل الصينية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "eggs",
+    "bread",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

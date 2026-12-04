@@ -1,0 +1,125 @@
+{
+  "id": "tb-114",
+  "name": "كاري العدس والسبانخ",
+  "cuisine": "هندي",
+  "coreIds": [
+    "lentils",
+    "spinach"
+  ],
+  "recipe": {
+    "id": "tb-114",
+    "name": "كاري العدس والسبانخ",
+    "description": "كاري عدس بالسبانخ وتوابل دافية.",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سبانخ",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العدس واسلقه في المية 20 دقيقة لحد ما يطرى.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل 4 دقايق وضيف الثوم والكاري والطماطم المقطّعة وسيبهم 6 دقايق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الخليط للعدس والسبانخ المقطّعة والملح وسيبها 5 دقايق.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "طري العدس لوحده الأول وضيف السبانخ آخر 5 دقايق، وهتفضل خضرا وطازجة في الكاري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

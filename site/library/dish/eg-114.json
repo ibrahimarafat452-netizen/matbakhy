@@ -1,0 +1,137 @@
+{
+  "id": "eg-114",
+  "name": "بطاطس بالفراخ في الفرن",
+  "recipe": {
+    "name": "بطاطس بالفراخ في الفرن",
+    "description": "بطاطس بالفراخ في الفرن، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فراخ متقطعة (صدور أو أوراك)",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس متقطعة أنصاف أو أرباع متقاربة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو زبدة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون أو ثوم بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية أو مرق دجاج (اختياري)",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 220 درجة وافرش صينية عميقة بورق زبدة أو قصدير."
+      },
+      {
+        "order": 2,
+        "instruction": "تبل الفراخ والبطاطس بالزيت والثوم والليمون والبابريكا والكمون والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "رص البطاطس من غير تكديس عشان تتحمر مش تستوي بالبخار، وحط الفراخ فوقها."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف ربع كوب مية أو مرق وغطي الصينية بقصدير أول 20 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "اكشف الصينية وسيبها لحد ما الفراخ تستوي تمامًا والبطاطس تتحمر (الفراخ بالعظم بتاخد أطول؛ اللحم بينفصل عن العظم بسهولة — حوالي 35-45 دقيقة إجمالي)."
+      },
+      {
+        "order": 6,
+        "instruction": "سيب الفراخ ترتاح حوالي 5 دقايق قبل التقطيع والتقديم."
+      }
+    ],
+    "tips": [
+      "رص البطاطس تحت الفراخ في الصينية عشان تشرب عصارتها، وغطّي أول نص ساعة وبعدين اكشف لتحمير الوش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-114"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.883Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4389266"
+  ],
+  "coreIds": [
+    "chicken",
+    "potato",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

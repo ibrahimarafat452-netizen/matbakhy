@@ -1,0 +1,153 @@
+{
+  "id": "tb-034",
+  "name": "صينية خضار بالفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+    "potato",
+    "zucchini",
+    "eggplant"
+  ],
+  "recipe": {
+    "id": "tb-034",
+    "name": "صينية خضار بالفرن",
+    "description": "بطاطس وكوسة وجزر وباذنجان في صلصة طماطم بالفرن.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 46,
+    "totalTimeMinutes": 71,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "باذنجان",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 200 درجة. قطّع كل الخضار حلقات أو مكعبات كبيرة.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الصلصة والثوم والملح والكمون والزيت والمية.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "رص الخضار في صينية وصب الخليط فوقها.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي بورق قصدير وادخلها الفرن على 190 درجة لمدة 30 دقيقة.",
+        "durationMinutes": 30
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا وسيبها 20 دقيقة لحد ما الخضار يستوي ويحمّر.",
+        "durationMinutes": 20
+      }
+    ],
+    "tips": [
+      "قطّع الخضار بنفس الحجم تقريباً، وحط البطاطس والجزر الأول لأنهم أبطأ استوا من الكوسة والطماطم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

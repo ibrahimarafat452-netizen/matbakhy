@@ -1,0 +1,183 @@
+{
+  "id": "ar-020",
+  "name": "كبسة لحمة",
+  "recipe": {
+    "name": "كبسة لحمة",
+    "description": "كبسة لحمة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 105,
+    "totalTimeMinutes": 120,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة ضاني أو بتلو بالعضم قطع كبيرة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز بسمتي منقوع نص ساعة",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر حامي (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات كبسة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لومي مخرم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان وعود قرفة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لوز ومكسرات محمصة وزبيب",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتزيين"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سيح السمنة في حلة كبيرة وحمر البصل لحد ما يدهب."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللحمة وقلبها على نار عالية لحد ما يتغير لونها من كل الجهات."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف بهارات الكبسة والحبهان والقرفة واللورا واللومي وقلب دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والصلصة والفلفل، وبعدين مية سخنة تغطي اللحمة بزيادة، والملح."
+      },
+      {
+        "order": 5,
+        "instruction": "غطي الحلة وسيبها على نار هادية ساعة لساعة وربع لحد ما اللحمة تستوي وتتقطع بسهولة بالشوكة."
+      },
+      {
+        "order": 6,
+        "instruction": "طلع اللحمة وقيس المرقة: محتاج حوالي 4 أكواب ونص، كمل بمية لو ناقصة."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف الرز المصفى على المرقة الغالية، وأول ما المية تنشف من على الوش وطي النار خالص وغطي الحلة 25 دقيقة من غير ما تفتح الغطا خالص."
+      },
+      {
+        "order": 8,
+        "instruction": "في الوقت ده حمر اللحمة في الفرن على 200 درجة عشان تاخد لون."
+      },
+      {
+        "order": 9,
+        "instruction": "قدم الرز وفوقه اللحمة والمكسرات والزبيب."
+      }
+    ],
+    "tips": [
+      "اسلق اللحمة بالعظم الأول وخلي شوربتها، واسلك بيها البسمتي بدل المية العادية، ده سر عمق طعم كبسة اللحمة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-020"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.914Z",
+  "sources": [
+    "https://eltaybat.com/meat-kabsa/"
+  ],
+  "coreIds": [
+    "rice",
+    "lamb",
+    "spices",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

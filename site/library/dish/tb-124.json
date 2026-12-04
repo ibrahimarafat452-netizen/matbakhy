@@ -1,0 +1,116 @@
+{
+  "id": "tb-124",
+  "name": "فريكة بالخضار",
+  "cuisine": "شامي",
+  "coreIds": [
+    "freekeh",
+    "carrot",
+    "peas"
+  ],
+  "recipe": {
+    "id": "tb-124",
+    "name": "فريكة بالخضار",
+    "description": "فريك مطبوخ مع جزر وبسلة وبصل.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 33,
+    "totalTimeMinutes": 43,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فريك",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الفريك وسيبه في مية 10 دقايق، وقطّع الجزر والبصل صغير.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة وسوّح البصل والجزر 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفريك والبسلة والملح والمية وسيبها تغلي.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "وطّي النار وغطّي 25 دقيقة لحد ما الفريك يستوي، وفكّه بالشوكة.",
+        "durationMinutes": 25
+      }
+    ],
+    "tips": [
+      "اغسل الفريك كويس وصفّيه قبل التحمير، وهو بيحتاج مية أقل من الرز عشان ما يتهرّاش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

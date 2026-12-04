@@ -1,0 +1,121 @@
+{
+  "id": "tb-035",
+  "name": "عيش بالجبنة البيضاء والبيض في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+    "bread",
+    "white_cheese",
+    "eggs"
+  ],
+  "recipe": {
+    "id": "tb-035",
+    "name": "عيش بالجبنة البيضاء والبيض في الفرن",
+    "description": "لقمات عيش مع جبنة بيضاء وبيض بتتسوّى في طاجن.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 21,
+    "totalTimeMinutes": 31,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 190 درجة وادهن طاجن بالزبدة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع العيش لقمات وفتّت الجبنة.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "اخفق البيض مع اللبن والبقدونس.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "رص العيش والجبنة في الطاجن وصب خليط البيض فوقها.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 5,
+        "instruction": "ادخله الفرن على 190 درجة لمدة 20 دقيقة لحد ما يتماسك ويحمّر.",
+        "durationMinutes": 20
+      }
+    ],
+    "tips": [
+      "بلّ العيش بشوية لبن بسرعة وافرد الجبنة والبيض فوقه، وغطّيه في الفرن لحد ما البيض يتماسك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

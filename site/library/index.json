@@ -1,0 +1,8941 @@
+[
+ {
+  "id": "af-001",
+  "name": "طاجن كفتة بالبيض",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "eggs",
+   "tomato",
+   "onion",
+   "parsley"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "af-002",
+  "name": "مسمن (فطير مغربي)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "semolina",
+   "ghee",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "af-003",
+  "name": "شوربة فريك جزائرية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "freekeh",
+   "beef",
+   "tomato",
+   "chickpeas"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "af-004",
+  "name": "بريك تونسي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "samosa_dough",
+   "eggs",
+   "tuna",
+   "potato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "af-005",
+  "name": "مكرونة تونسية حارة بالدجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "chicken",
+   "tomato_paste",
+   "chili"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "af-006",
+  "name": "لوبيا بيضاء بالزيت",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "white_beans",
+   "tomato",
+   "garlic",
+   "olive_oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-007",
+  "name": "مسفوف (كسكس حلو)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "couscous",
+   "raisins",
+   "butter"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "af-008",
+  "name": "أرز جولوف",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "tomato",
+   "tomato_paste",
+   "onion",
+   "chicken"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-009",
+  "name": "دجاج ياسا",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "mustard"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-010",
+  "name": "مافيه (يخنة الفول السوداني)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "peanuts",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-011",
+  "name": "سويا (أسياخ اللحم النيجيرية)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "beef",
+   "peanuts",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-012",
+  "name": "شوربة الفول السوداني الغانية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "peanuts",
+   "tomato",
+   "onion",
+   "chicken"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "af-013",
+  "name": "ميسير وات (عدس إثيوبي)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "lentils",
+   "onion",
+   "garlic",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-014",
+  "name": "دورو وات (دجاج إثيوبي)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-015",
+  "name": "بيلاو شرق أفريقي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "beef",
+   "onion",
+   "potato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "af-016",
+  "name": "بوبوتي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "eggs",
+   "milk",
+   "bread"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "af-017",
+  "name": "دجاج بيري بيري",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "chili",
+   "garlic",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "af-018",
+  "name": "تشاكالاكا",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pepper",
+   "onion",
+   "tomato",
+   "carrot",
+   "green_beans"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-001",
+  "name": "حمص بالطحينة",
+  "cuisine": "عالمي",
+  "servedAsIs": true,
+  "coreIds": [
+   "chickpeas",
+   "tahini",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "ar-002",
+  "name": "متبل باذنجان",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "eggplant",
+   "tahini",
+   "yogurt",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "ar-003",
+  "name": "بابا غنوج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "eggplant",
+   "tahini",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "ar-004",
+  "name": "فتوش",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "lettuce",
+   "tomato",
+   "cucumber",
+   "bread",
+   "sumac"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-005",
+  "name": "تبولة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "parsley",
+   "bulgur",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-006",
+  "name": "كبة مقلية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "bulgur",
+   "minced_beef",
+   "onion",
+   "pine_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-007",
+  "name": "كبة لبنية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "bulgur",
+   "minced_beef",
+   "yogurt"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-008",
+  "name": "منسف أردني",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "beef",
+   "rice",
+   "jameed",
+   "almonds"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-009",
+  "name": "مقلوبة بالدجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "chicken",
+   "eggplant",
+   "onion",
+   "potato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-010",
+  "name": "مسخن فلسطيني",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "sumac",
+   "bread"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-011",
+  "name": "كوسا باللبن",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "zucchini",
+   "yogurt",
+   "minced_beef"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-012",
+  "name": "يبرق نباتي (ورق عنب بالزيت)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "grape_leaves",
+   "rice",
+   "parsley",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-013",
+  "name": "مجدرة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "lentils",
+   "rice",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-014",
+  "name": "مكدوس باذنجان",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "eggplant",
+   "walnuts",
+   "pepper",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "ar-015",
+  "name": "فول شامي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "fava",
+   "tahini",
+   "yogurt"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-016",
+  "name": "فلافل شامية بالحمص",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chickpeas",
+   "onion",
+   "fresh_coriander",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-017",
+  "name": "مناقيش زعتر",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "thyme",
+   "olive_oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "ar-018",
+  "name": "صفيحة لحمة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "minced_beef",
+   "tomato_paste",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "ar-019",
+  "name": "كبسة دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "chicken",
+   "spices",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-020",
+  "name": "كبسة لحمة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "lamb",
+   "spices",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-021",
+  "name": "مندي دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "spices",
+   "custom:dried_lime"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-022",
+  "name": "برياني دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "spices",
+   "yogurt"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-023",
+  "name": "ماجبوس لحمة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "lamb",
+   "rice",
+   "custom:dried_lime",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-024",
+  "name": "جريش",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "wheat",
+   "chicken",
+   "milk",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-025",
+  "name": "هريس",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "wheat",
+   "beef",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-026",
+  "name": "مرقوق",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "beef",
+   "flour",
+   "tomato",
+   "zucchini",
+   "potato",
+   "eggplant"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-027",
+  "name": "ثريد",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "lamb",
+   "bread",
+   "tomato",
+   "zucchini",
+   "carrot",
+   "potato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-028",
+  "name": "طاجن لحم بالبرقوق",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "beef",
+   "prunes",
+   "chickpeas",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-029",
+  "name": "طاجن دجاج بالزيتون والليمون المخلل",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "olives",
+   "preserved_lemon",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-030",
+  "name": "كسكس بالخضار",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "couscous",
+   "zucchini",
+   "carrot",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-031",
+  "name": "بسطيلة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "phyllo",
+   "almonds",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-032",
+  "name": "حريرة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "lentils",
+   "chickpeas",
+   "tomato",
+   "pasta"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-033",
+  "name": "زعلوك",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "eggplant",
+   "tomato",
+   "garlic",
+   "olive_oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "ar-034",
+  "name": "مرقاز بالبيض",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "sujuk",
+   "eggs",
+   "tomato",
+   "chili"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-035",
+  "name": "فول مغربي بالكمون",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "fava",
+   "cumin",
+   "garlic",
+   "olive_oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "ar-036",
+  "name": "بغرير",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "semolina",
+   "flour",
+   "yeast",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "ar-037",
+  "name": "حرشة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "semolina",
+   "butter",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "ar-038",
+  "name": "شباكية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "sesame",
+   "honey",
+   "saffron"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack",
+   "breakfast"
+  ]
+ },
+ {
+  "id": "ar-039",
+  "name": "كعك تمر",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "dates",
+   "ghee",
+   "spices"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "ar-040",
+  "name": "معصوب",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "banana",
+   "bread",
+   "cream",
+   "honey"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-001",
+  "name": "كشري",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "rice",
+   "pasta"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-002",
+  "name": "طعمية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "parsley",
+   "fresh_coriander",
+   "onion",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-003",
+  "name": "فول مدمس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "garlic",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-004",
+  "name": "فول إسكندراني",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "pepper",
+   "onion",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-005",
+  "name": "فول بالزيت الحار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "oil",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-006",
+  "name": "فول بالزبدة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "butter",
+   "tahini"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-007",
+  "name": "فول بالطماطم والكزبرة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "tomato",
+   "onion",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-008",
+  "name": "فول بالحمص",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "chickpeas",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-009",
+  "name": "فول نابت",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-010",
+  "name": "بصارة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "parsley",
+   "fresh_coriander",
+   "dill",
+   "onion",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-011",
+  "name": "ملوخية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "molokhia",
+   "chicken",
+   "garlic",
+   "dried_coriander",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-012",
+  "name": "ملوخية بالأرانب",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rabbit",
+   "molokhia",
+   "garlic",
+   "dried_coriander",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-013",
+  "name": "محشي كرنب",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cabbage",
+   "rice",
+   "parsley",
+   "fresh_coriander",
+   "dill",
+   "tomato_paste"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-014",
+  "name": "محشي كوسا",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "rice",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-015",
+  "name": "محشي ورق عنب",
+  "cuisine": "مصري",
+  "coreIds": [
+   "grape_leaves",
+   "rice",
+   "tomato_paste",
+   "parsley",
+   "fresh_coriander"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-016",
+  "name": "محشي باذنجان",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "rice",
+   "tomato",
+   "parsley",
+   "dill"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-017",
+  "name": "محشي فلفل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pepper",
+   "rice",
+   "tomato",
+   "parsley",
+   "dill"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-018",
+  "name": "مسقعة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "tomato",
+   "pepper",
+   "onion",
+   "garlic",
+   "potato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-019",
+  "name": "بامية باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "okra",
+   "beef",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-020",
+  "name": "بامية بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "okra",
+   "tomato_paste",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-021",
+  "name": "فتة بالخل والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "bread",
+   "beef",
+   "vinegar",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-022",
+  "name": "كوارع",
+  "cuisine": "مصري",
+  "coreIds": [
+   "trotters",
+   "onion",
+   "garlic",
+   "bay_leaf"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-023",
+  "name": "شوربة كوارع",
+  "cuisine": "مصري",
+  "coreIds": [
+   "trotters"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-024",
+  "name": "ممبار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "mumbar",
+   "rice",
+   "onion",
+   "tomato",
+   "parsley",
+   "dill"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-025",
+  "name": "رقاق باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "roqaq",
+   "beef",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-026",
+  "name": "رقاق بالقشطة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "roqaq",
+   "milk",
+   "cream",
+   "ghee"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-027",
+  "name": "حواوشي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "bread"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-028",
+  "name": "كبدة إسكندراني",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "cumin",
+   "chili",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-029",
+  "name": "كبدة فراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "garlic",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-030",
+  "name": "سجق بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "sujuk",
+   "tomato",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-031",
+  "name": "كفتة بالطاسة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "onion",
+   "parsley",
+   "spices"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-032",
+  "name": "كفتة رز",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "minced_beef",
+   "dill",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-033",
+  "name": "كفتة بطاطس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "potato",
+   "eggs",
+   "breadcrumbs",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-034",
+  "name": "كفتة جمبري دمياطية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "shrimp",
+   "rice",
+   "fresh_coriander"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-035",
+  "name": "شاورما فراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "yogurt",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-036",
+  "name": "شاورما لحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "yogurt",
+   "garlic",
+   "spices"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-037",
+  "name": "فراخ مشوية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "garlic",
+   "spices"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-038",
+  "name": "فراخ بانية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "breadcrumbs",
+   "eggs",
+   "flour"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-039",
+  "name": "فراخ محشية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "raisins",
+   "spices"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-040",
+  "name": "بط محشي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "duck",
+   "rice",
+   "onion",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-041",
+  "name": "حمام محشي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pigeon",
+   "freekeh",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-042",
+  "name": "طاجن عكاوي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "oxtail",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-043",
+  "name": "طاجن لحمة بالبصل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-044",
+  "name": "طاجن كبدة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-045",
+  "name": "مكرونة بشاميل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "minced_beef",
+   "milk",
+   "flour"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-046",
+  "name": "مكرونة بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "tomato",
+   "garlic",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-047",
+  "name": "مكرونة فرن بالفراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "chicken",
+   "milk",
+   "flour"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-048",
+  "name": "روز معمر",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "milk",
+   "cream"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-049",
+  "name": "قلقاس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "taro",
+   "chard",
+   "fresh_coriander"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-050",
+  "name": "جلاش باللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "phyllo",
+   "minced_beef",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-051",
+  "name": "سمك مقلي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "flour",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-052",
+  "name": "سمك صنية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "tomato",
+   "onion",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-053",
+  "name": "صيادية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "rice",
+   "onion",
+   "spices"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-054",
+  "name": "سمك سنجاري",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "tomato",
+   "onion",
+   "dill"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-055",
+  "name": "جمبري بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "shrimp",
+   "tomato",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-056",
+  "name": "رنجة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "renga",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-057",
+  "name": "شكشوكة مصرية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "tomato",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-058",
+  "name": "بيض بالبسطرمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "basturma"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-059",
+  "name": "بيض بالسجق",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "sujuk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-060",
+  "name": "عجة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "parsley",
+   "flour"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-061",
+  "name": "فول بالبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "eggs",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-062",
+  "name": "طاجن فول بالبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "eggs",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-063",
+  "name": "أومليت بالخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "tomato",
+   "onion",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-064",
+  "name": "كشري أصفر إسكندراني",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "lentils",
+   "eggs",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-065",
+  "name": "كشري دمياطي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "potato",
+   "eggs",
+   "onion",
+   "lentils",
+   "eggplant"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-066",
+  "name": "كشري بالجمبري",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "lentils",
+   "shrimp",
+   "pasta",
+   "pasta"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-067",
+  "name": "شوربة عدس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "onion",
+   "carrot",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-068",
+  "name": "شوربة مج",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "onion",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-069",
+  "name": "شوربة لسان عصفور",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "carrot"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-070",
+  "name": "شوربة فراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "pasta",
+   "carrot"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-071",
+  "name": "شوربة خضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "potato",
+   "carrot",
+   "zucchini",
+   "green_beans"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-072",
+  "name": "كشك مصري",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "milk",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-073",
+  "name": "عصيدة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "ghee",
+   "molasses"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-074",
+  "name": "بليلة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "wheat",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-075",
+  "name": "عاشوراء",
+  "cuisine": "مصري",
+  "coreIds": [
+   "wheat",
+   "milk",
+   "mixed_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-076",
+  "name": "أم علي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "phyllo",
+   "milk",
+   "mixed_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-077",
+  "name": "أم علي بالرقاق",
+  "cuisine": "مصري",
+  "coreIds": [
+   "roqaq",
+   "milk",
+   "mixed_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-078",
+  "name": "كنافة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "kunafa",
+   "ghee",
+   "mixed_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-079",
+  "name": "كنافة بالقشطة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "kunafa",
+   "cream",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-080",
+  "name": "بسبوسة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "semolina",
+   "yogurt"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-081",
+  "name": "بلح الشام",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "eggs",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-082",
+  "name": "زلابية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "custom:custard",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-083",
+  "name": "قطايف",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "semolina",
+   "mixed_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-084",
+  "name": "رز بلبن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-085",
+  "name": "مهلبية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "milk",
+   "cornstarch"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-086",
+  "name": "مهلبية قمر الدين",
+  "cuisine": "مصري",
+  "coreIds": [
+   "qamar_el_din",
+   "cornstarch"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-087",
+  "name": "لقمة القاضي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "cornstarch",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-088",
+  "name": "جلاش بالمكسرات",
+  "cuisine": "مصري",
+  "coreIds": [
+   "phyllo",
+   "mixed_nuts",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-089",
+  "name": "بقلاوة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "phyllo",
+   "mixed_nuts",
+   "butter"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-090",
+  "name": "سوابع زينب",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "semolina",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-091",
+  "name": "فطير مشلتت",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "ghee",
+   "water"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-092",
+  "name": "عيش شمسي",
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "coreIds": [
+   "flour",
+   "yeast",
+   "bran"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-093",
+  "name": "عيش بلدي",
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "coreIds": [
+   "flour",
+   "yeast",
+   "water"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-094",
+  "name": "بطاطس محمرة بالكمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "potato",
+   "butter",
+   "cumin"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-095",
+  "name": "باذنجان مقلي بالثوم والخل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "garlic",
+   "vinegar"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-096",
+  "name": "فلافل محشية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chickpeas",
+   "onion",
+   "fresh_coriander"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-097",
+  "name": "سمبوسة بالجبنة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "samosa_dough",
+   "white_cheese",
+   "mozzarella"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-098",
+  "name": "سمبوسة باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "samosa_dough",
+   "minced_beef",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-099",
+  "name": "جبنة قديمة بالطماطم",
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "coreIds": [
+   "tomato",
+   "tahini",
+   "romi_cheese"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-100",
+  "name": "أرز بالخلطة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "liver",
+   "mixed_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-101",
+  "name": "أرز بالكبد والقوانص",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "liver",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-102",
+  "name": "أرز بالشعرية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "pasta",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-103",
+  "name": "شعرية باللبن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-104",
+  "name": "مجدرة مصرية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "lentils",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-105",
+  "name": "فاصوليا بيضاء باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "white_beans",
+   "lamb",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-106",
+  "name": "لوبيا باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cowpeas",
+   "minced_beef",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-107",
+  "name": "فاصوليا خضراء بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "green_beans",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-108",
+  "name": "سبانخ باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "spinach",
+   "beef",
+   "rice"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-109",
+  "name": "سبانخ بالأرز",
+  "cuisine": "مصري",
+  "coreIds": [
+   "spinach",
+   "rice",
+   "green_onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-110",
+  "name": "قلقاس بالسلق",
+  "cuisine": "مصري",
+  "coreIds": [
+   "taro",
+   "chard",
+   "garlic",
+   "fresh_coriander"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-111",
+  "name": "ويكة نوبية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "okra",
+   "broth",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-112",
+  "name": "جاكود نوبي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "molokhia",
+   "onion",
+   "broth"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-113",
+  "name": "لسان عصفور بالفراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "chicken",
+   "broth"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-114",
+  "name": "بطاطس بالفراخ في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-115",
+  "name": "كوسة بالبشاميل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "minced_beef",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-116",
+  "name": "عدس بالأرز والشعرية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "rice",
+   "pasta"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-117",
+  "name": "طاجن بامية بالكوارع",
+  "cuisine": "مصري",
+  "coreIds": [
+   "trotters",
+   "okra",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-118",
+  "name": "فطير بالجبنة والعسل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "ghee",
+   "honey",
+   "white_cheese"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-119",
+  "name": "كعك العيد",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "ghee",
+   "yeast",
+   "sesame"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-120",
+  "name": "غريبة ناعمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "ghee"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-121",
+  "name": "بسكوتة النشادر",
+  "cuisine": "مصري",
+  "coreIds": [
+   "flour",
+   "ghee",
+   "bakers_ammonia"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-122",
+  "name": "طاجن بطاطس باللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "potato",
+   "onion",
+   "tomato",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-124",
+  "name": "مكرونة بالتونة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "tuna",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-125",
+  "name": "كفتة بالصلصة في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "onion",
+   "tomato",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-126",
+  "name": "شيش طاووق",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-127",
+  "name": "سلطة زبادي بالخيار",
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "coreIds": [
+   "yogurt",
+   "cucumber"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-128",
+  "name": "سجق إسكندراني بالبصل والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "sujuk",
+   "onion",
+   "tomato",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-129",
+  "name": "زبادي بالعسل والمكسرات",
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "coreIds": [
+   "yogurt",
+   "mixed_nuts"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-130",
+  "name": "توست بالجبنة في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "bread",
+   "cheddar_cheese",
+   "romi_cheese",
+   "mozzarella"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-001",
+  "name": "تبولة بالبرغل",
+  "cuisine": "lebanese",
+  "coreIds": [
+   "bulgur",
+   "tomato",
+   "green_onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-002",
+  "name": "فتوش بالعيش المحمّص",
+  "cuisine": "lebanese",
+  "coreIds": [
+   "lettuce",
+   "cucumber",
+   "tomato",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "gl-004",
+  "name": "شكشوكة بالطماطم والفلفل",
+  "cuisine": "levantine",
+  "coreIds": [
+   "eggs",
+   "tomato",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-005",
+  "name": "فلافل بالحمص",
+  "cuisine": "levantine",
+  "coreIds": [
+   "chickpeas",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-006",
+  "name": "مجدرة بالعدس والبصل المحمّر",
+  "cuisine": "levantine",
+  "coreIds": [
+   "lentils",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-007",
+  "name": "شوربة خضار بالجزر والبطاطس",
+  "cuisine": "levantine",
+  "coreIds": [
+   "carrot",
+   "potato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-008",
+  "name": "بيسارة بالفول الناشف",
+  "cuisine": "moroccan",
+  "coreIds": [
+   "fava"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-013",
+  "name": "كيساديا بالجبنة",
+  "cuisine": "mexican",
+  "coreIds": [
+   "fino",
+   "mozzarella"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-014",
+  "name": "فاصوليا حمرا بالأرز",
+  "cuisine": "mexican",
+  "coreIds": [
+   "red_beans",
+   "rice",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-015",
+  "name": "جواكامولي بالطماطم",
+  "cuisine": "mexican",
+  "coreIds": [
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "gl-016",
+  "name": "دال عدس بالكاري",
+  "cuisine": "indian",
+  "coreIds": [
+   "lentils",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-017",
+  "name": "أرز بالخضار على الطريقة الآسيوية",
+  "cuisine": "indian",
+  "coreIds": [
+   "rice",
+   "eggs",
+   "carrot",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-018",
+  "name": "شكشوكة الفاصوليا البيضا",
+  "cuisine": "indian",
+  "coreIds": [
+   "white_beans",
+   "tomato",
+   "onion",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-020",
+  "name": "شوفان باللبن والعسل",
+  "cuisine": "western",
+  "coreIds": [
+   "oats",
+   "milk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "generic",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "gl-022",
+  "name": "بطاطس بالفرن بالزعتر",
+  "cuisine": "western",
+  "coreIds": [
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-023",
+  "name": "كوب كيك بالموز والشوفان",
+  "cuisine": "western",
+  "coreIds": [
+   "banana",
+   "oats",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "gl-024",
+  "name": "مكرونة بصلصة التونة والفلفل",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "pasta",
+   "tuna",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-025",
+  "name": "فطار بسطرمة وجبنة رومي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "basturma",
+   "romi_cheese",
+   "eggs",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "gl-026",
+  "name": "ساندوتش بيض وجبنة بيضاء",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "bread",
+   "eggs",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-027",
+  "name": "ساندوتش جبنة رومي ومخلل",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "bread",
+   "romi_cheese",
+   "pickles"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-028",
+  "name": "ساندوتش لبنة بالخيار",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "bread",
+   "labneh",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-029",
+  "name": "ساندوتش تونة بالخيار المخلل",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "bread",
+   "tuna",
+   "pickles"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-030",
+  "name": "بيض بالطماطم والجبنة الرومي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggs",
+   "tomato",
+   "romi_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-031",
+  "name": "بيض بالبطاطس المحمّرة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggs",
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-032",
+  "name": "بيض بالسبانخ",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggs",
+   "spinach"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-033",
+  "name": "أرز بالكبدة والبصل",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "rice",
+   "liver",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-034",
+  "name": "أرز بالجزر والزبيب",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "rice",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-035",
+  "name": "مكرونة بالجبنة البيضاء والنعناع",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "pasta",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-036",
+  "name": "مكرونة بالسبانخ والثوم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "pasta",
+   "spinach"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-037",
+  "name": "مكرونة بالكوسة والطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "pasta",
+   "zucchini",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-038",
+  "name": "سلطة فاصوليا بيضا بالخيار",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "white_beans",
+   "cucumber",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-039",
+  "name": "سلطة جزر بالليمون والكمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-040",
+  "name": "سلطة كرنب بالزبادي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "cabbage",
+   "carrot",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "gl-043",
+  "name": "كيكة الزبادي بالسميد",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "yogurt",
+   "semolina",
+   "flour",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "gl-044",
+  "name": "كريب باللبن والعسل",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "flour",
+   "milk",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "gl-045",
+  "name": "بطاطس بالجبنة الموتزاريلا",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "potato",
+   "mozzarella"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "gl-046",
+  "name": "بسلة بالبيض والطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "peas",
+   "eggs",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-002",
+  "name": "كبدة بالطحينة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "liver",
+   "tahini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-003",
+  "name": "سجق بالبيض",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "sujuk",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-004",
+  "name": "سجق بالبطاطس",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "sujuk",
+   "potato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-007",
+  "name": "سلطة تونة بالليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "tuna",
+   "cucumber",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-008",
+  "name": "عيش بالبيض",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "bread",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-009",
+  "name": "عيش مقلي بالبيض والجبنة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "bread",
+   "eggs",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-010",
+  "name": "جبنة قريش بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "areesh_cheese",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-011",
+  "name": "جبنة بيضاء بالطماطم والزيت الحار",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "white_cheese",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-012",
+  "name": "عيش بالجبنة في الفرن",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "bread",
+   "romi_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "hm-013",
+  "name": "جزر بالعيش المحمّص",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "carrot",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "hm-014",
+  "name": "كفتة مفرومة بالكوسة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "minced_beef",
+   "zucchini",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-015",
+  "name": "لحمة مفرومة بالأرز",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "minced_beef",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-017",
+  "name": "سمك مقلي بالطحينة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "fish"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-018",
+  "name": "سمك مشوي في الفرن بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "fish",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-019",
+  "name": "مكرونة بالبشاميل البيتي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "pasta",
+   "minced_beef",
+   "milk",
+   "flour",
+   "butter"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-022",
+  "name": "كوسة بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "zucchini",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-024",
+  "name": "بامية بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "okra",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-025",
+  "name": "فاصوليا بيضا بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "white_beans",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-026",
+  "name": "عدس بالأرز والبصل",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "lentils",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-027",
+  "name": "حمص بالكمون والليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "chickpeas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-029",
+  "name": "أرز باللبن",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "rice",
+   "milk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-032",
+  "name": "سلطة طماطم وخيار بالزبادي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "tomato",
+   "cucumber",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-033",
+  "name": "سلطة خضرا بالليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "lettuce",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-034",
+  "name": "طحينة بالليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "tahini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-037",
+  "name": "طاجن بيض بالطماطم والجبنة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggs",
+   "tomato",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-039",
+  "name": "طماطم بالبيض",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggs",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-041",
+  "name": "كرنب بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "cabbage",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-042",
+  "name": "ملوخية بالثوم والكزبرة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "molokhia"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-043",
+  "name": "بسلة بالجزر",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "peas",
+   "carrot",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-044",
+  "name": "فاصوليا خضرا بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "green_beans",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-045",
+  "name": "قلقاس بالسلق والكزبرة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "taro",
+   "chard"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-046",
+  "name": "بطاطا حلوة بالفرن",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "sweet_potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-047",
+  "name": "بطاطس مسلوقة بالكمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-048",
+  "name": "طعمية بالفول الأخضر والبقدونس",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "fava",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-049",
+  "name": "فول بالطحينة والليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "fava",
+   "tahini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-050",
+  "name": "فول بالسجق",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "fava",
+   "sujuk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-051",
+  "name": "فتة فول بالزبادي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "fava",
+   "bread",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-052",
+  "name": "جبنة قريش بالعسل",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "areesh_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-053",
+  "name": "لبنة بالخيار والنعناع",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "labneh",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-054",
+  "name": "بيض مسلوق بالدقة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-055",
+  "name": "أومليت بالجبنة الرومي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggs",
+   "romi_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-057",
+  "name": "مكرونة بالزبادي والثوم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "pasta",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-058",
+  "name": "رز بالبسلة",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "rice",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "hm-059",
+  "name": "كوسة مقلية بالزبادي",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "zucchini",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-060",
+  "name": "باذنجان مقلي بالخل والثوم",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "eggplant"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hm-061",
+  "name": "كحك مقلي بالسكر",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "flour",
+   "milk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ]
+ },
+ {
+  "id": "hm-062",
+  "name": "عصيدة دقيق باللبن",
+  "cuisine": "egyptian",
+  "coreIds": [
+   "flour",
+   "milk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "lt-001",
+  "name": "أرز كون بويو (أرز أصفر بالفراخ)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "pepper",
+   "tomato",
+   "broth"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "lt-002",
+  "name": "لومو سالتادو (لحمة مقلوبة بالبطاطس)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "beef",
+   "potato",
+   "onion",
+   "tomato",
+   "rice"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "lt-003",
+  "name": "فيجوادا (فاصوليا سودا باللحمة)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "black_beans",
+   "beef",
+   "onion",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "lt-004",
+  "name": "إمباناداس اللحم الأرجنتينية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "minced_beef",
+   "onion",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "lt-005",
+  "name": "سيفيتشي (سمك متبل بالليمون)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "fish",
+   "onion",
+   "fresh_coriander"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "lt-006",
+  "name": "بيكاديو كوبي (لحمة مفرومة بالبطاطس)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "potato",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "lt-007",
+  "name": "موروز إي كريستيانوس (أرز بالفاصوليا السودا)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "black_beans",
+   "rice",
+   "onion",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "lt-008",
+  "name": "أرز مكسيكي بالطماطم",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "tomato",
+   "onion",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "lt-009",
+  "name": "شوربة التورتيلا المكسيكية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "tomato",
+   "broth",
+   "custom:corn",
+   "green_beans"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "lt-010",
+  "name": "أرز بالجمبري",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "shrimp",
+   "rice",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "lt-011",
+  "name": "فلان (كريم كراميل)",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "milk",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "lt-012",
+  "name": "تشوروس بالشوكولاتة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "snack"
+  ]
+ },
+ {
+  "id": "mt-001",
+  "name": "طاجن بامية باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "onion",
+   "tomato",
+   "okra"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-002",
+  "name": "طاجن لحمة بالبطاطس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "potato",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-003",
+  "name": "كفتة بالطماطم في الصينية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "onion",
+   "tomato",
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-004",
+  "name": "صينية فراخ بالبطاطس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-005",
+  "name": "فراخ بالأرز المعمر",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-006",
+  "name": "شوربة فراخ بالشعرية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "pasta",
+   "carrot",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-007",
+  "name": "فراخ مشوية بالفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-008",
+  "name": "فراخ بالبصل والصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-009",
+  "name": "فراخ بالبامية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "okra",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-010",
+  "name": "فراخ مسحبة بالبصل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-011",
+  "name": "محشي كوسة باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "minced_beef",
+   "rice",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-012",
+  "name": "باذنجان صغير محشي بصلصة الطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "minced_beef",
+   "rice",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-013",
+  "name": "محشي فلفل ألوان",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pepper",
+   "minced_beef",
+   "rice",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-014",
+  "name": "كفتة داوود باشا",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-015",
+  "name": "كباب حلة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-016",
+  "name": "حواوشي لحمة بالفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "onion",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-017",
+  "name": "شوربة لحمة بالخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "potato",
+   "carrot",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-018",
+  "name": "فتة لحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "bread",
+   "rice"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-019",
+  "name": "أرز باللحمة المفرومة والمكسرات",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-020",
+  "name": "صينية سمك بالطحينة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-021",
+  "name": "سمك مشوي بالطماطم والبصل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-022",
+  "name": "صيادية سمك",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-026",
+  "name": "سمك مشوي بالكمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-027",
+  "name": "شوربة سمك",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-028",
+  "name": "فراخ بالمكرونة في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "pasta",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-029",
+  "name": "مكرونة بشاميل باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "pasta",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-030",
+  "name": "ملوخية بالفراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "molokhia",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-031",
+  "name": "ملوخية باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "molokhia"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-032",
+  "name": "سبانخ بالثوم مع اللحمة المسلوقة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "spinach",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-033",
+  "name": "فاصوليا خضرا باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "green_beans",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-034",
+  "name": "بسلة بالجزر واللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "peas",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-035",
+  "name": "باذنجان بالصلصة واللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "eggplant",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-036",
+  "name": "مسقعة باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "eggplant",
+   "tomato",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-037",
+  "name": "كوسة باللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "minced_beef",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-038",
+  "name": "فراخ بالبسلة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "peas",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-039",
+  "name": "مفروم بالبطاطس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "potato",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-040",
+  "name": "محشي كرنب باللحمة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cabbage",
+   "minced_beef",
+   "rice",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-041",
+  "name": "كبدة بالبصل والفلفل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "onion",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-042",
+  "name": "كبدة بالطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-043",
+  "name": "طاجن تونة بالمكرونة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "tuna",
+   "pasta",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-044",
+  "name": "سلطة تونة بالبصل والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "tuna",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-045",
+  "name": "بيض مقلي مع السجق والبصل في الطاسة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "sujuk",
+   "eggs",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-046",
+  "name": "سجق بالطماطم والفلفل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "sujuk",
+   "tomato",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-047",
+  "name": "قرنبيط بالسجق",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cauliflower",
+   "sujuk",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-048",
+  "name": "كفتة مفرومة بالصينية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "onion",
+   "tomato",
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-049",
+  "name": "كوسة بالحاوي المفروم في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "minced_beef",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-050",
+  "name": "لحمة مفرومة بالبصل والفلفل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-051",
+  "name": "زبادي بالخيار والثوم مع فراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "yogurt",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-052",
+  "name": "أوراك فراخ متبلة بالزبادي والثوم بالفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "yogurt",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "mt-053",
+  "name": "فراخ بالبطاطس والجبنة البيضاء",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-054",
+  "name": "بيض بالعيش المحمّص",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "bread",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-055",
+  "name": "بيض مقلي بالبسطرمة والطماطم على الطريقة البيتي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "basturma",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-056",
+  "name": "عيش بالجبنة القريش والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "areesh_cheese",
+   "bread",
+   "tomato",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "mt-057",
+  "name": "عيش بالجبنة البيضاء المقلية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "white_cheese",
+   "bread",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "mt-058",
+  "name": "عيش بالجزر والبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+   "carrot",
+   "eggs",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-059",
+  "name": "باذنجان بالسبانخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "spinach",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-060",
+  "name": "سمك بالصلصة في الصينية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "tomato",
+   "onion",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-061",
+  "name": "مكرونة بالصلصة واللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "pasta",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-062",
+  "name": "شكشوكة بيض بالسجق والفلفل الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "sujuk",
+   "tomato",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-063",
+  "name": "طاجن لحمة مفرومة بالباذنجان",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "eggplant",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-064",
+  "name": "شوربة فراخ بالبطاطس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-065",
+  "name": "كبدة بالصلصة والبطاطس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "potato",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-066",
+  "name": "كبسة الفراخ بالبهارات والطماطم",
+  "cuisine": "سعودي",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-067",
+  "name": "مقلوبة لحمة بالباذنجان",
+  "cuisine": "فلسطيني",
+  "coreIds": [
+   "beef",
+   "eggplant",
+   "rice",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-068",
+  "name": "مسخن دجاج بالبصل",
+  "cuisine": "فلسطيني",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-069",
+  "name": "شاورما فراخ في الصاج",
+  "cuisine": "شامي",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "tomato",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-070",
+  "name": "كفتة بالطحينة والبطاطس",
+  "cuisine": "شامي",
+  "coreIds": [
+   "minced_beef",
+   "potato",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "mt-071",
+  "name": "فراخ مشوية على أسياخ بالزبادي والبابريكا",
+  "cuisine": "شامي",
+  "coreIds": [
+   "chicken",
+   "yogurt",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-072",
+  "name": "طاجين لحم بالبصل والبرقوق",
+  "cuisine": "مغربي",
+  "coreIds": [
+   "beef",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-073",
+  "name": "كسكسي بالفراخ والخضار",
+  "cuisine": "مغربي",
+  "coreIds": [
+   "chicken",
+   "carrot",
+   "onion",
+   "zucchini",
+   "couscous"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-074",
+  "name": "حريرة بالعدس واللحمة",
+  "cuisine": "مغربي",
+  "coreIds": [
+   "beef",
+   "lentils",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-075",
+  "name": "فراخ بالبصل والليمون والخردل على الطريقة السنغالية",
+  "cuisine": "سنغالي",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "rice"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-076",
+  "name": "جولوف رايس بالفراخ",
+  "cuisine": "غرب أفريقي",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "tomato",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-077",
+  "name": "دورو وات بالفراخ والبيض",
+  "cuisine": "إثيوبي",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-078",
+  "name": "تاكو لحمة مفرومة",
+  "cuisine": "مكسيكي",
+  "coreIds": [
+   "minced_beef",
+   "tomato",
+   "onion",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-079",
+  "name": "لحمة مفرومة حارة بالطماطم والفلفل على الطريقة المكسيكية",
+  "cuisine": "مكسيكي",
+  "coreIds": [
+   "minced_beef",
+   "tomato",
+   "onion",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-080",
+  "name": "أرز مكسيكي بالفراخ",
+  "cuisine": "مكسيكي",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "tomato",
+   "carrot",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-082",
+  "name": "فراخ ستير فراي",
+  "cuisine": "صيني",
+  "coreIds": [
+   "chicken",
+   "pepper",
+   "carrot",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-083",
+  "name": "أرز مقلي بالفراخ والبيض",
+  "cuisine": "صيني",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "eggs",
+   "carrot",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-084",
+  "name": "فراخ بالكاري والبطاطس",
+  "cuisine": "هندي",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-085",
+  "name": "سمك بالزبدة والليمون",
+  "cuisine": "فرنسي",
+  "coreIds": [
+   "fish",
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-086",
+  "name": "سمك بالفرن على الطريقة اليونانية",
+  "cuisine": "يوناني",
+  "coreIds": [
+   "fish",
+   "potato",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-088",
+  "name": "مكرونة بولونيز",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "minced_beef",
+   "pasta",
+   "tomato",
+   "onion",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-089",
+  "name": "لازانيا لحمة",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "minced_beef",
+   "pasta",
+   "tomato",
+   "mozzarella",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-090",
+  "name": "فراخ بالكريمة والمشروم",
+  "cuisine": "فرنسي",
+  "coreIds": [
+   "chicken",
+   "onion",
+   "cream",
+   "mushroom"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-091",
+  "name": "إسكندر كباب",
+  "cuisine": "تركي",
+  "coreIds": [
+   "minced_beef",
+   "bread",
+   "yogurt",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-092",
+  "name": "دجاج بالليمون والأعشاب مع البطاطس",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-093",
+  "name": "مكرونة ألفريدو بالفراخ",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "chicken",
+   "pasta",
+   "cream",
+   "milk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-094",
+  "name": "مكرونة بالجمبري والطماطم",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "pasta",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-095",
+  "name": "أرز بالجمبري والفلفل",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "rice",
+   "tomato",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-096",
+  "name": "باييا بالفراخ والخضار",
+  "cuisine": "إسباني",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "tomato",
+   "pepper",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-097",
+  "name": "فراخ بالفلفل والبطاطس على الطريقة البرتغالية",
+  "cuisine": "برتغالي",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-098",
+  "name": "سلطة فراخ بالزبادي والخيار",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "chicken",
+   "cucumber",
+   "tomato",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-099",
+  "name": "برجر لحمة بيتي",
+  "cuisine": "أمريكي",
+  "coreIds": [
+   "minced_beef",
+   "bread",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-100",
+  "name": "كرات لحمة بالصلصة والمكرونة",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "minced_beef",
+   "pasta",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-101",
+  "name": "كفتة بالبطاطس والموتزاريلا",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "minced_beef",
+   "potato",
+   "mozzarella",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-102",
+  "name": "طاجن لحمة بالخضار المشكلة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "potato",
+   "carrot",
+   "peas",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-103",
+  "name": "يخنة لحمة بالبطاطس والجزر",
+  "cuisine": "مصري",
+  "coreIds": [
+   "beef",
+   "potato",
+   "carrot",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-104",
+  "name": "غولاش بالفلفل والبطاطس",
+  "cuisine": "مجري",
+  "coreIds": [
+   "beef",
+   "potato",
+   "pepper",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-105",
+  "name": "أرز بالفراخ والخضار في الفرن",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "carrot",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-106",
+  "name": "مكرونة بالفراخ والجبنة الرومي",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "chicken",
+   "pasta",
+   "romi_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-107",
+  "name": "سمك بالأرز والطماطم",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "fish",
+   "rice",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-108",
+  "name": "أرز بالتونة والخضار",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "tuna",
+   "rice",
+   "carrot",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-109",
+  "name": "بيتزا فراخ على العيش",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "chicken",
+   "bread",
+   "mozzarella",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "mt-110",
+  "name": "ساندوتش كبدة بالفلفل",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "liver",
+   "bread",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-111",
+  "name": "كفتة سمك بالبطاطس",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "fish",
+   "potato",
+   "onion",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-112",
+  "name": "شوربة طماطم بالفراخ والأرز",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "chicken",
+   "tomato",
+   "rice",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-113",
+  "name": "فراخ بالبروكلي والكريمة",
+  "cuisine": "فرنسي",
+  "coreIds": [
+   "chicken",
+   "broccoli",
+   "cream"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-114",
+  "name": "قرنبيط بالفراخ في الفرن",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "chicken",
+   "cauliflower",
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-115",
+  "name": "لحمة بالبروكلي والجزر سوتيه",
+  "cuisine": "آسيوي",
+  "coreIds": [
+   "beef",
+   "broccoli",
+   "carrot",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-116",
+  "name": "أرز بالسجق والفلفل",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "rice",
+   "sujuk",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-117",
+  "name": "سمك مقلي بالدقيق مع سلطة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "flour",
+   "tomato",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-118",
+  "name": "فاصوليا بالفراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "green_beans",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-001",
+  "name": "كوسة بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-002",
+  "name": "كوسة بالبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-003",
+  "name": "طاجن كوسة باللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "minced_beef",
+   "onion",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-004",
+  "name": "كوسة مقلية بالزبادي والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-005",
+  "name": "باذنجان بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-006",
+  "name": "صينية باذنجان بالجبنة الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "romi_cheese",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-007",
+  "name": "باذنجان وسبانخ بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "spinach",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-008",
+  "name": "رز بالسبانخ والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "spinach",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-010",
+  "name": "طاجن سبانخ بالجبنة البيضاء",
+  "cuisine": "مصري",
+  "coreIds": [
+   "spinach",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-011",
+  "name": "شوربة سبانخ بالعدس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "spinach"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-012",
+  "name": "شوربة كوسة وبطاطس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-013",
+  "name": "شوربة طماطم بالرز",
+  "cuisine": "مصري",
+  "coreIds": [
+   "tomato",
+   "rice"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-014",
+  "name": "شوربة جزر مع عيش محمص",
+  "cuisine": "مصري",
+  "coreIds": [
+   "carrot",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-015",
+  "name": "طاجن بطاطس بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-016",
+  "name": "صينية فراخ بالبطاطس والجبنة البيضاء",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-017",
+  "name": "صينية فراخ بالبطاطس والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "potato",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-018",
+  "name": "مكرونة بالتونة والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "tuna",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-019",
+  "name": "مكرونة بالكوسة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pasta",
+   "zucchini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-020",
+  "name": "لحمة مفرومة بالكوسة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "zucchini",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-021",
+  "name": "عيش بلدي بالبيض والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "bread",
+   "eggs",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-022",
+  "name": "سندوتش جبنة بيضاء بالطماطم والخيار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "bread",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-024",
+  "name": "سجق بالفلفل والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "sujuk",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-025",
+  "name": "كرنب بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cabbage"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-026",
+  "name": "طاجن كرنب باللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cabbage",
+   "minced_beef"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-027",
+  "name": "فاصوليا خضراء بالطماطم والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "green_beans",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-029",
+  "name": "مجدرة عدس بالرز",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-030",
+  "name": "حمص بالصلصة والكمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chickpeas",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "tb-031",
+  "name": "كرات بطاطس بالجبنة الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "potato",
+   "romi_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-032",
+  "name": "محشي طماطم بالرز",
+  "cuisine": "مصري",
+  "coreIds": [
+   "tomato",
+   "rice"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-033",
+  "name": "محشي بطاطس باللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "potato",
+   "minced_beef"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-034",
+  "name": "صينية خضار بالفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "potato",
+   "zucchini",
+   "eggplant"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-035",
+  "name": "عيش بالجبنة البيضاء والبيض في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "bread",
+   "white_cheese",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-036",
+  "name": "رز باللبن والخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "milk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-037",
+  "name": "طاجن بيض بالبسطرمة والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "basturma",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-038",
+  "name": "بيض بالبسطرمة والجبنة الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "basturma",
+   "romi_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-039",
+  "name": "كبدة بالبصل والكمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-040",
+  "name": "كبدة بالطماطم والفلفل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "liver",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-042",
+  "name": "قرنبيط بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cauliflower"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-043",
+  "name": "زبادي بالخيار والثوم مع عيش",
+  "cuisine": "مصري",
+  "coreIds": [
+   "yogurt",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "tb-044",
+  "name": "طاجن زبادي بالأرز والبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+   "rice",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-045",
+  "name": "فتة عدس بالعيش والخل والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "bread"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "tb-101",
+  "name": "شوربة مينسترون بالخضار والمكرونة",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "carrot",
+   "potato",
+   "zucchini",
+   "tomato",
+   "white_beans",
+   "pasta"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-102",
+  "name": "شوربة العدس الأحمر بالكركم والليمون",
+  "cuisine": "شامي",
+  "coreIds": [
+   "lentils",
+   "potato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-103",
+  "name": "شوربة بطاطا حلوة بالزنجبيل",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "sweet_potato",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-104",
+  "name": "شوربة الفطر الكريمي",
+  "cuisine": "أوروبي",
+  "coreIds": [
+   "mushroom",
+   "flour",
+   "milk"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-105",
+  "name": "شوربة بروكلي بالجبنة الشيدر",
+  "cuisine": "أوروبي",
+  "coreIds": [
+   "broccoli",
+   "cheddar_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-106",
+  "name": "شوربة حمص بالليمون والثوم",
+  "cuisine": "شامي",
+  "coreIds": [
+   "chickpeas",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-107",
+  "name": "شكشوكة بالفلفل الحار على الطريقة التونسية",
+  "cuisine": "تونسي",
+  "coreIds": [
+   "pepper",
+   "tomato",
+   "eggs"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-108",
+  "name": "فاصوليا بيضاء بالطماطم والثوم",
+  "cuisine": "شامي",
+  "coreIds": [
+   "white_beans",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-109",
+  "name": "مجدرة برغل بالبصل المحمّر",
+  "cuisine": "شامي",
+  "coreIds": [
+   "lentils",
+   "bulgur",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-110",
+  "name": "رز مكسيكي بالطماطم والبسلة",
+  "cuisine": "لاتيني",
+  "coreIds": [
+   "rice",
+   "tomato",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-111",
+  "name": "رز بالفاصوليا السوداء والفلفل",
+  "cuisine": "لاتيني",
+  "coreIds": [
+   "rice",
+   "black_beans",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-112",
+  "name": "تشيلي بالفاصوليا الحمراء واللحمة المفرومة",
+  "cuisine": "لاتيني",
+  "coreIds": [
+   "minced_beef",
+   "red_beans",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-113",
+  "name": "كاري الحمص بالبطاطس والطماطم",
+  "cuisine": "هندي",
+  "coreIds": [
+   "chickpeas",
+   "potato",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-114",
+  "name": "كاري العدس والسبانخ",
+  "cuisine": "هندي",
+  "coreIds": [
+   "lentils",
+   "spinach"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-115",
+  "name": "يخنة خضار بالكسكس",
+  "cuisine": "مغربي",
+  "coreIds": [
+   "couscous",
+   "carrot",
+   "zucchini",
+   "potato",
+   "chickpeas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-116",
+  "name": "طاجن خضار بالليمون المخلي والزيتون",
+  "cuisine": "مغربي",
+  "coreIds": [
+   "potato",
+   "carrot",
+   "peas",
+   "preserved_lemon",
+   "olives"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-117",
+  "name": "بامية بالزيت والكزبرة على الطريقة الشامية",
+  "cuisine": "شامي",
+  "coreIds": [
+   "okra",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-118",
+  "name": "لوبيا بالطماطم والبصل",
+  "cuisine": "أفريقي",
+  "coreIds": [
+   "cowpeas",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-119",
+  "name": "لازانيا الباذنجان والكوسة",
+  "cuisine": "إيطالي",
+  "coreIds": [
+   "eggplant",
+   "zucchini",
+   "mozzarella",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-120",
+  "name": "راتاتوي الخضار بالفرن",
+  "cuisine": "فرنسي",
+  "coreIds": [
+   "eggplant",
+   "zucchini",
+   "pepper",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-121",
+  "name": "كوسة محشية بالجبنة والسبانخ",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "zucchini",
+   "spinach",
+   "white_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-122",
+  "name": "فلفل رومي محشي تونة ورز",
+  "cuisine": "متوسطي",
+  "coreIds": [
+   "pepper",
+   "rice",
+   "tuna"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-123",
+  "name": "ورق سلق محشي بالرز",
+  "cuisine": "شامي",
+  "coreIds": [
+   "chard",
+   "rice"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-124",
+  "name": "فريكة بالخضار",
+  "cuisine": "شامي",
+  "coreIds": [
+   "freekeh",
+   "carrot",
+   "peas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "tb-125",
+  "name": "طاجن بطاطا حلوة بالعدس",
+  "cuisine": "أفريقي",
+  "coreIds": [
+   "sweet_potato",
+   "lentils"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "tb-126",
+  "name": "لفت بالطماطم والثوم",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "turnip",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-001",
+  "name": "سباجيتي بولونيز",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "minced_beef",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-002",
+  "name": "سباجيتي بالثوم والزيت",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "garlic",
+   "olive_oil",
+   "chili"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-003",
+  "name": "ألفريدو بالدجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "chicken",
+   "cream",
+   "romi_cheese",
+   "mozzarella",
+   "paprika"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-004",
+  "name": "كاربونارا",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "eggs",
+   "romi_cheese",
+   "basturma"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-005",
+  "name": "لازانيا باللحمة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "minced_beef",
+   "milk",
+   "mozzarella",
+   "butter",
+   "flour"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-006",
+  "name": "بيتزا مارجريتا",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "tomato_paste",
+   "mozzarella",
+   "basil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-007",
+  "name": "ريزوتو بالفطر",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "mushroom",
+   "onion",
+   "romi_cheese"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-008",
+  "name": "نيوكي بصلصة الفطر",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "potato",
+   "flour",
+   "mushroom",
+   "cream"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-009",
+  "name": "فاهيتا دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "pepper",
+   "onion",
+   "bread"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-010",
+  "name": "تاكوس لحمة بالعسل والثوم",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "bread",
+   "pepper",
+   "garlic",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-011",
+  "name": "بوريتو دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "bread",
+   "green_beans",
+   "mozzarella",
+   "rice"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-012",
+  "name": "كيساديا جبنة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "bread",
+   "mozzarella",
+   "mushroom",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-013",
+  "name": "ناتشوز بالجبنة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "nachos",
+   "cheddar_cheese",
+   "milk",
+   "tomato",
+   "pepper"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-014",
+  "name": "تشيلي كون كارني",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "red_beans",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-015",
+  "name": "هامبرجر",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "bread",
+   "bulgur"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-016",
+  "name": "تشيز برجر",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "cheddar_cheese",
+   "bread"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-017",
+  "name": "دجاج كرسبي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "flour",
+   "breadcrumbs",
+   "cornstarch"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-018",
+  "name": "كوردون بلو",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "mozzarella",
+   "basturma",
+   "breadcrumbs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-019",
+  "name": "دجاج بالليمون والزعتر",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "thyme",
+   "garlic"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-020",
+  "name": "سوتيه دجاج بالخضار",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "zucchini",
+   "eggplant",
+   "broccoli"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-021",
+  "name": "كاري دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "curry",
+   "tomato",
+   "cream"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-022",
+  "name": "كاري خضار",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "curry",
+   "potato",
+   "carrot",
+   "zucchini",
+   "peas"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-023",
+  "name": "بتر تشيكن",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "butter",
+   "tomato",
+   "cream"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-024",
+  "name": "تيكا ماسالا",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "spices",
+   "yogurt",
+   "cream"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-025",
+  "name": "نودلز بالخضار",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "carrot",
+   "peas",
+   "soy_sauce",
+   "cabbage"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-026",
+  "name": "تشاو مين دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "chicken",
+   "cabbage",
+   "soy_sauce"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-027",
+  "name": "دجاج سويت آند ساور",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "pineapple",
+   "vinegar"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-028",
+  "name": "بيف ستروجانوف",
+  "cuisine": "روسي",
+  "coreIds": [
+   "beef",
+   "mushroom",
+   "onion",
+   "cream"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-029",
+  "name": "جولاش مجري",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "beef",
+   "onion",
+   "paprika",
+   "broth"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-030",
+  "name": "موزاكا",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "eggplant",
+   "zucchini",
+   "minced_beef",
+   "custom:bechamel",
+   "potato",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-031",
+  "name": "جيروس لحم",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "minced_beef",
+   "onion",
+   "bread"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-032",
+  "name": "باد تاي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "peanuts",
+   "eggs",
+   "soy_sauce"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-033",
+  "name": "رامن دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "pasta",
+   "eggs",
+   "soy_sauce"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-034",
+  "name": "أرز مقلي بالخضار",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "broccoli",
+   "peas",
+   "soy_sauce",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-035",
+  "name": "أومليت فرنسي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "eggs",
+   "butter",
+   "parsley"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-036",
+  "name": "بان كيك",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "milk",
+   "eggs",
+   "butter"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "wd-037",
+  "name": "وافل",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "milk",
+   "eggs",
+   "oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dessert",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "wd-038",
+  "name": "فرنش توست",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "bread",
+   "eggs",
+   "milk",
+   "cinnamon"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "wd-039",
+  "name": "كريب حلو",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "milk",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "wd-040",
+  "name": "شوربة بصل فرنسية",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "onion",
+   "broth",
+   "romi_cheese",
+   "bread"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-041",
+  "name": "دجاج تيرياكي بالسمسم",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "custom:teriyaki_sauce",
+   "honey",
+   "sesame"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-042",
+  "name": "دجاج كوري مقلي حار",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "custom:gochujang",
+   "soy_sauce",
+   "cornstarch"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-043",
+  "name": "أرز مقلي كوري بالكيمتشي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "custom:kimchi",
+   "eggs",
+   "green_onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-044",
+  "name": "بيبيمباب كوري",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "minced_beef",
+   "eggs",
+   "carrot",
+   "spinach"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-045",
+  "name": "كاتسو كاري دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "breadcrumbs",
+   "curry",
+   "rice"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-046",
+  "name": "ناسي جورينج إندونيسي",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "chicken",
+   "custom:kecap_manis",
+   "eggs"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-047",
+  "name": "ساتيه دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "custom:peanut_butter",
+   "custom:coconut_milk",
+   "soy_sauce"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-048",
+  "name": "شوربة فو بالدجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "pasta",
+   "ginger",
+   "spices"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-049",
+  "name": "بان مي دجاج",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "chicken",
+   "bread",
+   "custom:pickled_carrot",
+   "radish"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-050",
+  "name": "باييا خضار",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "rice",
+   "tomato",
+   "peas",
+   "green_beans"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-051",
+  "name": "جمبري بالثوم الإسباني",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "shrimp",
+   "garlic",
+   "olive_oil",
+   "chili"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "wd-052",
+  "name": "تورتيا إسبانية بالبطاطس",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "potato",
+   "eggs",
+   "onion",
+   "olive_oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-053",
+  "name": "جازباتشو",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "tomato",
+   "cucumber",
+   "pepper",
+   "bread",
+   "onion"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-054",
+  "name": "مكرونة بصلصة البستو",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "pasta",
+   "custom:pesto",
+   "garlic",
+   "custom:sun_dried_tomato",
+   "romi_cheese"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-055",
+  "name": "بيتزا بالبسطرمة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "flour",
+   "basturma",
+   "mozzarella",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-056",
+  "name": "سمك متوسطي بالليمون والأعشاب",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "fish",
+   "garlic",
+   "olive_oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "wd-057",
+  "name": "لبنة بالزعتر وزيت الزيتون",
+  "cuisine": "لبناني",
+  "servedAsIs": true,
+  "coreIds": [
+   "labneh",
+   "thyme",
+   "olive_oil"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "snack"
+  ]
+ },
+ {
+  "id": "wd-058",
+  "name": "بطاطس ودجز بالفرن",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "potato"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "wd-059",
+  "name": "بطاطس مهروسة بالزبدة",
+  "cuisine": "عالمي",
+  "coreIds": [
+   "potato",
+   "butter",
+   "milk"
+  ],
+  "reviewed": true,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-119",
+  "name": "رز بمرق الفراخ مع الفراخ المسلوقة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "dinner",
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-120",
+  "name": "شوربة فراخ بالرز والجزر",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "carrot",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-121",
+  "name": "طاجن رز بالفراخ والبصل في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-122",
+  "name": "فراخ بالصلصة مع رز أبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-123",
+  "name": "رز بالكركم والفراخ المسحبة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-124",
+  "name": "فراخ بالخضار والرز في حلة واحدة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "carrot",
+   "peas",
+   "tomato",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-125",
+  "name": "رز بالشعرية والفراخ والبسلة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "peas",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "mt-126",
+  "name": "طاجن فراخ بالزبادي والرز",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "yogurt",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "dinner",
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-127",
+  "name": "رز بالفراخ والمكسرات والزبيب",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "mt-128",
+  "name": "فراخ بالخضار وصلصة في الصينية مع رز",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "rice",
+   "potato",
+   "pepper",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "dinner",
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-534",
+  "name": "ساندوتش بسطرمة بالجبنة الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "bread",
+   "basturma",
+   "romi_cheese"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-535",
+  "name": "طاجن سمك بالطحينة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "tahini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "dinner",
+   "lunch"
+  ]
+ }
+]

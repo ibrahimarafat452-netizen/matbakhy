@@ -1,0 +1,139 @@
+{
+  "id": "mt-086",
+  "name": "سمك بالفرن على الطريقة اليونانية",
+  "recipe": {
+    "id": "mt-086",
+    "name": "سمك بالفرن على الطريقة اليونانية",
+    "description": "سمك وخضار في الفرن بالليمون والأوريجانو.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 55,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أوريجانو",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البطاطس شرائح وحمّرها نص تحميرة 10 دقايق في الفرن على 190 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "رص البصل والطماطم فوقها."
+      },
+      {
+        "order": 3,
+        "instruction": "تبّل السمك بالملح والفلفل والأوريجانو والليمون."
+      },
+      {
+        "order": 4,
+        "instruction": "حط السمك فوق الخضار ورش الزيت."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 25 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن السمك بيتفتت بالشوكة."
+      }
+    ],
+    "tips": [
+      "افرد البطاطس شرايح رفيعة تحت السمك في الصينية، عشان تسوي في نفس وقت الفيليه وتشرب من عصيره."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish",
+    "potato",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "يوناني",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

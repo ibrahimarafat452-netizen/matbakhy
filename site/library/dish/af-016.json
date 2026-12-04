@@ -1,0 +1,247 @@
+{
+  "id": "af-016",
+  "name": "بوبوتي",
+  "recipe": {
+    "name": "بوبوتي",
+    "description": "بوبوتي، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 6,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 85,
+    "totalTimeMinutes": 115,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "شريحة عيش أبيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن (حوالي كوب وتلتين)",
+        "quantity": 420,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مكعبات صغيرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل طازج مبشور",
+        "quantity": 25,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 35,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقات غار",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بهار حلو (فلفل إنجليزي) مطحونة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرنفل مطحونة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أبيض",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أعشاب مشكلة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مربى خوخ أو مشمش",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 180 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "انقع العيش في 120 مللي من اللبن لحد ما يطري وبعدين اهرسه وحطه على جنب."
+      },
+      {
+        "order": 3,
+        "instruction": "سيح الزبدة في طاسة وشوح البصل 10 دقايق لحد ما يبقى دهبي، وضيف الثوم والزنجبيل وورقتين غار دقيقة لدقيقتين لحد ما الريحة تطلع."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف اللحمة المفرومة وحمرها 8 لـ10 دقايق مع تفتيتها بالمعلقة لحد ما تستوي ويتغير لونها."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف البهار الحلو والقرنفل المطحونين والكاري والفلفل الأبيض والأعشاب والكركم والزبيب والمربى واطبخهم دقيقتين."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف عصير الليمون والمية وسيبها 5 دقايق على نار هادية."
+      },
+      {
+        "order": 7,
+        "instruction": "شيل ورق الغار واخلط العيش المنقوع وظبط الملح."
+      },
+      {
+        "order": 8,
+        "instruction": "افرد الخليط في صينية فرن وسوي الوش مع ضغط خفيف."
+      },
+      {
+        "order": 9,
+        "instruction": "اخفق البيض مع باقي اللبن (300 مللي) وصبه فوق اللحمة ورص 4 ورقات غار على الوش."
+      },
+      {
+        "order": 10,
+        "instruction": "ادخلها الفرن على 190 درجة لمدة 50 لـ60 دقيقة لحد ما الوش يتماسك ويحمر وياخد لون دهبي."
+      },
+      {
+        "order": 11,
+        "instruction": "قدمه دافي مع أرز أصفر."
+      }
+    ],
+    "tips": [
+      "انقع العيش الأبيض في اللبن واعصره كويس قبل خلطه باللحمة المفرومة، عشان البوبوتي يطلع طري من جوه مش ناشف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-016"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.924Z",
+  "sources": [
+    "https://www.spinneys.com/ar-ae/recipes/classic-bobotie/"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "eggs",
+    "milk",
+    "bread"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

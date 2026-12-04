@@ -1,0 +1,114 @@
+{
+  "id": "tb-031",
+  "name": "كرات بطاطس بالجبنة الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+    "potato",
+    "romi_cheese"
+  ],
+  "recipe": {
+    "id": "tb-031",
+    "name": "كرات بطاطس بالجبنة الرومي",
+    "description": "بطاطس مهروسة محشية جبنة رومي ومتقلية.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 700,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 120,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق البطاطس بقشرها 20 دقيقة لحد ما تطرى، وقشّرها واهرسها.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط البطاطس بالبيض والملح والكمون والدقيق.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "شكّل كور صغيرة وحط في نص كل واحدة مكعب جبنة رومي وقفّلها.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "سخّن الزيت وحمّر الكور دقيقتين لكل ناحية لحد ما تبقى دهبية.",
+        "durationMinutes": 8
+      }
+    ],
+    "tips": [
+      "اسلق البطاطس واهرسها وهي سخنة، وضيف الجبنة الرومي في النص عشان الكرات تتقفل وماتفتحش في الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

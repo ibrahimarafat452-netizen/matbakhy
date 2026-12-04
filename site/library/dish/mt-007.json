@@ -1,0 +1,133 @@
+{
+  "id": "mt-007",
+  "name": "فراخ مشوية بالفرن",
+  "recipe": {
+    "name": "فراخ مشوية بالفرن",
+    "description": "فراخ مشوية في الفرن بتتبيلة الثوم والليمون.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 85,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فرخة كاملة أو أنصاف",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الزيت والثوم والليمون والملح والفلفل والبابريكا وادهن بها الفراخ من برة وجوه."
+      },
+      {
+        "order": 2,
+        "instruction": "سيبها ساعة في التلاجة على الأقل (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "حط البصل شرائح في صينية وفوقه الفراخ."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّيها بقصدير وادخلها فرن 200 درجة 45 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا 20 دقيقة تانية لحد ما تتحمر والعصارة تطلع صافية."
+      }
+    ],
+    "tips": [
+      "دهّن الفرخة بالسمنة والتتبيلة تحت الجلد كمان، وقلبها في نص الوقت عشان الصدر والفخاد يتحمّروا مع بعض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-007"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

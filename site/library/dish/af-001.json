@@ -1,0 +1,220 @@
+{
+  "id": "af-001",
+  "name": "طاجن كفتة بالبيض",
+  "recipe": {
+    "name": "طاجن كفتة بالبيض",
+    "description": "طاجن كفتة بالبيض، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة صغيرة مبشورة ومعصورة من ميتها",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا مفرومة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مفرومة ناعم للصلصة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم شرايح رفيعة للصلصة",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مطحونة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضات",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة المفرومة مع البصل المبشور والثوم والكزبرة والبقدونس والكمون والبابريكا والقرفة والزنجبيل والفلفل ونص الملح بإيدك من غير عجن زيادة."
+      },
+      {
+        "order": 2,
+        "instruction": "شكل كور لحمة صغيرة في حجم البندقة."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن زيت الزيتون في طاسة عريضة ليها غطا وشوح البصل المفروم 5 دقايق لحد ما يلين وبعدين ضيف شرايح الثوم دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف معجون الطماطم وقلبه دقيقة وبعدين الطماطم المطحونة والسكر وباقي الملح وسيب الصلصة مكشوفة 8 لـ10 دقايق لحد ما تتقل وتغمق."
+      },
+      {
+        "order": 5,
+        "instruction": "رص كور الكفتة في الصلصة في طبقة واحدة وغطي الطاسة وسيبها 10 لـ12 دقيقة لحد ما الكفتة تستوي تمامًا ويتغير لونها من جوه."
+      },
+      {
+        "order": 6,
+        "instruction": "اعمل 4 حفر ضحلة في الصلصة واكسر في كل واحدة بيضة."
+      },
+      {
+        "order": 7,
+        "instruction": "غطي الطاسة على نار هادية 5 لـ7 دقايق لحد ما البياض يتماسك والصفار يفضل طري، ومن غير تقليب خالص بعد البيض."
+      },
+      {
+        "order": 8,
+        "instruction": "رش كزبرة وقدم الطاسة على السفرة على طول مع عيش سخن."
+      }
+    ],
+    "tips": [
+      "رص كور الكفتة في الصلصة وهي لسه بتغلي ومن غير تقليب بالمعلقة، عشان متفكش قبل ما تمسك نفسها وتستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-001"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.921Z",
+  "sources": [
+    "https://cuisinety.com/ar/recipes/kefta-tagine-with-eggs/"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "eggs",
+    "tomato",
+    "onion",
+    "parsley"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

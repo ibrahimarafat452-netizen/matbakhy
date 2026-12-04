@@ -1,0 +1,126 @@
+{
+  "id": "mt-048",
+  "name": "كفتة مفرومة بالصينية",
+  "recipe": {
+    "id": "mt-048",
+    "name": "كفتة مفرومة بالصينية",
+    "description": "كفتة مع خضار في الفرن.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 55,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع بصلة مبشورة وملح وفلفل وبقدونس مفروم وشكّلها أصابع."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البطاطس والطماطم شرائح سميكة."
+      },
+      {
+        "order": 3,
+        "instruction": "رص البطاطس في صينية وفوقها الكفتة، وحوالين الطماطم."
+      },
+      {
+        "order": 4,
+        "instruction": "رش الزيت وقليل من المية وغطّي بقصدير."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 30 دقيقة، وبعدين شيل الغطا 10 دقايق لحد ما تتحمر. اتأكد إن الكفتة استوت من جوه — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "رص الكفتة والبطاطس في الصينية بنفس السمك، وانزل عليهم الطماطم قبل الفرن عشان يستووا مع بعض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "onion",
+    "tomato",
+    "potato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

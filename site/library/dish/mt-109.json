@@ -1,0 +1,131 @@
+{
+  "id": "mt-109",
+  "name": "بيتزا فراخ على العيش",
+  "recipe": {
+    "id": "mt-109",
+    "name": "بيتزا فراخ على العيش",
+    "description": "عيش بالفراخ والجبنة والخضار.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ مسلوق",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة عيش",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "موتزاريلا",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افرد معلقة صلصة على كل رغيف."
+      },
+      {
+        "order": 2,
+        "instruction": "فتّت الفراخ وقطّع الفلفل والطماطم."
+      },
+      {
+        "order": 3,
+        "instruction": "وزعهم على العيش."
+      },
+      {
+        "order": 4,
+        "instruction": "ورّش الموتزاريلا."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 220 درجة 8 دقايق لحد ما الجبنة تسيح — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها سخنة."
+      }
+    ],
+    "tips": [
+      "حمّص رغيف العيش في الفرن دقيقتين قبل الحشو، عشان الصلصة ماتبلّلوش وتبوظ قوامه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "bread",
+    "mozzarella",
+    "pepper",
+    "tomato"
+  ],
+  "cuisine": "إيطالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

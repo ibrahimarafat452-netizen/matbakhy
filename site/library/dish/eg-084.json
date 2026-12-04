@@ -1,0 +1,124 @@
+{
+  "id": "eg-084",
+  "name": "رز بلبن",
+  "recipe": {
+    "name": "رز بلبن",
+    "description": "رز بلبن، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز مصري",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كبير لبن كامل الدسم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كريم شانتيه",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب وجوز هند للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة فيها 3 أكواب مية مغلية ضيف الأرز وسيبه يستوي تمامًا."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف كوب اللبن وقلب كويس عشان ميتكتلش."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف السكر بالتدريج على حسب الرغبة."
+      },
+      {
+        "order": 4,
+        "instruction": "دوب الكريم شانتيه مع النشا في نص كوب مية باردة وضيفهم على الأرز باللبن."
+      },
+      {
+        "order": 5,
+        "instruction": "قلب كويس لحد ما يوصل للقوام الكريمي."
+      },
+      {
+        "order": 6,
+        "instruction": "اقفل النار وضيف الفانيليا."
+      },
+      {
+        "order": 7,
+        "instruction": "اغرفه سخن في الأطباق وزين بالزبيب وجوز الهند."
+      }
+    ],
+    "tips": [
+      "استخدم أرز مصري قصير الحبة مش بسمتي، النشا فيه هو اللي بيدي الرز بلبن قوامه الكريمي، والبسمتي بيفضل حبايات منفصلة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-084"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.853Z",
+  "sources": [
+    "https://www.youm7.com/story/2026/3/10/%D9%85%D8%B7%D8%A8%D8%AE-%D8%B3%D8%AA%D9%8A-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B1%D8%B2-%D8%A8%D9%84%D8%A8%D9%86-%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA-%D9%81%D9%8A%D8%AF%D9%8A%D9%88/7334794"
+  ],
+  "coreIds": [
+    "rice",
+    "milk"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

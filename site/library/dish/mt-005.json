@@ -1,0 +1,133 @@
+{
+  "id": "mt-005",
+  "name": "فراخ بالأرز المعمر",
+  "recipe": {
+    "name": "فراخ بالأرز المعمر",
+    "description": "فراخ مع أرز معمر في الفرن، أكلة أفراح وجمعات.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 80,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن أو مية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات فراخ",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ في مية وبصلة وملح وعود قرفة لحد ما تستوي، واحتفظ بالمرق."
+      },
+      {
+        "order": 2,
+        "instruction": "اغسل الأرز وحمّره في السمن دقيقتين."
+      },
+      {
+        "order": 3,
+        "instruction": "في طاجن حط الأرز وصب مرق الفراخ بنسبة كوبين ونص وملح."
+      },
+      {
+        "order": 4,
+        "instruction": "حط الفراخ فوق الأرز وغطّي بالقصدير."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخله فرن 180 درجة 30 دقيقة لحد ما الأرز يستوي ويشرب المرق."
+      }
+    ],
+    "tips": [
+      "الفراخ تتحمّر الأول، والأرز المعمر يتحط عليها بمرقتها بنص مستوى مية ويتغطى بورق قصدير."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-005"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

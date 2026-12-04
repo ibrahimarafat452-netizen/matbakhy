@@ -1,0 +1,137 @@
+{
+  "id": "eg-104",
+  "name": "مجدرة مصرية",
+  "recipe": {
+    "name": "مجدرة مصرية",
+    "description": "مجدرة مصرية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز مصري",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عدس بني منقوع",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية سخنة",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متقطعة جوانح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع العدس البني ساعة على الأقل."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق العدس في مية مغلية مملحة نص تسوية وصفيه كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "في حلة سخن الزيت وضيف المية السخنة والملح والفلفل والكمون، وضيف الأرز والعدس المسلوق."
+      },
+      {
+        "order": 4,
+        "instruction": "وطي النار وغطي الحلة وسيبها لحد ما تستوي (حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 5,
+        "instruction": "في طاسة سخن زيت غزير واقلي البصل لحد ما يقرمش ويبقى لونه بني غامق (حوالي دقايق)."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم المجدرة وعلى وشها البصل المقلي."
+      }
+    ],
+    "tips": [
+      "اسلق العدس البني نص سوى قبل ما تضيف الأرز، العدس بياخد وقت أطول، ولو نزلوا سوا الأرز هيعجن قبل ما العدس يستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-104"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.881Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/31013/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%85%D8%AC%D8%AF%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "rice",
+    "lentils",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

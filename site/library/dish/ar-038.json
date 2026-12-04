@@ -1,0 +1,188 @@
+{
+  "id": "ar-038",
+  "name": "شباكية",
+  "recipe": {
+    "name": "شباكية",
+    "description": "شباكية، طبق عالمي",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة سيحة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية دافية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعفران",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قرفة مطحونة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ماء زهر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل نحل سايح دافي للتغميس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمسم محمص للتزيين",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "ذوب الخميرة في شوية من المية الدافية، وفي طبق تاني ذوب الزعفران في شوية مية دافية."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الدقيق مع الملح، وضيف عليه الزبدة والسكر والبيض وماء الزهر والخل والقرفة ومية الخميرة ومية الزعفران واحدة واحدة مع العجن."
+      },
+      {
+        "order": 3,
+        "instruction": "اعجن لحد ما تحصل على عجينة لينة متجانسة وغطيها وسيبها تتخمر 30 دقيقة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 4,
+        "instruction": "افرد العجينة رقيقة على سطح مرشوش دقيق وقطعها مربعات."
+      },
+      {
+        "order": 5,
+        "instruction": "اعمل 5 فتحات طولية في نص كل مربع بالسكينة وشبك الفتحات في بعضها بالشكل المعروف."
+      },
+      {
+        "order": 6,
+        "instruction": "اقلي الشباكية في زيت سخن غزير 2 لـ3 دقايق للوية لحد ما تحمر وتاخد لون دهبي غامق."
+      },
+      {
+        "order": 7,
+        "instruction": "طلعها على مصفاة تتقطر من الزيت."
+      },
+      {
+        "order": 8,
+        "instruction": "غمسها في العسل الدافي ثواني لحد ما تتشرب، وبعدين رش عليها السمسم المحمص وقدمها."
+      }
+    ],
+    "tips": [
+      "اغمس الشباكية في العسل الدافي وهي لسه سخنة من الزيت، السخنة هي اللي بتمص العسل لجوا والباردة بتلمع من بره بس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-038"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.920Z",
+  "sources": [
+    "https://www.maghribiyate.com/كيفية-عمل-الشباكية-المغربية/",
+    "https://www.atyabtabkha.com/recipe/الشباكية-المغربية"
+  ],
+  "coreIds": [
+    "flour",
+    "sesame",
+    "honey",
+    "saffron"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack",
+    "breakfast"
+  ]
+}

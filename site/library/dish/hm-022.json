@@ -1,0 +1,110 @@
+{
+  "id": "hm-022",
+  "name": "كوسة بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "zucchini",
+    "tomato",
+    "onion"
+  ],
+  "recipe": {
+    "name": "كوسة بالطماطم",
+    "description": "كوسة مطبوخة في صلصة خفيفة.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كوسة",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكوسة حلقات.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والثوم 3 دقايق في الزيت.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المبشورة والملح 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "حط الكوسة وغطّي 15 دقيقة على نار هادية.",
+        "durationMinutes": 15
+      }
+    ],
+    "tips": [
+      "الكوسة بالطماطم تتقلب في زيت سخن بسرعة، وماتتغطيش كتير عشان ماتتحولش لعجينة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-022"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

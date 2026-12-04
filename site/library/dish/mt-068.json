@@ -1,0 +1,121 @@
+{
+  "id": "mt-068",
+  "name": "مسخن دجاج بالبصل",
+  "recipe": {
+    "id": "mt-068",
+    "name": "مسخن دجاج بالبصل",
+    "description": "فراخ فوق عيش وبصل محمّر وسماق.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 75,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة عيش",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سماق",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ بالملح 35 دقيقة لحد ما تستوي."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البصل شرائح وحمّره في زيت الزيتون 20 دقيقة على نار هادية لحد ما يبقى دهبي ومسبك."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف السماق والملح والفلفل للبصل."
+      },
+      {
+        "order": 4,
+        "instruction": "افرد العيش في صينية ووزع نص البصل عليه."
+      },
+      {
+        "order": 5,
+        "instruction": "حط الفراخ فوقه وباقي البصل."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخلها فرن 200 درجة 15 دقيقة وقدمها."
+      }
+    ],
+    "tips": [
+      "حمّر البصل كتير مع السماق لحد ما يطري وينهّب، وافرد عليه الفراخ بعد ما العيش يشرب من الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "onion",
+    "bread"
+  ],
+  "cuisine": "فلسطيني",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

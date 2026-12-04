@@ -1,0 +1,122 @@
+{
+  "id": "mt-106",
+  "name": "مكرونة بالفراخ والجبنة الرومي",
+  "recipe": {
+    "id": "mt-106",
+    "name": "مكرونة بالفراخ والجبنة الرومي",
+    "description": "مكرونة فراخ بالجبنة الرومي.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ مسلوق",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "فتّت الفراخ."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر الزبدة وضيف اللبن والملح واتركها دقيقتين."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط المكرونة والفراخ وحطها في صينية."
+      },
+      {
+        "order": 5,
+        "instruction": "ورّش الجبنة فوقها."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخلها فرن 200 درجة 15 دقيقة — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      }
+    ],
+    "tips": [
+      "فرد الجبنة الرومي على وش المكرونة قبل الفرن وسيبها 15 دقيقة تتحمّر، مش ساعة طويلة تنشّف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "pasta",
+    "romi_cheese"
+  ],
+  "cuisine": "إيطالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "ar-034",
+  "name": "مرقاز بالبيض",
+  "recipe": {
+    "name": "مرقاز بالبيض",
+    "description": "مرقاز بالبيض، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "نقانق مرقاز بقري",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم ناضجة مبشورة",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "هريسة أو شطة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم شرايح",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كروية وكزبرة مطحونتين",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضات",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اثقب كل نقانقة مرة مرتين بالشوكة وحمرها في معلقة زيت زيتون في طاسة على نار متوسطة 6 لـ8 دقايق لحد ما تتلون من كل الجهات ودهنها الأحمر ينزل."
+      },
+      {
+        "order": 2,
+        "instruction": "طلع المرقاز وقطعه قطع 3 سم وسيب كل الدهن في الطاسة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف باقي الزيت والفلفل الأخضر والثوم الشرايح وسيبهم 3 لـ4 دقايق لحد ما الفلفل يلين والثوم ياخد لون دهبي فاتح."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الهريسة مع الكروية والكزبرة واقليها في الدهن دقيقة كاملة لحد ما الهريسة تغمق وريحتها تطلع."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الطماطم المبشورة ورشة ملح وسيبها على نار متوسطة 12 لـ15 دقيقة لحد ما الصلصة تغمق والزيت ينفصل على الأطراف."
+      },
+      {
+        "order": 6,
+        "instruction": "ارجع المرقاز ودوق الملح والحراقة وسيبه يفور دقيقتين."
+      },
+      {
+        "order": 7,
+        "instruction": "اعمل 4 حفر بظهر المعلقة واكسر في كل واحدة بيضة وغطي الطاسة على نار هادية 4 لـ6 دقايق لحد ما البياض يتماسك والصفار يفضل يهتز."
+      },
+      {
+        "order": 8,
+        "instruction": "قدم الطاسة على السفرة على طول مع عيش كتير."
+      }
+    ],
+    "tips": [
+      "سبّك الطماطم المبشورة لحد ما ميتها تتبخر قبل ما تكسر البيض فوقيها، عشان البيض يستوي في صلصة مش في شوربة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-034"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.919Z",
+  "sources": [
+    "https://suhtayn.com/ar/dish/ojja/tn"
+  ],
+  "coreIds": [
+    "sujuk",
+    "eggs",
+    "tomato",
+    "chili"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

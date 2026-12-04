@@ -1,0 +1,130 @@
+{
+  "id": "mt-097",
+  "name": "فراخ بالفلفل والبطاطس على الطريقة البرتغالية",
+  "recipe": {
+    "id": "mt-097",
+    "name": "فراخ بالفلفل والبطاطس على الطريقة البرتغالية",
+    "description": "فراخ وخضار مشوية بالبابريكا.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أوراك فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل ألوان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الفراخ بالثوم والبابريكا والملح والزيت."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الفلفل والبصل شرائح والبطاطس مكعبات."
+      },
+      {
+        "order": 3,
+        "instruction": "رص الخضار في صينية وفوقها الفراخ."
+      },
+      {
+        "order": 4,
+        "instruction": "ادخلها فرن 200 درجة مغطاة 35 دقيقة — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا 20 دقيقة لحد ما تتحمر."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن الفراخ استوت."
+      }
+    ],
+    "tips": [
+      "حمّر أوراك الفراخ بالجلد الأول عشان تطلّع دهنها، وحط البطاطس والفلفل الألوان في نفس الصينية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "potato",
+    "pepper",
+    "onion"
+  ],
+  "cuisine": "برتغالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

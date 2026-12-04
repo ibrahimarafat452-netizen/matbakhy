@@ -1,0 +1,126 @@
+{
+  "id": "mt-006",
+  "name": "شوربة فراخ بالشعرية",
+  "recipe": {
+    "name": "شوربة فراخ بالشعرية",
+    "description": "شوربة فراخ دافية بالشعرية والخضار.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "قطعة صدور فراخ",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شعرية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ مع بصلة وجزرة وورقة لورا وملح في لتر ونص مية 30 دقيقة."
+      },
+      {
+        "order": 2,
+        "instruction": "شيل الفراخ وفتّتها واحتفظ بالمرق بعد التصفية."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر الشعرية في معلقة زيت لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الشعرية على المرق واتركها 8 دقايق ترجّع الفراخ."
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمها سخنة بفلفل أسود وعصير ليمون — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      }
+    ],
+    "tips": [
+      "الشعرية تتحمّر في الزيت الأول قبل ما تتحط في شوربة الفراخ، وتتسوّى خمس دقايق بس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-006"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "pasta",
+    "carrot",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

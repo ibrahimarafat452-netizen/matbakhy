@@ -1,0 +1,131 @@
+{
+  "id": "eg-115",
+  "name": "كوسة بالبشاميل",
+  "recipe": {
+    "name": "كوسة بالبشاميل",
+    "description": "كوسة بالبشاميل، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "كوسة وسط",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة صغيرة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود ورشة قرفة أو بهارات لحمة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للبشاميل"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للبشاميل"
+      },
+      {
+        "name": "لبن للبشاميل",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع الكوسة شرايح وشوحها بسرعة في معلقة زيت لحد ما تاخد لون خفيف، أو اسلقها نص سلقة."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة سخن الزيت وقلب البصل لحد ما يذبل، وضيف اللحمة المفرومة واطبخها لحد ما يتغير لونها وتستوي تمامًا وتتفتت (حوالي 10 دقايق) وتبلها."
+      },
+      {
+        "order": 3,
+        "instruction": "للبشاميل: دوب الزبدة على نار هادية وضيف الدقيق مع التقليب لحد ما يتحمص من غير ما يتغير لونه."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف اللبن بالتدريج مع الخفق المستمر لحد ما البشاميل يتقل ويبقى قوامه كريمي."
+      },
+      {
+        "order": 5,
+        "instruction": "في صينية رص طبقة بشاميل وبعدين كوسة وبعدين اللحمة وباقي البشاميل على الوش."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخلها فرن على 190 درجة لحد ما الوش يتحمر وياخد لون دهبي (حوالي 25-30 دقيقة)."
+      }
+    ],
+    "tips": [
+      "اطبخ دقيق البشاميل ع النار الهادية مع الزبدة دقيقة قبل اللبن، وسيب الكوسة تنشف من مية التحمير."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-115"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.883Z",
+  "sources": [
+    "https://www.youm7.com/story/2026/5/8/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%83%D9%88%D8%B3%D8%A9-%D8%A8%D8%A7%D9%84%D8%A8%D8%B4%D8%A7%D9%85%D9%8A%D9%84-%D9%88%D9%82%D8%B7%D8%B9-%D8%A7%D9%84%D9%84%D8%AD%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D9%81%D8%B1%D9%88%D9%85%D8%A9/7404825"
+  ],
+  "coreIds": [
+    "zucchini",
+    "minced_beef",
+    "milk"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

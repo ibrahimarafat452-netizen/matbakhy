@@ -1,0 +1,133 @@
+{
+  "id": "eg-121",
+  "name": "بسكوتة النشادر",
+  "recipe": {
+    "name": "بسكوتة النشادر",
+    "description": "بسكوتة النشادر، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 10,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر بودرة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن دافي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشادر مدوبة في اللبن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كيس فانيليا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخفق السمنة مع السكر البودرة لحد ما يبقوا كريمي."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البيض واحدة واحدة وبعدين الفانيليا."
+      },
+      {
+        "order": 3,
+        "instruction": "دوب النشادر في اللبن الدافي (مش سخن مولع) وضيفه على الخليط."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الدقيق والبيكنج باودر بالتدريج لحد ما العجينة تبقى طرية ومتماسكة."
+      },
+      {
+        "order": 5,
+        "instruction": "شكل البسكوت بماكينة البسكوت أو بالإيد، وارصه في صواني بمسافات."
+      },
+      {
+        "order": 6,
+        "instruction": "اخبز في فرن 180 درجة لحد ما الوش ياخد لون دهبي فاتح من الأطراف (12-15 دقيقة)."
+      },
+      {
+        "order": 7,
+        "instruction": "سيبه يبرد تمامًا قبل ما تخزنه في علبة محكمة."
+      }
+    ],
+    "tips": [
+      "دوّب النشادر في اللبن الدافي قبل ما تخلطه بالعجين، وسيب البسكوت ينشف بعد الفرن عشان يبقى مقرمش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-121"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.886Z",
+  "sources": [
+    "https://eltaybat.com/ammonia-biscuits/"
+  ],
+  "coreIds": [
+    "flour",
+    "ghee",
+    "bakers_ammonia"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

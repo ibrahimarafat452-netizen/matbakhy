@@ -1,0 +1,138 @@
+{
+  "id": "mt-066",
+  "name": "كبسة الفراخ بالبهارات والطماطم",
+  "recipe": {
+    "id": "mt-066",
+    "name": "كبسة الفراخ بالبهارات والطماطم",
+    "description": "فراخ وأرز بالبهارات على الطريقة الخليجية.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 75,
+    "totalTimeMinutes": 95,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات كبسة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة وحبهان",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل في الزيت 6 دقايق، وضيف الثوم والطماطم المفرومة وقلّب 5 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفراخ وبهارات الكبسة والقرفة والحبهان والملح، وقلّب 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "صب 5 كوب مية سخنة، غطّي واتركها 30 دقيقة لحد ما الفراخ تستوي."
+      },
+      {
+        "order": 4,
+        "instruction": "شيل الفراخ وحطها جانب، واغسل الأرز وضيفه للمرق."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركه على نار هادية 20 دقيقة لحد ما يستوي."
+      },
+      {
+        "order": 6,
+        "instruction": "حمّر الفراخ في الفرن على 200 درجة لمدة 10 دقايق وقدمها فوق الأرز."
+      }
+    ],
+    "tips": [
+      "استوي الفرخة في الصلصة الأول، وبعدين سيب الأرز يتسقّى في نفس المرقة بغطا مقفول عشان يخد نكهة البهارات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "onion",
+    "tomato"
+  ],
+  "cuisine": "سعودي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

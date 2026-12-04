@@ -1,0 +1,192 @@
+{
+ "version": 4,
+ "note": "Source: library expansion final v2 (section 2, six sides). Pairings are by dish type, mapped from the list's dish examples. Served as static data now; a backend can serve the same shape. v4: servedAsIs marks the sides that need no cooking (Ibrahim via main 2026-12-03).",
+ "sides": [
+  {
+   "id": "green_salad",
+   "name": "سلطة خضرا",
+   "kind": "salad",
+   "needs": [
+    "cucumber",
+    "tomato"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "yogurt_salad",
+   "name": "زبادي بالخيار",
+   "kind": "salad",
+   "needs": [
+    "yogurt",
+    "cucumber"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "tahini_salad",
+   "name": "طحينة",
+   "kind": "salad",
+   "needs": [
+    "tahini"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "white_rice",
+   "name": "أرز أبيض مفلفل",
+   "kind": "carb",
+   "needs": [
+    "rice"
+   ],
+   "servedAsIs": false
+  },
+  {
+   "id": "pickles",
+   "name": "مخلل",
+   "kind": "pickle",
+   "needs": [
+    "pickles"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "coleslaw",
+   "name": "كول سلو",
+   "kind": "salad",
+   "needs": [
+    "cabbage",
+    "mayonnaise"
+   ],
+   "servedAsIs": false
+  },
+  {
+   "id": "boiled_eggs",
+   "name": "بيض مسلوق",
+   "kind": "protein",
+   "needs": [
+    "eggs"
+   ],
+   "servedAsIs": false
+  },
+  {
+   "id": "white_cheese",
+   "name": "جبنة بيضا",
+   "kind": "extra",
+   "needs": [
+    "white_cheese"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "tomato_cuke",
+   "name": "طماطم وخيار",
+   "kind": "salad",
+   "needs": [
+    "tomato",
+    "cucumber"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "olives",
+   "name": "زيتون",
+   "kind": "pickle",
+   "needs": [
+    "olives"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "lentil_soup",
+   "name": "شوربة عدس",
+   "kind": "extra",
+   "needs": [
+    "lentils"
+   ],
+   "servedAsIs": false
+  }
+ ],
+ "pairings": {
+  "byDishType": {
+   "stew": [
+    "white_rice",
+    "green_salad",
+    "pickles"
+   ],
+   "rice": [
+    "yogurt_salad",
+    "green_salad"
+   ],
+   "legumes": [
+    "pickles",
+    "tahini_salad",
+    "green_salad"
+   ],
+   "soup": [
+    "green_salad"
+   ],
+   "grill": [
+    "green_salad",
+    "yogurt_salad",
+    "white_rice",
+    "tahini_salad"
+   ],
+   "stuffed": [
+    "green_salad",
+    "yogurt_salad"
+   ],
+   "fried": [
+    "tahini_salad",
+    "pickles",
+    "green_salad",
+    "coleslaw"
+   ],
+   "sandwich": [
+    "pickles",
+    "coleslaw",
+    "green_salad"
+   ],
+   "pasta": [
+    "green_salad"
+   ],
+   "eggs": [
+    "pickles",
+    "green_salad"
+   ],
+   "fish": [
+    "green_salad",
+    "tahini_salad"
+   ],
+   "dip": [
+    "pickles"
+   ],
+   "salad": []
+  },
+  "byDishId": {},
+  "byMeal": {
+   "breakfast": {
+    "companion": [
+     "boiled_eggs",
+     "white_cheese"
+    ],
+    "sides": [
+     "tomato_cuke",
+     "white_cheese",
+     "pickles",
+     "tahini_salad",
+     "olives"
+    ]
+   },
+   "dinner": {
+    "sides": [
+     "yogurt_salad",
+     "green_salad",
+     "tomato_cuke"
+    ],
+    "optional": [
+     "lentil_soup"
+    ]
+   }
+  }
+ }
+}

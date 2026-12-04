@@ -1,0 +1,145 @@
+{
+  "id": "eg-100",
+  "name": "أرز بالخلطة",
+  "recipe": {
+    "name": "أرز بالخلطة",
+    "description": "أرز بالخلطة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز بسمتي ذهبي منقوع ربع ساعة",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة سخنة",
+        "quantity": 6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل أسود",
+        "quantity": 3,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل وقرفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كبدة متقطعة مكعبات",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكسرات محمصة وزبيب",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط السكر والمية في حلة على النار مع التقليب لحد ما السكر ياخد لون دهبي."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الشوربة فورًا مع الملح والفلفل والقرفة والعسل الأسود."
+      },
+      {
+        "order": 3,
+        "instruction": "عند الغليان ضيف الأرز بعد تصفيته وضيف الزيت، وأول ما يغلي وطي النار وسيبه لحد ما يستوي (حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن السمنة في طاسة وشوح الكبدة مع ملح وفلفل وقرفة لحد ما تتغير لونها وتستوي من جوه (حوالي 5-7 دقايق)."
+      },
+      {
+        "order": 5,
+        "instruction": "في طاسة تانية حمر المكسرات والزبيب في سمنة لحد ما ياخدوا لون دهبي."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم الأرز وعلى وشه الكبدة والمكسرات والزبيب."
+      }
+    ],
+    "tips": [
+      "شوّح مكعبات الكبدة لوحدها دقايق وشيلها، ورجّعها فوق الأرز في الآخر مع المكسرات، الكبدة لو اتطولت بتقسو."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-100"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.880Z",
+  "sources": [
+    "https://www.elmostaqbal.com/616777/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d8%a3%d8%b1%d8%b2-%d8%a8%d8%a7%d9%84%d8%ae%d9%84%d8%b7%d8%a9-%d8%b2%d9%8a-%d8%a7%d9%84%d9%85%d8%b7%d8%a7%d8%b9%d9%85/"
+  ],
+  "coreIds": [
+    "rice",
+    "liver",
+    "mixed_nuts"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

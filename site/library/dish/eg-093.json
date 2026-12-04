@@ -1,0 +1,106 @@
+{
+  "id": "eg-093",
+  "name": "عيش بلدي",
+  "recipe": {
+    "name": "عيش بلدي",
+    "description": "عيش بلدي، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 10,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "خميرة فورية",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية دافية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "دوب الخميرة في المية الدافية وسيبها حوالي 10 دقايق لحد ما تتفاعل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف كوبين ونص من الدقيق مع الخلط المستمر لحد ما تتكون عجينة طرية."
+      },
+      {
+        "order": 3,
+        "instruction": "غطي البولة وسيب العجينة ترتاح حوالي 30 دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الملح والزيت وباقي الدقيق واعجن لحد ما العجينة تتماسك."
+      },
+      {
+        "order": 5,
+        "instruction": "كور العجينة أقراص وسيبها تختمر مرة تانية لحد ما تنتفخ (حوالي 30 دقيقة)."
+      },
+      {
+        "order": 6,
+        "instruction": "اخبز في فرن على 220 درجة لمدة حوالي 8 دقايق لحد ما ينتفخ وياخد لون ."
+      }
+    ],
+    "tips": [
+      "سخّن الفرن بالصاج جواه ربع ساعة قبل ما تخبز، العيش البلدي محتاج صدمة حرارة قوية أول ما ينزل عشان يطلع جيب فاضي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-093"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.879Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d8%b9%d9%8a%d8%b4-%d8%a7%d9%84%d8%a8%d9%84%d8%af%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d9%81%d9%8a-%d8%a7%d9%84%d8%a8%d9%8a%d8%aa-1921703"
+  ],
+  "coreIds": [
+    "flour",
+    "yeast",
+    "water"
+  ],
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

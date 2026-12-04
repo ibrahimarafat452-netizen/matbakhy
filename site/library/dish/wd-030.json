@@ -1,0 +1,208 @@
+{
+  "id": "wd-030",
+  "name": "موزاكا",
+  "recipe": {
+    "name": "موزاكا",
+    "description": "موزاكا، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 5,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باذنجانة شرايح طولية",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة شرايح طولية",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 450,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة وسكر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرنفل مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بشاميل",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صفار بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بارميزان مبشور",
+        "quantity": 85,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "إكليل جبل للتزيين",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس شرايح مقلية",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن للبشاميل",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اقلي شرايح الكوسة والباذنجان في 4 معالق زيت لحد ما تاخد لون دهبي وسيبها جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة كبيرة اطبخ البصل والثوم 4-5 دقايق لحد ما يطريوا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف القرفة والسكر والقرنفل واللحمة المفرومة وقلب لحد ما اللحمة تستوي ويبقى لونها بني وميفضلش فيها وردي."
+      },
+      {
+        "order": 4,
+        "instruction": "رص الطبقات في طبق فرن: كوسة وباذنجان وبطاطس، صلصة طماطم، لحمة، وبشاميل ممزوج بصفار البيض، وكرر."
+      },
+      {
+        "order": 5,
+        "instruction": "انهي بطبقة بشاميل ورش البارميزان."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخله فرن متوسط الحرارة على 190 درجة لمدة 15-20 دقيقة لحد ما الوش ياخد لون دهبي."
+      },
+      {
+        "order": 7,
+        "instruction": "زينه بإكليل الجبل وقدمه."
+      }
+    ],
+    "tips": [
+      "حمّر شرايح الباذنجان والكوسة في الفرن أو الطاسة، وافرد البشاميل فوقها لحد ما يتحمّر وش الموزاكا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-030"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.894Z",
+  "sources": [
+    "https://www.panasonic.com/ae/ar/consumer/cooking-learn/recipes/home-made-goodness/recipe-top-page/moussaka.html"
+  ],
+  "coreIds": [
+    "eggplant",
+    "zucchini",
+    "minced_beef",
+    "custom:bechamel",
+    "potato",
+    "milk"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

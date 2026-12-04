@@ -1,0 +1,126 @@
+{
+  "id": "eg-094",
+  "name": "بطاطس محمرة بالكمون",
+  "recipe": {
+    "name": "بطاطس محمرة بالكمون",
+    "description": "بطاطس محمرة بالكمون، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة كاري (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة طازجة للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشر البطاطس واغسلها وقطعها مكعبات صغيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق البطاطس في مية لحد ما تستوي جزئيًا وصفيها."
+      },
+      {
+        "order": 3,
+        "instruction": "دوب الزبدة في طاسة وضيف البطاطس ومعجون الطماطم وقلب دقيقتين."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الكاري والملح والفلفل والكمون وقلب على نار متوسطة حوالي 10 دقايق لحد ما البطاطس تتحمر وتتجانس النكهات."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها سخنة مع رشة كزبرة."
+      }
+    ],
+    "tips": [
+      "اسلق البطاطس نص سوى الأول وبعدين حمّرها في الزبدة، كده بتطلع طرية من جوه ومقرمشة من بره في وقت أقل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-094"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.879Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%a8%d8%b7%d8%a7%d8%b7%d8%b3-%d9%85%d8%ad%d9%85%d8%b1%d8%a9"
+  ],
+  "coreIds": [
+    "potato",
+    "butter",
+    "cumin"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

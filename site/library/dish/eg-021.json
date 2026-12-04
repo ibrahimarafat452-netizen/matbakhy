@@ -1,0 +1,147 @@
+{
+  "id": "eg-021",
+  "name": "فتة بالخل والثوم",
+  "recipe": {
+    "name": "فتة بالخل والثوم",
+    "description": "فتة بالخل والثوم، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 105,
+    "totalTimeMinutes": 120,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مكعبات",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش بلدي محمص ومقطع",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مدقوقة",
+        "quantity": 10,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم (اختيارية حسب العيلة)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق اللحمة مع ورق اللورا والحبهان ساعة ونص لحد ما تطرى (40 دقيقة في حلة الضغط)، واحتفظ بالشوربة."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل دقة الخل والثوم: دق الثوم مع الخل وشوية شوربة سخنة."
+      },
+      {
+        "order": 3,
+        "instruction": "بلل العيش المحمص بالدقة وشوية شوربة وافرشه في طبق التقديم."
+      },
+      {
+        "order": 4,
+        "instruction": "اسلق الأرز وحطه فوق العيش، واسقي الوش بشوية دقة."
+      },
+      {
+        "order": 5,
+        "instruction": "رتب قطع اللحمة فوق الأرز، ولو بتحب الصلصة ضيف طبقة صلصة طماطم متسبكة قبل اللحمة."
+      },
+      {
+        "order": 6,
+        "instruction": "زين الوش بسمن محمّر وقدمه سخن — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      }
+    ],
+    "tips": [
+      "دوق رغيف العيش في الخل والثوم وهو سخن، وبعدين صب مرق اللحمة المغلي فوقيه لحد ما يتشرب من غير ما يتحول لعجينة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-021"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.847Z",
+  "sources": [
+    "https://www.seriouseats.com/egyptian-fatta-recipe-7109578"
+  ],
+  "coreIds": [
+    "rice",
+    "bread",
+    "beef",
+    "vinegar",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

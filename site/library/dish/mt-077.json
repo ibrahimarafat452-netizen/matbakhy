@@ -1,0 +1,130 @@
+{
+  "id": "mt-077",
+  "name": "دورو وات بالفراخ والبيض",
+  "recipe": {
+    "id": "mt-077",
+    "name": "دورو وات بالفراخ والبيض",
+    "description": "فراخ بصلصة بصل حارة وبيض مسلوق.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 70,
+    "totalTimeMinutes": 90,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضات",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة وبابريكا",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البصل ناعم وحمّره في حلة من غير زيت 15 دقيقة ثم ضيف السمنة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والشطة والبابريكا وقلّب 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفراخ مع الليمون والملح وكوبين مية."
+      },
+      {
+        "order": 4,
+        "instruction": "اتركها على نار هادية 45 دقيقة لحد ما الفراخ تستوي."
+      },
+      {
+        "order": 5,
+        "instruction": "اسلق البيض 10 دقايق وقشره."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف البيض للصلصة وقدمها مع عيش."
+      }
+    ],
+    "tips": [
+      "اسلق البيض وشرّطه بالشوكة قبل ما تحطه في الصلصة، عشان الصوص الحار يدخل جواه ويتلوّن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "onion",
+    "eggs"
+  ],
+  "cuisine": "إثيوبي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "hm-052",
+  "name": "جبنة قريش بالعسل",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "areesh_cheese"
+  ],
+  "recipe": {
+    "name": "جبنة قريش بالعسل",
+    "description": "قريش حلو للفطار.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 2,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 3,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جبنة قريش",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوز",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط القريش في طبق.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 2,
+        "instruction": "صب العسل فوقها.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 3,
+        "instruction": "رش الجوز لو متاح وقدّمها مع عيش.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "القريش يتخلط بالعسل في الطبق عند التقديم، وهيفضل كريمي لو مافركتش الجبنة بقوة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-052"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "gl-020",
+  "name": "شوفان باللبن والعسل",
+  "cuisine": "western",
+  "coreIds": [
+    "oats",
+    "milk"
+  ],
+  "recipe": {
+    "name": "شوفان باللبن والعسل",
+    "description": "فطار سريع بالشوفان.",
+    "mealType": "breakfast",
+    "dishType": "generic",
+    "servings": 2,
+    "prepTimeMinutes": 2,
+    "cookTimeMinutes": 8,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "شوفان",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "موز",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الشوفان واللبن على نار هادية.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 2,
+        "instruction": "قلّب 6 دقايق لحد ما يتخن.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف العسل والموز.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "الشوفان يتسلق في اللبن ع النار الهادية مع تقليب، والعسل يتحط وهو في الطبق مش في الحلة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-020"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

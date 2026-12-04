@@ -1,0 +1,158 @@
+{
+  "id": "ar-008",
+  "name": "منسف أردني",
+  "recipe": {
+    "name": "منسف أردني",
+    "description": "منسف أردني، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "لحمة",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن جميد جاهز",
+        "quantity": 1.5,
+        "unit": "l",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ورقة غار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "هيل",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لوز محمص",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة خبز شراك",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية حسب الحاجة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط اللحمة في قدر الضغط مع ورق الغار والهيل وسيبها تستوي حوالي 40 لـ50 دقيقة لحد ما تتفكك بسهولة بالشوكة."
+      },
+      {
+        "order": 2,
+        "instruction": "انقع الأرز في مية مضاف لها الكركم."
+      },
+      {
+        "order": 3,
+        "instruction": "حط الأرز في حلة مع نص كوب الزيت و3 أكواب مية وتبل بالملح وسيبه يغلي، وبعدين وطي النار وغطيه لحد ما يستوي تمامًا."
+      },
+      {
+        "order": 4,
+        "instruction": "في حلة حط اللحمة وصب عليها اللبن الجميد وسيبها على النار لحد ما القوام يتماسك شوية."
+      },
+      {
+        "order": 5,
+        "instruction": "افرد خبز الشراك في قاع طبق التقديم واسكب الأرز فوقه."
+      },
+      {
+        "order": 6,
+        "instruction": "رص قطع اللحمة على الوش وزين باللوز المحمص."
+      },
+      {
+        "order": 7,
+        "instruction": "قدم المنسف مع اللبن الجميد السخن على جنب."
+      }
+    ],
+    "tips": [
+      "خفّف لبن الجميد بمغرفة من مرق اللحمة السخن بالتدريج وهو على النار، لو نزل مرة واحدة على المغلي هيتخثر ويتقطع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-008"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.908Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/32229/منسف-أردني-على-الطريقة-الأصلية/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "beef",
+    "rice",
+    "jameed",
+    "almonds"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

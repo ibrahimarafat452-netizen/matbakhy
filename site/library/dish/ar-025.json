@@ -1,0 +1,113 @@
+{
+  "id": "ar-025",
+  "name": "هريس",
+  "recipe": {
+    "name": "هريس",
+    "description": "هريس، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 225,
+    "totalTimeMinutes": 240,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "لحمة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حب هريس (قمح مجروش)",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة سيحة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية حسب الحاجة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل حب الهريس كذا مرة وانقعه في مية كذا ساعة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 2,
+        "instruction": "حط الهريس المنقوع في حلة عميقة مع اللحمة وغمرهم بالمية."
+      },
+      {
+        "order": 3,
+        "instruction": "سيبهم يغلوا على نار قوية ساعة تقريبًا وبعدين خفض النار وغطي الحلة."
+      },
+      {
+        "order": 4,
+        "instruction": "سيب الهريس على النار 2 لـ3 ساعات مع التقليب من وقت للتاني لحد ما حبات القمح تتفتح واللحمة تستوي وتتفكك ألياف."
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الشوربة اللي بتتكون على الوش في طبق على جنب."
+      },
+      {
+        "order": 6,
+        "instruction": "اضرب الهريس مع اللحمة بمعلقة خشب كبيرة أو في الخلاط مع شوية من مية الشوربة لحد ما يبقى خليط ناعم ومتجانس."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف الملح ودوق وظبطه على ذوقك."
+      },
+      {
+        "order": 8,
+        "instruction": "اسكب الهريس في طبق تقديم واسع واعمل حفرة في النص وحط فيها السمنة السيحة."
+      }
+    ],
+    "tips": [
+      "الهريس محتاج تقليب وهرس كل شوية وهو بينضج، ولو لقيته تقل زوّد مية مغلية مش باردة عشان القوام متبوظش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-025"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.917Z",
+  "sources": [
+    "https://sahhawhana.com/كيفية_عمل_الهريس"
+  ],
+  "coreIds": [
+    "wheat",
+    "beef",
+    "ghee"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

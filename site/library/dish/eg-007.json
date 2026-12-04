@@ -1,0 +1,123 @@
+{
+  "id": "eg-007",
+  "name": "فول بالطماطم والكزبرة",
+  "recipe": {
+    "name": "فول بالطماطم والكزبرة",
+    "description": "فول بالطماطم والكزبرة، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم ناضجة مقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرة مفرومة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شوح البصل في الزيت لحد ما يدبل، وضيف الثوم والطماطم."
+      },
+      {
+        "order": 2,
+        "instruction": "سيب الخليط يتسبك على نار هادية لحد ما الطماطم تعمل صلصة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفول والكمون وقلب وهرس شوية، وسيبه 5 دقايق ياخد من الطعم."
+      },
+      {
+        "order": 4,
+        "instruction": "اقفل النار ورش الكزبرة الخضرة وقدمه."
+      }
+    ],
+    "tips": [
+      "شوّح البصل والثوم الأول لحد ما يدبلوا، وبعدين الطماطم لحد ما تتسبك، وبعدها الفول، الترتيب ده اللي بيدي الصلصة طعمها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-007"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.842Z",
+  "sources": [
+    "https://arabicfoodtips.com/top-5-egyptian-foul-mudammas-recipes-fava-beans/"
+  ],
+  "coreIds": [
+    "fava",
+    "tomato",
+    "onion",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

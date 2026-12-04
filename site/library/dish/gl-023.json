@@ -1,0 +1,87 @@
+{
+  "id": "gl-023",
+  "name": "كوب كيك بالموز والشوفان",
+  "cuisine": "western",
+  "coreIds": [
+    "banana",
+    "oats",
+    "eggs"
+  ],
+  "recipe": {
+    "name": "كوب كيك بالموز والشوفان",
+    "description": "حلو بسيط بالموز والشوفان.",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "موز",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوفان",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اهرس الموز واخلطه بالبيض والشوفان والعسل.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "وزّع الخليط في قوالب وادخلها فرن 180 درجة 18 دقيقة.",
+        "durationMinutes": 18
+      },
+      {
+        "order": 3,
+        "instruction": "سيبه يبرد 10 دقايق قبل ما تطلعه من القالب، وبعدين قدّمه."
+      }
+    ],
+    "tips": [
+      "اهرس الموز كويس قبل الشوفان والبيض، ويتحط الخليط في الكوب لحد ثلثين بس عشان مايفيضش في الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-023"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

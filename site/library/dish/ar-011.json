@@ -1,0 +1,192 @@
+{
+  "id": "ar-011",
+  "name": "كوسا باللبن",
+  "recipe": {
+    "name": "كوسا باللبن",
+    "description": "كوسا باللبن، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 8,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 105,
+    "totalTimeMinutes": 120,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "كوسا صغيرة",
+        "quantity": 2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة ناعم",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل مفروم ناعم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح للحشو",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن زبادي",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للبن"
+      },
+      {
+        "name": "بيضة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للبن"
+      },
+      {
+        "name": "نشا",
+        "quantity": 2.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للبن"
+      },
+      {
+        "name": "مية باردة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للبن"
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للبن"
+      },
+      {
+        "name": "ملح للبن",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للبن"
+      },
+      {
+        "name": "فلفل للبن",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للبن"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شيل الطرفين من حبات الكوسا وقورها بالمقوار واغسلها."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل الحشو: سيح السمنة وقلب البصل دقايق، وضيف اللحمة وقلبها 5 لـ7 دقايق لحد ما يتغير لونها وتستوي، وتبل بالملح والفلفل وسيبه يبرد شوية."
+      },
+      {
+        "order": 3,
+        "instruction": "احشي حبات الكوسا بالحشو."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن زيت غزير واقلي الكوسا المحشي على دفعات 4 لـ6 دقايق لحد ما ياخد لون دهبي، وطلعه على طبق جانبي."
+      },
+      {
+        "order": 5,
+        "instruction": "اعمل اللبن: حط الزبادي مع البيضة والنشا والمية الباردة في حلة على نار متوسطة مع تقليب مستمر."
+      },
+      {
+        "order": 6,
+        "instruction": "قبل الغليان ضيف كريمة الطبخ والملح والفلفل وكمل تقليب لحد ما القوام يتقل."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف الكوسا المحشية وسيبها تغلي في اللبن 10 دقايق لحد ما تستوي وتتشرب من الطعم."
+      },
+      {
+        "order": 8,
+        "instruction": "ارفع من على النار وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اخفق اللبن الزبادي مع البيضة والنشا كويس وهو بارد قبل النار، وأول ما يغلي ماتبطّلش تقليب عشان مايفرطش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-011"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.911Z",
+  "sources": [
+    "https://www.justfood.tv/وصفات/31047/طريقة-عمل-كوسا-باللبن-على-الطريقة-الشامية"
+  ],
+  "coreIds": [
+    "zucchini",
+    "yogurt",
+    "minced_beef"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

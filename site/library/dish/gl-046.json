@@ -1,0 +1,105 @@
+{
+  "id": "gl-046",
+  "name": "بسلة بالبيض والطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "peas",
+    "eggs",
+    "tomato"
+  ],
+  "recipe": {
+    "name": "بسلة بالبيض والطماطم",
+    "description": "طاجن بسلة بالبيض.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بسلة",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل والطماطم 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البسلة وربع كوباية ماية و6 دقايق.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 3,
+        "instruction": "اكسر البيض وغطّي 4 دقايق.",
+        "durationMinutes": 4
+      }
+    ],
+    "tips": [
+      "البسلة المجمدة بتتحط في الطماطم على طول من غير سلق، والبيض يتكسر فوقها في الآخر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-046"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

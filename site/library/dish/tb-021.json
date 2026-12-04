@@ -1,0 +1,107 @@
+{
+  "id": "tb-021",
+  "name": "عيش بلدي بالبيض والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+    "bread",
+    "eggs",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-021",
+    "name": "عيش بلدي بالبيض والطماطم",
+    "description": "عيش مقطّع يتقلب مع بيض وطماطم في طاسة، فطار اقتصادي.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 7,
+    "totalTimeMinutes": 12,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع العيش لقمات صغيرة والطماطم والبصل صغير.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت وسوّح البصل 2 دقيقة وضيف الطماطم والملح 3 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف العيش وقلّب دقيقة، وبعدين اكسر البيض فوقه وقلّب 3 دقايق لحد ما يستوي.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 4,
+        "instruction": "قدّمه سخن على طول."
+      }
+    ],
+    "tips": [
+      "اغمس حتت العيش البلدي في الطماطم المقلية دقيقتين قبل البيض، عشان تشرب الطعم وتفضل طرية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

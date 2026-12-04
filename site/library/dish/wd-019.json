@@ -1,0 +1,165 @@
+{
+  "id": "wd-019",
+  "name": "دجاج بالليمون والزعتر",
+  "recipe": {
+    "name": "دجاج بالليمون والزعتر",
+    "description": "دجاج بالليمون والزعتر، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ منزوعة الجلد",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زعتر ناشف",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أوريجانو",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوزة الطيب",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة معصورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بشر ليمونة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ",
+        "quantity": 0.33,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط كل المكونات مع بعضها من غير المرقة."
+      },
+      {
+        "order": 2,
+        "instruction": "انقع الفراخ في الخلطة (حوالي ساعة)."
+      },
+      {
+        "order": 3,
+        "instruction": "حط الفراخ والخليط في طبق فرن وضيف المرقة."
+      },
+      {
+        "order": 4,
+        "instruction": "غلف الطبق بورق ألومنيوم وحطه في فرن سخن (حوالي 200 درجة) 20 دقيقة، وبعدين خفض الحرارة لـ170 وسيبه لحد ما يستوي تمامًا."
+      },
+      {
+        "order": 5,
+        "instruction": "الفراخ استوت لما تقطع أكبر قطعة وتلاقيها بيضا من جوه من غير وردي وعصارتها صافية."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفع الألومنيوم وحمر الفراخ من فوق لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمها سخنة مع خضار مشوي أو أرز أبيض."
+      }
+    ],
+    "tips": [
+      "افرد الفراخ بالنص المتساوي وسيبها في الليمون والزعتر 20 دقيقة، ولا تتأخر في الطبخ عشان ماتنشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-019"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.891Z",
+  "sources": [
+    "https://www.sayidaty.net/node/248481/%D9%85%D8%B7%D8%A8%D8%AE%D9%83/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D9%84%D9%84%D8%AD%D9%85%D9%8A%D8%A9/%D8%AF%D8%AC%D8%A7%D8%AC-%D8%A8%D8%A7%D9%84%D8%B2%D8%B9%D8%AA%D8%B1-%D9%88%D8%A7%D9%84%D9%84%D9%8A%D9%85%D9%88%D9%86-%D9%88%D8%AC%D8%A8%D8%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D9%84%D9%84%D8%B1%D8%AC%D9%8A%D9%85"
+  ],
+  "coreIds": [
+    "chicken",
+    "thyme",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

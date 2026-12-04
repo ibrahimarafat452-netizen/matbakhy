@@ -1,0 +1,171 @@
+{
+  "id": "wd-018",
+  "name": "كوردون بلو",
+  "recipe": {
+    "name": "كوردون بلو",
+    "description": "كوردون بلو، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 70,
+    "totalTimeMinutes": 90,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "صدور فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شرايح جبنة موتزاريلا",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسطرمة متقطعة شرايح",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقسماط",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الصدور بين قطعتين نايلون وادقها بمطرقة اللحمة لحد ما تبقى رفيعة."
+      },
+      {
+        "order": 2,
+        "instruction": "رش الملح والفلفل والبابريكا والثوم البودرة وافركها من الجهتين."
+      },
+      {
+        "order": 3,
+        "instruction": "على كل قطعة حط طبقة موتزاريلا وطبقة بسطرمة وطبقة جبنة تانية."
+      },
+      {
+        "order": 4,
+        "instruction": "لف الفراخ رول واقفل الأطراف بنايلون بإحكام."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخله التلاجة 60 دقيقة عشان يتماسك."
+      },
+      {
+        "order": 6,
+        "instruction": "جهز 3 أطباق: دقيق متبل، بيض مخفوق، بقسماط."
+      },
+      {
+        "order": 7,
+        "instruction": "غلف كل رول بالدقيق وبعدين البيض وبعدين البقسماط."
+      },
+      {
+        "order": 8,
+        "instruction": "سخن الزيت على نار متوسطة واقلي الرولات مع التقليب من وقت للتاني لحد ما تستوي وتتحمر من كل الجهات (حوالي 8-10 دقايق)."
+      },
+      {
+        "order": 9,
+        "instruction": "الفراخ استوت لما تقطع رول وتلاقيه أبيض من جوه من غير وردي والجبنة سايحة."
+      },
+      {
+        "order": 10,
+        "instruction": "قدمه سخن."
+      }
+    ],
+    "tips": [
+      "لف الجبنة والبسطرمة في صدر الفراخ المفرود، وثبّته بالدقيق والبيض والبقسماط عشان الجبنة ما تهرب وقت القلي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-018"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.891Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/36774/%D9%83%D9%88%D8%B1%D8%AF%D9%86-%D8%A8%D9%84%D9%88-%D8%AF%D8%AC%D8%A7%D8%AC/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "chicken",
+    "mozzarella",
+    "basturma",
+    "breadcrumbs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

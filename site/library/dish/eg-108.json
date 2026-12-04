@@ -1,0 +1,185 @@
+{
+  "id": "eg-108",
+  "name": "سبانخ باللحمة",
+  "recipe": {
+    "name": "سبانخ باللحمة",
+    "description": "سبانخ باللحمة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سبانخ مقطفة ومغسولة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة بقري مسلوقة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة اللحمة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا مفرومة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شبت مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير طماطم",
+        "quantity": 1,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة دوب معلقة سمنة وقلب البصل لحد ما يذبل، وضيف معلقة صغيرة ثوم وكزبرة ناشفة."
+      },
+      {
+        "order": 2,
+        "instruction": "قطع السبانخ فوق البصل وقلب كويس، وضيف رؤوس السبانخ مقطعة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الكزبرة الخضرا والشبت وقلب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والصلصة ونص كوب الأرز والملح والفلفل والبهارات، وسيبها لحد ما الأرز يستوي تمامًا (استواء الأرز علامة نضج الورق — حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف اللحمة المسلوقة وشوية شوربة وسيبها تتجانس."
+      },
+      {
+        "order": 6,
+        "instruction": "اعمل الطشة: حمر الثوم والكزبرة الناشفة في سمنة لحد ما ياخدوا لون، وضيفها على الحلة."
+      }
+    ],
+    "tips": [
+      "اعصر السبانخ المقطفة من ميتها بعد الغسيل، وضيفها على اللحمة المسلوقة في الآخر، السبانخ بتستوي في دقايق مش أكتر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-108"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.882Z",
+  "sources": [
+    "https://elbaladtv.net/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%aa%d8%ad%d8%b6%d9%8a%d8%b1-%d8%b7%d8%a8%d9%82-%d8%b3%d8%a8%d8%a7%d9%86%d8%ae-%d8%a8%d8%a7%d9%84%d9%84%d8%ad%d9%85%d8%a9-%d9%85%d8%b9-%d8%a7%d9%84%d8%b4%d9%8a%d9%81"
+  ],
+  "coreIds": [
+    "spinach",
+    "beef",
+    "rice"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

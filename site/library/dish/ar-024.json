@@ -1,0 +1,238 @@
+{
+  "id": "ar-024",
+  "name": "جريش",
+  "recipe": {
+    "name": "جريش",
+    "description": "جريش، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 135,
+    "totalTimeMinutes": 150,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية",
+        "quantity": 6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جريش منقوع ومصفى",
+        "quantity": 1.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري منقوع ومصفى",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة فراخ",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة للكشنة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت للكشنة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لومي مطحون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "هيل مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في حلة كبيرة وشوح البصل دقايق وبعدين ضيف الفراخ وقلبها لحد ما تاخد لون."
+      },
+      {
+        "order": 2,
+        "instruction": "صب المية المغلية وغطي الحلة وخفض النار وسيب الفراخ 40 لـ50 دقيقة لحد ما تستوي وتطري."
+      },
+      {
+        "order": 3,
+        "instruction": "اعمل الكشنة: سخن الزيت والزبدة في طاسة وشوح البصل المفروم دقايق لحد ما يدبل."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف اللومي المطحون والكركم والهيل والقرفة ورشة ملح ومعجون الطماطم وسيب الخليط على نار هادية وبعدين اطفي عليه."
+      },
+      {
+        "order": 5,
+        "instruction": "طلع الفراخ المسلوقة من المرقة وقطعها قطع صغيرة."
+      },
+      {
+        "order": 6,
+        "instruction": "حط الجريش والأرز المنقوع على مرقة الفراخ السخنة مع مكعب المرقة والكمون والملح واللبن وخفض النار وغطي الحلة لحد ما الجريش يستوي شوية."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف الفراخ المقطعة والزبادي وشوية مية سخنة وارجع غطي الحلة 40 لـ50 دقيقة لحد ما الجريش يستوي تمامًا ويبقى طري."
+      },
+      {
+        "order": 8,
+        "instruction": "اطفي النار وضيف عصير الليمون واهرس الجريش بمعلقة خشب لحد ما يبقى ناعم."
+      },
+      {
+        "order": 9,
+        "instruction": "اسكب الجريش في طبق التقديم ووزع الكشنة على الوش."
+      }
+    ],
+    "tips": [
+      "قلّب الجريش على نار هادية جدًا وزوّد اللبن السخن بالتدريج، النار العالية بتلزقه في القاع وبتحرقه قبل ما يفتح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-024"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.916Z",
+  "sources": [
+    "https://www.justfood.tv/وصفات/30195/طريقة-عمل-الجريش-السعودي"
+  ],
+  "coreIds": [
+    "wheat",
+    "chicken",
+    "milk",
+    "onion"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}
