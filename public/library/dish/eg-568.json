@@ -25,7 +25,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false,
         "substitute": "خيار"
       },
@@ -157,7 +157,8 @@
     "https://www.elbalad.news/6678377"
   ],
   "coreIds": [
-    "arugula"
+    "arugula",
+    "tomato"
   ],
   "cuisine": "مصري",
   "dishType": "salad",

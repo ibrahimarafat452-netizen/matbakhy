@@ -1342,8 +1342,7 @@
   "name": "فول نابت",
   "cuisine": "مصري",
   "coreIds": [
-   "fava",
-   "cumin"
+   "fava"
   ],
   "defIds": [
    "fava"
@@ -11948,7 +11947,8 @@
   "name": "سلطة بلدي بالجرجير",
   "cuisine": "مصري",
   "coreIds": [
-   "arugula"
+   "arugula",
+   "tomato"
   ],
   "defIds": [
    "arugula"

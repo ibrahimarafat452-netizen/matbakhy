@@ -17,7 +17,7 @@
         "quantity": 500,
         "unit": "g",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -25,7 +25,7 @@
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -95,8 +95,7 @@
     "https://theegyptiankitchen.com/sprouted-bean-snack-or-soup-ful-nabet/"
   ],
   "coreIds": [
-    "fava",
-    "cumin"
+    "fava"
   ],
   "cuisine": "مصري",
   "dishType": "legumes",

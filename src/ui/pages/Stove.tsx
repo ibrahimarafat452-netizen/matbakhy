@@ -285,7 +285,9 @@ export default function Stove() {
           {sw.offer === 'disabled'
             ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>
             : (
-              <button type="button" className={`swapbtn${sw.offer === 'sundus' ? ' ai' : ' secondary'}`} disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
+              // Ibrahim 2026-12-04: the Sundus pill is calm too - the same quiet weight as «غيّرهم», so the dishes stay
+              // the focus and nobody is nudged into pressing either button again. The sparkle alone marks it as Sundus.
+              <button type="button" className="swapbtn secondary" disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
                 {swapBusy ? <><Loader2 className="swapspin" size={18} aria-hidden />{U.results.busy}</>
                   : sw.offer === 'sundus' ? <><Sparkles size={18} aria-hidden />{U.results.swapAI}</>
                     : U.results.swap}
@@ -293,10 +295,8 @@ export default function Stove() {
             )}
         </div>
       )}
-      {/* owner report 2026-12-04: the bubble sat on the swap row's line («مفيش جديد في المكتبة»). When the row carries a
-          line it moves up, so the two never overlap at 360 or 412. */}
-      {sel === null && <div className={`bubble${sw.line || sw.offer === 'sundus' ? ' raised' : ''}`}>{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
-      {sel === null && <img className="shamsoon" src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
+      {sel === null && sw.offer !== 'sundus' && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
+      {sel === null && <img className={`shamsoon${sw.offer === 'sundus' ? ' gone' : ''}`} src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
     </div>
   );
 }

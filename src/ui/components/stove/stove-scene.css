@@ -82,9 +82,9 @@
   transform-origin:50% 96%;animation:stove-rock 2.4s ease-in-out infinite;z-index:5;
   transition:opacity .3s}
 @keyframes stove-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.stove-stage .shamsoon.gone{opacity:0;pointer-events:none}
 .stove-stage .bubble{position:absolute;left:8px;bottom:132px;background:#fffdf7;
   transition:bottom .25s ease}
-.stove-stage .bubble.raised{bottom:206px}
 .stove-stage .bubble{
   border:2.5px solid #B4781F;border-radius:14px;padding:6px 8px;font-size:12.5px;
   font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);
