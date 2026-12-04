@@ -5,25 +5,21 @@ its own goes on this list instead of borrowing a picture class it does not belon
 
 ## Still waiting (none as of 2026-12-04 22:50)
 
-The list is empty. Last two entries moved to class art: eg-554 فتة شاورما -> `fatteh`, eg-565 بطاطس بالصلصة في الفرن ->
-`potatotomato` (see `ART_CLASS_BY_ID` in `src/ui/mock/images.ts`).
+Nothing. The last seven dishes got their own drawn class (art agent sheet 6, wired in 2026-12-04):
 
-## Dishes with no picture of their own (checked against the index, 2026-12-04)
-
-Seven dish ids resolve to art that is honest but not of that dish. Five show the neutral placeholder on purpose
-(non-vegetable stuffings); two borrow the generic plate because `dishType: side` has no class of its own. They are
-waiting on their own art, and they are not on the table above because the table is for dishes that would otherwise
-borrow a WRONG class:
-
-| id | name | dishType |
+| id | name | class |
 | --- | --- | --- |
-| eg-024 | ممبار | stuffed |
-| eg-039 | فراخ محشية | stuffed |
-| eg-040 | بط محشي | stuffed |
-| eg-041 | حمام محشي | stuffed |
-| eg-096 | فلافل محشية | fried |
-| gl-022 | بطاطس بالفرن بالزعتر | side |
-| gl-045 | بطاطس بالجبنة الموتزاريلا | side |
+| eg-024 | ممبار | mombar |
+| eg-039 | فراخ محشية | stuffedchicken |
+| eg-040 | بط محشي | stuffedduck |
+| eg-041 | حمام محشي | stuffedpigeon |
+| eg-096 | فلافل محشية | stuffedfalafel |
+| gl-022 | بطاطس بالفرن بالزعتر | potatothyme |
+| gl-045 | بطاطس بالجبنة الموتزاريلا | potatomozzarella |
 
-How to re-check: run `stoveCardImage()` over `public/library/index.json`; a placeholder result or a `dish-type-generic-*`
-result means no picture of that dish.
+The map lives in `ART_CLASS_BY_ID` in `src/ui/mock/images.ts`; `ART_CLASSES` is typed from it, so a new class cannot be
+mapped without a folder of 3 variants. A test in `tests/unit/dish-art-classes.test.ts` keeps every library dish off the
+neutral plate and off the generic one.
+
+How to re-check: run `stoveCardImage()` over `public/library/index.json`. A placeholder result or a
+`dish-type-generic-*` result means a dish has no picture of its own again.

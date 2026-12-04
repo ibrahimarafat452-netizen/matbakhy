@@ -59,10 +59,17 @@ const NAME_PHOTOS: [RegExp, string][] = [
   [/محشي|محشى/, P.mahshi[0]!], [/بشاميل/, P.bechamel[0]!], [/أومليت|اومليت|عجة/, P.omelette[0]!], [/أرز بالفراخ|رز بالفراخ|فراخ بالرز|فراخ بالأرز/, P.riceChicken[0]!],
 ];
 /** Stuffed dishes whose stuffing is NOT vegetables (ممبار, stuffed chicken/duck/pigeon, stuffed falafel): the neutral placeholder until they get their own art. */
-export const NEUTRAL_ART_IDS = new Set(['eg-024', 'eg-039', 'eg-040', 'eg-041', 'eg-096']);
+/** Dishes with no honest photo. They show their own class drawing when they have one (see ART_CLASS_BY_ID), else the neutral plate. */
+export const NEUTRAL_ART_IDS = new Set(['eg-024', 'eg-039', 'eg-040', 'eg-041', 'eg-096', 'gl-022', 'gl-045']);
+/** The drawn class art for a dish id: 3 variants, pinned per id where the variants show different dishes. */
+export function classArt(id: string, name: string): string {
+  const cls = ART_CLASS_BY_ID[id]!;
+  return `/art/dish-types/dish-type-${cls}-${ART_VARIANT_BY_ID[id] ?? (hashString(name) % 3) + 1}.webp`;
+}
 export function recipeImage(r: { name: string; dishType: Recipe['dishType']; id?: string; ingredients?: { name: string }[] }): string {
-  // no honest photo yet: a vegetable-stuffing picture would show a different dish (QA 3 2026-12-04)
-  if (NEUTRAL_ART_IDS.has(r.id ?? '') || /ممبار/.test(r.name)) return PLACEHOLDER_IMAGE;
+  // no honest photo: a vegetable-stuffing picture would show a different dish (QA 3 2026-12-04).
+  // A dish that has its own class drawing shows it, here and on the stove card, rather than a blank plate.
+  if (NEUTRAL_ART_IDS.has(r.id ?? '') || /ممبار/.test(r.name)) return (r.id && ART_CLASS_BY_ID[r.id]) ? classArt(r.id, r.name) : PLACEHOLDER_IMAGE;
   const exact = EXACT[r.id ?? ''];
   if (exact) return exact;
   const byName = NAME_PHOTOS.find(([re]) => re.test(r.name));
@@ -86,8 +93,13 @@ export const INGREDIENT_PHOTOS: Record<string, string> = Object.fromEntries(
   ['potato','tomato','onion','garlic','zucchini','carrot','cucumber','pepper','eggplant','peas','green_beans','spinach','molokhia','cabbage','chicken','beef','minced_beef','fish','tuna','eggs','fava','white_beans','lentils','rice','pasta','bread','flour','milk','white_cheese','romi_cheese','mozzarella','yogurt','areesh_cheese','liver','sujuk','basturma','broccoli','cauliflower','chickpeas','oats','okra','shrimp','white_beans'].map((k) => [k, ing(k)]),
 );
 
-/** Dishes whose type art is a dedicated class (generated art, not a photo of the dish): pizza, sushi, artichoke... Keyed by dish id so dishType (library logic) is untouched. */
-export const ART_CLASS_BY_ID: Record<string, string> = {
+/** Every class that has drawn art (3 variants each). The map below is typed by this list, so a new class cannot be
+ *  mapped without also being added here (art agent 2026-12-04: mombar, stuffed birds, stuffed falafel, potato bakes). */
+export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip', 'fried', 'mombar', 'stuffedchicken', 'stuffedduck', 'stuffedpigeon', 'stuffedfalafel', 'potatothyme', 'potatomozzarella'] as const;
+export type ArtClass = (typeof ART_CLASSES)[number];
+
+/** Dishes whose type art is a dedicated class (generated art, not a photo of the dish): pizza, sushi, mombar... Keyed by dish id so dishType (library logic) is untouched. */
+export const ART_CLASS_BY_ID: Record<string, ArtClass> = {
   'wd-060': 'pizza', 'wd-061': 'pizza', 'wd-062': 'pizza', 'wd-006': 'pizza', 'wd-078': 'sushi', 'eg-544': 'artichoke', 'wd-079': 'cashew',
   'eg-554': 'fatteh', 'eg-565': 'potatotomato', 'eg-566': 'zucchini', 'eg-572': 'pickles', 'eg-573': 'pickles', 'eg-574': 'pickles', 'eg-575': 'pickles',
 };
@@ -97,18 +109,20 @@ export const ART_VARIANT_BY_ID: Record<string, number> = { 'wd-058': 1, 'wd-059'
 Object.assign(ART_CLASS_BY_ID, { 'eg-548': 'fried' }); // QA 3 item 4: pan-fried chicken in ghee showed the skewer platter (its dishType is grill); the vouched fried-chicken plate fits
 Object.assign(ART_VARIANT_BY_ID, { 'eg-548': 2 });
 Object.assign(ART_CLASS_BY_ID, { 'tb-034': 'bakedtray', 'tb-120': 'ratatouille', 'tb-124': 'freekeh', 'tb-126': 'turnip' });
-Object.assign(ART_CLASS_BY_ID, { 'eg-028': 'fried' }); // QA 3 item 3: كبدة إسكندراني (pan-fried liver) showed the chickpea/potato stew pool photo; the fried plate is the closest drawn class until it gets its own art
+Object.assign(ART_CLASS_BY_ID, { 'eg-028': 'fried' });
+// Seven dishes that had no picture of their own (docs/NEW-ART.md): their own drawn class, from the art agent's sheet 6.
+Object.assign(ART_CLASS_BY_ID, { 'eg-024': 'mombar', 'eg-039': 'stuffedchicken', 'eg-040': 'stuffedduck', 'eg-041': 'stuffedpigeon', 'eg-096': 'stuffedfalafel', 'gl-022': 'potatothyme', 'gl-045': 'potatomozzarella' }); // QA 3 item 3: كبدة إسكندراني (pan-fried liver) showed the chickpea/potato stew pool photo; the fried plate is the closest drawn class until it gets its own art
 Object.assign(ART_VARIANT_BY_ID, { 'eg-028': 1 });
-export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip', 'fried'];
+
 const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic','fried','dip','sandwich','salad','eggs','dessert','pasta','legumes','rice','fish']);
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a
  *  hash of the dish name so neighbours of the same type differ). Shamshon's inventions always get the fantasy card, never a real photo. */
 export const FANTASY_CARD = '/art/dish-types/dish-fantasy.webp';
 export function stoveCardImage(r: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }): string {
   if (r.inventedBy) return FANTASY_CARD;
-  if (NEUTRAL_ART_IDS.has(r.id ?? '') || /ممبار/.test(r.name)) return PLACEHOLDER_IMAGE;
   const cls = r.id ? ART_CLASS_BY_ID[r.id] : undefined;
-  if (cls) return `/art/dish-types/dish-type-${cls}-${ART_VARIANT_BY_ID[r.id!] ?? (hashString(r.name) % 3) + 1}.webp`;
+  if (cls) return classArt(r.id!, r.name);
+  if (NEUTRAL_ART_IDS.has(r.id ?? '') || /ممبار/.test(r.name)) return PLACEHOLDER_IMAGE;
   const src = recipeImage({ ...r, dishType: r.dishType as Recipe['dishType'] });
   if (!isPlaceholder(src)) return src;
   const t = DISH_TYPE_ART.has(r.dishType) ? r.dishType : 'generic';

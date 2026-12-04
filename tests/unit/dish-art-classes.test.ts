@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ART_CLASS_BY_ID, ART_CLASSES, ART_VARIANT_BY_ID, stoveCardImage } from '@/ui/mock/images';
+import { ART_CLASS_BY_ID, ART_CLASSES, ART_VARIANT_BY_ID, PLACEHOLDER_IMAGE, stoveCardImage } from '@/ui/mock/images';
 // New dish-art classes (Ibrahim 2026-12-04, "wrong picture" fix): generated art per class, 3 variants each, never a lookalike class.
 describe('dish art classes', () => {
   it('every class has its 3 files', () => {
@@ -23,5 +23,21 @@ describe('dish art classes', () => {
       expect(stoveCardImage({ id, name: 'x' + id, dishType: 'side' }), id).toBe(`/art/dish-types/dish-type-${f}.webp`);
     }
     expect(stoveCardImage({ id: 'gl-020', name: 'شوفان باللبن والعسل', dishType: 'generic' })).toMatch(/dish-type-oats-with-milk-[123]\.webp$/);
+  });
+
+  // 2026-12-04: the seven dishes that had no picture of their own now have one (art agent sheet 6, docs/NEW-ART.md).
+  it('the seven drawn dishes resolve to their own class, and no library dish falls back to the neutral plate', () => {
+    const idx = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as { id: string; name: string; dishType: string }[];
+    const want: Record<string, string> = { 'eg-024': 'mombar', 'eg-039': 'stuffedchicken', 'eg-040': 'stuffedduck', 'eg-041': 'stuffedpigeon', 'eg-096': 'stuffedfalafel', 'gl-022': 'potatothyme', 'gl-045': 'potatomozzarella' };
+    for (const [id, cls] of Object.entries(want)) {
+      const e = idx.find((x) => x.id === id)!;
+      const src = stoveCardImage({ id, name: e.name, dishType: e.dishType });
+      expect(src, id).toMatch(new RegExp(`dish-type-${cls}-[123]\\.webp$`));
+      expect(existsSync(`public${src}`), src).toBe(true);
+    }
+    const neutral = idx.filter((e) => stoveCardImage({ id: e.id, name: e.name, dishType: e.dishType }) === PLACEHOLDER_IMAGE).map((e) => e.id);
+    expect(neutral).toEqual([]);
+    const generic = idx.filter((e) => /dish-type-generic-/.test(stoveCardImage({ id: e.id, name: e.name, dishType: e.dishType }))).map((e) => e.id);
+    expect(generic).toEqual([]);
   });
 });
