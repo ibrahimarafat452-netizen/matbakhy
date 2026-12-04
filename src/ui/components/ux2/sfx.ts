@@ -13,8 +13,12 @@ const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia
 const speaking = () => { try { return !!window.speechSynthesis?.speaking; } catch { return false; } };
 const AC = (): typeof AudioContext | undefined => typeof window === 'undefined' ? undefined : window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
 
+/** true only after a real gesture: Chrome refuses (and logs a warning about) an AudioContext created or resumed before one */
+let unlocked = false;
+
 function ensure(): AudioContext | null {
   if (ctx) return ctx;
+  if (!unlocked) return null;
   const A = AC(); if (!A) return null;
   try { ctx = new A(); master = ctx.createGain(); master.gain.value = 2.4; const soft = ctx.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 9500; soft.Q.value = 0.5; const pres = ctx.createBiquadFilter(); pres.type = 'peaking'; pres.frequency.value = 2800; pres.Q.value = 0.8; pres.gain.value = 4; const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.2; master.connect(pres); pres.connect(soft); soft.connect(comp); comp.connect(ctx.destination); } catch { return null; }
   return ctx;
@@ -104,9 +108,12 @@ function syncAmbient(): void {
 
 /** wiring (UX2 only): sounds start after the first user gesture; clicks are mapped to cues by what was pressed */
 export function initSfx(): () => void {
+  // the first gesture is what opens the audio door: nothing is created or resumed before it (a hidden tab or a phone
+  // that never gets a tap must not spam the console with autoplay warnings)
+  const unlock = () => { if (unlocked) return; unlocked = true; ensure(); syncAmbient(); };
   const onClick = (e: Event) => {
+    unlock();
     const t = e.target as Element | null; if (!t?.closest) return;
-    ensure(); syncAmbient();
     const b = t.closest('button, a, [role="button"]'); if (!b) return;
     if (b.closest('.plank')) return play('pick');
     if (b.matches('[aria-pressed]')) return play(b.getAttribute('aria-pressed') === 'true' ? 'drop' : 'tap'); // adding an ingredient: the soft marimba tick
@@ -115,9 +122,12 @@ export function initSfx(): () => void {
     if (b.matches('.imm-next, .imm-prev')) return; // the cooking card plays its own step / finish cue
     play('tap');
   };
-  const onVis = () => syncAmbient();
+  const onVis = () => { if (unlocked) syncAmbient(); };
+  const onKey = () => unlock();
+  document.addEventListener('pointerdown', unlock, true);
+  document.addEventListener('keydown', onKey, true);
   document.addEventListener('click', onClick, true);
   document.addEventListener('visibilitychange', onVis);
-  const timer = setInterval(syncAmbient, 2000); // follows the Settings switch, the voice and reduced motion
-  return () => { document.removeEventListener('click', onClick, true); document.removeEventListener('visibilitychange', onVis); clearInterval(timer); ambient?.stop(); };
+  const timer = setInterval(() => { if (unlocked) syncAmbient(); }, 2000); // follows the Settings switch, the voice and reduced motion
+  return () => { document.removeEventListener('pointerdown', unlock, true); document.removeEventListener('keydown', onKey, true); document.removeEventListener('click', onClick, true); document.removeEventListener('visibilitychange', onVis); clearInterval(timer); ambient?.stop(); unlocked = false; };
 }
