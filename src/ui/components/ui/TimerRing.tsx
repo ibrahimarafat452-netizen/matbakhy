@@ -32,7 +32,9 @@ export function TimerRing({ cd, size = 220, stroke = 10, light, big }: { cd: Ret
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={fg} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - frac)} style={{ transition: 'stroke-dashoffset 1s linear' }} />
         </svg>
         <div className={`absolute inset-0 flex flex-col items-center justify-center tabular-nums ${light ? 'text-cream' : 'text-olive'}`} dir="ltr">
-          <span className={`${big ? 'text-6xl' : 'text-4xl'} font-bold`}>{fmt(cd.left)}</span>
+          {/* main 2026-12-04: the label was a fixed size, so «25:00» ran outside a 64px ring while «2:00» fitted.
+              The digits are sized from the character count and the ring, so any length sits inside the same circle. */}
+          <span className="font-bold leading-none" style={{ fontSize: Math.round(Math.min(size * (big ? 0.28 : 0.34), (size * 0.86) / (fmt(cd.left).length * 0.6))) }}>{fmt(cd.left)}</span>
           {cd.left === 0 && <span className="mt-1 text-base" dir="rtl">{S.cook.timerDone}</span>}
         </div>
       </div>
