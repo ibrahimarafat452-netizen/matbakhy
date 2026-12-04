@@ -11,7 +11,7 @@ export const MASCOT = {
   } as Record<MascotPose, string>,
   ratio: 800 / 700, // height / width of the source art
   /** Designer's text (neutral wording; shorter alternative: «قول عندك إيه... وأنا أتصرّف!»). Kept here, not in ar.ts (developer-owned); move it when merging. */
-  hello: 'أهلاً! أنا سندس — قول لي عندك إيه في التلاجة وهنطبخ أحلى أكلة',
+  hello: 'أهلاً! أنا سندس، قول لي عندك إيه في التلاجة وهنطبخ أحلى أكلة',
   bubbleMs: 4500,
 };
 

@@ -99,7 +99,7 @@ export function Ux2Settings() {
               {meals.map((m) => (
                 <div key={m} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className="text-base font-medium">{U.reminder.meals[m]}</span>
-                  <TimePick12 value={rem.times[m]} label={`${U.reminder.timeLabel} — ${U.reminder.meals[m]}`} onChange={(t) => void pickTime(m, t)} />
+                  <TimePick12 value={rem.times[m]} label={`${U.reminder.timeLabel}، ${U.reminder.meals[m]}`} onChange={(t) => void pickTime(m, t)} />
                 </div>
               ))}
             </div>

@@ -75,7 +75,7 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
     const allMissing = miss === items.length;
     return (
       <div className="spread-line"><b>{SP.title}:</b> {items.map((i) => (i.status === 'missing' && !allMissing ? `${i.side.name} (${SP.missingShort.replace(':', '')})` : i.side.name)).join('، ')}
-        {allMissing ? <> — {SP.allMissing}</> : null}
+        {allMissing ? <>، {SP.allMissing}</> : null}
       </div>
     );
   }
