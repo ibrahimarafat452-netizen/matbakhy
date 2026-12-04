@@ -16,6 +16,7 @@ Run `scripts/release-production.sh`; never `wrangler pages deploy` by hand.
    `ensure_ascii=False`). A test pins the reviewed count.
 
 ## Log
+- 2026-12-04 22:19  Surprise is Egyptian-only. Deployment 586a8795 @ 00249c3. `surprisePool` now draws from dishes tagged مصري/egyptian (359 of the indexed dishes); foreign dishes stay reachable by search. 16 live taps at 390/360 returned Egyptian dishes only. Unit test `tests/unit/surprise-pool.test.ts`. Also: `.github/workflows/deploy.yml` no longer runs on push (it would deploy with the repo toml and overwrite production env); manual `workflow_dispatch` only.
 - 2026-12-04 22:10  Library-only launch. Deployment c77f34e6 @ ad3c7bc. DISH_AI_ENABLED=0 and the client built without VITE_DISH_AI, so the «سندس تعملها» button is gone. Turn AI back on with `DISH_AI=1 scripts/release-production.sh` once the dish quality gates are proven. Qualifier note («مفيش عندنا ... من غير جمبري») before opening a dish that lacks a typed ingredient; neutral art for ممبار and non-vegetable stuffed dishes; favicon.ico, 404s for sitemap/.env/package.json; sw cache renamed matbakhy-.
 - 2026-12-04 PM  QA 3 fixes: dish-by-name AI (empty-ingredients prompt, empty answer no longer ends the chain), `/cook/<uuid>`
   resolves stored AI dishes, no unrelated library dishes for a named dish, dish budget 14 s, method + language quality
