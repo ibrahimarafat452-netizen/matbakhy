@@ -114,8 +114,9 @@ describe('C3 failure injection at every position (what the user gets)', () => {
     console.log('AUDIT all-fail status', r.status, 'ms', ms, 'calls', calls.join('>')); expect([503, 504]).toContain(r.status); expect(ms).toBeLessThan(5000);
   });
   it('all fail and a library near-miss exists -> 200 library-closest (safe answer, never a raw error)', async () => {
+    // fixture name no longer says «بالبسلة»: an ingredient named in the title is defining (scoring.ts isDefining/inTitle), so missing it hides the dish by the zone rule (owner 2026-12-04); peas here is a true secondary.
     const plan: any = {}; for (const x of NAMES) plan[x] = '500'; install(plan); const rec = goodRecipes()[0];
-    const r = await run(env({ LIBRARY_MULTI: '' }), { libraryIndex: [{ id: 'n1', name: 'فراخ بالرز بالبسلة', coreIds: ['chicken', 'rice', 'peas'], reviewed: true, hasContent: true, dishType: 'rice', mealTypes: ['lunch'] }], libraryDishes: { n1: { id: 'n1', name: 'فراخ بالرز بالبسلة', recipe: rec, reviewed: true, source: 'pipeline', addedAt: '2026-12-02T00:00:00Z' } } });
+    const r = await run(env({ LIBRARY_MULTI: '' }), { libraryIndex: [{ id: 'n1', name: 'فراخ بالرز', coreIds: ['chicken', 'rice', 'peas'], reviewed: true, hasContent: true, dishType: 'rice', mealTypes: ['lunch'] }], libraryDishes: { n1: { id: 'n1', name: 'فراخ بالرز', recipe: rec, reviewed: true, source: 'pipeline', addedAt: '2026-12-02T00:00:00Z' } } });
     expect(r.status).toBe(200); expect(await model(r)).toBe('library-closest');
   });
   it('all providers hang -> returns at the overall budget with a typed 504/503', async () => {

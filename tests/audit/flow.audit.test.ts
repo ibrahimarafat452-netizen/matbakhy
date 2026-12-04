@@ -45,8 +45,9 @@ describe('F2 LIBRARY_MULTI=1 flow (staging file ships this flag in the shared [v
     expect(r.status).toBe(200); expect(p.calls).toBe(0);
   });
   it('near miss (secondary missing) is served before any AI call', async () => {
+    // fixture name no longer says «بالكريمة»: an ingredient named in the title is defining (scoring.ts isDefining/inTitle), so missing it hides the dish by the zone rule (owner 2026-12-04). The cream here is a true secondary.
     const p = ai(); const e = mk({ LIBRARY_MULTI: '1' });
-    const r = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فراخ' }, { name: 'رز' }], count: 1 })), e, { providers: [p], libraryIndex: [{ id: 'n1', name: 'فراخ بالرز بالكريمة', coreIds: ['chicken', 'rice', 'cream'], reviewed: true, hasContent: true, dishType: 'rice', mealTypes: ['lunch'] }], libraryDishes: { n1: hook('n1', 'فراخ بالرز بالكريمة', 'فراخ') } });
+    const r = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فراخ' }, { name: 'رز' }], count: 1 })), e, { providers: [p], libraryIndex: [{ id: 'n1', name: 'فراخ بالرز', coreIds: ['chicken', 'rice', 'cream'], reviewed: true, hasContent: true, dishType: 'rice', mealTypes: ['lunch'] }], libraryDishes: { n1: hook('n1', 'فراخ بالرز', 'فراخ') } });
     expect(r.status).toBe(200); expect(p.calls).toBe(0);
   });
   it('library has nothing at all -> AI is called and costs one quota unit (design: AI only when the library is empty)', async () => {

@@ -140,8 +140,8 @@ describe('L4 near-miss: essential vs non-essential, 1-2 missing', () => {
   it('3 missing core items is never a near-miss (limit 2)', () => {
     expect(closestLibrary(ctx(['فراخ']), [E('m3', 'طبق', ['chicken', 'rice', 'okra', 'tomato'])], false)).toEqual([]);
   });
-  it('coverage floor: 1 of 3 core items present (33%) is rejected; 2 of 3 (67%) is kept', () => {
-    expect(MIN_COVERAGE).toBe(0.5);
+  it('no percentage floor (owner 2026-12-03/04, library.ts:171 MIN_COVERAGE = 0): a dish is hidden only when a defining item is missing with no swap; chicken alone misses the rice base (hidden), chicken + rice keeps it', () => {
+    expect(MIN_COVERAGE).toBe(0);
     const one = closestLibrary(ctx(['فراخ']), [E('c1', 'طبق', ['chicken', 'rice', 'okra'])], false);
     const two = closestLibrary(ctx(['فراخ', 'رز']), [E('c2', 'طبق', ['chicken', 'rice', 'okra'])], false);
     expect(one.length).toBe(0); expect(two.map((e) => e.id)).toEqual(['c2']);
@@ -175,7 +175,10 @@ describe('L5 real index sweeps', () => {
     }
     // بسطرمة (cured pastirma) is a sandwich/breakfast item; the library has no Egyptian lunch dish built on it.
     // Everything else must be answerable at lunch. Adding a real بسطرمة lunch recipe is content work, not a matching fix.
-    const allowedNoLunch = ['بسطرمة'];
+    // أصابع كابوريا (crab_sticks, taxonomy.ts:209) appears in one dish only, wd-078 سوشي كاليفورنيا, whose defining items are sushi_rice and
+    // nori (defIds). Alone it hides that dish by the zone rule (hiddenFor, library.ts:113, owner 2026-12-04: hide only when a defining item
+    // is missing with no swap), so nothing is offered. A real crab-stick lunch dish is content work, like بسطرمة.
+    const allowedNoLunch = ['بسطرمة', 'أصابع كابوريا'];
     const unexpected = empty.filter((n) => !allowedNoLunch.includes(n));
     console.log('AUDIT proteins with NO dish at lunch:', empty);
     expect(unexpected).toEqual([]);
