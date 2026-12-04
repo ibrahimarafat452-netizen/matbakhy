@@ -88,11 +88,11 @@ export const SWAP_FAMILIES: readonly (readonly string[])[] = [
 const familyOf = (id: string): readonly string[] => SWAP_FAMILIES.find((f) => f.includes(id)) ?? [];
 /** Arabic names for the library ids the catalog does not carry (custom: ids and a few real foods), so a card never shows a raw id or silently drops a missing item. */
 export const EXTRA_NAMES: Readonly<Record<string, string>> = {
-  'custom:custard': 'كاسترد', 'custom:bechamel': 'بشاميل', 'custom:kecap_manis': 'كيكاب مانيس', 'custom:dried_lime': 'ليمون أسود (لومي)', 'custom:corn': 'درة',
-  'custom:sun_dried_tomato': 'طماطم مجففة', 'custom:pickled_carrot': 'جزر مخلل', 'custom:gochujang': 'غوتشوجانج', 'custom:coconut_milk': 'لبن جوز الهند',
+  'custom:custard': 'كاسترد', 'custom:bechamel': 'بشاميل', 'custom:kecap_manis': 'كيتشاب مانيس', 'custom:dried_lime': 'ليمون أسود مجفف', 'custom:corn': 'ذرة',
+  'custom:sun_dried_tomato': 'طماطم مجففة', 'custom:pickled_carrot': 'جزر مخلل', 'custom:gochujang': 'جوتشوجانج', 'custom:coconut_milk': 'لبن جوز الهند',
   'custom:kimchi': 'كيمتشي', 'custom:pizza_dough': 'عجينة بيتزا', 'custom:teriyaki_sauce': 'صلصة تيرياكي', 'custom:pesto': 'بيستو', 'custom:peanut_butter': 'زبدة فول سوداني',
-  turkey: 'ديك رومي', nori: 'أعشاب نوري', salmon: 'سلمون', artichoke: 'خرشوف', puff_pastry: 'عجينة ورقية', cashew: 'كاجو', sushi_rice: 'أرز سوشي',
-  lamb_ribs: 'ريش ضاني', mokhasi: 'مخاصي', beetroot: 'بنجر', green_fava: 'فول أخضر', crab_sticks: 'كابوريا (كراب ستيك)', lamb_leg: 'فخذة ضاني',
+  turkey: 'ديك رومي', nori: 'ورق نوري', salmon: 'سلمون', artichoke: 'خرشوف', puff_pastry: 'عجينة مورقة (بف باستري)', cashew: 'كاجو', sushi_rice: 'أرز سوشي',
+  lamb_ribs: 'ريش ضاني', mokhasi: 'مخاصي', beetroot: 'بنجر', green_fava: 'فول أخضر', crab_sticks: 'كراب ستيك (عيدان كابوريا)', lamb_leg: 'فخذة ضاني',
 };
 const nameOfId = (id: string): string => getById(id)?.nameAr || EXTRA_NAMES[id] || (id.startsWith('custom:') ? id.slice(7) : '');
 /** A pick also counts as its family for finding dishes: tilapia is a fish pick, beef a lamb pick (the card then names the swap). */
@@ -492,12 +492,21 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     const fit = new Set(w.items.map((x) => x.c));
     strong = strong.filter((c) => fit.has(c)); near = near.filter((c) => fit.has(c)); dropped = w.dropped;
   }
-  const seen: LibraryIndexEntry[] = [];
+  // a swap page (names already shown are excluded): the dishes shown before count as held, so a near-duplicate sibling of a shown dish stays
+  // suppressed instead of coming back later (it used to return as a «ready» dish after near ones, breaking ready -> 1-2 -> 3+ order)
+  const shownKeys = new Set(ctx.excluded.map(exclusionKey));
+  const shownBefore = shownKeys.size ? index.filter((e) => shownKeys.has(exclusionKey(e.name))) : [];
+  const seen: LibraryIndexEntry[] = [...shownBefore];
   // between near-duplicates the dish with fewer missing wins, then the one whose NAME says more of the cook's picks, then the better ranked
   const better = (a: Cand, b: Cand): boolean => prefersNearDuplicate(a.e, b.e, a.missing, b.missing, sel);
-  const strongOut = diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit);
-  seen.length = 0; strongOut.forEach((e) => seen.push(e));
-  return { strong: strongOut, near: dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e), dropped };
+  // first page: one of each near-duplicate group. Later pages: a dish that duplicates one ALREADY SHOWN stays suppressed, but dishes that only
+  // resemble each other are all served in zone order, so a sibling can never return one per page (a «ready» dish after near ones).
+  const paged = shownBefore.length > 0;
+  const notShown = (c: Cand): boolean => !shownBefore.some((x) => x.id === c.e.id || sameDish(x, c.e));
+  const strongOut = paged ? diversify(strong.filter(notShown), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit);
+  seen.length = 0; shownBefore.forEach((e) => seen.push(e)); strongOut.forEach((e) => seen.push(e));
+  const nearOut = paged ? near.filter(notShown).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e);
+  return { strong: strongOut, near: nearOut, dropped };
 }
 
 /** Load and validate a stored dish; returns a serveable Recipe or null (bad/missing data -> caller falls through to the AI chain).

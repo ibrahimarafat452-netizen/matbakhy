@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { closestLibrary, expandPicks, haveSet, hiddenFor, missingLabels, multiLibrary, zoneOf, zoneSort } from '../../functions/_lib/library';
+import { EXTRA_NAMES, closestLibrary, expandPicks, haveSet, hiddenFor, missingLabels, multiLibrary, zoneOf, zoneSort } from '../../functions/_lib/library';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
@@ -91,5 +91,9 @@ describe('missing labels are always Arabic words, never a raw id', () => {
     const bad: string[] = [];
     for (const d of index) for (const id of d.coreIds) { const probe = e({ id: 'p', coreIds: [id], defIds: [id] }); const l = missingLabels(probe, new Set()); if (!l.length || !/[\u0600-\u06FF]/.test(l[0]!)) bad.push(d.id + ':' + id); }
     expect(bad).toEqual([]);
+  });
+  it('no extra name is empty or contains a Latin letter (allergy/vegan labels stay honest: crab sticks are not crab)', () => {
+    for (const [id, nm] of Object.entries(EXTRA_NAMES)) { expect(nm.trim().length, id).toBeGreaterThan(0); expect(nm, id).not.toMatch(/[A-Za-z]/); }
+    expect(EXTRA_NAMES.crab_sticks).toContain('كراب ستيك');
   });
 });
