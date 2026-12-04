@@ -12,9 +12,10 @@ export default function DishLink() {
   const { id = '' } = useParams();
   const nav = useNavigate();
   const [missing, setMissing] = useState(false);
+  const badId = !ID_RE.test(id);
   useEffect(() => {
     let alive = true;
-    if (!ID_RE.test(id)) { setMissing(true); return; }
+    if (badId) return;
     void libraryRecipeById(id).then((r) => {
       if (!alive) return;
       if (!r || !r.id) { setMissing(true); return; }
@@ -23,6 +24,6 @@ export default function DishLink() {
       nav(`/cook/${r.id}`, { replace: true });
     });
     return () => { alive = false; };
-  }, [id, nav]);
-  return missing ? <NotFound /> : null;
+  }, [badId, id, nav]);
+  return badId || missing ? <NotFound /> : null;
 }
