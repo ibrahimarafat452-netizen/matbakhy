@@ -1,7 +1,7 @@
 // Server-side recipe library: match -> serve (no provider calls) and intake (store validated generations).
 // Owner decision 2026-12-02 (via main). All behaviour is behind env flags, default OFF:
 //   LIBRARY_ENABLED=1            master switch
-//   LIBRARY_COUNTS_QUOTA=1       owner decision (a) pending: a library serve uses one of the device's 5/day
+//   LIBRARY_COUNTS_QUOTA=1       owner decision (a) pending: a library serve uses one of the device's 3/day
 //   LIBRARY_SERVE_UNREVIEWED=1   owner decision (b) pending: serve dishes the reviewer has not passed yet
 import { normalizeText, stripArticle } from '../../src/lib/ingredients/normalize';
 import { CATALOG, customId, getById, matchCatalog } from '../../src/lib/ingredients/taxonomy';

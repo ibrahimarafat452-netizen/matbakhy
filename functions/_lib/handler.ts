@@ -388,7 +388,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   }
 
   // Library first (design agreed with the owner via main): strong match, then near misses, then the closest fallback.
-  // Only when the library has nothing usable at all does the request go to AI, and then it costs one of the 5/day.
+  // Only when the library has nothing usable at all does the request go to AI, and then it costs one of the 3/day.
   if (!invent && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') {
     const closest = await serveClosest();
     if (closest) {

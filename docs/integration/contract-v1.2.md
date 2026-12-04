@@ -36,6 +36,6 @@ Other refusals (GLOBAL_DAILY, BURST, IP_DAILY) keep their own text and must neve
 - If counters cannot be read, a request is never treated as first-of-day; it is refused with the service-wide reason (busy, try later), never with the user's own quota message. Failed KV writes are kept in isolate memory so counters do not silently become unlimited.
 - D1 (or a Durable Object) would add an atomic conditional increment (UPDATE ... WHERE n < limit), making the limits exact under concurrency and removing the 1,000 writes/day wall. It needs an owner action (token permission or creating the database).
 
-## Per-user daily limit: 5 (owner decision, adjustable)
-- `QUOTA_PER_DAY = "5"` in wrangler.toml (code default also 5). All user strings read `quota.limit`, so changing the number needs no UI change.
-- Capacity effect (arithmetic on the proposed caps, not a measurement): the global cap of 300 generations/day covers 60 devices at the full 5 (it covered 100 at 3). Real use is lower than the maximum, so more devices fit; the newcomer reserve still protects first-of-day requests. Global 300, extras 180 and IP caps are unchanged. KV writes per generation are unchanged, so the 1,000 writes/day budget is hit at the same number of generations, not devices.
+## Per-user daily limit: 3 (owner decision 2026-12-04, adjustable)
+- `QUOTA_PER_DAY = "3"` in wrangler.toml (code default 5 when the env var is absent). All user strings read `quota.limit`, so changing the number needs no UI change.
+- Capacity effect (arithmetic on the caps, not a measurement): the global hard stop is 137 generations/day with a newcomer reserve of 109, so at the full 3/day about 45 devices are covered before only first-of-day requests pass. Real use is lower than the maximum, so more devices fit. KV writes per generation are unchanged, so the 1,000 writes/day budget is hit at the same number of generations, not devices.
