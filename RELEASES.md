@@ -16,6 +16,7 @@ Run `scripts/release-production.sh`; never `wrangler pages deploy` by hand.
    `ensure_ascii=False`). A test pins the reviewed count.
 
 ## Log
+- 2026-12-04 22:10  Library-only launch. Deployment c77f34e6 @ ad3c7bc. DISH_AI_ENABLED=0 and the client built without VITE_DISH_AI, so the «سندس تعملها» button is gone. Turn AI back on with `DISH_AI=1 scripts/release-production.sh` once the dish quality gates are proven. Qualifier note («مفيش عندنا ... من غير جمبري») before opening a dish that lacks a typed ingredient; neutral art for ممبار and non-vegetable stuffed dishes; favicon.ico, 404s for sitemap/.env/package.json; sw cache renamed matbakhy-.
 - 2026-12-04 PM  QA 3 fixes: dish-by-name AI (empty-ingredients prompt, empty answer no longer ends the chain), `/cook/<uuid>`
   resolves stored AI dishes, no unrelated library dishes for a named dish, dish budget 14 s, method + language quality
   gates, library-first fuzzy dish match, fridge carried-picks notice, minors. Version 1.0.
