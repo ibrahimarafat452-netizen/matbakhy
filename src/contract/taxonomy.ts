@@ -159,7 +159,7 @@ export const TAXONOMY: readonly TaxonomyEntry[] = [
   { id: 'orange_blossom_water', nameAr: 'ماء زهر', category: 'extras', role: 'typing' },
   { id: 'fresh_coriander', nameAr: 'كزبرة خضرا', category: 'extras', role: 'pantry' },
   { id: 'dill', nameAr: 'شبت', category: 'extras', role: 'pantry' },
-  { id: 'arugula', nameAr: 'جرجير', category: 'extras', role: 'pantry' },
+  { id: 'arugula', nameAr: 'جرجير', category: 'vegetables', role: 'secondary' },
   { id: 'cloves', nameAr: 'قرنفل', category: 'extras', role: 'pantry' },
   { id: 'onion_powder', nameAr: 'بصل بودرة', category: 'extras', role: 'pantry' },
   { id: 'garlic_powder', nameAr: 'ثوم بودرة', category: 'extras', role: 'pantry' },
