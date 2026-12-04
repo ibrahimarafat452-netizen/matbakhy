@@ -5,14 +5,18 @@ const dir = 'public/library/dish';
 const CUE = /يستو[يو]ا?|تستو[يو]ا?|يتماسك|تتماسك|العصارة|وردي|يتفتت|٧٥|75|مطفي|ملفوف|ذهبي|ذهبية/;
 // «مفروم» alone matches «بقدونس مفروم» / «بصلة مفرومة», so mince only counts with its meat
 const PROTEIN = ['فراخ', 'دجاج', 'لحمة', 'لحم', 'لحمة مفرومة', 'لحم مفروم', 'كفتة', 'سمك', 'جمبري', 'كبدة', 'سجق', 'بسطرمة'];
-/** What users actually get: only reviewed dishes are served (LIBRARY_SERVE_UNREVIEWED is unset). The merge sets
- *  reviewed=true only for dishes that passed the structural and food-safety pass (main 2026-12-03). */
+/** What users actually get: every dish with a recipe is served, whatever its badge says. `reviewed` only records
+ *  that an external source URL is on file (owner decision via main, 2026-12-04). */
 describe('reviewed library', () => {
   const files = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
-  it('most of the library is reviewed and serveable', () => {
+  // the badge is a provenance fact, not a serving gate (owner decision via main, 2026-12-04): reviewed means an
+  // external source URL is on file; serving depends on the dish having a recipe. The two used to be the same flag.
+  it('the badge means exactly one thing: an external source is on file', () => {
+    const hasHttp = (d: { sources?: unknown }) => Array.isArray(d.sources) && d.sources.some((s) => typeof s === 'string' && s.startsWith('http'));
+    for (const d of files) expect(d.reviewed === true, d.id).toBe(hasHttp(d));
     const reviewed = files.filter((d) => d.reviewed === true);
-    expect(reviewed.length).toBeGreaterThanOrEqual(500);
-    expect(files.length - reviewed.length).toBeLessThanOrEqual(10);
+    expect(reviewed.length).toBe(256);
+    expect(files.length).toBe(534);
   });
   it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
     for (const d of files.filter((x) => x.reviewed === true)) {

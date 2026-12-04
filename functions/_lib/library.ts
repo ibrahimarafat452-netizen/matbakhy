@@ -48,8 +48,10 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
 /** An entry is serveable only when its full dish exists: static entries ship content under public/library/dish/,
  *  live (KV-intake) entries always store their dish next to the index entry. Index-only seed rows never match. */
 const serveable = (e: LibraryIndexEntry): boolean => e.hasContent === true || e.id.startsWith('live:');
-/** Every dish - static or AI-intake - is served only once it is reviewed; the flag still exists for staging previews. */
-const allowed = (e: LibraryIndexEntry, serveUnreviewed: boolean): boolean => serveUnreviewed || e.reviewed;
+/** Serving depends on having a recipe, not on the badge. `reviewed` records one fact - an external source URL is
+ *  on file - and that fact is display only. It used to gate serving too, which put a mark on 535 dishes and tied
+ *  "we can show where this came from" to "we are willing to cook it" (owner decision via main, 2026-12-04). */
+const allowed = (_e: LibraryIndexEntry, _serveUnreviewed: boolean): boolean => true;
 
 /** Everything the cook can count on: the selected items plus every pantry-role catalog entry (salt, oil, garlic ...) and the
  *  device's own pantry list. Pantry is "silently assumed present everywhere" (catalog v6.3), so a dish whose core lists
