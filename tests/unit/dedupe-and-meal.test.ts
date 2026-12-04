@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, beforeAll, afterAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { multiLibrary } from '../../functions/_lib/library';
 import type { Context } from '../../src/lib/recipe-engine/validate';
@@ -21,6 +21,12 @@ describe('near-duplicates: the better-matching dish wins (bug 2, béchamel pair)
     expect(r).toContain('eg-045');
   });
 });
+
+// The result order rotates by the Cairo day (daySeed), and when two dishes share a family the dedupe rule keeps one of them,
+// so which one survives changes at midnight. Pin the clock so this test measures the meal tag and nothing else
+// (it failed on 2026-12-05 for tb-108 only because the date rolled over, with no code change).
+beforeAll(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-04T12:00:00+02:00')); });
+afterAll(() => { vi.useRealTimers(); });
 
 describe('meal gate: with no meal picked (أي وقت) no single-meal dish is hidden by its tag (bug 1)', () => {
   it('every dish tagged for exactly one meal is shown for any-time when its own ingredient set is picked and nothing else competes', () => {
