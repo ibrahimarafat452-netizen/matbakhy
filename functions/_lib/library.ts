@@ -415,15 +415,23 @@ export function sameDish(a: LibraryIndexEntry, b: LibraryIndexEntry): boolean {
   for (const id of x) if (y.has(id)) both++;
   return both / union >= OVERLAP_DUP;
 }
-export function dedupeSimilar<T>(items: T[], entry: (t: T) => LibraryIndexEntry, kept: LibraryIndexEntry[] = []): T[] {
+export function dedupeSimilar<T>(items: T[], entry: (t: T) => LibraryIndexEntry, kept: LibraryIndexEntry[] = [], better?: (cand: T, held: T) => boolean): T[] {
   const out: T[] = [];
   for (const it of items) {
     const e = entry(it);
-    if (kept.some((k) => k.id === e.id || sameDish(k, e))) continue;
-    kept.push(e); out.push(it);
+    const k = kept.findIndex((x) => x.id === e.id || sameDish(x, e));
+    if (k < 0) { kept.push(e); out.push(it); continue; }
+    // a near-duplicate: the better-matching dish takes the held one's place (it keeps the position)
+    const at = out.findIndex((o) => entry(o).id === kept[k]!.id);
+    if (better && at >= 0 && kept[k]!.id !== e.id && better(it, out[at]!)) { out[at] = it; kept[k] = e; }
   }
   return out;
 }
+/** How many of the cook's picks the dish NAMES («مجدرة بالعدس والبصل» for lentils + onion). */
+const namedPicks = (name: string, sel: ReadonlySet<string>): number => {
+  const t = normalizeText(name);
+  return [...sel].filter((id) => { const c = CATALOG.find((x) => x.id === id); return !!c && [c.nameAr, ...c.aliases].some((w) => { const n = normalizeText(w); const s = n.startsWith('ال') ? n.slice(2) : n; return s.length >= 3 && t.includes(s); }); }).length;
+};
 
 /** LIBRARY_MULTI=1 (default off): every strong match (diversified, best first) followed by the near misses (1-2 core items missing,
  *  fewest missing first). Same pool, ranking and meal fit as matchLibrary/closestLibrary. */
@@ -459,9 +467,11 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     strong = strong.filter((c) => fit.has(c)); near = near.filter((c) => fit.has(c)); dropped = w.dropped;
   }
   const seen: LibraryIndexEntry[] = [];
-  const strongOut = diversify(dedupeSimilar(strong, (c) => c.e, seen), strongLimit);
+  // between near-duplicates the dish with fewer missing wins, then the one whose NAME says more of the cook's picks, then the better ranked
+  const better = (a: Cand, b: Cand): boolean => a.missing < b.missing || (a.missing === b.missing && (namedPicks(a.e.name, sel) > namedPicks(b.e.name, sel) || (namedPicks(a.e.name, sel) === namedPicks(b.e.name, sel) && a.e.reviewed && !b.e.reviewed)));
+  const strongOut = diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit);
   seen.length = 0; strongOut.forEach((e) => seen.push(e));
-  return { strong: strongOut, near: dedupeSimilar(near, (c) => c.e, seen).slice(0, nearLimit).map((c) => c.e), dropped };
+  return { strong: strongOut, near: dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e), dropped };
 }
 
 /** Load and validate a stored dish; returns a serveable Recipe or null (bad/missing data -> caller falls through to the AI chain).
