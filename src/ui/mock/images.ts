@@ -82,12 +82,20 @@ export const INGREDIENT_PHOTOS: Record<string, string> = Object.fromEntries(
   ['potato','tomato','onion','garlic','zucchini','carrot','cucumber','pepper','eggplant','peas','green_beans','spinach','molokhia','cabbage','chicken','beef','minced_beef','fish','tuna','eggs','fava','lentils','rice','pasta','bread','flour','milk','white_cheese','romi_cheese','mozzarella','yogurt','areesh_cheese','liver','sujuk','basturma','broccoli','cauliflower','chickpeas','cream','fino','oats','okra','shrimp','labneh'].map((k) => [k, ing(k)]),
 );
 
+/** Dishes whose type art is a dedicated class (generated art, not a photo of the dish): pizza, sushi, artichoke... Keyed by dish id so dishType (library logic) is untouched. */
+export const ART_CLASS_BY_ID: Record<string, string> = {
+  'wd-060': 'pizza', 'wd-061': 'pizza', 'wd-062': 'pizza', 'wd-006': 'pizza', 'wd-078': 'sushi', 'eg-544': 'artichoke', 'wd-079': 'cashew',
+  'eg-554': 'fatteh', 'eg-565': 'potatotomato', 'eg-566': 'zucchini', 'eg-572': 'pickles', 'eg-573': 'pickles', 'eg-574': 'pickles', 'eg-575': 'pickles',
+};
+export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles'];
 const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic','fried','dip','sandwich','salad','eggs','dessert','pasta','legumes','rice','fish']);
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a
  *  hash of the dish name so neighbours of the same type differ). Shamshon's inventions always get the fantasy card, never a real photo. */
 export const FANTASY_CARD = '/art/dish-types/dish-fantasy.webp';
 export function stoveCardImage(r: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }): string {
   if (r.inventedBy) return FANTASY_CARD;
+  const cls = r.id ? ART_CLASS_BY_ID[r.id] : undefined;
+  if (cls) return `/art/dish-types/dish-type-${cls}-${(hashString(r.name) % 3) + 1}.webp`;
   const src = recipeImage({ ...r, dishType: r.dishType as Recipe['dishType'] });
   if (!isPlaceholder(src)) return src;
   const t = DISH_TYPE_ART.has(r.dishType) ? r.dishType : 'generic';
