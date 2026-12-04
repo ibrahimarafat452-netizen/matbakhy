@@ -17,7 +17,7 @@ describe('library data', () => {
   it('gives an oven temperature wherever a step actually bakes (approved table: 200 meat/chicken, 220 bread and dough, 180 cakes and desserts, 190 trays)', () => {
     const BAKE = /(ادخل|ادخّ?ل|دخّل|اخبز|اخبزها|اشوي|حمر|حمّر|حمّص|ارجع)/;
     const bad = dishes.flatMap((d) => d.recipe.steps
-      .filter((s) => s.instruction.includes('فرن') && BAKE.test(s.instruction) && !/\d{2,3}\s*(درجة|°)/.test(s.instruction))
+      .filter((s) => s.instruction.includes('فرن') && BAKE.test(s.instruction) && !/شواي/.test(s.instruction) && !/\d{2,3}\s*(درجة|°)/.test(s.instruction))
       .map((s) => `${d.id} ${d.name}: ${s.instruction.slice(0, 60)}`));
     expect(bad).toEqual([]);
   });

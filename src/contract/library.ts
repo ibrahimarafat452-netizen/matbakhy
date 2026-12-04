@@ -27,7 +27,7 @@ export const libraryIndexEntrySchema = z.strictObject({
   hasContent: z.boolean().optional(),
   /** meal fit + dish family (scripts/classify-library.py for the static tier, the AI's own fields for live dishes). Absent = unclassified. */
   dishType: dishTypeSchema.optional(),
-  mealTypes: z.array(z.enum(['breakfast', 'lunch', 'dinner', 'snack'])).max(4).optional(),
+  mealTypes: z.array(z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'pickles'])).max(4).optional(),
   /** true when the item is served as it is (bread, pickles, tahini, a cold salad, yogurt): no steps to cook.
    *  The spread shows it as «تتقدّم زي ما هي» instead of opening a step screen (Ibrahim via main 2026-12-03). */
   servedAsIs: z.boolean().optional(),
@@ -50,7 +50,7 @@ export const libraryDishSchema = z.strictObject({
   cuisine: z.string().max(40).optional(),
   coreIds: z.array(z.string().min(1).max(60)).min(1).max(12).optional(),
   dishType: dishTypeSchema.optional(),
-  mealTypes: z.array(z.enum(['breakfast', 'lunch', 'dinner', 'snack'])).max(4).optional(),
+  mealTypes: z.array(z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'pickles'])).max(4).optional(),
   recipe: aiRecipeSchema,
   reviewed: z.boolean(),
   source: z.enum(['pipeline', 'live']),
@@ -60,6 +60,8 @@ export const libraryDishSchema = z.strictObject({
   sources: z.array(z.string().max(500)).max(10).optional(),
   /** a سفرة item served as it is (pickles, tahini, bread, a cold salad): no cooking steps */
   servedAsIs: z.boolean().optional(),
+  /** a cured dish (فسيخ, ملوحة, مخلل): the days it needs before it is ready. Display only; cookTimeMinutes stays 0. */
+  curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
 });
 export type LibraryDish = z.infer<typeof libraryDishSchema>;
 

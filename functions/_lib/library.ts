@@ -458,7 +458,9 @@ export async function loadLibraryDish(env: Env, id: string, hook?: Record<string
     // the pipeline stored every static dish as generic/any: the index carries the real family and meal
     // the dish carries its own classification; the index entry only backs dishes stored before the consolidation
     const dishType = d.dishType ?? meta?.dishType ?? d.recipe.dishType;
-    const mealType = d.recipe.mealType !== 'any' ? d.recipe.mealType : d.mealTypes?.[0] ?? meta?.mealTypes?.[0] ?? d.recipe.mealType;
+    // «pickles» is a library tag, never a meal a cook requests: a jar of torshi is served as any-time food
+    const tag = d.mealTypes?.[0] ?? meta?.mealTypes?.[0];
+    const mealType = d.recipe.mealType !== 'any' ? d.recipe.mealType : tag && tag !== 'pickles' ? tag : d.recipe.mealType;
     return { ...d.recipe, dishType, mealType, id: d.recipe.id ?? d.id, matchStatus: 'unknown' };
   } catch {
     return null;

@@ -14,7 +14,8 @@ const dishes: Record<string, unknown> = {};
 for (const f of readdirSync('public/library/dish')) { const d = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8')); dishes[d.id] = d; }
 
 describe('challenge failures never spend the KV write budget', () => {
-  it('500 rejected requests stay in single-digit KV writes', async () => {
+  // 500 real handler runs; a library answer now loads dish files, so the default 5s no longer covers the loop
+  it('500 rejected requests stay in single-digit KV writes', { timeout: 60000 }, async () => {
     const base = memKv();
     let puts = 0;
     const kv = {
@@ -30,12 +31,16 @@ describe('challenge failures never spend the KV write budget', () => {
     // a request that can only be answered by a provider, so the challenge is what stops it
     const body = validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 });
     const codes = ['110200', '110420', '110430', '110500', '110600', '110610', '110620', '110630', 'timeout', 'render', 'unexpected', 'weird'];
-    let rejected = 0;
+    let rejected = 0; let libraryAnswered = 0;
     for (let i = 0; i < 500; i++) {
       const res = await handleGenerate(postGenerate(body, { 'x-turnstile-diag': `${codes[i % codes.length]}-${i}` }), env, { providers: [], libraryIndex: index, libraryDishes: dishes as never });
-      if (res.status === 403) rejected++;
+      // A failed challenge may now end in a library dish instead of a 403 (main 2026-12-04): a phone that cannot mint
+      // a token must still be fed. What this test guards is unchanged - a rejected request never spends a KV write,
+      // and with no provider there is no other way to answer. Only a 5xx or a provider call would break it.
+      if (res.status === 403) rejected++; else if (res.status === 200) libraryAnswered++; else throw new Error(`unexpected status ${res.status}`);
     }
-    expect(rejected).toBe(500);
+    expect(rejected + libraryAnswered).toBe(500);
+
     console.log('KV puts for 500 rejected requests:', puts);
     expect(puts).toBeLessThan(10);
   });

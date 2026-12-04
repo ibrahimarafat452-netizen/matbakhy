@@ -8,7 +8,7 @@ const deHamza = (s: string) => s.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه')
 const tashkeel = (s: string) => s.split('').map((c) => (/\s/.test(c) ? c : c + '\u064E')).join('');
 const typo = (s: string) => { const ws = s.split(' '); let k = 0; ws.forEach((w, j) => { if (w.length > ws[k]!.length) k = j; }); const w = ws[k]!; const i = Math.floor(w.length / 2); ws[k] = w.slice(0, i) + w.slice(i + 1); return ws.join(' '); };
 
-describe('dish search over the real 534-dish index', () => {
+describe('dish search over the real 597-dish index', () => {
   it('an exact name never lists a one-letter-away dish next to it (كشري must not end with كاري)', () => {
     const r = searchDishes(idx, 'كشري', 12);
     expect(r.length).toBeGreaterThan(0);
@@ -21,7 +21,7 @@ describe('dish search over the real 534-dish index', () => {
     expect(r.map((x) => x.name).join(' ')).toContain('كشري');
   });
 
-  it('has the full index', () => expect(idx.length).toBe(534));
+  it('has the full index', () => expect(idx.length).toBe(597));
   it('exact name finds the dish first', () => {
     for (const e of idx) { const r = searchDishes(idx, e.name, 6); expect(r.map((x) => x.id), e.name).toContain(e.id); expect(r[0]!.score, e.name).toBe(100); }
   }, 60000);
@@ -52,7 +52,7 @@ describe('dish search over the real 534-dish index', () => {
 describe('closest names on a miss', () => {
   it('offers real near names for a misspelling and nothing unrelated for a foreign dish', () => {
     expect(closestDishes(idx, 'كبده بالمشروم').map((x) => x.name).join('|')).toContain('كبدة');
-    expect(closestDishes(idx, 'سوشي سالمون').map((x) => x.name)).toEqual([]);
+    expect(closestDishes(idx, 'سوشي سالمون').map((x) => x.name).join('|')).toContain('سوشي');
   });
 });
 

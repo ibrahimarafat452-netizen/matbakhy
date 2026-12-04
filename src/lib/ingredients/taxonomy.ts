@@ -62,7 +62,7 @@ export const CATALOG: readonly Ingredient[] = [
   V('artichoke', 'خرشوف', ['خرشوفة', 'قنارية', 'artichoke']),
   V('green_fava', 'فول أخضر', ['فول اخضر', 'فول بلدي أخضر', 'green fava']),
   P('mokhasi', 'مخاصي', ['مخاصي ضاني', 'mokhasi']),
-  P('turkey', 'ديك رومي', ['ديك رومي', 'تركي', 'دجاج رومي', 'turkey']),
+  P('turkey', 'ديك رومي', ['ديك رومي', 'تركي', 'تيركي', 'دجاج رومي', 'turkey']),
   P('lentils', 'عدس', ['lentils']),
   C('rice', 'رز', ['ارز', 'rice']),
   C('pasta', 'مكرونة', ['باستا', 'مكرونه', 'pasta', 'macaroni', 'مكروني', 'شعرية', 'شعيرية', 'لسان عصفور', 'سباجيتي', 'لازانيا', 'نودلز']),
@@ -201,6 +201,17 @@ export const CATALOG: readonly Ingredient[] = [
   e('cloves', 'قرنفل', 'extras', 'pantry', ['قرنفل صحيح', 'cloves']),
   e('onion_powder', 'بصل بودرة', 'extras', 'pantry', ['بصل بودر', 'onion powder']),
   e('garlic_powder', 'ثوم بودرة', 'extras', 'pantry', ['ثوم بودر', 'garlic powder']),
+  // Reviewer batch additions (main 2026-12-04): the ids the new dishes need. Without them a dish that needs سلمون
+  // can never be reached from the fridge flow, because the picker offers only catalog entries.
+  P('lamb_ribs', 'ريش ضاني', ['lamb ribs', 'ريش غنم']),
+  P('lamb_leg', 'فخذة ضاني', ['موزة ضاني', 'lamb leg']),
+  P('salmon', 'سلمون', ['salmon', 'سالمون']),
+  P('crab_sticks', 'أصابع كابوريا', ['crab sticks', 'كراب ستيك']),
+  V('beetroot', 'بنجر', ['beetroot', 'beet', 'شمندر']),
+  C('puff_pastry', 'بف باستري', ['puff pastry', 'عجينة بف باستري']),
+  C('sushi_rice', 'رز سوشي', ['sushi rice']),
+  e('cashew', 'كاجو', 'extras', 'main', ['cashew', 'cashews']),
+  e('nori', 'نوري', 'extras', 'main', ['nori']),
 ];
 
 export const CATEGORIES: readonly Category[] = ['vegetables', 'protein', 'carbs', 'dairy', 'extras'];

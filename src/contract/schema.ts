@@ -3,6 +3,8 @@ import { z } from 'zod';
 
 export const UNITS = ['g', 'kg', 'ml', 'l', 'cup', 'tbsp', 'tsp', 'piece', 'clove', 'pinch', 'can', 'bunch', 'handful', 'none'] as const;
 export const DISH_TYPES = ['stew', 'grill', 'stuffed', 'pastry', 'soup', 'generic', 'fried', 'dip', 'sandwich', 'salad', 'eggs', 'dessert', 'pasta', 'legumes', 'rice', 'fish', 'side'] as const;
+// 'pickles' is a library-only meal tag (a jar of torshi is not a meal you request): it lives on the library dish
+// schema, not on a generate request, so the request enum stays the five the user can actually pick.
 export const MEAL_TYPES = ['breakfast', 'lunch', 'dinner', 'snack', 'any'] as const;
 export const ERROR_CODES = ['INVALID_REQUEST', 'RATE_LIMITED', 'CHALLENGE_REQUIRED', 'AI_TIMEOUT', 'AI_UNAVAILABLE', 'NO_VALID_RECIPES'] as const;
 /** Why a request was rate-limited. DEVICE_DAILY: this phone hit its daily cap. IP_DAILY: the shared network hit its cap. GLOBAL_DAILY: the service-wide daily cap. BURST: too many requests in one minute. */
@@ -28,6 +30,9 @@ export const recipeIngredientSchema = z.strictObject({
   core: z.boolean(),
   optional: z.boolean(),
   note: txt(120).optional(),
+  /** What the cook can use instead when this row is missing (the swap table's answer). A row with a substitute
+   *  never blocks a dish, so the field has to survive validation or every reviewer dish carrying one is rejected. */
+  substitute: txt(120).optional(),
 });
 export const recipeStepSchema = z.strictObject({
   order: z.number().int().min(1).max(30),

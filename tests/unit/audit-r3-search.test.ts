@@ -21,9 +21,10 @@ describe('R3 served-set dedupe', () => {
 
 describe('search floor', () => {
   const idx = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
-  it('«سوشي» is a real miss: no hits, no closest names', () => {
-    expect(searchDishes(idx, 'سوشي')).toEqual([]);
-    expect(closestDishes(idx, 'سوشي')).toEqual([]);
+  it('«سوشي» finds the sushi dish now that one exists, and still offers no closest names', () => {
+    expect(searchDishes(idx, 'سوشي').map((x) => x.id)).toContain('wd-078');
+    // near names may only be sushi or salmon dishes, never something unrelated
+    expect(closestDishes(idx, 'سوشي').every((x) => /سوشي|سلمون/.test(x.name))).toBe(true);
   });
   it('typos still find the dish, and as a fuzzy (<70) hit the UI shows under «تقصد واحدة من دول؟»', () => {
     const h = searchDishes(idx, 'كشرري');
