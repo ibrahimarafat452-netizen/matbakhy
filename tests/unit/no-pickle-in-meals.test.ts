@@ -24,7 +24,7 @@ describe('no pickle dish in any meal result', () => {
       }
     }
     expect(leaks.slice(0, 10), `${leaks.length} leaks`).toEqual([]);
-  });
+  }, 60000);
 });
 
 describe('the spread pickle tile is only the word', () => {

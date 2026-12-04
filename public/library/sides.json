@@ -135,11 +135,15 @@
       "stew": [
         "white_rice",
         "green_salad",
-        "pickles"
+        "yogurt_salad",
+        "tomato_cuke",
+        "tahini_salad"
       ],
       "rice": [
         "yogurt_salad",
         "green_salad",
+        "tomato_cuke",
+        "coleslaw",
         "tuna_salad"
       ],
       "legumes": [
@@ -149,18 +153,24 @@
         "hummus"
       ],
       "soup": [
-        "green_salad"
+        "green_salad",
+        "tomato_cuke",
+        "coleslaw"
       ],
       "grill": [
         "green_salad",
         "yogurt_salad",
         "white_rice",
         "tahini_salad",
-        "hummus"
+        "hummus",
+        "tomato_cuke",
+        "coleslaw"
       ],
       "stuffed": [
         "green_salad",
-        "yogurt_salad"
+        "yogurt_salad",
+        "tomato_cuke",
+        "coleslaw"
       ],
       "fried": [
         "tahini_salad",
@@ -176,7 +186,9 @@
       ],
       "pasta": [
         "green_salad",
-        "tuna_salad"
+        "tuna_salad",
+        "coleslaw",
+        "tomato_cuke"
       ],
       "eggs": [
         "pickles",
@@ -184,7 +196,10 @@
       ],
       "fish": [
         "green_salad",
-        "tahini_salad"
+        "tahini_salad",
+        "white_rice",
+        "coleslaw",
+        "tomato_cuke"
       ],
       "dip": [
         "pickles"
@@ -210,7 +225,8 @@
         "sides": [
           "yogurt_salad",
           "green_salad",
-          "tomato_cuke"
+          "tomato_cuke",
+          "coleslaw"
         ],
         "optional": [
           "lentil_soup"
