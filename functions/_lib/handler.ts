@@ -47,11 +47,18 @@ async function verifyTurnstile(env: Env, request: Request): Promise<'ok' | 'fail
 }
 
 // Daily challenge-failure counter (KV, 3-day TTL, read via CF API; no user data) so false positives are visible.
+// Counted in isolate memory and flushed to KV once per CHAL_FLUSH_EVERY failures per kind, so junk requests can never burn the
+// shared free KV write budget (auditor LOW, 2026-12-03). An isolate that recycles loses up to CHAL_FLUSH_EVERY-1 counts: a slight undercount.
+const CHAL_FLUSH_EVERY = 25;
+const chalPending = new Map<string, number>();
 async function bumpChallengeFailure(env: Env, ts: number, kind: string): Promise<void> {
   try {
+    const pending = (chalPending.get(kind) ?? 0) + 1;
+    if (pending < CHAL_FLUSH_EVERY) { chalPending.set(kind, pending); return; }
+    chalPending.set(kind, 0);
     const key = `m:chal:${kind}:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
     const n = Number(await env.QUOTA_KV?.get(key)) || 0;
-    await env.QUOTA_KV?.put(key, String(n + 1), { expirationTtl: 3 * 86400 });
+    await env.QUOTA_KV?.put(key, String(n + pending), { expirationTtl: 3 * 86400 });
   } catch {
     /* metric must never break the response */
   }

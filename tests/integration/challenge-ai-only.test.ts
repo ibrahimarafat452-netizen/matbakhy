@@ -53,4 +53,16 @@ describe('challenge only guards the AI path', () => {
     const b = (await res.json()) as ApiError;
     expect(b.error.hint).toContain('٢ الفجر');
   });
+  it('token-rejected requests do not write KV per request (flush once per 25), so junk cannot burn the write budget', async () => {
+    const base = memKv();
+    let puts = 0;
+    const kv = { get: base.get.bind(base), put: async (...a: Parameters<typeof base.put>) => { puts++; return base.put(...a); }, delete: base.delete.bind(base) };
+    const { p } = spy();
+    const env = prod({ QUOTA_KV: kv as never });
+    for (let i = 0; i < 24; i++) {
+      const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'جرجير' }], mealType: 'dinner' }), timedOut), env, { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+      expect(res.status).toBe(403);
+    }
+    expect(puts).toBeLessThanOrEqual(2); // 24 rejections x 2 counters = 48 bumps -> at most 1 flush per kind
+  });
 });
