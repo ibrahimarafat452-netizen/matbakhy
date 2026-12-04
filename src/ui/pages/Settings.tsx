@@ -1,3 +1,4 @@
+import { APP_VERSION } from '../../version';
 import { ChevronRight, Clock, Download, Heart, Info, Lightbulb, Trash2, X } from 'lucide-react';
 import { UX2, WORLD } from '../components/world/worldFlag';
 import { Ux2Settings } from '../components/ux2/Ux2Settings';
@@ -84,7 +85,7 @@ export default function Settings() {
             <ul className="flex flex-wrap gap-2">{s.pantry.map((p) => <li key={p}><button type="button" onClick={() => s.removePantry(p)} aria-label={`${S.common.delete} ${p}`} className="touch inline-flex h-12 items-center gap-2 rounded-full bg-olive-100 ps-4 pe-3 text-base font-medium text-olive">{p}<X size={16} aria-hidden /></button></li>)}</ul>
           </section>
         )}
-        <button type="button" onClick={() => setTaps((t) => t + 1)} className="touch mx-auto block text-base text-ink-soft">{S.app.name} · {S.settings.version} 0.1</button>
+        <button type="button" onClick={() => setTaps((t) => t + 1)} className="touch mx-auto block text-base text-ink-soft">{S.app.name} · {S.settings.version} {APP_VERSION}</button>
         {devShown && (
           <section aria-labelledby="dv" className="rounded-card border-2 border-dashed border-golden-600 p-4"><h2 id="dv" className="section-title">{S.settings.dev}</h2><p className="mb-3 text-base text-ink-soft">{S.settings.devHint}</p>
             {screens.map((k) => (

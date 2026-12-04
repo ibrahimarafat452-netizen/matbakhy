@@ -20,6 +20,11 @@ export const onRequest = async (ctx: { request: Request; env: Env; next: () => P
     res.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
     return res;
   }
+  // Files that do not exist must answer 404, not the app shell with a 200 (QA 3 2026-12-04): a scanner or crawler reading
+  // /.env or /package.json would otherwise see a "success".
+  if (/^\/(sitemap\.xml|\.env(\..*)?|package(-lock)?\.json|\.git(\/.*)?|.*\.php|.*\.map)$/.test(url.pathname)) {
+    return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8', 'strict-transport-security': 'max-age=31536000; includeSubDomains' } });
+  }
   const res = await ctx.next();
   const out = new Response(res.body, res);
   out.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');

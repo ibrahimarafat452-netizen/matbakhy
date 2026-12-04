@@ -24,7 +24,8 @@ function trailPath(points: Array<[number, number]>): string {
 /** the dish circle sits on the painted plate; plate inner diameter in map px */
 const PLATE_W = 284; const PLATE_H = 336;
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-const arNum = (n: number): string => String(n).split('').map((c) => AR[Number(c)] ?? c).join('');
+const arNum = (n: number): string => String(n); // Latin digits app-wide (QA 3 2026-12-04); AR kept for reference only
+void AR;
 const TOP_H = 2384;
 const TOT_H = 3860;
 import './foodmap.css';
@@ -86,7 +87,6 @@ export default function FoodMapWorld() {
           );
         })}
       </div>
-      <p className="fm-end">محافظات جديدة جاية قريب</p>
 
       <AnimatePresence>
         {sel && (

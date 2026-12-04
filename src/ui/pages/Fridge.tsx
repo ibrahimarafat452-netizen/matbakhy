@@ -114,7 +114,9 @@ export default function Fridge() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [picked]);
 
+  const [needOne, setNeedOne] = useState(false);
   const go = useCallback(() => {
+    if (picked.length === 0) { setNeedOne(true); return; }
     const chosen = [...tiles.filter((t) => picked.includes(t.id)).map((t) => ({ id: t.id, nameAr: t.nameAr })), ...(UX2 ? getCustom().filter((c) => picked.includes(c.id)) : [])];
     set({
       selection: chosen, // Loading guards on selection; lastSelection is the restore copy
@@ -259,6 +261,7 @@ export default function Fridge() {
             </button>
           ))}
         </div>
+        {needOne && picked.length === 0 && <div className="addmsg" role="alert">اختار مكون واحد على الأقل</div>}
         <button type="button" className="go" onClick={go}>{S.fridge.go}</button>
       </div>
 

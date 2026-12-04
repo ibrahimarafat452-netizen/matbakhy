@@ -52,3 +52,9 @@ describe('generate endpoint GET (R9)', () => {
     expect(body.error.message).not.toContain('use POST');
   });
 });
+
+describe('files that do not exist answer 404 (QA 3 2026-12-04)', () => {
+  for (const path of ['/sitemap.xml', '/.env', '/.env.production', '/package.json', '/wp-login.php'])
+    it(`${path} is a 404, not the app shell`, async () => expect((await run('GET', path)).status).toBe(404));
+  it('real app paths still pass through', async () => expect((await run('GET', '/cook/eg-001')).status).toBe(200));
+});
