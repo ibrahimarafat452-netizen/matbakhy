@@ -20,9 +20,12 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
       const res = await env.ASSETS.fetch(new Request('https://assets.library/library/index.json'));
       if (res.ok) {
         const parsed = libraryIndexSchema.safeParse(await res.json());
-        if (parsed.success) base = parsed.data; // a broken static index means "no static library", never a 500 for the user
-      }
-    } catch { /* asset unreadable -> static tier empty */ }
+        // A broken static index means "no static library", never a 500 for the user. It must still be LOUD: one field
+        // the schema does not know empties the whole library and sends every request to the AI chain (2026-12-04).
+        if (parsed.success) base = parsed.data;
+        else console.error('library index rejected: ' + parsed.error.issues.length + ' issues, first: ' + JSON.stringify(parsed.error.issues[0]?.path ?? []));
+      } else console.error('library index asset not ok: ' + res.status);
+    } catch (e) { console.error('library index unreadable: ' + (e instanceof Error ? e.message : 'unknown')); }
   }
   let extra: LibraryIndexEntry[] = [];
   try {

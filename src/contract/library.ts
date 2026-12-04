@@ -38,6 +38,11 @@ export const libraryIndexEntrySchema = z.strictObject({
   /** live-intake dishes are stored in ONE KV batch key per generation (free-tier write budget: 1 write for the whole
    *  batch instead of one per dish). Absent = a static dish or an older per-dish key. */
   batch: z.string().max(40).optional(),
+  /** a cured dish (فسيخ, ملوحة, مخلل): the days it needs before it is ready. Mirrors the dish schema: the static index is
+   *  generated from the dish files, so any field a dish may carry must also parse here. A field missing here fails the
+   *  WHOLE index and silently empties the library (found 2026-12-04: four pickles with curingDays took the library down
+   *  on staging: every request fell through to the AI chain and answered 503). */
+  curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
 });
 export const libraryIndexSchema = z.array(libraryIndexEntrySchema).max(5000);
 export type LibraryIndexEntry = z.infer<typeof libraryIndexEntrySchema>;
