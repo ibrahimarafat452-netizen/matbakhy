@@ -58,6 +58,12 @@ const PANTRY_IDS = CATALOG.filter((i) => i.role === 'pantry').map((i) => i.id);
 /** Does the dish use anything the cook picked (its whole ingredient list, not only its core)? */
 const usesPick = (e: LibraryIndexEntry, sel: ReadonlySet<string>): boolean =>
   (e.allIds?.length ? e.allIds : e.coreIds).some((id) => sel.has(id));
+/** A protein the cook picked as a main is never answered with a dish that does not use it at all (owner rule):
+ *  a dinner of minced beef must not come back as guacamole that only matched the tomato. A dish that uses the
+ *  protein anywhere still qualifies; a dish that ignores it is out of the pool for this request. */
+const pickedProteins = (sel: ReadonlySet<string>): string[] => [...sel].filter((id) => getById(id)?.category === 'protein');
+const usesPickedProtein = (e: LibraryIndexEntry, proteins: readonly string[]): boolean =>
+  !proteins.length || (e.allIds?.length ? e.allIds : e.coreIds).some((id) => proteins.includes(id));
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
 
 /** «سفرة» anchors per meal. Breakfast: legumes only (فول، طعمية، بصارة); eggs, fried, sandwich and pastry alone are not a spread. Lunch/dinner/any: the strong families, never a breakfast/snack-only dish. */
@@ -223,8 +229,9 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
 export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean): LibraryIndexEntry | undefined {
   const have = haveSet(ctx);
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // a pantry item alone never makes a match
+  const proteins = pickedProteins(sel);
   const strong: Cand[] = pool(ctx, index, serveUnreviewed)
-    .filter((e) => e.coreIds.every((id) => have.has(id)) && e.coreIds.some((id) => sel.has(id)) && sensibleOutside(e, ctx, sel))
+    .filter((e) => e.coreIds.every((id) => have.has(id)) && e.coreIds.some((id) => sel.has(id)) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: 0, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
   // families already shown this round: look up the excluded names in the index
   const shown = new Set(index.filter((e) => ctx.excluded.some((n) => normalizeText(n) === normalizeText(e.name))).map(typeOf));
@@ -236,6 +243,7 @@ export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
 export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, minorOnly = false): LibraryIndexEntry[] {
   const have = haveSet(ctx);
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
+  const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter(({ e, missing, used, coverage }) => missing > 0 && missing <= 2 && used > 0 && usesPick(e, sel) && coverage >= MIN_COVERAGE && (!minorOnly || minorMissing(e, have)) && sensibleOutside(e, ctx, sel));
@@ -246,7 +254,9 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
   // Between two equally close dishes the one that uses the pick that MAKES the meal wins: a dinner of جمبري+رز must
   // answer with a shrimp dish, never with a rice dish that only matched the carb (QA round 9, dinner protein sweep).
   const proteinHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
-  return diversify(rank(cands, ctx), limit).sort((a, b) => coreHits(b) - coreHits(a) || proteinHits(b) - proteinHits(a) || missingOf(a) - missingOf(b));
+  const byProtein = proteins.length > 0;
+  return diversify(rank(cands, ctx), limit).sort((a, b) =>
+    (byProtein ? proteinHits(b) - proteinHits(a) : 0) || coreHits(b) - coreHits(a) || proteinHits(b) - proteinHits(a) || missingOf(a) - missingOf(b));
 }
 
 /** Levenshtein distance capped: true when `a` and `b` are at most `cap` edits apart. */
@@ -321,7 +331,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
-    .filter(({ e, missing, used, coverage }) => missing <= 2 && used > 0 && usesPick(e, sel) && coverage >= MIN_COVERAGE && minorMissing(e, have))
+    .filter(({ e, missing, used, coverage }) => missing <= 2 && used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && coverage >= MIN_COVERAGE && minorMissing(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType));
   const seed = daySeed();

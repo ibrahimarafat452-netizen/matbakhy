@@ -38,6 +38,29 @@ describe('dinner is not a thin answer', () => {
     }
   });
 
+  it('minced beef with onion and tomato at dinner is answered with the beef dish, never with a salad that ignores it', () => {
+    const ctx = buildContext(req(['بصل', 'طماطم', 'لحمة مفرومة'], 'dinner'));
+    const m = multiLibrary(ctx, index, false, 8, 6);
+    const served = [...m.strong, ...m.near];
+    expect(served.length).toBeGreaterThan(0);
+    // the first answer must use the protein the cook picked
+    const first = served[0]!;
+    const usesBeef = (first.allIds ?? first.coreIds).includes('minced_beef');
+    expect(usesBeef, `${first.id} ${first.name}`).toBe(true);
+    // and nothing served may be a dish that ignores the beef entirely
+    for (const e of served) {
+      const ids = e.allIds ?? e.coreIds;
+      expect(ids.includes('minced_beef'), `${e.id} ${e.name}`).toBe(true);
+    }
+  });
+
+  it('closest options keep a protein-anchored dish ahead of the salad that only matched the tomato', () => {
+    const ctx = buildContext(req(['بصل', 'طماطم', 'لحمة مفرومة'], 'dinner'));
+    const close = closestLibrary(ctx, index, false, 3, false);
+    expect(close.length).toBeGreaterThan(0);
+    expect((close[0]!.allIds ?? close[0]!.coreIds).includes('minced_beef'), close[0]!.name).toBe(true);
+  });
+
   it('chicken with rice at dinner has dinner chicken-rice dishes to serve', () => {
     const ctx = buildContext(req(['فراخ', 'رز'], 'dinner'));
     const m = multiLibrary(ctx, index, false, 8, 6);
