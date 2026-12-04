@@ -100,7 +100,7 @@ export const S = {
     dishTitle: (d: string) => `إيه رأيك في ${d}؟`, dishSub: 'قيّم الأكلة بالنجوم، بياخد ثانية', dishLowSub: 'إيه اللي كان مش مظبوط في الأكلة دي؟',
     send: 'ابعت الملاحظة', later: 'مش دلوقتي',
     sentTitle: 'ملاحظتك وصلت', sentText: 'شكرًا من القلب! هنبص عليها ونصلحها',
-    sendError: 'حصلت مشكلة في الإرسال، جرّب تاني', starsLabel: 'قيّم التطبيق بالنجوم', star: (n: number) => `${n} من 5 نجوم`,
+    sendError: 'حصلت مشكلة في الإرسال، جرّب تاني', starsLabel: 'قيّم بالنجوم', star: (n: number) => `${n} من 3 نجوم`,
   },
   favorites: { title: 'المفضلة', empty: 'لسه مفيش مفضلة', emptyText: 'دوس على القلب في أي أكلة تعجبك وهتلاقيها هنا.', emptyAction: 'شوف اقتراحات', removed: 'اتشالت من المفضلة' },
   history: {

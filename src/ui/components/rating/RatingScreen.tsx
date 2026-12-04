@@ -5,10 +5,14 @@ import './rating.css';
 
 type Phase = 'ask' | 'high' | 'low' | 'sent';
 const STAR_PATH = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z';
+/** Three stars, and 3 is the happy path (owner via main 2026-12-04). Exported so the scale is testable. */
+export const STAR_CHOICES = [1, 2, 3] as const;
+export const isHappy = (n: number): boolean => n >= 3;
 const POSE = { wave: '/art/mascot/girl/wave.webp', cheer: '/art/mascot/girl/thumbsup.webp', oops: '/art/mascot/girl/sad.webp' } as const;
 
 /** App-rating screen after a finished dish (designer spec 2026-12-02: app experience, not the dish).
- *  ask -> 4-5 stars: high (cheer + sparks, done) | 1-3 stars: low (oops + note -> POST /api/note). */
+ *  Three stars (owner via main 2026-12-04): 3 = high (cheer + sparks, done) | 1-2 = low (oops + note -> POST /api/note).
+ *  The store still accepts the 1-5 answers recorded before this, so old notes stay readable. */
 export function RatingScreen({ onClose, dishId, dishName }: { onClose: () => void; dishId?: string; dishName?: string }) {
   const [phase, setPhase] = useState<Phase>('ask');
   const [stars, setStars] = useState(0);
@@ -25,7 +29,7 @@ export function RatingScreen({ onClose, dishId, dishName }: { onClose: () => voi
 
   const rate = (n: number) => {
     setStars(n); saveRatingAnswer(n); if (dishId) saveDishRating(dishId, n); setSendError(false);
-    setPhase(n >= 4 ? 'high' : 'low');
+    setPhase(isHappy(n) ? 'high' : 'low');
     if ('vibrate' in navigator) navigator.vibrate(10);
   };
   const send = async () => {
@@ -59,7 +63,7 @@ export function RatingScreen({ onClose, dishId, dishName }: { onClose: () => voi
             <h1>{phase === 'ask' ? (dishName ? S.rating.dishTitle(dishName) : S.rating.title) : phase === 'high' ? S.rating.highTitle : S.rating.lowTitle}</h1>
             <p className="rating-sub">{phase === 'ask' ? (dishName ? S.rating.dishSub : S.rating.sub) : phase === 'low' ? (dishName ? S.rating.dishLowSub : S.rating.lowSub) : ''}</p>
             <div className="rating-stars" role="group" aria-label={S.rating.starsLabel}>
-              {[1, 2, 3, 4, 5].map((n) => (
+              {STAR_CHOICES.map((n) => (
                 <button key={n} type="button" aria-label={S.rating.star(n)} aria-pressed={n <= stars}
                   className={`rating-star${n <= stars ? ' on' : ''}`} style={{ animationDelay: `${0.06 * n}s` }} onClick={() => rate(n)}>
                   <svg viewBox="0 0 24 24" aria-hidden><path className="fill stroke" d={STAR_PATH} stroke="#B4781F" strokeWidth="1.2" strokeLinejoin="round" /></svg>
