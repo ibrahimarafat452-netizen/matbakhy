@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Home from '../pages/Home';
 import Fridge from '../pages/Fridge';
 import Fageny from '../pages/Fageny';
@@ -14,6 +14,9 @@ import { Welcome } from '../components/home/Welcome';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useRecipes } from '../hooks/useRecipes';
 import { saveServings } from '../components/ux2/servings';
+import { cacheRecipes, type StoredRecipe } from '@/services/storage';
+import { libraryRecipeById } from '../components/ux2/pickDish';
+import { isDishLinkId } from '../pages/dishLinkId';
 import { BottomNav } from '../components/layout/BottomNav';
 import { LiveBackdrop } from '../components/ui/LiveBackdrop';
 import { Toaster } from '../components/ui/Toaster';
@@ -56,6 +59,36 @@ function RecipeToCook() {
   useEffect(() => { saveServings(id, servings); nav(`/cook/${id}`, { replace: true }); }, [id, servings, nav]);
   return null;
 }
+/** /cook/<id> on a cold load (typed address, reload, or a share link's landing): the recipe may not be in this
+ *  device's stores yet. Resolve it from the static library first - the same source as /d/<id> - cache it, then
+ *  render the steps screen. Only an id the library does not have shows not-found (QA 2026-12-04: «الوصفة مش موجودة»
+ *  on direct load of /cook/eg-028, and on reload after a share link). */
+function CookRoute() {
+  const { id = '' } = useParams();
+  const { getById } = useRecipes();
+  const [lib, setLib] = useState<{ id: string; ok: boolean } | null>(null);
+  const inStore = !!getById(id);
+  const badId = !isDishLinkId(id);
+  useEffect(() => {
+    if (inStore || badId) return;
+    let alive = true;
+    void libraryRecipeById(id).then((r) => {
+      if (!alive) return;
+      if (r && r.id) {
+        cacheRecipes([{ ...r, matchStatus: 'unknown' } as unknown as StoredRecipe]); // same shape the server stamps
+        saveServings(r.id, r.servings || 4);
+      }
+      setLib({ id, ok: !!(r && r.id) });
+    });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inStore, badId, id]);
+  const ready = inStore || (lib?.id === id && lib.ok);
+  const miss = badId || (lib?.id === id && !lib.ok);
+  if (miss) return <NotFound />;
+  if (!ready) return <div className="min-h-dvh" aria-busy />;
+  return <Cooking />;
+}
 export function App() {
   const loc = useLocation();
   const { splashSeen, set } = useStore();
@@ -92,7 +125,7 @@ export function App() {
                 <Route path="/results" element={<Results />} />
                 <Route path="/recipe/:id" element={UX2 ? <RecipeToCook /> : <RecipeDetail />} />
                 <Route path="/d/:id" element={<DishLink />} />
-                <Route path="/cook/:id" element={<Cooking />} />
+                <Route path="/cook/:id" element={<CookRoute />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/history" element={<History />} />
                 <Route path="/settings" element={<Settings />} />
