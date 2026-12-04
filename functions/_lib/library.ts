@@ -9,7 +9,7 @@ import type { Recipe } from '../../src/lib/recipe-engine/schema';
 import { scoreDish } from './scoring';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import { haramHit, haramText } from './enrich';
-import { dishTagsSchema, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
+import { dishTagsSchema, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -414,12 +414,29 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
 
 /** Load and validate a stored dish; returns a serveable Recipe or null (bad/missing data -> caller falls through to the AI chain).
  *  Live tier (KV) wins over the static asset; the hook is a test double. */
+/** per-isolate cache of intake batches: a serve of two dishes from one generation reads the batch key once */
+const batchMem = new Map<string, Record<string, unknown>>();
+async function readBatch(kv: KV | undefined, batch: string): Promise<Record<string, unknown> | null> {
+  const hit = batchMem.get(batch);
+  if (hit) return hit;
+  if (!kv) return null;
+  try {
+    const raw = await kv.get(libraryBatchKey(batch));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (batchMem.size > 200) batchMem.clear();
+    batchMem.set(batch, parsed);
+    return parsed;
+  } catch { return null; }
+}
+
 export async function loadLibraryDish(env: Env, id: string, hook?: Record<string, unknown>, meta?: LibraryIndexEntry): Promise<Recipe | null> {
   try {
     let raw: string | null | undefined;
     if (hook && id in hook) raw = JSON.stringify(hook[id]);
     else {
-      raw = await env.QUOTA_KV?.get(libraryKvKey(id));
+      if (meta?.batch) { const b = await readBatch(env.QUOTA_KV, meta.batch); if (b && id in b) raw = JSON.stringify(b[id]); }
+      if (!raw) raw = await env.QUOTA_KV?.get(libraryKvKey(id));
       if (!raw && env.ASSETS) {
         const res = await env.ASSETS.fetch(new Request(`https://assets.library/library/dish/${encodeURIComponent(id)}.json`));
         if (res.ok) raw = await res.text();
@@ -484,8 +501,10 @@ export async function loadClosestDishes(env: Env, entries: LibraryIndexEntry[], 
 }
 
 /** Store validated AI generations so the library grows (owner rule). Only new names are added; entries start
- *  unreviewed. 2 KV writes per new dish (dish + index). The index read-modify-write can lose a concurrent
- *  append (KV last-writer-wins): the dish key still exists, only discoverability is delayed - accepted. */
+ *  unreviewed. ONE batch key holds every dish of a generation plus ONE index write, so the cost is 2 writes per
+ *  generation no matter how many dishes it stores (was 1 + 1 per dish; free-tier budget, main 2026-12-04).
+ *  The index read-modify-write can lose a concurrent append (KV last-writer-wins): the batch still exists, only
+ *  discoverability is delayed - accepted. */
 /** Units and quantities that sit next to a food word in an AI-written ingredient line. */
 const UNIT_WORDS = new Set(['كوب', 'كوبان', 'كوبين', 'ملعقه', 'معلقه', 'حبه', 'كيلو', 'كيلوجرام', 'جرام', 'جرامات', 'فص', 'فصوص', 'راس', 'مقدار', 'علبه', 'شريحه', 'شرائح', 'نصف', 'ربع', 'ثلث', 'ملعقة', 'ملعقتين', 'كاس', 'كاسه']);
 /** True when an AI core ingredient line names a real catalog food somewhere in it. */
@@ -497,6 +516,10 @@ export async function intakeLibrary(kv: KV | undefined, index: LibraryIndexEntry
   const known = new Set(index.map((e) => normalizeText(e.name)));
   let added = 0;
   const pending: LibraryIndexEntry[] = [];
+  // free-tier KV budget (main 2026-12-04): one batch key per generation instead of one key per dish, so a 3-dish
+  // generation costs 2 writes (batch + index) and the 137/day cap still fits the 1,000-writes/day plan.
+  const batchId = String(now);
+  const batch: Record<string, unknown> = {};
   for (const r of recipes) {
     const norm = normalizeText(r.name);
     if (!norm || known.has(norm)) continue;
@@ -514,15 +537,14 @@ export async function intakeLibrary(kv: KV | undefined, index: LibraryIndexEntry
     if (!realCore) continue;
     const dish = { id, name: r.name, coreIds, dishType: r.dishType, ...(r.mealType !== 'any' ? { mealTypes: [r.mealType] } : {}), recipe: aiRecipe, reviewed: false, source: 'live' as const, addedAt: new Date(now).toISOString() };
     if (!libraryDishSchema.safeParse(dish).success) continue;
-    try {
-      await kv.put(libraryKvKey(id), JSON.stringify(dish));
-      pending.push({ id, name: r.name, coreIds, reviewed: false, dishType: r.dishType, ...(r.mealType !== 'any' ? { mealTypes: [r.mealType] } : {}) });
-      known.add(norm);
-      added++;
-    } catch { /* a failed intake must never break the user's response */ }
+    batch[id] = dish;
+    pending.push({ id, name: r.name, coreIds, reviewed: false, dishType: r.dishType, batch: batchId, ...(r.mealType !== 'any' ? { mealTypes: [r.mealType] } : {}) });
+    known.add(norm);
+    added++;
   }
-  // ONE index write for the whole request (KV budget: was one per dish, 3 dishes = 3 index writes; docs/KV-BUDGET.md).
+  // ONE batch write + ONE index write for the whole request (was one key per dish plus the index; docs/KV-BUDGET.md).
   if (pending.length) {
+    try { await kv.put(libraryBatchKey(batchId), JSON.stringify(batch)); } catch { return 0; }
     try {
       const raw = await kv.get(LIBRARY_KV_INDEX_KEY);
       const current = raw ? libraryIndexSchema.safeParse(JSON.parse(raw)) : null;

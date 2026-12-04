@@ -157,7 +157,13 @@ describe('library intake', () => {
     const idx = JSON.parse(raw!) as LibraryIndexEntry[];
     expect(idx.length).toBe(1);
     expect(idx[0]!.id.startsWith('live:')).toBe(true);
-    expect(await env.QUOTA_KV!.get(`lib:dish:${idx[0]!.id}`)).toBeTruthy();
+    // stored in ONE batch key for the generation (free-tier write budget), and unreviewed
+    expect(idx[0]!.batch).toBeTruthy();
+    expect(idx[0]!.reviewed).toBe(false);
+    const batch = JSON.parse((await env.QUOTA_KV!.get(`lib:batch:${idx[0]!.batch}`))!) as Record<string, { id: string; reviewed: boolean; sources?: string[] }>;
+    expect(batch[idx[0]!.id]!.id).toBe(idx[0]!.id);
+    expect(batch[idx[0]!.id]!.reviewed).toBe(false);
+    expect(batch[idx[0]!.id]!.sources).toBeUndefined();
   });
 });
 

@@ -8,7 +8,7 @@ Run `node scripts/kv-budget.mjs` for the table. Writes per action are measured b
 |---|---|
 | AI generation, first of the day for a device | 3 (device, ip, global) |
 | AI generation, later the same day | 2 (device, global) |
-| Library intake (LIBRARY_INTAKE=1 only, default off) | + 1 per new dish + 1 index: 7 per first-of-day 3-dish generation, 6 later |
+| Library intake (LIBRARY_INTAKE=1, on in production since 2026-12-04) | + 2 per generation: ONE batch key holding every new dish + ONE index write (was 1 per dish + 1 index). First-of-day 3-dish generation 5, later 4 |
 | Library serve (no AI) | 0 |
 | Rating note / problem report | 3 (entry, device counter, ip counter) + global flush every 5 units |
 | Usage beacon | 1 until EV_DAILY_WRITE_CAP |
@@ -17,7 +17,7 @@ Run `node scripts/kv-budget.mjs` for the table. Writes per action are measured b
 | Push unsubscribe | 1 delete (separate delete quota) |
 
 ## The number used in production
-Production runs with LIBRARY_INTAKE off, so an AI generation costs 2.5 KV writes on average (3 first of the day, 2 after), which is the 2.5 in wrangler.toml and scripts/cap.mjs (GLOBAL_DAILY_CAP=137). The 7-write figure applies only if LIBRARY_INTAKE=1 and is not in the cap maths.
+Production runs with LIBRARY_INTAKE on. An AI generation costs 2.5 KV writes on average without intake (3 first of the day, 2 after) and 4.5 with it (5 first of the day, 4 after: +2 for the batch and the index). 137 generations a day at 4.5 is 617 writes; the fixed use (feedback ~100, push ~90, misc ~20) brings it to ~827 of the 850 pooled writes, so the cap of 137 still fits the free 1,000-writes/day plan. The cap is a product decision and stays at 137; the storage shape is what had to change.
 
 ## Gates (functions/_lib/gate.ts)
 Per-IP cap per class (memory, written at count 1 and at the cap) plus a global cap per class per Cairo day

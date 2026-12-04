@@ -6,7 +6,7 @@ import { handleGenerate } from '../../functions/_lib/handler';
 import { mockValidRecipes } from '../../functions/_lib/mock';
 import type { Env } from '../../functions/_lib/types';
 import type { GenerateResponse, ApiError } from '../../src/lib/recipe-engine/schema';
-import { LIBRARY_KV_INDEX_KEY, libraryKvKey, libraryIndexSchema } from '../../src/contract/library';
+import { LIBRARY_KV_INDEX_KEY, libraryIndexSchema } from '../../src/contract/library';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 import { recipe } from '../helpers/fixtures';
@@ -64,9 +64,10 @@ describe('invent mode', () => {
     const index = libraryIndexSchema.parse(JSON.parse(rawIndex!));
     expect(index).toHaveLength(1);
     expect(index[0]!.id.startsWith('live:')).toBe(true);
-    const rawDish = await kv.get(libraryKvKey(index[0]!.id));
-    expect(rawDish).toBeTruthy();
-    expect(JSON.parse(rawDish!).recipe.inventedBy).toBe('shamshon');
+    // the generation's dishes live in ONE batch key (free-tier write budget), still carrying the tag
+    const rawBatch = await kv.get(`lib:batch:${index[0]!.batch}`);
+    expect(rawBatch).toBeTruthy();
+    expect(JSON.parse(rawBatch!)[index[0]!.id].recipe.inventedBy).toBe('shamshon');
   });
 
   it('never serves a library match in invent mode even when a strong match exists', async () => {

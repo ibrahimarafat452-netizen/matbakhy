@@ -28,6 +28,9 @@ export const libraryIndexEntrySchema = z.strictObject({
   healthy: z.boolean().optional(),
   quick: z.boolean().optional(),
   economy: z.boolean().optional(),
+  /** live-intake dishes are stored in ONE KV batch key per generation (free-tier write budget: 1 write for the whole
+   *  batch instead of one per dish). Absent = a static dish or an older per-dish key. */
+  batch: z.string().max(40).optional(),
 });
 export const libraryIndexSchema = z.array(libraryIndexEntrySchema).max(5000);
 export type LibraryIndexEntry = z.infer<typeof libraryIndexEntrySchema>;
@@ -56,6 +59,8 @@ export type LibraryDish = z.infer<typeof libraryDishSchema>;
 /** Auto-added (live) dishes are appended to this KV key: a JSON array of index entries. */
 export const LIBRARY_KV_INDEX_KEY = 'lib:index';
 export const libraryKvKey = (id: string) => `lib:dish:${id}`;
+/** One KV value holding every dish a single intake stored: { [dishId]: dish }. The index entry carries the batch id. */
+export const libraryBatchKey = (batch: string) => `lib:batch:${batch}`;
 
 /** Preference tags, one record per dish id (public/library/tags.json). Data only; a backend can serve the same shape. */
 export const dishTagSchema = z.strictObject({ id: z.string().min(1).max(60), healthy: z.boolean(), quick: z.boolean(), economy: z.boolean() });

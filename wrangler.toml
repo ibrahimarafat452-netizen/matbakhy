@@ -15,7 +15,7 @@ GROQ_MODEL = "openai/gpt-oss-20b"
 WORKERSAI_MODEL = "@cf/openai/gpt-oss-20b"
 CF_ACCOUNT_ID = "d6a3743e50da5ad2035ca05fbd449d4e"  # public account identifier (Ibrahim, chat 2026-12-01)
 TURNSTILE_SITEKEY = "0x4AAAAAAGbRmw_4IzQm6qad"      # public site key (also the VITE_TURNSTILE_SITE_KEY build var)
-QUOTA_PER_DAY = "5"          # generations per device per day (swap / suggest-others count too)
+QUOTA_PER_DAY = "3"          # generations per device per day (owner ruling 2026-12-04, via main: three, not five; swap / suggest-others count too)
 IP_DAILY_LIMIT = "150"        # per-IP hashed-fingerprint daily cap
 BURST_PER_MIN = "6"          # per-device burst limit per minute
 # Extra provider pools on the EXISTING keys. ON: this is provider slot 2 of the six (same Groq key, its own 1K RPD /
