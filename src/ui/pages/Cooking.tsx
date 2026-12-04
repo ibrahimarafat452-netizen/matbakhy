@@ -216,25 +216,25 @@ export default function Cooking() {
                   flow (the «المكونات» pill and each step's own ingredients). The preview keeps the tip card, right under the
                   servings row, and nothing sits under the nav bar on a short screen. */}
               {ownTip(recipe) !== '' && (
-                <div className="mt-4 rounded-card bg-golden-100 p-4" data-testid="cook-tip">
+                <div className="mt-4 shrink-0 rounded-card bg-golden-100 p-4" data-testid="cook-tip">
                   <h3 className="mb-1 font-bold text-olive">{S.detail.tips}</h3>
                   <p className="text-base leading-relaxed text-ink">{ownTip(recipe)}</p>
                 </div>
               )}
               {/* ingredients restored on the preview (owner via main 2026-12-04): collapsed behind the «المكونات» pill, the same
                   single-column rows as the cook-flow dialog, inside the normal scroll so nothing sits under the sticky bar. */}
-              <button type="button" aria-expanded={prevIngOpen} data-testid="preview-ing-pill" onClick={() => setPrevIngOpen((o) => !o)} className="touch mt-4 flex min-h-12 w-full items-center justify-between rounded-full border border-cream/25 px-4 text-base font-bold text-cream">
+              <button type="button" aria-expanded={prevIngOpen} data-testid="preview-ing-pill" onClick={() => setPrevIngOpen((o) => !o)} className="touch mt-4 flex min-h-12 w-full shrink-0 items-center justify-between rounded-full border border-cream/25 px-4 text-base font-bold text-cream">
                 <span>{S.detail.ingredients}</span><span aria-hidden className="text-golden">{prevIngOpen ? '−' : '+'}</span>
               </button>
               {prevIngOpen && (
-                <div data-testid="preview-ing-list">
+                <div data-testid="preview-ing-list" className="shrink-0">
                   {([['selected', S.detail.have], ['pantry', S.detail.pantry], ['optional', S.detail.optional]] as const).map(([type, label]) => {
                     const items = recipe.ingredients.map((ing, k) => ({ ing, k })).filter((x) => x.ing.ingredientType === type);
                     if (!items.length) return null;
                     return (
                       <div key={type} className="mt-3">
                         <h3 className="mb-2 text-base font-bold text-golden">{label}</h3>
-                        <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">
+                        <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-olive/90">
                           {items.map(({ ing, k }) => (
                             <li key={k} className="flex min-h-12 items-center justify-between gap-3 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                               <span className="text-base">{ing.name}</span>
@@ -248,6 +248,7 @@ export default function Cooking() {
                 </div>
               )}
               {missingAdds.length > 0 && <p className="mt-3 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
+              <div aria-hidden className="h-6 shrink-0" />
             </motion.div>
           ) : done ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-col items-center justify-center py-4 text-center">
