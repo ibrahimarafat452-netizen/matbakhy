@@ -40,7 +40,8 @@ const noLeaks = (name, text) => check(`${name}: no key material in response`, !K
   noLeaks('quota', text);
 }
 
-// 3. tokenless generate must be rejected BEFORE quota is consumed (Turnstile gate).
+// 3. tokenless generate that needs the AI must be rejected BEFORE quota is consumed (Turnstile guards only the AI path;
+//    library answers need no token). The probe uses an ingredient with no library match.
 //    If Turnstile is not configured yet this returns something else; that is a FAIL
 //    for a production check (the challenge must be on at launch).
 {
@@ -48,7 +49,7 @@ const noLeaks = (name, text) => check(`${name}: no key material in response`, !K
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      ingredients: [{ name: 'فراخ', role: 'main' }],
+      ingredients: [{ name: 'جرجير', role: 'main' }],
       mealType: 'any', servings: 2,
       preferences: { healthy: false, quick: false },
       excludedRecipeNames: [], count: 1,
