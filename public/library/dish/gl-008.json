@@ -9,7 +9,7 @@
     "name": "بيسارة بالفول الناشف",
     "description": "حساء فول مغربي سميك.",
     "mealType": "lunch",
-    "dishType": "legumes",
+    "dishType": "soup",
     "servings": 4,
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 45,
@@ -87,7 +87,7 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "legumes",
+  "dishType": "soup",
   "mealTypes": [
     "lunch"
   ]
