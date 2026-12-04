@@ -38,7 +38,7 @@
 
 /* v3 categorized grid (designer fridge-v3-spec): rail 56px right (thumb zone) + 3-column cards, panel lifted 152px off the bottom */
 .fridge-stage .rail{position:absolute;top:15%;right:3%;width:56px;display:flex;flex-direction:column;gap:8px;
-  opacity:0;transition:opacity .5s 1s;pointer-events:none;z-index:4}
+  opacity:0;transition:opacity .5s .4s;pointer-events:none;z-index:4}
 .fridge-stage.zoom .rail{opacity:1;pointer-events:auto}
 .fridge-stage .cat{width:56px;min-height:52px;border:2.5px solid var(--cc,#E3B96B);background:rgba(255,253,247,.95);
   border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
@@ -50,7 +50,7 @@
 .fridge-stage .cat.on{background:var(--cc,#E8A33D);border-color:#7a3d12}
 .fridge-stage .cat.on .cn{color:#fffdf7}
 .fridge-stage .gridpanel{position:absolute;top:15%;left:3%;right:calc(3% + 64px);bottom:152px;
-  opacity:0;transition:opacity .5s 1s;pointer-events:none;z-index:3}
+  opacity:0;transition:opacity .5s .4s;pointer-events:none;z-index:3}
 .fridge-stage.zoom .gridpanel{opacity:1;pointer-events:auto}
 .fridge-stage .gscroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 40px;
   -webkit-mask-image:linear-gradient(180deg,#000 92%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 92%,transparent 99.5%)}
