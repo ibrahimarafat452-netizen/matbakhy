@@ -22,7 +22,7 @@ export const pointPx = (x: number, y: number, g: Geom) => ({ left: x * ART_W * g
 
 /** hotspots, fractions of the original (spec §2) */
 export const HOT = {
-  fridge: { x0: 0.04, x1: 0.31, y0: 0.2, y1: 0.65 },
+  fridge: { x0: 0.04, x1: 0.34, y0: 0.49, y1: 0.66 }, // starts under the search pill (reviewer LOW 8: the pill covered the fridge's centre)
   note: { x0: 0.09, x1: 0.25, y0: 0.26, y1: 0.37 },
   stove: { x0: 0.55, x1: 0.9, y0: 0.42, y1: 0.6 },
   tagine: { x0: 0.62, x1: 0.85, y0: 0.49, y1: 0.58 },
