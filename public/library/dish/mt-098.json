@@ -9,8 +9,8 @@
     "dishType": "salad",
     "servings": 4,
     "prepTimeMinutes": 10,
-    "cookTimeMinutes": 20,
-    "totalTimeMinutes": 30,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
     "difficulty": "easy",
     "ingredients": [
       {
@@ -93,7 +93,7 @@
       }
     ],
     "tips": [
-      "قطّع الفراخ المسلوقة وهي لسه دافية في الزبادي، وضيف الخيار بالآخر عشان ماينزّش مية ويسيّح السلطة."
+      "ضيف الخيار والطماطم قبل التقديم بدقايق بس عشان مايسيّبوش مية ويسيّحوا السلطة."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []

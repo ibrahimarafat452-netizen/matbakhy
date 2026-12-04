@@ -50,7 +50,7 @@
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -124,9 +124,7 @@
   "coreIds": [
     "chicken",
     "rice",
-    "eggs",
-    "carrot",
-    "peas"
+    "eggs"
   ],
   "cuisine": "صيني",
   "sources": [

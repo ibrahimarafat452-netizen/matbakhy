@@ -30,7 +30,7 @@
         "quantity": 3,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -85,7 +85,7 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "قطّع البصل والطماطم، وانضّف البامية.",
+        "instruction": "قطّع البصل والطماطم، ونضّف البامية.",
         "durationMinutes": 10
       },
       {

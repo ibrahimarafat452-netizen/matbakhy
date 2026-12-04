@@ -6,7 +6,7 @@
     "name": "سمك مقلي بالدقيق مع سلطة",
     "description": "سمك مقلي مع سلطة طماطم وخيار.",
     "mealType": "lunch",
-    "dishType": "salad",
+    "dishType": "fish",
     "servings": 4,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 25,
@@ -34,7 +34,7 @@
         "quantity": 2,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -42,7 +42,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -115,14 +115,13 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "fish",
-    "flour",
-    "cucumber"
+    "flour"
   ],
   "cuisine": "مصري",
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "salad",
+  "dishType": "fish",
   "mealTypes": [
     "lunch",
     "dinner"

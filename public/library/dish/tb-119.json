@@ -5,15 +5,14 @@
   "coreIds": [
     "eggplant",
     "zucchini",
-    "mozzarella",
-    "tomato"
+    "mozzarella"
   ],
   "recipe": {
     "id": "tb-119",
     "name": "لازانيا الباذنجان والكوسة",
     "description": "طبقات باذنجان وكوسة بصلصة طماطم وجبنة موتزاريلا بدل المكرونة.",
     "mealType": "lunch",
-    "dishType": "pasta",
+    "dishType": "stew",
     "servings": 5,
     "prepTimeMinutes": 25,
     "cookTimeMinutes": 50,
@@ -49,7 +48,7 @@
         "quantity": 4,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -130,7 +129,7 @@
   "source": "pipeline",
   "addedAt": "2026-12-03T12:30:00.000Z",
   "sources": [],
-  "dishType": "pasta",
+  "dishType": "stew",
   "mealTypes": [
     "lunch",
     "dinner"

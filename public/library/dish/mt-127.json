@@ -48,7 +48,7 @@
         "name": "بصلة",
         "quantity": 1,
         "unit": "piece",
-        "ingredientType": "pantry",
+        "ingredientType": "selected",
         "core": false,
         "optional": false
       },

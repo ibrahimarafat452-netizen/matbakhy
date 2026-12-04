@@ -5,7 +5,7 @@
     "name": "كباب حلة",
     "description": "لحمة بالبصل والطماطم على نار هادية.",
     "mealType": "lunch",
-    "dishType": "grill",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 110,
@@ -61,9 +61,9 @@
         "optional": false
       },
       {
-        "name": "حبهان وورقة لورا",
-        "quantity": null,
-        "unit": null,
+        "name": "ورقة لورا وحبهان",
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
@@ -108,7 +108,7 @@
   "sources": [
     "authored: Egyptian home cooking, pending review"
   ],
-  "dishType": "grill",
+  "dishType": "stew",
   "mealTypes": [
     "lunch"
   ]

@@ -67,6 +67,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       }
     ],
     "steps": [

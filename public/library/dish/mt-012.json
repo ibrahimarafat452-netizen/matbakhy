@@ -8,8 +8,8 @@
     "dishType": "stuffed",
     "servings": 4,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 80,
-    "totalTimeMinutes": 100,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 65,
     "difficulty": "hard",
     "ingredients": [
       {
@@ -100,7 +100,7 @@
       }
     ],
     "tips": [
-      "الباذنجان الصغير يتقلى قشره الأول قبل الحشو، وصلصة الطماطم ترفع الحشو وهو بيتسوّى."
+      "الباذنجان الصغير يتقلى قشره الأول عشان ياخد لون ومايتفتتش، واحشيه لتلتيه بس عشان الأرز يتمدد."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
@@ -112,8 +112,7 @@
   "coreIds": [
     "eggplant",
     "minced_beef",
-    "rice",
-    "tomato"
+    "rice"
   ],
   "cuisine": "مصري",
   "sources": [

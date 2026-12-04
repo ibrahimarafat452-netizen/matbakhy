@@ -59,6 +59,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       }
     ],
     "steps": [
@@ -84,7 +92,7 @@
       }
     ],
     "tips": [
-      "الكوسة المقطعة دوائر تتشوح في الزيت سريع قبل اللحمة المفرومة، عشان تفضل ماسكة شكلها."
+      "ضيف الكوسة المقطعة دوائر في آخر 15 دقيقة بس عشان تفضل ماسكة شكلها وماتدوبش."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],

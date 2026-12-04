@@ -42,7 +42,7 @@
         "quantity": 1,
         "unit": "cup",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -101,7 +101,7 @@
       },
       {
         "order": 6,
-        "instruction": "ضبّط الملح والفلفل وقدمها فوراً — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+        "instruction": "ضبّط الملح والفلفل وقدمها فوراً — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر 75°م."
       }
     ],
     "tips": [
@@ -116,8 +116,7 @@
   "coreIds": [
     "chicken",
     "pasta",
-    "cream",
-    "milk"
+    "cream"
   ],
   "cuisine": "إيطالي",
   "sources": [

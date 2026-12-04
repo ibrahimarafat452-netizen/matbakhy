@@ -6,7 +6,7 @@
     "name": "مسخن دجاج بالبصل",
     "description": "فراخ فوق عيش وبصل محمّر وسماق.",
     "mealType": "lunch",
-    "dishType": "rice",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 75,
@@ -114,7 +114,7 @@
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "rice",
+  "dishType": "stew",
   "mealTypes": [
     "lunch"
   ]

@@ -59,6 +59,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       }
     ],
     "steps": [
@@ -84,7 +92,7 @@
       }
     ],
     "tips": [
-      "اتسبك المفروم مع الطماطم قبل البطاطس، والبطاطس تتقلى نص قلية قبل ما تتحط في الحلة."
+      "اتسبك المفروم مع الطماطم قبل البطاطس، وقطّع البطاطس مكعبات متساوية عشان تسوي مع بعض."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],

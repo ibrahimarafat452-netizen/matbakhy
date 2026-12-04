@@ -6,7 +6,7 @@
     "name": "أرز بالجمبري والفلفل",
     "description": "أرز بالجمبري والخضار.",
     "mealType": "lunch",
-    "dishType": "fish",
+    "dishType": "rice",
     "servings": 4,
     "prepTimeMinutes": 20,
     "cookTimeMinutes": 30,
@@ -34,7 +34,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -73,8 +73,8 @@
         "name": "جمبري منضف",
         "quantity": 0.5,
         "unit": "kg",
-        "ingredientType": "pantry",
-        "core": false,
+        "ingredientType": "selected",
+        "core": true,
         "optional": false
       },
       {
@@ -123,14 +123,13 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "rice",
-    "pepper",
     "shrimp"
   ],
   "cuisine": "متوسطي",
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "fish",
+  "dishType": "rice",
   "mealTypes": [
     "lunch"
   ]

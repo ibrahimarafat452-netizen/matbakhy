@@ -84,6 +84,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       }
     ],
     "steps": [
@@ -113,7 +121,7 @@
       }
     ],
     "tips": [
-      "حمّر شرايح العيش المحمّص في الصاج، وصب الصلصة الساخنة والسمنة المسبّكة عليها قدام الناس قبل الزبادي."
+      "حمّص العيش، وصب الصلصة الساخنة والزبدة المسخّنة فوقه قدام الضيوف، وحط الزبادي في الآخر عشان العيش يفضل مقرمش."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []

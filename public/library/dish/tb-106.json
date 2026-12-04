@@ -4,8 +4,7 @@
   "cuisine": "شامي",
   "coreIds": [
     "chickpeas",
-    "carrot",
-    "lemon"
+    "carrot"
   ],
   "recipe": {
     "id": "tb-106",

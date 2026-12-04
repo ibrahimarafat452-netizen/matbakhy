@@ -6,7 +6,7 @@
     "name": "عيش بالجبنة القريش والطماطم",
     "description": "ساندوتش جبنة قريش وخضار.",
     "mealType": "breakfast",
-    "dishType": "pastry",
+    "dishType": "sandwich",
     "servings": 4,
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 5,
@@ -96,14 +96,13 @@
   "coreIds": [
     "areesh_cheese",
     "bread",
-    "tomato",
-    "cucumber"
+    "tomato"
   ],
   "cuisine": "مصري",
   "sources": [
     "authored: Egyptian home cooking, pending review"
   ],
-  "dishType": "pastry",
+  "dishType": "sandwich",
   "mealTypes": [
     "breakfast"
   ]

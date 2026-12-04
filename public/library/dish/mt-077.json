@@ -5,8 +5,8 @@
     "id": "mt-077",
     "name": "دورو وات بالفراخ والبيض",
     "description": "فراخ بصلصة بصل حارة وبيض مسلوق.",
-    "mealType": "breakfast",
-    "dishType": "eggs",
+    "mealType": "lunch",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 20,
     "cookTimeMinutes": 70,
@@ -122,9 +122,9 @@
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "eggs",
+  "dishType": "stew",
   "mealTypes": [
-    "breakfast",
+    "lunch",
     "dinner"
   ]
 }

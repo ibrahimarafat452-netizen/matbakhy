@@ -14,8 +14,8 @@
     "dishType": "stuffed",
     "servings": 4,
     "prepTimeMinutes": 45,
-    "cookTimeMinutes": 34,
-    "totalTimeMinutes": 79,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 85,
     "difficulty": "hard",
     "ingredients": [
       {

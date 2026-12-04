@@ -42,7 +42,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -124,8 +124,7 @@
   "coreIds": [
     "chicken",
     "rice",
-    "tomato",
-    "pepper"
+    "tomato"
   ],
   "cuisine": "غرب أفريقي",
   "sources": [

@@ -39,7 +39,7 @@
         "quantity": 3,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {

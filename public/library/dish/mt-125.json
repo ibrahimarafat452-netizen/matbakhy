@@ -32,7 +32,7 @@
         "name": "شعرية",
         "quantity": 0.5,
         "unit": "cup",
-        "ingredientType": "pantry",
+        "ingredientType": "selected",
         "core": false,
         "optional": false
       },
@@ -49,7 +49,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {

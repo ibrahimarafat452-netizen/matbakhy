@@ -11,7 +11,7 @@
     "name": "كرات بطاطس بالجبنة الرومي",
     "description": "بطاطس مهروسة محشية جبنة رومي ومتقلية.",
     "mealType": "lunch",
-    "dishType": "stew",
+    "dishType": "fried",
     "servings": 4,
     "prepTimeMinutes": 25,
     "cookTimeMinutes": 15,
@@ -107,7 +107,7 @@
   "source": "pipeline",
   "addedAt": "2026-12-03T12:30:00.000Z",
   "sources": [],
-  "dishType": "stew",
+  "dishType": "fried",
   "mealTypes": [
     "lunch"
   ]

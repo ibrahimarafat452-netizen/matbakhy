@@ -6,7 +6,7 @@
     "name": "عيش بالجبنة البيضاء المقلية",
     "description": "جبنة بيضاء محمّرة في العيش.",
     "mealType": "breakfast",
-    "dishType": "pastry",
+    "dishType": "sandwich",
     "servings": 4,
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 10,
@@ -14,7 +14,7 @@
     "difficulty": "easy",
     "ingredients": [
       {
-        "name": "جبنة بيضاء",
+        "name": "جبنة حلوم أو جبنة بيضاء ناشفة",
         "quantity": 200,
         "unit": "g",
         "ingredientType": "selected",
@@ -77,7 +77,7 @@
       }
     ],
     "tips": [
-      "الجبنة البيضا تتقلى شرايح سميكة في سمنة سخنة لحد ما تدهّب، وتتحط في العيش وهي لسه دافية."
+      "الجبنة تتقلى شرايح سميكة في زيت سخن لحد ما تدهّب، وتتحط في العيش وهي لسه دافية."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []
@@ -93,7 +93,7 @@
   "sources": [
     "authored: Egyptian home cooking, pending review"
   ],
-  "dishType": "pastry",
+  "dishType": "sandwich",
   "mealTypes": [
     "breakfast"
   ]

@@ -6,7 +6,7 @@
     "name": "عيش بالجزر والبيض",
     "description": "حشو جزر وبيض.",
     "mealType": "breakfast",
-    "dishType": "eggs",
+    "dishType": "sandwich",
     "servings": 4,
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 15,
@@ -77,7 +77,7 @@
       }
     ],
     "tips": [
-      "الجزر المبشور يتشوّح قبل البيض، وبعدين يتحط في العيش البلدي ويتقلى سريع."
+      "حمّر الجزر المبشور الأول لحد ما يطرى قبل ما تصب البيض، عشان يستوي ويبقى حشو متماسك للعيش."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []
@@ -94,7 +94,7 @@
   "sources": [
     "authored: Egyptian home cooking, pending review"
   ],
-  "dishType": "eggs",
+  "dishType": "sandwich",
   "mealTypes": [
     "breakfast",
     "dinner"

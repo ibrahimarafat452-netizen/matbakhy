@@ -50,7 +50,7 @@
         "quantity": 2,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -113,7 +113,7 @@
       }
     ],
     "tips": [
-      "رش الكسكسي بالمية الدافية وافركه بإيدك وفيه شوية زيت، وبخّره فوق مرقة الفراخ مش في المية."
+      "افرك الكسكسي بإيدك مع شوية زيت بعد ما ينقع في المية السخنة عشان يتفكك ومايتكتلش."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []
@@ -123,9 +123,8 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "chicken",
-    "carrot",
-    "zucchini",
-    "couscous"
+    "couscous",
+    "carrot"
   ],
   "cuisine": "مغربي",
   "sources": [

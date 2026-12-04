@@ -42,7 +42,7 @@
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -74,6 +74,14 @@
         "quantity": 0.5,
         "unit": "tsp",
         "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
         "core": false,
         "optional": false
       }
@@ -116,8 +124,7 @@
   "coreIds": [
     "beef",
     "potato",
-    "carrot",
-    "peas"
+    "carrot"
   ],
   "cuisine": "مصري",
   "sources": [

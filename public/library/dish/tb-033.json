@@ -14,8 +14,8 @@
     "dishType": "stuffed",
     "servings": 4,
     "prepTimeMinutes": 40,
-    "cookTimeMinutes": 37,
-    "totalTimeMinutes": 77,
+    "cookTimeMinutes": 53,
+    "totalTimeMinutes": 93,
     "difficulty": "hard",
     "ingredients": [
       {
@@ -119,7 +119,7 @@
       }
     ],
     "tips": [
-      "فرّغ قلب البطاطس بالمعلقة بعد ما تنصف سلقها، وحمّر الحشو قبل الحشي عشان ينضج بسرعة."
+      "فرّغ البطاطس وهو ني بمعلقة صغيرة بالراحة عشان ميتكسرش، وحمّر الحشو الأول عشان يستوي جواه."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []

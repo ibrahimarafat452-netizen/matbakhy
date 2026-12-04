@@ -9,8 +9,8 @@
     "dishType": "grill",
     "servings": 4,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 50,
-    "totalTimeMinutes": 70,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 40,
     "difficulty": "easy",
     "ingredients": [
       {
@@ -109,7 +109,7 @@
       },
       {
         "order": 6,
-        "instruction": "قدمها مع عيش وتوميّة."
+        "instruction": "قدمها مع عيش."
       }
     ],
     "tips": [

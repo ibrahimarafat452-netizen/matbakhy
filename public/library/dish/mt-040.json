@@ -8,8 +8,8 @@
     "dishType": "stuffed",
     "servings": 4,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 100,
-    "totalTimeMinutes": 120,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
     "difficulty": "hard",
     "ingredients": [
       {

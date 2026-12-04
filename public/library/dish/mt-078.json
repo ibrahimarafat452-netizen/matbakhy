@@ -6,7 +6,7 @@
     "name": "تاكو لحمة مفرومة",
     "description": "لحمة متبلة في عيش مع طماطم.",
     "mealType": "lunch",
-    "dishType": "stew",
+    "dishType": "sandwich",
     "servings": 4,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 20,
@@ -129,7 +129,7 @@
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "stew",
+  "dishType": "sandwich",
   "mealTypes": [
     "lunch"
   ]

@@ -4,8 +4,7 @@
   "cuisine": "شامي",
   "coreIds": [
     "lentils",
-    "potato",
-    "lemon"
+    "potato"
   ],
   "recipe": {
     "id": "tb-102",

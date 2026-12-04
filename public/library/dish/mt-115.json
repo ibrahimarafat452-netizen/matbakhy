@@ -6,7 +6,7 @@
     "name": "لحمة بالبروكلي والجزر سوتيه",
     "description": "لحمة وخضار سوتيه.",
     "mealType": "lunch",
-    "dishType": "grill",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 20,
@@ -42,7 +42,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -112,14 +112,13 @@
   "coreIds": [
     "beef",
     "broccoli",
-    "carrot",
-    "pepper"
+    "carrot"
   ],
   "cuisine": "آسيوي",
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "grill",
+  "dishType": "stew",
   "mealTypes": [
     "lunch"
   ]

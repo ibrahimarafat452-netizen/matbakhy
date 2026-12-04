@@ -5114,7 +5114,7 @@
  },
  {
   "id": "hm-048",
-  "name": "طعمية خضرا بالبقدونس والكزبرة",
+  "name": "طعمية بالبقدونس والكزبرة",
   "cuisine": "egyptian",
   "coreIds": [
    "fava"
@@ -5834,12 +5834,11 @@
   "coreIds": [
    "eggplant",
    "minced_beef",
-   "rice",
-   "tomato"
+   "rice"
   ],
   "defIds": [
    "eggplant",
-   "tomato"
+   "minced_beef"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5898,7 +5897,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "grill",
+  "dishType": "stew",
   "mealTypes": [
    "lunch"
   ]
@@ -6183,7 +6182,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "legumes",
+  "dishType": "stew",
   "mealTypes": [
    "lunch"
   ]
@@ -6204,7 +6203,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "side",
+  "dishType": "stew",
   "mealTypes": [
    "lunch",
    "dinner"
@@ -6489,7 +6488,7 @@
  },
  {
   "id": "mt-049",
-  "name": "كوسة بالحاوي المفروم في الفرن",
+  "name": "كوسة بحشو اللحمة في الفرن",
   "cuisine": "مصري",
   "coreIds": [
    "zucchini",
@@ -6528,7 +6527,7 @@
  },
  {
   "id": "mt-051",
-  "name": "زبادي بالخيار والثوم مع فراخ",
+  "name": "فراخ بصوص الزبادي والخيار",
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
@@ -6561,11 +6560,10 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "dip",
+  "dishType": "grill",
   "mealTypes": [
-   "breakfast",
-   "dinner",
-   "snack"
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -6637,8 +6635,7 @@
   "coreIds": [
    "areesh_cheese",
    "bread",
-   "tomato",
-   "cucumber"
+   "tomato"
   ],
   "defIds": [
    "areesh_cheese",
@@ -6647,7 +6644,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "sandwich",
   "mealTypes": [
    "breakfast"
   ]
@@ -6666,7 +6663,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "sandwich",
   "mealTypes": [
    "breakfast"
   ]
@@ -6687,7 +6684,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "eggs",
+  "dishType": "sandwich",
   "mealTypes": [
    "breakfast",
    "dinner"
@@ -6718,7 +6715,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "fish",
-   "pepper"
+   "tomato"
   ],
   "defIds": [
    "fish"
@@ -6884,7 +6881,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "rice",
+  "dishType": "stew",
   "mealTypes": [
    "lunch"
   ]
@@ -6923,11 +6920,10 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "dip",
+  "dishType": "stew",
   "mealTypes": [
-   "breakfast",
-   "dinner",
-   "snack"
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -6976,9 +6972,8 @@
   "cuisine": "مغربي",
   "coreIds": [
    "chicken",
-   "carrot",
-   "zucchini",
-   "couscous"
+   "couscous",
+   "carrot"
   ],
   "defIds": [
    "chicken",
@@ -7017,7 +7012,6 @@
   "coreIds": [
    "chicken",
    "onion",
-   "rice",
    "lemon"
   ],
   "defIds": [
@@ -7038,8 +7032,7 @@
   "coreIds": [
    "chicken",
    "rice",
-   "tomato",
-   "pepper"
+   "tomato"
   ],
   "defIds": [
    "chicken"
@@ -7066,9 +7059,9 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "eggs",
+  "dishType": "stew",
   "mealTypes": [
-   "breakfast",
+   "lunch",
    "dinner"
   ]
  },
@@ -7085,7 +7078,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "stew",
+  "dishType": "sandwich",
   "mealTypes": [
    "lunch"
   ]
@@ -7116,9 +7109,7 @@
   "cuisine": "مكسيكي",
   "coreIds": [
    "chicken",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "defIds": [
    "chicken",
@@ -7158,9 +7149,7 @@
   "coreIds": [
    "chicken",
    "rice",
-   "eggs",
-   "carrot",
-   "peas"
+   "eggs"
   ],
   "defIds": [
    "chicken",
@@ -7238,12 +7227,11 @@
   "cuisine": "إيطالي",
   "coreIds": [
    "minced_beef",
-   "pasta",
-   "carrot"
+   "pasta"
   ],
   "defIds": [
-   "pasta",
-   "minced_beef"
+   "minced_beef",
+   "pasta"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7342,8 +7330,7 @@
   "coreIds": [
    "chicken",
    "pasta",
-   "cream",
-   "milk"
+   "cream"
   ],
   "defIds": [
    "chicken",
@@ -7373,7 +7360,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "fish",
+  "dishType": "pasta",
   "mealTypes": [
    "lunch"
   ]
@@ -7384,7 +7371,6 @@
   "cuisine": "متوسطي",
   "coreIds": [
    "rice",
-   "pepper",
    "shrimp"
   ],
   "defIds": [
@@ -7393,7 +7379,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "fish",
+  "dishType": "rice",
   "mealTypes": [
    "lunch"
   ]
@@ -7405,8 +7391,7 @@
   "coreIds": [
    "chicken",
    "rice",
-   "pepper",
-   "peas"
+   "pepper"
   ],
   "defIds": [
    "chicken"
@@ -7525,8 +7510,7 @@
   "coreIds": [
    "beef",
    "potato",
-   "carrot",
-   "peas"
+   "carrot"
   ],
   "defIds": [
    "beef"
@@ -7585,9 +7569,7 @@
   "cuisine": "متوسطي",
   "coreIds": [
    "chicken",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "defIds": [
    "chicken",
@@ -7648,9 +7630,7 @@
   "cuisine": "متوسطي",
   "coreIds": [
    "tuna",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "defIds": [
    "tuna",
@@ -7670,8 +7650,7 @@
   "coreIds": [
    "chicken",
    "bread",
-   "mozzarella",
-   "pepper"
+   "mozzarella"
   ],
   "defIds": [
    "chicken",
@@ -7732,8 +7711,7 @@
   "coreIds": [
    "chicken",
    "tomato",
-   "rice",
-   "carrot"
+   "rice"
   ],
   "defIds": [
    "chicken",
@@ -7795,8 +7773,7 @@
   "coreIds": [
    "beef",
    "broccoli",
-   "carrot",
-   "pepper"
+   "carrot"
   ],
   "defIds": [
    "beef",
@@ -7805,7 +7782,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "grill",
+  "dishType": "stew",
   "mealTypes": [
    "lunch"
   ]
@@ -7836,8 +7813,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "fish",
-   "flour",
-   "cucumber"
+   "flour"
   ],
   "defIds": [
    "fish",
@@ -7845,7 +7821,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "salad",
+  "dishType": "fish",
   "mealTypes": [
    "lunch",
    "dinner"
@@ -8378,7 +8354,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "dip",
+  "dishType": "legumes",
   "mealTypes": [
    "breakfast",
    "dinner",
@@ -8398,7 +8374,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "stew",
+  "dishType": "fried",
   "mealTypes": [
    "lunch"
   ]
@@ -8613,7 +8589,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "dip",
   "mealTypes": [
    "breakfast"
   ]
@@ -8662,11 +8638,9 @@
   "name": "شوربة مينسترون بالخضار والمكرونة",
   "cuisine": "إيطالي",
   "coreIds": [
-   "carrot",
-   "potato",
-   "zucchini",
    "white_beans",
-   "pasta"
+   "pasta",
+   "tomato"
   ],
   "defIds": [
    "pasta"
@@ -8684,8 +8658,7 @@
   "cuisine": "شامي",
   "coreIds": [
    "lentils",
-   "potato",
-   "lemon"
+   "potato"
   ],
   "defIds": [
    "lentils"
@@ -8759,8 +8732,7 @@
   "cuisine": "شامي",
   "coreIds": [
    "chickpeas",
-   "carrot",
-   "lemon"
+   "carrot"
   ],
   "defIds": [
    "chickpeas"
@@ -8936,9 +8908,6 @@
   "cuisine": "مغربي",
   "coreIds": [
    "couscous",
-   "carrot",
-   "zucchini",
-   "potato",
    "chickpeas"
   ],
   "defIds": [
@@ -9013,8 +8982,7 @@
   "coreIds": [
    "eggplant",
    "zucchini",
-   "mozzarella",
-   "tomato"
+   "mozzarella"
   ],
   "defIds": [
    "eggplant",
@@ -9022,7 +8990,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pasta",
+  "dishType": "stew",
   "mealTypes": [
    "lunch",
    "dinner"
@@ -9035,7 +9003,6 @@
   "coreIds": [
    "eggplant",
    "zucchini",
-   "pepper",
    "tomato"
   ],
   "defIds": [
@@ -10305,7 +10272,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "sandwich",
+  "dishType": "pastry",
   "mealTypes": [
    "lunch",
    "dinner"
@@ -10494,9 +10461,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "defIds": [
    "chicken"
@@ -10576,8 +10541,7 @@
   "coreIds": [
    "chicken",
    "rice",
-   "potato",
-   "pepper"
+   "potato"
   ],
   "defIds": [
    "chicken"

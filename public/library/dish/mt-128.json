@@ -41,7 +41,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -49,7 +49,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -140,8 +140,7 @@
   "coreIds": [
     "chicken",
     "rice",
-    "potato",
-    "pepper"
+    "potato"
   ],
   "cuisine": "مصري",
   "sources": [

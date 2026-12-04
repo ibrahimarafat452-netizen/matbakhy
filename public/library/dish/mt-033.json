@@ -5,7 +5,7 @@
     "name": "فاصوليا خضرا باللحمة",
     "description": "فاصوليا خضرا بالصلصة واللحمة.",
     "mealType": "lunch",
-    "dishType": "legumes",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 75,
@@ -59,6 +59,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       }
     ],
     "steps": [
@@ -84,7 +92,7 @@
       }
     ],
     "tips": [
-      "الفاصوليا الخضرا تتقطع طول وتتحمّر مع اللحمة، وبعدين تتطبخ في الطماطم على نار هادية."
+      "الفاصوليا الخضرا تتقطع حتت متساوية وتتضاف في آخر 20 دقيقة عشان تفضل ماسكة لونها."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
@@ -101,7 +109,7 @@
   "sources": [
     "authored: Egyptian home cooking, pending review"
   ],
-  "dishType": "legumes",
+  "dishType": "stew",
   "mealTypes": [
     "lunch"
   ]

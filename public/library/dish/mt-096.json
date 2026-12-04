@@ -50,7 +50,7 @@
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -132,8 +132,7 @@
   "coreIds": [
     "chicken",
     "rice",
-    "pepper",
-    "peas"
+    "pepper"
   ],
   "cuisine": "إسباني",
   "sources": [

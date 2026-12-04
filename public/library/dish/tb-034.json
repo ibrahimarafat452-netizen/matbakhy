@@ -15,8 +15,8 @@
     "dishType": "side",
     "servings": 4,
     "prepTimeMinutes": 25,
-    "cookTimeMinutes": 46,
-    "totalTimeMinutes": 71,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 75,
     "difficulty": "easy",
     "ingredients": [
       {

@@ -5,8 +5,8 @@
     "id": "mt-052",
     "name": "أوراك فراخ متبلة بالزبادي والثوم بالفرن",
     "description": "فراخ متبلة بالزبادي.",
-    "mealType": "breakfast",
-    "dishType": "dip",
+    "mealType": "lunch",
+    "dishType": "grill",
     "servings": 4,
     "prepTimeMinutes": 20,
     "cookTimeMinutes": 55,
@@ -101,7 +101,7 @@
       }
     ],
     "tips": [
-      "الأوراك تتنقع في الزبادي والثوم ساعة على الأقل زي ما الخطوات بتقول، وتتشوى في فرن عالي لحد ما تتحمر."
+      "انقع الأوراك في الزبادي والثوم ساعة على الأقل عشان تطري، وشيل الغطا في آخر 15 دقيقة عشان تتحمر."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []
@@ -117,10 +117,9 @@
   "sources": [
     "authored: Egyptian home cooking, pending review"
   ],
-  "dishType": "dip",
+  "dishType": "grill",
   "mealTypes": [
-    "breakfast",
-    "dinner",
-    "snack"
+    "lunch",
+    "dinner"
   ]
 }

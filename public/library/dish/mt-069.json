@@ -9,8 +9,8 @@
     "dishType": "sandwich",
     "servings": 4,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 40,
-    "totalTimeMinutes": 60,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 40,
     "difficulty": "easy",
     "ingredients": [
       {
@@ -129,7 +129,7 @@
       }
     ],
     "tips": [
-      "اتبّل الفراخ بخل وتوم من ساعة قبلها، وحطها في الصاج الحامي على دفعات عشان تتحمّر مش تتسلق."
+      "اتبّل الفراخ بالزبادي والليمون والثوم من ساعة قبلها، وحمّرها في الطاسة السخنة على دفعات عشان تتحمّر مش تتسلق."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []

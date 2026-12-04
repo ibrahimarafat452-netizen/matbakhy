@@ -8,8 +8,8 @@
     "dishType": "sandwich",
     "servings": 4,
     "prepTimeMinutes": 15,
-    "cookTimeMinutes": 35,
-    "totalTimeMinutes": 50,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 35,
     "difficulty": "medium",
     "ingredients": [
       {
@@ -62,8 +62,8 @@
       },
       {
         "name": "بقدونس وفلفل أخضر",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.25,
+        "unit": "bunch",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

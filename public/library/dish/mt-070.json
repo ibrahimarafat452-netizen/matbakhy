@@ -5,8 +5,8 @@
     "id": "mt-070",
     "name": "كفتة بالطحينة والبطاطس",
     "description": "كفتة وبطاطس بصلصة الطحينة في الفرن.",
-    "mealType": "breakfast",
-    "dishType": "dip",
+    "mealType": "lunch",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 20,
     "cookTimeMinutes": 40,
@@ -137,10 +137,9 @@
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "dip",
+  "dishType": "stew",
   "mealTypes": [
-    "breakfast",
-    "dinner",
-    "snack"
+    "lunch",
+    "dinner"
   ]
 }

@@ -9,9 +9,9 @@
   "recipe": {
     "id": "tb-043",
     "name": "زبادي بالخيار والثوم مع عيش",
-    "description": "طبق زبادي بالخيار والثوم يتاكل بالعيش، عشا خفيف.",
+    "description": "طبق زبادي بالخيار والثوم يتاكل بالعيش، فطار خفيف.",
     "mealType": "breakfast",
-    "dishType": "pastry",
+    "dishType": "dip",
     "servings": 3,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 0,
@@ -93,7 +93,7 @@
   "source": "pipeline",
   "addedAt": "2026-12-03T12:30:00.000Z",
   "sources": [],
-  "dishType": "pastry",
+  "dishType": "dip",
   "mealTypes": [
     "breakfast"
   ]

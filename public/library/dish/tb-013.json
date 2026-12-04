@@ -14,8 +14,8 @@
     "dishType": "soup",
     "servings": 4,
     "prepTimeMinutes": 10,
-    "cookTimeMinutes": 27,
-    "totalTimeMinutes": 37,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
     "difficulty": "easy",
     "ingredients": [
       {
@@ -106,7 +106,7 @@
       }
     ],
     "tips": [
-      "اغسل الأرز مرتين وضيفه للشوربة لما تغلي، وسيبه 10 دقايق بس عشان ما يتحوّلش لعجينة."
+      "ضيف الأرز لما الشوربة تغلي وقلّبه مرة واحدة بس عشان الحبة ماتتكسرش."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []

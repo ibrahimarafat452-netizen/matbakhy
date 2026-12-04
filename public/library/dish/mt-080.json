@@ -50,7 +50,7 @@
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -109,7 +109,7 @@
       },
       {
         "order": 6,
-        "instruction": "سيبها 5 دقايق قبل التقديم — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+        "instruction": "سيبها 5 دقايق قبل التقديم — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر 75°م."
       }
     ],
     "tips": [
@@ -123,9 +123,7 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "chicken",
-    "rice",
-    "carrot",
-    "peas"
+    "rice"
   ],
   "cuisine": "مكسيكي",
   "sources": [

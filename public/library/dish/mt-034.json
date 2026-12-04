@@ -5,7 +5,7 @@
     "name": "بسلة بالجزر واللحمة",
     "description": "بسلة وجزر بلحمة.",
     "mealType": "lunch",
-    "dishType": "side",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 70,
@@ -102,7 +102,7 @@
   "sources": [
     "authored: Egyptian home cooking, pending review"
   ],
-  "dishType": "side",
+  "dishType": "stew",
   "mealTypes": [
     "lunch",
     "dinner"

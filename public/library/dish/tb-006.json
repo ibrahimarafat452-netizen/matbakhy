@@ -39,7 +39,7 @@
         "quantity": 3,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -54,7 +54,7 @@
         "name": "زيت زيتون",
         "quantity": 4,
         "unit": "tbsp",
-        "ingredientType": "selected",
+        "ingredientType": "pantry",
         "core": false,
         "optional": false
       },

@@ -42,7 +42,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -50,7 +50,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -97,7 +97,7 @@
       },
       {
         "order": 5,
-        "instruction": "ادخلها فرن 220 درجة 8 دقايق لحد ما الجبنة تسيح — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+        "instruction": "ادخلها فرن 220 درجة 8 دقايق لحد ما الجبنة تسيح وتتحمّر."
       },
       {
         "order": 6,
@@ -116,8 +116,7 @@
   "coreIds": [
     "chicken",
     "bread",
-    "mozzarella",
-    "pepper"
+    "mozzarella"
   ],
   "cuisine": "إيطالي",
   "sources": [

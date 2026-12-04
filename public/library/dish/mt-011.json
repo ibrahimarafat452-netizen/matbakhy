@@ -8,8 +8,8 @@
     "dishType": "stuffed",
     "servings": 4,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 90,
-    "totalTimeMinutes": 110,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
     "difficulty": "hard",
     "ingredients": [
       {
@@ -100,7 +100,7 @@
       }
     ],
     "tips": [
-      "احشي الكوسة بنص حشو بس عشان الأرز يتمدد، ولف الورق على الصف بالقوة من غير ما تضغط."
+      "احشي الكوسة لتلتيها بس عشان الأرز يتمدد، ورصها واقفة متراصة في الحلة عشان ماتتحركش وهي بتسوّي."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],

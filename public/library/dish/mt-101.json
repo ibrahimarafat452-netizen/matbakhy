@@ -68,6 +68,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       }
     ],
     "steps": [
@@ -97,7 +105,7 @@
       }
     ],
     "tips": [
-      "حط حتة موتزاريلا في قلب كل كفتة واقفل عليها كويس، وإلا هتفتح وتسيّح في الصينية."
+      "ورّش الموتزاريلا في آخر 5 دقايق بس عشان تسيح من غير ما تتحرق أو تنشف."
     ],
     "optionalAdditions": [],
     "matchedIngredients": []

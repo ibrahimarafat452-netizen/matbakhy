@@ -6,7 +6,7 @@
     "name": "مكرونة بالجمبري والطماطم",
     "description": "مكرونة وجمبري بصلصة الطماطم.",
     "mealType": "lunch",
-    "dishType": "fish",
+    "dishType": "pasta",
     "servings": 4,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 25,
@@ -73,8 +73,8 @@
         "name": "جمبري منضف",
         "quantity": 0.5,
         "unit": "kg",
-        "ingredientType": "pantry",
-        "core": false,
+        "ingredientType": "selected",
+        "core": true,
         "optional": false
       }
     ],
@@ -118,7 +118,7 @@
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "fish",
+  "dishType": "pasta",
   "mealTypes": [
     "lunch"
   ]

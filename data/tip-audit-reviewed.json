@@ -228,5 +228,25 @@
   "id": "af-008",
   "tip": "اضرب الطماطم والفلفل الرومي والبصل في الخلاط ناعم خالص، دي قاعدة صلصة الجولوف وهي اللي بتديه لونه وطعمه.",
   "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+ },
+ {
+  "id": "mt-106",
+  "tip": "فرد الجبنة الرومي على وش المكرونة قبل الفرن، ومتزودش وقت الفرن عن 15 دقيقة عشان الصوص مايبقاش ناشف.",
+  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
+ },
+ {
+  "id": "mt-091",
+  "tip": "حمّص العيش، وصب الصلصة الساخنة والزبدة المسخّنة فوقه قدام الضيوف، وحط الزبادي في الآخر عشان العيش يفضل مقرمش.",
+  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
+ },
+ {
+  "id": "mt-054",
+  "tip": "حمّص العيش في الزيت لحد ما ينشف قبل ما تكسر عليه البيض، عشان يفضل مقرمش ومايبلش.",
+  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
+ },
+ {
+  "id": "mt-047",
+  "tip": "سلق القرنبيط 5 دقايق بس وصفّيه كويس قبل ما يتحط في الصلصة عشان ماينحلش ويفضل ماسك شكله.",
+  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
  }
 ]
