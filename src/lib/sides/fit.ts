@@ -4,7 +4,7 @@
 export interface FitDish { id?: string; name?: string; dishType?: string }
 export interface Fit { ids: string[]; reason: string }
 
-const RICE = /(^|\s)(ب)?(ال)?(أرز|ارز|رز)(\s|$)|كشري|مندي|برياني|بريانى|فريكة|مجدرة|مجدّرة|ملفوف|محشي|محشى|كبسة/;
+const RICE = /(^|\s)(ب)?(ال)?(أرز|ارز|رز)(\s|$)|كشري|مندي|برياني|بريانى|فريكة|مجدرة|مجدّرة|ملفوف|محشي|محشى|كبسة|فتة|فته|ثريد/;
 const YOGURT = /زبادي|لبن|شيخ المحشي|كشك|روب/;
 const TAHINI = /طحينة|طحينية|حمص|بابا غنوج|فلافل|طعمية/;
 const FISHY = /سمك|جمبري|بلطي|ماكريل|تونة|سردين|صيادية|كاليماري|سبيط/;
@@ -12,6 +12,8 @@ const SALADY = /سلطة|سلطه/;
 const SOUPY = /شوربة|شربة|كريمة/;
 /** beans cooked as a saucy stew (with or without meat): they are served like a stew, with rice and a salad */
 const BEAN_STEW = /فاصوليا|لوبيا|ويكة|تشيلي|مافيه|فيجوادا|دال|ميسير|عدس/;
+const ASIAN = /تيرياكي|ساتيه|تيكا|ماسالا|ستير فراي|كاري|كوري|كاتسو|سويت|سوتيه|باد تاي|نودلز|تشاو|سويا|بيري بيري|رامن|فو بالدجاج|تاكو|فاهيتا|بوريتو|سوشي/;
+const DAIRYLESS_NO = /جبنة|جبن/;
 const KUSHARI = /كشري/;
 /** pickles only beside things pickles belong with, and never when the name already says pickle */
 const PICKLY = /ساندوتش|حواوشي|شاورما|كبدة|برجر|هامبرجر|هوت دوج|جيروس|بسطرمة|فول|طعمية|فلافل|سجق/;
@@ -26,13 +28,18 @@ interface Rule { tiers: Tiers; reason: string }
 export function fitRule(d: FitDish): Rule | null {
   const n = d.name ?? '';
   const hasRice = RICE.test(n);
-  if (/(أرز|رز|ارز) باللبن|حلو/.test(n)) return null; // rice pudding and sweets are not mains
-  if (/مكرونة|مكرونه|باستا|سباجيتي|لازانيا/.test(n)) return { tiers: [['green_salad'], ['coleslaw', 'tomato_cuke']], reason: 'مكرونة نشا وصلصة: سلطة خضرا فقط، من غير أرز' };
+  if (/(أرز|رز|ارز) باللبن|حلوى|حلويات/.test(n)) return null; // rice pudding and sweets are not mains
+  if (/^سلطة|^سلطه/.test(n)) return null; // a salad is itself a side
+  if (/^(أرز|رز|ارز)( أبيض| مفلفل)+$/.test(n.trim())) return null; // plain rice is itself a side
+  if (d.dishType !== 'soup' && /مكرونة|مكرونه|باستا|سباجيتي|لازانيا/.test(n)) return { tiers: [['green_salad'], ['coleslaw', 'tomato_cuke']], reason: 'مكرونة نشا وصلصة: سلطة خضرا فقط، من غير أرز' };
   if (/فسيخ|رنجة|ملوحة|سردين مملح/.test(n)) return { tiers: [['green_salad'], ['bread'], ['tomato_cuke']], reason: 'سمك مملح: سلطة خضرا (جرجير وبصل وطماطم) وعيش، من غير طحينة أو أرز' };
   let t = d.dishType ?? '';
+  if (t === 'generic') { if (/بيتزا/.test(n)) t = 'sandwich'; else if (/فتة|فته|دجاج|لحم|فراخ/.test(n) && !/سوشي/.test(n)) t = 'stew'; else if (/^بطاطس/.test(n)) t = 'stew'; }
+  if (t === 'stew' && /^(طاجن )?بطاطس/.test(n) && !/فراخ|لحم|كفتة|دجاج|سجق|كبدة|مفروم/.test(n)) return { tiers: [['green_salad', 'tomato_cuke'], ['yogurt_salad'], ['bread']], reason: 'بطاطس نشا بالفعل: سلطة أو زبادي من غير أرز' };
+  if (t === 'eggs' && BEAN_STEW.test(n) && !/بيض(?!ا)|شكشوكة|عجة/.test(n)) t = 'stew';
   if (t === 'legumes' && SOUPY.test(n)) t = 'soup';
   else if (t === 'legumes' && KUSHARI.test(n)) t = 'rice';
-  else if (t === 'legumes' && BEAN_STEW.test(n) && !/فول|بصارة|بيسارة/.test(n)) t = 'stew';
+  else if (t === 'legumes' && BEAN_STEW.test(n) && !/فول(?! السوداني)|بصارة|بيسارة/.test(n)) t = 'stew';
   switch (t) {
     case 'rice':
       return { tiers: [['green_salad', 'tomato_cuke'], ['yogurt_salad'], ['coleslaw']], reason: 'طبق نشا تقيل: سلطة خفيفة تفتح الشهية، من غير أرز تاني' };
@@ -45,8 +52,10 @@ export function fitRule(d: FitDish): Rule | null {
     case 'grill':
       return { tiers: [hasRice ? ['bread'] : ['white_rice', 'bread'], ['tahini_salad', 'green_salad'], ['yogurt_salad', 'coleslaw']], reason: 'مشويات ناشفة: نشا (أرز أو عيش) وطحينة أو سلطة منعشة' };
     case 'soup':
+      if (/رامن|فو بالدجاج/.test(n)) return { tiers: [['green_salad']], reason: 'شوربة نودلز آسيوية وجبة كاملة: سلطة خفيفة بس' };
       return { tiers: [['bread'], ['green_salad', 'tomato_cuke']], reason: 'الشوربة خفيفة: عيش يشبّعها وسلطة خفيفة' };
     case 'fish':
+      if (hasRice) return { tiers: [['green_salad'], ['coleslaw']], reason: 'فيه أرز بالفعل: سلطة خضرا فقط' };
       return { tiers: [['green_salad'], ['tahini_salad'], hasRice ? ['tomato_cuke'] : ['white_rice', 'bread']], reason: 'السمك خفيف: سلطة وطحينة، وأرز أو عيش لو مفيهوش نشا' };
     case 'fried':
       return { tiers: [['coleslaw', 'green_salad'], ['bread']], reason: 'مقلي تقيل: سلطة مقرمشة منعشة تكسر الدسم، من غير طحينة وزبادي مع بعض' };
@@ -70,7 +79,9 @@ export function fitFor(d: FitDish): Fit | null {
   const n = d.name ?? '';
   const drop = new Set<string>();
   if (YOGURT.test(n)) drop.add('yogurt_salad');
-  if (TAHINI.test(n)) drop.add('tahini_salad');
+  if (TAHINI.test(n) || /بصارة|بيسارة/.test(n) || (ASIAN.test(n)) || /جمبري|كابوريا|سبيط|كاليماري/.test(n)) drop.add('tahini_salad');
+  if (ASIAN.test(n)) drop.add('bread');
+  if (d.dishType === 'eggs' && DAIRYLESS_NO.test(n)) drop.add('white_cheese');
   if (RICE.test(n) || d.dishType === 'rice' || d.dishType === 'pasta') drop.add('white_rice');
   if (FISHY.test(n)) drop.add('tuna_salad');
   if (SALADY.test(n)) { drop.add('green_salad'); drop.add('tomato_cuke'); }

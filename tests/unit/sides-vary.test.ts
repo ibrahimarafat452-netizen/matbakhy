@@ -42,7 +42,28 @@ describe('sides fit the dish', () => {
     expect(f('eg-561')!.ids).not.toContain('tahini_salad');
     expect(f('eg-561')!.ids).not.toContain('white_rice');
     expect(f('hm-029')).toBeNull();
-    for (const d of lib.filter((x) => x.dishType === 'stew')) expect(fitFor(d)!.ids, d.id).not.toContain('yogurt_salad');
+    for (const d of lib.filter((x) => x.dishType === 'stew' && !/^(طاجن )?بطاطس/.test(x.name))) expect(fitFor(d)!.ids, d.id).not.toContain('yogurt_salad');
+  });
+  it('full-pass rules (12-04): fatta has rice and no bread; salads and plain rice get no sides; noodle soup salad only; asian dishes no tahini/bread; shrimp no tahini; eggs with cheese no cheese side; bean stew typed eggs is a stew; peanut stew is a stew; soup with pasta stays a soup', () => {
+    const g = (id: string) => fitFor(lib.find((x) => x.id === id)!);
+    for (const id of ['eg-021', 'mt-018', 'eg-555']) { expect(g(id)!.ids, id).not.toContain('white_rice'); expect(g(id)!.ids, id).not.toContain('bread'); }
+    expect(g('eg-560')).toBeNull(); expect(g('gl-038')).toBeNull(); expect(g('eg-536')).toBeNull();
+    expect(g('wd-033')!.ids).toEqual(['green_salad']);
+    for (const id of ['wd-020', 'wd-024', 'wd-041', 'wd-047', 'wd-021']) { expect(g(id)!.ids, id).not.toContain('tahini_salad'); expect(g(id)!.ids, id).not.toContain('bread'); }
+    for (const id of ['eg-055', 'eg-034', 'wd-051', 'wd-358'.slice(0, 0) || 'eg-558']) expect(g(id)!.ids, id).not.toContain('tahini_salad');
+    expect(g('hm-055')!.ids).not.toContain('white_cheese');
+    expect(g('hm-025')!.ids[0]).toBe('white_rice');
+    expect(g('af-010')!.ids[0]).toBe('white_rice');
+    expect(g('tb-101')!.ids).toContain('bread');
+    for (const id of ['eg-010', 'gl-008']) expect(g(id)!.ids, id).not.toContain('tahini_salad');
+  });
+  it('sweet potato is not a sweet; generic pizza/fatta/chicken and plain potato get fitting sides', () => {
+    const g = (id: string) => fitFor(lib.find((x) => x.id === id)!);
+    expect(g('tb-103')!.ids).toContain('bread'); expect(g('tb-125')!.ids[0]).toBe('white_rice');
+    expect(g('wd-061')!.ids).not.toContain('pickles'); expect(g('eg-554')!.ids).not.toContain('bread');
+    expect(g('wd-079')!.ids[0]).toBe('white_rice');
+    for (const id of ['eg-565', 'hm-047', 'gl-022', 'gl-045']) expect(g(id)!.ids, id).not.toContain('white_rice');
+    expect(g('gl-020')).toBeNull(); expect(g('wd-078')).toBeNull(); expect(g('eg-566')).toBeNull();
   });
   it('not one fixed set: across the library, many different side sets per type', () => {
     for (const t of ['stew', 'rice', 'grill', 'fish', 'legumes']) {
