@@ -1,1 +1,129 @@
-{"id":"tb-108","name":"فاصوليا بيضاء بالطماطم والثوم","cuisine":"شامي","coreIds":["white_beans","tomato"],"recipe":{"id":"tb-108","name":"فاصوليا بيضاء بالطماطم والثوم","description":"فاصوليا بيضاء في صلصة طماطم بالزيت على الطريقة الشامية.","mealType":"lunch","dishType":"legumes","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":28,"totalTimeMinutes":38,"difficulty":"easy","ingredients":[{"name":"فاصوليا بيضاء","quantity":2,"unit":"cup","ingredientType":"selected","core":true,"optional":false},{"name":"طماطم","quantity":3,"unit":"piece","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":1,"unit":"piece","ingredientType":"selected","core":false,"optional":false},{"name":"ثوم","quantity":4,"unit":"clove","ingredientType":"pantry","core":false,"optional":false},{"name":"صلصة طماطم","quantity":1,"unit":"tbsp","ingredientType":"pantry","core":false,"optional":false},{"name":"زيت","quantity":3,"unit":"tbsp","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":1,"unit":"tsp","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":0.5,"unit":"tsp","ingredientType":"pantry","core":false,"optional":false},{"name":"مية","quantity":2,"unit":"cup","ingredientType":"pantry","core":false,"optional":false}],"steps":[{"order":1,"instruction":"اسلق الفاصوليا لو مش مسلوقة لحد ما تطرى وصفّيها."},{"order":2,"instruction":"حمّر البصل 4 دقايق وضيف الثوم والصلصة والكمون وقلّب دقيقة.","durationMinutes":5},{"order":3,"instruction":"ضيف الطماطم المقطّعة وسيبها 8 دقايق.","durationMinutes":8},{"order":4,"instruction":"ضيف الفاصوليا والمية والملح وسيبها 25 دقيقة على نار هادية لحد ما الصلصة تتسبك.","durationMinutes":25}],"tips":["لو الفاصوليا ناشفة انقعها ليلة واسلقها ساعة تقريباً."],"optionalAdditions":[],"matchedIngredients":[]},"reviewed":false,"source":"pipeline","addedAt":"2026-12-03T12:30:00.000Z","sources":[],"dishType":"legumes","mealTypes":["lunch"]}
+{
+ "id": "tb-108",
+ "name": "فاصوليا بيضاء بالطماطم والثوم",
+ "cuisine": "شامي",
+ "coreIds": [
+  "white_beans",
+  "tomato"
+ ],
+ "recipe": {
+  "id": "tb-108",
+  "name": "فاصوليا بيضاء بالطماطم والثوم",
+  "description": "فاصوليا بيضاء في صلصة طماطم بالزيت على الطريقة الشامية.",
+  "mealType": "lunch",
+  "dishType": "legumes",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 28,
+  "totalTimeMinutes": 38,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "فاصوليا بيضاء",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 4,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "صلصة طماطم",
+    "quantity": 1,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اسلق الفاصوليا لو مش مسلوقة لحد ما تطرى وصفّيها."
+   },
+   {
+    "order": 2,
+    "instruction": "حمّر البصل 4 دقايق وضيف الثوم والصلصة والكمون وقلّب دقيقة.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الطماطم المقطّعة وسيبها 8 دقايق.",
+    "durationMinutes": 8
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف الفاصوليا والمية والملح وسيبها 25 دقيقة على نار هادية لحد ما الصلصة تتسبك.",
+    "durationMinutes": 25
+   }
+  ],
+  "tips": [
+   "اسلق الفاصوليا لحد ما تطرى قبل ما تنزلها الصلصة، وسيبها 25 دقيقة تتسبك عشان تاخد طعم الطماطم والكمون."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03T12:30:00.000Z",
+ "sources": [],
+ "dishType": "legumes",
+ "mealTypes": [
+  "lunch"
+ ]
+}
