@@ -26,7 +26,7 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
   }
   let extra: LibraryIndexEntry[] = [];
   try {
-    // LIBRARY_MULTI: only the reviewed static library is served; dishes auto-added from earlier generations stay out of every result
+    // LIBRARY_MULTI: only the static library is served; dishes auto-added from earlier generations stay out of every result
     const raw = env.LIBRARY_MULTI === '1' ? null : await env.QUOTA_KV?.get(LIBRARY_KV_INDEX_KEY);
     if (raw) {
       const parsed = libraryIndexSchema.safeParse(JSON.parse(raw));
@@ -51,7 +51,8 @@ const serveable = (e: LibraryIndexEntry): boolean => e.hasContent === true || e.
 /** Serving depends on having a recipe, not on the badge. `reviewed` records one fact - an external source URL is
  *  on file - and that fact is display only. It used to gate serving too, which put a mark on 535 dishes and tied
  *  "we can show where this came from" to "we are willing to cook it" (owner decision via main, 2026-12-04). */
-const allowed = (_e: LibraryIndexEntry, _serveUnreviewed: boolean): boolean => true;
+const allowed = (e: LibraryIndexEntry, serveUnreviewed: boolean): boolean =>
+  e.id.startsWith('live:') ? serveUnreviewed || e.reviewed : true;
 
 /** Everything the cook can count on: the selected items plus every pantry-role catalog entry (salt, oil, garlic ...) and the
  *  device's own pantry list. Pantry is "silently assumed present everywhere" (catalog v6.3), so a dish whose core lists
