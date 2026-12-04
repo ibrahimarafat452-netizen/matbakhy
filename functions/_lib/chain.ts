@@ -202,7 +202,7 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
           return { ok: true, recipes: valid, provider: answeredBy.name, model: answeredBy.model, attempts };
         }
         emit(opts, { event: 'chain_attempt', provider: answeredBy.name, model: answeredBy.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: rejected.flatMap((r) => r.reasons.map((x) => (x.detail ? `${x.code}:${x.detail}` : x.code))) });
-        if (out.data.recipes.length === 0) return { ok: false, code: 'NO_VALID_RECIPES', attempts, parked }; // AI says insufficient; no retry
+        if (out.data.recipes.length === 0 && opts.request.mode !== 'dish') return { ok: false, code: 'NO_VALID_RECIPES', attempts, parked }; // AI says insufficient; no retry (dish-by-name has no ingredient list, so an empty answer there is a model slip: the next provider gets its turn)
         feedback = [reasonsSummary(rejected), ...enrichCodes].filter(Boolean).join(' ; '); // reason codes only, never model text
         // Validation retry: ONE more try on the same provider with the reason codes attached, then the next provider
         // gets its turn — a model that cannot satisfy the schema must not burn the whole budget.
