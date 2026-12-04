@@ -250,8 +250,11 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // Closest-options fallback (owner 2026-12-02): when no strong match exists and the AI chain cannot serve
   // (quota used or chain failure), the library offers its closest dishes instead of a bare error.
   const serveClosest = async (): Promise<Recipe[] | null> => {
-    if (env.LIBRARY_ENABLED !== '1' || libraryIndex.length === 0) return null;
+    if (env.LIBRARY_ENABLED !== '1') return null;
     try {
+      // dish mode never reads the library, so the index is still empty at this point: the fallback reads it itself
+      const index = libraryIndex.length ? libraryIndex : await loadLibraryIndex(env, deps.libraryIndex);
+      if (index.length === 0) return null;
       let entries = closestLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3, env.LIBRARY_MULTI === '1');
       // a thin pick (one or two items) still gets a full list: top up with the dishes whose core is one of the picks,
       // because the closest fallback drops anything missing more than two core items
@@ -277,7 +280,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         if (!typed) return null;
         // the typed name goes through the same resolver a typed ingredient does, so «كشري» can never become «كاري»
         const nameCtx = buildContext({ ...clean, ingredients: [{ name: typed }] });
-        const named = dishNameLibrary(nameCtx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 6);
+        const named = dishNameLibrary(nameCtx, index, env.LIBRARY_SERVE_UNREVIEWED === '1', 6);
         if (named.length) {
           const found = (await Promise.all(named.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
           if (found.length) { dishes = found; model = 'library-dish'; }
