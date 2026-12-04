@@ -17,6 +17,13 @@ describe('the stove swap row', () => {
     expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: false })).toEqual({ line: 'allowanceGone', offer: 'disabled' });
     expect(swapState({ libraryDry: false, exhausted: true, quotaLeft: false })).toEqual({ line: 'allowanceGone', offer: 'disabled' });
   });
+  it('a handful of library dishes shows the Sundus offer at once, without a press first', () => {
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, few: true })).toEqual({ line: null, offer: 'sundus' });
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: false, few: true })).toEqual({ line: 'allowanceGone', offer: 'disabled' });
+  });
+  it('a full page keeps the quieter library flip', () => {
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, few: false })).toEqual({ line: null, offer: 'swap' });
+  });
   it('never asks for the old end line', () => {
     for (const libraryDry of [true, false]) for (const exhausted of [true, false]) for (const quotaLeft of [true, false]) {
       expect(['libraryEmpty', 'allowanceGone', null]).toContain(swapState({ libraryDry, exhausted, quotaLeft }).line);

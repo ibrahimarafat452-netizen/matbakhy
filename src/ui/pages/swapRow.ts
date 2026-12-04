@@ -8,8 +8,10 @@ export type SwapState = {
   offer: 'sundus' | 'swap' | 'disabled';
 };
 
-export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean }): SwapState {
+export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean; few?: boolean }): SwapState {
   const noNewInLibrary = o.libraryDry || o.exhausted;
-  if (!noNewInLibrary) return { line: null, offer: 'swap' };
-  return o.quotaLeft ? { line: 'libraryEmpty', offer: 'sundus' } : { line: 'allowanceGone', offer: 'disabled' };
+  if (!noNewInLibrary && !o.few) return { line: null, offer: 'swap' };
+  if (!o.quotaLeft) return { line: 'allowanceGone', offer: 'disabled' };
+  // owner ruling 2026-12-04: when the library only had a few dishes, the Sundus offer is there at once, without a press first
+  return { line: noNewInLibrary ? 'libraryEmpty' : null, offer: 'sundus' };
 }

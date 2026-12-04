@@ -69,7 +69,9 @@ export default function Stove() {
   const n = recipes.length;
   const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
-  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0 });
+  // few = the library only had a handful for this pick (owner ruling 2026-12-04): the Sundus offer shows at once, and the
+  // «غيّرهم» page flip is not the thing the cook is invited to press
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, few: n <= 3 });
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
@@ -283,7 +285,7 @@ export default function Stove() {
           {sw.offer === 'disabled'
             ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>
             : (
-              <button type="button" className={`swapbtn${sw.offer === 'sundus' ? ' ai' : ''}`} disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
+              <button type="button" className={`swapbtn${sw.offer === 'sundus' ? ' ai' : ' secondary'}`} disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
                 {swapBusy ? <><Loader2 className="swapspin" size={18} aria-hidden />{U.results.busy}</>
                   : sw.offer === 'sundus' ? <><Sparkles size={18} aria-hidden />{U.results.swapAI}</>
                     : U.results.swap}

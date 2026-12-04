@@ -46,6 +46,8 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 /* the AI handover (main 2026-12-04): the button looks like the miss screen's invitation, not like a page flip */
 .stove-stage .swapbtn.ai{border-color:#C98A2E;background:linear-gradient(rgba(255,241,213,.97),rgba(247,214,160,.97));box-shadow:0 2px 10px rgba(150,95,40,.22)}
 .stove-stage .swapbtn:disabled{opacity:.62;cursor:default}
+/* owner ruling 2026-12-04: «غيّرهم» stays there but stops competing with the three cards - smaller, quieter, still a clear tap */
+.stove-stage .swapbtn.secondary{min-height:40px;padding:0 16px;border-width:1.5px;border-color:rgba(227,185,107,.55);background:rgba(255,248,236,.62);font-size:14px;font-weight:600;color:#6b4a2a}
 .stove-stage .swapbtn:active:not(:disabled){transform:scale(.97)}
 .stove-stage .swapspin{animation:swapspin .9s linear infinite}
 @keyframes swapspin{to{transform:rotate(360deg)}}
