@@ -129,7 +129,9 @@ export default function Fridge() {
 
   if (!OPENING_SCENE) return null;
   const stageCls = `fridge-stage${open ? ' zoom' : ''}${picked.length ? ' has' : ''}${sheet ? ' sheetup' : ''}`;
-  const bubble = sheet || open ? '' : picked.length ? S.fridge.picked : open ? S.fridge.openBubble : S.fridge.introBubble;
+  // empty open fridge: Sundus asks what is in the kitchen, in the free strip beside her (never over the cards)
+  const kitchenAsk = open && !sheet && picked.length === 0;
+  const bubble = kitchenAsk ? S.fridge.kitchenAsk : sheet || open ? '' : picked.length ? S.fridge.picked : open ? S.fridge.openBubble : S.fridge.introBubble;
   return (
     <div ref={stageRef} className={stageCls} role="main" aria-label={S.fridge.title}>
       <div className="artwrap">
@@ -252,7 +254,7 @@ export default function Fridge() {
         <button type="button" className="go" onClick={go}>{S.fridge.go}</button>
       </div>
 
-      {bubble && <div className="bubble">{bubble}</div>}
+      {bubble && <div className={`bubble${kitchenAsk ? ' kitchen' : ''}`}>{bubble}</div>}
       <img className="shamsoon" src={pose === 'cheer' ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/wave.webp'} alt="" draggable={false} />
 
       {debug && (

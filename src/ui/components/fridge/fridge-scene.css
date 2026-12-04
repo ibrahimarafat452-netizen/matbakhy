@@ -128,3 +128,6 @@
 
 .fridge-stage .plate.pill{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;color:#8a5a2e;font-weight:600;font-size:10.5px;opacity:1;z-index:6}
 .fridge-stage.zoom .plate.pill{opacity:0}
+
+/* empty open fridge: the kitchen question sits beside Sundus, in the strip under the faded cards */
+.fridge-stage.zoom .bubble.kitchen{left:104px;right:auto;bottom:44px;max-width:200px;z-index:9}
