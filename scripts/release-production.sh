@@ -16,6 +16,10 @@ npm test --silent
 npx tsc --noEmit
 VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 VITE_DISH_AI=1 \
   VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGbRmw_4IzQm6qad npx vite build
+# the same two steps `npm run build` runs after vite: static first paint and the service worker (offline + push)
+node scripts/prerender.mjs
+node scripts/build-sw.mjs
+[ -f dist/sw.js ] || { echo 'dist/sw.js missing'; exit 1; }
 trap 'git checkout -- wrangler.toml' EXIT
 sed -i "s/$PREVIEW_KV/$PROD_KV/; /^\[vars\]/a LIBRARY_MULTI = \"1\"\nLIBRARY_ENRICH = \"1\"\nLIBRARY_SERVE_UNREVIEWED = \"1\"\nDISH_AI_ENABLED = \"1\"" wrangler.toml
 npx wrangler pages deploy dist --project-name matbakhy --branch main --commit-hash "$SHA"
