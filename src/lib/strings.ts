@@ -192,8 +192,8 @@ export const t = {
   },
   cook: {
     stepOf: (n: number, total: number) => `خطوة ${n} من ${total}`,
-    next: 'التالي',
-    prev: 'السابق',
+    next: 'الخطوة اللي بعدها',
+    prev: 'اللي قبلها',
     exit: 'ارجع للوصفة',
     startTimer: 'ابدأ المؤقت',
     pauseTimer: 'وقّف',

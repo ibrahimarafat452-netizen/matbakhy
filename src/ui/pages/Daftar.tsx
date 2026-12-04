@@ -59,7 +59,7 @@ export default function Daftar() {
       {WORLD && <div className="plate" style={UX2 ? { bottom: 8 } : { top: 0.955 * IH * g.s - g.oy }}>{S.app.credit}</div>}
 
       {UX2 && (
-        <div className="book-lines" style={{ top, height }}>
+        <div className="book-lines" style={{ top, height, columnCount: Math.min(2, Math.max(1, list.slice(cur * per, cur * per + per).length)) }}>
           {list.length === 0 && <div className="bl-empty">{S.daftar.empty}</div>}
           {list.slice(cur * per, cur * per + per).map((e) => (
             <button key={e.id} type="button" className="bl-row" onClick={() => { play('place'); setAgain(''); setView(e); }} aria-label={e.name}>
@@ -119,7 +119,7 @@ export default function Daftar() {
         </>
       )}
 
-      <div className="hint" aria-live="polite">{slam ? S.daftar.saved : list.length === 0 ? S.daftar.hint : ''}</div>
+      {(slam || list.length === 0) && <div className="hint" aria-live="polite">{slam ? S.daftar.saved : S.daftar.hint}</div>}
       <img className="shamsoon" src={slam ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/wave.webp'} alt="" draggable={false} />
     </div>
   );
