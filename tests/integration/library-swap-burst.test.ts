@@ -46,7 +46,8 @@ describe.each([
     }
     console.log(log.join('\n'));
     expect(log.filter((l) => l.includes(':429:'))).toEqual([]); // no burst limit on any library page
-    expect(log.filter((l) => l.includes(':200:')).length).toBeGreaterThanOrEqual(6); // zones hide a dish only when a defining ingredient is missing: chicken alone now pages 7 times (46 dishes)
+    expect(log.filter((l) => l.includes(':200:')).length).toBeGreaterThanOrEqual(4); // pages after the first now carry up to 14 dishes (the whole ordered list is walked)
+    expect(excluded.length).toBeGreaterThanOrEqual(40); // zones hide a dish only when a defining ingredient is missing: chicken alone serves 40+ dishes over the pages
     expect(log.at(-1)).toMatch(/:422:NO_VALID_RECIPES/); // the honest end: not a rate limit and not a 5xx
     expect(putsAtEnd).toBe(0); // every library page wrote nothing to KV; only the final no-library request (AI path) does
   });

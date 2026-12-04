@@ -210,7 +210,10 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       const entry = matchLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1');
       if (entry) libraryHit = await loadLibraryDish(env, entry.id, deps.libraryDishes, entry);
       if (env.LIBRARY_MULTI === '1') {
-        const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 8, 6, clean.preferences);
+        // first page: 8 ready + 6 near (unchanged). A «غيّرهم» press (names already shown are excluded) walks the REST of the ordered list: whatever is
+        // still ready first, then missing 1-2, then 3+, so the shopping zone is reached by paging instead of being cut off by the first-page cap.
+        const paging = (clean.excludedRecipeNames?.length ?? 0) > 0;
+        const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', paging ? 14 : 8, paging ? 14 : 6, clean.preferences);
         if (m.dropped.length) prefsDropped = m.dropped;
         // Order the served set the way a cook reads it (main 2026-12-03): dishes that use the most of this pick
         // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
