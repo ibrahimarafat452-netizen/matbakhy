@@ -8,7 +8,7 @@ import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../co
 import { stoveCardImage } from '../mock/images';
 import { Camera, Check, Heart } from 'lucide-react';
 import { MascotCue } from '../components/mascot/MascotCue';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -39,6 +39,7 @@ import '../components/cook/cook-fx.css';
 /** One step: spot art on a cream tile (steam above it, a saffron glow under it while the step timer runs), the instruction, the timer. The art is decoration and never blocks cooking. */
 function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seconds?: number; uses?: string[]; cueSlot?: React.ReactNode; timer: ReturnType<typeof useStepTimer> }) {
   const cd = timer;
+  const ringRef = useRef<HTMLDivElement>(null);
   const art = pickHandArt(text);
   return (
     <>
@@ -49,7 +50,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
         </div>
-        {seconds ? <TimerRing cd={cd} size={window.innerWidth <= 360 ? 64 : 120} stroke={window.innerWidth <= 360 ? 6 : 8} light /> : cueSlot}
+        {seconds ? null : cueSlot}
       </div>
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
@@ -59,6 +60,18 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
+      {/* Owner ruling (via main 2026-12-04): the ring belongs below the step content, where he feels it. The scroller
+          reaches it, and a small «التايمر تحت» pill above it makes it obvious there is a timer down there. */}
+      {seconds ? (
+        <>
+          <div className="mt-3 flex justify-center">
+            <button type="button" onClick={() => ringRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="touch inline-flex items-center gap-1 rounded-full border border-cream/30 bg-[rgba(41,40,32,0.55)] px-3 py-1 text-[13px] font-medium text-cream/85">
+              {S.cook.timerBelow}<ChevronDown size={14} aria-hidden />
+            </button>
+          </div>
+          <div ref={ringRef} className="mt-2 flex justify-center pb-1"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : 160} stroke={window.innerWidth <= 360 ? 8 : 9} light /></div>
+        </>
+      ) : null}
     </>
   );
 }
