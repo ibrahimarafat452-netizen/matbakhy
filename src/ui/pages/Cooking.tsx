@@ -180,7 +180,8 @@ export default function Cooking() {
           {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
           {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to
               the title, native sheet with a copy fallback, and the URL is the public dish page so a friend opens the dish. */}
-          {started && isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
+          {/* one share control, in the top bar (QA 2026-12-04: the one beside the preview title read as a stray glyph on the name) */}
+          {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className="text-sm text-cream/80" aria-live="polite">{done || !started ? '' : S.cook.step(i + 1, total)}</span>
@@ -199,9 +200,8 @@ export default function Cooking() {
             <motion.div key="preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="flex min-h-full flex-1 flex-col pb-2">
               <img src={stoveCardImage(recipe)} alt="" aria-hidden draggable={false} className="h-32 w-full rounded-[20px] object-cover" />
               {/* the share control sits with the dish's own title, where a cook looks when she wants to send the dish on */}
-              <div className="mt-4 flex items-center gap-2">
+              <div className="mt-4">
                 <h2 className="display text-[28px] leading-tight">{recipe.name}</h2>
-                {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="shrink-0 text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
               </div>
               <p className="mt-1 text-base text-cream/80">{S.results.mins(recipe.totalTimeMinutes)} · {S.results.difficulty[recipe.difficulty]}</p>
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
