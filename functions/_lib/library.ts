@@ -82,6 +82,7 @@ export const SWAP_FAMILIES: readonly (readonly string[])[] = [
   ['white_beans', 'red_beans', 'black_beans', 'cowpeas'],
   ['butter', 'ghee', 'oil'],
   ['yogurt', 'labneh'],
+  ['lettuce', 'cucumber'],
   ['white_cheese', 'romi_cheese', 'cheddar_cheese', 'mozzarella_cheese', 'areesh_cheese'],
 ];
 const familyOf = (id: string): readonly string[] => SWAP_FAMILIES.find((f) => f.includes(id)) ?? [];

@@ -48,3 +48,13 @@ describe('a starter never leads a protein pick', () => {
     expect(all.join(' ')).toContain('سيفيتشي');
   });
 });
+
+describe('lettuce and cucumber stand in for each other', () => {
+  const ids = (keys: string[]) => top(keys, 'lunch', 10).map((e) => e.id);
+  it('a cucumber-only or lettuce-only fridge does not surface fatoush or the Greek salad (their bread / cheese is defining)', () => {
+    for (const k of [['lettuce'], ['cucumber']]) expect(ids(k).filter((i) => ['ar-004', 'gl-002', 'wd-076'].includes(i))).toEqual([]);
+  });
+  it('tomato + cucumber keeps hm-032 first', () => {
+    expect(ids(['tomato', 'cucumber'])[0]).toBe('hm-032');
+  });
+});
