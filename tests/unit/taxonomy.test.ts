@@ -51,8 +51,8 @@ describe('catalog integrity', () => {
     expect(CATALOG.filter((i) => i.id === 'potato')).toHaveLength(1);
     expect(getById('potato')?.category).toBe('vegetables');
   });
-  it('okra, shrimp and labneh are selectable main tiles with drawn art; garlic stays pantry', () => {
-    for (const id of ['okra', 'shrimp', 'labneh']) {
+  it('okra, shrimp and white beans are selectable main tiles with drawn art; garlic stays pantry', () => {
+    for (const id of ['okra', 'shrimp', 'white_beans']) {
       expect(roleOf(id), id).toBe('main');
       expect(CATALOG.some((i) => i.id === id), id).toBe(true);
       expect(INGREDIENT_PHOTOS[id], id).toBe(`/art/ing/ing-${id}.webp`);
@@ -165,7 +165,7 @@ describe('aliases and roles', () => {
     expect(roleOf('rice')).toBe('main');
     expect(roleOf('pasta')).toBe('main');
     expect(roleOf('flour')).toBe('main');
-    expect(roleOf('cream')).toBe('secondary'); // قشطة: a fridge chip since the v3 grid (main 2026-12-02)
+    expect(roleOf('cream')).toBe('typing'); // قشطة: typed only since owner 2026-12-04 (no tile)
   });
   it('fresh tomato is main; tomato paste is assumed-present pantry (v4)', () => {
     expect(roleOf('tomato')).toBe('main');
