@@ -14,10 +14,13 @@ export function DishSearchLauncher({ top }: { top: number }) {
   }, [open]);
   return (
     <>
+      {/* Owner review 2026-12-04: the old pill was a full-width cream slab across the middle of the artwork and cut the
+          window and door in half. Now: 86% wide and centred (24px clear at 360), 44dp tall, 10px above the meal board
+          title, warm thin border, soft shadow and slightly translucent so the kitchen shows through. */}
       <button type="button" onClick={() => setOpen(true)} data-testid="dish-launch" aria-haspopup="dialog"
-        className="touch absolute z-[7] flex h-12 items-center gap-2 rounded-full border-2 border-[#B4781F]/80 bg-cream/95 px-4 text-start text-base font-bold text-olive shadow-[0_3px_10px_rgba(60,40,10,0.25)]"
-        style={{ left: 12, width: 'calc(100% - 24px)', margin: 0, top }}>
-        <Search size={20} aria-hidden /><span className="flex-1 truncate">{HOME_COPY.dish.label}</span><span className="text-sm font-medium text-ink-soft">{HOME_COPY.dish.placeholder}</span>
+        className="touch absolute z-[7] flex h-11 items-center gap-2 rounded-full border border-[#B4781F]/45 bg-cream/80 px-3.5 text-start text-[15px] font-bold text-olive shadow-[0_2px_8px_rgba(60,40,10,0.16)] backdrop-blur-[2px]"
+        style={{ left: '7%', width: '86%', margin: 0, top }}>
+        <Search size={18} aria-hidden /><span className="flex-1 truncate">{HOME_COPY.dish.label}</span><span className="text-[13px] font-medium text-ink-soft">{HOME_COPY.dish.placeholder}</span>
       </button>
       {open && (
         <div role="dialog" aria-modal="true" aria-label={HOME_COPY.dish.label} className="fixed inset-0 z-50 overflow-y-auto bg-cream/95 p-4 backdrop-blur-sm">

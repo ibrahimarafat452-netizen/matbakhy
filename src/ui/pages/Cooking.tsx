@@ -101,15 +101,17 @@ export default function Cooking() {
     const k = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); if (e.key === 'Escape') setExit(true); };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   });
-  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} pose="sad" /></div>;
-  const factorC = UX2 ? (loadServings(recipe.id ?? '') ?? pathServings ?? recipe.servings) / (recipe.servings || 1) : 1;
-  const shownServings = Math.max(1, Math.round((recipe.servings || 1) * factorC));
-  const step = recipe.steps[i];
+  // Hooks first, early returns after (owner bug 2026-12-04: going back from the steps screen to Home went white).
+  // The recipe comes from the store, and leaving the scene resets the store while this page is still animating out,
+  // so `recipe` can become undefined on a later render. With the two speech effects below the `if (!recipe)` return,
+  // that render called two fewer hooks and React threw #300 and unmounted the whole tree.
+  const factorC = recipe && UX2 ? (loadServings(recipe.id ?? '') ?? pathServings ?? recipe.servings) / (recipe.servings || 1) : 1;
+  const shownServings = recipe ? Math.max(1, Math.round((recipe.servings || 1) * factorC)) : 1;
+  const step = recipe?.steps[i];
   const spoken = step ? scaleStepText(step.instruction, factorC) : '';
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   useEffect(() => { if (UX2 && prefs.voice && arVoice && spoken) speak(spoken); else stopSpeech(); }, [spoken, prefs.voice, arVoice]);
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   useEffect(() => () => stopSpeech(), []);
+  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} pose="sad" /></div>;
   if (!step && !done) return null; // done: last step passed, step is undefined but the finish screen must still render
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden bg-olive text-cream">
