@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { S } from '../../strings/ar';
-import { markRatingShown, saveRatingAnswer } from './ratingStore';
+import { markRatingShown, saveRatingAnswer, saveDishRating } from './ratingStore';
 import './rating.css';
 
 type Phase = 'ask' | 'high' | 'low' | 'sent';
@@ -9,7 +9,7 @@ const POSE = { wave: '/art/mascot/girl/wave.webp', cheer: '/art/mascot/girl/thum
 
 /** App-rating screen after a finished dish (designer spec 2026-12-02: app experience, not the dish).
  *  ask -> 4-5 stars: high (cheer + sparks, done) | 1-3 stars: low (oops + note -> POST /api/note). */
-export function RatingScreen({ onClose }: { onClose: () => void }) {
+export function RatingScreen({ onClose, dishId, dishName }: { onClose: () => void; dishId?: string; dishName?: string }) {
   const [phase, setPhase] = useState<Phase>('ask');
   const [stars, setStars] = useState(0);
   const [text, setText] = useState('');
@@ -24,14 +24,14 @@ export function RatingScreen({ onClose }: { onClose: () => void }) {
   })), [phase]);
 
   const rate = (n: number) => {
-    setStars(n); saveRatingAnswer(n); setSendError(false);
+    setStars(n); saveRatingAnswer(n); if (dishId) saveDishRating(dishId, n); setSendError(false);
     setPhase(n >= 4 ? 'high' : 'low');
     if ('vibrate' in navigator) navigator.vibrate(10);
   };
   const send = async () => {
     setSending(true); setSendError(false);
     try {
-      const r = await fetch('/api/note', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stars, text: text.trim() }) });
+      const r = await fetch('/api/note', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ stars, text: text.trim(), ...(dishId ? { dishId, dishName: dishName?.slice(0, 60) } : {}) }) });
       if (!r.ok) throw new Error(String(r.status));
       setPhase('sent');
     } catch { setSendError(true); } finally { setSending(false); }
@@ -56,8 +56,8 @@ export function RatingScreen({ onClose }: { onClose: () => void }) {
           </>
         ) : (
           <>
-            <h1>{phase === 'ask' ? S.rating.title : phase === 'high' ? S.rating.highTitle : S.rating.lowTitle}</h1>
-            <p className="rating-sub">{phase === 'ask' ? S.rating.sub : phase === 'low' ? S.rating.lowSub : ''}</p>
+            <h1>{phase === 'ask' ? (dishName ? S.rating.dishTitle(dishName) : S.rating.title) : phase === 'high' ? S.rating.highTitle : S.rating.lowTitle}</h1>
+            <p className="rating-sub">{phase === 'ask' ? (dishName ? S.rating.dishSub : S.rating.sub) : phase === 'low' ? (dishName ? S.rating.dishLowSub : S.rating.lowSub) : ''}</p>
             <div className="rating-stars" role="group" aria-label={S.rating.starsLabel}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button key={n} type="button" aria-label={S.rating.star(n)} aria-pressed={n <= stars}

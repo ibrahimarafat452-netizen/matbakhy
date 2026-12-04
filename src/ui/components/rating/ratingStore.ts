@@ -40,3 +40,20 @@ export function markRatingShown(now = Date.now(), s?: Store): void {
 export function saveRatingAnswer(stars: number, now = Date.now(), s?: Store): void {
   write({ shownAt: readRating(s)?.shownAt ?? now, stars }, s);
 }
+
+/** Per-dish stars (Ibrahim via main 2026-12-04: a rating after each dish). Device-only, zero KV writes; newest 60 dishes kept. */
+const DISH_KEY = 'matbakhy:rating:dish:v1';
+export function readDishRatings(s?: Store): Record<string, number> {
+  try {
+    const p = JSON.parse(store(s).getItem(DISH_KEY) ?? '{}') as Record<string, unknown>;
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(p)) if (typeof v === 'number' && v >= 1 && v <= 5) out[k] = v;
+    return out;
+  } catch { return {}; }
+}
+export function saveDishRating(dishId: string, stars: number, s?: Store): void {
+  if (!dishId || !Number.isInteger(stars) || stars < 1 || stars > 5) return;
+  const all = readDishRatings(s); delete all[dishId]; all[dishId] = stars; // re-insert so the newest is last
+  const keep = Object.fromEntries(Object.entries(all).slice(-60));
+  try { store(s).setItem(DISH_KEY, JSON.stringify(keep)); } catch { /* full/blocked */ }
+}

@@ -34,7 +34,9 @@ export const onRequestPost = async ({ request, env }: PagesContext<Env>) => {
   const used = Number(await env.QUOTA_KV.get(countKey)) || 0;
   if (used >= MAX_PER_DAY) return json({ error: { code: 'RATE_LIMITED' } }, 429, headers);
 
-  const entry = { stars, text, ts: new Date(now).toISOString() };
+  const dishId = typeof b.dishId === 'string' && /^[\w:.-]{1,40}$/.test(b.dishId) ? b.dishId : undefined;
+  const dishName = dishId && typeof b.dishName === 'string' ? stripUrls(b.dishName).slice(0, 60) : undefined;
+  const entry = { stars, text, ts: new Date(now).toISOString(), ...(dishId ? { dishId, dishName } : {}) };
   // one write for the entry, one for the per-device counter (5/day cap keeps this tiny against the 1,000/day budget)
   await env.QUOTA_KV.put(`nt:${dayKey(now)}:${newRequestId()}`, JSON.stringify(entry), { expirationTtl: 90 * 86400 });
   await env.QUOTA_KV.put(countKey, String(used + 1), { expirationTtl: 3 * 86400 });

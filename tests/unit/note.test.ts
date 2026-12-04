@@ -77,3 +77,17 @@ describe('GET /internal/notes', () => {
     expect(html).not.toContain('nt:c:');
   });
 });
+
+describe('per-dish rating note (2026-12-04)', () => {
+  beforeEach(() => resetGateMemory());
+  it('stores dishId and dishName, drops a malformed dishId, strips links from the name', async () => {
+    const kv = new FakeKV();
+    const post = (b: object) => onRequestPost({ request: new Request('https://s.test/api/note', { method: 'POST', body: JSON.stringify(b) }), env: mkEnv(kv) });
+    expect((await post({ stars: 1, text: 'مالحة', dishId: 'ar-029', dishName: 'دجاج https://x.test بالليمون' })).status).toBe(200);
+    expect((await post({ stars: 3, text: 'ناشفة', dishId: 'bad id <script>', dishName: 'x' })).status).toBe(200);
+    const es = [...kv.m.entries()].filter(([k]) => k.startsWith('nt:2') && !k.startsWith('nt:c:')).map(([, v]) => JSON.parse(v));
+    const a = es.find((e) => e.stars === 1)!; const b = es.find((e) => e.stars === 3)!;
+    expect(a.dishId).toBe('ar-029'); expect(a.dishName).not.toContain('http');
+    expect(b.dishId).toBeUndefined(); expect(b.dishName).toBeUndefined();
+  });
+});

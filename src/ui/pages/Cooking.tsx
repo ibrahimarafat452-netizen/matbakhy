@@ -23,7 +23,6 @@ import { useRecipes } from '../hooks/useRecipes';
 import { SearchX } from 'lucide-react';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
-import { shouldShowRating } from '../components/rating/ratingStore';
 import { S } from '../strings/ar';
 import { UX2 } from '../components/world/worldFlag';
 import { loadServings, saveServings } from '../components/ux2/servings';
@@ -98,7 +97,7 @@ export default function Cooking() {
   const total = recipe?.steps.length ?? 0;
   const done = i >= total;
   const [ratingDismissed, setRatingDismissed] = useState(false);
-  const [ratingEligible] = useState(() => RATING_SCREEN && shouldShowRating());
+  const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04); was once per 7 days
   // the «بالهنا والشفا» moment comes first; the stars only open when the cook taps «كمّل»
   const [ratingGo, setRatingGo] = useState(false);
   const ratingPending = done && ratingEligible && !ratingDismissed;
@@ -174,7 +173,7 @@ export default function Cooking() {
         </div>}
       </header>
       {done && showRating ? (
-        <RatingScreen onClose={() => setRatingDismissed(true)} />
+        <RatingScreen onClose={() => setRatingDismissed(true)} dishId={recipe?.id} dishName={recipe?.name} />
       ) : (
       <div className={`relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-8 ${done ? '' : 'pb-4'}`}>
         <AnimatePresence mode="wait" custom={dir} initial={false}>

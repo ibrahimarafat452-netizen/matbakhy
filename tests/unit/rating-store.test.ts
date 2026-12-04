@@ -35,3 +35,15 @@ describe('rating frequency store', () => {
     expect(shouldShowRating(T0, s)).toBe(true);
   });
 });
+
+import { readDishRatings, saveDishRating } from '../../src/ui/components/rating/ratingStore';
+describe('per-dish stars', () => {
+  const mk = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); } }; };
+  it('keeps one answer per dish, the newest, capped at 60, ignores bad values', () => {
+    const s = mk();
+    saveDishRating('a', 2, s); saveDishRating('a', 5, s); saveDishRating('b', 0, s); saveDishRating('c', 3.5, s);
+    expect(readDishRatings(s)).toEqual({ a: 5 });
+    for (let i = 0; i < 70; i++) saveDishRating(`d${i}`, 4, s);
+    expect(Object.keys(readDishRatings(s)).length).toBe(60);
+  });
+});

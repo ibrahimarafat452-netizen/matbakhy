@@ -6,7 +6,6 @@ import { stoveCardImage } from '../mock/images';
 import { STOVE_SCENE } from '../components/stove/stoveFlag';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
-import { shouldShowRating } from '../components/rating/ratingStore';
 import { S } from '../strings/ar';
 import { DAFTAR } from '../components/daftar/daftarFlag';
 import { recordCooked } from '../components/daftar/daftarStore';
@@ -101,7 +100,7 @@ export default function Stove() {
   };
   const immersive = false;
   const [ratingDismissed, setRatingDismissed] = useState(false);
-  const [ratingEligible] = useState(() => RATING_SCREEN && shouldShowRating());
+  const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04)
   const [geom, setGeom] = useState({ s: 1, ox: 0, oy: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -244,7 +243,7 @@ export default function Stove() {
           <div className="stepcard">
             <img className="cookSham" src={done || stepIdx === total - 1 ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/cooking.webp'} alt="" draggable={false} />
             {showRating ? (
-              <RatingScreen onClose={() => setRatingDismissed(true)} />
+              <RatingScreen onClose={() => setRatingDismissed(true)} dishId={recipe?.id} dishName={recipe?.name} />
             ) : done ? (
               <>
                 <div className="cnt">{recipe.name}</div>
