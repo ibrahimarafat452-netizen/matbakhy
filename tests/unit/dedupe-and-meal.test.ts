@@ -34,7 +34,10 @@ describe('meal gate: with no meal picked (أي وقت) no single-meal dish is hi
       const picked = multiLibrary(ctx(keys, e.mealTypes![0]!), index, false, 500, 500);
       const inAny = [...any.strong, ...any.near].some((x) => x.id === e.id);
       const inOwn = [...picked.strong, ...picked.near].some((x) => x.id === e.id);
-      if (inOwn && !inAny) hiddenByMeal++; // shown for its own meal but gone at any-time: the tag would be hiding it
+      // a dish dropped because a same-family dish with the same core is shown instead (dedupe, library.ts near-duplicate rule) is not hidden by its meal tag
+      const sameCore = (o: { coreIds: string[]; dishType?: string }) => o.dishType === e.dishType && o.coreIds.length === e.coreIds.length && o.coreIds.every((c) => e.coreIds.includes(c));
+      const dupShown = [...any.strong, ...any.near].some((x) => x.id !== e.id && sameCore(x));
+      if (inOwn && !inAny && !dupShown) hiddenByMeal++; // shown for its own meal but gone at any-time: the tag would be hiding it
     }
     expect(hiddenByMeal).toBe(0);
   });

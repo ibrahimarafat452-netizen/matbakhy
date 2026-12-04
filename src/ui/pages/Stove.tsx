@@ -15,7 +15,7 @@ import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
 import { swapState } from './swapRow';
 import { useQuota } from '../hooks/useQuota';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
@@ -285,12 +285,11 @@ export default function Stove() {
           {sw.offer === 'disabled'
             ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>
             : (
-              // Ibrahim 2026-12-04: the Sundus pill is calm too - the same quiet weight as «غيّرهم», so the dishes stay
-              // the focus and nobody is nudged into pressing either button again. The sparkle alone marks it as Sundus.
+              // Ibrahim 2026-12-04: one button. In the 'sundus' state it still reads «غيّرهم»; the press runs the Sundus generation (counted
+              // against the quota) behind it, with the thinking text above while it works. No second label, no sparkle.
               <button type="button" className="swapbtn secondary" disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
                 {swapBusy ? <><Loader2 className="swapspin" size={18} aria-hidden />{U.results.busy}</>
-                  : sw.offer === 'sundus' ? <><Sparkles size={18} aria-hidden />{U.results.swapAI}</>
-                    : U.results.swap}
+                  : U.results.swap}
               </button>
             )}
         </div>

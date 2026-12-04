@@ -11947,8 +11947,7 @@
   "name": "سلطة بلدي بالجرجير",
   "cuisine": "مصري",
   "coreIds": [
-   "arugula",
-   "tomato"
+   "arugula"
   ],
   "defIds": [
    "arugula"

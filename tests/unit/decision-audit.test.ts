@@ -66,7 +66,7 @@ describe('decision audit', () => {
     const hc = read('src/ui/components/home/homeCopy.ts');
     add('7.3', hc.includes("label: 'اكتب اسم أكلتك'") && !/كشري/.test(hc) ? 'PASS' : 'FAIL', 'label «اكتب اسم أكلتك», no «كشري» example', 'src/ui/components/home/homeCopy.ts dish.label / placeholder. (the placeholder is «اكتب اسم الأكلة»; size "small" needs the screenshot)');
     add('6.1', hc.includes('تقصد واحدة من دول؟') && hc.includes('لو أكلتك مش من دول') && hc.includes('دوس هنا وسندس هتعملها لك') ? 'PASS' : 'FAIL', 'name not found: «تقصد واحدة من دول؟» + «لو أكلتك مش من دول» + «دوس هنا وسندس هتعملها لك»', 'homeCopy.ts dish.closest | orElse | askAi (copy only; flow in the UI run)');
-    add('6.2', read('src/ui/components/ux2/copy.ts').includes("swapAI: 'سندس هتعملها لك أكلة جديدة'") ? 'PASS' : 'FAIL', '«غيّرهم» becomes «سندس هتعملها لك أكلة جديدة» when the library runs out', 'ux2/copy.ts results.swapAI (copy only; flow in the UI run)');
+    add('6.2', !read('src/ui/components/ux2/copy.ts').includes('swapAI') && !read('src/ui/pages/Stove.tsx').includes('swapAI') ? 'PASS' : 'FAIL', '«غيّرهم» stays the only button label when the library runs out; Sundus generation runs behind it (Ibrahim via main 2026-12-04 4:51 PM, replaces the old «سندس هتعملها لك أكلة جديدة» label)', 'ux2/copy.ts has no swapAI key; Stove.tsx button label is always results.swap');
     const lock = /setTimeout\([^)]*1500|sleep\(1500|await new Promise[^;]*1500/.test(read('src/ui/pages/Stove.tsx'));
     add('6.3', lock ? 'FAIL' : 'PASS', 'no 1.5 s lock on «غيّرهم»', 'no 1.5 s sleep in src/ui/pages/Stove.tsx (only a comment says it was removed; one request per press, main 2026-12-04)');
   });
