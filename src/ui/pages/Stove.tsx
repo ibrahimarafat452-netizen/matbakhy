@@ -41,10 +41,6 @@ export default function Stove() {
   // UX2: fewest missing ingredients first (full matches, then «ناقصك مكون أو اتنين»); the sort is stable, so equal dishes keep the server order
   const missing = (r: (typeof st.results)[number]) => (r.matchStatus === 'needs_small_addition' ? r.optionalAdditions?.length ?? 1 : 0);
   const byMissing = (list: typeof st.results) => list.map((r, i) => ({ r, i })).sort((a, b) => missing(a.r) - missing(b.r) || a.i - b.i).map((x) => x.r);
-  // pages appended by «غيّرهم» keep their place (each is ordered inside itself when it arrives), so earlier pages never reshuffle
-  const head = st.resultsHead > 0 ? st.resultsHead : st.results.length;
-  const sorted = UX2 ? [...byMissing(st.results.slice(0, head)), ...st.results.slice(head)] : st.results.slice(0, 3);
-  const recipes = sorted;
   // UX2: the pot sheet and the cooking mode live in the history entry, so the phone back button steps out of them inside the app
   const ls = useLocation().state as { sel?: number; cooking?: boolean } | null;
   const [selL, setSelL] = useState<number | null>(null);
@@ -62,6 +58,11 @@ export default function Stove() {
   const rec = useRecipes();
   const quota = useQuota();
   const [off, setOff] = useState(0);
+  // Dishes already served keep their place (nothing the cook has seen moves), and everything from the current page onward is
+  // ordered ready -> missing 1 -> missing 2 across ALL batches, not just inside the batch that arrived (QA 3 2026-12-05: a
+  // «غيّرهم» batch restarted at ready dishes).
+  const sorted = UX2 ? [...st.results.slice(0, off), ...byMissing(st.results.slice(off))] : st.results.slice(0, 3);
+  const recipes = sorted;
   const [swapBusy, setSwapBusy] = useState(false);
   const [exhausted, setExhausted] = useState(false);
   // idempotent taps: state updates are async, so the real in-flight guard is a ref (a second tap during the same frame used to slip through)
@@ -92,7 +93,7 @@ export default function Stove() {
       const dry = st.libraryDry || exhausted;
       const out = await rec.more([], dry ? 3 : 1);
       if (out.ok && out.recipes.length) {
-        st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: head });
+        st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: st.results.length + out.recipes.length }); // the list is ordered from the current page on, so no batch is pinned in place
         setOff(next);
         setExhausted(false);
       } else if (!out.ok) {
