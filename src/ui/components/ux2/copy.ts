@@ -20,7 +20,7 @@ export const U = {
     try: 'جرّب الإشعار', tryHint: 'بيطلعلك الإشعار حالًا عشان تشوفه بعينك.',
     unsupported: 'المتصفح ده مش بيدعم التنبيهات.',
   },
-  fridge: { addTitle: 'مكونك مش موجود؟', addPlaceholder: 'اكتب اسم المكوّن', add: 'ضيف', added: 'اتضاف',
+  fridge: { carriedNote: (n: number) => (n === 1 ? 'مكوّن واحد متختار من المرة اللي فاتت' : `${n} مكونات متختارة من المرة اللي فاتت`), clearAll: 'مسح الكل', addTitle: 'مكونك مش موجود؟', addPlaceholder: 'اكتب اسم المكوّن', add: 'ضيف', added: 'اتضاف',
     found: (n: string) => `لقيناه: ${n}`, limit: 'الاسم طويل شوية، اختصره', exists: 'المكوّن ده متضاف قبل كده', unknown: 'مش لاقيين المكوّن ده. اكتب اسمه تاني', didYouMean: (n: string) => `تقصد ${n}؟ اكتبها كده` },
   // the map's own name lives in one place (stories/copy): the shelf chip says exactly what the map screen says
   shelf: { title: 'رف سندس', surprise: 'فاجئني', days: 'أكلاتي', map: M.name },

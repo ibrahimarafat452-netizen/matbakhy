@@ -97,6 +97,19 @@ export function searchDishes(index: DishEntry[], query: string, limit = 6): Dish
   // «كشري» used to end with «كاري خضار», which reads wrong (main 2026-12-04). When anything scores 80 or more the
   // list is those names only; the typo-tolerant 60s are shown only when nothing better exists, which is what makes
   // «كشرى» still find كشري.
+  // Qualifier tolerance: «ممبار محشي بالأرز» must find the library's «ممبار» before any paid generation. A dish counts when
+  // EVERY word of its name is among the typed words and the typed head word (the dish itself) is one of them, so a trailing
+  // qualifier is ignored but a side word («أرز») can never make a rice dish out of a ممبار request. Most specific name first.
+  if (hits.length === 0) {
+    const head = qw[0]!;
+    for (const e of index) {
+      if (e.hasContent === false || e.kind === 'side') continue;
+      for (const l of labels(e)) {
+        const lw = words(l);
+        if (lw.length && lw.length < qw.length && lw.includes(head) && lw.every((w) => qw.includes(w))) { hits.push({ id: e.id, name: e.name, score: 85 }); break; }
+      }
+    }
+  }
   const best = hits.reduce((m, h) => Math.max(m, h.score), 0);
   const kept = best >= 80 ? hits.filter((h) => h.score >= 80) : hits;
   // R10 (auditor 2026-12-04): «كبدة» led with «كبدة فراخ». A hit whose name adds a protein the cook did not type

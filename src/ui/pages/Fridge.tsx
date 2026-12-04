@@ -56,6 +56,8 @@ export default function Fridge() {
   // UX2: coming back to edit keeps the picks (the store holds them until the meal is finished)
   const [picked, setPicked] = useState<string[]>(() => (UX2 ? storeSel.map((x) => x.id).filter((id) => CATALOG.some((c) => c.id === id && c.image) || getCustom().some((c) => c.id === id)) : []));
   const custom = useCustom();
+  // picks that were already ticked when the fridge opened (kept from an earlier round): said out loud, with a one-tap clear (QA 3 2026-12-04)
+  const [carried] = useState(() => picked.length);
   const [typed, setTyped] = useState('');
   const [addMsg, setAddMsg] = useState('');
   const [sheet, setSheet] = useState(false);
@@ -140,6 +142,12 @@ export default function Fridge() {
         <img className="art open" src="/art/scene/fridge-open-2x.webp" alt="" draggable={false} aria-hidden={!open} />
       </div>
       <div className="burst" aria-hidden />
+      {open && !sheet && carried > 0 && picked.length > 0 && (
+        <div className="carried" role="status" data-testid="carried-picks">
+          <span>{U.fridge.carriedNote(picked.length)}</span>
+          <button type="button" onClick={() => setPicked([])}>{U.fridge.clearAll}</button>
+        </div>
+      )}
 
       {fromWorld ? (
         <ContextBar ingredients={picked.length} />

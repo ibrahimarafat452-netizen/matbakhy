@@ -83,3 +83,16 @@ describe('a name that adds a protein the cook did not type does not lead', () =>
     expect(searchDishes(idx, 'كبدة إسكندراني', 6)[0]!.name).toBe('كبدة إسكندراني');
   });
 });
+
+describe('qualifier tolerance (main 2026-12-04: ممبار محشي بالأرز must use the library dish)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const idx = (JSON.parse(require('node:fs').readFileSync('public/library/index.json', 'utf8')).dishes ?? JSON.parse(require('node:fs').readFileSync('public/library/index.json', 'utf8'))) as DishEntry[];
+  it('finds ممبار for «ممبار محشي بالأرز»', () => {
+    const h = searchDishes(idx, 'ممبار محشي بالأرز', 6);
+    expect(h.map((x) => x.id)).toContain('eg-024');
+  });
+  it('does not turn a ممبار request into a plain rice dish', () => {
+    expect(searchDishes(idx, 'ممبار محشي بالأرز', 6).every((x) => !/^(رز|أرز)\b/.test(x.name))).toBe(true);
+  });
+  it('a dish we do not have still misses', () => expect(searchDishes(idx, 'سوشي بالسلمون المدخن', 6)).toEqual([]));
+});
