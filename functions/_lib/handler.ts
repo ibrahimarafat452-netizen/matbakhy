@@ -264,6 +264,38 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     } catch { return null; }
   };
 
+  /** A challenge must never end the round while the library can still feed her (main 2026-12-04): a phone that cannot
+   *  mint a token gets real reviewed dishes instead of «التحقق مكمّلش». A library dish served for a typed name is served
+   *  AS ITSELF (model 'library-dish', no invented or AI tag), never dressed up as something سندس made. */
+  const challengeFallback = async (): Promise<Response | null> => {
+    if (env.LIBRARY_ENABLED !== '1' || libraryIndex.length === 0) return null;
+    try {
+      let dishes: Recipe[] | null = null;
+      let model = 'library-closest';
+      if (dishMode) {
+        const typed = (clean.dishName ?? '').trim();
+        if (!typed) return null;
+        // the typed name goes through the same resolver a typed ingredient does, so «كشري» can never become «كاري»
+        const nameCtx = buildContext({ ...clean, ingredients: [{ name: typed }] });
+        const named = dishNameLibrary(nameCtx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 6);
+        if (named.length) {
+          const found = (await Promise.all(named.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
+          if (found.length) { dishes = found; model = 'library-dish'; }
+        }
+      } else {
+        dishes = await serveClosest();
+      }
+      if (!dishes || !dishes.length) return null;
+      if (!libraryBurstGate(device.id, env, now())) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
+      const body: GenerateResponse = { recipes: dishes, metadata: { model, attempts: 0, requestId, challengeFallback: true }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
+      log('generate', { requestId, outcome: 'ok', provider: model, reason: 'challenge-fallback', ms: now() - started });
+      return json(body, 200, headers);
+    } catch (e) {
+      console.warn('challenge fallback failed', e);
+      return null; // the fallback must never turn a challenge into a crash
+    }
+  };
+
   const pureLibrary = !!libraryHit && !libraryCountsQuota;
   // «غيّرهم» pages through near/closest dishes once the strong matches are used up. Those serves never call a provider and
   // never keep a reservation (the old path reserved, then refunded: 2 KV writes and the strict AI burst for nothing), so they
@@ -285,6 +317,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // secret must never silently turn the challenge off. Tests/dev run with APP_ENV != production and no secret.
     if (env.APP_ENV === 'production' && !env.TURNSTILE_SECRET) {
     await bumpChallengeFailure(env, now(), 'misconfig');
+    const localMis = await challengeFallback();
+    if (localMis) return localMis;
     return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
   }
   if (env.TURNSTILE_SECRET) {
@@ -297,6 +331,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       // the client reports why its last mint failed (Turnstile error code, timeout, render): a counter only, no user data
       const diag = (request.headers.get('x-turnstile-diag') ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
       if (diag) await bumpChallengeFailure(env, now(), `code-${diag}`);
+      const local = await challengeFallback();
+      if (local) return local;
       return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
     }
   }

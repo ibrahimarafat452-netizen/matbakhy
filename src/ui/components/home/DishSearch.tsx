@@ -50,6 +50,8 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
       const res = await generateRecipes({ ingredients: [], pantryIngredients: [], mealType: 'any', servings: st.servings, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1, mode: 'dish', dishName: q.trim().slice(0, 60) });
       const r = res.recipes[0];
       if (!r || !r.id) { setMsg(C.fail); return; }
+      // the check could not run, so this is the reviewed library dish of that name, served as itself (main 2026-12-04)
+      if (res.metadata?.challengeFallback) st.pushToast(C.fallbackLibrary);
       cacheRecipes(res.recipes as StoredRecipe[]);
       st.set({ results: [r], quota: res.quota });
       goCook(nav, r, st.servings || r.servings || 4);

@@ -171,8 +171,9 @@ export default function Stove() {
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
 
-      {UX2 && (st.prefsDropped.length > 0 || sharedMiss) && (
+      {UX2 && (st.challengeFallback || st.prefsDropped.length > 0 || sharedMiss) && (
         <div className="lines">
+          {st.challengeFallback && <div className="filterline" role="note">{U.results.fallback}</div>}
           {st.prefsDropped.length > 0 && <div className="filterline" role="note">{U.results.widened}</div>}
           {sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
         </div>
