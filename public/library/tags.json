@@ -2160,12 +2160,6 @@
 "economy": true
 },
 {
-"id": "mt-081",
-"healthy": true,
-"quick": false,
-"economy": false
-},
-{
 "id": "mt-082",
 "healthy": true,
 "quick": false,

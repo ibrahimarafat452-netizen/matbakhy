@@ -1464,7 +1464,7 @@
    "cream",
    "ghee"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
@@ -3195,7 +3195,7 @@
    "tomato",
    "green_onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -3213,7 +3213,7 @@
    "tomato",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -3230,7 +3230,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3246,7 +3246,7 @@
    "chickpeas",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fried",
   "mealTypes": [
@@ -3263,7 +3263,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -3279,7 +3279,7 @@
    "potato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -3293,7 +3293,7 @@
   "coreIds": [
    "fava"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -3308,7 +3308,7 @@
    "fino",
    "mozzarella"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -3326,7 +3326,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -3340,7 +3340,7 @@
   "coreIds": [
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -3358,7 +3358,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -3375,7 +3375,7 @@
    "carrot",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -3392,7 +3392,7 @@
    "onion",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3408,7 +3408,7 @@
    "oats",
    "milk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "generic",
   "mealTypes": [
@@ -3422,7 +3422,7 @@
   "coreIds": [
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -3438,7 +3438,7 @@
    "oats",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
@@ -3455,7 +3455,7 @@
    "pepper",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -3473,7 +3473,7 @@
    "eggs",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -3491,7 +3491,7 @@
    "eggs",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3508,7 +3508,7 @@
    "romi_cheese",
    "pickles"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -3525,7 +3525,7 @@
    "labneh",
    "cucumber"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -3542,7 +3542,7 @@
    "tuna",
    "pickles"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -3559,7 +3559,7 @@
    "tomato",
    "romi_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3575,7 +3575,7 @@
    "eggs",
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3591,7 +3591,7 @@
    "eggs",
    "spinach"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3608,7 +3608,7 @@
    "liver",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -3623,7 +3623,7 @@
    "rice",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -3638,7 +3638,7 @@
    "pasta",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -3654,7 +3654,7 @@
    "pasta",
    "spinach"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -3671,7 +3671,7 @@
    "zucchini",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -3688,7 +3688,7 @@
    "cucumber",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3703,7 +3703,7 @@
   "coreIds": [
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -3720,7 +3720,7 @@
    "carrot",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -3738,7 +3738,7 @@
    "flour",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
@@ -3754,7 +3754,7 @@
    "milk",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -3769,7 +3769,7 @@
    "potato",
    "mozzarella"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -3785,7 +3785,7 @@
    "eggs",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3801,7 +3801,7 @@
    "liver",
    "tahini"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -3818,7 +3818,7 @@
    "sujuk",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3835,7 +3835,7 @@
    "potato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -3851,7 +3851,7 @@
    "cucumber",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -3867,7 +3867,7 @@
    "bread",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3884,7 +3884,7 @@
    "eggs",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -3900,7 +3900,7 @@
    "areesh_cheese",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -3917,7 +3917,7 @@
    "white_cheese",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -3934,7 +3934,7 @@
    "bread",
    "romi_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -3949,7 +3949,7 @@
    "carrot",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -3965,7 +3965,7 @@
    "zucchini",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -3981,7 +3981,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -3995,7 +3995,7 @@
   "coreIds": [
    "fish"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -4011,7 +4011,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -4028,7 +4028,7 @@
    "milk",
    "flour"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -4045,7 +4045,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -4062,7 +4062,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4078,7 +4078,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -4095,7 +4095,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -4109,7 +4109,7 @@
   "coreIds": [
    "chickpeas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -4126,7 +4126,7 @@
    "rice",
    "milk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -4142,7 +4142,7 @@
    "cucumber",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -4158,7 +4158,7 @@
    "lettuce",
    "cucumber"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -4173,7 +4173,7 @@
   "coreIds": [
    "tahini"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -4191,7 +4191,7 @@
    "tomato",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -4207,7 +4207,7 @@
    "eggs",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -4224,7 +4224,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -4239,7 +4239,7 @@
   "coreIds": [
    "molokhia"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4255,7 +4255,7 @@
    "carrot",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -4272,7 +4272,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -4287,7 +4287,7 @@
    "taro",
    "chard"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4301,7 +4301,7 @@
   "coreIds": [
    "sweet_potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -4316,7 +4316,7 @@
   "coreIds": [
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4331,7 +4331,7 @@
    "fava",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fried",
   "mealTypes": [
@@ -4347,7 +4347,7 @@
    "fava",
    "tahini"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -4362,7 +4362,7 @@
    "fava",
    "sujuk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -4378,7 +4378,7 @@
    "bread",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -4392,7 +4392,7 @@
   "coreIds": [
    "areesh_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -4409,7 +4409,7 @@
    "labneh",
    "cucumber"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -4425,7 +4425,7 @@
   "coreIds": [
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -4441,7 +4441,7 @@
    "eggs",
    "romi_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -4457,7 +4457,7 @@
    "pasta",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -4473,7 +4473,7 @@
    "rice",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -4488,7 +4488,7 @@
    "zucchini",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fried",
   "mealTypes": [
@@ -4503,7 +4503,7 @@
   "coreIds": [
    "eggplant"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fried",
   "mealTypes": [
@@ -4519,7 +4519,7 @@
    "flour",
    "milk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
@@ -4535,7 +4535,7 @@
    "flour",
    "milk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -4757,7 +4757,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4774,7 +4774,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4791,7 +4791,7 @@
    "tomato",
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4807,7 +4807,7 @@
    "potato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4823,7 +4823,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -4840,7 +4840,7 @@
    "carrot",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -4855,7 +4855,7 @@
    "chicken",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "grill",
   "mealTypes": [
@@ -4872,7 +4872,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4889,7 +4889,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4904,7 +4904,7 @@
    "chicken",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4921,7 +4921,7 @@
    "rice",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -4938,7 +4938,7 @@
    "rice",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -4955,7 +4955,7 @@
    "rice",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -4971,7 +4971,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -4987,7 +4987,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "grill",
   "mealTypes": [
@@ -5003,7 +5003,7 @@
    "onion",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -5021,7 +5021,7 @@
    "carrot",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -5037,7 +5037,7 @@
    "bread",
    "rice"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5053,7 +5053,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -5069,7 +5069,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -5085,7 +5085,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -5101,7 +5101,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -5117,7 +5117,7 @@
    "fish",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -5133,7 +5133,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -5149,7 +5149,7 @@
    "pasta",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -5166,7 +5166,7 @@
    "pasta",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -5183,7 +5183,7 @@
    "molokhia",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5198,7 +5198,7 @@
    "beef",
    "molokhia"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5214,7 +5214,7 @@
    "spinach",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5230,7 +5230,7 @@
    "green_beans",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -5246,7 +5246,7 @@
    "peas",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -5263,7 +5263,7 @@
    "eggplant",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5280,7 +5280,7 @@
    "tomato",
    "pepper"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5296,7 +5296,7 @@
    "minced_beef",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5312,7 +5312,7 @@
    "peas",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5328,7 +5328,7 @@
    "potato",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5345,7 +5345,7 @@
    "rice",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -5361,7 +5361,7 @@
    "onion",
    "pepper"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5377,7 +5377,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5394,7 +5394,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -5411,7 +5411,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -5428,7 +5428,7 @@
    "eggs",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -5446,7 +5446,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5463,7 +5463,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5480,7 +5480,7 @@
    "tomato",
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5496,7 +5496,7 @@
    "minced_beef",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5512,7 +5512,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5528,7 +5528,7 @@
    "yogurt",
    "cucumber"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5544,7 +5544,7 @@
    "yogurt",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -5562,7 +5562,7 @@
    "potato",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5578,7 +5578,7 @@
    "bread",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -5595,7 +5595,7 @@
    "basturma",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -5613,7 +5613,7 @@
    "tomato",
    "cucumber"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -5629,7 +5629,7 @@
    "bread",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -5645,7 +5645,7 @@
    "eggs",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -5663,7 +5663,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5680,7 +5680,7 @@
    "onion",
    "pepper"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -5697,7 +5697,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -5715,7 +5715,7 @@
    "tomato",
    "pepper"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -5732,7 +5732,7 @@
    "eggplant",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5748,7 +5748,7 @@
    "potato",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -5764,7 +5764,7 @@
    "potato",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5781,7 +5781,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -5798,7 +5798,7 @@
    "rice",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -5814,7 +5814,7 @@
    "onion",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -5831,7 +5831,7 @@
    "tomato",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -5849,7 +5849,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -5868,7 +5868,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "grill",
   "mealTypes": [
@@ -5884,7 +5884,7 @@
    "beef",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5901,7 +5901,7 @@
    "onion",
    "zucchini"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -5918,7 +5918,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -5934,7 +5934,7 @@
    "onion",
    "rice"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -5952,7 +5952,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -5968,7 +5968,7 @@
    "onion",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -5986,7 +5986,7 @@
    "onion",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6003,7 +6003,7 @@
    "onion",
    "pepper"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6021,25 +6021,9 @@
    "carrot",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
-  "mealTypes": [
-   "lunch"
-  ]
- },
- {
-  "id": "mt-081",
-  "name": "بيف ستروغانوف",
-  "cuisine": "روسي",
-  "coreIds": [
-   "beef",
-   "onion",
-   "cream"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stew",
   "mealTypes": [
    "lunch"
   ]
@@ -6054,7 +6038,7 @@
    "carrot",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6073,7 +6057,7 @@
    "carrot",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -6090,7 +6074,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6105,7 +6089,7 @@
    "fish",
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -6123,7 +6107,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -6142,7 +6126,7 @@
    "onion",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -6161,7 +6145,7 @@
    "mozzarella",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -6178,7 +6162,7 @@
    "onion",
    "cream"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6196,7 +6180,7 @@
    "yogurt",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "grill",
   "mealTypes": [
@@ -6212,7 +6196,7 @@
    "potato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6229,7 +6213,7 @@
    "cream",
    "milk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -6246,7 +6230,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -6263,7 +6247,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -6281,7 +6265,7 @@
    "pepper",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -6298,7 +6282,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6315,7 +6299,7 @@
    "tomato",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -6333,7 +6317,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -6351,7 +6335,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -6369,7 +6353,7 @@
    "mozzarella",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6387,7 +6371,7 @@
    "peas",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6404,7 +6388,7 @@
    "carrot",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6422,7 +6406,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6439,7 +6423,7 @@
    "carrot",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -6455,7 +6439,7 @@
    "pasta",
    "romi_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -6473,7 +6457,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -6490,7 +6474,7 @@
    "carrot",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -6508,7 +6492,7 @@
    "pepper",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -6525,7 +6509,7 @@
    "pepper",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -6543,7 +6527,7 @@
    "onion",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
@@ -6560,7 +6544,7 @@
    "rice",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -6576,7 +6560,7 @@
    "broccoli",
    "cream"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6592,7 +6576,7 @@
    "cauliflower",
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6609,7 +6593,7 @@
    "carrot",
    "pepper"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "grill",
   "mealTypes": [
@@ -6626,7 +6610,7 @@
    "pepper",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -6643,7 +6627,7 @@
    "tomato",
    "cucumber"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "salad",
   "mealTypes": [
@@ -6660,7 +6644,7 @@
    "green_beans",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -6675,7 +6659,7 @@
    "zucchini",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -6691,7 +6675,7 @@
    "zucchini",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -6709,7 +6693,7 @@
    "onion",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6724,7 +6708,7 @@
    "zucchini",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fried",
   "mealTypes": [
@@ -6740,7 +6724,7 @@
    "eggplant",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6756,7 +6740,7 @@
    "romi_cheese",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6772,7 +6756,7 @@
    "spinach",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6788,7 +6772,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -6803,7 +6787,7 @@
    "spinach",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6818,7 +6802,7 @@
    "lentils",
    "spinach"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -6833,7 +6817,7 @@
    "zucchini",
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -6848,7 +6832,7 @@
    "tomato",
    "rice"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -6863,7 +6847,7 @@
    "carrot",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -6877,7 +6861,7 @@
   "coreIds": [
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6893,7 +6877,7 @@
    "potato",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6909,7 +6893,7 @@
    "potato",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6925,7 +6909,7 @@
    "tuna",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -6941,7 +6925,7 @@
    "pasta",
    "zucchini"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -6958,7 +6942,7 @@
    "zucchini",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -6974,7 +6958,7 @@
    "eggs",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -6990,7 +6974,7 @@
    "bread",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -7007,7 +6991,7 @@
    "pepper",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7021,7 +7005,7 @@
   "coreIds": [
    "cabbage"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -7037,7 +7021,7 @@
    "cabbage",
    "minced_beef"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7052,7 +7036,7 @@
    "green_beans",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -7068,7 +7052,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -7083,7 +7067,7 @@
    "chickpeas",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
@@ -7100,7 +7084,7 @@
    "potato",
    "romi_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7115,7 +7099,7 @@
    "tomato",
    "rice"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -7130,7 +7114,7 @@
    "potato",
    "minced_beef"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -7146,7 +7130,7 @@
    "zucchini",
    "eggplant"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -7163,7 +7147,7 @@
    "white_cheese",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -7179,7 +7163,7 @@
    "rice",
    "milk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -7195,7 +7179,7 @@
    "basturma",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -7212,7 +7196,7 @@
    "basturma",
    "romi_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -7228,7 +7212,7 @@
    "liver",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7244,7 +7228,7 @@
    "pepper",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7258,7 +7242,7 @@
   "coreIds": [
    "cauliflower"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -7274,7 +7258,7 @@
    "yogurt",
    "cucumber"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -7289,7 +7273,7 @@
    "rice",
    "yogurt"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -7305,7 +7289,7 @@
    "lentils",
    "bread"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
@@ -7324,7 +7308,7 @@
    "white_beans",
    "pasta"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -7339,7 +7323,7 @@
    "lentils",
    "potato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -7354,7 +7338,7 @@
    "sweet_potato",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -7370,7 +7354,7 @@
    "flour",
    "milk"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -7385,7 +7369,7 @@
    "broccoli",
    "cheddar_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -7400,7 +7384,7 @@
    "chickpeas",
    "carrot"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -7416,7 +7400,7 @@
    "tomato",
    "eggs"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
@@ -7432,7 +7416,7 @@
    "white_beans",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -7448,7 +7432,7 @@
    "bulgur",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -7464,7 +7448,7 @@
    "tomato",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -7480,7 +7464,7 @@
    "black_beans",
    "pepper"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -7496,7 +7480,7 @@
    "red_beans",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -7512,7 +7496,7 @@
    "potato",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7527,7 +7511,7 @@
    "lentils",
    "spinach"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -7545,7 +7529,7 @@
    "potato",
    "chickpeas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -7563,7 +7547,7 @@
    "preserved_lemon",
    "olives"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7578,7 +7562,7 @@
    "okra",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -7593,7 +7577,7 @@
    "cowpeas",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -7610,7 +7594,7 @@
    "mozzarella",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
@@ -7628,7 +7612,7 @@
    "pepper",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -7645,7 +7629,7 @@
    "spinach",
    "white_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -7661,7 +7645,7 @@
    "rice",
    "tuna"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -7676,7 +7660,7 @@
    "chard",
    "rice"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stuffed",
   "mealTypes": [
@@ -7692,7 +7676,7 @@
    "carrot",
    "peas"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -7708,7 +7692,7 @@
    "sweet_potato",
    "lentils"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
@@ -7723,7 +7707,7 @@
    "turnip",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "side",
   "mealTypes": [
@@ -8694,7 +8678,7 @@
    "mozzarella",
    "tomato"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -8780,7 +8764,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -8798,7 +8782,7 @@
    "carrot",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
@@ -8814,7 +8798,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -8831,7 +8815,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -8848,7 +8832,7 @@
    "rice",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -8868,7 +8852,7 @@
    "tomato",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -8886,7 +8870,7 @@
    "peas",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -8904,7 +8888,7 @@
    "yogurt",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -8920,7 +8904,7 @@
    "chicken",
    "rice"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
@@ -8938,7 +8922,7 @@
    "pepper",
    "onion"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
@@ -8955,7 +8939,7 @@
    "basturma",
    "romi_cheese"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
@@ -8971,7 +8955,7 @@
    "fish",
    "tahini"
   ],
-  "reviewed": true,
+  "reviewed": false,
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [

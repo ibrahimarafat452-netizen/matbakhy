@@ -122,7 +122,7 @@
     "matchedIngredients": [],
     "id": "eg-026"
   },
-  "reviewed": true,
+  "reviewed": false,
   "source": "pipeline",
   "addedAt": "2026-12-02T16:05:09.915Z",
   "coreIds": [
