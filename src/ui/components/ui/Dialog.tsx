@@ -1,12 +1,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Button } from './Button';
 import { S } from '../../strings/ar';
 
 function Overlay({ open, onClose, children, sheet }: { open: boolean; onClose: () => void; children: ReactNode; sheet?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); ref.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); /* no scroll to the focused button: a long sheet opens at its top (owner 2026-12-05) */ return () => window.removeEventListener('keydown', k); }, [open, onClose]);
-  return (
+  // Rendered on document.body: inside the stove scene (a transformed, zoomed stage) a fixed overlay is laid out against that
+  // stage instead of the screen, which clipped the dish story and let the pot sheet's button show through (owner 2026-12-05).
+  const tree = (
     <AnimatePresence>
       {open && (
         <motion.div className={`fixed inset-0 z-[80] flex justify-center ${sheet ? 'items-end' : 'items-center'} bg-ink/45 px-4 pb-4`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
@@ -16,6 +19,7 @@ function Overlay({ open, onClose, children, sheet }: { open: boolean; onClose: (
       )}
     </AnimatePresence>
   );
+  return typeof document === 'undefined' ? tree : createPortal(tree, document.body);
 }
 export function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel = S.common.cancel, danger, onConfirm, onClose }: { open: boolean; title: string; text?: string; confirmLabel: string; cancelLabel?: string; danger?: boolean; onConfirm: () => void; onClose: () => void }) {
   return (
