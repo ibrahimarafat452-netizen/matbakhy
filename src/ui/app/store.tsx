@@ -55,6 +55,28 @@ const readSessionSelection = (): SelectedIngredient[] => {
   } catch { return []; }
 };
 
+/** Reviewer 10 (2026-12-05): a reload on /stove or /results lost the served dishes and dropped the cook back to an
+ *  empty stove. The last answer rides sessionStorage beside the picks, so the same tab comes back to the same three
+ *  dishes; a genuinely new session still starts clean. Only what the screens read is kept. */
+const RESULTS_KEY = 'loqma.results';
+type SavedResults = Pick<State, 'results' | 'resultsHead' | 'prefsDropped' | 'aiNames' | 'libraryDry' | 'shownNames'>;
+const EMPTY_RESULTS: SavedResults = { results: [], resultsHead: 0, prefsDropped: [], aiNames: [], libraryDry: false, shownNames: [] };
+const readSessionResults = (): SavedResults => {
+  try {
+    const j = JSON.parse(sessionStorage.getItem(RESULTS_KEY) ?? 'null') as Partial<SavedResults> | null;
+    if (!j || !Array.isArray(j.results)) return EMPTY_RESULTS;
+    const results = j.results.filter((r): r is Recipe => !!r && typeof r === 'object' && typeof (r as Recipe).name === 'string' && Array.isArray((r as Recipe).steps));
+    if (!results.length) return EMPTY_RESULTS;
+    const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+    return {
+      results,
+      resultsHead: typeof j.resultsHead === 'number' && j.resultsHead > 0 ? j.resultsHead : results.length,
+      prefsDropped: strings(j.prefsDropped), aiNames: strings(j.aiNames), shownNames: strings(j.shownNames),
+      libraryDry: j.libraryDry === true,
+    };
+  } catch { return EMPTY_RESULTS; }
+};
+
 export const init = (): State => {
   const req = requestStore.load();
   const last = req.selected.map(fromItem);
@@ -63,7 +85,7 @@ export const init = (): State => {
     prefs: { healthy: req.healthy, quick: req.quick },
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
-    quota: placeholderQuota(), results: [], resultsHead: 0, prefsDropped: [], resultsModel: null, libraryDry: false, challengeFallback: false, dishMissed: null, aiNames: [], round: 0, shownNames: [], genError: null, softError: null,
+    quota: placeholderQuota(), ...readSessionResults(), resultsModel: null, challengeFallback: false, dishMissed: null, round: 0, genError: null, softError: null,
     dev: { ingredients: 'normal', results: 'normal', detail: 'normal', favorites: 'normal', history: 'normal' }, toasts: [], splashSeen: false,
   };
 };
@@ -97,6 +119,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       healthy: s.prefs.healthy, quick: s.prefs.quick });
   }, [s.lastSelection, s.mealType, s.servings, s.prefs]);
   useEffect(() => { try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify(s.selection)); } catch { /* private mode: memory only */ } }, [s.selection]);
+  useEffect(() => {
+    try {
+      const kept: SavedResults = { results: s.results, resultsHead: s.resultsHead, prefsDropped: s.prefsDropped, aiNames: s.aiNames, libraryDry: s.libraryDry, shownNames: s.shownNames };
+      sessionStorage.setItem(RESULTS_KEY, JSON.stringify(kept));
+    } catch { /* private mode or full storage: memory only */ }
+  }, [s.results, s.resultsHead, s.prefsDropped, s.aiNames, s.libraryDry, s.shownNames]);
 
   const value = useMemo(() => ({ ...s, set, pushToast, dismissToast }), [s, set, pushToast, dismissToast]);
   return <C.Provider value={value}>{children}</C.Provider>;
