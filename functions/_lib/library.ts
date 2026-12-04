@@ -86,7 +86,15 @@ export const SWAP_FAMILIES: readonly (readonly string[])[] = [
   ['white_cheese', 'romi_cheese', 'cheddar_cheese', 'mozzarella_cheese', 'areesh_cheese'],
 ];
 const familyOf = (id: string): readonly string[] => SWAP_FAMILIES.find((f) => f.includes(id)) ?? [];
-const nameOfId = (id: string): string => (id.startsWith('custom:') ? id.slice(7) : getById(id)?.nameAr ?? '');
+/** Arabic names for the library ids the catalog does not carry (custom: ids and a few real foods), so a card never shows a raw id or silently drops a missing item. */
+export const EXTRA_NAMES: Readonly<Record<string, string>> = {
+  'custom:custard': 'كاسترد', 'custom:bechamel': 'بشاميل', 'custom:kecap_manis': 'كيكاب مانيس', 'custom:dried_lime': 'ليمون أسود (لومي)', 'custom:corn': 'درة',
+  'custom:sun_dried_tomato': 'طماطم مجففة', 'custom:pickled_carrot': 'جزر مخلل', 'custom:gochujang': 'غوتشوجانج', 'custom:coconut_milk': 'لبن جوز الهند',
+  'custom:kimchi': 'كيمتشي', 'custom:pizza_dough': 'عجينة بيتزا', 'custom:teriyaki_sauce': 'صلصة تيرياكي', 'custom:pesto': 'بيستو', 'custom:peanut_butter': 'زبدة فول سوداني',
+  turkey: 'ديك رومي', nori: 'أعشاب نوري', salmon: 'سلمون', artichoke: 'خرشوف', puff_pastry: 'عجينة ورقية', cashew: 'كاجو', sushi_rice: 'أرز سوشي',
+  lamb_ribs: 'ريش ضاني', mokhasi: 'مخاصي', beetroot: 'بنجر', green_fava: 'فول أخضر', crab_sticks: 'كابوريا (كراب ستيك)', lamb_leg: 'فخذة ضاني',
+};
+const nameOfId = (id: string): string => getById(id)?.nameAr || EXTRA_NAMES[id] || (id.startsWith('custom:') ? id.slice(7) : '');
 /** A pick also counts as its family for finding dishes: tilapia is a fish pick, beef a lamb pick (the card then names the swap). */
 export const expandPicks = (keys: string[]): Set<string> => new Set(keys.flatMap((k) => [k, ...familyOf(k)]));
 /** What the cook has that can stand in for a missing id: the dish's own reviewed swap first, else a same-family item. */

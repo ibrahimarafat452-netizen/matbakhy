@@ -73,3 +73,12 @@ describe('same name root: the reviewed Egyptian classic wins (main 2026-12-04)',
     expect(n).toBeGreaterThanOrEqual(0);
   });
 });
+
+describe('eg-060 عجة: one oven temperature only', () => {
+  it('step 8 repeats no oven temperature (only step 7 names 180)', () => {
+    const d = JSON.parse(readFileSync('public/library/dish/eg-060.json', 'utf8'));
+    const steps: string[] = d.recipe.steps.map((s: { instruction: string }) => s.instruction);
+    expect(steps.filter((t) => /180|١٨٠/.test(t)).length).toBe(1);
+    expect(steps[steps.length - 1]).not.toMatch(/سخّن|درجة/);
+  });
+});

@@ -85,3 +85,11 @@ describe('real library: whole-library simulation', () => {
     });
   }
 });
+
+describe('missing labels are always Arabic words, never a raw id', () => {
+  it('every core id of every dish resolves to an Arabic name', () => {
+    const bad: string[] = [];
+    for (const d of index) for (const id of d.coreIds) { const probe = e({ id: 'p', coreIds: [id], defIds: [id] }); const l = missingLabels(probe, new Set()); if (!l.length || !/[\u0600-\u06FF]/.test(l[0]!)) bad.push(d.id + ':' + id); }
+    expect(bad).toEqual([]);
+  });
+});
