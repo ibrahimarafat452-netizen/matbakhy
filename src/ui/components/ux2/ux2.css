@@ -40,10 +40,24 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 .daftar-stage .bl-empty{position:absolute;right:0;width:40%;font-size:14px;font-weight:700;color:#7a3d12;padding-top:30px;text-align:center;line-height:1.5;pointer-events:none}
 .stove-stage .swaprow{position:absolute;left:50%;transform:translateX(-50%);bottom:60px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px}
 .stove-stage .swapcount{font-size:13.5px;font-weight:700;color:#6B4A2A;background:rgba(255,248,236,.85);border-radius:999px;padding:2px 12px}
-.stove-stage .swapbtn{position:relative;left:auto;transform:none;bottom:auto;z-index:6;min-height:48px;padding:0 26px;border-radius:999px;border:2.5px solid #E3B96B;background:rgba(255,248,236,.92);font:inherit;font-size:16px;font-weight:800;color:#7a3d12;cursor:pointer}
+.stove-stage .swapbtn{position:relative;left:auto;transform:none;bottom:auto;z-index:6;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2.5px solid #E3B96B;background:rgba(255,248,236,.92);font:inherit;font-size:16px;font-weight:800;color:#7a3d12;cursor:pointer}
+/* the AI handover (main 2026-12-04): the button looks like the miss screen's invitation, not like a page flip */
+.stove-stage .swapbtn.ai{border-color:#C98A2E;background:linear-gradient(rgba(255,241,213,.97),rgba(247,214,160,.97));box-shadow:0 2px 10px rgba(150,95,40,.22)}
+.stove-stage .swapbtn:disabled{opacity:.62;cursor:default}
+.stove-stage .swapbtn:active:not(:disabled){transform:scale(.97)}
+.stove-stage .swapspin{animation:swapspin .9s linear infinite}
+@keyframes swapspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.stove-stage .swapspin{animation-duration:2.4s}}
+.stove-stage .aitag{position:relative;z-index:6;margin-top:3px;padding:1px 8px;border-radius:999px;background:rgba(201,138,46,.95);color:#FFF8EC;font-size:11.5px;font-weight:800;white-space:nowrap}
 .install-wrap{position:fixed;top:10px;right:max(10px,calc(50% - 205px));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:calc(100vw - 90px)}
 .install-pill{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1.5px solid rgba(227,185,107,.55);background:linear-gradient(rgba(150,95,40,.78),rgba(112,68,26,.78));color:#FFEFD0;font:700 15px/1 inherit;box-shadow:0 1px 3px rgba(60,30,5,.35);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .install-pill:active{transform:scale(.96)}
+/* Owner review 2026-12-04: a quiet shimmer so the install pill is noticed once in a while, never a loop that pulls the eye
+   off the meal board. One soft pass every 7s, starting 3s after paint, and nothing at all under prefers-reduced-motion. */
+.install-pill{position:relative;overflow:hidden}
+.install-pill::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,240,214,.5) 50%,transparent 62%);transform:translateX(-130%);animation:installsheen 7s ease-in-out 3s infinite}
+@keyframes installsheen{0%{transform:translateX(-130%)}5%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion:reduce){.install-pill::after{animation:none;display:none}}
 .install-hint{margin:0;padding:8px 12px;border-radius:14px;border:2px solid #E3B96B;background:#FFF8EC;color:#5b3414;font-size:14px;line-height:1.5}
 /* first-run tour is open: its big skip button owns the top edge, the install pill waits until the tour is gone */
 body:has(.world .skip) .install-wrap{display:none}

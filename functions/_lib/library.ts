@@ -481,3 +481,23 @@ export async function intakeLibrary(kv: KV | undefined, index: LibraryIndexEntry
   }
   return added;
 }
+
+/** Does the library still hold a dish this cook has not seen? Mirrors the serve order exactly (strong/near match, a typed
+ *  dish name, the closest fallback, the thin pick) with everything already shown excluded, so the stove can relabel
+ *  «غيّرهم» before the press instead of promising a library page it cannot deliver (main 2026-12-04: the label must never
+ *  lie). Pure index work: no KV reads, no dish loads. */
+export function libraryHasMore(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, alsoSeen: string[], multi: boolean, prefs?: PrefFlags): boolean {
+  if (!index.length) return false;
+  const seen = alsoSeen.filter((n) => !!n && !!n.trim());
+  const c2: Context = { ...ctx, excluded: [...ctx.excluded, ...seen] };
+  try {
+    const m = multiLibrary(c2, index, serveUnreviewed, 8, 6, prefs);
+    if (m.strong.length || m.near.length) return true;
+    if (dishNameLibrary(c2, index, serveUnreviewed, 1).length) return true;
+    if (closestLibrary(c2, index, serveUnreviewed, 1, multi).length) return true;
+    if (thinLibrary(c2, index, serveUnreviewed, 1).length) return true;
+  } catch {
+    return true; // an unreadable library never claims «nothing left»
+  }
+  return false;
+}

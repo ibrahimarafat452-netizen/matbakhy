@@ -14,6 +14,8 @@ import { recordHistory } from '../../services/storage';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
+import { useQuota } from '../hooks/useQuota';
+import { Sparkles, Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
@@ -58,38 +60,40 @@ export default function Stove() {
   // Never wraps: pages run forward only; past the last page it asks for fresh dishes (shown names excluded) and, when none
   // are left, says so (QA 2026-12-03: wrapping re-showed served dishes).
   const rec = useRecipes();
+  const quota = useQuota();
   const [off, setOff] = useState(0);
   const [swapBusy, setSwapBusy] = useState(false);
   const [exhausted, setExhausted] = useState(false);
+  // idempotent taps: state updates are async, so the real in-flight guard is a ref (a second tap during the same frame used to slip through)
+  const busyRef = useRef(false);
   const n = recipes.length;
   const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
   const atEnd = off + 3 >= n;
   const swapNext = async () => {
-    if (swapBusy || exhausted) return;
+    if (busyRef.current || exhausted) return;
     const next = off + 3;
-    // every page but the very last holds exactly 3 dishes: a page is shown only when the pool already covers it, else the
-    // pool is topped up first (fresh dishes appended, shown names excluded), so the boundary between pools has no short page
+    // the pool already covers the next page: no request, no wait
     if (next + 3 <= n) { setOff(next); return; }
+    // one request per press. The server answers a library round with every dish it still holds and an AI round with a full
+    // page, so there is nothing to top up here - the old loop fired up to 3 requests and then slept 1.5s before letting
+    // go of the button (that sleep is what read as a hang and as a dead second tap; main 2026-12-04).
+    busyRef.current = true;
     setSwapBusy(true);
-    const need = next + 3 - n;
-    const batch: typeof recipes = [];
-    let err: string | null = null;
-    for (let i = 0; i < 3 && batch.length < need; i++) {
-      const out = await rec.more(batch.map((r) => r.name));
-      if (!out.ok) { err = out.error; break; }
-      batch.push(...out.recipes);
-      if (!(out.model ?? '').startsWith('library')) break; // never ask the AI repeatedly just to fill a page
+    try {
+      const dry = st.libraryDry; // read before the request: it decides what this press costs
+      const out = await rec.more([], dry ? 3 : 1);
+      if (out.ok && out.recipes.length) {
+        st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: head });
+        setOff(next);
+      } else if (!out.ok) {
+        const end = swapEnd(out.error);
+        if (end.kind === 'exhausted') setExhausted(true);
+        else if (end.kind === 'toast') st.pushToast(end.text);
+      }
+    } finally {
+      busyRef.current = false;
+      setSwapBusy(false);
     }
-    if (batch.length) st.set({ results: [...st.results, ...byMissing(batch)], resultsHead: head });
-    if (batch.length || next < n) setOff(next); // a partial page only when the pool is really at its end
-    if (!batch.length && err) {
-      const end = swapEnd(err);
-      if (end.kind === 'exhausted') setExhausted(true);
-      else if (end.kind === 'toast') st.pushToast(end.text);
-    }
-    // breathe between fetches: a burst limit of 6 a minute is shared with every other tap on this device
-    await new Promise((r) => setTimeout(r, 1500));
-    setSwapBusy(false);
   };
   const immersive = false;
   const [ratingDismissed, setRatingDismissed] = useState(false);
@@ -174,6 +178,7 @@ export default function Stove() {
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <img src={stoveCardImage({ inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) })} alt="" draggable={false} />
               <div className="nm">{r.name}</div>
+              {UX2 && st.aiNames.includes(r.name) && <span className="aitag">{U.results.aiTag}</span>}
               {UX2 && missing(r) > 0 && <span className="miss">{`ناقصك ${(r.optionalAdditions ?? []).slice(0, 2).join(' و')}`}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
             </button>
@@ -249,8 +254,22 @@ export default function Stove() {
         <div className="swaprow">
           {/* the stove shows three at a time; this pages to the next three (main 2026-12-03) */}
           {/* no counter (Ibrahim 2026-12-03, via main): a "1-3 من N" label only invites more tapping */}
-          {exhausted && <span className="swapcount">{U.results.exhausted}</span>}
-          {!(exhausted && atEnd) && <button type="button" className="swapbtn" disabled={swapBusy} onClick={() => void swapNext()}>{U.results.swap}</button>}
+          {/* library -> AI handover (main 2026-12-04): the line and the label both come from the server's own answer, so the
+              button never promises a library page it cannot deliver and never spends a generation the cook did not expect */}
+          {swapBusy
+            ? <span className="swapcount" role="status" aria-live="polite">{st.libraryDry ? U.results.thinking : U.results.looking}</span>
+            : st.libraryDry && quota.remaining > 0 ? <span className="swapcount">{U.results.libraryEmpty}</span>
+              : st.libraryDry ? <span className="swapcount">{U.results.allowanceGone}</span>
+                : exhausted ? <span className="swapcount">{U.results.exhausted}</span> : null}
+          {st.libraryDry && quota.remaining <= 0
+            ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>
+            : !(exhausted && atEnd) && (
+              <button type="button" className={`swapbtn${st.libraryDry ? ' ai' : ''}`} disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
+                {swapBusy ? <><Loader2 className="swapspin" size={18} aria-hidden />{U.results.busy}</>
+                  : st.libraryDry ? <><Sparkles size={18} aria-hidden />{U.results.swapAI}</>
+                    : U.results.swap}
+              </button>
+            )}
         </div>
       )}
       {sel === null && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}

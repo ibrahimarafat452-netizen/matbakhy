@@ -21,6 +21,9 @@ export const U = {
     found: (n: string) => `لقيناه: ${n}`, limit: 'الاسم طويل شوية، اختصره', exists: 'المكوّن ده متضاف قبل كده' },
   // the map's own name lives in one place (stories/copy): the shelf chip says exactly what the map screen says
   shelf: { title: 'رف سندس', surprise: 'فاجئني', days: 'أكلاتي', map: M.name },
-  results: { more: 'كمان أكلات', swap: 'غيّرهم', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكوّن أو اتنين', ready: 'تقدر تطبخها دلوقتي' },
+  results: { more: 'كمان أكلات', swap: 'غيّرهم', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكوّن أو اتنين', ready: 'تقدر تطبخها دلوقتي',
+    // library -> AI handover (main 2026-12-04, spec from Ibrahim): the button says what the press will do BEFORE it is pressed
+    swapAI: 'سندس هتعملها لك أكلة جديدة', libraryEmpty: 'مفيش جديد في المكتبة', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
+    busy: 'لحظة', aiTag: 'جديدة من سندس', allowanceGone: 'خلصت محاولات النهارده، وبعد نص الليل بترجع من الأول' },
   cook: { prev: 'اللي قبلها', next: 'الخطوة اللي بعدها', done: 'خلّصنا', exit: 'اخرج من الطبخ', exitAria: 'اخرج من الطبخ وارجع للاختيارات', speak: 'اسمع الخطوة', stopSpeak: 'وقّف الصوت', step: (i: number, n: number) => `الخطوة ${i} من ${n}` },
 };

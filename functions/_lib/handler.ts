@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary } from './library';
+import { closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore } from './library';
 import { rankDishes } from './scoring';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -204,6 +204,17 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   }
   const libraryCountsQuota = env.LIBRARY_COUNTS_QUOTA === '1';
 
+  /** Honest signal for the stove's «غيّرهم» (main 2026-12-04): with every dish the cook has already been shown
+   *  excluded, can the library answer again? When it cannot, the next press is a real AI generation (one of the 5/day),
+   *  and the client relabels the button from THIS answer - never from a guess. */
+  const libraryDry = (served: Recipe[]): boolean => {
+    if (env.LIBRARY_ENABLED !== '1' || env.LIBRARY_MULTI !== '1') return true;
+    try {
+      const seen = [...(clean.excludedRecipeNames ?? []), ...served.map((r) => r.name)];
+      return !libraryHasMore(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', seen, true, clean.preferences);
+    } catch { return false; }
+  };
+
   // Closest-options fallback (owner 2026-12-02): when no strong match exists and the AI chain cannot serve
   // (quota used or chain failure), the library offers its closest dishes instead of a bare error.
   const serveClosest = async (): Promise<Recipe[] | null> => {
@@ -229,7 +240,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     const closestEarly = await serveClosest();
     if (closestEarly) {
       if (!libraryBurstGate(device.id, env, now())) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
-      const body: GenerateResponse = { recipes: closestEarly, metadata: { model: 'library-closest', attempts: 0, requestId }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
+      const body: GenerateResponse = { recipes: closestEarly, metadata: { model: 'library-closest', attempts: 0, requestId, libraryExhausted: libraryDry(closestEarly) }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
       log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
       return json(body, 200, headers);
     }
@@ -273,7 +284,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   if (!r.ok) {
     const closest = invent ? null : await serveClosest();
     if (closest) {
-      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId }, quota: { ...r.quota } };
+      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId, libraryExhausted: libraryDry(closest) }, quota: { ...r.quota } };
       log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: r.reason, ms: now() - started });
       return json(body, 200, headers);
     }
@@ -290,7 +301,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   }
 
   if (libraryHit) {
-    const body: GenerateResponse = { recipes: [libraryHit, ...libraryMore], metadata: { model: 'library', attempts: 0, requestId }, quota: { ...r.quota } };
+    const body: GenerateResponse = { recipes: [libraryHit, ...libraryMore], metadata: { model: 'library', attempts: 0, requestId, libraryExhausted: libraryDry([libraryHit, ...libraryMore]) }, quota: { ...r.quota } };
     log('generate', { requestId, outcome: 'ok', provider: 'library', ms: now() - started });
     return json(body, 200, headers);
   }
@@ -301,7 +312,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     const closest = await serveClosest();
     if (closest) {
       await r.refund();
-      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId }, quota: { ...r.quota } };
+      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId, libraryExhausted: libraryDry(closest) }, quota: { ...r.quota } };
       log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
       return json(body, 200, headers);
     }
@@ -337,7 +348,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     await r.refund();
     const closest = await serveClosest();
     if (closest) {
-      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: result.attempts, requestId }, quota: { ...r.quota } };
+      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: result.attempts, requestId, libraryExhausted: libraryDry(closest) }, quota: { ...r.quota } };
       log('generate', { requestId, outcome: 'ok', provider: 'library-closest', chainCode: result.code, ms: now() - started });
       return json(body, 200, headers);
     }
@@ -362,7 +373,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const quota = { ...r.quota };
   const body: GenerateResponse = {
     recipes: result.recipes,
-    metadata: { model: result.model, attempts: result.attempts, requestId },
+    metadata: { model: result.model, attempts: result.attempts, requestId, libraryExhausted: libraryDry(result.recipes) },
     quota,
   };
   log('generate', { requestId, outcome: 'ok', provider: result.provider, model: result.model, attempts: result.attempts, kept: result.recipes.length, ms: now() - started });

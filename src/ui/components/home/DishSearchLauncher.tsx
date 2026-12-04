@@ -14,13 +14,13 @@ export function DishSearchLauncher({ top }: { top: number }) {
   }, [open]);
   return (
     <>
-      {/* Owner review 2026-12-04: the old pill was a full-width cream slab across the middle of the artwork and cut the
-          window and door in half. Now: 86% wide and centred (24px clear at 360), 44dp tall, 10px above the meal board
-          title, warm thin border, soft shadow and slightly translucent so the kitchen shows through. */}
+      {/* Owner review 2026-12-04 (second pass): search is present but quiet - the meal board reads first. 72% wide and
+          centred, 44dp tall, no fill and no shadow, just a hairline warm border over the artwork, 13px label, 11.5px
+          placeholder, 15px icon. Still 10px above the meal board title and clear of the window/door focal point. */}
       <button type="button" onClick={() => setOpen(true)} data-testid="dish-launch" aria-haspopup="dialog"
-        className="touch absolute z-[7] flex h-11 items-center gap-2 rounded-full border border-[#B4781F]/45 bg-cream/80 px-3.5 text-start text-[15px] font-bold text-olive shadow-[0_2px_8px_rgba(60,40,10,0.16)] backdrop-blur-[2px]"
-        style={{ left: '7%', width: '86%', margin: 0, top }}>
-        <Search size={18} aria-hidden /><span className="flex-1 truncate">{HOME_COPY.dish.label}</span><span className="text-[13px] font-medium text-ink-soft">{HOME_COPY.dish.placeholder}</span>
+        className="absolute z-[7] flex h-11 min-h-11 items-center gap-1.5 rounded-full border border-[#7A4A1A]/25 bg-cream/25 px-3 text-start text-[13px] font-semibold text-olive backdrop-blur-[1px]"
+        style={{ left: '14%', width: '72%', margin: 0, top }}>
+        <Search size={15} aria-hidden /><span className="flex-1 truncate">{HOME_COPY.dish.label}</span><span className="text-[11.5px] font-medium text-ink-soft/80">{HOME_COPY.dish.placeholder}</span>
       </button>
       {open && (
         <div role="dialog" aria-modal="true" aria-label={HOME_COPY.dish.label} className="fixed inset-0 z-50 overflow-y-auto bg-cream/95 p-4 backdrop-blur-sm">

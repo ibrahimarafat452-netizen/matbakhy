@@ -10,7 +10,7 @@ import type { GenerateRequest, QuotaInfo, Recipe } from '../contract';
 import { S } from '../strings/ar';
 import { t } from '@/lib/strings';
 
-export type GenOutcome = { ok: true; recipes: Recipe[]; model?: string } | { ok: false; error: GenError | 'ABORTED' };
+export type GenOutcome = { ok: true; recipes: Recipe[]; model?: string; libraryExhausted?: boolean } | { ok: false; error: GenError | 'ABORTED' };
 const MAX_EXCLUDED = 120; // contract: excludedRecipeNames max 200; the client keeps its slice short enough for the 16KB body
 
 function toError(e: unknown): { error: GenError | 'ABORTED'; quota?: QuotaInfo } {
@@ -61,7 +61,7 @@ export function useRecipes() {
       }
       cacheRecipes(res.recipes as StoredRecipe[]);
       set({ quota: res.quota });
-      return { ok: true, recipes: res.recipes, quota: res.quota, model: res.metadata?.model };
+      return { ok: true, recipes: res.recipes, quota: res.quota, model: res.metadata?.model, libraryExhausted: res.metadata?.libraryExhausted };
     } catch (e) {
       const f = toError(e);
       if (f.error === 'NETWORK') { // no server: match on the phone (library index and dish files, else saved dishes)
@@ -90,7 +90,7 @@ export function useRecipes() {
       out = novel.length ? { ...out, recipes: novel } : { ok: false, error: 'NO_RECIPES' };
     }
     if (out.ok) pushRecent(out.recipes.map((r) => r.name));
-    if (out.ok) set((s) => ({ results: out.recipes, resultsHead: out.recipes.length, resultsModel: out.model ?? null, round: fresh ? 0 : s.round + 1, genError: null, softError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
+    if (out.ok) set((s) => ({ results: out.recipes, resultsHead: out.recipes.length, resultsModel: out.model ?? null, libraryDry: out.libraryExhausted ?? false, aiNames: (out.model ?? '').startsWith('library') ? [] : out.recipes.map((r) => r.name), round: fresh ? 0 : s.round + 1, genError: null, softError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
     else if (out.error !== 'ABORTED' && !quiet) {
       // a failed "another" keeps the recipes already on screen
       if (!fresh && c.results.length) { const msg = out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed; set({ softError: msg }); pushToast(msg); }
@@ -101,15 +101,16 @@ export function useRecipes() {
   /** Fresh dishes for the stove's «غيّرهم» past the last page: never replaces the cards on screen. The caller collects batches
    *  (`alsoSeen` = names it already collected this tap) and swaps them in once. Every shown name is excluded; a returned dish
    *  that was already served is dropped, so an empty list comes back as NO_RECIPES. */
-  const more = useCallback(async (alsoSeen: string[]): Promise<GenOutcome> => {
+  const more = useCallback(async (alsoSeen: string[], count: 1 | 3 = 1): Promise<GenOutcome> => {
     const c = ref.current;
     const seen = new Set([...c.shownNames, ...alsoSeen].map((n) => n.trim()));
-    const out = await run(1, [...c.shownNames, ...alsoSeen]);
+    const out = await run(count, [...c.shownNames, ...alsoSeen]);
     if (!out.ok) return out;
     const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));
     if (!novel.length) return { ok: false, error: 'NO_RECIPES' };
     pushRecent(novel.map((r) => r.name));
-    set((s) => ({ shownNames: [...s.shownNames, ...novel.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
+    const fromAi = !(out.model ?? '').startsWith('library');
+    set((s) => ({ shownNames: [...s.shownNames, ...novel.map((r) => r.name)].slice(-MAX_EXCLUDED), libraryDry: out.libraryExhausted ?? s.libraryDry, aiNames: fromAi ? [...s.aiNames, ...novel.map((r) => r.name)].slice(-120) : s.aiNames }));
     return { ...out, recipes: novel };
   }, [run, set]);
   const another = useCallback((quiet = false) => generate(false, quiet), [generate]);

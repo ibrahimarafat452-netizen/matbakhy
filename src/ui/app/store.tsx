@@ -26,6 +26,8 @@ interface State {
   results: Recipe[]; /** how many of `results` came from the generation itself; the rest were appended by «غيّرهم» pages (0 = all) */ resultsHead: number; round: number; shownNames: string[]; genError: GenError | null; softError: string | null;
   /** server metadata.model of the last generation ('library' / 'library-closest' when the library served); null for AI serves */
   resultsModel: string | null;
+  /** the server said the library has no unseen dish left for this selection, so the next «غيّرهم» is an AI round (main 2026-12-04) */
+  libraryDry: boolean; /** dishes added by an AI round, tagged «جديدة من سندس» on the stove */ aiNames: string[];
   dev: Record<DevScreen, ViewState>; toasts: Toast[]; splashSeen: boolean;
 }
 export const toSaved = (r: Recipe): SavedRecipe => ({ ...r, savedAt: Date.now() });
@@ -49,7 +51,7 @@ export const init = (): State => {
     prefs: { healthy: req.healthy, quick: req.quick },
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
-    quota: placeholderQuota(), results: [], resultsHead: 0, resultsModel: null, round: 0, shownNames: [], genError: null, softError: null,
+    quota: placeholderQuota(), results: [], resultsHead: 0, resultsModel: null, libraryDry: false, aiNames: [], round: 0, shownNames: [], genError: null, softError: null,
     dev: { ingredients: 'normal', results: 'normal', detail: 'normal', favorites: 'normal', history: 'normal' }, toasts: [], splashSeen: false,
   };
 };
