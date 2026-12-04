@@ -34,7 +34,7 @@ export function Sheet({ open, onClose, title, children, closeLabel }: { open: bo
   // Without this the sheet could grow past the viewport and the bottom of a long story was cut off.
   return (
     <Overlay open={open} onClose={onClose} sheet>
-      <div className="flex max-h-[calc(100dvh-2rem)] min-h-0 flex-col">
+      <div className="flex max-h-[calc(100dvh-5rem)] min-h-0 flex-col">
         {closeLabel ? (
           <div className="mb-3 flex shrink-0 items-start justify-between gap-3">
             <h2 className="section-title">{title}</h2>
