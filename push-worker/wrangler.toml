@@ -13,6 +13,7 @@ VAPID_SUBJECT = "mailto:admin@matbakhy.pages.dev"
 # Each device sends on its own picked meal times (main 2026-12-04): the cron runs every 5 minutes, all day, and the code works out
 # Cairo time itself (UTC+2 winter, UTC+3 summer), serves only the 5-minute step that is due, and does nothing in quiet hours (23:00-06:00).
 # A picked minute is rounded to the nearest 5 (the settings caption says so).
+[triggers]
 crons = ["*/5 * * * *"]
 
 [[kv_namespaces]]

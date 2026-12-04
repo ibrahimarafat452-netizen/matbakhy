@@ -17,12 +17,12 @@ Run `node scripts/kv-budget.mjs` for the table. Writes per action are measured b
 | Push unsubscribe | 1 delete (separate delete quota) |
 
 ## The number used in production
-Production runs with LIBRARY_INTAKE on. An AI generation costs 2.5 KV writes on average without intake (3 first of the day, 2 after) and 4.5 with it (5 first of the day, 4 after: +2 for the batch and the index). 137 generations a day at 4.5 is 617 writes; the fixed use (feedback ~100, push ~90, misc ~20) brings it to ~827 of the 850 pooled writes, so the cap of 137 still fits the free 1,000-writes/day plan. The cap is a product decision and stays at 137; the storage shape is what had to change.
+Production runs with LIBRARY_INTAKE on. An AI generation costs 2.5 KV writes on average without intake (3 first of the day, 2 after) and 4.5 with it (5 first of the day, 4 after: +2 for the batch and the index). 137 generations a day at 4.5 is 617 writes; the fixed use (feedback ~100, push ~90, misc ~20) brings it to ~827 of the 850 pooled writes, so the cap of 137 still fits the free 1,000-writes/day plan. **This holds only with the usage beacon OFF, which is the production setting (`EV_ENABLED = "0"` in `wrangler.toml:51`).** With the beacon on, its own write cap spends the same 850-write pool before generations get any: the numbers in the Plan section below (AI cap 49 at EV 300, 77 at EV 100) are the beacon-on case, and they replace 137, not supplement it. Pick the row that matches the flags actually deployed. The cap is a product decision and stays at 137; the storage shape is what had to change.
 
 ## Gates (functions/_lib/gate.ts)
 Per-IP cap per class (memory, written at count 1 and at the cap) plus a global cap per class per Cairo day
 (read every call, flushed every 5 units). Defaults: feedback FB_DAILY_CAP=60 units (30 entries), FB_IP_CAP=6;
-push PUSH_SUB_DAILY_CAP=120, PUSH_SUB_IP_CAP=3 (feedback only). Push subscribes count per device id, 30 changes a day
+push PUSH_SUB_DAILY_CAP=40 (code default in `functions/_lib/gate.ts:21`; `wrangler.toml` does not set it, so 40 is what production runs), PUSH_SUB_IP_CAP=3. Push subscribes count per device id, 30 changes a day
 (PUSH_SUB_DEVICE_CAP), because Egyptian carriers NAT thousands of people behind one address; an identical repeat costs
 nothing and never touches the gate. A recycled isolate can lose a few counts: the 15% reserve covers it. When the push
 account cap trips, the endpoint logs one push_cap_tripped line with the Cairo day, the trip count and how many devices

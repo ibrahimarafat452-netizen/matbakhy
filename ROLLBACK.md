@@ -8,7 +8,9 @@ Rule: nothing is deployed without the owner's go. Do these steps only on an appr
 2. Live bundle fingerprint: `bash scripts/live-hash.sh https://matbakhy.pages.dev` and keep the COMBINED line.
 3. Write both into the release note.
 
-Recorded on 2026-12-01 23:12 Cairo (current production, main @ 966ecf0): deployment id `68796cd8-2686-41af-a31c-bd335446dc61`, COMBINED `dad03098928d7495` (index.html sha256 `21cb871d...`).
+Current production, re-recorded 2026-12-04 16:45 Cairo from the Pages API (read-only): deployment id `fd4bf668-b8fd-4955-b00c-731b2522bcdc` (short `fd4bf668`), created 2026-12-04 10:31 Cairo, commit `e4fc9db`.
+Superseded record, kept so an older rollback target is not mistaken for current: `68796cd8-2686-41af-a31c-bd335446dc61`, main @ 966ecf0, recorded 2026-12-01 23:12 Cairo, COMBINED `dad03098928d7495`.
+The COMBINED hash for `fd4bf668` is not in this file: run step 2 (`scripts/live-hash.sh`) and write it here before the next deploy. Step 1 must be re-run every time; a deployment id recorded in a doc goes stale on the next push to main.
 
 ## After deploy
 Run `bash scripts/live-hash.sh https://matbakhy.pages.dev` again: COMBINED must differ from the recorded one and index.html must reference the new asset names. Then `curl -s https://matbakhy.pages.dev/api/health` must return `{"ok":true}`. Do at most one real generation, or none (health route only).

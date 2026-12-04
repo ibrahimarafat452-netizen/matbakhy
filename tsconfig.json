@@ -5,6 +5,6 @@
     "noFallthroughCasesInSwitch": true, "skipLibCheck": true, "noEmit": true, "resolveJsonModule": true, "allowImportingTsExtensions": true, "types": ["vite/client", "node"],
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "tests", "functions", "ops", "vite.config.ts", "playwright.ui.config.ts"],
+  "include": ["src", "tests", "functions", "ops", "push-worker", "vite.config.ts", "playwright.ui.config.ts"],
   "exclude": []
 }
