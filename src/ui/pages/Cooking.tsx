@@ -176,12 +176,12 @@ export default function Cooking() {
             Two rows now: the title owns its line at 17/700, then the step counter and the ingredients pill. */}
         <div className="flex items-center gap-2">
           <IconButton label={S.cook.exit} onClick={() => setExit(true)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
+          {/* one share control, right beside close in the top bar (QA 2026-12-04: the one beside the preview title read as a stray glyph on the name) */}
+          {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
           <h1 className="flex-1 text-[17px] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
           {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
           {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to
               the title, native sheet with a copy fallback, and the URL is the public dish page so a friend opens the dish. */}
-          {/* one share control, in the top bar (QA 2026-12-04: the one beside the preview title read as a stray glyph on the name) */}
-          {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className="text-sm text-cream/80" aria-live="polite">{done || !started ? '' : S.cook.step(i + 1, total)}</span>
