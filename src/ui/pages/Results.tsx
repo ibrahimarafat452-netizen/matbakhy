@@ -102,11 +102,11 @@ export default function Results() {
   else if (rec.genError === 'RATE_BURST') body = <StateView icon={Hourglass} title={S.errors.rateBurst.title} text={S.errors.rateBurst.text} action={S.errors.rateBurst.action} onAction={retry} />;
   else if (rec.genError === 'RATE_IP') body = <StateView icon={Hourglass} title={S.errors.rateIp.title} text={S.errors.rateIp.text} action={S.errors.rateIp.action} onAction={() => nav('/favorites')} />;
   else if (rec.genError === 'RATE_DEVICE' && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quotaText()} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
-  else if (rec.genError === 'NO_RECIPES') body = <EmptyKitchen onAction={() => nav('/ingredients')} />;
+  else if (rec.genError === 'NO_RECIPES') body = <EmptyKitchen onAction={() => nav(UX2 ? '/fridge' : '/ingredients')} />;
   else if (rec.genError === 'CHALLENGE') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.challenge.title} text={S.errors.challenge.text} action={S.errors.challenge.action} onAction={retry} />;
   else if (forced === 'error' || rec.genError === 'UNAVAILABLE') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.unavailable.title} text={S.errors.unavailable.text} action={S.errors.unavailable.action} onAction={retry} />;
   else if (quota.remaining <= 0 && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quotaText()} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
-  else if (forced === 'empty' || !rec.results.length) body = <EmptyKitchen onAction={() => nav('/ingredients')} />;
+  else if (forced === 'empty' || !rec.results.length) body = <EmptyKitchen onAction={() => nav(UX2 ? '/fridge' : '/ingredients')} />;
   else {
     const [a, ...rest] = rec.results as [Recipe, ...Recipe[]];
     const open = (r: typeof a) => () => hist.record(r);
@@ -137,7 +137,7 @@ export default function Results() {
       <TopBar title={UX2 && !rec.results.length ? '' : rec.resultsModel === 'library-closest' ? S.results.closestTitle : S.results.title} onBack={() => nav('/')} trailing={<GearButton />} />
       <div className={UX2 ? (rec.results.length ? 'flex flex-wrap items-center gap-2 px-6 pb-4 pt-1' : 'hidden') : 'scrollbar-none flex items-center gap-2 overflow-x-auto px-6 pb-4 pt-1 [mask-image:linear-gradient(to_right,transparent,black_28px)]'}><DemoBadge className="shrink-0 border border-line text-ink-soft" />
         <ActionPill icon={RefreshCw} label={S.results.another} onClick={another} />
-        <ActionPill icon={ListFilter} label={S.results.changeIngredients} onClick={() => nav('/ingredients')} />
+        <ActionPill icon={ListFilter} label={S.results.changeIngredients} onClick={() => nav(UX2 ? '/fridge' : '/ingredients')} />
         <ActionPill icon={Users} label={S.results.changeServings} onClick={() => setSheet(true)} />
       </div>
       {rec.softError && rec.results.length > 0 && !busy && !anotherBusy && <p role="alert" className="mx-6 mb-3 rounded-card border border-tomato/40 bg-tomato/10 px-4 py-3 text-base font-medium text-ink">{rec.softError}</p>}

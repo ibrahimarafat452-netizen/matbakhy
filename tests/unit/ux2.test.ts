@@ -61,8 +61,9 @@ describe('typed ingredients are matched to the library first', () => {
       if (r.ok) { expect(r.known).toBe(true); expect(r.ing.id).not.toMatch(/^custom:/); removeCustom(r.ing.id); }
     });
   }
-  it('an unknown name stays custom', () => {
-    const r = addCustom('شىء مجهول تماما');
+  it('a food word the catalog has no tile for stays custom; gibberish is turned away (QA 3 item 2)', () => {
+    expect(addCustom('زززقق')).toMatchObject({ ok: false, reason: 'unknown' });
+    const r = addCustom('ذرة');
     expect(r.ok && r.known === false && r.ing.id.startsWith('custom:')).toBe(true);
     if (r.ok) removeCustom(r.ing.id);
   });

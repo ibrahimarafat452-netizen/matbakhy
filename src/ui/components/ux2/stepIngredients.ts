@@ -12,7 +12,7 @@ function mainWord(name: string): string {
   }
   return '';
 }
-export function stepIngredients(step: string, ingredients: LineIngredient[], factor: number, max = 4): string[] {
+export function stepIngredients(step: string, ingredients: LineIngredient[], factor: number, max = 6): string[] {
   const text = step.split(/\s+/).map(norm);
   const out: string[] = [];
   for (const ing of ingredients) {

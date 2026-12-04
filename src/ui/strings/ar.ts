@@ -80,7 +80,7 @@ export const S = {
   },
   fridge: {
     title: 'التلاجة', introBubble: 'أهلًا! اختار وجبتك الأول', mealTitle: 'النهارده نطبخ إيه؟',
-    openBubble: 'قلّب في التلاجة!', kitchenAsk: 'إيه اللي عندك في المطبخ؟', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', catCount: 'صنف',
+    openBubble: 'قلّب في التلاجة!', kitchenAsk: 'إيه اللي عندك في المطبخ؟', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', pickedCount: (n: number) => (n === 0 ? 'اختار مكوناتك' : n === 1 ? 'مكوّن واحد' : n === 2 ? 'مكوّنين' : n <= 10 ? `${n} مكونات` : `${n} مكوّن`), catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', catCount: 'صنف',
     picked: 'اختيار حلو!', next: 'كمّل ⬅', sheetTitle: 'آخر حاجة ونبدأ',
     servingsQ: 'هتطبخ لكام فرد؟', servingsUnit: 'أفراد', fewer: 'قلّل', more: 'زوّد',
     prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل',

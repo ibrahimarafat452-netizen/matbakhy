@@ -146,7 +146,7 @@ export default function Fridge() {
       ) : (
         <div className="topbar" aria-hidden={!open}>
           <span className="tag">{S.meals[meal]}</span>
-          <span className="tag" aria-live="polite"><b>{picked.length}</b> {S.fridge.countSuffix}</span>
+          <span className="tag" aria-live="polite">{S.fridge.pickedCount(picked.length)}</span>
         </div>
       )}
 
@@ -175,7 +175,7 @@ export default function Fridge() {
                   if (tile) setCat('all');
                 }
                 else if (r.reason === 'exists') setAddMsg(U.fridge.exists);
-                else setAddMsg(r.reason === 'long' ? U.fridge.limit : '');
+                else setAddMsg(r.reason === 'long' ? U.fridge.limit : r.reason === 'unknown' ? (r.suggestion ? U.fridge.didYouMean(r.suggestion) : U.fridge.unknown) : '');
               }}>
                 <input value={typed} onChange={(e) => { setTyped(e.target.value); setAddMsg(''); }} placeholder={U.fridge.addPlaceholder} maxLength={60} aria-label={U.fridge.addPlaceholder} enterKeyHint="done" tabIndex={open ? 0 : -1} />
                 <button type="submit" disabled={!typed.trim()} tabIndex={open ? 0 : -1}>{U.fridge.add}</button>

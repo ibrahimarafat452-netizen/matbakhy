@@ -14,3 +14,10 @@ describe('timeInfo rest split', () => {
     expect(timeInfo({ totalTimeMinutes: 0, steps: steps('قلّب') })).toBe('');
   });
 });
+
+it('Egyptian minute words: 5 دقايق, 10 دقايق, 15 دقيقة; hours keep the same rule (QA 3 item 3)', () => {
+  expect(timeInfo({ totalTimeMinutes: 5, steps: steps('قلّب') })).toBe('حوالي 5 دقايق');
+  expect(timeInfo({ totalTimeMinutes: 10, steps: steps('قلّب') })).toBe('حوالي 10 دقايق');
+  expect(timeInfo({ totalTimeMinutes: 15, steps: steps('قلّب') })).toBe('حوالي 15 دقيقة');
+  expect(timeInfo({ totalTimeMinutes: 65, steps: steps('قلّب') })).toBe('حوالي ساعة و5 دقايق');
+});

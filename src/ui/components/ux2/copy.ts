@@ -21,7 +21,7 @@ export const U = {
     unsupported: 'المتصفح ده مش بيدعم التنبيهات.',
   },
   fridge: { addTitle: 'مكونك مش موجود؟', addPlaceholder: 'اكتب اسم المكوّن', add: 'ضيف', added: 'اتضاف',
-    found: (n: string) => `لقيناه: ${n}`, limit: 'الاسم طويل شوية، اختصره', exists: 'المكوّن ده متضاف قبل كده' },
+    found: (n: string) => `لقيناه: ${n}`, limit: 'الاسم طويل شوية، اختصره', exists: 'المكوّن ده متضاف قبل كده', unknown: 'مش لاقيين المكوّن ده. اكتب اسمه تاني', didYouMean: (n: string) => `تقصد ${n}؟ اكتبها كده` },
   // the map's own name lives in one place (stories/copy): the shelf chip says exactly what the map screen says
   shelf: { title: 'رف سندس', surprise: 'فاجئني', days: 'أكلاتي', map: M.name },
   results: { more: 'كمان أكلات', swap: 'غيّرهم', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكوّن أو اتنين', ready: 'تقدر تطبخها دلوقتي',

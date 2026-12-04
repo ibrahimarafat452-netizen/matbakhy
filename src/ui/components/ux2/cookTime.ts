@@ -21,10 +21,11 @@ export function stepSeconds(text: string): number {
 export function timeLabel(min?: number): string {
   if (!min || min < 1) return '';
   const m = Math.round(min / 5) * 5 || 5;
-  if (m < 60) return `حوالي ${m} دقيقة`;
+  const mins = (n: number): string => (n >= 3 && n <= 10 ? `${n} دقايق` : `${n} دقيقة`); // 5 دقايق, 10 دقايق, 15 دقيقة
+  if (m < 60) return `حوالي ${mins(m)}`;
   const h = Math.floor(m / 60), r = m % 60;
   const hs = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : `${h} ساعات`;
-  return `حوالي ${hs}${r === 0 ? '' : r === 30 ? ' ونص' : r === 15 ? (h === 1 ? ' وربع' : ' وربع') : ` و${r} دقيقة`}`;
+  return `حوالي ${hs}${r === 0 ? '' : r === 30 ? ' ونص' : r === 15 ? (h === 1 ? ' وربع' : ' وربع') : ` و${mins(r)}`}`;
 }
 /** shrink a photo to a small jpeg data URL so it fits in local storage */
 export async function shrinkPhoto(file: File, max = 480): Promise<string> {
