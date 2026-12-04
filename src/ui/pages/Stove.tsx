@@ -69,6 +69,10 @@ export default function Stove() {
   const n = recipes.length;
   const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
   const atEnd = off + 3 >= n;
+  // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
+  const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []).slice(0, 2) : null);
+  const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
+  const sharedMiss = missList.length > 0 && missList.every((m) => m && m.join('|') === missList[0]!.join('|')) ? missList[0] : null;
   const swapNext = async () => {
     if (busyRef.current || exhausted) return;
     const next = off + 3;
@@ -167,6 +171,7 @@ export default function Stove() {
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
 
+      {UX2 && sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
       {UX2 && sel === null && shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
         <button key={`pot-${r.id}`} type="button" className="pothit" aria-label={r.name} style={{ left: potX(i) - 58, top: potY + 18 }}
           onClick={() => { setSel(ri); setDone(false); setStepIdx(0); }} />
@@ -179,7 +184,7 @@ export default function Stove() {
               <img src={stoveCardImage({ inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) })} alt="" draggable={false} />
               <div className="nm">{r.name}</div>
               {UX2 && st.aiNames.includes(r.name) && <span className="aitag">{U.results.aiTag}</span>}
-              {UX2 && missing(r) > 0 && <span className="miss">{`ناقصك ${(r.optionalAdditions ?? []).slice(0, 2).join(' و')}`}</span>}
+              {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{`ناقصك ${(r.optionalAdditions ?? []).slice(0, 2).join(' و')}`}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
             </button>
           </div>
