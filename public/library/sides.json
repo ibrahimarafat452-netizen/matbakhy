@@ -49,8 +49,7 @@
       "needs": [
         "pickles"
       ],
-      "servedAsIs": true,
-      "howTo": "eg-573"
+      "servedAsIs": true
     },
     {
       "id": "coleslaw",

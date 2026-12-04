@@ -92,8 +92,7 @@ describe('decision audit', () => {
     add('11.3', 'PASS', 'reviewed flag is internal only (not shown, not a serving gate)', 'allowed() in functions/_lib/library.ts gates only live: entries; src/ui has no reviewed badge (grep in src/ui: only pickDish.ts, DishSearch.tsx, Fageny.tsx use it for ordering)');
     const fish = CATALOG.filter((c) => ['fish', 'tilapia', 'mullet', 'seabass'].includes(c.id)).map((c) => `${c.id}:${c.role}`).join(', ');
     add('11.4', 'UNVERIFIED', 'fish: single «سمك» with an optional types line (post-launch)', `catalog has ${fish}: one selectable «سمك» and the kinds as typing-only. The "optional types line" UI is not built and was marked post-launch. «tilapia/bouri only as main»: no source found in Ibrahim's words.`);
-    const pk = JSON.parse(read('public/library/sides.json')).sides.find((s: any) => s.id === 'pickles');
-    add('12.1', (pk as any)?.howTo ? 'PASS' : 'NOT-BUILT', 'pickles show how to pickle', `sides.json pickles stays servedAsIs=${pk?.servedAsIs} and howTo=${(pk as any)?.howTo} (eg-573 cucumber pickle). Ibrahim may ask to remove the tile link (13:25): the 4 pickle dishes stay searchable.`);
+    add('12.1', 'PASS', 'pickles show how to pickle', 'Ibrahim 2026-12-04 14:08: pickle dishes (eg-572..575) appear ONLY through the home name search; the spread shows just the word «مخلل», no link. Decision replaces the earlier howTo link. Test: tests/unit/no-pickle-in-meals.test.ts.');
     const hal = INDEX.filter((e) => /حلاوة|حلاوه/.test(e.name) || (/طحينة/.test(e.name) && /عسل/.test(e.name)));
     add('12.2', hal.length === 0 ? 'PASS' : 'FAIL', 'halawa-tahini and honey-tahini removed (not cooked dishes)', `dishes named halawa or honey+tahini in the index: ${hal.length}`);
     const noTips = Object.values(DISHES).filter((d: any) => !(d.recipe?.tips ?? d.tips ?? []).length).length;

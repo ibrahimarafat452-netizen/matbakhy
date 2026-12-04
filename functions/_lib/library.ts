@@ -50,7 +50,9 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
 
 /** An entry is serveable only when its full dish exists: static entries ship content under public/library/dish/,
  *  live (KV-intake) entries always store their dish next to the index entry. Index-only seed rows never match. */
-const serveable = (e: LibraryIndexEntry): boolean => e.kind !== 'side' && (e.hasContent === true || e.id.startsWith('live:'));
+/** A jar of pickles is never a meal suggestion (Ibrahim 2026-12-04 14:05): the only meal tag it has is 'pickles', so it is found by name and in the spread, never in breakfast/lunch/dinner/snack results. */
+const pickleOnly = (e: LibraryIndexEntry): boolean => !!e.mealTypes?.length && e.mealTypes.every((m) => (m as string) === 'pickles');
+const serveable = (e: LibraryIndexEntry): boolean => e.kind !== 'side' && !pickleOnly(e) && (e.hasContent === true || e.id.startsWith('live:'));
 /** Serving depends on having a recipe, not on the badge. `reviewed` records one fact - an external source URL is
  *  on file - and that fact is display only. It used to gate serving too, which put a mark on 535 dishes and tied
  *  "we can show where this came from" to "we are willing to cook it" (owner decision via main, 2026-12-04). */

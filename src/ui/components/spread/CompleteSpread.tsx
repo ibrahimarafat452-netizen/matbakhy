@@ -86,15 +86,14 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
           return <li className="main">{target ? <button type="button" className="open" onClick={() => openDish(target)} aria-label={`${dish.name} - ${SP.open}`}>{body}</button> : body}</li>;
         })()}
         {items.map((i) => {
-          const howTo = i.side.howTo && openable(i.side.howTo) ? i.side.howTo : null;
-          const target = howTo ?? openable(i.side.id);
+          const target = openable(i.side.id);
           const asis = served(i.side.id, i.side.servedAsIs);
           // a side is a suggestion («معاها»), never «ناقص عندك»: the dish is complete without it (main 2026-12-03)
           const isSide = 'role' in i;
           const status = isSide
             ? (i.role === 'optional' ? SP.optional + '، ' : '') + (i.status === 'have' ? SP.have : SP.with)
             : (i.status === 'have' ? SP.have : SP.missing);
-          const body = <><span className="nm">{i.side.name}</span><span className="stg">{asis ? SP.asis + '، ' + status + (howTo ? '، ' + SP.howTo : '') : status}</span></>;
+          const body = <><span className="nm">{i.side.name}</span><span className="stg">{asis ? SP.asis + '، ' + status : status}</span></>;
           return (
             <li key={i.side.id} className={`${i.status}${asis ? ' asis' : ''}`}>
               {target ? <button type="button" className="open" onClick={() => openDish(target)} aria-label={`${i.side.name} - ${SP.open}`}>{body}</button> : body}
