@@ -45,7 +45,7 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "سخّن الفرن 200 درجة.",
+        "instruction": "سخّن الفرن 190 درجة.",
         "durationMinutes": 5
       },
       {

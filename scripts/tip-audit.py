@@ -29,6 +29,10 @@ for i,name,al in ents:
     for a in re.findall(r"'([^']+)'",al):
         if a.isascii(): continue
         for w in words(a): lex.setdefault(w,i)
+import os,sys
+REV=set()
+if os.path.exists('data/tip-audit-reviewed.json'):
+    REV={(r['id'],r['tip']) for r in json.load(open('data/tip-audit-reviewed.json',encoding='utf-8'))}
 cands=[]
 for f in glob.glob('public/library/dish/*.json'):
     d=json.load(open(f,encoding='utf-8')); r=d.get('recipe',{})
@@ -37,8 +41,10 @@ for f in glob.glob('public/library/dish/*.json'):
     own=set(words(' '.join(ings)+' '+' '.join(steps)+' '+d.get('name','')))
     for t in (r.get('tips') or []):
         missing=sorted({lex[w] for w in words(t) if w in lex and w not in own})
-        if missing: cands.append((len(missing), d['id'], d.get('name',''), t, ','.join(missing), len(steps)))
+        if missing and (d['id'],t) not in REV: cands.append((len(missing), d['id'], d.get('name',''), t, ','.join(missing), len(steps)))
 cands.sort(reverse=True)
 print('candidates:',len(cands))
 json.dump([{'id':c[1],'name':c[2],'tip':c[3],'missing':c[4]} for c in cands], open('/tmp/tipcands.json','w'), ensure_ascii=False, indent=1)
 for c in cands[:14]: print(f"{c[1]}|{c[2]}|miss={c[4]}|{c[3][:120]}")
+
+if cands: sys.exit(1)  # every flagged tip is either rewritten or listed in data/tip-audit-reviewed.json after a hand read
