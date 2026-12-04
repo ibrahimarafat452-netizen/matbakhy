@@ -3,6 +3,8 @@
 .gear-fab:active{transform:scale(.94)}
 .ux2 .ctxbar{left:68px}
 .ux2 .stove-stage .topbar{left:68px}
+/* interface review 2026-12-04: the settings gear is 44x44 at (10,10); the fridge tags used to start at x=45 and cover half of it */
+.ux2 .fridge-stage .topbar{left:68px}
 .ux2 .world .skip{top:66px}
 /* the visitor's own «reduce motion» switch: same effect as prefers-reduced-motion for every looping animation */
 html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-motion="reduce"] *::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}

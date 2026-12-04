@@ -5,7 +5,7 @@ import { useStore } from '../app/store';
 import { recordHistory } from '../../services/storage';
 import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
 import { stoveCardImage } from '../mock/images';
-import { Camera } from 'lucide-react';
+import { Camera, Check, Heart } from 'lucide-react';
 import { MascotCue } from '../components/mascot/MascotCue';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -119,12 +119,16 @@ export default function Cooking() {
       <div className="pointer-events-none absolute inset-y-0 start-0 w-12 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }} aria-hidden><TilePattern id="cook-tile" opacity={0.06} size={64} /></div>
       {!done && <MascotCue key={i} moment="cookStep" className="absolute end-3 bottom-[92px] z-20" />}
       <header className="relative z-10 px-4 pt-3">
+        {/* interface review 2026-12-04: the dish name was truncated to «فلفل ش…» between the counter and «المكونات».
+            Two rows now: the title owns its line at 17/700, then the step counter and the ingredients pill. */}
         <div className="flex items-center gap-2">
           <IconButton label={S.cook.exit} onClick={() => setExit(true)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
-          <h1 className="flex-1 truncate text-base font-normal text-cream/80">{recipe.name}{recipe.aiPrepared && <span className="ms-2 text-xs text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
-          {UX2 && <button type="button" aria-expanded={ingOpen} onClick={() => { setIngOpen((o) => !o); if (UX2) blip('step'); }} className="touch rounded-full border border-cream/40 px-3 text-sm text-cream/80">{S.detail.ingredients}</button>}
+          <h1 className="flex-1 text-[17px] font-bold leading-tight text-cream">{recipe.name}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
           {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
-          <span className="text-base text-cream/80" aria-live="polite">{done ? '' : S.cook.step(i + 1, total)}</span>
+        </div>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-sm text-cream/80" aria-live="polite">{done ? '' : S.cook.step(i + 1, total)}</span>
+          {UX2 && <button type="button" aria-expanded={ingOpen} onClick={() => { setIngOpen((o) => !o); if (UX2) blip('step'); }} className="touch ms-auto rounded-full border border-cream/40 px-3 text-sm text-cream/80">{S.detail.ingredients}</button>}
         </div>
         <div className="mt-3 flex gap-1.5 px-2" role="progressbar" aria-label={S.cook.progress} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
           {Array.from({ length: total }, (_, k) => <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream/20"><motion.span className="block h-full origin-right rounded-full bg-golden" initial={false} animate={{ scaleX: k <= i ? 1 : 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} /></span>)}
@@ -136,16 +140,22 @@ export default function Cooking() {
       <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-8" style={done ? undefined : { paddingBottom: (window.innerWidth <= 360 ? 60 : 110) * 1.25 + 20 }}>
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           {done ? (
-            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="flex flex-1 flex-col items-center justify-center text-center">
+            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="flex min-h-full flex-1 flex-col items-center justify-center py-6 text-center">
               <motion.div animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} className="mb-8 flex h-32 w-32 items-center justify-center rounded-full border-2 border-golden/70"><span className="flex h-20 w-20 items-center justify-center rounded-full bg-golden/90 text-olive"><svg viewBox="0 0 14 14" width="40" height="40" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span></motion.div>
               <MascotCue moment="cookDone" className="mb-2" />
               <h1 className="display text-[44px]">{S.cook.done}</h1>
               <p className="mt-3 text-xl text-cream/80">{S.cook.doneText}</p>
               <div className="mt-10 flex w-full flex-col gap-3">
-                <Button variant="golden" size="lg" onClick={() => { if (!inDaftar && recipe.id) { recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) }); play('save'); setDaftarSaved(true); } }} disabled={inDaftar}>{inDaftar ? S.cook.daftarSaved : S.cook.daftarSave}</Button>
-                <Button variant="outlineLight" size="lg" onClick={() => { if (!fav.isFav(recipe.id)) { play('save'); fav.toggle(recipe); } }} disabled={fav.isFav(recipe.id)} className="disabled:bg-cream disabled:text-olive disabled:opacity-100">{fav.isFav(recipe.id) ? S.results.saved : S.cook.save}</Button>
+                {inDaftar || daftarSaved
+                  ? <p className="flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden" role="status"><Check size={18} aria-hidden />{S.cook.daftarSaved}</p>
+                  : (
+                    <div className="flex gap-3">
+                      <Button variant="outlineLight" size="lg" className="flex-1" onClick={() => { if (!inDaftar && recipe.id) { recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) }); play('save'); setDaftarSaved(true); } }}>{S.cook.daftarSave}</Button>
+                      <Button variant="outlineLight" size="lg" className="px-5" onClick={() => { if (!fav.isFav(recipe.id)) { play('save'); fav.toggle(recipe); } }} disabled={fav.isFav(recipe.id)} aria-label={S.cook.save}><Heart size={20} aria-hidden /></Button>
+                    </div>
+                  )}
                 {UX2 && (
-                  <label className="touch inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-golden/70 px-5 text-lg font-bold text-golden">
+                  <label className="touch inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-golden px-5 text-lg font-bold text-olive">
                     <Camera size={22} aria-hidden />{photoState === 'saved' ? 'الصورة اتحفظت في أكلاتي' : 'صوّر أكلتك وخلّيها في أكلاتي'}
                     <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (!f || !recipe.id) return; shrinkPhoto(f).then((d) => { pendingPhoto.current = d; const r = setPhoto(recipe.id!, d); setPhotoState(r === 'ok' ? 'saved' : r === 'full' ? 'full' : 'fail'); if (r === 'ok') play('save'); }).catch(() => setPhotoState(/^image\//.test(f.type) || /\.(heic|heif|avif|webp|png|jpe?g)$/i.test(f.name) ? 'art' : 'fail')); e.target.value = ''; }} />
                   </label>
@@ -204,7 +214,7 @@ export default function Cooking() {
       {!done && (
         <footer className="relative z-10 flex gap-3 px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-3">
           <Button variant="outlineLight" size="lg" className="flex-1" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
-          <Button variant="golden" size="lg" className="flex-[1.4]" onClick={() => go(1)}>{S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
+          <Button variant="golden" size="lg" className="flex-[1.4]" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
         </footer>
       )}
       <ConfirmDialog open={exit} title={S.cook.exitTitle} text={S.cook.exitText} confirmLabel={S.cook.leave} cancelLabel={S.cook.stay} danger onConfirm={() => (UX2 ? nav(-1) : nav(`/recipe/${recipe.id}`, { replace: true }))} onClose={() => setExit(false)} />
