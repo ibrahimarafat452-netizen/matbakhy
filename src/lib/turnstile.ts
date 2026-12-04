@@ -12,7 +12,10 @@ const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render
 const ATTEMPT_TIMEOUT_MS = 20_000; // one widget attempt (non-interactive)
 const INTERACTIVE_TIMEOUT_MS = 90_000; // once Cloudflare asks the person to tap, give them time
 const PROMPT_AR = 'سندس محتاجة تتأكد إنك مش روبوت. دوس على المربع هنا';
-const WAIT_BUDGET_MS = 20_000; // longest a tap waits for a token before sending without one (server answers 403, no charge)
+const WAIT_BUDGET_MS = 5_000; // longest a tap waits for a token before sending without one: a library answer needs no
+// token, so making everyone stare at the loader for 20s was wrong (manual walk 2026-12-04: 25s to a library result).
+// Without a token the server serves the library and answers 403 for an AI-only request, and that 403 is the retry
+// path the UI already shows, so nothing is lost.
 const SCRIPT_WAIT_MS = 3_000; // script not loaded after this: send without a token (the server decides; library serving does not need one)
 const MAX_ATTEMPTS = 3; // fresh widgets per mint
 const TOKEN_TTL_MS = 240_000; // prefetched token is dropped after 4 min (Turnstile expires at 5)
