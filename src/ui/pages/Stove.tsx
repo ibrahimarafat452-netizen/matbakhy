@@ -50,12 +50,29 @@ export default function Stove() {
   const setSel = (v: number | null) => (UX2 ? nav('/stove', { state: { from: 'world', sel: v ?? undefined } }) : setSelL(v));
   const setCooking = (v: boolean) => (UX2 ? (v ? nav('/stove', { state: { from: 'world', sel: sel ?? undefined, cooking: true } }) : undefined) : setCookingL(v));
   const [ingOpen, setIngOpen] = useState(false);
-  // Escape closes the dish sheet (reviewer 2026-12-05: the sheet had no way out but «يلا نطبخها»)
+  // The dish sheet keeps the keyboard inside itself (reviewer 2026-12-05: Escape closed it, but Tab walked into the page
+  // behind it and closing it dropped focus on the body). Same behaviour as the shared dialog.
+  const sheetRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (sel === null) return;
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setSel(null); };
+    const back = document.activeElement as HTMLElement | null;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); setSel(null); return; }
+      if (e.key !== 'Tab' || !sheetRef.current) return;
+      const nodes = Array.from(sheetRef.current.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((n) => !n.hasAttribute('disabled') && n.tabIndex !== -1);
+      if (!nodes.length) { e.preventDefault(); return; }
+      const first = nodes[0]!;
+      const last = nodes[nodes.length - 1]!;
+      const active = document.activeElement as HTMLElement | null;
+      if (!active || !sheetRef.current.contains(active)) { e.preventDefault(); first.focus({ preventScroll: true }); return; }
+      if (e.shiftKey && active === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
+      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
+    };
     window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
+    return () => {
+      window.removeEventListener('keydown', k);
+      if (back && document.contains(back)) back.focus({ preventScroll: true });
+    };
   }, [sel]);
   const [stepIdx, setStepIdx] = useState(0);
   const [done, setDone] = useState(false);
@@ -219,7 +236,7 @@ export default function Stove() {
 
       {recipe && sel !== null && <button type="button" className="sheetback" aria-label={S.common.closeBackdrop} onClick={() => setSel(null)} />}
       {recipe && (
-        <div className="sheet" role="dialog" aria-modal="true" aria-label={recipe.name}>
+        <div className="sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={recipe.name}>
           <div className="sheettop">
             <h2>{recipe.name}</h2>
             <button type="button" className="sheetx" aria-label={S.common.close} onClick={() => setSel(null)}>×</button>
@@ -293,7 +310,7 @@ export default function Stove() {
               button never promises a library page it cannot deliver and never spends a generation the cook did not expect */}
           {swapBusy
             ? <span className="swapcount" role="status" aria-live="polite">{st.libraryDry ? U.results.thinking : U.results.looking}</span>
-            : sw.line ? <span className="swapcount">{sw.line === 'libraryEmpty' ? U.results.libraryEmpty : U.results.allowanceGone}</span> : null}
+            : null}
           {sw.offer === 'disabled'
             ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>
             : (
@@ -306,6 +323,9 @@ export default function Stove() {
             )}
         </div>
       )}
+      {/* QA 4: the quota message was a card-shaped pill sitting among the dish cards, reading like a broken card. It is
+          one quiet line now, clear of the mascot's bubble. */}
+      {sel === null && !swapBusy && sw.line && <div className="quotaline" role="note">{sw.line === 'libraryEmpty' ? U.results.libraryEmpty : U.results.allowanceGone}</div>}
       {sel === null && sw.offer !== 'sundus' && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
       {sel === null && <img className={`shamsoon${sw.offer === 'sundus' ? ' gone' : ''}`} src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
     </div>

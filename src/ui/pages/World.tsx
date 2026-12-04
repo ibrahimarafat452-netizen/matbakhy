@@ -97,7 +97,14 @@ export default function World() {
     window.setTimeout(() => { setCheer(false); fly('fridge', '/fridge'); }, 650);
   };
   const toFridge = () => (chosen ? fly('fridge', '/fridge') : needMeal());
-  const toStove = () => (!chosen ? needMeal() : st.results.length ? fly('stove', '/stove') : fly('fridge', '/fridge'));
+  // QA 4: a tap on the stove with nothing to cook looked like a dead tap, because the nudge said the same thing the
+  // bubble already said. It now says what the stove is waiting for, and with no dishes it goes to the fridge and says so.
+  const toStove = () => {
+    if (busy) return;
+    if (!chosen) { setMsg(W.point.stoveFirstMeal); setPulseOv(true); if ('vibrate' in navigator) navigator.vibrate(8); return; }
+    if (!st.results.length) { st.pushToast(W.point.stoveNoDishes); fly('fridge', '/fridge'); return; }
+    fly('stove', '/stove');
+  };
 
   const hot = (k: keyof typeof HOT, label: string, onClick: () => void, extra = '') => {
     const frac = (UX2 && k === 'tagine' ? HOT_TAGINE_UX2 : HOT[k]) as Frac;
