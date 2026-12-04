@@ -124,3 +124,17 @@ body:has(.world .skip) .install-wrap{display:none}
 .dv-miss{flex:1 0 100%;text-align:center;font-size:14px;color:#FFD0B0}
 .dv-again,.dv-close{flex:1;min-height:48px;border-radius:24px;border:2px solid #6B3D1C;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
 .dv-again{background:linear-gradient(#F0B96C,#B66F32);color:#3A1E0A}.dv-close{background:linear-gradient(#E0A064,#9B5A2C);color:#FFF6E0}.dv-again:disabled{opacity:.6}
+
+/* UX2 fridge: fixed bottom action bar (72 tall, 16px insets, safe-area): servings stepper | prefs chip | primary */
+.ux2 .fridge-stage .fbar{position:fixed;z-index:9;left:0;right:0;bottom:0;height:calc(72px + env(safe-area-inset-bottom,0px));
+  padding:8px 16px env(safe-area-inset-bottom,0px);box-sizing:border-box;display:flex;align-items:center;gap:8px;
+  background:#FFF8EC;border-top:2px solid #E3B96B;box-shadow:0 -8px 24px rgba(90,45,8,.22);
+  opacity:0;transform:translateY(100%);pointer-events:none;transition:.35s cubic-bezier(.16,1,.3,1)}
+.ux2 .fridge-stage.zoom.has:not(.sheetup) .fbar{opacity:1;transform:none;pointer-events:auto}
+.ux2 .fridge-stage .fbar-step{display:flex;align-items:center;flex:none}
+.ux2 .fridge-stage .fbar-step button{width:44px;height:44px;border-radius:50%;border:2px solid #B4781F;background:#fffdf7;font-size:24px;font-weight:800;color:#9A5224;cursor:pointer;padding:0}
+.ux2 .fridge-stage .fbar-val{min-width:22px;text-align:center;font-size:22px;font-weight:800;color:#7a3d12}
+.ux2 .fridge-stage .fbar-prefs{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #E3B96B;background:#fffdf7;color:#7a3d12;display:grid;place-items:center;cursor:pointer;padding:0}
+.ux2 .fridge-stage .fbar-prefs.on{background:#E8A33D;border-color:#B4781F}
+.ux2 .fridge-stage .fbar-go{flex:1 1 0;max-width:180px;min-width:120px;height:56px;margin-inline-start:auto;border:0;border-radius:16px;background:#9A5224;color:#FFF8EC;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;padding:0 4px;cursor:pointer;box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
+.ux2 .fridge-stage.zoom.has .shamsoon,.ux2 .fridge-stage.zoom.has .bubble{opacity:0;pointer-events:none}

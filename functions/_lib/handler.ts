@@ -176,6 +176,13 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // his phone test). Invent never matches or falls back to the library server-side — the client falls back instead.
   if (ctx.selected.length === 0 && !invent) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
   if (weakOnly && !invent) return fail('NO_VALID_RECIPES', 422, { hint: t.api.weakOnlyHint });
+  // A pantry item on its own (garlic, salt, oil) is not a request for a dish: answered right beside weakOnly, before any
+  // library read, burst gate, challenge or reservation, so it costs zero KV writes (auditor R8). It used to sit after them, so ثوم alone
+  // got a Turnstile challenge instead of the pantry hint (audit 2026-12-04: 403 CHALLENGE_REQUIRED).
+  if (pantryOnly && !invent) {
+    log('generate', { requestId, outcome: 'pantry-only', ms: now() - started });
+    return fail('NO_VALID_RECIPES', 422, { hint: t.api.pantryOnlyHint });
+  }
 
   // Fail closed: production must never sign devices or hash IPs with the dev fallback secret, because then every
   // device shares one key and the per-device quota becomes forgeable. Refuse to serve generate instead.
@@ -267,20 +274,13 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       return json(body, 200, headers);
     }
   }
-  // A pantry item on its own (garlic, salt, oil) is not a request for a dish: answer honestly BEFORE the challenge and
-  // the reservation. It used to sit after them, so ثوم alone got a Turnstile challenge instead of the pantry hint
-  // (audit 2026-12-04: a POST with ثوم -> 403 CHALLENGE_REQUIRED).
-  if (pantryOnly && !invent) {
-    log('generate', { requestId, outcome: 'pantry-only', ms: now() - started });
-    return fail('NO_VALID_RECIPES', 422, { hint: t.api.pantryOnlyHint });
-  }
   if (!(pureLibrary ? libraryBurstGate(device.id, env, now()) : burstGate(device.id, env, now()))) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
   // Turnstile guards only what costs something: the AI path (main 2026-12-03 9:49). A library answer is a public static asset anyway,
   // and a phone whose challenge widget times out must still get dishes. Called right before reserve(), after the library decision.
   const challenge = async (): Promise<Response | null> => {
-  // Fail closed: in production a missing secret must never silently turn the challenge off.
-  // (Tests/dev run with APP_ENV != production and no secret; the site key is only configured where the challenge is expected.)
-    if (env.APP_ENV === 'production' && env.TURNSTILE_SITEKEY && !env.TURNSTILE_SECRET) {
+  // Fail closed (auditor R6): in production the AI path needs TURNSTILE_SECRET whatever the site key says; a missing
+  // secret must never silently turn the challenge off. Tests/dev run with APP_ENV != production and no secret.
+    if (env.APP_ENV === 'production' && !env.TURNSTILE_SECRET) {
     await bumpChallengeFailure(env, now(), 'misconfig');
     return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
   }
@@ -388,7 +388,10 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // Library intake (owner rule: generations are stored back so the library grows). Never breaks the response.
   // Invent-mode dishes carry the shamshon badge («من خيال شمشون») into storage and every future serve (owner 2026-12-02).
   if (invent) for (const rec of result.recipes) { if (dishMode) rec.aiPrepared = true; else rec.inventedBy = 'shamshon'; }
-  if (!dishMode && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI !== '1') {
+  // LIBRARY_INTAKE (R5) is the intake's own switch. Unset keeps the old behaviour (on only when LIBRARY_MULTI is off), so production
+  // with LIBRARY_MULTI=1 writes nothing; "1" forces it on, "0" forces it off. Each stored dish costs 1 KV write plus 1 for the index.
+  const intakeOn = env.LIBRARY_INTAKE !== undefined ? env.LIBRARY_INTAKE === '1' : env.LIBRARY_MULTI !== '1';
+  if (!dishMode && env.LIBRARY_ENABLED === '1' && intakeOn) {
     try { await intakeLibrary(env.QUOTA_KV, libraryIndex, result.recipes, now()); } catch { /* intake is best-effort */ }
   }
 

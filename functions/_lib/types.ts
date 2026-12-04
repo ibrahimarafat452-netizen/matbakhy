@@ -70,6 +70,8 @@ export interface Env {
   LIBRARY_COUNTS_QUOTA?: string;
   /** "1" = a library match returns ALL strong matches plus near misses (missing 1-2 items). Default off. */
   LIBRARY_MULTI?: string;
+  /** "1" stores each AI dish in KV (1 write per dish + 1 index write); "0" never; unset = on only when LIBRARY_MULTI is not "1". */
+  LIBRARY_INTAKE?: string;
   /** "1" = serve dishes the reviewer has not passed yet. Default off (owner decision pending). */
   LIBRARY_SERVE_UNREVIEWED?: string;
   /** "1" = «فاجئني» invent mode accepted (owner 2026-12-02). Default off everywhere until the owner approves after his phone test. */

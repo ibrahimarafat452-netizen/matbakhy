@@ -1,6 +1,7 @@
 // Handler-level library coverage (owner 2026-12-02 design, all behind env flags): strong match short-circuit,
 // quota accounting flag, closest-options fallback on quota refusal and on chain failure, inert-by-default.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi, afterEach } from 'vitest';
+afterEach(() => { vi.unstubAllGlobals(); });
 import { handleGenerate } from '../../functions/_lib/handler';
 import { ProviderError } from '../../functions/_lib/errors';
 import { mockValidRecipes } from '../../functions/_lib/mock';
@@ -167,7 +168,7 @@ describe('production secrets', () => {
     // main 2026-12-03: a mock provider in production would serve a fabricated dish. With no key configured the chain is
     // empty, the request falls to the library, and only when the library has nothing does the user get a typed error.
     const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'أرز' }], count: 1 })), makeEnv({ APP_ENV: 'production' }));
-    expect([200, 422, 503]).toContain(res.status);
+    expect([200, 403, 422, 503]).toContain(res.status); // 403: production without TURNSTILE_SECRET refuses the AI path (R6)
     const body = (await res.clone().json()) as { metadata?: { model?: string } };
     if (res.status === 200) expect(body.metadata?.model).toMatch(/^library/);
     expect(JSON.stringify(body)).not.toMatch(/mock/i);
@@ -217,10 +218,11 @@ describe('library burst (lib burst): library serves do not hit the strict AI bur
 });
 
 describe('production without a QUOTA_KV binding', () => {
-  const prodNoKv = (over: Record<string, string> = {}) => ({ APP_ENV: 'production', DEVICE_SECRET: 'test-secret', IP_SALT: 'test-salt', ALLOWED_ORIGIN: 'https://loqma.pages.dev', LIBRARY_ENABLED: '1', ...over }) as unknown as Env;
+  const prodNoKv = (over: Record<string, string> = {}) => ({ APP_ENV: 'production', DEVICE_SECRET: 'test-secret', IP_SALT: 'test-salt', ALLOWED_ORIGIN: 'https://loqma.pages.dev', LIBRARY_ENABLED: '1', TURNSTILE_SECRET: 'ts', ...over }) as unknown as Env;
   it('refuses the AI path with 503 AI_UNAVAILABLE and never calls a provider', async () => {
     const p = okProvider();
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'بطاطس' }] })), prodNoKv(), { providers: [p], libraryIndex: [], libraryDishes: {} });
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ success: true }), { status: 200 })); // R6: production always needs TURNSTILE_SECRET; siteverify is stubbed
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'بطاطس' }] }), { 'x-turnstile-token': 'good' }), prodNoKv(), { providers: [p], libraryIndex: [], libraryDishes: {} });
     expect(res.status).toBe(503);
     expect(((await res.json()) as ApiError).error.code).toBe('AI_UNAVAILABLE');
     expect(p.calls).toBe(0);

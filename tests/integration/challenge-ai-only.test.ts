@@ -1,6 +1,7 @@
 // Turnstile guards only the AI path (main 2026-12-03 9:49): a phone whose challenge widget timed out sends no token
 // (and an x-turnstile-diag: timeout header). Library answers still reach it; anything that would spend a provider call does not.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi, afterEach } from 'vitest';
+afterEach(() => { vi.unstubAllGlobals(); });
 import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { mockValidRecipes } from '../../functions/_lib/mock';
@@ -49,7 +50,8 @@ describe('challenge only guards the AI path', () => {
     const base = memKv();
     const kv = { get: base.get.bind(base), put: async () => { throw new Error('limit'); }, delete: async () => { throw new Error('limit'); } };
     const { p } = spy();
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ QUOTA_KV: kv as never, TURNSTILE_SECRET: undefined, TURNSTILE_SITEKEY: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ success: true }), { status: 200 })); // R6: production always needs TURNSTILE_SECRET; siteverify is stubbed
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ QUOTA_KV: kv as never }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(503);
     const b = (await res.json()) as ApiError;
     expect(b.error.hint).toContain('٢ الفجر');
@@ -81,6 +83,24 @@ describe('challenge only guards the AI path', () => {
     const b = (await res.json()) as GenerateResponse;
     expect(b.metadata.model).toBe('library');
     expect(b.recipes[0]!.name).toContain('كشري');
+    expect(c.n).toBe(0);
+  });
+});
+
+describe('R6/R8 production guards', () => {
+  it('production with no TURNSTILE_SECRET and no site key still refuses the AI path (403), provider never called', async () => {
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ TURNSTILE_SECRET: undefined, TURNSTILE_SITEKEY: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(403);
+    expect(c.n).toBe(0);
+  });
+  it('a pantry-only request answers 422 with zero KV writes and no challenge', async () => {
+    const base = memKv(); let puts = 0;
+    const kv = { get: base.get.bind(base), put: async (...a: Parameters<typeof base.put>) => { puts++; return base.put(...a); }, delete: base.delete.bind(base) };
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'ثوم' }], mealType: 'dinner', count: 3 })), prod({ QUOTA_KV: kv as never }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(422);
+    expect(puts).toBe(0);
     expect(c.n).toBe(0);
   });
 });

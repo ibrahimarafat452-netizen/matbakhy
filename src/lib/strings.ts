@@ -166,7 +166,7 @@ export const t = {
     matchAdd: 'تحتاج إضافة بسيطة',
     addNote: (items: string) => `إضافة اختيارية: ${items}.`,
     minutes: (n: number) => `${n} دقيقة`,
-    people: (n: number) => `${n} أفراد`,
+    people: (n: number) => (n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : `${n} ${n <= 10 ? 'أفراد' : 'فرد'}`),
     share: 'شارك الاقتراحات',
     shareCopied: 'اتنسخت قايمة الاقتراحات',
     changeServings: 'عدد الأفراد',

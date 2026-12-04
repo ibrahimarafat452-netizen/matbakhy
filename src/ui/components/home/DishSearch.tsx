@@ -69,8 +69,9 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
           className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
         {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>
+      {hits.length > 0 && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (
-        <ul className="mt-3 flex flex-col gap-2" aria-label={C.label}>
+        <ul className={`${hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
           {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
         </ul>
       )}

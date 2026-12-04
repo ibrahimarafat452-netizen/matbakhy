@@ -32,7 +32,7 @@ export const S = {
   results: {
     title: 'اقتراحات النهارده', closestTitle: 'أقرب اختيارات ليك', another: 'اقترح غيرهم', changeIngredients: 'غيّر المكونات', changeServings: 'غيّر عدد الأشخاص',
     swap: 'بدّلها', matchFull: 'بالمكونات اللي عندك', matchPartial: 'تحتاج إضافة بسيطة', fullWhy: 'كل المكونات الأساسية موجودة عندك.',
-    partialWhy: (x: string) => `محتاج بس: ${x}.`, servings: (n: number) => `${n} ${n <= 10 ? 'أفراد' : 'فرد'}`, mins: (n: number) => `${n} دقيقة`,
+    partialWhy: (x: string) => `محتاج بس: ${x}.`, servings: (n: number) => (n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : `${n} ${n <= 10 ? 'أفراد' : 'فرد'}`), mins: (n: number) => `${n} دقيقة`,
     difficulty: { easy: 'سهلة', medium: 'متوسطة', hard: 'محتاجة تركيز' }, save: 'ضيفها للمفضلة', saved: 'اتحفظت في المفضلة',
     servingsSheet: 'هنطبخ لكام واحد؟',
   },

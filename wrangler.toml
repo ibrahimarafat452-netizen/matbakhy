@@ -28,7 +28,7 @@ OVERALL_TIMEOUT_MS = "15000" # whole failover chain budget (target: about 15s to
 # --- Capacity plan (owner decision 2026-12-02: lean ON, Turnstile enforced, hard cap at the provider bound) ---
 QUOTA_LEAN = "1"           # 3 KV writes/first generation, 2 after (free KV: 1,000 writes/day); burst in isolate memory; IP counts new devices
 GLOBAL_EXTRAS_CAP = "109"  # newcomer reserve: past this, only a device's first generation of the day passes. MUST stay below GLOBAL_DAILY_CAP to engage (scripts/cap.mjs: floor(137 x 0.8) = 109)
-GLOBAL_DAILY_CAP = "137"   # hard stop. Provider bound from scripts/cap.mjs (lean KV writes ~2.2/generation move the binding limit to providers: floor(0.8 x 559 / 2.5 / 1.3) = 137)
+GLOBAL_DAILY_CAP = "137"   # hard stop (cap maths assume 2.5 KV writes per generation, LIBRARY_INTAKE off, see docs/KV-BUDGET.md). Provider bound from scripts/cap.mjs (lean KV writes ~2.2/generation move the binding limit to providers: floor(0.8 x 559 / 2.5 / 1.3) = 137)
 # OPENROUTER_MODEL = "baidu/ernie-5.5-flash-preview:free"  # needs the OPENROUTER_API_KEY secret on the Pages project
 # ZAI_MODEL = "glm-4.7-flash"  # needs the ZAI_API_KEY secret; free tier heavily throttled (mostly 429s, measured 2026-12-02)
 # GLOBAL_DAILY_CAP = "2000"  # uncomment to cap total generations/day across all users

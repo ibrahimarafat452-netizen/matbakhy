@@ -209,7 +209,21 @@ export default function Fridge() {
         </div>
       </div>
 
-      <button type="button" className="next" onClick={() => setSheet(true)}>{S.fridge.next}</button>
+      {UX2 ? (
+        <div className="fbar" aria-hidden={!open || !picked.length || sheet}>
+          <div className="fbar-step">
+            <button type="button" aria-label={S.fridge.fewer} onClick={() => setServings((v) => Math.max(1, v - 1))}>−</button>
+            <span className="fbar-val" aria-live="polite">{servings}</span>
+            <button type="button" aria-label={S.fridge.more} onClick={() => setServings((v) => Math.min(12, v + 1))}>+</button>
+          </div>
+          <button type="button" className={`fbar-prefs${prefSet.length ? ' on' : ''}`} aria-label={S.fridge.prefQ} onClick={() => setSheet(true)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          </button>
+          <button type="button" className="fbar-go" onClick={go}>{S.fridge.go}</button>
+        </div>
+      ) : (
+        <button type="button" className="next" onClick={() => setSheet(true)}>{S.fridge.next}</button>
+      )}
 
       {!fromWorld && <div className="intro">
         <div className="mealtitle">{S.fridge.mealTitle}</div>
@@ -228,7 +242,7 @@ export default function Fridge() {
         <div className="q">{S.fridge.servingsQ}</div>
         <div className="stepper">
           <button type="button" aria-label={S.fridge.fewer} onClick={() => setServings((v) => Math.max(1, v - 1))}>−</button>
-          <div className="val"><span>{servings}</span><small>{S.fridge.servingsUnit}</small></div>
+          <div className="val"><span>{servings}</span><small>{servings === 1 ? 'فرد' : servings === 2 ? 'فردين' : servings <= 10 ? 'أفراد' : 'فرد'}</small></div>
           <button type="button" aria-label={S.fridge.more} onClick={() => setServings((v) => Math.min(12, v + 1))}>+</button>
         </div>
         <div className="q">{S.fridge.prefQ}</div>

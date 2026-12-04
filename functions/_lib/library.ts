@@ -343,6 +343,28 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
   return diversify(proteins.length ? [...ranked].sort((a, b) => proteinHits(b.e) - proteinHits(a.e)) : ranked, limit);
 }
 
+/** R3: one served set never holds two dishes of the same family built from almost the same ingredients (مجدرة / مجدرة مصرية,
+ *  كوسة مقلية بالزبادي twice). Same dishType and >= 70% of the combined core ids shared (Jaccard) = a repeat; the first (best ranked) stays. */
+export const OVERLAP_DUP = 0.7;
+export function sameDish(a: LibraryIndexEntry, b: LibraryIndexEntry): boolean {
+  if (!a.dishType || a.dishType !== b.dishType) return false;
+  const x = new Set(a.coreIds); const y = new Set(b.coreIds);
+  const union = new Set([...x, ...y]).size;
+  if (!union) return false;
+  let both = 0;
+  for (const id of x) if (y.has(id)) both++;
+  return both / union >= OVERLAP_DUP;
+}
+export function dedupeSimilar<T>(items: T[], entry: (t: T) => LibraryIndexEntry, kept: LibraryIndexEntry[] = []): T[] {
+  const out: T[] = [];
+  for (const it of items) {
+    const e = entry(it);
+    if (kept.some((k) => k.id === e.id || sameDish(k, e))) continue;
+    kept.push(e); out.push(it);
+  }
+  return out;
+}
+
 /** LIBRARY_MULTI=1 (default off): every strong match (diversified, best first) followed by the near misses (1-2 core items missing,
  *  fewest missing first). Same pool, ranking and meal fit as matchLibrary/closestLibrary. */
 export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, strongLimit = 8, nearLimit = 6, prefs?: PrefFlags): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; dropped: string[] } {
@@ -370,7 +392,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     const fit = new Set(w.items.map((x) => x.c));
     strong = strong.filter((c) => fit.has(c)); near = near.filter((c) => fit.has(c)); dropped = w.dropped;
   }
-  return { strong: diversify(strong, strongLimit), near: near.slice(0, nearLimit).map((c) => c.e), dropped };
+  const seen: LibraryIndexEntry[] = [];
+  const strongOut = diversify(dedupeSimilar(strong, (c) => c.e, seen), strongLimit);
+  seen.length = 0; strongOut.forEach((e) => seen.push(e));
+  return { strong: strongOut, near: dedupeSimilar(near, (c) => c.e, seen).slice(0, nearLimit).map((c) => c.e), dropped };
 }
 
 /** Load and validate a stored dish; returns a serveable Recipe or null (bad/missing data -> caller falls through to the AI chain).

@@ -65,7 +65,7 @@ function scoreOne(q: string, qw: string[], label: string): number {
   if (nj.includes(qj) || n.includes(q)) return 70;
   // typo tolerant: each query word is within edits of a name word (or its prefix)
   const qraw = norm(q).split(' ');
-  const ok = qw.every((w, qi) => nw.some((x) => x === w || within(w, x, tol(w, qw.join('').length >= 6)) || (w.length >= 4 && within(w, x.slice(0, w.length), 1))) || raw.some((x) => qraw[qi] !== undefined && qraw[qi]!.length >= 4 && within(qraw[qi]!, x, 1)));
+  const ok = qw.every((w, qi) => nw.some((x) => x === w || within(w, x, tol(w, qw.join('').length >= 6)) || (w.length >= 5 && within(w, x.slice(0, w.length), 1))) || raw.some((x) => qraw[qi] !== undefined && qraw[qi]!.length >= 4 && within(qraw[qi]!, x, 1)));
   return ok ? 60 : 0;
 }
 
@@ -114,6 +114,7 @@ export function closestDishes(index: DishEntry[], query: string, limit = 4): Dis
       else if (nw.some((x) => x.includes(w) && w.length >= 3)) s += 1;
     }
     return { id: e.id, name: e.name, score: s };
-  }).filter((x) => x.score > 0);
+  // floor: a miss like «سوشي» shares no head word and no real edit distance with anything, so it must fall through to the not-found state
+  }).filter((x) => x.score >= 1.5);
   return scored.sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, limit);
 }
