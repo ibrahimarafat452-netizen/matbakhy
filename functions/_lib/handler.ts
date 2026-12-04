@@ -250,11 +250,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // Closest-options fallback (owner 2026-12-02): when no strong match exists and the AI chain cannot serve
   // (quota used or chain failure), the library offers its closest dishes instead of a bare error.
   const serveClosest = async (): Promise<Recipe[] | null> => {
-    if (env.LIBRARY_ENABLED !== '1') return null;
+    if (env.LIBRARY_ENABLED !== '1' || libraryIndex.length === 0) return null;
     try {
-      // dish mode never reads the library, so the index is still empty at this point: the fallback reads it itself
-      const index = libraryIndex.length ? libraryIndex : await loadLibraryIndex(env, deps.libraryIndex);
-      if (index.length === 0) return null;
       let entries = closestLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3, env.LIBRARY_MULTI === '1');
       // a thin pick (one or two items) still gets a full list: top up with the dishes whose core is one of the picks,
       // because the closest fallback drops anything missing more than two core items
@@ -271,8 +268,11 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
    *  mint a token gets real reviewed dishes instead of «التحقق مكمّلش». A library dish served for a typed name is served
    *  AS ITSELF (model 'library-dish', no invented or AI tag), never dressed up as something سندس made. */
   const challengeFallback = async (): Promise<Response | null> => {
-    if (env.LIBRARY_ENABLED !== '1' || libraryIndex.length === 0) return null;
+    if (env.LIBRARY_ENABLED !== '1') return null;
     try {
+      // dish mode never reads the library, so its index is still empty here: the fallback reads it itself
+      const index = libraryIndex.length ? libraryIndex : await loadLibraryIndex(env, deps.libraryIndex);
+      if (index.length === 0) return null;
       let dishes: Recipe[] | null = null;
       let model = 'library-closest';
       if (dishMode) {
