@@ -1,0 +1,221 @@
+{
+  "id": "eg-543",
+  "name": "خرشوف بالصلصة",
+  "recipe": {
+    "name": "خرشوف بالصلصة",
+    "description": "خرشوف مسبّك مع صلصة طماطم وثوم وزنجبيل، ومعاه لحمة مفرومة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 7,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "خرشوف (كيس) منقوع في مية وخل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم مسبّكة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل فريش",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "خل شوية"
+      },
+      {
+        "name": "زيتون أسود مخلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زبدة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت أو سمن"
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "زعفران بودر",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "جزرة (لسلق اللحمة)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "حبهان بودر",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كاري",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بابريكا",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "قرفة بودر",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "لو هتستخدم اللحمة، شوّحها على الناشف وبعدين ضيفها في حلة فيها مية سخنة وطماطم وجزر وحبهان ولورا لحد ما تستوي، واضبط الملح والفلفل."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة سخّن الزبدة والزيت وضيف الثوم والزنجبيل والكركم والكاري والبابريكا والقرفة والزعفران ورشة ملح وفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الخرشوف المنقوع وشوّحه مع البهارات."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف اللحمة وقلّب وضيف كوب مية سخنة أو مرق وغطّي لحد ما الخرشوف يستوي. اغرز شوكة فيه عشان تتأكد."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف عصير الليمون والزيتون، وقلّب."
+      },
+      {
+        "order": 6,
+        "instruction": "حط الخليط في طاجن، وصب عليه الصلصة، وادخله الفرن على 190 درجة لحد ما تتسبّك."
+      }
+    ],
+    "tips": [
+      "الخرشوف لازم ينقع في مية وخل أو ليمون عشان ميسوّدش.",
+      "الوصفة في الأصل بلحمة مفرومة، والخرشوف فيها يطلع من غيرها كمان (علّمتها اختياري)."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-543"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.elbalad.news/4340768"
+  ],
+  "coreIds": [
+    "artichoke",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

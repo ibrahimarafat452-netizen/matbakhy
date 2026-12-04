@@ -1,0 +1,141 @@
+{
+  "id": "wd-067",
+  "name": "ناجتس دجاج",
+  "recipe": {
+    "name": "ناجتس دجاج",
+    "description": "ناجتس من صدور فراخ مفرومة، بيتقطع قطع ويتبّن بالبيض والبقسماط ويتقلي.",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 5,
+    "prepTimeMinutes": 50,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور دجاج",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقسماط",
+        "quantity": 1.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "كورن فليكس مجروش"
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افرم صدور الفراخ في المفرمة، وضيف الثوم والبصل وافرم تاني."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف بيضة وملعقتين بقسماط للخليط وتبّل بالملح والفلفل الأسود، واخلط كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "حط ورق زبدة في صينية واسعة وصب عليه خليط الفراخ، واضغط لحد ما يتساوى."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّيه بورقة زبدة تانية واضغط تاني، وحطه في التلاجة نص ساعة."
+      },
+      {
+        "order": 5,
+        "instruction": "اخلط البيضة الباقية مع رشة ملح وفلفل أسود في وعاء عميق."
+      },
+      {
+        "order": 6,
+        "instruction": "قطّع الخليط بقطّاعة بسكوت، واغمس كل قطعة في البيض وبعدين في البقسماط."
+      },
+      {
+        "order": 7,
+        "instruction": "سخّن كمية وفيرة من الزيت وقلّب الناجتس لحد ما يحمّر من كل الجهات."
+      },
+      {
+        "order": 8,
+        "instruction": "قدّمه سخن."
+      }
+    ],
+    "tips": [
+      "شيل ورق الزبدة قبل ما تقطّع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-067"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.foodtodayeg.com/Section-1/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%86%D8%A7%D8%AC%D8%AA%D8%B3-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC-%D8%A7%D8%B9%D9%85%D9%84%D9%8A%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%8A%D8%AA-%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85-%D8%A8%D8%A7%D9%84%D8%B8%D8%A8%D8%B7-23831"
+  ],
+  "coreIds": [
+    "chicken",
+    "breadcrumbs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

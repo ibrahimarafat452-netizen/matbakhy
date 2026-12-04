@@ -1,0 +1,181 @@
+{
+  "id": "eg-550",
+  "name": "طاجن لحمة بالبسلة",
+  "recipe": {
+    "name": "طاجن لحمة بالبسلة",
+    "description": "لحمة مكعبات مشوّحة مع البسلة والجزر وعصير الطماطم والثوم والكزبرة الخضرا.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 75,
+    "totalTimeMinutes": 90,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مكعبات (كباب حلة)",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة خضرا",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرتين مكعبات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصلة متوسطة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير طماطم (من نص كيلو طماطم معصورة)",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "2 كوب عصير طماطم جاهز"
+      },
+      {
+        "name": "كزبرة خضرا مقطعة رفيع",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت"
+      },
+      {
+        "name": "مكعب مرقة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كمون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مرق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن السمن في حلة وشوّح البصل لحد ما يبقى لونه أصفر فاتح."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللحمة وشوّحها لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف مكعب المرقة والفلفل الأسود والكمون ونص عصير الطماطم والسكر وغطّي بمية مغلية."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي الحلة وسيبها لحد ما اللحمة تستوي تمامًا."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف البسلة والجزر والملح والثوم وباقي عصير الطماطم وقلّب وسيبها على النار لحد ما الخضار تستوي."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الكزبرة الخضرا وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "اللحمة لازم تستوي قبل ما تضيف البسلة، البسلة بتستوي في دقايق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-550"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://darelhilal.com/News/1555911.aspx"
+  ],
+  "coreIds": [
+    "beef",
+    "peas"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

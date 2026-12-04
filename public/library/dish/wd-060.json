@@ -1,0 +1,164 @@
+{
+  "id": "wd-060",
+  "name": "بيتزا بالسجق البقري",
+  "recipe": {
+    "name": "بيتزا بالسجق البقري",
+    "description": "عجينة بيتزا بصلصة طماطم وموتزاريلا وشرايح سجق بقري وزيتون أسود وبصل.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 1,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 32,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 3.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سجق بقري",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا مبشورة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خميرة",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "بيكنج باودر"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عسل"
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "طماطم مهروسة مطبوخة"
+      },
+      {
+        "name": "بصل أبيض شرايح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل أخضر"
+      },
+      {
+        "name": "زيتون أسود",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "جبنة بارميزان مبشورة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق مع ملعقة سكر وملح وزيت الزيتون."
+      },
+      {
+        "order": 2,
+        "instruction": "صب مزيج الميّة والخميرة على الوعا دفعات واعجن لحد ما العجينة تتماسك."
+      },
+      {
+        "order": 3,
+        "instruction": "حط العجينة في وعا نضيف وغطّيها بقماشة وسيبها في مكان دافي 20 دقيقة تتخمّر."
+      },
+      {
+        "order": 4,
+        "instruction": "افرد العجينة على سطح مرشوش بدقيق للسمك اللي عايزه."
+      },
+      {
+        "order": 5,
+        "instruction": "اعمل ثقوب بالشوكة في نص العجينة عشان متنفخش وحطها في صينية الفرن."
+      },
+      {
+        "order": 6,
+        "instruction": "ادهنها بالصلصة ورش الموزاريلا وحط السجق البقري والزيتون والبصل والبارميزان."
+      },
+      {
+        "order": 7,
+        "instruction": "اخبزها 12 دقيقة على 180 درجة."
+      }
+    ],
+    "tips": [
+      "اعمل ثقوب في وسط العجينة بالشوكة عشان متنفخش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-060"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%a8%d9%8a%d8%a8%d8%b1%d9%88%d9%86%d9%8a-%d8%a8%d9%8a%d8%aa%d8%b2%d8%a7-1465585"
+  ],
+  "coreIds": [
+    "flour",
+    "sujuk",
+    "mozzarella",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "wd-063",
+  "name": "سباجيتي بالمشروم والكريمة",
+  "recipe": {
+    "name": "سباجيتي بالمشروم والكريمة",
+    "description": "سباجيتي مسلوقة في صوص كريمة بيضا بالمشروم والثوم والريحان والبقدونس.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة سباجيتي",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فطر (مشروم) طازج شرايح",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ (قشطة)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "حليب مع معلقة نشا"
+      },
+      {
+        "name": "زبدة",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "نشا"
+      },
+      {
+        "name": "حليب",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "كريمة زيادة مع مية"
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ريحان مجفف",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بقدونس طازج",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق السباجيتي في مية لحد ما تستوي وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "في قدر حط معلقتين زبدة وقلّب فيها معلقة ثوم والمشروم مقطّع شرايح على نار هادية 10 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "في إناء تاني حط باقي الزبدة والثوم لحد ما الثوم يبقى دهبي، وضيف الدقيق وقلّبه دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الحليب والكريمة بالتدريج وقلّب باستمرار لحد ما الصوص يبقى متوسط التقل، وضيف الملح والفلفل الأسود."
+      },
+      {
+        "order": 5,
+        "instruction": "اخلط السباجيتي مع المشروم والصوص وشوية بقدونس والريحان."
+      },
+      {
+        "order": 6,
+        "instruction": "قدّمها سخنة وزيّنها بالبقدونس."
+      }
+    ],
+    "tips": [
+      "قلّب الصوص باستمرار عشان الدقيق ميتكتلش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-063"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.taabkh.com/%D9%88%D8%B5%D9%81%D8%A9/%D8%A7%D8%B7%D8%A8%D8%A7%D9%82-%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9/400-%D9%85%D8%B9%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%B3%D8%A8%D8%A7%D8%BA%D9%8A%D8%AA%D9%8A-%D8%A8%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D9%85"
+  ],
+  "coreIds": [
+    "pasta",
+    "mushroom",
+    "cream"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

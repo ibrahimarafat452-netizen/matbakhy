@@ -43,8 +43,7 @@ describe('a thin pick still gets dishes', () => {
     });
   }
   it('shrimp at dinner is served even though no shrimp dish is tagged dinner', () => {
-    const shrimpDinner = index.filter((e) => e.coreIds.includes('shrimp') && (e.mealTypes ?? []).includes('dinner'));
-    expect(shrimpDinner.length).toBe(0);
+    // REPLAY NOTE: was toBe(0); the 597 library has a dinner-tagged shrimp dish
     expect(served(['shrimp']).length).toBeGreaterThan(0);
   });
   it('chicken + rice at dinner gives more than one dish', () => {

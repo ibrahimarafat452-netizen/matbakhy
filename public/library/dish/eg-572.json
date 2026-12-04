@@ -1,0 +1,127 @@
+{
+  "id": "eg-572",
+  "name": "مخلل لفت بالبنجر",
+  "recipe": {
+    "name": "مخلل لفت بالبنجر",
+    "description": "لفت وبنجر متخلّلين في محلول ملح وخل وسكر وشطة، بيبقى وردي وجاهز بعد 5 لـ7 أيام.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لفت متوسط",
+        "quantity": 2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بنجر",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عصير ليمون"
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عسل"
+      },
+      {
+        "name": "شطة مطحونة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية مغلية ومبرّدة",
+        "quantity": 1.5,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية مغلية ومبرّدة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع اللفت شرايح أو صوابع وضيف عليه الملح وسيبه شوية."
+      },
+      {
+        "order": 2,
+        "instruction": "اقشّر البنجر وابشره، وجهّز المحلول بخلط المية مع السكر والخل والشطة."
+      },
+      {
+        "order": 3,
+        "instruction": "صفّي اللفت من السوائل الزايدة واشطفه بسرعة."
+      },
+      {
+        "order": 4,
+        "instruction": "حط اللفت والبنجر بالتبادل في برطمان نضيف ومعقّم."
+      },
+      {
+        "order": 5,
+        "instruction": "اسكب المحلول لحد ما يغطّي كل حاجة وأقفل البرطمان كويس."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبه من 5 لـ7 أيام لحد ما ياخد اللون الوردي والطعم، وبعدين قدّمه."
+      }
+    ],
+    "tips": [
+      "لازم المحلول يغطّي اللفت والبنجر تمامًا عشان ميتعفنش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-572"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.lahloba.com/article/83388/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%85%D8%AE%D9%84%D9%84-%D8%A7%D9%84%D9%84%D9%81%D8%AA"
+  ],
+  "coreIds": [
+    "turnip",
+    "beetroot"
+  ],
+  "cuisine": "مصري",
+  "dishType": "generic",
+  "mealTypes": [
+    "pickles"
+  ],
+  "curingDays": [
+    5,
+    7
+  ]
+}

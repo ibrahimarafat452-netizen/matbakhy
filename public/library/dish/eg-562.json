@@ -1,0 +1,145 @@
+{
+  "id": "eg-562",
+  "name": "رز بالبسلة والجزر",
+  "recipe": {
+    "name": "رز بالبسلة والجزر",
+    "description": "رز بسمتي مشوّح مع البصل والكاري والكركم ومعاه بسلة وجزر، طبق جانبي للغدا.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رز بسمتي",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر مقطع مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "كاري",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مرق"
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزيت في حلة متوسطة وشوّح البصل كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكركم والكاري وقلّب."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الرز والملح والفلفل الأسود وقلّب 3 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الجزر والبسلة وقلّب، وصب المية ورشة ملح وسيبه لحد ما يستوي."
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمه سخن مع لحمة أو بانيه."
+      }
+    ],
+    "tips": [
+      "قلّب الرز مع التوابل قبل المية، ده اللي بيخليه مفلفل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-562"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.ngmisr.com/recipes/%D8%A3%D8%B3%D9%87%D9%84-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D9%84%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%A3%D8%B1%D8%B2-%D8%A8%D8%A7%D9%84%D8%A8%D8%B3%D9%84%D8%A9-%D9%88%D8%A7%D9%84%D8%AC%D8%B2%D8%B1"
+  ],
+  "coreIds": [
+    "rice",
+    "peas",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

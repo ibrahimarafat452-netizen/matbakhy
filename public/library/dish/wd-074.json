@@ -1,0 +1,154 @@
+{
+  "id": "wd-074",
+  "name": "سلطة سيزر بالدجاج",
+  "recipe": {
+    "name": "سلطة سيزر بالدجاج",
+    "description": "خس مفروم وشرايح دجاج مشوي بصلصة بارميزان ومايونيز وليمون، ومكعبات توست محمّص فوقها.",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 5,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "خس مفروم خشن",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صدور فراخ مشوية مقطعة شرايح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بارميزان مبشورة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "جبنة رومي مبشورة"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "مكعبات توست محمّص",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت للشوي",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "جهّز الدجاج المشوي: تبّل صدرين فراخ بملح وفلفل وشوية زيت، وسخّن مقلاة شواية على نار متوسطة عالية، واشويهم 6 لـ7 دقايق على كل وش لحد ما الحرارة جوه تبقى 74 درجة والعصير يطلع رايق. سيبهم يرتاحوا 5 دقايق وقطّعهم شرايح."
+      },
+      {
+        "order": 2,
+        "instruction": "حط الخس وشرايح الفراخ المشوية في طبق التقديم."
+      },
+      {
+        "order": 3,
+        "instruction": "في وعاء صغير اخلط البارميزان وزيت الزيتون وعصير الليمون والمايونيز والملح والفلفل الأسود والثوم."
+      },
+      {
+        "order": 4,
+        "instruction": "صب الصلصة فوق الخس والفراخ وقلّب لحد ما تتغطى."
+      },
+      {
+        "order": 5,
+        "instruction": "وزّع مكعبات التوست المحمّص فوق السلطة وقدّمها فورًا."
+      }
+    ],
+    "tips": [
+      "حط التوست على السلطة في آخر لحظة عشان يفضل مقرمش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-074"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/34924/%D8%B3%D9%84%D8%B7%D8%A9-%D8%B3%D9%8A%D8%B2%D8%B1-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC-%D8%A7%D9%84%D9%83%D9%84%D8%A7%D8%B3%D9%8A%D9%83%D9%8A%D8%A9/%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D8%AA/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "lettuce",
+    "chicken"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

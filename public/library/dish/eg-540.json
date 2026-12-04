@@ -1,0 +1,173 @@
+{
+  "id": "eg-540",
+  "name": "حمام بالفريك",
+  "recipe": {
+    "name": "حمام بالفريك",
+    "description": "حمام محشي بالفريك والبصل ومسلوق قبل ما يتحمّر، من أكلات الحفلات والعزايم.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "حمام",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فريك مغسول ومنقوع",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مقطعة نصين (للسلق)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "جزرة مقطعة قطع كبيرة (للسلق)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصل مفروم ناعم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة (طعمه أخف)"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة"
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن أو زبدة"
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "جوزة الطيب",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "صلصة طماطم (للدهان بدل التحمير)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط في حلة كبيرة مية والبصلة والجزر والورق لورا وملح وفلفل واتركها تغلي."
+      },
+      {
+        "order": 2,
+        "instruction": "صفّي الفريك وضيف عليه البصل المفروم والثوم والملح والفلفل وقلّب."
+      },
+      {
+        "order": 3,
+        "instruction": "سخّن الزيت والسمن وقلّب الفريك 5 دقايق لحد ما يبقى لونه دهبي وضيف جوزة الطيب."
+      },
+      {
+        "order": 4,
+        "instruction": "احشي الحمام بالفريك وخيّط الفتحة عشان الحشو ميخرجش."
+      },
+      {
+        "order": 5,
+        "instruction": "حط الحمام في المية المغلية وسيبه 40 لـ45 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "طلّعه وحمّره في زيت لحد ما يبقى دهبي. أو ادهنه بصلصة وملح وفلفل وادخّله الفرن على 200 درجة 15 دقيقة بدل التحمير."
+      }
+    ],
+    "tips": [
+      "خيّط فتحة الحمام كويس، الفريك بيتمدد وهو بيستوي.",
+      "السلق في المية الأول هو اللي بيخلّي الحمام طري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-540"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D8%A7%D9%84%D8%AD%D9%85%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%83"
+  ],
+  "coreIds": [
+    "pigeon",
+    "freekeh"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

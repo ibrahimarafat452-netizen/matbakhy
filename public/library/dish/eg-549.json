@@ -1,0 +1,194 @@
+{
+  "id": "eg-549",
+  "name": "أوراك فراخ بالفرن بالبطاطس",
+  "recipe": {
+    "name": "أوراك فراخ بالفرن بالبطاطس",
+    "description": "صينية وراك فراخ متبّلة بالثوم والليمون فوق بطاطس وبصل وطماطم، غدا الجمعة المصري.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 80,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أوراك فراخ بالعضم",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس شرايح سمكها سنتي",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة دايبة"
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بهارات فراخ",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصلتين حلقات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصلة واحدة"
+      },
+      {
+        "name": "طماطمتين شرايح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أخضر شرايح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية أو شوربة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "شوربة فراخ"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل تشريحتين في كل ورك، وادعك التتبيلة (ثوم وليمون وزيت وبابريكا وكمون وبهارات فراخ وملح وفلفل وصلصة لو حابب) من برة ومن تحت الجلد، وسيبها في التلاجة من ساعة لليلة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الفرن على 200 درجة."
+      },
+      {
+        "order": 3,
+        "instruction": "قلّب البطاطس في معلقتين زيت وملح وفلفل وفرّدها في الصينية."
+      },
+      {
+        "order": 4,
+        "instruction": "حط فوق البطاطس البصل والطماطم والفلفل، وارص الوراك المتبّلة والجلد لفوق وبينها مسافة."
+      },
+      {
+        "order": 5,
+        "instruction": "صب نص كوباية مية أو شوربة في جنب الصينية عشان البطاطس متلزقش."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخّل الصينية الرف اللي في النص من 50 لـ60 دقيقة من غير غطا."
+      },
+      {
+        "order": 7,
+        "instruction": "لو البطاطس استوت والجلد لسه مش دهبي، ارفع الصينية للرف اللي فوق 5 دقايق. سيبها 5 دقايق قبل التقديم."
+      }
+    ],
+    "tips": [
+      "الوراك فوق البطاطس عشان العصارة تنزل عليها.",
+      "استخدم صينية واسعة، الزحمة بتخلي الجلد طري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-549"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://farmhouseeg.com/blog/wrak-frakh-bel-batates/"
+  ],
+  "coreIds": [
+    "chicken",
+    "potato"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

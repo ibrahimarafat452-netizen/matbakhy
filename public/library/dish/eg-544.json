@@ -1,0 +1,127 @@
+{
+  "id": "eg-544",
+  "name": "خرشوف بالزيت والليمون",
+  "recipe": {
+    "name": "خرشوف بالزيت والليمون",
+    "description": "خرشوف مسلوق ومتتبل بزيت وليمون وثوم، طبق جانبي أو مقبلات.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "خرشوف",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون للسلق",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انزع الأوراق الخارجية الخضرا وقشّر الخرشوف من الجنب ومن تحت، وقصّه من فوق وقسّمه نصين أو 4."
+      },
+      {
+        "order": 2,
+        "instruction": "حطه فورًا في مية فيها عصير ليمون أو خل عشان ميسوّدش."
+      },
+      {
+        "order": 3,
+        "instruction": "اسلقه في مية مغلية فيها ملح وعصير ليمون لحد ما يستوي."
+      },
+      {
+        "order": 4,
+        "instruction": "في وعا اخلط الزيت وعصير الليمون والملح والفلفل والثوم المفروم وقلّب لحد ما يغلظ قوامه."
+      },
+      {
+        "order": 5,
+        "instruction": "تبّل الخرشوف المسلوق بالخلطة وانثر عليه البقدونس."
+      }
+    ],
+    "tips": [
+      "الخرشوف بيسوّد بسرعة، خليه في مية الليمون لحد ما تسلقه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-544"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://fifi.cooking/recipe/veg-28/"
+  ],
+  "coreIds": [
+    "artichoke",
+    "lemon",
+    "oil"
+  ],
+  "cuisine": "مصري",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

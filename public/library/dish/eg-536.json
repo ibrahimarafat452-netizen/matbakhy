@@ -1,0 +1,125 @@
+{
+  "id": "eg-536",
+  "name": "رز أبيض مفلفل",
+  "recipe": {
+    "name": "رز أبيض مفلفل",
+    "description": "رز أبيض مفلفل حبة وحبة، الطبق الجانبي اللي بيمشي مع أي أكلة مصرية.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رز مصري مغسول ومنقوع",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت أو مارجرين بدل السمن"
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن أو زبدة زيادة"
+      },
+      {
+        "name": "مرق فراخ أو لحمة",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية سخنة مع مكعب مرقة أو مية سخنة بس"
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مكعب زبدة للتقديم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "صفّي الرز المنقوع كويس من المية."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن السمن مع الزيت في حلة، وحمّر ربع كمية الرز لحد ما يبقى لونه دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف باقي الرز وقلّبه دقيقة مع التحمير."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف المرق السخن والملح والفلفل وسيب الحلة على نار عالية لحد ما المية تنشف من فوق الرز."
+      },
+      {
+        "order": 5,
+        "instruction": "وطّي النار على الآخر وغطّي الحلة وسيب الرز يستوي 15 دقيقة من غير ما تفتح الغطا."
+      },
+      {
+        "order": 6,
+        "instruction": "قلّب الرز من تحت لفوق برفق وحط عليه الزبدة وهو سخن."
+      }
+    ],
+    "tips": [
+      "التحمير الكويس لجزء من الرز هو اللي بيخلّيه حبة وحبة ولونه دهبي.",
+      "كل ما كان الرز منقوع كويس ومغسول، كل ما حبّاته فضلت مفلفلة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-536"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.elwatannews.com/news/details/8358247",
+    "https://www.supermama.me/posts/%D8%A7%D9%84%D8%A3%D8%B1%D8%B2-%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6-%D8%A8%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D9%8A%D8%A9"
+  ],
+  "coreIds": [
+    "rice"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "eg-539",
+  "name": "فراخ بالفريك",
+  "recipe": {
+    "name": "فراخ بالفريك",
+    "description": "فرخة محشية ومتبّلة وفوقها فريك بالسمن والبصل، من أكلات العزايم.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 5,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 90,
+    "totalTimeMinutes": 120,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة كاملة متوسطة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فريك",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصلة واحدة لو قليل"
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "2 معلقة صلصة"
+      },
+      {
+        "name": "عصير طماطم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true,
+        "substitute": "مية"
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة أو زيت"
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مكسرات مقلية للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الفرخة ونضّفها وسيبها تتصفى."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم بصلة ناعم وابشر الثانية، وافرم الثوم، وقطّع طماطمة مكعبات وابشر التانية."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر البصل المفروم في السمن، ضيف الفريك والثوم والتوابل والملح والفلفل وقلّب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم المقطّعة وعصير الطماطم والمية واتركه لحد ما الفريك يتشرب ويستوي."
+      },
+      {
+        "order": 5,
+        "instruction": "اخلط البصل والطماطم المبشورين مع ملح وفلفل وقرفة وتبّل بيهم الفرخة من جوه وبرة وتحت الجلد ساعتين على الأقل."
+      },
+      {
+        "order": 6,
+        "instruction": "سخّن الفرن على 200 درجة. احشي الفرخة بالفريك وحطها في وعا عميق مع باقي الفريك."
+      },
+      {
+        "order": 7,
+        "instruction": "غطّي الوعا بالقصدير وادخّلها الفرن على 200 درجة لحد ما تستوي تمامًا وتتحمر."
+      },
+      {
+        "order": 8,
+        "instruction": "قدّم الفريك في طبق والفرخة في النص مع المكسرات واللبن والسلطة."
+      }
+    ],
+    "tips": [
+      "غطا القصدير بيخلّي الفرخة تستوي من جوه من غير ما تنشف.",
+      "التتبيلة على الجلد وتحته بتفرق في الطعم، متقصّرش في الساعتين."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-539"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://teb21.com/article/how-to-make-chickens-freek/"
+  ],
+  "coreIds": [
+    "chicken",
+    "freekeh"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

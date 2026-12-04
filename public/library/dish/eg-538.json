@@ -1,0 +1,145 @@
+{
+  "id": "eg-538",
+  "name": "كباب مشوي",
+  "recipe": {
+    "name": "كباب مشوي",
+    "description": "كباب لحمة بالتتبيلة على الطريقة المصرية، شرايح فلتو متبّلة ومشوية على الفحم أو في الفرن.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة فلتو (عرق فلتو) شرايح طولية",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "لحمة كتف أو بتلو"
+      },
+      {
+        "name": "بصلة متوسطة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة (طعمه أخف)"
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "2 معلقة كبيرة صلصة"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ماء بصل (عصير بصل)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "خل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "خل بدل الليمون"
+      },
+      {
+        "name": "جوزة الطيب",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع اللحمة شرايح طولية سميكة وشيل العروق وسيب شوية دهن بسيط."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم البصل والطماطم وضيف الثوم وجوزة الطيب والفلفل الأسود والملح."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الليمون والخل وماء البصل واخلط التتبيلة."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي اللحمة بالتتبيلة وسيبها في التلاجة ساعة على الأقل."
+      },
+      {
+        "order": 5,
+        "instruction": "حط اللحمة على أسياخ واشويها على الفحم على نار هادية، أو في صينية في فرن 200 درجة 25 دقيقة. تعرف إنه استوى لما يبقى بنّي من برّه ومفيش لون وردي جواه لما تقطع قطعة."
+      }
+    ],
+    "tips": [
+      "الكباب المصري بيتقطع من الفلتو أو الكتف مش بيتفرم، وده الفرق بينه وبين الكفتة.",
+      "سيب اللحمة في التتبيلة أكتر من ساعة، التتبيلة هي سر الطعم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-538"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://al-ain.com/article/egyptian-recipe-grilled-kabab"
+  ],
+  "coreIds": [
+    "beef"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

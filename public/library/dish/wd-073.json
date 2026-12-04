@@ -1,0 +1,166 @@
+{
+  "id": "wd-073",
+  "name": "ساندوتش ستيك فيلي تشيز",
+  "recipe": {
+    "name": "ساندوتش ستيك فيلي تشيز",
+    "description": "شرايح ستيك رفيعة مع بصل مكرمل ومشروم وموزاريلا جوه عيش.",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "ستيك لحم شرايح رفيعة",
+        "quantity": 700,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "جبنة شيدر"
+      },
+      {
+        "name": "بصل شرايح رفيعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "سكر بني",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سكر أبيض"
+      },
+      {
+        "name": "فطر شرايح",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بودرة بصل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بودرة ثوم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط نص الزيت في مقلاة كبيرة، وبعد ما تسخن حط شرايح الستيك وقلّب لحد ما اللون يتغير والستيك يستوي."
+      },
+      {
+        "order": 2,
+        "instruction": "بهّر الستيك بملعقة ملح وفلفل أسود وبودرة الثوم وبودرة البصل، وقلّب دقايق وبعدين اطفي النار وانقله في طبق."
+      },
+      {
+        "order": 3,
+        "instruction": "حط باقي الزيت في نفس المقلاة، وضيف البصل وربع معلقة ملح والسكر البني وقلّب لحد ما يتكرمل."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الثوم وقلّب دقايق، وبعدين الفطر وكمّل تقليب على نار متوسطة."
+      },
+      {
+        "order": 5,
+        "instruction": "رجّع الستيك وضيف الموزاريلا وقلّب على نار هادية لحد ما الجبنة تدوب."
+      },
+      {
+        "order": 6,
+        "instruction": "افتح العيش واحشيه بالخليط وقدّمه سخن."
+      }
+    ],
+    "tips": [
+      "الستيك المجمّد بيتقطّع رفيع أسهل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-073"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/17584/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%81%D9%8A%D9%84%D9%8A-%D8%AA%D8%B4%D9%8A%D8%B2-%D8%B3%D8%AA%D9%8A%D9%83-%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D9%8A%D8%AA%D8%B4"
+  ],
+  "coreIds": [
+    "beef",
+    "bread",
+    "mozzarella"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

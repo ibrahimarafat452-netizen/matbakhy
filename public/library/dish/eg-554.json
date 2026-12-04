@@ -1,0 +1,182 @@
+{
+  "id": "eg-554",
+  "name": "فتة شاورما",
+  "recipe": {
+    "name": "فتة شاورما",
+    "description": "عيش شامي محمّص وفوقه رز وشاورما فراخ وصوص زبادي بالطحينة والثوم.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ شرايح (شاورما)",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش شامي مقطّع ومحمّص",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "عيش بلدي محمّص"
+      },
+      {
+        "name": "رز أبيض مطبوخ",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "من غير رز، خبز وفراخ وصوص بس"
+      },
+      {
+        "name": "زبادي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "لبن رائب"
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عصير ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "خل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة"
+      },
+      {
+        "name": "بهارات شاورما",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صنوبر محمّص للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "شوربة أو صوص زبادي للرش على الخبز",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الفراخ بالملح والفلفل والبهارات واطبخها في طاسة بشوية زيت لحد ما تستوي وتتحمّر."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الزبادي مع الثوم والطحينة والعصير والخل والملح لصوص الفتة."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّص الخبز الشامي في الفرن على 220 درجة لحد ما يبقى مقرمش."
+      },
+      {
+        "order": 4,
+        "instruction": "في طبق التقديم حط الخبز الأول وارشه بشوية شوربة أو صوص زبادي."
+      },
+      {
+        "order": 5,
+        "instruction": "حط الرز فوق الخبز وبعدين الفراخ."
+      },
+      {
+        "order": 6,
+        "instruction": "اسكب صوص الزبادي على الوش وزيّن بالصنوبر، وقدّمها سخنة مع سلطة خضرا أو مخلل."
+      }
+    ],
+    "tips": [
+      "الفتة الشامية ما بتتعملش دايمًا برز، فلو مفيش رز اعملها بالخبز والفراخ والصوص بس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-554"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.elbalad.news/6934957"
+  ],
+  "coreIds": [
+    "chicken",
+    "bread"
+  ],
+  "cuisine": "مصري",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

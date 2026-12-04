@@ -1,0 +1,140 @@
+{
+  "id": "eg-563",
+  "name": "مكرونة بالشعرية",
+  "recipe": {
+    "name": "مكرونة بالشعرية",
+    "description": "مكرونة وشعرية متحمّرين في الزبدة وبيتسوّوا في حلة واحدة مع الطماطم والفلفل والكمون، وجبة سريعة بالليل.",
+    "mealType": "dinner",
+    "dishType": "pasta",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة شعرية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "طماطم مقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "2 معلقة صلصة"
+      },
+      {
+        "name": "فلفل أخضر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "فلفل ألوان"
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود وتوابل",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مرق"
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الزبدة في حلة على نار متوسطة وضيف المكرونة والشعرية وقلّب لحد ما يبقوا دهبي فاتح."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم والفلفل الأخضر وقلّب كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفلفل الأسود والتوابل والملح والكمون وقلّب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف 3 كوبايات مية وسيبها على النار لحد ما تغلي."
+      },
+      {
+        "order": 5,
+        "instruction": "كمّل لحد ما المكرونة تنضج وتشرب المية، وقلّب من وقت للتاني."
+      },
+      {
+        "order": 6,
+        "instruction": "قدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "متسيبهاش أكتر من اللازم على النار عشان متبقاش طرية زيادة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-563"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.washwasha.org/504949"
+  ],
+  "coreIds": [
+    "pasta"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pasta",
+  "mealTypes": [
+    "dinner",
+    "lunch"
+  ]
+}

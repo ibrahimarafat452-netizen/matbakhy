@@ -1,0 +1,161 @@
+{
+  "id": "eg-574",
+  "name": "طرشي مشكل",
+  "recipe": {
+    "name": "طرشي مشكل",
+    "description": "طرشي بلدي: جزر ولفت وقرنبيط وخيار في محلول ملح وخل وهريسة مع بنجر بيدّي الميّة لونها الأحمر، بيتخلل 7 لـ10 أيام.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 10,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جزر مقطع أصابع",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لفت مقطع قطع متوسطة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قرنبيط زهرات صغيرة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خضار تانية متوفرة (كرنب أو فلفل)"
+      },
+      {
+        "name": "خيار بلدي صغير أو فلفل حار",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خضار تانية متوفرة"
+      },
+      {
+        "name": "بنجر متوسط مقطع مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح خشن (3.5 لـ4 معالق هرمية لكل لتر مية)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل أبيض (ربع كوب لكل لتر مية)",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عصير ليمون"
+      },
+      {
+        "name": "هريسة فلفل أحمر أو شطة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم فصوص صحيح مقشر",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية ومبردة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية فلتر"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الخضار كويس بالمية الجارية."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الجزر واللفت والقرنبيط بسكينة مشرشرة أو قطّاعة، وخلّي القرنبيط مش صغير قوي عشان ميدوبش."
+      },
+      {
+        "order": 3,
+        "instruction": "في برطمان زجاج أو بلاستيك كبير ونضيف ومعقّم رص الخضار متناسق ومختلط (طبقة جزر، طبقة لفت، طبقة قرنبيط، وخيار)."
+      },
+      {
+        "order": 4,
+        "instruction": "وزّع مكعبات البنجر وفصوص الثوم الصحيحة بين طبقات الخضار."
+      },
+      {
+        "order": 5,
+        "instruction": "في إبريق اخلط المية المغلية والمبردة مع الملح الخشن (4 معالق لكل لتر) والخل الأبيض والهريسة وقلّب لحد ما الملح يدوب."
+      },
+      {
+        "order": 6,
+        "instruction": "صب المحلول على الخضار لحد ما يغطيها ويوصل لقبل فوهة البرطمان بسنتيمترات، وهز البرطمان بالراحة عشان الهوا يطلع."
+      },
+      {
+        "order": 7,
+        "instruction": "حط على الوش طبقة خفيفة من الزيت (حوالي معلقتين) أو قرص بلاستيك مانع للطفو، واقفل البرطمان بإحكام."
+      },
+      {
+        "order": 8,
+        "instruction": "سيبه في المطبخ من 7 لـ10 أيام من غير ما تفتحه، والمية هتتلوّن بالأحمر."
+      }
+    ],
+    "tips": [
+      "استخدم ملح خشن بس، الملح الناعم بيطرّي اللفت والجزر.",
+      "متسلقش الخضار، المية الفاترة والملح المضبوط بيخلوها مقرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-574"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://chefteta.com/%d8%a7%d9%84%d9%85%d8%ae%d9%84%d9%84-%d8%a7%d9%84%d9%85%d8%b4%d9%83%d9%84-%d8%a7%d9%84%d8%a8%d9%84%d8%af%d9%8a-%d8%a7%d9%84%d8%b7%d8%b1%d8%b4%d9%8a-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a-%d8%a7%d9%84/"
+  ],
+  "coreIds": [
+    "carrot",
+    "turnip"
+  ],
+  "cuisine": "مصري",
+  "dishType": "generic",
+  "mealTypes": [
+    "pickles"
+  ],
+  "curingDays": [
+    7,
+    10
+  ]
+}

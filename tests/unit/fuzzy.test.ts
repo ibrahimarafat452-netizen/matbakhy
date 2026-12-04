@@ -39,8 +39,8 @@ describe('fuzzyMatchCatalog (typo tolerance, owner 2026-12-02)', () => {
 
 import { buildContext } from '../../src/lib/recipe-engine/validate';
 describe('server context never fuzzy-matches names', () => {
-  it('keeps salmon and quinoa custom instead of lemon/fino', () => {
-    const ctx = buildContext({ ingredients: [{ name: 'سلمون' }, { name: 'كينوا' }], pantryIngredients: [], mealType: 'dinner', servings: 2, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1 } as never);
+  it('keeps caviar and quinoa custom instead of lemon/fino', () => {
+    const ctx = buildContext({ ingredients: [{ name: 'كافيار' }, { name: 'كينوا' }], pantryIngredients: [], mealType: 'dinner', servings: 2, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1 } as never);
     expect(ctx.selected.map((s) => s.key).every((k) => k.startsWith('custom:'))).toBe(true);
   });
 });

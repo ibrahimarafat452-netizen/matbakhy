@@ -1,0 +1,156 @@
+{
+  "id": "wd-079",
+  "name": "دجاج بالكاجو",
+  "recipe": {
+    "name": "دجاج بالكاجو",
+    "description": "قطع صدور فراخ في صويا صوص مع كاجو محمّص وبصل وفلفل أخضر، بتتقدم فوق مكرونة.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور فراخ مقطعة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كاجو",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "دقيق"
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمنة"
+      },
+      {
+        "name": "بصل مقطع",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "فليفلة خضراء مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكرونة مسلوقة ومصفّاة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الفراخ في وعاء الخلط وضيف نص كوب صويا صوص والنشا، وحرّك وسيبها على جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "في مقلاة على النار حط الزيت والكاجو وقلّبه لحد ما يتحمّر شوية، وارفعه في طبق."
+      },
+      {
+        "order": 3,
+        "instruction": "في نفس المقلاة ضيف شوية زيت، والبصل لحد ما يدبل شوية، وبعدين الثوم والفليفلة وحرّك."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الكاجو المحمّص على البصل، وبعدين الفراخ مع الصويا صوص، وقلّب."
+      },
+      {
+        "order": 5,
+        "instruction": "صب كوب مية وبهّر بملعقة صغيرة ملح، وسيب الخليط لحد ما يتسبّك وتستوي الفراخ."
+      },
+      {
+        "order": 6,
+        "instruction": "حط المكرونة الجاهزة في طبق التقديم وحط الدجاج بالكاجو فوقها وقدّمه سخن."
+      }
+    ],
+    "tips": [
+      "حمّص الكاجو على نار هادية عشان ميتحرقش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-079"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/7489/%D8%AF%D8%AC%D8%A7%D8%AC-%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D8%AC%D9%88-%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%AF%D8%AC%D8%A7%D8%AC/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88"
+  ],
+  "coreIds": [
+    "chicken",
+    "cashew"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

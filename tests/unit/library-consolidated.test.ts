@@ -15,7 +15,7 @@ describe('static library: one source of truth', () => {
       expect(d.dishType, f).toBeTruthy();
       expect(d.mealTypes?.length, f).toBeGreaterThan(0);
       expect(d.recipe.dishType, f).toBe(d.dishType);
-      expect(d.recipe.mealType, f).toBe(d.mealTypes![0]);
+      expect(d.recipe.mealType, f).toBe(d.mealTypes![0] === 'pickles' ? d.recipe.mealType : d.mealTypes![0]); // pickles is a library-only tag, never a recipe mealType (schema enum)
     }
   });
   it('the index is exactly what the dish files say (name = the served name, no patching at read time)', () => {

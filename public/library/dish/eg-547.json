@@ -1,0 +1,143 @@
+{
+  "id": "eg-547",
+  "name": "فخذة ضاني بالفرن",
+  "recipe": {
+    "name": "فخذة ضاني بالفرن",
+    "description": "فخذة ضاني متبّلة ليلة بالثوم والليمون ومغلّفة ومتسوّية على نار هادية، من أكلات العيد.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 6,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 120,
+    "totalTimeMinutes": 140,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فخذة ضاني",
+        "quantity": 2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 10,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم فصوص كاملة للغرس في اللحمة",
+        "quantity": 10,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عصير ليمونتين",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "2 معلقة كبيرة خل"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "ورق لورا مطحون وزعتر بري",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بهارات متنوعة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق ألومنيوم أو كيس فرن",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "ورق زبدة مع صينية مغطّاة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الثوم المهروس والملح والفلفل والبهارات وورق اللورا والزعتر وعصير الليمون وزيت الزيتون."
+      },
+      {
+        "order": 2,
+        "instruction": "اغرس فصوص الثوم الكاملة في اللحمة، وافرك الفخذة بالخلطة، وسيبها في التلاجة ليلة كاملة."
+      },
+      {
+        "order": 3,
+        "instruction": "غلّف الفخذة بالألومنيوم أو كيس الفرن وسخّن الفرن على 200 درجة."
+      },
+      {
+        "order": 4,
+        "instruction": "ادخّلها الفرن نص ساعة وقلّبها، وبعدين وطّي الحرارة لـ180 درجة وسيبها ساعة ونص أو أكتر لحد ما تستوي تمامًا."
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمها مع رز بالخلطة وسلطة زبادي بالخيار والنعناع."
+      }
+    ],
+    "tips": [
+      "الفخذة لازم تتبّل ليلة قبلها، ده اللي بيدّيها الطعم وبيطرّيها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-547"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D9%81%D8%AE%D8%B0%D8%A9-%D8%B6%D8%A7%D9%86%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86"
+  ],
+  "coreIds": [
+    "lamb_leg"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

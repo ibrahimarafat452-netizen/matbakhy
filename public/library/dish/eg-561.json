@@ -1,0 +1,130 @@
+{
+  "id": "eg-561",
+  "name": "فسيخ وملوحة",
+  "recipe": {
+    "name": "فسيخ وملوحة",
+    "description": "بوري مجفّف ومملّح في البيت 10 أيام لأسبوعين، أكلة شم النسيم.",
+    "mealType": "breakfast",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 30,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "سمك بوري متوسط",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح خشن",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كركم أو بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "حبهان",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ورق جرايد وورق تغليف شفاف وفويل وأكياس",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "أكياس فريزر مزدوجة"
+      },
+      {
+        "name": "قماش للف السمك",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "ورق مناديل"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل السمك كويس لحد ما تشيل أي شوائب أو زلال من الخياشيم."
+      },
+      {
+        "order": 2,
+        "instruction": "لف السمك بقطعة قماش واربطه وعلّقه والذيل لفوق والراس لتحت. لو مش هتقدر، استخدم زجاجة بلاستيك مقطوعة الراس وحط في قاعها ورق جرايد أو مناديل وثبّت السمك والذيل لفوق."
+      },
+      {
+        "order": 3,
+        "instruction": "سيب البوري 12 ساعة عشان يجف تمامًا، وممكن تحط مناديل جوه الخياشيم."
+      },
+      {
+        "order": 4,
+        "instruction": "في وعا اخلط الملح الخشن مع الشطة والكركم (والحبهان)."
+      },
+      {
+        "order": 5,
+        "instruction": "املأ الخياشيم كويس بخلطة الملح عشان التمليح ميفسدش."
+      },
+      {
+        "order": 6,
+        "instruction": "حط السمك في كيس وفضّيه من الهوا، وبعدين لفّه بورق التغليف وبعدين فويل وبعدين أكياس تانية."
+      },
+      {
+        "order": 7,
+        "instruction": "سيبه في درجة حرارة الأوضة من 10 أيام لأسبوعين على الأقل."
+      }
+    ],
+    "tips": [
+      "للمرة الأولى الأحسن تشتريه من محل موثوق، التمليح الغلط خطير على الصحة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-561"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.masrtimes.com/515188"
+  ],
+  "coreIds": [
+    "mullet"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "breakfast",
+    "lunch"
+  ],
+  "curingDays": [
+    10,
+    14
+  ]
+}

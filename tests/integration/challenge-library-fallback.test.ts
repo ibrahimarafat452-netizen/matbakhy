@@ -34,7 +34,7 @@ describe('a failed challenge falls back to the library', () => {
 
   it('a name the library does not have answers with library dishes under an honest substitution flag, not a 403', async () => {
     const { c, p } = spy();
-    const res = await handleGenerate(postGenerate(dishBody('سوشي'), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    const res = await handleGenerate(postGenerate(dishBody('باستا ألفريدو'), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(200);
     const body = (await res.json()) as GenerateResponse;
     expect(body.metadata.dishNotInLibrary).toBe(true);

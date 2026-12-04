@@ -1,0 +1,139 @@
+{
+  "id": "wd-075",
+  "name": "سلطة كول سلو",
+  "recipe": {
+    "name": "سلطة كول سلو",
+    "description": "كرنب وجزر في صلصة كريمية حلوة من المايونيز والحليب والخل، بتتبرّد قبل التقديم.",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كرنب مقطع شرايح صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر مبشور",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "كرنب زيادة"
+      },
+      {
+        "name": "بصل أبيض مفروم صغير",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "سكر",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عسل"
+      },
+      {
+        "name": "حليب",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "خل أبيض",
+        "quantity": 0.75,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عصير ليمون"
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخفق السكر والملح والفلفل والحليب والمايونيز والخل وعصير الليمون كويس لحد ما الخليط يبقى متجانس."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكرنب المقطع والبصل والجزر المبشور وقلّب لحد ما يتغطوا بالصلصة."
+      },
+      {
+        "order": 3,
+        "instruction": "غطّي الوعاء وحطه في التلاجة من ساعتين لتلات ساعات قبل التقديم."
+      }
+    ],
+    "tips": [
+      "قطّع الكرنب والجزر صغير عشان تطلع زي السلطة الجاهزة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-075"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/7451/%D8%B3%D9%84%D8%B7%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D9%84-%D8%B3%D9%84%D9%88/%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "cabbage"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}
