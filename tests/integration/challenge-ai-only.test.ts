@@ -7,6 +7,7 @@ import { mockValidRecipes } from '../../functions/_lib/mock';
 import type { Env } from '../../functions/_lib/types';
 import type { GenerateResponse, ApiError } from '../../src/lib/recipe-engine/schema';
 import { memKv } from '../helpers/kv';
+import { resetIpBurst } from '../../functions/_lib/quota';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
@@ -60,9 +61,26 @@ describe('challenge only guards the AI path', () => {
     const { p } = spy();
     const env = prod({ QUOTA_KV: kv as never });
     for (let i = 0; i < 24; i++) {
-      const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'جرجير' }], mealType: 'dinner' }), timedOut), env, { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+      const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner' }), timedOut), env, { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
       expect(res.status).toBe(403);
     }
     expect(puts).toBeLessThanOrEqual(2); // 24 rejections x 2 counters = 48 bumps -> at most 1 flush per kind
+  });
+  it('a pantry item on its own is answered before the challenge, never with one (audit 2026-12-04)', async () => {
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'ثوم' }], mealType: 'dinner' }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(422);
+    expect(((await res.json()) as ApiError).error.code).toBe('NO_VALID_RECIPES');
+    expect(c.n).toBe(0);
+  });
+  it('a typed dish name reaches the library dish, not the typo matcher (كشري is not كاري)', async () => {
+    resetIpBurst();
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'كشري' }], mealType: 'lunch' }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(200);
+    const b = (await res.json()) as GenerateResponse;
+    expect(b.metadata.model).toBe('library');
+    expect(b.recipes[0]!.name).toContain('كشري');
+    expect(c.n).toBe(0);
   });
 });

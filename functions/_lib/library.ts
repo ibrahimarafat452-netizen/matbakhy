@@ -291,6 +291,20 @@ const dishNameScore = (pick: string, dishName: string): number => {
   return 0;
 };
 
+/** A typed pick that IS a dish name (كشري, سمبوسك) must reach dishNameLibrary, never the typo matcher:
+ *  كشري is one letter from كاري, so fuzzyMatchCatalog turned a koshari request into a curry (2026-12-04 audit:
+ *  a POST with كشري answered 403 CHALLENGE instead of the كشري dish). Exact name or head word only - a fuzzy
+ *  hit here would swallow real ingredient typos. */
+export function looksLikeDishName(name: string, index: LibraryIndexEntry[]): boolean {
+  const p = stripArticle(normalizeText(name));
+  if (p.length < 3) return false;
+  return index.some((e) => {
+    const d = normalizeText(e.name);
+    if (!d) return false;
+    return p === d || stripArticle(d.split(' ')[0] ?? '') === p;
+  });
+}
+
 /** Dishes whose NAME the cook just typed. Runs only when nothing matched on ingredients, so it never overrides a real
  *  core match, and it only ever returns reviewed library dishes - never an invention (QA round 9: a typo variant used
  *  to fall through to the AI chain and come back as a fabricated mock dish). */
@@ -317,11 +331,16 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
   const have = haveSet(ctx);
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   if (!sel.size || sel.size > 2) return [];
+  const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
-    .filter((e) => e.coreIds.some((id) => sel.has(id)) && (e.allIds ?? e.coreIds).filter((id) => !have.has(id)).length <= 2 && sensibleOutside(e, ctx, sel))
+    .filter((e) => e.coreIds.some((id) => sel.has(id)) && (e.allIds ?? e.coreIds).filter((id) => !have.has(id)).length <= 2 && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
   if (!cands.length) return [];
-  return diversify(rankForDay(cands, ctx), limit);
+  // Same owner rule as every other pool: a protein the cook picked is never answered with a dish that ignores it
+  // (audit 2026-12-04: a chicken+rice snack led with رز بلبن, which has no chicken in it).
+  const proteinHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
+  const ranked = rankForDay(cands, ctx);
+  return diversify(proteins.length ? [...ranked].sort((a, b) => proteinHits(b.e) - proteinHits(a.e)) : ranked, limit);
 }
 
 /** LIBRARY_MULTI=1 (default off): every strong match (diversified, best first) followed by the near misses (1-2 core items missing,

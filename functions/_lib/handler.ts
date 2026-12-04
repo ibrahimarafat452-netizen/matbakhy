@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { closestLibrary, dishNameLibrary, haveSet, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary } from './library';
+import { closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary } from './library';
 import { rankDishes } from './scoring';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -118,13 +118,26 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const parsed = generateRequestSchema.safeParse(raw);
   if (!parsed.success) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
   const clean = sanitizeRequest(parsed.data);
+  const dishMode = clean.mode === 'dish';
+  const invent = clean.mode === 'invent' || dishMode; // both skip the library and ask the provider for exactly one dish
+  if (clean.mode === 'invent' && env.INVENT_ENABLED !== '1') return fail('AI_UNAVAILABLE', 503, { hint: t.api.retryHint });
+  // Dish-by-name AI (main 2026-12-03 9:25, default OFF): a name that carries a haram term never reaches a provider or the quota.
+  if (dishMode && env.DISH_AI_ENABLED !== '1') return fail('AI_UNAVAILABLE', 503, { hint: t.api.retryHint });
+  if (dishMode && haramHit(clean.dishName ?? '')) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  // The index is read before the names are resolved: a typed name that IS a dish name must not be "corrected" into a
+  // different ingredient by the typo matcher (كشري -> كاري, audit 2026-12-04). Same read the library block used later.
+  let libraryIndex: LibraryIndexEntry[] = [];
+  if (!invent && env.LIBRARY_ENABLED === '1') {
+    try { libraryIndex = await loadLibraryIndex(env, deps.libraryIndex); } catch { libraryIndex = []; }
+  }
   // Contract v1.1: a known catalog id wins over the name, so providers and the validator see the canonical name.
   // M2: a typed-in name is corrected to the catalog when it is a near miss (طمطم → طماطم) and refused when it is mash
   // («asdf», «!!!», «فراخ bxb»): junk never reaches the library, a provider or the quota. Nothing is charged here.
   clean.ingredients = clean.ingredients.flatMap((i) => {
     const hit = i.id ? getById(i.id) : undefined;
     if (hit) return [{ ...i, name: hit.nameAr }];
-    const r = resolveInput(i.name, { strict: false });
+    // A dish name goes to dishNameLibrary as typed: no typo correction, no provider invention.
+    const r = resolveInput(i.name, { strict: looksLikeDishName(i.name, libraryIndex) });
     if (r.kind === 'catalog') return [{ ...i, id: r.ingredient.id, name: r.ingredient.nameAr }];
     if (r.kind === 'custom' && customNameOk(r.nameAr)) return [{ ...i, name: r.nameAr }];
     console.warn('ingredient refused: not a usable ingredient name');
@@ -139,12 +152,6 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const weakOnly = ctx.selected.some((s) => s.role !== 'pantry') && ctx.selected.every((s) => s.role === 'pantry' || WEAK_IDS.has(s.key));
   // «فاجئني» invent mode (owner 2026-12-02): server flag gates it (dark everywhere until the owner approves after
   // his phone test). Invent never matches or falls back to the library server-side — the client falls back instead.
-  const dishMode = clean.mode === 'dish';
-  const invent = clean.mode === 'invent' || dishMode; // both skip the library and ask the provider for exactly one dish
-  if (clean.mode === 'invent' && env.INVENT_ENABLED !== '1') return fail('AI_UNAVAILABLE', 503, { hint: t.api.retryHint });
-  // Dish-by-name AI (main 2026-12-03 9:25, default OFF): a name that carries a haram term never reaches a provider or the quota.
-  if (dishMode && env.DISH_AI_ENABLED !== '1') return fail('AI_UNAVAILABLE', 503, { hint: t.api.retryHint });
-  if (dishMode && haramHit(clean.dishName ?? '')) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
   if (ctx.selected.length === 0 && !invent) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
   if (weakOnly && !invent) return fail('NO_VALID_RECIPES', 422, { hint: t.api.weakOnlyHint });
 
@@ -167,10 +174,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // provider call. Whether a library serve uses one of the device's 5/day is owner decision (a), flag-gated.
   let libraryHit: Recipe | null = null;
   let libraryMore: Recipe[] = [];
-  let libraryIndex: LibraryIndexEntry[] = [];
   if (!invent && env.LIBRARY_ENABLED === '1') {
     try {
-      libraryIndex = await loadLibraryIndex(env, deps.libraryIndex);
       const entry = matchLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1');
       if (entry) libraryHit = await loadLibraryDish(env, entry.id, deps.libraryDishes, entry);
       if (env.LIBRARY_MULTI === '1') {
@@ -228,6 +233,13 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
       return json(body, 200, headers);
     }
+  }
+  // A pantry item on its own (garlic, salt, oil) is not a request for a dish: answer honestly BEFORE the challenge and
+  // the reservation. It used to sit after them, so ثوم alone got a Turnstile challenge instead of the pantry hint
+  // (audit 2026-12-04: a POST with ثوم -> 403 CHALLENGE_REQUIRED).
+  if (pantryOnly && !invent) {
+    log('generate', { requestId, outcome: 'pantry-only', ms: now() - started });
+    return fail('NO_VALID_RECIPES', 422, { hint: t.api.pantryOnlyHint });
   }
   if (!(pureLibrary ? libraryBurstGate(device.id, env, now()) : burstGate(device.id, env, now()))) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
   // Turnstile guards only what costs something: the AI path (main 2026-12-03 9:49). A library answer is a public static asset anyway,
@@ -292,12 +304,6 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId }, quota: { ...r.quota } };
       log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
       return json(body, 200, headers);
-    }
-    // a pantry item on its own is not a request for a dish, and asking AI to invent one would be nonsense
-    if (pantryOnly) {
-      await r.refund();
-      log('generate', { requestId, outcome: 'pantry-only', ms: now() - started });
-      return fail('NO_VALID_RECIPES', 422, { hint: t.api.pantryOnlyHint });
     }
     // nothing in the library: fall through to the chain. The reservation stays counted - this is a real generation.
     log('generate', { requestId, outcome: 'library-empty-ai', ms: now() - started });
