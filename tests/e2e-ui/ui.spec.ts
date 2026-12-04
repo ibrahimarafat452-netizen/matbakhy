@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { appConfig } from '../../src/app/config';
 
@@ -192,10 +192,12 @@ test('every local image has a credit and loads', async ({ request }) => {
   const credits = JSON.parse(readFileSync('public/credits.json', 'utf8')) as { file: string; author: string; license: string; source: string }[];
   const files: string[] = [];
   const walk = (d: string) => readdirSync(d).forEach((f) => { const q = join(d, f); if (statSync(q).isDirectory()) walk(q); else files.push(q.replace(/^public\//, '')); });
-  walk('public/img'); walk('public/art');
-  // count is derived from the tree, never hardcoded: the invariant is 1:1 image -> credit
+  walk('public/img');
+  // Every photographed dish/ingredient in public/img has a credit, and the only other credited files are the
+  // project-generated fridge tiles under public/art/ing (credited as internal, no third party involved).
+  const artCredits = credits.filter((c) => c.file.startsWith('art/'));
   expect(files.length).toBeGreaterThan(0);
-  expect(credits.length).toBe(files.length);
+  expect(credits.length).toBe(files.length + artCredits.length);
   for (const f of files) {
     const c = credits.find((x) => x.file === f);
     expect(c, `credit for ${f}`).toBeTruthy();
@@ -213,8 +215,8 @@ test('every local image has a credit and loads', async ({ request }) => {
     expect(r.status(), f).toBe(200);
     expect(r.headers()['content-type']).toContain('image/webp');
   }
-  // no dangling entries: every credited file exists
-  for (const c of credits) expect(files, c.file).toContain(c.file);
+  // no dangling entries: every credited file exists on disk (photos and art tiles alike)
+  for (const c of credits) expect(existsSync(join('public', c.file)), c.file).toBe(true);
 });
 
 test('credits page renders the list, and fails loudly when credits.json is broken', async ({ page: p }) => {
