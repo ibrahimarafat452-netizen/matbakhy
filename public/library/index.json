@@ -3830,7 +3830,8 @@
   "mealTypes": [
    "lunch",
    "dinner"
-  ]
+  ],
+  "kind": "both"
  },
  {
   "id": "hm-008",
@@ -4090,7 +4091,8 @@
    "breakfast",
    "dinner",
    "snack"
-  ]
+  ],
+  "kind": "both"
  },
  {
   "id": "hm-029",
@@ -4138,7 +4140,8 @@
   "mealTypes": [
    "lunch",
    "dinner"
-  ]
+  ],
+  "kind": "side"
  },
  {
   "id": "hm-034",
@@ -4154,7 +4157,8 @@
    "breakfast",
    "dinner",
    "snack"
-  ]
+  ],
+  "kind": "side"
  },
  {
   "id": "hm-037",
@@ -8669,8 +8673,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "fish",
-   "garlic",
-   "olive_oil"
+   "garlic"
   ],
   "reviewed": true,
   "hasContent": true,

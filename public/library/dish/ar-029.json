@@ -42,7 +42,7 @@
         "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "زنجبيل مطحون",
@@ -90,7 +90,7 @@
         "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "كزبرة خضرا مفرومة",
@@ -98,7 +98,7 @@
         "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "ملح",
@@ -122,7 +122,7 @@
         "unit": "piece",
         "ingredientType": "selected",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "زيتون أخضر منزوع النوى",
@@ -130,7 +130,7 @@
         "unit": "g",
         "ingredientType": "selected",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "عصير ليمون طازج",
@@ -138,7 +138,7 @@
         "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": true
       }
     ],
     "steps": [

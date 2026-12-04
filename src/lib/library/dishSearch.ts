@@ -1,7 +1,7 @@
 import { normalizeText } from '@/lib/ingredients/normalize';
 
 /** Offline dish-name search over the static library index. Pure: no network, no storage, no server cost. */
-export type DishEntry = { id: string; name: string; aliases?: string[]; hasContent?: boolean; reviewed?: boolean };
+export type DishEntry = { id: string; name: string; aliases?: string[]; hasContent?: boolean; reviewed?: boolean; kind?: 'dish' | 'side' | 'both' };
 export type DishHit = { id: string; name: string; score: number };
 
 /** Common spoken names mapped to the name stored in the library. Keys and values are matched after normalization. */
@@ -88,7 +88,7 @@ export function searchDishes(index: DishEntry[], query: string, limit = 6): Dish
   if (q.length < 2 || !qw.length) return [];
   const hits: DishHit[] = [];
   for (const e of index) {
-    if (e.hasContent === false) continue; // serving follows content: the reviewed badge is provenance, not a gate (2026-12-04)
+    if (e.hasContent === false || e.kind === 'side') continue; // a side-only record is never a dish hit; serving follows content: the reviewed badge is provenance, not a gate (2026-12-04)
     let best = 0;
     for (const l of labels(e)) { const s = scoreOne(q, qw, l); if (s > best) best = s; if (best === 100) break; }
     if (best > 0) hits.push({ id: e.id, name: e.name, score: best });
@@ -113,7 +113,7 @@ export function searchDishes(index: DishEntry[], query: string, limit = 6): Dish
 export function closestDishes(index: DishEntry[], query: string, limit = 4): DishHit[] {
   const qw = words(query);
   if (!qw.length) return [];
-  const scored = index.filter((e) => e.hasContent !== false).map((e) => {
+  const scored = index.filter((e) => e.hasContent !== false && e.kind !== 'side').map((e) => {
     const nw = words(e.name);
     let s = 0;
     for (const w of qw) {

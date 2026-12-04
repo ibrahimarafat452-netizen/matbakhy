@@ -16,11 +16,21 @@ describe('lemon, olives, thyme and herbs never block these dishes', () => {
       for (const s of SOFT_IDS) expect(d.coreIds, `${id} file ${s}`).not.toContain(s);
       const e = index.find((x) => x.id === id)!;
       for (const s of SOFT_IDS) expect(e.coreIds, `${id} index ${s}`).not.toContain(s);
-      for (const l of d.recipe.ingredients) if (SOFT_LINE.test(l.name) && !OIL.test(l.name)) expect(l.core, `${id}: ${l.name}`).toBeFalsy();
+      for (const l of d.recipe.ingredients) if (SOFT_LINE.test(l.name) && !(OIL.test(l.name) && id !== 'wd-056')) expect(l.core, `${id}: ${l.name}`).toBeFalsy();
     });
   }
   it('the main ingredients stay essential', () => {
     const need: Record<string, string> = { 'ar-029': 'chicken', 'lt-005': 'fish', 'tb-116': 'potato', 'wd-019': 'chicken', 'wd-056': 'fish' };
     for (const [id, c] of Object.entries(need)) expect(index.find((x) => x.id === id)!.coreIds, id).toContain(c);
+  });
+});
+
+describe('wd-056 olive oil is optional (Ibrahim via main 2026-12-04)', () => {
+  it('oil line core false, olive_oil not in coreIds, not blocking', () => {
+    const d = JSON.parse(readFileSync('public/library/dish/wd-056.json', 'utf8'));
+    expect(d.recipe.ingredients.find((l: { name: string }) => OIL.test(l.name)).core).toBe(false);
+    expect(d.coreIds).toEqual(['fish', 'garlic']);
+    const e = JSON.parse(readFileSync('public/library/index.json', 'utf8')).find((x: { id: string }) => x.id === 'wd-056');
+    expect(e.coreIds).toEqual(['fish', 'garlic']);
   });
 });

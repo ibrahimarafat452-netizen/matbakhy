@@ -1,0 +1,59 @@
+import { readFileSync } from 'node:fs';
+import { describe, it, expect } from 'vitest';
+import { searchDishes, closestDishes } from '../../src/lib/library/dishSearch';
+import { matchLibrary, closestLibrary, dishNameLibrary } from '../../functions/_lib/library';
+import type { LibraryIndexEntry } from '../../src/contract/library';
+import { sidesFor, type SidesData } from '../../src/lib/sides';
+
+/** Ibrahim via main 2026-12-04: hm-033 and hm-034 are sides only; hm-027 and hm-007 are both. One record each, never counted twice. */
+const index = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as (LibraryIndexEntry & { kind?: string })[];
+const sides = JSON.parse(readFileSync('public/library/sides.json', 'utf8')) as SidesData & { sides: { id: string; dishId?: string; needs: string[] }[] };
+const KIND: Record<string, string> = { 'hm-033': 'side', 'hm-034': 'side', 'hm-027': 'both', 'hm-007': 'both' };
+const byId = new Map(index.map((e) => [e.id, e]));
+
+describe('kind: side | dish | both', () => {
+  it('the four records carry the agreed kind, in the index and in the dish file', () => {
+    for (const [id, k] of Object.entries(KIND)) {
+      expect(byId.get(id)?.kind, id).toBe(k);
+      expect(JSON.parse(readFileSync(`public/library/dish/${id}.json`, 'utf8')).kind, id).toBe(k);
+    }
+  });
+  it('every side with a dishId points at one record of kind side or both, and no dishId is used twice', () => {
+    const seen = new Set<string>();
+    for (const s of sides.sides) {
+      if (!s.dishId) continue;
+      expect(seen.has(s.dishId), `dishId ${s.dishId} used twice`).toBe(false);
+      seen.add(s.dishId);
+      expect(['side', 'both'], s.id).toContain(byId.get(s.dishId)?.kind);
+    }
+    for (const [id, k] of Object.entries(KIND)) expect(seen.has(id), `${id} (${k}) has a side entry`).toBe(true);
+  });
+  it('every record of kind side or both has a side entry; the counts add up with nothing counted twice', () => {
+    const linked = new Set(sides.sides.map((s) => s.dishId).filter(Boolean));
+    const sideOrBoth = index.filter((e) => e.kind === 'side' || e.kind === 'both');
+    for (const e of sideOrBoth) expect(linked.has(e.id), e.id).toBe(true);
+    const dishes = index.filter((e) => e.kind !== 'side');
+    const sideOnly = index.filter((e) => e.kind === 'side');
+    expect(dishes.length + sideOnly.length).toBe(index.length);
+    expect(new Set(index.map((e) => e.id)).size).toBe(index.length);
+    expect(sideOnly.map((e) => e.id).sort()).toEqual(['hm-033', 'hm-034']);
+  });
+  it('a side-only record is never a dish: not searched, not matched, not served by name', () => {
+    expect(searchDishes(index, 'طحينة بالليمون').map((h) => h.id)).not.toContain('hm-034');
+    expect(searchDishes(index, 'سلطة خضرا بالليمون').map((h) => h.id)).not.toContain('hm-033');
+    expect(closestDishes(index, 'طحينة بالليمون').map((h) => h.id)).not.toContain('hm-034');
+    const ctx = (keys: string[]) => ({ selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantry: [], pantryKeys: [], mealType: 'dinner', excluded: [], servings: 2, invent: false }) as never;
+    for (const keys of [['tahini'], ['lettuce', 'cucumber']]) {
+      expect(['hm-033', 'hm-034']).not.toContain(matchLibrary(ctx(keys), index, true)?.id);
+      expect(closestLibrary(ctx(keys), index, true, 10).map((e) => e.id)).not.toEqual(expect.arrayContaining(['hm-033']));
+      expect(closestLibrary(ctx(keys), index, true, 10).map((e) => e.id)).not.toContain('hm-034');
+      expect(dishNameLibrary(ctx(keys), index, true, 10).map((e) => e.id)).not.toContain('hm-034');
+    }
+  });
+  it('a both record is still a dish: searchable, and it also shows as a side with its needs', () => {
+    expect(searchDishes(index, 'سلطة تونة بالليمون').map((h) => h.id)).toContain('hm-007');
+    const data = sides as unknown as SidesData;
+    const items = sidesFor(data, { dishType: 'rice' }, new Set(['tuna', 'cucumber', 'tomato']), 10);
+    expect(items.map((i) => i.side.id)).toContain('tuna_salad');
+  });
+});

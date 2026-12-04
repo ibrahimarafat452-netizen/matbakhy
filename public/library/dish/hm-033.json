@@ -100,5 +100,6 @@
   "mealTypes": [
     "lunch",
     "dinner"
-  ]
+  ],
+  "kind": "side"
 }

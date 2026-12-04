@@ -91,5 +91,6 @@
     "breakfast",
     "dinner",
     "snack"
-  ]
+  ],
+  "kind": "side"
 }

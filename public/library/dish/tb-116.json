@@ -49,7 +49,7 @@
         "unit": "piece",
         "ingredientType": "selected",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "زيتون",
@@ -57,7 +57,7 @@
         "unit": "g",
         "ingredientType": "selected",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "بصل",

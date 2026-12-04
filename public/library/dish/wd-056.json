@@ -25,8 +25,8 @@
         "quantity": 2,
         "unit": "tbsp",
         "ingredientType": "selected",
-        "core": true,
-        "optional": false
+        "core": false,
+        "optional": true
       },
       {
         "name": "عصير ليمون طازج",
@@ -34,7 +34,7 @@
         "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "ثوم مهروس",
@@ -50,7 +50,7 @@
         "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "كزبرة خضرة مفرومة",
@@ -58,7 +58,7 @@
         "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": true
       },
       {
         "name": "ملح وربع صغيرة فلفل أسود",
@@ -74,7 +74,7 @@
         "unit": "piece",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": true
       }
     ],
     "steps": [
@@ -118,8 +118,7 @@
   ],
   "coreIds": [
     "fish",
-    "garlic",
-    "olive_oil"
+    "garlic"
   ],
   "cuisine": "عالمي",
   "dishType": "fish",

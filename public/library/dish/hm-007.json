@@ -109,5 +109,6 @@
   "mealTypes": [
     "lunch",
     "dinner"
-  ]
+  ],
+  "kind": "both"
 }

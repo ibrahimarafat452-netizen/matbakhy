@@ -23,17 +23,20 @@ describe('dish search over the real 597-dish index', () => {
 
   it('has the full index', () => expect(idx.length).toBe(597));
   it('exact name finds the dish first', () => {
-    for (const e of idx) { const r = searchDishes(idx, e.name, 6); expect(r.map((x) => x.id), e.name).toContain(e.id); expect(r[0]!.score, e.name).toBe(100); }
+    for (const e of idx.filter((x) => (x as { kind?: string }).kind !== 'side')) { // REPLAY NOTE: side-only records (kind 'side') are not dishes, so not searchable (Ibrahim 2026-12-04)
+      const r = searchDishes(idx, e.name, 6); expect(r.map((x) => x.id), e.name).toContain(e.id); expect(r[0]!.score, e.name).toBe(100); }
   }, 60000);
   it('hamza / ta marbuta / ya forms and diacritics still find it', () => {
-    for (const e of idx) {
+    for (const e of idx.filter((x) => (x as { kind?: string }).kind !== 'side')) { // REPLAY NOTE: side-only records (kind 'side') are not dishes, so not searchable (Ibrahim 2026-12-04)
+     
       expect(searchDishes(idx, deHamza(strip(e.name)), 12).map((x) => x.id), e.name).toContain(e.id);
       expect(searchDishes(idx, tashkeel(strip(e.name)), 12).map((x) => x.id), e.name).toContain(e.id);
     }
   }, 60000);
   it('one dropped letter in a name still finds it (long names)', () => {
     let tested = 0;
-    for (const e of idx) { const n = strip(e.name); if (n.replace(/ /g, '').length < 7) continue; tested++; expect(searchDishes(idx, typo(n), 20).map((x) => x.id), e.name).toContain(e.id); }
+    for (const e of idx.filter((x) => (x as { kind?: string }).kind !== 'side')) { // REPLAY NOTE: side-only records (kind 'side') are not dishes, so not searchable (Ibrahim 2026-12-04)
+      const n = strip(e.name); if (n.replace(/ /g, '').length < 7) continue; tested++; expect(searchDishes(idx, typo(n), 20).map((x) => x.id), e.name).toContain(e.id); }
     expect(tested).toBeGreaterThan(300);
   }, 60000);
   it('article ال and aliases', () => {

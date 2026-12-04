@@ -100,5 +100,6 @@
     "breakfast",
     "dinner",
     "snack"
-  ]
+  ],
+  "kind": "both"
 }

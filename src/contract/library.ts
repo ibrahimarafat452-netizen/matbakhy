@@ -31,6 +31,9 @@ export const libraryIndexEntrySchema = z.strictObject({
   /** true when the item is served as it is (bread, pickles, tahini, a cold salad, yogurt): no steps to cook.
    *  The spread shows it as «تتقدّم زي ما هي» instead of opening a step screen (Ibrahim via main 2026-12-03). */
   servedAsIs: z.boolean().optional(),
+  /** what the record is (Ibrahim via main 2026-12-04): 'dish' (default) is served as a main dish; 'side' only appears under «كمّل سفرتك» and never as a dish
+   *  (not matched, not searched, not counted as a dish); 'both' is a dish AND a side. One record, never two. */
+  kind: z.enum(['dish', 'side', 'both']).optional(),
   /** preference tags (public/library/tags.json, merged at load). Absent = untagged: never matches a selected preference. */
   healthy: z.boolean().optional(),
   quick: z.boolean().optional(),
@@ -65,6 +68,9 @@ export const libraryDishSchema = z.strictObject({
   sources: z.array(z.string().max(500)).max(10).optional(),
   /** a سفرة item served as it is (pickles, tahini, bread, a cold salad): no cooking steps */
   servedAsIs: z.boolean().optional(),
+  /** what the record is (Ibrahim via main 2026-12-04): 'dish' (default) is served as a main dish; 'side' only appears under «كمّل سفرتك» and never as a dish
+   *  (not matched, not searched, not counted as a dish); 'both' is a dish AND a side. One record, never two. */
+  kind: z.enum(['dish', 'side', 'both']).optional(),
   /** a cured dish (فسيخ, ملوحة, مخلل): the days it needs before it is ready. Display only; cookTimeMinutes stays 0. */
   curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
 });
