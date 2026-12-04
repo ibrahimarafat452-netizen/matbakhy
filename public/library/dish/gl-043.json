@@ -93,12 +93,10 @@
         "durationMinutes": 35
       }
     ],
-    "tips": [
-      "اترك خليط الكيكة بالسميد ساعة بعد الخلط عشان السميد يشرب الزبادي، وبعدين الفرن يطلعها طرية."
-    ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "gl-043"
+    "id": "gl-043",
+    "tips": []
   },
   "reviewed": false,
   "source": "pipeline",

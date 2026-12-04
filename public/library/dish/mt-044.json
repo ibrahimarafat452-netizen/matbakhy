@@ -84,11 +84,9 @@
         "instruction": "سيبها 5 دقايق عشان تتشرب التتبيلة وقدمها مع عيش."
       }
     ],
-    "tips": [
-      "البصل يتقطع شرايح رفيعة ويتنقع في مية وليمون خمس دقايق، عشان حرارته تهدى قبل التونة والطماطم."
-    ],
     "optionalAdditions": [],
-    "matchedIngredients": []
+    "matchedIngredients": [],
+    "tips": []
   },
   "reviewed": false,
   "source": "pipeline",
