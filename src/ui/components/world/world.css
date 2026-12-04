@@ -1,5 +1,5 @@
 /* unified kitchen world (designer unified-world-spec). Every transparent overlay is pointer-events:none. */
-.world{position:relative;width:100%;height:100dvh;overflow:hidden;background:#241812;user-select:none;-webkit-user-select:none}
+.world{position:relative;width:100%;height:100dvh;overflow:hidden;overflow:clip;background:#241812;user-select:none;-webkit-user-select:none}
 .world .artwrap{position:absolute;inset:0;transition:transform 1s cubic-bezier(.22,.9,.3,1);will-change:transform}
 .world .canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .world .hot{position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:4;font:inherit}

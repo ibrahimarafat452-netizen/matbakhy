@@ -90,8 +90,14 @@ export function searchDishes(index: DishEntry[], query: string, limit = 6): Dish
     for (const l of labels(e)) { const s = scoreOne(q, qw, l); if (s > best) best = s; if (best === 100) break; }
     if (best > 0) hits.push({ id: e.id, name: e.name, score: best });
   }
+  // A name the cook typed exactly (or its variants) must not sit next to a name that is only one letter away:
+  // «كشري» used to end with «كاري خضار», which reads wrong (main 2026-12-04). When anything scores 80 or more the
+  // list is those names only; the typo-tolerant 60s are shown only when nothing better exists, which is what makes
+  // «كشرى» still find كشري.
+  const best = hits.reduce((m, h) => Math.max(m, h.score), 0);
+  const kept = best >= 80 ? hits.filter((h) => h.score >= 80) : hits;
   // shorter names first on ties: «فول» finds plain فول before long variants
-  return hits.sort((a, b) => b.score - a.score || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar')).slice(0, limit);
+  return kept.sort((a, b) => b.score - a.score || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar')).slice(0, limit);
 }
 
 /** On a miss: the closest names by the best per-word edit distance, so the user sees something to tap. */

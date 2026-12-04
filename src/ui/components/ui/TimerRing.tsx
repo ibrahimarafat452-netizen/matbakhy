@@ -38,7 +38,7 @@ export function TimerRing({ cd, size = 220, stroke = 10, light, big }: { cd: Ret
       </div>
       <div className="flex gap-3">
         <button type="button" onClick={cd.running ? cd.pause : cd.start} className={`touch inline-flex h-12 items-center gap-2 rounded-full px-5 font-bold ${light ? 'bg-golden text-olive' : 'bg-olive text-cream'}`}>
-          {cd.running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}{cd.running ? S.cook.pause : cd.left === 0 ? S.cook.reset : S.cook.resume}
+          {cd.running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}{cd.running ? S.cook.pause : cd.left === 0 ? S.cook.reset : cd.left === cd.total ? S.cook.start : S.cook.resume}
         </button>
         <button type="button" onClick={cd.reset} aria-label={S.cook.reset} className={`touch flex h-12 w-12 items-center justify-center rounded-full border-2 ${light ? 'border-cream/40 text-cream' : 'border-olive text-olive'}`}><RotateCcw size={18} aria-hidden /></button>
       </div>

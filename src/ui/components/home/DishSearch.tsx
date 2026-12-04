@@ -13,7 +13,7 @@ import { HOME_COPY } from './homeCopy';
 const C = HOME_COPY.dish;
 const rowCls = 'touch flex min-h-12 w-full items-center rounded-2xl border border-line/50 bg-cream/70 px-4 text-start text-base font-bold text-olive active:scale-[0.99]';
 
-/** «نفسك في إيه؟»: finds a library dish by its name, offline (the index is a static asset the service worker keeps).
+/** «اكتب اسم أكلتك»: finds a library dish by its name, offline (the index is a static asset the service worker keeps).
  *  A miss shows the closest names and the ingredient search; the AI path runs only when the cook taps for it. */
 export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const nav = useNavigate();

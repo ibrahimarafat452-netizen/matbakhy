@@ -9,6 +9,18 @@ const tashkeel = (s: string) => s.split('').map((c) => (/\s/.test(c) ? c : c + '
 const typo = (s: string) => { const ws = s.split(' '); let k = 0; ws.forEach((w, j) => { if (w.length > ws[k]!.length) k = j; }); const w = ws[k]!; const i = Math.floor(w.length / 2); ws[k] = w.slice(0, i) + w.slice(i + 1); return ws.join(' '); };
 
 describe('dish search over the real 535-dish index', () => {
+  it('an exact name never lists a one-letter-away dish next to it (كشري must not end with كاري)', () => {
+    const r = searchDishes(idx, 'كشري', 12);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.map((x) => x.name).join(' ')).not.toContain('كاري');
+    for (const h of r) expect(h.score, h.name).toBeGreaterThanOrEqual(80);
+  });
+
+  it('the typo form still finds the dish when nothing scores high', () => {
+    const r = searchDishes(idx, 'كشرى', 12);
+    expect(r.map((x) => x.name).join(' ')).toContain('كشري');
+  });
+
   it('has the full index', () => expect(idx.length).toBe(535));
   it('exact name finds the dish first', () => {
     for (const e of idx) { const r = searchDishes(idx, e.name, 6); expect(r.map((x) => x.id), e.name).toContain(e.id); expect(r[0]!.score, e.name).toBe(100); }
