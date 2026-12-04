@@ -62,7 +62,9 @@ describe('sides fit the dish', () => {
     expect(g('tb-103')!.ids).toContain('bread'); expect(g('tb-125')!.ids[0]).toBe('white_rice');
     expect(g('wd-061')!.ids).not.toContain('pickles'); expect(g('eg-554')!.ids).not.toContain('bread');
     expect(g('wd-079')!.ids[0]).toBe('white_rice');
-    for (const id of ['eg-565', 'hm-047', 'gl-022', 'gl-045']) expect(g(id)!.ids, id).not.toContain('white_rice');
+    for (const id of ['eg-565', 'hm-047']) expect(g(id)!.ids, id).not.toContain('white_rice');
+    // reviewer batch 1: gl-022 and gl-045 are now dishType side, so they take no side
+    for (const id of ['gl-022', 'gl-045']) expect(g(id), id).toBeNull();
     expect(g('gl-020')).toBeNull(); expect(g('wd-078')).toBeNull(); expect(g('eg-566')).toBeNull();
   });
   it('not one fixed set: across the library, many different side sets per type', () => {

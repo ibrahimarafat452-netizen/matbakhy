@@ -57,6 +57,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
       }
     ],
     "steps": [

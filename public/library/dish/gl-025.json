@@ -12,7 +12,7 @@
     "name": "فطار بسطرمة وجبنة رومي",
     "description": "طاسة فطار بالبسطرمة والرومي والبيض.",
     "mealType": "breakfast",
-    "dishType": "dip",
+    "dishType": "eggs",
     "servings": 2,
     "prepTimeMinutes": 3,
     "cookTimeMinutes": 6,
@@ -90,7 +90,7 @@
       }
     ],
     "tips": [
-      "اسحب البسطرمة في الطاسة نص دقيقة بس، وبعدين انزل البيض فوقها قبل ما تدوب الجبنة الرومي."
+      "ماتحمّرش البسطرمة أكتر من دقيقة عشان ماتنشفش، وخلّي النار متوسطة وانت بتدوّب الجبنة."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
@@ -102,7 +102,7 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "dip",
+  "dishType": "eggs",
   "mealTypes": [
     "breakfast",
     "dinner",

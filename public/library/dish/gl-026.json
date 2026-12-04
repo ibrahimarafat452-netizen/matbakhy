@@ -11,7 +11,7 @@
     "name": "ساندوتش بيض وجبنة بيضاء",
     "description": "ساندوتش فطار بسيط.",
     "mealType": "breakfast",
-    "dishType": "eggs",
+    "dishType": "sandwich",
     "servings": 2,
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 6,
@@ -84,7 +84,7 @@
       }
     ],
     "tips": [
-      "البيض يتقلب في الطاسة لحد ما يبقى كريمي، وفتّت الجبنة البيضا عليه قبل ما يتحشي في العيش."
+      "اقلي البيض على نار متوسطة من غير ما يجف، وفتّت الجبنة البيضا في العيش عشان الحشو يبقى طري."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
@@ -96,7 +96,7 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "eggs",
+  "dishType": "sandwich",
   "mealTypes": [
     "breakfast",
     "dinner"

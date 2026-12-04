@@ -10,8 +10,8 @@
   "recipe": {
     "name": "فتوش بالعيش المحمّص",
     "description": "سلطة شامية بالعيش المقرمش.",
-    "mealType": "breakfast",
-    "dishType": "pastry",
+    "mealType": "lunch",
+    "dishType": "salad",
     "servings": 4,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 5,
@@ -118,8 +118,9 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "pastry",
+  "dishType": "salad",
   "mealTypes": [
-    "breakfast"
+    "lunch",
+    "dinner"
   ]
 }

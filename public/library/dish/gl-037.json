@@ -70,7 +70,7 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "اسلق المكرونة 10 دقايق.",
+        "instruction": "اسلق المكرونة 10 دقايق في مية متملحة وصفّيها.",
         "durationMinutes": 10
       },
       {

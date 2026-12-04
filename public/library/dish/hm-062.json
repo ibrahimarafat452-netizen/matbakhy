@@ -10,7 +10,7 @@
     "name": "عصيدة دقيق باللبن",
     "description": "عصيدة حلوة بسيطة.",
     "mealType": "breakfast",
-    "dishType": "pastry",
+    "dishType": "dessert",
     "servings": 3,
     "prepTimeMinutes": 3,
     "cookTimeMinutes": 10,
@@ -84,7 +84,7 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "pastry",
+  "dishType": "dessert",
   "mealTypes": [
     "breakfast"
   ]

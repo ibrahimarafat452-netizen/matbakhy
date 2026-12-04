@@ -74,7 +74,6 @@
   "dishType": "dip",
   "mealTypes": [
     "breakfast",
-    "dinner",
     "snack"
   ]
 }

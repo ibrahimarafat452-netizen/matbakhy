@@ -1,12 +1,12 @@
 {
   "id": "hm-048",
-  "name": "طعمية بالفول الأخضر والبقدونس",
+  "name": "طعمية خضرا بالبقدونس والكزبرة",
   "cuisine": "egyptian",
   "coreIds": [
     "fava"
   ],
   "recipe": {
-    "name": "طعمية بالفول الأخضر والبقدونس",
+    "name": "طعمية خضرا بالبقدونس والكزبرة",
     "description": "طعمية مقلية بالأخضر.",
     "mealType": "breakfast",
     "dishType": "fried",

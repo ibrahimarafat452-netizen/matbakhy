@@ -3,6 +3,7 @@
   "name": "تبولة بالبرغل",
   "cuisine": "lebanese",
   "coreIds": [
+    "parsley",
     "bulgur",
     "green_onion"
   ],
@@ -30,7 +31,7 @@
         "quantity": 3,
         "unit": "bunch",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {

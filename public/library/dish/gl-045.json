@@ -10,7 +10,7 @@
     "name": "بطاطس بالجبنة الموتزاريلا",
     "description": "بطاطس مهروسة بالجبنة.",
     "mealType": "lunch",
-    "dishType": "stew",
+    "dishType": "side",
     "servings": 3,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 30,
@@ -68,7 +68,7 @@
       }
     ],
     "tips": [
-      "بطاطس بالموتزاريلا تتشوّح الأول في الفرن لحد ما تتحمّر، وبعدين الجبنة تتحط في الآخر لحد ما تسيح."
+      "اهرس البطاطس وهي سخنة عشان تطلع ناعمة، وحط الموتزاريلا في آخر الفرن لحد ما تسيح وتحمر."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
@@ -80,7 +80,7 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "stew",
+  "dishType": "side",
   "mealTypes": [
     "lunch"
   ]

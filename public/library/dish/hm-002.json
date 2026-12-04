@@ -10,7 +10,7 @@
     "name": "كبدة بالطحينة",
     "description": "كبدة مقلية مع صوص طحينة بالليمون.",
     "mealType": "breakfast",
-    "dishType": "dip",
+    "dishType": "fried",
     "servings": 3,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 15,
@@ -118,7 +118,7 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "dip",
+  "dishType": "fried",
   "mealTypes": [
     "breakfast",
     "dinner",

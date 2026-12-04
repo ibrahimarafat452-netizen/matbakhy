@@ -3729,11 +3729,12 @@
   "name": "تبولة بالبرغل",
   "cuisine": "lebanese",
   "coreIds": [
+   "parsley",
    "bulgur",
    "green_onion"
   ],
   "defIds": [
-   "bulgur"
+   "parsley"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3758,9 +3759,10 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "salad",
   "mealTypes": [
-   "breakfast"
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -3867,6 +3869,7 @@
    "mozzarella"
   ],
   "defIds": [
+   "fino",
    "mozzarella"
   ],
   "reviewed": false,
@@ -3961,6 +3964,7 @@
    "eggs"
   ],
   "defIds": [
+   "white_beans",
    "eggs"
   ],
   "reviewed": false,
@@ -4002,7 +4006,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "stew",
+  "dishType": "side",
   "mealTypes": [
    "lunch"
   ]
@@ -4064,7 +4068,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "dip",
+  "dishType": "eggs",
   "mealTypes": [
    "breakfast",
    "dinner",
@@ -4087,7 +4091,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "eggs",
+  "dishType": "sandwich",
   "mealTypes": [
    "breakfast",
    "dinner"
@@ -4333,9 +4337,9 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "eggs",
+  "dishType": "salad",
   "mealTypes": [
-   "breakfast",
+   "lunch",
    "dinner"
   ]
  },
@@ -4432,7 +4436,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "stew",
+  "dishType": "side",
   "mealTypes": [
    "lunch"
   ]
@@ -4473,7 +4477,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "dip",
+  "dishType": "fried",
   "mealTypes": [
    "breakfast",
    "dinner",
@@ -4655,7 +4659,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "dip",
   "mealTypes": [
    "breakfast"
   ]
@@ -4810,7 +4814,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "eggs",
+  "dishType": "legumes",
   "mealTypes": [
    "breakfast",
    "dinner"
@@ -4871,9 +4875,9 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "rice",
+  "dishType": "dessert",
   "mealTypes": [
-   "lunch"
+   "snack"
   ]
  },
  {
@@ -5110,7 +5114,7 @@
  },
  {
   "id": "hm-048",
-  "name": "طعمية بالفول الأخضر والبقدونس",
+  "name": "طعمية خضرا بالبقدونس والكزبرة",
   "cuisine": "egyptian",
   "coreIds": [
    "fava"
@@ -5200,7 +5204,6 @@
   "dishType": "dip",
   "mealTypes": [
    "breakfast",
-   "dinner",
    "snack"
   ]
  },
@@ -5227,7 +5230,7 @@
  },
  {
   "id": "hm-054",
-  "name": "بيض مسلوق بالدقة",
+  "name": "بيض مسلوق بالكمون والملح",
   "cuisine": "egyptian",
   "coreIds": [
    "eggs"
@@ -5341,7 +5344,7 @@
  },
  {
   "id": "hm-061",
-  "name": "كحك مقلي بالسكر",
+  "name": "لقيمات مقلية بالسكر",
   "cuisine": "egyptian",
   "coreIds": [
    "flour",
@@ -5372,7 +5375,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "dessert",
   "mealTypes": [
    "breakfast"
   ]

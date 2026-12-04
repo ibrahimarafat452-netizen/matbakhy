@@ -9,8 +9,8 @@
   "recipe": {
     "name": "أرز باللبن",
     "description": "أرز باللبن بسيط.",
-    "mealType": "lunch",
-    "dishType": "rice",
+    "mealType": "snack",
+    "dishType": "dessert",
     "servings": 4,
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 35,
@@ -63,7 +63,7 @@
       },
       {
         "order": 3,
-        "instruction": "ضيف السكر وسيبه 5 دقايق وقلّب.",
+        "instruction": "ضيف السكر والفانيليا وسيبه 5 دقايق وقلّب.",
         "durationMinutes": 5
       },
       {
@@ -84,8 +84,8 @@
   "sources": [
     "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
   ],
-  "dishType": "rice",
+  "dishType": "dessert",
   "mealTypes": [
-    "lunch"
+    "snack"
   ]
 }

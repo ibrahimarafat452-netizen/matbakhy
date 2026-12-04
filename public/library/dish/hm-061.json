@@ -1,13 +1,13 @@
 {
   "id": "hm-061",
-  "name": "كحك مقلي بالسكر",
+  "name": "لقيمات مقلية بالسكر",
   "cuisine": "egyptian",
   "coreIds": [
     "flour",
     "milk"
   ],
   "recipe": {
-    "name": "كحك مقلي بالسكر",
+    "name": "لقيمات مقلية بالسكر",
     "description": "لقيمات حلوة مقلية.",
     "mealType": "breakfast",
     "dishType": "dessert",
@@ -86,10 +86,14 @@
         "order": 4,
         "instruction": "حمّرها في الزيت 3 دقايق من كل ناحية.",
         "durationMinutes": 6
+      },
+      {
+        "order": 5,
+        "instruction": "رشّها بسكر ناعم وهي سخنة."
       }
     ],
     "tips": [
-      "عجينة الكحك المقلي تتفرد رقيقة وتتخرم بالشوكة، والزيت يفضل متوسط عشان تتحمّر من جوه."
+      "شكّل الكور صغيرة، وخلّي الزيت متوسط عشان تتحمّر من جوه من غير ما تحرق من برة."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
