@@ -1,5 +1,15 @@
 [
  {
+  "id": "eg-019",
+  "tip": "بلاش تفتح الغطا كتير والبامية بتستوي، واعصر ليمونة على الوش قبل التقديم، كده بتقلّل التزتيق بتاعها.",
+  "why": "read against steps by hand 2026-12-04 23:05: «ليمونة» is a serving suggestion at the table, and lemon is one of the app's 38 assumed pantry items, so the dish does not list it. Nothing the tip needs is missing from the dish."
+ },
+ {
+  "id": "eg-025",
+  "tip": "انقع أرغفة الرقاق في مرق اللحمة السخنة لحد ما تطرى وتتشرب، ورصها طبقة طبقة مع السمن عشان متنشفش في الفرن.",
+  "why": "read against steps by hand 2026-12-04 23:05: «أرغفة الرقاق» is the dish's own رقاق, a thin flatbread; the catalog has roqaq as its own entity with no link to bread, so «أرغفة» read as bread the dish never uses. The tip matches steps 3-4."
+ },
+ {
   "id": "wd-079",
   "tip": "حمّص الكاجو على نار هادية عشان ميتحرقش.",
   "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
@@ -7,102 +17,102 @@
  {
   "id": "wd-005",
   "tip": "حمّر اللحمة المفرومة كويس قبل الصلصة، وخلّي آخر طبقة فوق جبنة عشان الوش يتحمر.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «جبنة» is the generic word for cheese, mapped to cheddar_cheese; the tip says put cheese on the last layer and the dish tops with mozzarella and parmesan (steps 7, 9). No cheddar is claimed."
  },
  {
   "id": "tb-125",
   "tip": "قطّع البطاطا الحلوة مكعبات كبيرة شوية عشان ما تدوبش في الطاجن.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «البطاطا الحلوة» carries the definite article, so it does not match the ingredient «بطاطا حلوة»; same food. Step 1 cubes it, step 3 simmers 25 min, so the tip's advice to cut large is sound."
  },
  {
   "id": "tb-114",
   "tip": "طرّي العدس لوحده الأول، وضيف السبانخ في آخر 5 دقايق عشان تفضل خضرا.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «خضرا» here is the colour (spinach stays green), mapped to fresh_coriander; the dish has no coriander and the tip never claims any. Step 3 adds the spinach and cooks 5 min, as the tip says."
  },
  {
   "id": "tb-109",
   "tip": "حمّر البصل لحد ما يبقى بني غامق وقرمشة، واستخدم نصه فوق الطبق عشان ريحة المجدرة تفوح.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ريحة» is the smell of the mujadara, mapped to fesikh; the tip never mentions fish. Steps 2 and 4 brown the onion and put half on top, as the tip says."
  },
  {
   "id": "tb-106",
   "tip": "اسلق الحمص لحد ما يطرى قبل الشوربة، واهرس شوية منه في الحلة عشان الشوربة تتقل من غير دقيق.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «دقيق» appears in the tip only as «من غير دقيق» (thickens without flour), mapped to cornstarch. The dish uses no starch; step 4 mashes chickpeas to thicken, as the tip says."
  },
  {
   "id": "tb-103",
   "tip": "قشّر البطاطا الحلوة وقطّعها مكعبات، وسوّح الزنجبيل مع البصل في الزبدة عشان نكهته تفتح.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «البطاطا الحلوة» carries the definite article and does not match the ingredient «بطاطا حلوة»; same food. Steps 1-2 peel, cube and sweat the ginger in butter as the tip says."
  },
  {
   "id": "tb-102",
   "tip": "حمّر الكركم مع الثوم في الأول عشان لونه يفتح في الزيت، وضيف الليمون على الآخر وقت التقديم عشان طعمه يفضل طازج.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «طازج» is the lemon tasting fresh, mapped to basil; the dish has no basil and the tip never claims any. Step 2 browns the turmeric with the garlic, step 4 adds the lemon at serving."
  },
  {
   "id": "tb-014",
   "tip": "حمّص العيش في الفرن لحد ما يبقى قرمشة، وحطه على وش الشوربة وقت التقديم عشان مايبلّش.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «حمّص» is the verb to toast (toast the bread), mapped to chickpeas. Step 4 toasts the bread cubes and serves them on the soup."
  },
  {
   "id": "tb-012",
   "tip": "سلّق الكوسة والبطاطس مع بعض لحد ما يطروا، واضربهم ثواني بس عشان الشوربة تفضل فيها قوام.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «سلّق» is the verb to boil, mapped to chard; the dish has no chard. Steps 3-4 simmer then blend. The tip's «blend a few seconds» is a texture preference against step 4's «until smooth»; it states no fact the dish contradicts, so it stands."
  },
  {
   "id": "tb-007",
   "tip": "قطّع السبانخ وضيفها بعد الطماطم وقلّبها 5 دقايق بس، عشان تفضل لونها أخضر.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «أخضر» is the colour of the spinach, mapped to green_onion; the dish has no spring onion. Step 4 adds the spinach and stirs 5 min, as the tip says."
  },
  {
   "id": "mt-124",
   "tip": "لو الرز لسه ناشف ضيف نص كوب مية سخنة وكمل 5 دقايق.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ناشف» is the rice still being dry, mapped to thyme; the dish has no thyme and the tip never claims any. The tip's top-up of hot water matches step 5."
  },
  {
   "id": "mt-113",
   "tip": "سلّق البروكلي 3 دقايق بس وصفّيه، ومتسيبوش في الصوص على النار أكتر من 5 دقايق عشان يفضل أخضر.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «أخضر» is the broccoli staying green, mapped to green_onion; the dish has no spring onion. Steps 1 and 5 give the 3 and 5 minute times the tip names."
  },
  {
   "id": "mt-075",
   "tip": "سيب الفراخ في الملح والفلفل والليمون ساعة قبل الشوي، وسيب البصل يستوي مع الخردل لحد ما يبقى صوص.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «صوص» is a sauce, mapped to soy_sauce; the tip means the onion and mustard cooking down into a sauce, and the dish has no soy. Steps 1-3 match the tip's marinade and the 15 minutes."
  },
  {
   "id": "mt-035",
   "tip": "الباذنجان يتقلى الأول ويتصفى من الزيت، وبعدين يتحط في صلصة اللحمة قبل التقديم.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «صلصة» is a sauce, mapped to tomato_paste; the tip means the meat sauce and the dish uses tomato, not paste. Steps 3-4 put the fried eggplant into the meat and tomato."
  },
  {
   "id": "lt-012",
   "tip": "عجينة التشوروس تتحط في كيس بنجمة وتتضغط في زيت سخن، وبعد كده تتغطي بسكر وقرفة وتتغمس في الشوكولاتة.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «عجينة» is a dough, mapped to samosa_dough; the tip means the churros dough. Steps 4-7 pipe it, fry it, sugar it and dip it as the tip says."
  },
  {
   "id": "hm-048",
-  "tip": "الطعمية بالفول الأخضر لازم الخليط يتفرم خشن ويرتاح، والزيت يتجرب بقطعة صغيرة قبل ما تشكّل الباقي.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "tip": "الطعمية بالفول المدشوش لازم الخليط يتفرم خشن ويرتاح، والزيت يتجرب بقطعة صغيرة قبل ما تشكّل الباقي.",
+  "why": "read against steps by hand 2026-12-04 23:10: «خشن» is grinding the mix coarse (step 3), mapped to semolina; the dish has no semolina. The tip also called the dish green-fava falafel while the dish uses dried split fava «فول مدشوش», so that word was corrected in this pass; the advice itself matches steps 3 and 5."
  },
  {
   "id": "hm-046",
   "tip": "اغسل البطاطا الحلوة وخرّمها بالشوكة قبل الفرن، وافتحها وحط الزبدة والعسل وهي سخنة.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «البطاطا الحلوة» carries the definite article and does not match the ingredient «بطاطا حلوة»; same food. Steps 1-3 wash, prick, bake and top with butter and honey as the tip says."
  },
  {
   "id": "gl-046",
   "tip": "حط البسلة في الطماطم على طول من غير سلق، وكسّر البيض فوقها في الآخر.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «سلق» is the verb to boil, mapped to chard; the tip says the peas go in without boiling and the dish has no chard. Step 2 adds them straight to the tomato."
  },
  {
   "id": "gl-004",
   "tip": "اعمل بالمعلقة حفر في صلصة الشكشوكة المتسبكة، واكسر فيها البيض وغطي لحد ما بياضه يتماسك.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «صلصة» is a sauce, mapped to tomato_paste; the tip means the shakshuka sauce and the dish uses chopped tomato, not paste. Steps 2-4 match the tip."
  },
  {
   "id": "gl-001",
   "tip": "البرغل ينقع في مية ربع ساعة ويتصفّى ويتعصر، من غير سلق، وبعدها يتخلط بالبقدونس والنعناع والطماطم والليمون.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «سلق» is the verb to boil, mapped to chard; the tip says the bulgur is not boiled and the dish has no chard. Step 1 soaks it 15 minutes and squeezes it, as the tip says."
  },
  {
   "id": "eg-579",
@@ -112,7 +122,7 @@
  {
   "id": "eg-567",
   "tip": "نشّف الباذنجان بعد القلي على ورق مطبخ عشان ميبقاش دهن.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ورق» is kitchen paper, mapped to phyllo; the dish has no pastry. Step 1 fries the eggplant and step 3 serves it under the tahini, so the tip's drying advice is sound."
  },
  {
   "id": "eg-555",
@@ -122,131 +132,131 @@
  {
   "id": "eg-534",
   "tip": "البسطرمة والرومي مالحة لوحدهم، فمتزوّدش ملح خالص، وسيح الجبنة على نار هادية عشان ماتفصلش زيت.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «زيت» is the oil the cheese releases, mapped to sesame_oil; the dish has no sesame oil. The dish has no salt in its list, so the tip's «don't add salt» is right."
  },
  {
   "id": "eg-129",
   "tip": "ضيف العسل وقلّبه برفق قبل التقديم على طول، ولو هتحمّص المكسرات حمّصها في طاسة ناشفة الأول.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ناشفة» is the dry pan for toasting the nuts, mapped to dried_coriander; the dish has no coriander. Steps 2-4 stir the honey in gently and serve at once."
  },
  {
   "id": "eg-110",
   "tip": "امسح القلقاس بفوطة نضيفة بعد التقشير من غير ما تغسله عشان ميبقاش لزج، وضيف السلق في الآخر عشان يفضل أخضر.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «أخضر» is the chard staying green, mapped to green_onion; the dish has no spring onion. Steps 1 and 4-7 wipe the taro and add the chard last, as the tip says."
  },
  {
   "id": "eg-095",
   "tip": "بعد قلي الباذنجان رصه على ورق نشاف، وصب خليط الثوم والخل عليه وهو لسه سخن عشان يشرب الدقة على طول.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ورق» is kitchen paper, mapped to phyllo; the dish has no pastry. Step 4 pours the vinegar and garlic over the hot eggplant, as the tip says."
  },
  {
   "id": "eg-083",
   "tip": "صب عجين القطايف على صاج سخن من غير دهن، ولما الفقاقيع تفتح والوش ينشف شيلها، ماتقلبهاش على الوش التاني أبدًا.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «عجين» is a batter, mapped to phyllo; the dish has no pastry. Step 4 says not to flip the qatayef, as the tip says."
  },
  {
   "id": "eg-082",
   "tip": "سيب عجين الزلابية يختمر لحد ما يتضاعف ويطلع فقاقيع، واقلي في زيت متوسط عشان تنفش من جوه ومتاخدش لون غامق بره.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «عجين» is a dough, mapped to phyllo; the dish has no pastry. Step 4 proofs it until it rises and step 7 fries on medium heat, as the tip says."
  },
  {
   "id": "eg-076",
   "tip": "حمّص الجلاش في الفرن الأول لحد ما ياخد لون دهبي، وصب عليه اللبن السخن (من غير ما يغلي) عشان يتشرب كويس.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «حمّص» is the verb to toast (toast the gollash), mapped to chickpeas; the dish has no chickpeas. Step 2 toasts it and step 4 says not to boil the milk, as the tip says."
  },
  {
   "id": "eg-065",
   "tip": "قلّي الباذنجان لوحده وصفّيه على ورق نشاف، ورصه على الوش في الآخر مع البيض والبصل المحمر.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ورق» is kitchen paper, mapped to phyllo; the dish has no pastry. Step 4 serves the fried eggplant, egg and onion on top, as the tip says."
  },
  {
   "id": "eg-051",
   "tip": "نشّف قطع السمك كويس ودقّقها قبل القلي مباشرة مش بدري، الدقيق لما يبتل بيطلع عجينة والقشرة بتفك في الزيت.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «عجينة» is wet flour turning into dough, mapped to samosa_dough; the dish has no pastry. Step 5 coats the fish just before frying, as the tip says."
  },
  {
   "id": "eg-046",
   "tip": "ضيف رشة سكر صغيرة للصلصة لو الطماطم حامضة، واحتفظ بشوية من مية سلق المكرونة تخفف بيها لو الصلصة تقلت.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «سلق» is the pasta boiling water, mapped to chard; the dish has no chard. Step 1 reserves the water and step 4 uses it to loosen the sauce, as the tip says."
  },
  {
   "id": "eg-045",
   "tip": "اعمل البشاميل تقيل شوية عن المعتاد لأن المكرونة بتمص منه في الفرن، ولو كان سايل الطاجن هيطلع ناشف من جوه.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ناشف» is the tray coming out dry inside, mapped to thyme; the dish has no thyme. Step 2 cooks the bechamel thick and step 6 bakes 30-40 min, as the tip says."
  },
  {
   "id": "eg-013",
   "tip": "اسلق ورق الكرنب لحد ما يلين من غير ما يدوب، ولف الرولات مش مضغوطة عشان الأرز لسه هينفش جوه اللفة.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ورق» is the cabbage leaves, mapped to phyllo; the dish has no pastry. Steps 1 and 3 blanch the leaves and roll them loose, as the tip says."
  },
  {
   "id": "eg-010",
   "tip": "قلي بصل التقلية لوحده لحد ما يتغمق، وحطه على وش البصارة عشان يديها شكلها.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «بصل» is the topping onion, mapped to green_onion; the dish's onion is «بصلة» and the green onion it lists is only a serving note. Steps 4-5 fry the onion and put it on top."
  },
  {
   "id": "ar-036",
   "tip": "صب عجين البغرير على طاسة سخنة مدهونة زبدة، ولما الفقاقيع تظهر والوش ينشف يبقى استوى.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «عجين» is a batter, mapped to phyllo; the dish has no pastry. Steps 4-7 butter the pan, pour, and take it off without flipping, as the tip says."
  },
  {
   "id": "ar-034",
   "tip": "سبّك الطماطم المبشورة لحد ما ميتها تتبخر قبل ما تكسر البيض فوقيها، عشان البيض يستوي في صلصة مش في شوربة.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «صلصة» is a sauce, mapped to tomato_paste; the tip means the grated tomato and the dish uses no paste. Step 5 reduces it 12-15 minutes before the eggs go in, as the tip says."
  },
  {
   "id": "ar-031",
   "tip": "اطحن اللوز خشن مش ناعم عشان يفضل فيه قرمشة، وافرد طبقته فوق مزيج البيض جوه البسطيلة.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «خشن» is grinding the almonds coarse, mapped to semolina; the dish has no semolina. Step 8 grinds the almonds and step 10 layers them over the egg mixture, as the tip says."
  },
  {
   "id": "ar-026",
   "tip": "افرد عجين المرقوق رقيق وقطّعه، وانزّله ورقة ورقة في المرق المغلي مع تقليب خفيف، عشان ميلزقش في بعضه.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «عجين» is a dough, mapped to phyllo; the dish makes its own dough and has no pastry. Step 7 slides the dough pieces into the boiling stew, as the tip says."
  },
  {
   "id": "ar-018",
   "tip": "اعصر البصل المفروم من ميته قبل خلطه باللحمة، مية البصل بتطرّي عجينة الصفيحة من تحت وبتخلي القاع يفك.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «عجينة» is a dough, mapped to samosa_dough; the dish makes its own and has no pastry. Step 3 mixes the onion into the meat, so the tip's advice to squeeze it first is sound."
  },
  {
   "id": "ar-016",
   "tip": "استخدم الحمص الحب الناشف المنقوع من غير سلق، الحمص المسلوق أو المعلب بيخلي الفلافل تتفتت في الزيت وتطلع مزيتة.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «سلق» is the verb to boil, mapped to chard; the tip says the chickpeas are not boiled and the dish has no chard. Steps 1-2 soak and drain only."
  },
  {
   "id": "ar-012",
   "tip": "لف ورقة العنب من غير ما تشدّه قوي، وحط طبق تقيل فوق المحشي وهو بيستوي عشان اللفايف متفكش في المرق.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «ورقة» is the grape leaf, mapped to phyllo; the dish has no pastry. Steps 3 and 5 roll loose and weight with a plate, as the tip says."
  },
  {
   "id": "af-017",
   "tip": "اعمل شقوق رفيعة بالسكينة في جلد الفرخة ولحمها قبل التتبيلة، عشان صوص البيري بيري يوصل لجوا مش بس على الوش.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «صوص» is the peri-peri sauce, mapped to soy_sauce; the dish has no soy. Steps 1-3 blend that sauce, so the tip's slits are about its own sauce."
  },
  {
   "id": "af-008",
   "tip": "اضرب الطماطم والفلفل الرومي والبصل في الخلاط ناعم خالص، دي قاعدة صلصة الجولوف وهي اللي بتديه لونه وطعمه.",
-  "why": "read against steps by hand 2026-12-04: no contradiction (flagged word is a verb sense, synonym, staple or optional serving note)"
+  "why": "read against steps by hand 2026-12-04 23:10: «صلصة» is the jollof sauce base, mapped to tomato_paste; the dish uses paste as well but the tip means the blended tomato and pepper of step 2."
  },
  {
   "id": "mt-106",
   "tip": "فرد الجبنة الرومي على وش المكرونة قبل الفرن، ومتزودش وقت الفرن عن 15 دقيقة عشان الصوص مايبقاش ناشف.",
-  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
+  "why": "read against steps by hand 2026-12-04 23:10: «ناشف» is the sauce not drying out, mapped to thyme; the dish has no thyme. Steps 5-6 put the romi on top and bake 15 min at 200, as the tip says."
  },
  {
   "id": "mt-091",
   "tip": "حمّص العيش، وصب الصلصة الساخنة والزبدة المسخّنة فوقه قدام الضيوف، وحط الزبادي في الآخر عشان العيش يفضل مقرمش.",
-  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
+  "why": "read against steps by hand 2026-12-04 23:10: «حمّص» is the verb to toast (toast the bread), mapped to chickpeas. Steps 2-6 toast the bread, pour the sauce and butter, and serve the yoghurt alongside."
  },
  {
   "id": "mt-054",
   "tip": "حمّص العيش في الزيت لحد ما ينشف قبل ما تكسر عليه البيض، عشان يفضل مقرمش ومايبلش.",
-  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
+  "why": "read against steps by hand 2026-12-04 23:10: «حمّص» is the verb to toast, mapped to chickpeas; the dish has no chickpeas. Step 1 toasts the bread in oil until it dries, as the tip says."
  },
  {
   "id": "mt-047",
   "tip": "سلق القرنبيط 5 دقايق بس وصفّيه كويس قبل ما يتحط في الصلصة عشان ماينحلش ويفضل ماسك شكله.",
-  "why": "read against steps by hand 2026-12-04 (reviewer batch 2): flagged word is a verb sense (حمّص toast, سلق boil) or a cheese name (الجبنة الرومي), no contradiction"
+  "why": "read against steps by hand 2026-12-04 23:10: «سلّق» is the verb to boil, mapped to chard; the dish has no chard. Step 1 boils the cauliflower 5 minutes and drains it, as the tip says."
  }
 ]
