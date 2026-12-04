@@ -5,11 +5,11 @@ import { S } from '../strings/ar';
 import { MASCOT_NAME, POSE_SRC } from '../components/mascot/poses';
 import './splash.css';
 
-/** The first two seconds: the guide herself, the name, and the kitchen's own colours.
+/** The first three seconds (Ibrahim 2026-12-04: 3000 ms hold; production holds 3e3): the guide herself, the name, and the kitchen's own colours.
  *  One gentle breath on her, one rise on the words, nothing else moving. */
 export function Splash({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion();
-  useEffect(() => { const t = setTimeout(onDone, 1500); return () => clearTimeout(t); }, [onDone]);
+  useEffect(() => { const t = setTimeout(onDone, 3000); return () => clearTimeout(t); }, [onDone]);
   return (
     <motion.div role="button" tabIndex={0} aria-label="تخطي" onClick={onDone} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onDone()}
       className="splash fixed inset-0 z-[100] mx-auto flex max-w-[430px] flex-col items-center justify-center overflow-hidden text-ink" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.35 } }}>
