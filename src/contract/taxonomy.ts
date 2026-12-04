@@ -58,7 +58,7 @@ export const TAXONOMY: readonly TaxonomyEntry[] = [
   { id: 'sujuk', nameAr: 'سجق', category: 'protein', role: 'main' },
   { id: 'basturma', nameAr: 'بسطرمة', category: 'protein', role: 'main' },
   { id: 'cream', nameAr: 'قشطة', category: 'dairy', role: 'typing' },
-  { id: 'olive_oil', nameAr: 'زيت زيتون', category: 'extras', role: 'typing' },
+  { id: 'olive_oil', nameAr: 'زيت زيتون', category: 'extras', role: 'pantry' },
   { id: 'cinnamon', nameAr: 'قرفة', category: 'extras', role: 'pantry' },
   { id: 'cardamom', nameAr: 'حبهان', category: 'extras', role: 'pantry' },
   { id: 'broth', nameAr: 'مرقة', category: 'extras', role: 'pantry' },

@@ -144,6 +144,11 @@ const spreadAnchorOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolea
 /** Sweets and desserts: never offered as غدا or عشا. A dessert for dinner is a wrong dish even when it uses the pick. */
 const SWEET_WORDS = ['كحك', 'بسبوسة', 'بقلاوة', 'أم علي', 'ام علي', 'غريبة', 'كنافة', 'مهلبية', 'بسبوسه', 'حلوى', 'كيك', 'بسكويت', 'مربى', 'كريم كراميل', 'رز بلبن'];
 const isSweet = (e: LibraryIndexEntry): boolean => e.dishType === 'dessert' || SWEET_WORDS.some((w) => e.name.includes(w));
+/** QA 4 2026-12-05: a honey-sweet pastry or a breakfast-only sweet dish is a dessert in everything but its tag - dinner
+ *  دقيق+لبن+شوفان came back with كريب باللبن والعسل and فطير بالجبنة والعسل. A savoury honeyed main (تاكوس لحمة بالعسل)
+ *  is untouched: only pastry and breakfast/snack dishes take this rule. */
+const SWEET_NOTE = /عسل|سكر|شربات|قطر|كراميل|شوكولات/;
+const sweetLike = (e: LibraryIndexEntry): boolean => isSweet(e) || ((e.dishType === 'pastry' || ((e.mealTypes ?? []).length > 0 && (e.mealTypes ?? []).every((m) => m === 'breakfast' || m === 'snack'))) && SWEET_NOTE.test(e.name));
 const mealOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolean => {
   if (isSweet(e) && meal && meal !== 'any' && meal !== 'breakfast' && meal !== 'snack') return false;
   return !meal || meal === 'any' || !e.mealTypes || e.mealTypes.includes(meal);
@@ -276,10 +281,10 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   // appears inside the name («دقيق» in «عصيدة دقيق باللبن») is not an ask for a dessert: that is how dinner دقيق+لبن+شوفان
   // came back with عصيدة for a main meal (QA 4 2026-12-05).
   const headOf = (name: string): string => stripArticle(normalizeText(name).split(' ')[0] ?? '');
-  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && isSweet(e) && [...sel, ...typed].some((k) => { const p = stripArticle(normalizeText(k)); return p.length >= 3 && (headOf(e.name) === p || normalizeText(e.name) === p); });
+  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && sweetLike(e) && [...sel, ...typed].some((k) => { const p = stripArticle(normalizeText(k)); return p.length >= 3 && (headOf(e.name) === p || normalizeText(e.name) === p); });
   const have = haveSet(ctx);
   // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
-  const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!isSweet(e) || sweetOk || namedSweet(e)));
+  const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!sweetLike(e) || sweetOk || namedSweet(e)));
   // a named sweet also overrides the meal tag: كنافة typed at lunch is the cook's ask, not a lunch idea
   const strict = base.filter((e) => mealOk(e, ctx.mealType) || namedSweet(e));
   if (!ctx.mealType || ctx.mealType === 'any') return strict;
@@ -291,7 +296,7 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   // and the dish of the meal the cook chose leads, then the nearest meal. Narrowing away the other meals happens where the
   // served list is assembled (narrowToMeal), after the pick filters: doing it here dropped the only labneh dish at dinner.
   const widened = (list: LibraryIndexEntry[]): LibraryIndexEntry[] =>
-    list.filter((e) => !isSweet(e) || namedSweet(e)).slice().sort((a, b) => mealRank(a) - mealRank(b));
+    list.filter((e) => !sweetLike(e) || namedSweet(e)).slice().sort((a, b) => mealRank(a) - mealRank(b));
   // «سفرة» (QA 4 2026-12-05): the strict pool for dinner held only soups, so a hearty request fell out of the pool and
   // came back as soup-with-a-note while nine ready rice and legume dishes sat one press away. A spread is a hearty
   // family, so widening happens INSIDE the hearty families: this meal's hearty dishes first, then the nearest meal's.
@@ -327,6 +332,14 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
     // the pick itself decides: widen when NO dish of this meal uses any of the picks (shrimp has five dishes and not one
     // of them is tagged dinner, so a dinner pick used to come back empty even though the library had dishes for it)
     if (!strict.some((e) => ids(e).some((id) => sel.has(id)))) return widened(base);
+  }
+  // Main decision 2026-12-05 (QA 4): when the chosen meal has nothing READY for these picks but the nearest meal has,
+  // the answer steps down to the nearest meal instead of offering only dishes the cook cannot cook now (dinner
+  // عدس+رز+بصل had only dinner-tagged soups). A dish whose NAME carries one of the picks keeps precedence: سلطة طماطم
+  // وخيار stays the answer for tomato + cucumber even though its yogurt is missing.
+  if (sel.size && strict.length && !strict.some((e) => e.coreIds.every((id) => have.has(id))) && !strict.some((e) => (e.allIds ?? e.coreIds).some((id) => sel.has(id) && inTitle(e.name, id)))) {
+    const nearReady = base.filter((e) => mealRank(e) === 1 && e.coreIds.every((id) => have.has(id)) && (e.allIds ?? e.coreIds).some((id) => sel.has(id)));
+    if (nearReady.length) return [...strict, ...nearReady];
   }
   if (strict.length >= MIN_POOL) return strict;
   return widened(base);

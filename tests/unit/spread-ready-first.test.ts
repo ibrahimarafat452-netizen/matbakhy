@@ -45,3 +45,38 @@ describe('the عجة core (owner decision via main 2026-12-05)', () => {
     expect(multiLibrary(c, INDEX, false).strong.length + multiLibrary(c, INDEX, false).near.length).toBeGreaterThan(0);
   });
 });
+
+describe('a meal with nothing ready steps down one meal (main 2026-12-05)', () => {
+  const E = (id: string, name: string, mealTypes: string[], coreIds: string[], dishType: string): LibraryIndexEntry =>
+    ({ id, name, coreIds, reviewed: true, hasContent: true, dishType, mealTypes } as unknown as LibraryIndexEntry);
+  const small: LibraryIndexEntry[] = [
+    E('s-1', 'شوربة خضار', ['dinner'], ['lentils', 'carrot'], 'soup'),
+    E('r-1', 'عدس بالزيت', ['lunch'], ['lentils', 'salt'], 'legumes'),
+  ];
+  it('serves the ready dish of the nearest meal instead of only a dish that cannot be cooked now', () => {
+    const r = multiLibrary(buildContext(req(['عدس'])), small, false);
+    expect([...r.strong, ...r.near].map((e) => e.id)).toContain('r-1');
+  });
+  it('keeps a dish whose name carries the pick first, even when it is missing something', () => {
+    const named: LibraryIndexEntry[] = [
+      E('n-1', 'سلطة عدس', ['dinner'], ['lentils', 'yogurt'], 'salad'),
+      E('r-2', 'شوربة العدس', ['lunch'], ['lentils', 'salt'], 'soup'),
+    ];
+    const r = multiLibrary(buildContext(req(['عدس'])), named, false);
+    expect([...r.strong, ...r.near][0]!.id).toBe('n-1');
+  });
+});
+
+describe('sweet pastries and staples (QA 4, 2026-12-05)', () => {
+  it('never serves a honey-sweet pastry or a breakfast-only sweet dish for dinner', () => {
+    const r = multiLibrary(buildContext(req(['دقيق', 'لبن', 'شوفان'])), INDEX, false);
+    const names = [...r.strong, ...r.near].map((e) => e.name);
+    expect(names.join(' ')).not.toContain('بالعسل');
+  });
+  it('olive oil is a staple in both taxonomies, so it is never «ناقصك»', async () => {
+    const server = await import('../../src/lib/ingredients/taxonomy');
+    const ui = await import('../../src/contract/taxonomy');
+    expect(server.CATALOG.find((i) => i.id === 'olive_oil')!.role).toBe('pantry');
+    expect(ui.TAXONOMY.find((i) => i.id === 'olive_oil')!.role).toBe('pantry');
+  });
+});
