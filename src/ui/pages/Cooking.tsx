@@ -36,14 +36,19 @@ import { pickHandArt } from '../components/cook/hands';
 import '../components/cook/cook-fx.css';
 
 /** One step: spot art on a cream tile (steam above it, a saffron glow under it while the step timer runs), the instruction, the timer. The art is decoration and never blocks cooking. */
-function StepBlock({ text, seconds, uses }: { text: string; seconds?: number; uses?: string[] }) {
+function StepBlock({ text, seconds, uses, cueSlot }: { text: string; seconds?: number; uses?: string[]; cueSlot?: React.ReactNode }) {
   const cd = useCountdown(seconds ?? 0, cue);
   const art = pickHandArt(text);
   return (
     <>
-      <div className="relative mb-5 mt-2 h-[72px] w-[72px] self-start" aria-hidden>
-        <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
-        <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
+      {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
+          «المكونات» pill, the step text or the ingredient chips. */}
+      <div className="mb-5 mt-2 flex w-full items-start justify-between gap-2">
+        <div className="relative h-[72px] w-[72px]" aria-hidden>
+          <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
+          <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
+        </div>
+        {cueSlot}
       </div>
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
@@ -129,7 +134,6 @@ export default function Cooking() {
     <div className="relative flex h-dvh flex-col overflow-hidden bg-olive text-cream">
       {UX2 && <><img src="/art/scene/scene-stove-2x.webp" alt="" aria-hidden draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" /><div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(rgba(38,18,4,.78), rgba(38,18,4,.7) 55%, rgba(38,18,4,.82))' }} /></>}
       <div className="pointer-events-none absolute inset-y-0 start-0 w-12 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }} aria-hidden><TilePattern id="cook-tile" opacity={0.06} size={64} /></div>
-      {!done && started && <MascotCue key={i} moment="cookStep" className="absolute end-3 bottom-[92px] z-20" />}
       <header className="relative z-10 px-4 pt-3">
         {/* interface review 2026-12-04: the dish name was truncated to «فلفل ش…» between the counter and «المكونات».
             Two rows now: the title owns its line at 17/700, then the step counter and the ingredients pill. */}
@@ -149,7 +153,7 @@ export default function Cooking() {
       {done && showRating ? (
         <RatingScreen onClose={() => setRatingDismissed(true)} />
       ) : (
-      <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-8" style={done ? undefined : { paddingBottom: (window.innerWidth <= 360 ? 60 : 110) * 1.25 + 20 }}>
+      <div className={`relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-8 ${done ? '' : 'pb-4'}`}>
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           {!started ? (
             <motion.div key="preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="flex min-h-full flex-1 flex-col pb-2">
@@ -163,12 +167,17 @@ export default function Cooking() {
                   <button type="button" aria-label={S.common.fewer} onClick={() => setServPick(Math.max(1, shownServings - 1))} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
                 </span>
               </div>
-              <div className="mt-4 max-h-[42vh] overflow-y-auto rounded-[20px] p-4" style={{ background: 'rgba(41,40,32,0.38)' }}>
-                <h3 className="mb-2 text-base font-bold">{S.detail.ingredients}</h3>
-                {missingAdds.length > 0 && <p className="mb-2 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
-                <ul className="flex flex-col gap-1.5" aria-label={S.detail.ingredients}>
-                  {recipe.ingredients.map((ing) => <li key={ing.name} className="text-[15px] leading-relaxed text-cream/90">{ingredientLine(ing, factorC)}</li>)}
-                </ul>
+              {/* main 2026-12-04: the list ran to the panel edge and the last row looked cut, with «يلا نطبخ» right under it.
+                  It now ends with real room and a fade, so the button never reads as part of the list. */}
+              <div className="relative mt-4">
+                <div className="max-h-[42vh] overflow-y-auto rounded-[20px] p-4 pb-8" style={{ background: 'rgba(41,40,32,0.38)' }}>
+                  <h3 className="mb-2 text-base font-bold">{S.detail.ingredients}</h3>
+                  {missingAdds.length > 0 && <p className="mb-2 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
+                  <ul className="flex flex-col gap-1.5" aria-label={S.detail.ingredients}>
+                    {recipe.ingredients.map((ing) => <li key={ing.name} className="text-[15px] leading-relaxed text-cream/90">{ingredientLine(ing, factorC)}</li>)}
+                  </ul>
+                </div>
+                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-8 rounded-b-[20px]" style={{ background: 'linear-gradient(to top, rgba(41,40,32,0.95), rgba(41,40,32,0))' }} />
               </div>
             </motion.div>
           ) : done ? (
@@ -207,9 +216,9 @@ export default function Cooking() {
             </motion.div>
           ) : (
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
-              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex flex-1 touch-pan-y flex-col justify-center py-4">
+              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex touch-pan-y flex-col justify-start pb-4 pt-2">
               <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
-              <StepBlock key={i} text={scaleStepText(step?.instruction ?? '', factorC)} seconds={step?.timerSeconds ?? (UX2 ? stepSeconds(step?.instruction ?? '') || undefined : undefined)} uses={UX2 ? stepIngredients(step?.instruction ?? '', recipe.ingredients, factorC) : undefined} />
+              <StepBlock key={i} text={scaleStepText(step?.instruction ?? '', factorC)} seconds={step?.timerSeconds ?? (UX2 ? stepSeconds(step?.instruction ?? '') || undefined : undefined)} uses={UX2 ? stepIngredients(step?.instruction ?? '', recipe.ingredients, factorC) : undefined} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -244,11 +253,13 @@ export default function Cooking() {
         </div>
       )}
       {!done && (
-        <footer className="relative z-10 flex gap-3 px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-3">
+        /* main 2026-12-04: the nav bar is its own row, fixed to the bottom of the column, on the safe area. One row, two
+           buttons, a real gap, and nothing else in it. A long label used to overflow its pill and paint over its neighbour. */
+        <footer className="relative z-10 flex shrink-0 gap-3 border-t border-cream/10 bg-olive/85 px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
           {started ? (
             <>
-              <Button variant="outlineLight" size="lg" className="flex-1" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
-              <Button variant="golden" size="lg" className="flex-[1.4]" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
+              <Button variant="outlineLight" size="lg" className="flex-1 whitespace-nowrap" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
+              <Button variant="golden" size="lg" className="flex-[1.4] whitespace-nowrap" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
             </>
           ) : (
             <Button variant="golden" size="lg" className="w-full" onClick={() => { saveServings(recipe.id ?? '', shownServings); setStarted(true); }}>{U.cook.start}</Button>
