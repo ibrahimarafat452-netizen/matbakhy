@@ -14,7 +14,7 @@ import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
 const dishes: Record<string, unknown> = {};
 for (const f of readdirSync('public/library/dish')) { const d = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8')); dishes[d.id] = d; }
-const prod = (over: Record<string, unknown> = {}): Env => ({ APP_ENV: 'production', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'https://matbakhy.pages.dev', QUOTA_KV: memKv(), TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 'ts', LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1', ...over } as Env);
+const prod = (over: Record<string, unknown> = {}): Env => ({ APP_ENV: 'production', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'https://matbakhy.pages.dev', QUOTA_KV: memKv(), TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 'ts', LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1', DISH_AI_ENABLED: '1', ...over } as Env);
 const spy = () => { const c = { n: 0 }; return { c, p: new StubProvider('stub', 'm', [(i) => { c.n++; return { recipes: mockValidRecipes(i.request, i.count) }; }]) }; };
 const timedOut = { 'x-turnstile-diag': 'timeout' };
 

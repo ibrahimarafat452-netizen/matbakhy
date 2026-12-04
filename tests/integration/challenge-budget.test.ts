@@ -25,7 +25,7 @@ describe('challenge failures never spend the KV write budget', () => {
     };
     const env = {
       APP_ENV: 'production', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'https://matbakhy.pages.dev',
-      QUOTA_KV: kv, TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 'ts', LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1',
+      QUOTA_KV: kv, TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 'ts', LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1', DISH_AI_ENABLED: '1',
       BURST_PER_MIN: '100000', IP_DAILY_LIMIT: '100000',
     } as unknown as Env;
     // a request that can only be answered by a provider, so the challenge is what stops it

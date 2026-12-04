@@ -130,9 +130,10 @@ export default function World() {
         <span className="credit" style={credit}>{S.app.credit}</span>
         {hot('fridge', S.fridge.title, toFridge)}
         {hot('stove', S.stove?.title ?? 'البوتاجاز', toStove)}
-        {hot('tagine', W.point.tagine, () => fly('fageny', '/fageny'))}
+        {/* The tagine and the settings drawer no longer carry their own hotspots (QA 3 2026-12-05): the tagine box covered most of
+            the stove, so the stove was barely tappable and taps on the table opened surprise or settings by accident. Surprise lives
+            on the shelf token «فاجئني» and settings on the gear, both unambiguous targets. */}
         {hot('daftar', W.point.daftar, () => fly('daftar', '/daftar'))}
-        {hot('drawer', S.settings?.title ?? 'الإعدادات', () => nav('/settings'))}
         {UX2 && !intro && (
           <div className="shelf" style={{ left: Math.max(shelf.left, 68), top: shelf.top, width: geom.vw - 12 - Math.max(shelf.left, 68) }} role="group" aria-label={U.shelf.title}>
             <button type="button" className="tok" onClick={() => fly('fageny', '/fageny')} disabled={busy}><svg className="ico" viewBox="0 0 24 24" aria-hidden><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="#E3A33B" stroke="#9A5224" strokeWidth="1.4" strokeLinejoin="round"/><path d="M19 3v4M17 5h4" stroke="#C8561E" strokeWidth="1.8" strokeLinecap="round"/></svg><span>{U.shelf.surprise}</span></button>

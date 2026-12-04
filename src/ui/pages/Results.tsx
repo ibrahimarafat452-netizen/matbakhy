@@ -2,6 +2,7 @@ import { MascotCue } from '../components/mascot/MascotCue';
 import { UX2 } from '../components/world/worldFlag';
 import { RefreshCw, TriangleAlert, Users, WifiOff, Hourglass, ListFilter, Plus, Minus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { loadDishAi } from '@/lib/api/flags';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { CompactRecipeCard, HeroRecipeCard } from '../components/recipe/cards';
@@ -57,6 +58,8 @@ export default function Results() {
   const ing = useIngredients();
   const quota = useQuota();
   const mounted = useRef(true);
+  const [aiOn, setAiOn] = useState(false);
+  useEffect(() => { let on = true; void loadDishAi().then((v) => { if (on) setAiOn(v); }); return () => { on = false; }; }, []);
   const [busy, setBusy] = useState(() => !rec.results.length && !rec.genError && ing.selection.length > 0 && quota.remaining > 0);
   const [swapping, setSwapping] = useState<number | null>(null);
   const [anotherBusy, setAnotherBusy] = useState(false);
@@ -101,11 +104,13 @@ export default function Results() {
   else if (rec.genError === 'BUSY') body = <StateView icon={Hourglass} title={S.errors.busy.title} text={S.errors.busy.text} action={S.errors.busy.action} onAction={retry} />;
   else if (rec.genError === 'RATE_BURST') body = <StateView icon={Hourglass} title={S.errors.rateBurst.title} text={S.errors.rateBurst.text} action={S.errors.rateBurst.action} onAction={retry} />;
   else if (rec.genError === 'RATE_IP') body = <StateView icon={Hourglass} title={S.errors.rateIp.title} text={S.errors.rateIp.text} action={S.errors.rateIp.action} onAction={() => nav('/favorites')} />;
-  else if (rec.genError === 'RATE_DEVICE' && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quotaText()} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
+  // A library-only build must never dead-end on a spent AI quota (QA 3 2026-12-05): the cap belongs to AI generation, so with
+  // the dish AI off these two screens fall through to the friendly «اختار مكوناتك» state instead of «خلّصت اقتراحات النهارده».
+  else if (aiOn && rec.genError === 'RATE_DEVICE' && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quotaText()} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
   else if (rec.genError === 'NO_RECIPES') body = <EmptyKitchen onAction={() => nav(UX2 ? '/fridge' : '/ingredients')} />;
   else if (rec.genError === 'CHALLENGE') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.challenge.title} text={S.errors.challenge.text} action={S.errors.challenge.action} onAction={retry} />;
   else if (forced === 'error' || rec.genError === 'UNAVAILABLE') body = <StateView icon={TriangleAlert} tone="tomato" title={S.errors.unavailable.title} text={S.errors.unavailable.text} action={S.errors.unavailable.action} onAction={retry} />;
-  else if (quota.remaining <= 0 && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quotaText()} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
+  else if (aiOn && quota.remaining <= 0 && !rec.results.length) body = <StateView icon={Hourglass} title={S.errors.quota.title} text={S.errors.quotaText()} action={S.errors.quota.action} onAction={() => nav('/favorites')} />;
   else if (forced === 'empty' || !rec.results.length) body = <EmptyKitchen onAction={() => nav(UX2 ? '/fridge' : '/ingredients')} />;
   else {
     const [a, ...rest] = rec.results as [Recipe, ...Recipe[]];

@@ -343,6 +343,9 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       if (diag) await bumpChallengeFailure(env, now(), `code-${diag}`);
       const local = await challengeFallback();
       if (local) return local;
+      // With the dish AI off the check guards nothing that can spend: answer through the normal "nothing fits" path instead of
+      // sending the cook to a human-check error they can never clear (owner/QA 2026-12-05). With the AI on this stays a 403.
+      if (env.DISH_AI_ENABLED !== '1') return null;
       return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
     }
   }

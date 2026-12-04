@@ -50,6 +50,13 @@ export default function Stove() {
   const setSel = (v: number | null) => (UX2 ? nav('/stove', { state: { from: 'world', sel: v ?? undefined } }) : setSelL(v));
   const setCooking = (v: boolean) => (UX2 ? (v ? nav('/stove', { state: { from: 'world', sel: sel ?? undefined, cooking: true } }) : undefined) : setCookingL(v));
   const [ingOpen, setIngOpen] = useState(false);
+  // Escape closes the dish sheet (reviewer 2026-12-05: the sheet had no way out but «يلا نطبخها»)
+  useEffect(() => {
+    if (sel === null) return;
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setSel(null); };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [sel]);
   const [stepIdx, setStepIdx] = useState(0);
   const [done, setDone] = useState(false);
   // UX2: three dishes at a time; «غيّرهم» pages to the next three (wrapping). sel is an index into the full list.
@@ -169,7 +176,7 @@ export default function Stove() {
   const showRating = done && ratingEligible && !ratingDismissed;
   const status = (r: (typeof recipes)[number]) => r.matchStatus === 'fully_matched' ? S.stove.okAll : S.stove.missOne;
   return (
-    <div ref={stageRef} className={cls} role="main" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
+    <div ref={stageRef} className={cls} role="region" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
       <div className="artwrap">
         {(!WORLD || sel === null) && <div className={`plate${WORLD ? ' pill' : ''}`} style={WORLD ? undefined : { top: 0.725 * IH * geom.s - geom.oy }}>{S.app.credit}</div>}
         <img className="art" src="/art/scene/scene-stove-2x.webp" alt="" draggable={false} />
@@ -209,9 +216,13 @@ export default function Stove() {
         ); })}
       </div>
 
+      {recipe && sel !== null && <button type="button" className="sheetback" aria-label={S.common.close} onClick={() => setSel(null)} />}
       {recipe && (
-        <div className="sheet" role="dialog" aria-label={recipe.name}>
-          <h2>{recipe.name}</h2>
+        <div className="sheet" role="dialog" aria-modal="true" aria-label={recipe.name}>
+          <div className="sheettop">
+            <h2>{recipe.name}</h2>
+            <button type="button" className="sheetx" aria-label={S.common.close} onClick={() => setSel(null)}>×</button>
+          </div>
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
           {UX2 && dishTip(recipe)
             ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>

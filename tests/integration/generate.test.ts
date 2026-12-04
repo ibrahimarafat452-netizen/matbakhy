@@ -294,7 +294,7 @@ describe('contract v1.1', () => {
     const { vi } = await import('vitest');
     vi.stubGlobal('fetch', async () => ({ json: async () => ({ success: false }) }));
     try {
-      const env = { ...makeEnv(), TURNSTILE_SECRET: 'ts-secret' };
+      const env = { ...makeEnv(), TURNSTILE_SECRET: 'ts-secret', DISH_AI_ENABLED: '1' };
       const res = await handleGenerate(postGenerate(validBody(), { 'x-turnstile-token': 'bad' }), env, { providers: [ok()] });
       expect(res.status).toBe(403);
       expect((await bodyJson<ApiError>(res)).error.code).toBe('CHALLENGE_REQUIRED');
@@ -332,7 +332,7 @@ describe('Turnstile fails closed', () => {
   it('secret present but no token header -> 403, provider never called', async () => {
     const calls = { n: 0 };
     const p = new StubProvider('stub', 'm', [(input) => { calls.n++; return valid(input); }]);
-    const res = await handleGenerate(postGenerate(validBody()), prod({ TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 's' }), { providers: [p] });
+    const res = await handleGenerate(postGenerate(validBody()), prod({ TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 's', DISH_AI_ENABLED: '1' }), { providers: [p] });
     expect(res.status).toBe(403);
     expect(calls.n).toBe(0);
   });
