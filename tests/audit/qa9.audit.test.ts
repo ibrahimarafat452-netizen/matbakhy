@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { buildProviders } from '../../functions/_lib/providers';
 import { MockProvider, mockValidRecipes } from '../../functions/_lib/mock';
-import { dishNameLibrary, multiLibrary } from '../../functions/_lib/library';
+import { dishNameLibrary } from '../../functions/_lib/library';
 import { buildContext } from '../../src/lib/recipe-engine/validate';
 import { WEAK_IDS } from '../../src/lib/ingredients/taxonomy';
 import { t } from '../../src/lib/strings';
