@@ -67,8 +67,11 @@ export function getTurnstileLastError(): string | null {
   return lastError;
 }
 
-/** One fresh widget -> one token. Always removes its widget and container. */
-function attempt(api: TurnstileApi): Promise<string> {
+/** One fresh widget -> one token. Always removes its widget and container.
+ *  `allowPrompt` = this mint is for something the person just asked for, so a challenge may be shown.
+ *  Background prefetches pass false: a robot check must never appear on the home screen before anyone asked
+ *  for a recipe (QA pass 2026-12-03: the card sat over the world home on a flagged browser). */
+function attempt(api: TurnstileApi, allowPrompt: boolean): Promise<string> {
   return new Promise<string>((resolve, reject) => {
     const el = makeContainer();
     let widgetId: string | undefined;
@@ -92,6 +95,7 @@ function attempt(api: TurnstileApi): Promise<string> {
     // Cloudflare needs a tap (a hidden 1px widget can never get one, which is how a phone ends up with a silent timeout):
     // reveal the widget in a centered card with a clear Arabic prompt, and give the person time to tap it.
     const reveal = () => {
+      if (!allowPrompt) return; // silent prefetch: wait out the timeout, the tap that needs it will ask visibly
       clearTimeout(timer);
       timer = setTimeout(() => { note('timeout'); finish(() => reject(new Error('turnstile attempt timed out'))); }, INTERACTIVE_TIMEOUT_MS);
       el.style.cssText = 'position:fixed;inset:auto 0 24px 0;margin:0 auto;width:min(340px,92vw);padding:14px;background:#fff;color:#222;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.35);z-index:2147483000;direction:rtl;text-align:center;font:600 15px/1.5 system-ui,sans-serif';
@@ -122,7 +126,7 @@ function attempt(api: TurnstileApi): Promise<string> {
   });
 }
 
-async function mint(): Promise<string | null> {
+async function mint(allowPrompt: boolean): Promise<string | null> {
   try {
     await loadScript();
   } catch {
@@ -132,7 +136,7 @@ async function mint(): Promise<string | null> {
   if (!api) return null;
   for (let i = 0; i < MAX_ATTEMPTS; i++) {
     try {
-      return await attempt(api);
+      return await attempt(api, allowPrompt);
     } catch {
       /* silent retry with a brand-new widget */
     }
@@ -146,9 +150,9 @@ let inflightMint: Promise<string | null> | null = null;
 /** Counters for the diagnostics hook (see getTurnstileStats); never sent anywhere automatically. */
 const stats = { minted: 0, failed: 0 };
 
-function startMint(): Promise<string | null> {
+function startMint(allowPrompt = false): Promise<string | null> {
   if (!inflightMint) {
-    inflightMint = mint()
+    inflightMint = mint(allowPrompt)
       .then((t) => {
         if (t) {
           stats.minted += 1;
@@ -192,7 +196,7 @@ export async function getTurnstileToken(): Promise<string | null> {
     if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
     const left = deadline - Date.now();
     if (left <= 0) break;
-    await Promise.race([startMint(), new Promise<null>((r) => setTimeout(() => r(null), left))]);
+    await Promise.race([startMint(true), new Promise<null>((r) => setTimeout(() => r(null), left))]);
   }
   return null;
 }
