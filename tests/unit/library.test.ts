@@ -83,7 +83,10 @@ describe('closestLibrary (missing <= 2 cores)', () => {
       entry({ id: 'strong', coreIds: ['rice', 'lentils'] }),
     ];
     const ids = closestLibrary(ctx(['rice', 'lentils']), idx, false).map((e) => e.id);
-    expect(ids).toEqual(['miss1', 'miss2', 'miss3']); // zones: 1 missing, 2 missing, then 3+ missing (last); none shares no pick, strong is not "closest"
+    // 1 missing, then 2 missing; a dish missing 3+ is never served from the library (owner ruling 2026-12-04, MAX_MISSING);
+    // none shares no pick and strong is not "closest"
+    expect(ids).toEqual(['miss1', 'miss2']);
+    expect(ids).not.toContain('miss3');
   });
   it('limits to 3 and skips index-only entries', () => {
     const idx = [1, 2, 3, 4].map((i) => entry({ id: `c${i}`, coreIds: ['rice', 'lentils', `x${i}`], defIds: ['rice', 'lentils'] }));

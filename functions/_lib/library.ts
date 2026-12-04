@@ -308,6 +308,10 @@ export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
 
 /** Closest-options fallback (owner 2026-12-02: library is the stable core, AI a bonus): dishes missing at most
  *  2 core ingredients, ranked as above, and chosen so the three differ in dish family. */
+/** Owner ruling 2026-12-04 («شلت منطقة ٣+») made literal: no library answer ever carries a dish missing three or more core
+ *  ingredients, on any path (first page, «غيّرهم» page, challenge fallback, closest fallback). */
+export const MAX_MISSING = 2;
+
 export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, _legacyMinorOnly?: boolean): LibraryIndexEntry[] {
   void _legacyMinorOnly; // kept so older callers compile: the hiding rule is now hiddenFor() only
   const have = haveSet(ctx);
@@ -315,7 +319,7 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
-    .filter(({ e, missing, used }) => missing > 0 && used > 0 && usesPick(e, sel) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel));
+    .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel));
   // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
   // comes before one that only lists them as secondary, then the closest (fewest missing) wins (QA round 5).
   const coreHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id)).length;
@@ -406,7 +410,8 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
-    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
+    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
+    .filter((c) => c.missing <= MAX_MISSING); // same cap as every other path (owner: no 3+ tier)
   if (!cands.length) return [];
   // Same owner rule as every other pool: a protein the cook picked is never answered with a dish that ignores it
   // (audit 2026-12-04: a chicken+rice snack led with رز بلبن, which has no chicken in it).
