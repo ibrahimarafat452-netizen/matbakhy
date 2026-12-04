@@ -6,8 +6,6 @@
   "coreIds": [
    "minced_beef",
    "eggs",
-   "tomato",
-   "onion",
    "parsley"
   ],
   "reviewed": true,
@@ -42,7 +40,6 @@
   "coreIds": [
    "freekeh",
    "beef",
-   "tomato",
    "chickpeas"
   ],
   "reviewed": true,
@@ -93,7 +90,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "white_beans",
-   "tomato",
    "garlic",
    "olive_oil"
   ],
@@ -126,9 +122,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "rice",
-   "tomato",
    "tomato_paste",
-   "onion",
    "chicken"
   ],
   "reviewed": true,
@@ -160,9 +154,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "chicken",
-   "peanuts",
-   "tomato",
-   "onion"
+   "peanuts"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -177,8 +169,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "beef",
-   "peanuts",
-   "onion"
+   "peanuts"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -193,8 +184,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "peanuts",
-   "tomato",
-   "onion",
    "chicken"
   ],
   "reviewed": true,
@@ -210,7 +199,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "lentils",
-   "onion",
    "garlic",
    "oil"
   ],
@@ -244,7 +232,6 @@
   "coreIds": [
    "rice",
    "beef",
-   "onion",
    "potato"
   ],
   "reviewed": true,
@@ -295,7 +282,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "pepper",
-   "onion",
    "tomato",
    "carrot",
    "green_beans"
@@ -369,7 +355,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "lettuce",
-   "tomato",
    "cucumber",
    "bread",
    "sumac"
@@ -406,7 +391,6 @@
   "coreIds": [
    "bulgur",
    "minced_beef",
-   "onion",
    "pine_nuts"
   ],
   "reviewed": true,
@@ -459,7 +443,6 @@
    "rice",
    "chicken",
    "eggplant",
-   "onion",
    "potato"
   ],
   "reviewed": true,
@@ -475,7 +458,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "chicken",
-   "onion",
    "sumac",
    "bread"
   ],
@@ -509,8 +491,7 @@
   "coreIds": [
    "grape_leaves",
    "rice",
-   "parsley",
-   "tomato"
+   "parsley"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -525,8 +506,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "lentils",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -577,7 +557,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "chickpeas",
-   "onion",
    "fresh_coriander",
    "garlic"
   ],
@@ -612,8 +591,7 @@
   "coreIds": [
    "flour",
    "minced_beef",
-   "tomato_paste",
-   "onion"
+   "tomato_paste"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -629,8 +607,7 @@
   "coreIds": [
    "rice",
    "chicken",
-   "spices",
-   "tomato"
+   "spices"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -646,8 +623,7 @@
   "coreIds": [
    "rice",
    "lamb",
-   "spices",
-   "tomato"
+   "spices"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -697,9 +673,7 @@
   "coreIds": [
    "lamb",
    "rice",
-   "custom:dried_lime",
-   "onion",
-   "tomato"
+   "custom:dried_lime"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -715,8 +689,7 @@
   "coreIds": [
    "wheat",
    "chicken",
-   "milk",
-   "onion"
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -767,7 +740,6 @@
   "coreIds": [
    "lamb",
    "bread",
-   "tomato",
    "zucchini",
    "carrot",
    "potato"
@@ -786,8 +758,7 @@
   "coreIds": [
    "beef",
    "prunes",
-   "chickpeas",
-   "onion"
+   "chickpeas"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -801,8 +772,7 @@
   "name": "طاجن دجاج بالزيتون والليمون المخلل",
   "cuisine": "عالمي",
   "coreIds": [
-   "chicken",
-   "onion"
+   "chicken"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1026,7 +996,6 @@
    "fava",
    "parsley",
    "fresh_coriander",
-   "onion",
    "garlic"
   ],
   "reviewed": true,
@@ -1061,7 +1030,6 @@
   "coreIds": [
    "fava",
    "pepper",
-   "onion",
    "garlic"
   ],
   "reviewed": true,
@@ -1113,7 +1081,6 @@
   "coreIds": [
    "fava",
    "tomato",
-   "onion",
    "garlic"
   ],
   "reviewed": true,
@@ -1130,8 +1097,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "fava",
-   "chickpeas",
-   "onion"
+   "chickpeas"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1166,7 +1132,6 @@
    "parsley",
    "fresh_coriander",
    "dill",
-   "onion",
    "garlic"
   ],
   "reviewed": true,
@@ -1238,8 +1203,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "zucchini",
-   "rice",
-   "tomato"
+   "rice"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1273,7 +1237,6 @@
   "coreIds": [
    "eggplant",
    "rice",
-   "tomato",
    "parsley",
    "dill"
   ],
@@ -1291,7 +1254,6 @@
   "coreIds": [
    "pepper",
    "rice",
-   "tomato",
    "parsley",
    "dill"
   ],
@@ -1308,9 +1270,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "eggplant",
-   "tomato",
    "pepper",
-   "onion",
    "garlic",
    "potato"
   ],
@@ -1327,9 +1287,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "okra",
-   "beef",
-   "tomato",
-   "onion"
+   "beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1378,7 +1336,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "trotters",
-   "onion",
    "garlic",
    "bay_leaf"
   ],
@@ -1410,8 +1367,6 @@
   "coreIds": [
    "mumbar",
    "rice",
-   "onion",
-   "tomato",
    "parsley",
    "dill"
   ],
@@ -1511,7 +1466,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "sujuk",
-   "tomato",
    "pepper"
   ],
   "reviewed": true,
@@ -1527,7 +1481,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "onion",
    "parsley",
    "spices"
   ],
@@ -1545,8 +1498,7 @@
   "coreIds": [
    "rice",
    "minced_beef",
-   "dill",
-   "onion"
+   "dill"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1562,8 +1514,7 @@
   "coreIds": [
    "potato",
    "eggs",
-   "breadcrumbs",
-   "onion"
+   "breadcrumbs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1682,7 +1633,6 @@
   "coreIds": [
    "duck",
    "rice",
-   "onion",
    "cumin"
   ],
   "reviewed": true,
@@ -1698,8 +1648,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "pigeon",
-   "freekeh",
-   "onion"
+   "freekeh"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1713,9 +1662,7 @@
   "name": "طاجن عكاوي",
   "cuisine": "مصري",
   "coreIds": [
-   "oxtail",
-   "onion",
-   "tomato"
+   "oxtail"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1730,8 +1677,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "beef",
-   "onion",
-   "tomato"
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1746,8 +1692,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "liver",
-   "onion",
-   "tomato"
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1848,8 +1793,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "phyllo",
-   "minced_beef",
-   "onion"
+   "minced_beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1881,7 +1825,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "fish",
-   "tomato",
    "onion",
    "pepper"
   ],
@@ -1899,7 +1842,6 @@
   "coreIds": [
    "fish",
    "rice",
-   "onion",
    "spices"
   ],
   "reviewed": true,
@@ -1916,8 +1858,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "fish",
-   "tomato",
-   "onion",
    "dill"
   ],
   "reviewed": true,
@@ -1933,7 +1873,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "shrimp",
-   "tomato",
    "garlic"
   ],
   "reviewed": true,
@@ -1965,8 +1904,7 @@
   "coreIds": [
    "eggs",
    "tomato",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2048,8 +1986,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "fava",
-   "eggs",
-   "tomato"
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2065,8 +2002,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "eggs",
-   "tomato",
-   "onion",
    "pepper"
   ],
   "reviewed": true,
@@ -2137,7 +2072,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "lentils",
-   "onion",
    "carrot",
    "cumin"
   ],
@@ -2154,7 +2088,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "lentils",
-   "onion",
    "cumin"
   ],
   "reviewed": true,
@@ -2218,8 +2151,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "flour",
-   "milk",
-   "onion"
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2601,7 +2533,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "chickpeas",
-   "onion",
    "fresh_coriander"
   ],
   "reviewed": true,
@@ -2732,8 +2663,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "rice",
-   "lentils",
-   "onion"
+   "lentils"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2748,8 +2678,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "white_beans",
-   "lamb",
-   "tomato"
+   "lamb"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2764,8 +2693,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "cowpeas",
-   "minced_beef",
-   "tomato"
+   "minced_beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2779,9 +2707,7 @@
   "name": "فاصوليا خضراء بالصلصة",
   "cuisine": "مصري",
   "coreIds": [
-   "green_beans",
-   "tomato",
-   "onion"
+   "green_beans"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2861,7 +2787,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "molokhia",
-   "onion",
    "broth"
   ],
   "reviewed": true,
@@ -2941,8 +2866,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "trotters",
-   "okra",
-   "tomato"
+   "okra"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3023,8 +2947,6 @@
   "coreIds": [
    "minced_beef",
    "potato",
-   "onion",
-   "tomato",
    "garlic"
   ],
   "reviewed": true,
@@ -3041,8 +2963,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "pasta",
-   "tuna",
-   "onion"
+   "tuna"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3058,7 +2979,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "onion",
    "tomato",
    "pepper"
   ],
@@ -3076,9 +2996,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "onion",
-   "pepper",
-   "tomato"
+   "pepper"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3164,7 +3082,6 @@
   "cuisine": "lebanese",
   "coreIds": [
    "bulgur",
-   "tomato",
    "green_onion"
   ],
   "reviewed": false,
@@ -3182,7 +3099,6 @@
   "coreIds": [
    "lettuce",
    "cucumber",
-   "tomato",
    "bread"
   ],
   "reviewed": false,
@@ -3199,8 +3115,7 @@
   "coreIds": [
    "eggs",
    "tomato",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3215,8 +3130,7 @@
   "name": "فلافل بالحمص",
   "cuisine": "levantine",
   "coreIds": [
-   "chickpeas",
-   "onion"
+   "chickpeas"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3248,8 +3162,7 @@
   "cuisine": "levantine",
   "coreIds": [
    "carrot",
-   "potato",
-   "onion"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3294,9 +3207,7 @@
   "cuisine": "mexican",
   "coreIds": [
    "red_beans",
-   "rice",
-   "onion",
-   "tomato"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3326,9 +3237,7 @@
   "name": "دال عدس بالكاري",
   "cuisine": "indian",
   "coreIds": [
-   "lentils",
-   "onion",
-   "tomato"
+   "lentils"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3360,8 +3269,6 @@
   "cuisine": "indian",
   "coreIds": [
    "white_beans",
-   "tomato",
-   "onion",
    "eggs"
   ],
   "reviewed": false,
@@ -3424,8 +3331,7 @@
   "coreIds": [
    "pasta",
    "tuna",
-   "pepper",
-   "tomato"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3657,8 +3563,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "white_beans",
-   "cucumber",
-   "tomato"
+   "cucumber"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3805,8 +3710,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "sujuk",
-   "potato",
-   "onion"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3936,8 +3840,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "minced_beef",
-   "zucchini",
-   "onion"
+   "zucchini"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3952,8 +3855,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "minced_beef",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3982,8 +3884,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "fish",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4017,8 +3918,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "zucchini",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4034,8 +3934,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "okra",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4050,8 +3949,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "white_beans",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4199,8 +4097,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "cabbage",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4230,8 +4127,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "peas",
-   "carrot",
-   "onion"
+   "carrot"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4247,8 +4143,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "green_beans",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4306,8 +4201,7 @@
   "name": "طعمية بالفول الأخضر والبقدونس",
   "cuisine": "egyptian",
   "coreIds": [
-   "fava",
-   "onion"
+   "fava"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4529,7 +4423,6 @@
    "chicken",
    "rice",
    "pepper",
-   "tomato",
    "broth"
   ],
   "reviewed": true,
@@ -4546,8 +4439,6 @@
   "coreIds": [
    "beef",
    "potato",
-   "onion",
-   "tomato",
    "rice"
   ],
   "reviewed": true,
@@ -4564,7 +4455,6 @@
   "coreIds": [
    "black_beans",
    "beef",
-   "onion",
    "garlic"
   ],
   "reviewed": true,
@@ -4581,7 +4471,6 @@
   "coreIds": [
    "flour",
    "minced_beef",
-   "onion",
    "eggs"
   ],
   "reviewed": true,
@@ -4597,8 +4486,7 @@
   "name": "سيفيتشي (سمك متبل بالليمون)",
   "cuisine": "عالمي",
   "coreIds": [
-   "fish",
-   "onion"
+   "fish"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4614,9 +4502,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "minced_beef",
-   "potato",
-   "onion",
-   "tomato"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4632,7 +4518,6 @@
   "coreIds": [
    "black_beans",
    "rice",
-   "onion",
    "pepper"
   ],
   "reviewed": true,
@@ -4649,7 +4534,6 @@
   "coreIds": [
    "rice",
    "tomato",
-   "onion",
    "garlic"
   ],
   "reviewed": true,
@@ -4683,8 +4567,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "shrimp",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4729,8 +4612,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "beef",
-   "onion",
-   "tomato",
    "okra"
   ],
   "reviewed": false,
@@ -4746,9 +4627,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "beef",
-   "potato",
-   "onion",
-   "tomato"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4763,7 +4642,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "onion",
    "tomato",
    "potato"
   ],
@@ -4780,8 +4658,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "potato",
-   "onion"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4796,8 +4673,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4813,8 +4689,7 @@
   "coreIds": [
    "chicken",
    "pasta",
-   "carrot",
-   "onion"
+   "carrot"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4828,8 +4703,7 @@
   "name": "فراخ مشوية بالفرن",
   "cuisine": "مصري",
   "coreIds": [
-   "chicken",
-   "onion"
+   "chicken"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4845,8 +4719,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "onion",
-   "tomato"
+   "onion"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4861,9 +4734,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "okra",
-   "tomato",
-   "onion"
+   "okra"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4894,8 +4765,7 @@
   "coreIds": [
    "zucchini",
    "minced_beef",
-   "rice",
-   "tomato"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4928,8 +4798,7 @@
   "coreIds": [
    "pepper",
    "minced_beef",
-   "rice",
-   "tomato"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4944,8 +4813,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4959,9 +4827,7 @@
   "name": "كباب حلة",
   "cuisine": "مصري",
   "coreIds": [
-   "beef",
-   "onion",
-   "tomato"
+   "beef"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4976,7 +4842,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "onion",
    "bread"
   ],
   "reviewed": false,
@@ -4994,8 +4859,7 @@
   "coreIds": [
    "beef",
    "potato",
-   "carrot",
-   "onion"
+   "carrot"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5026,8 +4890,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5041,9 +4904,7 @@
   "name": "صينية سمك بالطحينة",
   "cuisine": "مصري",
   "coreIds": [
-   "fish",
-   "onion",
-   "tomato"
+   "fish"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5090,8 +4951,7 @@
   "name": "سمك مشوي بالكمون",
   "cuisine": "مصري",
   "coreIds": [
-   "fish",
-   "onion"
+   "fish"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5105,9 +4965,7 @@
   "name": "شوربة سمك",
   "cuisine": "مصري",
   "coreIds": [
-   "fish",
-   "tomato",
-   "onion"
+   "fish"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5122,8 +4980,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "pasta",
-   "onion"
+   "pasta"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5139,8 +4996,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "pasta",
-   "tomato"
+   "pasta"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5156,8 +5012,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "molokhia",
-   "onion"
+   "molokhia"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5187,8 +5042,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "beef",
-   "spinach",
-   "onion"
+   "spinach"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5203,8 +5057,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "beef",
-   "green_beans",
-   "tomato"
+   "green_beans"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5236,8 +5089,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "beef",
-   "eggplant",
-   "tomato"
+   "eggplant"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5253,7 +5105,6 @@
   "coreIds": [
    "minced_beef",
    "eggplant",
-   "tomato",
    "pepper"
   ],
   "reviewed": false,
@@ -5269,8 +5120,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "zucchini",
-   "minced_beef",
-   "tomato"
+   "minced_beef"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5301,8 +5151,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "potato",
-   "tomato"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5318,8 +5167,7 @@
   "coreIds": [
    "cabbage",
    "minced_beef",
-   "rice",
-   "tomato"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5350,8 +5198,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "liver",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5366,9 +5213,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "tuna",
-   "pasta",
-   "tomato",
-   "onion"
+   "pasta"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5419,8 +5264,7 @@
   "coreIds": [
    "sujuk",
    "tomato",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5435,9 +5279,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "cauliflower",
-   "sujuk",
-   "onion",
-   "tomato"
+   "sujuk"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5452,8 +5294,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "onion",
-   "tomato",
    "potato"
   ],
   "reviewed": false,
@@ -5469,8 +5309,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "zucchini",
-   "minced_beef",
-   "tomato"
+   "minced_beef"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5517,8 +5356,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "yogurt",
-   "onion"
+   "yogurt"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5551,8 +5389,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "eggs",
-   "bread",
-   "tomato"
+   "bread"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5602,8 +5439,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "white_cheese",
-   "bread",
-   "tomato"
+   "bread"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5635,9 +5471,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "eggplant",
-   "spinach",
-   "onion",
-   "tomato"
+   "spinach"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5652,8 +5486,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "fish",
-   "tomato",
-   "onion",
    "pepper"
   ],
   "reviewed": false,
@@ -5669,9 +5501,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "pasta",
-   "tomato",
-   "onion"
+   "pasta"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5688,7 +5518,6 @@
   "coreIds": [
    "eggs",
    "sujuk",
-   "tomato",
    "pepper"
   ],
   "reviewed": false,
@@ -5705,8 +5534,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "eggplant",
-   "tomato"
+   "eggplant"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5737,8 +5565,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "liver",
-   "potato",
-   "tomato"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5754,7 +5581,6 @@
   "coreIds": [
    "chicken",
    "rice",
-   "onion",
    "tomato"
   ],
   "reviewed": false,
@@ -5771,8 +5597,7 @@
   "coreIds": [
    "beef",
    "eggplant",
-   "rice",
-   "tomato"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5803,8 +5628,6 @@
   "cuisine": "شامي",
   "coreIds": [
    "chicken",
-   "onion",
-   "tomato",
    "bread"
   ],
   "reviewed": false,
@@ -5821,9 +5644,7 @@
   "cuisine": "شامي",
   "coreIds": [
    "minced_beef",
-   "potato",
-   "tomato",
-   "onion"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5841,8 +5662,7 @@
   "coreIds": [
    "chicken",
    "yogurt",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5874,7 +5694,6 @@
   "coreIds": [
    "chicken",
    "carrot",
-   "onion",
    "zucchini",
    "couscous"
   ],
@@ -5891,9 +5710,7 @@
   "cuisine": "مغربي",
   "coreIds": [
    "beef",
-   "lentils",
-   "tomato",
-   "onion"
+   "lentils"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5927,8 +5744,7 @@
    "chicken",
    "rice",
    "tomato",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5960,8 +5776,6 @@
   "cuisine": "مكسيكي",
   "coreIds": [
    "minced_beef",
-   "tomato",
-   "onion",
    "bread"
   ],
   "reviewed": false,
@@ -5978,7 +5792,6 @@
   "coreIds": [
    "minced_beef",
    "tomato",
-   "onion",
    "pepper"
   ],
   "reviewed": false,
@@ -5995,7 +5808,6 @@
   "coreIds": [
    "chicken",
    "rice",
-   "tomato",
    "carrot",
    "peas"
   ],
@@ -6013,8 +5825,7 @@
   "coreIds": [
    "chicken",
    "pepper",
-   "carrot",
-   "onion"
+   "carrot"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6048,9 +5859,7 @@
   "cuisine": "هندي",
   "coreIds": [
    "chicken",
-   "potato",
-   "onion",
-   "tomato"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6082,9 +5891,7 @@
   "cuisine": "يوناني",
   "coreIds": [
    "fish",
-   "potato",
-   "tomato",
-   "onion"
+   "potato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6101,8 +5908,6 @@
   "coreIds": [
    "minced_beef",
    "pasta",
-   "tomato",
-   "onion",
    "carrot"
   ],
   "reviewed": false,
@@ -6120,9 +5925,7 @@
   "coreIds": [
    "minced_beef",
    "pasta",
-   "tomato",
-   "mozzarella",
-   "onion"
+   "mozzarella"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6138,7 +5941,6 @@
   "cuisine": "فرنسي",
   "coreIds": [
    "chicken",
-   "onion",
    "cream",
    "mushroom"
   ],
@@ -6157,8 +5959,7 @@
   "coreIds": [
    "minced_beef",
    "bread",
-   "yogurt",
-   "tomato"
+   "yogurt"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6174,7 +5975,6 @@
   "coreIds": [
    "chicken",
    "potato",
-   "onion",
    "lemon"
   ],
   "reviewed": false,
@@ -6208,8 +6008,7 @@
   "cuisine": "إيطالي",
   "coreIds": [
    "pasta",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6224,9 +6023,7 @@
   "cuisine": "متوسطي",
   "coreIds": [
    "rice",
-   "tomato",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6242,7 +6039,6 @@
   "coreIds": [
    "chicken",
    "rice",
-   "tomato",
    "pepper",
    "peas"
   ],
@@ -6260,8 +6056,7 @@
   "coreIds": [
    "chicken",
    "potato",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6277,7 +6072,6 @@
   "coreIds": [
    "chicken",
    "cucumber",
-   "tomato",
    "yogurt"
   ],
   "reviewed": false,
@@ -6294,9 +6088,7 @@
   "cuisine": "أمريكي",
   "coreIds": [
    "minced_beef",
-   "bread",
-   "onion",
-   "tomato"
+   "bread"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6312,9 +6104,7 @@
   "cuisine": "إيطالي",
   "coreIds": [
    "minced_beef",
-   "pasta",
-   "tomato",
-   "onion"
+   "pasta"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6331,8 +6121,7 @@
   "coreIds": [
    "minced_beef",
    "potato",
-   "mozzarella",
-   "tomato"
+   "mozzarella"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6349,8 +6138,7 @@
    "beef",
    "potato",
    "carrot",
-   "peas",
-   "tomato"
+   "peas"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6366,8 +6154,7 @@
   "coreIds": [
    "beef",
    "potato",
-   "carrot",
-   "onion"
+   "carrot"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6383,9 +6170,7 @@
   "coreIds": [
    "beef",
    "potato",
-   "pepper",
-   "onion",
-   "tomato"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6435,8 +6220,7 @@
   "coreIds": [
    "fish",
    "rice",
-   "tomato",
-   "onion"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6470,8 +6254,7 @@
    "chicken",
    "bread",
    "mozzarella",
-   "pepper",
-   "tomato"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6487,8 +6270,7 @@
   "coreIds": [
    "liver",
    "bread",
-   "pepper",
-   "tomato"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6505,7 +6287,6 @@
   "coreIds": [
    "fish",
    "potato",
-   "onion",
    "eggs"
   ],
   "reviewed": false,
@@ -6588,8 +6369,7 @@
   "coreIds": [
    "rice",
    "sujuk",
-   "pepper",
-   "tomato"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6605,7 +6385,6 @@
   "coreIds": [
    "fish",
    "flour",
-   "tomato",
    "cucumber"
   ],
   "reviewed": false,
@@ -6622,8 +6401,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "green_beans",
-   "tomato"
+   "green_beans"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6637,8 +6415,7 @@
   "name": "كوسة بالصلصة",
   "cuisine": "مصري",
   "coreIds": [
-   "zucchini",
-   "onion"
+   "zucchini"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6670,9 +6447,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "zucchini",
-   "minced_beef",
-   "onion",
-   "tomato"
+   "minced_beef"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6702,8 +6477,7 @@
   "name": "باذنجان بالصلصة",
   "cuisine": "مصري",
   "coreIds": [
-   "eggplant",
-   "onion"
+   "eggplant"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6718,8 +6492,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "eggplant",
-   "romi_cheese",
-   "tomato"
+   "romi_cheese"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6734,8 +6507,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "eggplant",
-   "spinach",
-   "tomato"
+   "spinach"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6750,8 +6522,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "spinach",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6920,8 +6691,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
-   "zucchini",
-   "tomato"
+   "zucchini"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7014,8 +6784,7 @@
   "name": "فاصوليا خضراء بالطماطم والثوم",
   "cuisine": "مصري",
   "coreIds": [
-   "green_beans",
-   "onion"
+   "green_beans"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7045,8 +6814,7 @@
   "name": "حمص بالصلصة والكمون",
   "cuisine": "مصري",
   "coreIds": [
-   "chickpeas",
-   "onion"
+   "chickpeas"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7285,7 +7053,6 @@
    "carrot",
    "potato",
    "zucchini",
-   "tomato",
    "white_beans",
    "pasta"
   ],
@@ -7460,8 +7227,7 @@
   "cuisine": "لاتيني",
   "coreIds": [
    "minced_beef",
-   "red_beans",
-   "tomato"
+   "red_beans"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7540,8 +7306,7 @@
   "name": "بامية بالزيت والكزبرة على الطريقة الشامية",
   "cuisine": "شامي",
   "coreIds": [
-   "okra",
-   "tomato"
+   "okra"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7702,9 +7467,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "pasta",
-   "minced_beef",
-   "tomato",
-   "onion"
+   "minced_beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7815,7 +7578,6 @@
   "coreIds": [
    "rice",
    "mushroom",
-   "onion",
    "romi_cheese"
   ],
   "reviewed": true,
@@ -7850,7 +7612,6 @@
   "coreIds": [
    "chicken",
    "pepper",
-   "onion",
    "bread"
   ],
   "reviewed": true,
@@ -7869,9 +7630,7 @@
    "minced_beef",
    "bread",
    "pepper",
-   "garlic",
-   "tomato",
-   "onion"
+   "garlic"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7926,7 +7685,6 @@
    "nachos",
    "cheddar_cheese",
    "milk",
-   "tomato",
    "pepper"
   ],
   "reviewed": true,
@@ -7943,9 +7701,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "minced_beef",
-   "red_beans",
-   "tomato",
-   "onion"
+   "red_beans"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8063,7 +7819,6 @@
   "coreIds": [
    "chicken",
    "curry",
-   "tomato",
    "cream"
   ],
   "reviewed": true,
@@ -8187,7 +7942,6 @@
   "coreIds": [
    "beef",
    "mushroom",
-   "onion",
    "cream"
   ],
   "reviewed": true,
@@ -8203,7 +7957,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "beef",
-   "onion",
    "paprika",
    "broth"
   ],
@@ -8239,7 +7992,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "minced_beef",
-   "onion",
    "bread"
   ],
   "reviewed": true,
@@ -8566,7 +8318,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "rice",
-   "tomato",
    "peas",
    "green_beans"
   ],
@@ -8601,7 +8352,6 @@
   "coreIds": [
    "potato",
    "eggs",
-   "onion",
    "olive_oil"
   ],
   "reviewed": true,
@@ -8620,8 +8370,7 @@
    "tomato",
    "cucumber",
    "pepper",
-   "bread",
-   "onion"
+   "bread"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8656,8 +8405,7 @@
   "coreIds": [
    "flour",
    "basturma",
-   "mozzarella",
-   "tomato"
+   "mozzarella"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8740,8 +8488,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8758,8 +8505,7 @@
   "coreIds": [
    "chicken",
    "rice",
-   "carrot",
-   "onion"
+   "carrot"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8791,8 +8537,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8808,8 +8553,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "chicken",
-   "rice",
-   "onion"
+   "rice"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8827,9 +8571,7 @@
    "chicken",
    "rice",
    "carrot",
-   "peas",
-   "tomato",
-   "onion"
+   "peas"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8846,8 +8588,7 @@
   "coreIds": [
    "chicken",
    "rice",
-   "peas",
-   "onion"
+   "peas"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8864,8 +8605,7 @@
   "coreIds": [
    "chicken",
    "rice",
-   "yogurt",
-   "onion"
+   "yogurt"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8898,8 +8638,7 @@
    "chicken",
    "rice",
    "potato",
-   "pepper",
-   "onion"
+   "pepper"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -9188,8 +8927,7 @@
   "name": "خرشوف بالصلصة",
   "cuisine": "مصري",
   "coreIds": [
-   "artichoke",
-   "tomato"
+   "artichoke"
   ],
   "reqIds": [
    "artichoke",
@@ -10034,8 +9772,7 @@
   "name": "بطاطس بالصلصة في الفرن",
   "cuisine": "مصري",
   "coreIds": [
-   "potato",
-   "tomato"
+   "potato"
   ],
   "reqIds": [
    "potato",
@@ -11544,8 +11281,7 @@
   "coreIds": [
    "flour",
    "sujuk",
-   "mozzarella",
-   "tomato"
+   "mozzarella"
   ],
   "reqIds": [
    "flour",

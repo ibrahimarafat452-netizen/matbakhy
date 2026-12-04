@@ -181,8 +181,7 @@
   "coreIds": [
     "rice",
     "chicken",
-    "spices",
-    "tomato"
+    "spices"
   ],
   "cuisine": "عالمي",
   "dishType": "rice",

@@ -123,9 +123,7 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "fish",
-    "potato",
-    "tomato",
-    "onion"
+    "potato"
   ],
   "cuisine": "يوناني",
   "sources": [

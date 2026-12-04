@@ -3,8 +3,7 @@
  "name": "حمص بالصلصة والكمون",
  "cuisine": "مصري",
  "coreIds": [
-  "chickpeas",
-  "onion"
+  "chickpeas"
  ],
  "recipe": {
   "id": "tb-030",

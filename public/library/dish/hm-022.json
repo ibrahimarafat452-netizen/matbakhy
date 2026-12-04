@@ -4,8 +4,7 @@
   "cuisine": "egyptian",
   "coreIds": [
     "zucchini",
-    "tomato",
-    "onion"
+    "tomato"
   ],
   "recipe": {
     "name": "كوسة بالطماطم",

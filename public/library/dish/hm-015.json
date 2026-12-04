@@ -4,8 +4,7 @@
   "cuisine": "egyptian",
   "coreIds": [
     "minced_beef",
-    "rice",
-    "onion"
+    "rice"
   ],
   "recipe": {
     "name": "لحمة مفرومة بالأرز",

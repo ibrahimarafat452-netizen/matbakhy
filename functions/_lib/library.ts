@@ -391,7 +391,9 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType));
   const seed = daySeed();
-  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed);
+  // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
+  const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
+  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e));
   // Near misses: fewest missing first, then the dish that actually uses this cook's picks (scoreDish), so a
   // big pick is never answered with a dish that ignores it just because that dish is long (main 2026-12-03).
   const scoreOf = (e: LibraryIndexEntry) => scoreDish(e, have, sel).score;

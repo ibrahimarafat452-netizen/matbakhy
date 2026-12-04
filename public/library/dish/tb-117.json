@@ -3,8 +3,7 @@
   "name": "بامية بالزيت والكزبرة على الطريقة الشامية",
   "cuisine": "شامي",
   "coreIds": [
-    "okra",
-    "tomato"
+    "okra"
   ],
   "recipe": {
     "id": "tb-117",

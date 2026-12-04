@@ -28,15 +28,16 @@ const idOf = (name: string): string | undefined => {
 };
 
 describe('R3: coreIds cover the core ingredients', () => {
-  it('only the three deliberate mismatches remain', () => {
+  it('only the deliberate mismatches remain (onion/tomato are assumed, see below)', () => {
     const bad: string[] = [];
     for (const d of files) {
       const core = (d.recipe.ingredients as { name: string; core?: boolean; ingredientType?: string }[])
         .filter((i) => i.core === true && i.ingredientType !== 'pantry');
       const ids = new Set(core.map((i) => idOf(i.name)).filter((x): x is string => !!x));
-      for (const id of ids) if (!(d.coreIds ?? []).includes(id)) bad.push(`${d.id}:${id}`);
+      // owner via main 2026-12-04 13:25: onion and tomato are assumed present, so they leave coreIds unless the name has them or they are the base
+      for (const id of ids) if (!(d.coreIds ?? []).includes(id) && !(id === 'onion' || id === 'tomato')) bad.push(`${d.id}:${id}`);
     }
-    expect(bad.sort()).toEqual(['eg-070:onion', 'mt-026:tilapia', 'wd-049:carrot']);
+    expect(bad.sort()).toEqual(['mt-026:tilapia', 'wd-049:carrot']);
   });
 
   it('lemon and sugar are never core, and the substantive ids are in place', () => {

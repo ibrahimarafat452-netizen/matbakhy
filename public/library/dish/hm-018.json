@@ -4,8 +4,7 @@
   "cuisine": "egyptian",
   "coreIds": [
     "fish",
-    "tomato",
-    "onion"
+    "tomato"
   ],
   "recipe": {
     "name": "سمك مشوي في الفرن بالطماطم",

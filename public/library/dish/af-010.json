@@ -122,9 +122,7 @@
   ],
   "coreIds": [
     "chicken",
-    "peanuts",
-    "tomato",
-    "onion"
+    "peanuts"
   ],
   "cuisine": "عالمي",
   "dishType": "legumes",

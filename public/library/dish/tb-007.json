@@ -4,8 +4,7 @@
   "cuisine": "مصري",
   "coreIds": [
     "eggplant",
-    "spinach",
-    "tomato"
+    "spinach"
   ],
   "recipe": {
     "id": "tb-007",

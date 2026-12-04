@@ -179,8 +179,7 @@
   "coreIds": [
     "potato",
     "eggs",
-    "breadcrumbs",
-    "onion"
+    "breadcrumbs"
   ],
   "cuisine": "مصري",
   "dishType": "stew",

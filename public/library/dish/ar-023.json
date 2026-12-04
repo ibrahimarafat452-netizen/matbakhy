@@ -207,9 +207,7 @@
   "coreIds": [
     "lamb",
     "rice",
-    "custom:dried_lime",
-    "onion",
-    "tomato"
+    "custom:dried_lime"
   ],
   "cuisine": "عالمي",
   "dishType": "rice",

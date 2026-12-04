@@ -5,7 +5,6 @@
   "coreIds": [
     "lettuce",
     "cucumber",
-    "tomato",
     "bread"
   ],
   "recipe": {

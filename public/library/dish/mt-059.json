@@ -103,9 +103,7 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "eggplant",
-    "spinach",
-    "onion",
-    "tomato"
+    "spinach"
   ],
   "cuisine": "مصري",
   "sources": [

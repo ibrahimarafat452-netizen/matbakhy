@@ -4,8 +4,6 @@
   "cuisine": "indian",
   "coreIds": [
     "white_beans",
-    "tomato",
-    "onion",
     "eggs"
   ],
   "recipe": {

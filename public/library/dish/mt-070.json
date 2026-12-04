@@ -131,9 +131,7 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "minced_beef",
-    "potato",
-    "tomato",
-    "onion"
+    "potato"
   ],
   "cuisine": "شامي",
   "sources": [

@@ -3,8 +3,7 @@
   "name": "كوسة بالصلصة",
   "cuisine": "مصري",
   "coreIds": [
-    "zucchini",
-    "onion"
+    "zucchini"
   ],
   "recipe": {
     "id": "tb-001",

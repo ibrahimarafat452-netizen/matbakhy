@@ -124,8 +124,7 @@
   "coreIds": [
     "chicken",
     "pepper",
-    "carrot",
-    "onion"
+    "carrot"
   ],
   "cuisine": "صيني",
   "sources": [

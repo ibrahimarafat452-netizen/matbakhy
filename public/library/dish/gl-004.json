@@ -5,8 +5,7 @@
   "coreIds": [
     "eggs",
     "tomato",
-    "pepper",
-    "onion"
+    "pepper"
   ],
   "recipe": {
     "name": "شكشوكة بالطماطم والفلفل",

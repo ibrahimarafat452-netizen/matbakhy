@@ -111,8 +111,7 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "chicken",
-    "onion",
-    "tomato"
+    "onion"
   ],
   "cuisine": "مصري",
   "sources": [

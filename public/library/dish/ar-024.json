@@ -227,8 +227,7 @@
   "coreIds": [
     "wheat",
     "chicken",
-    "milk",
-    "onion"
+    "milk"
   ],
   "cuisine": "عالمي",
   "dishType": "rice",

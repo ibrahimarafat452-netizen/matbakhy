@@ -4,8 +4,7 @@
   "cuisine": "levantine",
   "coreIds": [
     "carrot",
-    "potato",
-    "onion"
+    "potato"
   ],
   "recipe": {
     "name": "شوربة خضار بالجزر والبطاطس",

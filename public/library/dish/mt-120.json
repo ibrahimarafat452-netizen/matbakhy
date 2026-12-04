@@ -132,8 +132,7 @@
   "coreIds": [
     "chicken",
     "rice",
-    "carrot",
-    "onion"
+    "carrot"
   ],
   "cuisine": "مصري",
   "sources": [

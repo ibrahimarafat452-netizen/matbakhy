@@ -172,8 +172,7 @@
   "coreIds": [
     "rice",
     "lamb",
-    "spices",
-    "tomato"
+    "spices"
   ],
   "cuisine": "عالمي",
   "dishType": "rice",

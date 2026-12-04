@@ -116,8 +116,7 @@
   "coreIds": [
     "fish",
     "rice",
-    "tomato",
-    "onion"
+    "tomato"
   ],
   "cuisine": "متوسطي",
   "sources": [

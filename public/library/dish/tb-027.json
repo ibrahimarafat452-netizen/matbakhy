@@ -3,8 +3,7 @@
   "name": "فاصوليا خضراء بالطماطم والثوم",
   "cuisine": "مصري",
   "coreIds": [
-    "green_beans",
-    "onion"
+    "green_beans"
   ],
   "recipe": {
     "id": "tb-027",

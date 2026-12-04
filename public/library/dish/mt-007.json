@@ -118,8 +118,7 @@
   "source": "pipeline",
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
-    "chicken",
-    "onion"
+    "chicken"
   ],
   "cuisine": "مصري",
   "sources": [

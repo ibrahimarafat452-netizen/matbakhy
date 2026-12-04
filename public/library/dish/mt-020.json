@@ -110,9 +110,7 @@
   "source": "pipeline",
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
-    "fish",
-    "onion",
-    "tomato"
+    "fish"
   ],
   "cuisine": "مصري",
   "sources": [

@@ -4,8 +4,7 @@
   "cuisine": "egyptian",
   "coreIds": [
     "peas",
-    "carrot",
-    "onion"
+    "carrot"
   ],
   "recipe": {
     "name": "بسلة بالجزر",

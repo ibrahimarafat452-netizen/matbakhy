@@ -103,8 +103,7 @@
   "coreIds": [
     "eggs",
     "tomato",
-    "pepper",
-    "onion"
+    "pepper"
   ],
   "cuisine": "مصري",
   "dishType": "eggs",

@@ -4,8 +4,7 @@
   "cuisine": "egyptian",
   "coreIds": [
     "sujuk",
-    "potato",
-    "onion"
+    "potato"
   ],
   "recipe": {
     "name": "سجق بالبطاطس",

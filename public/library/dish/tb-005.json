@@ -3,8 +3,7 @@
  "name": "باذنجان بالصلصة",
  "cuisine": "مصري",
  "coreIds": [
-  "eggplant",
-  "onion"
+  "eggplant"
  ],
  "recipe": {
   "id": "tb-005",
