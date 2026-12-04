@@ -133,7 +133,7 @@ export default function Fridge() {
   return (
     <div ref={stageRef} className={stageCls} role="main" aria-label={S.fridge.title}>
       <div className="artwrap">
-        <div className={`plate${WORLD ? ' pill' : ''}`} style={{ top: (WORLD ? 0.955 : 0.645) * 1461 * geom.s - geom.oy }}>{S.app.credit}</div>
+        <div className={`plate${WORLD ? ' pill' : ''}`} style={WORLD ? undefined : { top: 0.645 * 1461 * geom.s - geom.oy }}>{S.app.credit}</div>
         <img className="art closed" src="/art/scene/fridge-closed-2x.webp" alt="" draggable={false} />
         <img className="art open" src="/art/scene/fridge-open-2x.webp" alt="" draggable={false} aria-hidden={!open} />
       </div>

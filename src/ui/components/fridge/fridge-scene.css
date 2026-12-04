@@ -70,7 +70,7 @@
 .fridge-stage .ing.on .ck{background:#9A5224;border-color:#9A5224;color:#FFF8EC}
 .fridge-stage .ing.on .ck::after{content:'✓'}
 
-.fridge-stage .plate{z-index:2;position:absolute;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;opacity:.9;pointer-events:none;white-space:nowrap;text-align:center}
+.fridge-stage .plate{z-index:6;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;opacity:.9;pointer-events:none;white-space:nowrap;text-align:center}
 
 .fridge-stage .next{position:absolute;bottom:16px;right:calc(3% + 64px + 8px);z-index:4;border:0;border-radius:16px;
   background:#9A5224;color:#FFF8EC;font:inherit;font-size:16.5px;font-weight:800;
@@ -105,7 +105,7 @@
   box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
 
 /* shamsoon - fixed bottom-left on the empty door strip, never over the cards */
-.fridge-stage .shamsoon{position:absolute;left:4px;bottom:12px;width:123px;pointer-events:none;
+.fridge-stage .shamsoon{position:absolute;left:4px;bottom:44px;width:123px;pointer-events:none;
   transform-origin:50% 96%;animation:fridge-rock 2.4s ease-in-out infinite;z-index:5}
 @keyframes fridge-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 .fridge-stage .bubble{position:absolute;left:8px;bottom:132px;background:#fffdf7;
@@ -126,5 +126,5 @@
 .fridge-stage .plate{transition:opacity .4s ease}
 .fridge-stage.zoom .plate{opacity:0}
 
-.fridge-stage .plate.pill{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;color:#8a5a2e;font-weight:600;font-size:10.5px;opacity:1;z-index:1}
+.fridge-stage .plate.pill{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;color:#8a5a2e;font-weight:600;font-size:10.5px;opacity:1;z-index:6}
 .fridge-stage.zoom .plate.pill{opacity:0}
