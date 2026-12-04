@@ -1,10 +1,10 @@
 // QA ROUND 9 regressions (staging 5b4589c). One case per reported failure, each on the real library data.
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { buildProviders } from '../../functions/_lib/providers';
 import { MockProvider, mockValidRecipes } from '../../functions/_lib/mock';
-import { dishNameLibrary } from '../../functions/_lib/library';
+import { dishNameLibrary, multiLibrary } from '../../functions/_lib/library';
 import { buildContext } from '../../src/lib/recipe-engine/validate';
 import { WEAK_IDS } from '../../src/lib/ingredients/taxonomy';
 import { t } from '../../src/lib/strings';
@@ -67,21 +67,38 @@ describe('QA9-2 a dish-name typo answers from the library, never from the chain'
   });
 });
 
-describe('QA9-3 weak picks alone ask for a main ingredient', () => {
-  it.each(['طماطم', 'بصل', 'خيار', 'فلفل أخضر', 'جزر'])('%s alone -> 422 + weak hint, no provider call', async (name) => {
+describe('QA9-3 weak picks alone are answered by the library (owner ruling 2026-12-04)', () => {
+  // It used to be a 422 asking for a main ingredient. Ibrahim ruled: a fridge of salad vegetables shows the library's
+  // salads instead of an error, and the salad guarantee (hm-032 first) is what those picks see.
+  // The dishes the library would really serve are loaded from the files, so the handler can answer without AI.
+  // every dish with content, so whichever page the handler serves has its recipe on hand (real files, no AI)
+  const ALL = Object.fromEntries(readdirSync('public/library/dish').filter((f) => f.endsWith('.json')).map((f) => [f.replace('.json', ''), JSON.parse(readFileSync(`public/library/dish/${f}`, 'utf8'))]));
+  it.each(['طماطم', 'بصل', 'فلفل أخضر', 'جزر'])('%s alone is served from the library, no provider call', async (name) => {
     const p = new StubProvider('stub', 'm', [() => Promise.reject(new Error('must not be called'))]);
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name }], count: 1 })), env(), { providers: [p], libraryIndex: INDEX, libraryDishes: DISHES });
-    expect(res.status).toBe(422);
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name }], count: 1 })), env(), { providers: [p], libraryIndex: INDEX, libraryDishes: ALL });
+    expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.error.hint).toBe(t.api.weakOnlyHint);
+    expect(body.recipes.length).toBeGreaterThan(0);
+    expect(body.metadata.model).toContain('library');
     expect(p.calls).toBe(0);
   });
-  it('tomato + onion together is still not a dish', async () => {
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'طماطم' }, { name: 'بصل' }], count: 1 })), env(), { providers: [failing()], libraryIndex: INDEX, libraryDishes: DISHES });
+  it('cucumber alone has no library dish, so it asks for a main ingredient instead of spending a generation', async () => {
+    const p = new StubProvider('stub', 'm', [() => Promise.reject(new Error('must not be called'))]);
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'خيار' }], count: 1 })), env(), { providers: [p], libraryIndex: INDEX, libraryDishes: ALL });
     expect(res.status).toBe(422);
     expect((await res.json()).error.hint).toBe(t.api.weakOnlyHint);
+    expect(p.calls).toBe(0);
   });
-  it('a weak item next to a real main is a normal request', async () => {
+  it('cucumber + tomato shows the library salads, hm-032 among them', async () => {
+    const p = new StubProvider('stub', 'm', [() => Promise.reject(new Error('must not be called'))]);
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'خيار' }, { name: 'طماطم' }], count: 3 })), env(), { providers: [p], libraryIndex: INDEX, libraryDishes: ALL });
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    const ids = body.recipes.map((r: { id: string }) => r.id);
+    expect(ids).toContain('hm-032');
+    expect(p.calls).toBe(0);
+  });
+  it('a weak item next to a real main is still a normal request', async () => {
     const ok = new StubProvider('stub', 'm', [(input) => ({ recipes: mockValidRecipes(input.request, input.count) })]);
     const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فراخ' }, { name: 'طماطم' }], count: 1 })), env(), { providers: [ok], libraryIndex: INDEX, libraryDishes: DISHES });
     expect(res.status).toBe(200);

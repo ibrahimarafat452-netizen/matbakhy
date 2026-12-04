@@ -18,16 +18,32 @@ const code = async (r: Response) => ((await r.json()) as { error?: { code: strin
 const failing = () => new StubProvider('a', 'm', [() => Promise.reject(new ProviderError('UNAVAILABLE', 'boom'))]);
 const body = (names: string[], over: Record<string, unknown> = {}) => validBody({ ingredients: names.map((name) => ({ name })), count: 1, ...over });
 
-describe('R1 weak-only picks alone -> 422 + hint, no provider call, nothing charged', () => {
-  it.each(['طماطم', 'بصل', 'خيار', 'فلفل', 'جزر'])('%s alone', async (n) => {
+describe('R1 weak-only picks alone: the library answers first, the hint stays as the last resort (owner ruling 2026-12-04)', () => {
+  // Before the ruling this was an immediate 422. Now the library gets its turn; the hint only fires when it has nothing.
+  // جزر is not in this list: a carrot dish exists even on the single-library path, so it is served (see below).
+  it.each(['طماطم', 'بصل', 'خيار', 'فلفل'])('%s alone with no multi library -> 422 + hint, no provider call', async (n) => {
     const p = failing(); const e = mk();
     const r = await handleGenerate(postGenerate(body([n])), e, { providers: [p] });
     expect(r.status).toBe(422); const er = await code(r); expect(er?.code).toBe('NO_VALID_RECIPES'); expect(er?.hint?.length).toBeGreaterThan(5);
     expect(p.calls).toBe(0);
   });
-  it('two weak picks together still 422', async () => {
-    const r = await handleGenerate(postGenerate(body(['طماطم', 'بصل'])), mk(), { providers: [failing()] });
-    expect(r.status).toBe(422);
+  it('with the library on, tomato alone is served from it, no provider call', async () => {
+    const p = failing();
+    const r = await handleGenerate(postGenerate(body(['طماطم'])), mk({ LIBRARY_MULTI: '1' }), { providers: [p] });
+    expect(r.status).toBe(200);
+    const b = await r.json() as { metadata: { model: string } };
+    expect(b.metadata.model).toMatch(/library/);
+    expect(p.calls).toBe(0);
+  });
+  it('with the library on, two weak picks together are served, not refused', async () => {
+    const r = await handleGenerate(postGenerate(body(['طماطم', 'بصل'])), mk({ LIBRARY_MULTI: '1' }), { providers: [failing()] });
+    expect(r.status).toBe(200);
+  });
+  it('carrot alone is served even on the single-library path', async () => {
+    const p = failing();
+    const r = await handleGenerate(postGenerate(body(['جزر'])), mk(), { providers: [p] });
+    expect(r.status).toBe(200);
+    expect(p.calls).toBe(0);
   });
   it('weak + a main ingredient is NOT refused', async () => {
     const r = await handleGenerate(postGenerate(body(['فراخ', 'بصل'])), mk(), { providers: [failing()] });

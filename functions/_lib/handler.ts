@@ -171,13 +171,14 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // A pantry item on its own (garlic, salt, oil) is assumed present everywhere, so it can never be the whole request:
   // the honest answer is to ask for a second ingredient instead of "nothing in our kitchen".
   const pantryOnly = ctx.selected.every((s) => s.role === 'pantry');
-  // Weak picks alone (owner rule, QA round 9): tomato, onion, cucumber, pepper or carrot by itself is not a dish. Ask
-  // for a main ingredient instead of inventing a plate around a salad vegetable. Pantry items keep their own hint.
+  // Weak picks alone (owner ruling 2026-12-04, via main): a fridge of salad vegetables gets the library's own salads
+  // instead of the old immediate 422 (خيار + طماطم has salads in the library, hm-032 first). The refusal only stays as a
+  // last resort, after the library has had its turn and before any AI generation, so a single salad vegetable never
+  // spends one of the 3/day on an invented plate. Pantry items keep their own hint below.
   const weakOnly = ctx.selected.some((s) => s.role !== 'pantry') && ctx.selected.every((s) => s.role === 'pantry' || WEAK_IDS.has(s.key));
   // «فاجئني» invent mode (owner 2026-12-02): server flag gates it (dark everywhere until the owner approves after
   // his phone test). Invent never matches or falls back to the library server-side — the client falls back instead.
   if (ctx.selected.length === 0 && !invent) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
-  if (weakOnly && !invent) return fail('NO_VALID_RECIPES', 422, { hint: t.api.weakOnlyHint });
   // A pantry item on its own (garlic, salt, oil) is not a request for a dish: answered right beside weakOnly, before any
   // library read, burst gate, challenge or reservation, so it costs zero KV writes (auditor R8). It used to sit after them, so ثوم alone
   // got a Turnstile challenge instead of the pantry hint (audit 2026-12-04: 403 CHALLENGE_REQUIRED).
@@ -399,6 +400,14 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     }
     // nothing in the library: fall through to the chain. The reservation stays counted - this is a real generation.
     log('generate', { requestId, outcome: 'library-empty-ai', ms: now() - started });
+  }
+  // Salad vegetables alone with no library answer (multi on or off): ask for a main ingredient instead of spending a
+  // generation on a plate the cook never asked for. Owner ruling 2026-12-04 keeps the hint, it just no longer comes
+  // before the library has had its turn.
+  if (weakOnly && !invent) {
+    await r.refund();
+    log('generate', { requestId, outcome: 'weak-only', ms: now() - started });
+    return fail('NO_VALID_RECIPES', 422, { hint: t.api.weakOnlyHint });
   }
 
   const providers = deps.providers ?? buildProviders(env);
