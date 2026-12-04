@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { onRequest } from '../../functions/_middleware';
 import { onRequestGet as catchAll } from '../../functions/api/[[path]]';
+import { onRequestGet as generateGet } from '../../functions/api/recipes/generate';
 import type { Env } from '../../functions/_lib/types';
 
 const env = { APP_ENV: 'test', ALLOWED_ORIGIN: 'https://loqma.pages.dev' } as unknown as Env;
@@ -36,5 +37,18 @@ describe('edge middleware (R9)', () => {
     const body = (await res.json()) as { error: { code: string; requestId: string } };
     expect(body.error.code).toBe('NOT_FOUND');
     expect(body.error.requestId).toMatch(/^[0-9a-f]{8}$/);
+  });
+});
+
+describe('generate endpoint GET (R9)', () => {
+  it('a GET on the generate endpoint is a typed 405 in Arabic with a requestId, not a bare English line', async () => {
+    const res = await generateGet({ request: new Request('https://s.test/api/recipes/generate'), env });
+    expect(res.status).toBe(405);
+    expect(res.headers.get('allow')).toBe('POST, OPTIONS');
+    const body = (await res.json()) as { error: { code: string; message: string; requestId: string } };
+    expect(body.error.code).toBe('METHOD_NOT_ALLOWED');
+    expect(body.error.requestId).toMatch(/^[0-9a-f]{8}$/);
+    expect(body.error.message).toMatch(/[\u0600-\u06FF]/);
+    expect(body.error.message).not.toContain('use POST');
   });
 });
