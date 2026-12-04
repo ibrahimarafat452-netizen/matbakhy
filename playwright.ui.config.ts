@@ -24,7 +24,7 @@ export default defineConfig({
       url: 'http://127.0.0.1:4175', reuseExistingServer: !!process.env.REUSE, timeout: 120_000,
     },
     {
-      command: 'VITE_UX2=1 VITE_WORLD=1 npx vite build --outDir dist-ui-ux2 && npx vite preview --outDir dist-ui-ux2 --port 4176 --strictPort --host 127.0.0.1 --bypass-lock',
+      command: 'VITE_UX2=1 VITE_WORLD=1 VITE_OPENING_SCENE=1 VITE_STOVE_SCENE=1 VITE_FAGENY=1 VITE_DAFTAR=1 VITE_RATING=1 VITE_DISH_SEARCH=1 VITE_DISH_AI=1 VITE_EV=1 npx vite build --outDir dist-ui-ux2 && npx vite preview --outDir dist-ui-ux2 --port 4176 --strictPort --host 127.0.0.1 --bypass-lock',
       url: 'http://127.0.0.1:4176', reuseExistingServer: !!process.env.REUSE, timeout: 120_000,
     },
   ],

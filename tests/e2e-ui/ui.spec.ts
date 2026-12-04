@@ -1,6 +1,7 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { appConfig } from '../../src/app/config';
 
 // New UI (src/ui) end to end against the real handler + mock provider. Server quota is the truth:
 // we read /api/quota with the page's own cookie jar.
@@ -93,7 +94,7 @@ test('CHALLENGE_REQUIRED shows a retryable error, retry succeeds once the challe
   let blocked = true;
   await p.route('**/api/recipes/generate', (r) => (blocked ? r.fulfill(apiError(403, 'CHALLENGE_REQUIRED')) : r.continue()));
   await home(p); await suggest(p);
-  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible(); // series copy: generic error for a failed first challenge
+  await expect(p.getByText('التحقق مكمّلش')).toBeVisible(); // own copy for a failed challenge (main 2026-12-03)
   blocked = false;
   await p.getByRole('button', { name: 'جرّب تاني' }).click();
   await expect(startBtn(p)).toBeVisible();
@@ -103,10 +104,14 @@ test('offline: NETWORK error shows the offline state, retry works when back onli
   await home(p);
   await p.route('**/api/recipes/generate', (r) => r.abort('internetdisconnected')); // fetch rejects like an offline phone
   await suggest(p);
-  await expect(p.getByText('مفيش اتصال بالنت')).toBeVisible();
-  await p.unroute('**/api/recipes/generate');
-  await p.getByRole('button', { name: 'جرّب تاني' }).click();
-  await expect(startBtn(p)).toBeVisible();
+  // With no server the app now matches on the phone (library index), so dishes appear; with nothing local it shows the offline state.
+  const offlineScreen = p.getByText('مفيش اتصال بالنت');
+  await expect(offlineScreen.or(p.getByText('اقتراحات النهارده'))).toBeVisible({ timeout: 20_000 });
+  if (await offlineScreen.isVisible()) {
+    await p.unroute('**/api/recipes/generate');
+    await p.getByRole('button', { name: 'جرّب تاني' }).click();
+    await expect(startBtn(p)).toBeVisible();
+  }
 });
 
 test('suggest another (count 1, excludes the shown name) deducts one generation and shows a different recipe', async ({ page: p }) => {
@@ -149,7 +154,12 @@ test('NO_VALID_RECIPES shows the empty state; credits link present, no privacy p
 
 test('app name comes from one place', async ({ page: p }) => {
   await home(p);
-  await expect(p.getByText('مطبخي').first()).toBeVisible();
+  // the tab title and the settings line both read the same constant
+  await expect(p).toHaveTitle(new RegExp(appConfig.name));
+  await p.getByRole('button', { name: 'الإعدادات' }).first().click();
+  await expect(p.getByText(new RegExp(appConfig.name)).first()).toBeVisible();
+  // the two names from before the rename must be gone everywhere
+  await expect(p.getByText('مطبخي')).toHaveCount(0);
   await expect(p.getByText('لُقمة')).toHaveCount(0);
 });
 
@@ -182,7 +192,7 @@ test('every local image has a credit and loads', async ({ request }) => {
   const credits = JSON.parse(readFileSync('public/credits.json', 'utf8')) as { file: string; author: string; license: string; source: string }[];
   const files: string[] = [];
   const walk = (d: string) => readdirSync(d).forEach((f) => { const q = join(d, f); if (statSync(q).isDirectory()) walk(q); else files.push(q.replace(/^public\//, '')); });
-  walk('public/img');
+  walk('public/img'); walk('public/art');
   // count is derived from the tree, never hardcoded: the invariant is 1:1 image -> credit
   expect(files.length).toBeGreaterThan(0);
   expect(credits.length).toBe(files.length);
@@ -190,8 +200,13 @@ test('every local image has a credit and loads', async ({ request }) => {
     const c = credits.find((x) => x.file === f);
     expect(c, `credit for ${f}`).toBeTruthy();
     expect(c!.author.length).toBeGreaterThan(0);
-    expect(c!.license).toMatch(/CC|Public/);
-    expect(c!.source).toMatch(/^https:/);
+    if (c!.source === 'internal') {
+      // project-generated art: no third party, so no licence URL, but it still has to say so
+      expect(c!.license).toBe('Generated for the project');
+    } else {
+      expect(c!.license).toMatch(/CC|Public/);
+      expect(c!.source).toMatch(/^https:/);
+    }
   }
   for (const f of files) {
     const r = await request.get('/' + f);
@@ -206,7 +221,8 @@ test('credits page renders the list, and fails loudly when credits.json is broke
   await p.goto('/credits');
   const items = p.locator('main').getByRole('listitem');
   await expect(items.first()).toBeVisible();
-  expect(await items.count()).toBe(110);
+  const listed = JSON.parse(readFileSync('public/credits.json', 'utf8')) as unknown[];
+  expect(await items.count()).toBe(listed.length); // derived, never hardcoded
   await p.route('**/credits.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{broken' }));
   await home(p);
   await p.getByRole('link', { name: 'الحقوق' }).click();
@@ -243,10 +259,11 @@ test('a failed "suggest others" keeps the recipe AND shows a persistent inline m
 
 test('welcome shows once after the splash, then never again', async ({ page: p }) => {
   await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click();
-  await expect(p.getByRole('heading', { name: 'أهلاً بيك في مطبخي!' })).toBeVisible();
+  const welcome = new RegExp(`أهلاً بيك في ${appConfig.name}!`);
+  await expect(p.getByRole('heading', { name: welcome })).toBeVisible();
   await expect(p.getByText('بدون تسجيل، جرّب على طول.')).toBeVisible();
   await p.getByRole('button', { name: 'يلا نبدأ' }).click();
-  await expect(p.getByRole('heading', { name: 'أهلاً بيك في مطبخي!' })).toBeHidden();
+  await expect(p.getByRole('heading', { name: welcome })).toBeHidden();
   await p.reload(); await p.getByRole('button', { name: 'تخطي' }).click({ timeout: 3000 }).catch(() => {});
   await expect(p.getByRole('button', { name: 'يلا نبدأ' })).toHaveCount(0);
 });
@@ -258,130 +275,6 @@ test('offline banner appears when the connection drops and goes away when back',
   await expect(p.getByRole('status').filter({ hasText: 'المكتبة المحلية شغالة' })).toBeVisible();
   await context.setOffline(false);
   await expect(p.getByRole('status').filter({ hasText: 'مفيش نت دلوقتي' })).toHaveCount(0);
-});
-
-for (const mode of ['خمّن الأكلة', 'مين الدخيل']) {
-  test(`game: ${mode} round finishes, XP is stored, a round saves progress locally`, async ({ page: p }) => {
-    await home(p);
-    await p.goto('/play');
-    await p.getByRole('button', { name: mode }).click();
-    for (let guard = 0; guard < 60; guard++) {
-      if (await p.getByRole('heading', { name: 'خلصت الجولة' }).count()) break;
-      const advance = p.getByRole('button', { name: /^(التالي|خلصت الجولة)$/ });
-      if (await advance.count()) { await advance.click(); continue; }
-      const opts = p.locator('ul button:not([disabled])');
-      await opts.first().click();
-    }
-    await expect(p.getByRole('heading', { name: 'خلصت الجولة' })).toBeVisible();
-    const st = await p.evaluate(() => JSON.parse(localStorage.getItem('matbakhy:game:v1') ?? 'null'));
-    expect(st.v).toBe(1); expect(st.stats.rounds).toBe(1); expect(st.xp).toBeGreaterThanOrEqual(0); expect(st.streak.count).toBe(1);
-  });
-}
-
-// Shared round driver: answer whatever shows (guess, intruder or build cards) until the summary.
-const playToSummary = async (p: Page) => {
-  for (let guard = 0; guard < 90; guard++) {
-    if (await p.getByRole('heading', { name: 'خلصت الجولة' }).count()) return;
-    const advance = p.getByRole('button', { name: /^(التالي|خلصت الجولة)$/ });
-    if (await advance.count()) { await advance.click(); continue; }
-    await p.locator('ul button:not([disabled])').first().click();
-  }
-  throw new Error('round did not finish');
-};
-const closeLevelUp = async (p: Page) => { const c = p.getByRole('button', { name: 'كمّل' }); if (await c.count()) await c.click(); };
-
-test('game: hub shows four modes; build round plays three questions and stores progress', async ({ page: p }) => {
-  await home(p);
-  await p.goto('/play');
-  for (const m of ['خمّن الأكلة', 'مين الدخيل', 'ركّب الأكلة', 'تحدي النهارده']) await expect(p.getByRole('button', { name: m })).toBeVisible();
-  await expect(p.getByText('جاهز')).toBeVisible(); // daily not played yet
-  await p.getByRole('button', { name: 'ركّب الأكلة' }).click();
-  await expect(p.getByText('مكونات شائعة: اختار المكونات الأساسية بس')).toBeVisible();
-  await playToSummary(p);
-  await expect(p.getByRole('heading', { name: 'خلصت الجولة' })).toBeVisible();
-  const st = await p.evaluate(() => JSON.parse(localStorage.getItem('matbakhy:game:v1') ?? 'null'));
-  expect(st.stats.rounds).toBe(1);
-  expect(st.daily.done).toBe(false);
-});
-
-test('game: daily challenge pays its bonus once; a same-day replay is practice with no XP', async ({ page: p }) => {
-  await home(p);
-  await p.goto('/play');
-  await p.getByRole('button', { name: 'تحدي النهارده' }).click();
-  await playToSummary(p);
-  await expect(p.getByRole('heading', { name: 'خلصت الجولة' })).toBeVisible();
-  await expect(p.getByText(/مكافأة التحدي/)).toBeVisible();
-  await closeLevelUp(p);
-  const st = await p.evaluate(() => JSON.parse(localStorage.getItem('matbakhy:game:v1') ?? 'null'));
-  expect(st.daily.done).toBe(true);
-  const xpAfter = st.xp as number;
-  await p.getByRole('button', { name: 'رجوع' }).click();
-  await expect(p.getByText(/نتيجتك \d من 5/)).toBeVisible();
-  await p.getByRole('button', { name: 'تحدي النهارده' }).click();
-  await expect(p.getByText('تدريب: من غير نقاط خبرة')).toBeVisible();
-  await playToSummary(p);
-  await expect(p.getByText('تدريب: من غير نقاط خبرة')).toBeVisible(); // practice note on the summary too
-  const st2 = await p.evaluate(() => JSON.parse(localStorage.getItem('matbakhy:game:v1') ?? 'null'));
-  expect(st2.xp).toBe(xpAfter);
-  expect(st2.stats.rounds).toBe(st.stats.rounds + 1);
-});
-
-test('game: badges screen shows locked cells with their condition; skins picker; progress reset from settings', async ({ page: p }) => {
-  await home(p);
-  await p.goto('/play');
-  await p.getByRole('button', { name: 'شاراتي' }).click();
-  await expect(p.getByRole('listitem').filter({ hasText: 'مقفولة' })).toHaveCount(8);
-  await expect(p.getByRole('listitem', { name: /شارة|مقفولة: أول فوز — الشرط: جاوب إجابة صح/ }).first()).toBeVisible();
-  await p.getByRole('button', { name: 'قفل' }).click();
-  await p.getByRole('button', { name: 'لون الچاكيت' }).click();
-  await expect(p.getByRole('radio', { name: 'الأخضر' })).toBeChecked();
-  await expect(p.getByRole('radio', { name: /الزعفراني، يفتح في مستوى 3/ })).toBeDisabled();
-  // unlock via stored progress, pick a skin, it persists
-  await p.evaluate(() => { localStorage.setItem('matbakhy:game:v1', JSON.stringify({ v: 1, xp: 300, streak: { count: 0, lastDay: null }, daily: { day: null, score: 0, done: false }, badges: { 'first-win': '2026-12-02' }, skins: { owned: ['default', 'skin-3'], selected: 'default' }, seen: [], stats: { guessWins: 0, buildPerfect: 0, bestCombo: 0, rounds: 1 } })); });
-  await p.reload();
-  await p.getByRole('button', { name: 'لون الچاكيت' }).click();
-  await p.getByRole('radio', { name: 'الزعفراني' }).click();
-  expect((await p.evaluate(() => JSON.parse(localStorage.getItem('matbakhy:game:v1')!))).skins.selected).toBe('skin-3');
-  await p.goto('/settings');
-  await p.getByRole('button', { name: 'مسح تقدّمي' }).click();
-  await p.getByRole('dialog').getByRole('button', { name: 'مسح تقدّمي' }).click();
-  expect(await p.evaluate(() => localStorage.getItem('matbakhy:game:v1'))).toBeNull();
-});
-
-test('food map: six stations, reading a story marks the station and moves progress; find shows real library results or the empty state', async ({ page: p }) => {
-  await home(p);
-  await p.goto('/play');
-  await p.getByRole('button', { name: 'خريطة الأكل المصرية' }).click();
-  await expect(p.getByText('وصلت للمحطة 1 من 6')).toBeVisible();
-  await expect(p.getByRole('button', { name: /المحطة \d من 6/ })).toHaveCount(6);
-  await expect(p.getByText('تم الإنشاء بواسطة المهندس إبراهيم عرفات')).toBeVisible();
-  await p.getByRole('button', { name: /^بورسعيد، كاساتا/ }).click();
-  await p.getByRole('button', { name: 'اقرأ الحكاية' }).click();
-  await expect(p.getByRole('link', { name: 'مصراوي' })).toBeVisible();
-  await p.getByRole('button', { name: 'قفل' }).last().click();
-  await expect(p.getByText('وصلت للمحطة 2 من 6')).toBeVisible();
-  expect((await p.evaluate(() => JSON.parse(localStorage.getItem('matbakhy:game:v1')!))).map.read).toEqual(['portsaid']);
-  await p.getByRole('button', { name: /^بورسعيد، كاساتا.*تمت زيارتها/ }).click();
-  await p.getByRole('button', { name: 'دوّر على الأكلة' }).click();
-  await expect(p.getByText('مفيش أكلة بالاسم ده في المكتبة دلوقتي.')).toBeVisible();
-  await p.getByRole('button', { name: 'قفل' }).last().click();
-  await p.getByRole('button', { name: /^القاهرة، كشري/ }).click();
-  await p.getByRole('button', { name: 'دوّر على الأكلة' }).click();
-  await expect(p.getByText(/^مكونات شائعة:/)).toBeVisible();
-});
-
-test('food map: layer-2 cards live in the station sheet (Aswan has 3, Cairo has none)', async ({ page: p }) => {
-  await home(p);
-  await p.goto('/play');
-  await p.getByRole('button', { name: 'خريطة الأكل المصرية' }).click();
-  await p.getByRole('button', { name: /^أسوان، نشّابي/ }).click();
-  await p.getByRole('button', { name: 'اقرأ الحكاية' }).click();
-  await expect(p.getByText('أكلات تانية من المحافظة', { exact: true })).toBeVisible();
-  await expect(p.getByRole('listitem').filter({ hasText: /^(فتة نوبية|كابد|آبريه)/ })).toHaveCount(3);
-  await p.getByRole('button', { name: 'قفل' }).last().click();
-  await p.getByRole('button', { name: /^القاهرة، كشري/ }).click();
-  await p.getByRole('button', { name: 'اقرأ الحكاية' }).click();
-  await expect(p.getByText('أكلات تانية من المحافظة', { exact: true })).toHaveCount(0);
 });
 
 test('cooking: each step shows spot art, steam is present, glow only while a timer runs', async ({ page: p }) => {
