@@ -14,13 +14,14 @@ export function DishSearchLauncher({ top }: { top: number }) {
   }, [open]);
   return (
     <>
-      {/* Owner review 2026-12-04 (second pass): search is present but quiet - the meal board reads first. 72% wide and
-          centred, 44dp tall, no fill and no shadow, just a hairline warm border over the artwork, 13px label, 11.5px
-          placeholder, 15px icon. Still 10px above the meal board title and clear of the window/door focal point. */}
+      {/* Owner 2026-12-04 (late): the bar carries no words when it is empty - just the magnifier - and it is half width on
+          the left so it stops competing with the meal board. 44dp tall, hairline warm border, no fill, no shadow. The name
+          is still on the button for screen readers and for the opened sheet's title. */}
       <button type="button" onClick={() => setOpen(true)} data-testid="dish-launch" aria-haspopup="dialog"
-        className="absolute z-[7] flex h-11 min-h-11 items-center gap-1.5 rounded-full border border-[#7A4A1A]/25 bg-[rgba(255,248,236,0.78)] px-3 text-start text-[13px] font-semibold text-olive backdrop-blur-[8px]"
-        style={{ left: '14%', width: '72%', margin: 0, top }}>
-        <Search size={15} aria-hidden /><span className="flex-1 truncate">{HOME_COPY.dish.label}</span><span className="text-[11.5px] font-medium text-ink-soft">{HOME_COPY.dish.placeholder}</span>
+        aria-label={HOME_COPY.dish.label}
+        className="absolute z-[7] flex h-11 min-h-11 items-center justify-center rounded-full border border-[#7A4A1A]/25 bg-[rgba(255,248,236,0.78)] text-olive backdrop-blur-[8px]"
+        style={{ left: '5%', width: '50%', margin: 0, top }}>
+        <Search size={17} aria-hidden />
       </button>
       {open && (
         <div role="dialog" aria-modal="true" aria-label={HOME_COPY.dish.label} className="fixed inset-0 z-50 overflow-y-auto bg-cream/95 p-4 backdrop-blur-sm">
