@@ -8,20 +8,20 @@ const data: SidesData = {
     { id: 'salad', name: 'سلطة', kind: 'salad', needs: ['cucumber', 'tomato'] },
     { id: 'bread', name: 'عيش', kind: 'carb', needs: ['bread'] },
   ],
-  pairings: { byDishType: { stew: ['rice', 'salad', 'bread'] }, byDishId: { x1: ['bread', 'ghost'] } },
+  pairings: { byDishType: { dip: ['rice', 'salad', 'bread'] }, byDishId: { x1: ['bread', 'ghost'] } },
 };
 describe('sidesFor', () => {
   it('uses the dish-family list, marks have/missing, have first', () => {
-    const r = sidesFor(data, { id: 'd', dishType: 'stew' }, new Set(['bread', 'cucumber']));
+    const r = sidesFor(data, { id: 'd', dishType: 'dip' }, new Set(['bread', 'cucumber']));
     expect(r.map((i) => [i.side.id, i.status])).toEqual([['bread', 'have'], ['rice', 'missing'], ['salad', 'missing']]);
     expect(r.find((i) => i.side.id === 'salad')!.missing).toEqual(['tomato']);
   });
   it('a per-dish list wins and unknown side ids are skipped', () => {
-    const r = sidesFor(data, { id: 'x1', dishType: 'stew' }, new Set());
+    const r = sidesFor(data, { id: 'x1', dishType: 'dip' }, new Set());
     expect(r.map((i) => i.side.id)).toEqual(['bread']);
   });
   it('no pairing means no section, and the limit applies', () => {
     expect(sidesFor(data, { id: 'z', dishType: 'dessert' }, new Set())).toEqual([]);
-    expect(sidesFor(data, { dishType: 'stew' }, new Set(), 2)).toHaveLength(2);
+    expect(sidesFor(data, { dishType: 'dip' }, new Set(), 2)).toHaveLength(2);
   });
 });

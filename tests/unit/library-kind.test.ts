@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { searchDishes, closestDishes } from '../../src/lib/library/dishSearch';
 import { matchLibrary, closestLibrary, dishNameLibrary } from '../../functions/_lib/library';
 import type { LibraryIndexEntry } from '../../src/contract/library';
-import { sidesFor, type SidesData } from '../../src/lib/sides';
+import { type SidesData } from '../../src/lib/sides';
 
 /** Ibrahim via main 2026-12-04: hm-033 and hm-034 are sides only; hm-027 and hm-007 are both. One record each, never counted twice. */
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as (LibraryIndexEntry & { kind?: string })[];
@@ -53,7 +53,8 @@ describe('kind: side | dish | both', () => {
   it('a both record is still a dish: searchable, and it also shows as a side with its needs', () => {
     expect(searchDishes(index, 'سلطة تونة بالليمون').map((h) => h.id)).toContain('hm-007');
     const data = sides as unknown as SidesData;
-    const items = sidesFor(data, { dishType: 'rice' }, new Set(['tuna', 'cucumber', 'tomato']), 10);
-    expect(items.map((i) => i.side.id)).toContain('tuna_salad');
+    const tuna = data.sides.find((x) => x.id === 'tuna_salad');
+    expect(tuna?.dishId).toBe('hm-007');
+    expect(tuna?.needs).toEqual(['tuna', 'cucumber', 'tomato']);
   });
 });

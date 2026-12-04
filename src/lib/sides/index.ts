@@ -22,13 +22,18 @@ let cache: Promise<SidesData | null> | null = null;
 export const setSidesSource = (s: SidesSource): void => { source = s; cache = null; };
 export const loadSides = (): Promise<SidesData | null> => (cache ??= source.load());
 
+import { fitFor } from './fit';
+export { fitFor } from './fit';
 export interface SpreadItem { side: Side; status: 'have' | 'missing'; missing: string[] }
 /** The sides for one dish. A per-dish list wins over the dish-family list. `have` = ids the cook has (fridge picks plus pantry staples).
  *  An item is «have» when every ingredient it needs is available; otherwise «missing» with the ids that are not. Order: have first, then missing, each in data order. */
-/** The same list in a different starting place for each seed (the Cairo day plus the main dish), so the sides are not the same fixed set every time. Stable for one seed. */
+/** same list starting elsewhere; only used for companions and tiebreaks, never to pick sides that do not fit */
 export const rotate = <T,>(xs: readonly T[], seed: number): T[] => { if (!xs.length) return []; const k = ((seed % xs.length) + xs.length) % xs.length; return [...xs.slice(k), ...xs.slice(0, k)]; };
-export function sidesFor(data: SidesData, dish: { id?: string; dishType?: string }, have: ReadonlySet<string>, limit = 4, seed = 0): SpreadItem[] {
-  const ids = rotate((dish.id && data.pairings.byDishId[dish.id]) || (dish.dishType && data.pairings.byDishType[dish.dishType]) || [], seed);
+export function sidesFor(data: SidesData, dish: { id?: string; name?: string; dishType?: string }, have: ReadonlySet<string>, limit = 4): SpreadItem[] {
+  // a per-dish list wins; otherwise the sides are chosen to FIT the dish (fit.ts); the family list is only the fallback for types fit.ts does not cover
+  const known = new Set(data.sides.map((x) => x.id));
+  const fit = fitFor(dish)?.ids.filter((x) => known.has(x));
+  const ids = (dish.id && data.pairings.byDishId[dish.id]) || (fit?.length ? fit : undefined) || (dish.dishType && data.pairings.byDishType[dish.dishType]) || [];
   const byId = new Map(data.sides.map((s) => [s.id, s]));
   const items: SpreadItem[] = [];
   for (const id of ids) {
@@ -86,6 +91,9 @@ const resolve = (data: SidesData, ids: string[], have: ReadonlySet<string>): Spr
   }
   return [...items.filter((i) => i.status === 'have'), ...items.filter((i) => i.status === 'missing')];
 };
+/** breakfast sides ordered by what suits the anchor: beans want fresh veg and tahini, eggs want veg, cheese and olives */
+const BF: Record<string, string[]> = { legumes: ['tomato_cuke', 'tahini_salad', 'olives', 'pickles', 'white_cheese'], eggs: ['tomato_cuke', 'white_cheese', 'olives', 'tahini_salad', 'pickles'] };
+const breakfastOrder = (ids: string[], dish: { dishType?: string }): string[] => { const pref = (dish.dishType && BF[dish.dishType]) || []; const rank = (id: string): number => { const i = pref.indexOf(id); return i < 0 ? 99 : i; }; return [...ids].sort((a, b) => rank(a) - rank(b)); };
 /** The full «سفرة» for breakfast and dinner. Breakfast: the anchor (legumes) + one companion + two sides. Dinner: the hearty main + one salad or yogurt + an optional soup, shown only when the cook has it.
  *  Never padded: when the parts can't be filled the result is empty and the caller shows nothing. Other meals use sidesFor. */
 export function spreadFor(
@@ -94,7 +102,6 @@ export function spreadFor(
   meal: string | undefined,
   have: ReadonlySet<string>,
   companions: Companion[] = [],
-  seed = 0,
 ): SpreadPart[] {
   const m = data.pairings.byMeal;
   if (meal === 'breakfast' && m?.breakfast) {
@@ -106,12 +113,14 @@ export function spreadFor(
       ? { side: { id: `lib:${fromLibrary.id}`, name: fromLibrary.name, kind: 'extra' as const, needs: [] }, status: (fromLibrary.missing.length ? 'missing' : 'have') as 'have' | 'missing', missing: fromLibrary.missing }
       : resolve(data, m.breakfast.companion.filter((id) => !(hasEgg && id === 'boiled_eggs')), have)[0];
     if (!comp) return [];
-    const sides = resolve(data, rotate(m.breakfast.sides.filter((id) => id !== comp.side.id), seed), have).slice(0, 2);
+    const sides = resolve(data, breakfastOrder(m.breakfast.sides.filter((id) => id !== comp.side.id), dish), have).slice(0, 2);
     if (sides.length < 2) return [];
     return [{ ...comp, role: 'companion' }, ...sides.map((x) => ({ ...x, role: 'side' as const }))];
   }
   if (meal === 'dinner' && m?.dinner) {
-    const salad = resolve(data, rotate(m.dinner.sides, seed), have)[0];
+    const fitIds = fitFor(dish)?.ids ?? [];
+    const dn = m.dinner.sides;
+    const salad = resolve(data, [...fitIds.filter((id) => dn.includes(id)), ...dn], have)[0];
     if (!salad) return [];
     const soup = resolve(data, m.dinner.optional, have).find((x) => x.status === 'have');
     const fromLibrary = companions[0];
@@ -120,5 +129,5 @@ export function spreadFor(
       : null;
     return [...(comp ? [comp] : []), { ...salad, role: 'side' as const }, ...(soup ? [{ ...soup, role: 'optional' as const }] : [])];
   }
-  return sidesFor(data, dish, have, 4, seed).map((x) => ({ ...x, role: 'side' as const }));
+  return sidesFor(data, dish, have, 4).map((x) => ({ ...x, role: 'side' as const }));
 }

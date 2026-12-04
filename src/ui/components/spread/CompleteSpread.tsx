@@ -28,7 +28,7 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
   const items = useMemo(() => {
     if (!data) return [];
     const have = new Set<string>([...st.selection.map((s) => s.id), ...PANTRY]);
-    // sides rotate with the Cairo day and the main dish: the same dish gives a different table tomorrow, a different dish a different one today
+    // the sides are chosen to fit the dish (lib/sides/fit.ts); the day seed only rotates which library companion is offered
     const seed = dayIndex(`${cairoNow().day}:${dish.id ?? dish.name ?? ''}`, 1_000_000);
     // breakfast and dinner build a real spread (companion + sides / salad + optional soup); the one-line results hint and lunch keep the family list
     if (full && (st.mealType === 'breakfast' || st.mealType === 'dinner')) {
@@ -37,9 +37,9 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
       const anchor = lib?.find((d) => d.id === dish.id);
       const allowMissing = !!anchor && anchor.coreIds.every((i) => have.has(i));
       const companions = lib ? companionsFor(lib, st.mealType, { id: dish.id, dishType: dish.dishType }, have, seed, allowMissing) : [];
-      return spreadFor(data, dish, st.mealType, have, companions, seed);
+      return spreadFor(data, dish, st.mealType, have, companions);
     }
-    return sidesFor(data, dish, have, compact ? 3 : 4, seed);
+    return sidesFor(data, dish, have, compact ? 3 : 4);
   }, [data, lib, dish, st.selection, st.mealType, compact, full]);
   // Every dish in a spread that needs cooking opens its own ingredients and steps (main 2026-12-03); something
   // served as it is (bread, pickles, tahini, a cold salad, yogurt) is not a step screen, it carries the servedAsIs

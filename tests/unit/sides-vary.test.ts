@@ -1,38 +1,58 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { sidesFor, spreadFor, type SidesData } from '@/lib/sides';
-// Ibrahim 2026-12-04 14:09: the spread sides are not one fixed set; they vary by day and dish and fit the main dish type.
+import { fitFor, sidesFor, spreadFor, type SidesData } from '@/lib/sides';
+// Ibrahim 2026-12-04: the sides must FIT the main dish (type, contents, weight), deterministic per dish, no fixed set, no day rotation.
 const data = JSON.parse(readFileSync('public/library/sides.json', 'utf8')) as SidesData;
+const lib = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as { id: string; name: string; dishType?: string; mealTypes?: string[] }[];
 const have = new Set(data.sides.flatMap((s) => s.needs));
-const names = (xs: { side: { id: string } }[]) => xs.map((x) => x.side.id).join(',');
-describe('spread sides vary', () => {
-  it('stable for one seed', () => {
-    expect(names(sidesFor(data, { dishType: 'stew' }, have, 3, 5))).toBe(names(sidesFor(data, { dishType: 'stew' }, have, 3, 5)));
+const ids = (d: { id: string; name: string; dishType?: string }) => sidesFor(data, d, have, 3).map((x) => x.side.id);
+const nm = (id: string) => data.sides.find((s) => s.id === id)?.name ?? id;
+describe('sides fit the dish', () => {
+  it('deterministic per dish: same dish same table, any day', () => {
+    for (const d of lib.slice(0, 200)) expect(ids(d)).toEqual(ids(d));
   });
-  it('every family with 4+ candidates shows at least 3 different sets over two weeks, never an empty or duplicate set', () => {
-    for (const [type, ids] of Object.entries(data.pairings.byDishType)) {
-      if (ids.length < 4) continue;
-      const sets = new Set<string>();
-      for (let seed = 0; seed < 14; seed++) {
-        const r = sidesFor(data, { dishType: type }, have, 3, seed);
-        expect(r.length, type).toBe(3);
-        expect(new Set(r.map((x) => x.side.id)).size, type).toBe(3);
-        sets.add(names(r));
-      }
-      expect(sets.size, type).toBeGreaterThanOrEqual(3);
+  it('rules: no rice on rice/pasta/rice-named dishes, no yogurt on a yogurt dish, no tahini on a tahini dish, no salad on a salad', () => {
+    for (const d of lib) {
+      const f = fitFor(d); if (!f) continue;
+      if (d.dishType === 'rice' || d.dishType === 'pasta' || /أرز|رز|كشري|محشي/.test(d.name)) expect(f.ids, d.id).not.toContain('white_rice');
+      if (/زبادي|لبن/.test(d.name)) expect(f.ids, d.id).not.toContain('yogurt_salad');
+      if (/طحينة|فلافل|طعمية|حمص/.test(d.name)) expect(f.ids, d.id).not.toContain('tahini_salad');
+      expect(new Set(f.ids).size, d.id).toBe(f.ids.length);
+      expect(f.ids.filter((x) => x === 'green_salad' || x === 'tomato_cuke').length, d.id).toBeLessThanOrEqual(1);
     }
   });
-  it('dinner salad and breakfast sides rotate', () => {
-    const din = new Set<string>(), brk = new Set<string>();
-    for (let seed = 0; seed < 14; seed++) {
-      din.add(spreadFor(data, { id: 'x', dishType: 'stew' }, 'dinner', have, [], seed).find((p) => p.role === 'side')!.side.id);
-      brk.add(names(spreadFor(data, { id: 'x', name: 'فول', dishType: 'legumes' }, 'breakfast', have, [], seed).filter((p) => p.role === 'side')));
-    }
-    expect(din.size).toBeGreaterThanOrEqual(3);
-    expect(brk.size).toBeGreaterThanOrEqual(3);
+  it('type logic: stew gets rice, soup gets bread, grill gets a starch, eggs get veg, heavy rice gets a light salad', () => {
+    const pick = (t: string, re?: RegExp) => lib.find((d) => d.dishType === t && (!re || re.test(d.name)))!;
+    expect(fitFor(pick('stew', /^(?!.*(أرز|رز)).*$/))!.ids[0]).toBe('white_rice');
+    expect(fitFor(pick('soup'))!.ids).toContain('bread');
+    expect(['white_rice', 'bread']).toContain(fitFor(pick('grill', /^(?!.*(أرز|رز)).*$/))!.ids[0]);
+    expect(fitFor(pick('eggs'))!.ids[0]).toBe('tomato_cuke');
+    expect(['green_salad', 'tomato_cuke']).toContain(fitFor(pick('rice'))!.ids[0]);
   });
-  it('a rice dish is never offered white rice, a stew is', () => {
-    expect(data.pairings.byDishType.rice).not.toContain('white_rice');
-    expect(data.pairings.byDishType.stew).toContain('white_rice');
+  it('not one fixed set: across the library, many different side sets per type', () => {
+    for (const t of ['stew', 'rice', 'grill', 'fish', 'legumes']) {
+      const sets = new Set(lib.filter((d) => d.dishType === t).map((d) => ids(d).join(',')));
+      expect(sets.size, t).toBeGreaterThanOrEqual(2);
+    }
+  });
+  it('dinner salad fits the main; breakfast sides suit beans vs eggs', () => {
+    const rice = lib.find((d) => d.dishType === 'rice')!;
+    const s = spreadFor(data, rice, 'dinner', have, []).find((p) => p.role === 'side')!;
+    expect(['green_salad', 'tomato_cuke', 'yogurt_salad']).toContain(s.side.id);
+    const egg = lib.find((d) => d.dishType === 'eggs' && /بيض/.test(d.name))!;
+    const b = spreadFor(data, egg, 'breakfast', have, []).filter((p) => p.role === 'side').map((p) => p.side.id);
+    expect(b[0]).toBe('tomato_cuke');
+  });
+  it('writes the sample table', () => {
+    const types = ['stew', 'rice', 'grill', 'soup', 'fish', 'fried', 'sandwich', 'legumes', 'pasta', 'eggs', 'stuffed'];
+    const rows: string[] = ['| dish | type | sides | reason |', '|---|---|---|---|'];
+    const used = new Set<string>();
+    for (let i = 0; rows.length < 22 && i < 3; i++) for (const t of types) {
+      const c = lib.filter((d) => d.dishType === t && !used.has(d.id) && (d.mealTypes ?? []).some((m) => m !== 'pickles'));
+      const d = c[(i * 7 + t.length * 3) % c.length]; if (!d || rows.length >= 22) continue; used.add(d.id);
+      const f = fitFor(d)!; rows.push(`| ${d.id} ${d.name} | ${t} | ${ids(d).map(nm).join(' + ')} | ${f.reason} |`);
+    }
+    writeFileSync('/downloads/sides-sample.md', rows.join('\n') + '\n');
+    expect(rows.length).toBe(22);
   });
 });

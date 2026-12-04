@@ -128,6 +128,13 @@
       ],
       "servedAsIs": false,
       "dishId": "hm-007"
+    },
+    {
+      "id": "bread",
+      "name": "عيش بلدي",
+      "kind": "carb",
+      "needs": [],
+      "servedAsIs": true
     }
   ],
   "pairings": {
