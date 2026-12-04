@@ -1,0 +1,178 @@
+{
+  "id": "wd-009",
+  "name": "فاهيتا دجاج",
+  "recipe": {
+    "name": "فاهيتا دجاج",
+    "description": "فاهيتا دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 3,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور فراخ من غير عضم",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بشر قشر ليمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم كبير مفروم",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا مفرومة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا ذرة وملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر وأخضر وبصلة متقطعين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة تورتيلا أو عيش شامي للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع كل صدر شريحتين أو تلاتة بسمك متوسط (بانيه)."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الزيت وبشر الليمون وعصيره والثوم والكزبرة الخضرا والكمون والبابريكا والكزبرة الناشفة والشطة والنشا والملح."
+      },
+      {
+        "order": 3,
+        "instruction": "قلب الفراخ في التتبيلة كويس وغطيها وسيبها في التلاجة من ساعتين لحد ليلة كاملة (الليلة أحسن للنكهة)."
+      },
+      {
+        "order": 4,
+        "instruction": "في طاسة بشوية زيت على نار متوسطة حط الفراخ ولما الوش يتحمر اقلبها وغطيها لحد ما الوش التاني يتحمر (حوالي 4-5 دقايق للوش)."
+      },
+      {
+        "order": 5,
+        "instruction": "الفراخ استوت لما تقطع أكبر شريحة وتلاقيها بيضا من جوه من غير وردي وعصارتها صافية."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفع الفراخ وحط الخضار في نفس الطاسة وقلب لحد ما تخرج مية وتستوي بالدرجة اللي تحبها."
+      },
+      {
+        "order": 7,
+        "instruction": "قطع الفراخ أصابع بالعرض وقلبها مع الخضار أو قدمها جنبها."
+      },
+      {
+        "order": 8,
+        "instruction": "قدمها ملفوفة في أرغفة تورتيلا أو عيش شامي، أو مع أرز أو سلطة زبادي."
+      }
+    ],
+    "tips": [
+      "اتبّل الفراخ شرايح رفيعة بالليمون والبابريكا ساعة، وحمّرها على نار عالية جنب الفلفل لحد ما أطرافه تتحمّر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-009"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.889Z",
+  "sources": [
+    "https://chefteta.com/%D9%81%D8%A7%D9%87%D9%8A%D8%AA%D8%A7-%D8%AF%D8%AC%D8%A7%D8%AC-%D9%84%D8%B0%D9%8A%D8%B0%D8%A9-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%81%D8%A7%D9%87%D9%8A%D8%AA%D8%A7-%D8%A7%D9%84%D8%AF/"
+  ],
+  "coreIds": [
+    "chicken",
+    "pepper",
+    "bread"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

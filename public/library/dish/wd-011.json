@@ -1,0 +1,188 @@
+{
+  "id": "wd-011",
+  "name": "بوريتو دجاج",
+  "recipe": {
+    "name": "بوريتو دجاج",
+    "description": "بوريتو دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدر فراخ متقطع شرايح رفيعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير نص ليمونة وملح وفلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرغفة تورتيلا",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا حمرا مسلوقة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خس مفروم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ذرة مسلوقة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة شيدر أو موتزاريلا مبشورة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة حارة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز مسلوق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في وعاء اخلط شرايح الفراخ مع البهارات وعصير الليمون."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في طاسة على نار متوسطة وضيف الفراخ وقلبها 10 دقايق لحد ما تستوي وتاخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "الفراخ استوت لما تقطع أكبر قطعة وتلاقيها بيضا من جوه من غير وردي وعصارتها صافية."
+      },
+      {
+        "order": 4,
+        "instruction": "ارفع الفراخ من على النار وسيبها جنب."
+      },
+      {
+        "order": 5,
+        "instruction": "سخن أرغفة التورتيلا شوية عشان تتلف بسهولة."
+      },
+      {
+        "order": 6,
+        "instruction": "في نص كل رغيف وزع الفراخ والأرز والفاصوليا والخس والطماطم والذرة والجبنة والصلصة الحارة."
+      },
+      {
+        "order": 7,
+        "instruction": "لف التورتيلا بإحكام زي الساندويتش واقفل الطرفين كويس."
+      },
+      {
+        "order": 8,
+        "instruction": "قدم البوريتو فورًا."
+      }
+    ],
+    "tips": [
+      "اتبّل الفراخ بالبابريكا وقلّبها بسرعة، وفرد التورتيلا مدفية شوية عشان تتلف من غير ما تتقطّع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-011"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.890Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/36842/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D9%8A%D8%AA%D9%88-%D8%A8%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%AF%D8%AC%D8%A7%D8%AC/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "chicken",
+    "bread",
+    "green_beans",
+    "mozzarella",
+    "rice"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

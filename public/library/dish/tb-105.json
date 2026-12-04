@@ -1,0 +1,114 @@
+{
+  "id": "tb-105",
+  "name": "شوربة بروكلي بالجبنة الشيدر",
+  "cuisine": "أوروبي",
+  "coreIds": [
+    "broccoli",
+    "cheddar_cheese"
+  ],
+  "recipe": {
+    "id": "tb-105",
+    "name": "شوربة بروكلي بالجبنة الشيدر",
+    "description": "شوربة بروكلي ناعمة بجبنة شيدر.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بروكلي",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة شيدر",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البروكلي ورود صغيرة والبطاطس والبصل مكعبات.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة وسوّح البصل 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البروكلي والبطاطس والمية والملح وسيبها 15 دقيقة لحد ما تطرى.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 4,
+        "instruction": "اضربها بالمضرب لحد ما تنعم، وضيف الجبنة المبشورة وقلّب 2 دقيقة لحد ما تدوب.",
+        "durationMinutes": 4
+      }
+    ],
+    "tips": [
+      "ضيف الجبنة الشيدر بعد ما تطفي النار وحرّك، لأنها لو غلت هتتقطّع وتبقى حبيبات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

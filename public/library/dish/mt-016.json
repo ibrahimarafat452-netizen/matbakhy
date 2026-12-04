@@ -1,0 +1,117 @@
+{
+  "id": "mt-016",
+  "name": "حواوشي لحمة بالفرن",
+  "recipe": {
+    "name": "حواوشي لحمة بالفرن",
+    "description": "عيش بلدي محشي لحمة مفرومة ومشوي.",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 35,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة عيش بلدي",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وفلفل أخضر",
+        "quantity": 0.25,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع البصل المبشور والبقدونس والفلفل والملح."
+      },
+      {
+        "order": 2,
+        "instruction": "افتح كل رغيف من جنبه وافرد فيه حشو رقيق."
+      },
+      {
+        "order": 3,
+        "instruction": "ادهن الرغيف من برة بزيت."
+      },
+      {
+        "order": 4,
+        "instruction": "رصها في صينية وادخلها فرن 200 درجة 15 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "اقلبها واتركها 5 دقايق لحد ما تتحمر والحشو يستوي."
+      }
+    ],
+    "tips": [
+      "الحواوشي يتحشي بالعيش البلدي المتوزع عليه الحشو بشكل رقيق، ويتخبز لحد ما يتقرمش من برة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-016"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "bread"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "mt-089",
+  "name": "لازانيا لحمة",
+  "recipe": {
+    "id": "mt-089",
+    "name": "لازانيا لحمة",
+    "description": "طبقات مكرونة ولحمة وبشاميل وجبنة.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 75,
+    "totalTimeMinutes": 95,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شرائح لازانيا",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "موتزاريلا",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بشاميل",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل صلصة اللحمة: حمّر البصل والثوم ثم اللحمة 8 دقايق وضيف الطماطم والتتبيل واتركها 20 دقيقة."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق شرائح اللازانيا 8 دقايق وصفّيها."
+      },
+      {
+        "order": 3,
+        "instruction": "في صينية رص طبقة صلصة ثم شرائح ثم بشاميل وكرر."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي آخر طبقة بالموتزاريلا."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 190 درجة 30 دقيقة لحد ما وجهها يحمر."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبها 10 دقايق قبل التقطيع — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "اسلق شرايح اللازانيا وصفّيها وافردها على منشفة، وابدأ بطبقة صلصة رقيقة في قاع الصينية عشان ما تلزقش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "pasta",
+    "mozzarella"
+  ],
+  "cuisine": "إيطالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,16 @@
+# STAGING copy of the cron worker: same code, staging KV, push ON. Production keeps wrangler.toml untouched.
+#   cd push-worker && npx wrangler deploy -c wrangler.staging.toml
+name = "matbakhy-push-staging"
+main = "index.ts"
+compatibility_date = "2026-11-15"
+
+[vars]
+REMINDERS_PUSH = "1"
+VAPID_SUBJECT = "mailto:admin@matbakhy-staging.pages.dev"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "QUOTA_KV"
+id = "0eab7d0ddb9445c89ef5b01cd60f0d89"

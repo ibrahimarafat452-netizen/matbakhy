@@ -1,55 +1,75 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { Mascot } from '../components/mascot/Mascot';
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { TilePattern } from '../components/ui/TilePattern';
-import { IngredientCircle } from '../components/ui/IngredientCircle';
+import { SoulLayer } from '../components/home/SoulLayer';
+import { STOVE_SCENE } from '../components/stove/stoveFlag';
 import { Button } from '../components/ui/Button';
 import { useIngredients } from '../hooks/useIngredients';
 import { useRecipes } from '../hooks/useRecipes';
-import { CATALOG } from '../mock/ingredients';
+import { useStore } from '../app/store';
 import { S } from '../strings/ar';
+import { UX2 } from '../components/world/worldFlag';
+import { goCook } from '../components/ux2/goCook';
+import { PotLoader } from '../components/ux2/PotLoader';
+
+/** If the request has not settled after 25s, stop waiting and show the honest error state. */
+const TIMEOUT_MS = 25_000;
 
 export default function Loading() {
   const nav = useNavigate();
   const { selection } = useIngredients();
   const { generate, cancel } = useRecipes();
+  const { set, servings: srv } = useStore();
   const started = useRef(false);
   const mounted = useRef(true);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [m, setM] = useState(0);
-  const items = useMemo(() => selection.slice(0, 8), [selection]);
-  useEffect(() => { const t = setInterval(() => setM((x) => (x + 1) % S.loading.msgs.length), 1200); return () => clearInterval(t); }, []);
+  useEffect(() => { const t = setInterval(() => setM((x) => (x + 1) % S.loading.msgs.length), 3000); return () => clearInterval(t); }, []);
   useEffect(() => {
     mounted.current = true;
     if (!selection.length) { nav('/', { replace: true }); return; }
     if (!started.current) {
       started.current = true;
+      // honest timeout: abort the hung request and land on the generic error state (with retry)
+      timeoutRef.current = setTimeout(() => {
+        cancel();
+        set({ genError: 'UNAVAILABLE' });
+        nav('/results', { replace: true });
+      }, TIMEOUT_MS);
       // the real request: Results renders either the recipes or the matching error state
-      void generate(true).then((o) => { if (mounted.current && (o.ok || o.error !== 'ABORTED')) nav('/results', { replace: true }); });
+      void generate(true).then((o) => {
+        if (timeoutRef.current) { clearTimeout(timeoutRef.current); timeoutRef.current = null; }
+        if (!mounted.current) return;
+        if (STOVE_SCENE && o.ok && o.recipes.length) nav('/stove', { replace: true });
+        else if (o.ok && o.recipes.length === 1) { if (UX2) goCook(nav, o.recipes[0]!, srv, true); else nav(`/recipe/${o.recipes[0]!.id}`, { replace: true }); }
+        else if (o.ok || o.error !== 'ABORTED') nav('/results', { replace: true });
+      });
     }
-    return () => { mounted.current = false; };
+    return () => { mounted.current = false; if (timeoutRef.current) clearTimeout(timeoutRef.current); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const R = 118;
-  return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-olive text-cream" role="status" aria-live="polite">
-      <TilePattern id="load-tile" opacity={0.04} />
-      <div className="relative h-[300px] w-[300px]">
-        {items.map((s, i) => {
-          const a = (i / items.length) * Math.PI * 2 - Math.PI / 2; const c = CATALOG.find((x) => x.id === s.id);
-          return (
-            <motion.div key={s.id} className="absolute start-1/2 top-1/2 -ms-6 -mt-6" initial={{ x: Math.cos(a) * (R + 26), y: Math.sin(a) * (R + 26), opacity: 0 }}
-              animate={{ x: [Math.cos(a) * (R + 26), Math.cos(a) * 62, Math.cos(a) * (R + 26)], y: [Math.sin(a) * (R + 26), Math.sin(a) * 62, Math.sin(a) * (R + 26)], opacity: [0.9, 1, 0.9], scale: [1, 0.85, 1] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.05 }}>
-              <IngredientCircle name={s.nameAr} image={c?.image} size={48} className="border-2 border-cream/80" />
-            </motion.div>
-          );
-        })}
-        <div className="absolute start-1/2 top-1/2 -ms-[44px] -mt-[44px] h-[88px] w-[88px] rounded-full bg-cream p-2"><div className="h-full w-full rounded-full border-2 border-line bg-cream-200" /></div>
-        <div className="absolute start-1/2 top-[calc(50%-96px)] -ms-[22px] flex gap-3" aria-hidden>
-          {[0, 1, 2].map((i) => <span key={i} className="h-10 w-1 animate-steam rounded-full bg-cream/60" style={{ animationDelay: `${i * 0.5}s` }} />)}
+  if (UX2) {
+    // UX2: the loading screen lives inside the kitchen world (same scene art, wood and cream materials), never a flat colour field
+    return (
+      <div className="loadworld" role="status" aria-live="polite"><h1 className="sr-only">{S.loading.title}</h1>
+        <img className="lw-bg" src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} />
+        <div className="lw-wash" aria-hidden />
+        <div className="lw-center">
+          <div className="lw-plank"><PotLoader /></div>
+          <div className="lw-bubble"><AnimatePresence mode="wait"><motion.p key={m} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}>{S.loading.msgs[m]}</motion.p></AnimatePresence></div>
+          <button type="button" className="lw-cancel" onClick={() => { cancel(); nav('/', { replace: true }); }}>{S.loading.cancel}</button>
         </div>
       </div>
-      <div className="relative mt-12 h-8 text-xl font-medium"><motion.p key={m} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>{S.loading.msgs[m]}</motion.p></div>
-      <Button variant="outlineLight" className="mt-12" onClick={() => { cancel(); nav('/', { replace: true }); }}>{S.loading.cancel}</Button>
+    );
+  }
+  return (
+    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-olive text-cream" role="status" aria-live="polite"><h1 className="sr-only">{S.loading.title}</h1>
+      <SoulLayer src="/art/bg/kitchen-pattern.svg" className="inset-0" />
+      {UX2 ? <div className="relative mb-2"><PotLoader /></div> : <div className="relative mb-3"><Mascot pose="spoon" width={115} /></div>}
+      <div className="relative h-8 text-xl font-medium"><AnimatePresence mode="wait"><motion.p key={m} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8, transition: { duration: 0.18 } }}>{S.loading.msgs[m]}</motion.p></AnimatePresence></div>
+      <div className="relative mt-3 flex gap-3" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className={`h-2.5 w-2.5 rounded-full transition-colors ${i === m % 3 ? 'bg-golden' : 'bg-cream/30'}`} />)}</div>
+      <Button variant="outlineLight" className="mt-6" onClick={() => { cancel(); nav('/', { replace: true }); }}>{S.loading.cancel}</Button>
     </div>
   );
 }

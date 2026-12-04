@@ -1,0 +1,94 @@
+{
+  "id": "gl-008",
+  "name": "بيسارة بالفول الناشف",
+  "cuisine": "moroccan",
+  "coreIds": [
+    "fava"
+  ],
+  "recipe": {
+    "name": "بيسارة بالفول الناشف",
+    "description": "حساء فول مغربي سميك.",
+    "mealType": "lunch",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مجروش",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفول المجروش مع الثوم في 5 كوبايات مية 40 دقيقة لحد ما يطرى.",
+        "durationMinutes": 40
+      },
+      {
+        "order": 2,
+        "instruction": "اهرسه مع الكمون والملح لحد ما يبقى ناعم.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "حط الزيت فوقه وقدّمه سخن مع العيش.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "اسلق الفول المجروش لحد ما يتفتت، واهرسه أو اضربه بالمضرب وهو سخن، وانزل الكمون وزيت الزيتون فوقه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-008"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "eg-105",
+  "name": "فاصوليا بيضاء باللحمة",
+  "recipe": {
+    "name": "فاصوليا بيضاء باللحمة",
+    "description": "فاصوليا بيضاء باللحمة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 135,
+    "totalTimeMinutes": 150,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحم ضأن منزوع العظم",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا بيضاء مجففة منقوعة ليلة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفاصوليا المنقوعة حوالي 30 دقيقة لحد ما تنضج."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن زيت الزيتون في حلة وقلب قطع اللحم على الجانبين حوالي 15 دقيقة لحد ما تاخد لون وتستوي جزئيًا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البصل المفروم وقلبه مع اللحم حوالي 8 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفاصوليا والمية والطماطم المفرومة والمعجون والملح والفلفل والبهارات."
+      },
+      {
+        "order": 5,
+        "instruction": "سيب الخليط على نار هادية حوالي ساعتين لحد ما اللحمة تستوي تمامًا وتبقى طرية (اللحم بينفصل بسهولة) مع التقليب كل 30 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها جنب أرز مفلفل."
+      }
+    ],
+    "tips": [
+      "شوّح قطع اللحم الضأن الأول لحد ما تاخد لون من كل النواحي، وبعدين ضيف الفاصوليا المنقوعة والصلصة، التحميرة بتعمق المرق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-105"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.881Z",
+  "sources": [
+    "https://yummy.layalina.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%81%D8%A7%D8%B5%D9%88%D9%84%D9%8A%D8%A7-%D8%A8%D9%8A%D8%B6%D8%A7%D8%A1-%D8%A8%D8%A7%D9%84%D9%84%D8%AD%D9%85%D8%A9-503720.html"
+  ],
+  "coreIds": [
+    "white_beans",
+    "lamb"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

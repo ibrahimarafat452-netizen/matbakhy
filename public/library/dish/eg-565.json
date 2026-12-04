@@ -1,0 +1,181 @@
+{
+  "id": "eg-565",
+  "name": "بطاطس بالصلصة في الفرن",
+  "recipe": {
+    "name": "بطاطس بالصلصة في الفرن",
+    "description": "شرايح بطاطس مع بصل وطماطم وفلفل وتوابل، وشوربة لحمة فوقها وتتسوّى في الفرن.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس شرايح متوسطة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم (متقطعة ومضروبة في الخلاط) أو صلصة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "2 معلقة صلصة طماطم"
+      },
+      {
+        "name": "بصل حلقات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل أخضر"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "فلفل ألوان"
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة"
+      },
+      {
+        "name": "شوربة لحمة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية"
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصل بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البطاطس شرايح متوسطة والبصل حلقات."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم الثوم وحطه على البصل واتركهم مع بعض."
+      },
+      {
+        "order": 3,
+        "instruction": "اضرب الطماطم في الخلاط أو استخدم صلصة."
+      },
+      {
+        "order": 4,
+        "instruction": "في إناء حط البصل والثوم والطماطم والفلفل الأخضر مقطّع."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الملح والفلفل الأسود والكمون وبودرة الثوم وبودرة البصل والبابريكا وقلّب."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف البطاطس المقطعة وقلّب، وضيف معلقة زيت أو سمن."
+      },
+      {
+        "order": 7,
+        "instruction": "حط الخليط في صينية وصب الشوربة (الأحسن لحمة) فوقها."
+      },
+      {
+        "order": 8,
+        "instruction": "ادخّلها الفرن على 200 درجة لحد ما البطاطس تنضج (حوالي 45 دقيقة، وتتأكد بشوكة)، أو سوّيها على البوتاجاز لحد ما تغلي وبعدين الفرن."
+      }
+    ],
+    "tips": [
+      "شوربة اللحمة أحسن، ولو هتستخدم مية بس زوّد التوابل شوية عشان الطعم ميبقاش خفيف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-565"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.mobtada.com/her/1246533/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B5%D9%8A%D9%86%D9%8A%D8%A9-%D8%A8%D8%B7%D8%A7%D8%B7%D8%B3-%D9%81%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86"
+  ],
+  "coreIds": [
+    "potato"
+  ],
+  "cuisine": "مصري",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

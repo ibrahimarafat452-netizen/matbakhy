@@ -1,0 +1,148 @@
+{
+  "id": "ar-033",
+  "name": "زعلوك",
+  "recipe": {
+    "name": "زعلوك",
+    "description": "زعلوك، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم متوسطة مقشرة مكعبات صغيرة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشر الباذنجان وقطعه ورصه في إناء تبخير مغطى على النار 20 لـ25 دقيقة لحد ما يستوي ويطري خالص."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن زيت الزيتون في حلة وضيف الثوم والبقدونس وقلب."
+      },
+      {
+        "order": 3,
+        "instruction": "لما يبدأ يغلي ضيف الطماطم المقطعة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف البهارات والملح وسيب الصلصة على نار هادية 15 لـ20 دقيقة لحد ما تتسبك وتنضج."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الباذنجان المستوي على الصلصة واهرسه فيها بالمعلقة مع الضغط لحد ما الكل يتجانس."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفعه من النار وقدمه بارد أو دافي مع زيت زيتون على الوش وبقدونس."
+      }
+    ],
+    "tips": [
+      "بعد ما الباذنجان يتسلق ويتهرس، ارفعه على نار هادية يتسبك لحد ما ميته تنشف، الزعلوك لازم يكون ثقيل مش شوربة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-033"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.919Z",
+  "sources": [
+    "https://www.taabkh.com/وصفة/سلطات/933-الزعلوك-المغربي"
+  ],
+  "coreIds": [
+    "eggplant",
+    "tomato",
+    "garlic",
+    "olive_oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

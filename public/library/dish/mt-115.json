@@ -1,0 +1,125 @@
+{
+  "id": "mt-115",
+  "name": "لحمة بالبروكلي والجزر سوتيه",
+  "recipe": {
+    "id": "mt-115",
+    "name": "لحمة بالبروكلي والجزر سوتيه",
+    "description": "لحمة وخضار سوتيه.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة شرائح رفيعة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بروكلي",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سلّق البروكلي دقيقتين وصفّيه."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر اللحمة في زيت جامد 3 دقايق وشيلها."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر الجزر والفلفل والثوم 3 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف البروكلي واللحمة والصويا."
+      },
+      {
+        "order": 5,
+        "instruction": "قلّب دقيقتين وقدمها مع أرز — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      }
+    ],
+    "tips": [
+      "قطّع شرايح اللحمة عكس الألياف، وسوّيها على نار عالية قبل البروكلي والجزر عشان تفضل طرية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "broccoli",
+    "carrot"
+  ],
+  "cuisine": "آسيوي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

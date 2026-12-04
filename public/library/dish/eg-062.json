@@ -1,0 +1,109 @@
+{
+  "id": "eg-062",
+  "name": "طاجن فول بالبيض",
+  "recipe": {
+    "name": "طاجن فول بالبيض",
+    "description": "طاجن فول بالبيض، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فول مدمس بشوية من ميته",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضات",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في طاسة وقلب البصل لحد ما يدبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم المفرومة والفول المدمس مع ميته وسيبه على نار خفيفة 20 دقيقة."
+      },
+      {
+        "order": 3,
+        "instruction": "اسكب الفول في صينية فرن واعمل 4 فجوات فيه."
+      },
+      {
+        "order": 4,
+        "instruction": "اكسر البيضات فوق الفجوات."
+      },
+      {
+        "order": 5,
+        "instruction": "دخل الصينية تحت الشواية 5-7 دقايق لحد ما البيض يستوي كويس، وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "سيب شوية من مية الفول في الطاجن قبل ما تكسر البيض، المية دي هي اللي بتخلي البيض يستوي فوق فول طري مش جاف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-062"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.873Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%a8%d9%8a%d8%b6-%d8%a8%d8%a7%d9%84%d9%81%d9%88%d9%84-%d8%a7%d9%84%d9%85%d8%af%d9%85%d8%b3-1469682"
+  ],
+  "coreIds": [
+    "fava",
+    "eggs"
+  ],
+  "cuisine": "مصري",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

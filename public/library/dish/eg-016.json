@@ -1,0 +1,159 @@
+{
+  "id": "eg-016",
+  "name": "محشي باذنجان",
+  "recipe": {
+    "name": "محشي باذنجان",
+    "description": "محشي باذنجان، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "باذنجان رومي صغير",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مغسول",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة (اختيارية)",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم صغيرة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وكزبرة وشبت مفرومين",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل وبهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مهروسة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة للسلق",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افتح الباذنجان وفرغه بالمنقرة من غير ما تخرم القاع."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن السمنة وشوح البصل والثوم، واخلط الأرز مع اللحمة والصلصة والخضرة والبهارات والبصل المشوح."
+      },
+      {
+        "order": 3,
+        "instruction": "احش الباذنجان 3/4 بس ورصه في الحلة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف طماطم مهروسة مع شوربة سخنة تغطي المحشي."
+      },
+      {
+        "order": 5,
+        "instruction": "حط طبق مقلوب فوقه واغلي 10 دقايق ثم وطي النار 45-60 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه سخن مع شوية من شوربته."
+      },
+      {
+        "order": 7,
+        "instruction": "لو هتعملها من غير لحمة، استخدم شوربة خضار في السلق. ولو حطيت لحمة مفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "ملّي الباذنجانة المحفورة للتمانية وسبعين في المية بس من الحشو، الأرز بينفش وهو بيستوي ولو زاد هيفجر الباذنجانة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "meatOptional": true,
+    "id": "eg-016"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.846Z",
+  "sources": [
+    "https://food52.com/recipes/88684-egyptian-stuffed-vegetables-ma7shi"
+  ],
+  "coreIds": [
+    "eggplant",
+    "rice",
+    "parsley",
+    "dill"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "af-011",
+  "name": "سويا (أسياخ اللحم النيجيرية)",
+  "recipe": {
+    "name": "سويا (أسياخ اللحم النيجيرية)",
+    "description": "سويا (أسياخ اللحم النيجيرية)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة شرايح رفيعة جدًا عكس الألياف",
+        "quantity": 800,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فول سوداني محمص مطحون ناعم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شطة بودرة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل بودرة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة مطحون (اختياري)",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح للتقديم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم شرايح للتقديم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أسياخ خشبية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل خلطة الياجي: اخلط الفول السوداني المطحون مع الشطة والثوم البودرة والزنجبيل ومكعب المرقة والملح."
+      },
+      {
+        "order": 2,
+        "instruction": "انقع الأسياخ الخشبية في مية 30 دقيقة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "شك شرايح اللحمة في الأسياخ بشكل متموج زي الأكورديون."
+      },
+      {
+        "order": 4,
+        "instruction": "ادهن كل سيخ زيت من الجهتين بفرشاة."
+      },
+      {
+        "order": 5,
+        "instruction": "غطي اللحمة بخلطة الياجي بسخاء من كل الجهات مع ضغط خفيف تلزق."
+      },
+      {
+        "order": 6,
+        "instruction": "سخن الشواية أو الفحم على نار متوسطة."
+      },
+      {
+        "order": 7,
+        "instruction": "اشوي الأسياخ 2 لـ3 دقايق لكل جهة مع التقليب لحد ما اللحمة تستوي وتفضل طرية بحواف مقرمشة."
+      },
+      {
+        "order": 8,
+        "instruction": "رش شوية ياجي زيادة على الأسياخ السخنة وقدمها فورًا مع شرايح البصل والطماطم."
+      }
+    ],
+    "tips": [
+      "انقع الأسياخ الخشبية في مية نص ساعة قبل ما تشكّ اللحمة، عشان الخشب ميتحرقش على الفحم قبل ما اللحمة تستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-011"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.923Z",
+  "sources": [
+    "https://meal-planner.ro/ar/wasafat/suya/"
+  ],
+  "coreIds": [
+    "beef",
+    "peanuts"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

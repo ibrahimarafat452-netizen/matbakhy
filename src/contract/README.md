@@ -9,7 +9,7 @@ app code. Everything below marked "real" was produced by the actual handler on 2
   `QuotaInfo`, `ApiError`, and `aiJsonSchema()` (the JSON Schema sent to providers).
 - `taxonomy.ts` — 56 ingredients: `id`, `nameAr`, `category`, `role` (`main` | `secondary` | `pantry`).
 - `storage.ts` — client storage shapes (v1.1): `SavedRecipe`, `HistoryEntry`, `UserPrefs`, `STORAGE_VERSION`.
-- `index.ts` — barrel + `CONTRACT_VERSION` (1.1.0).
+- `index.ts` — barrel + `CONTRACT_VERSION` (1.2.0).
 - `CHANGELOG.md` — every change, versioned.
 
 Versioning rule: additive changes bump the minor (v1.1) with a CHANGELOG entry; breaking

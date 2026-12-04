@@ -1,0 +1,112 @@
+{
+  "id": "hm-004",
+  "name": "سجق بالبطاطس",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "sujuk",
+    "potato"
+  ],
+  "recipe": {
+    "name": "سجق بالبطاطس",
+    "description": "سجق بقري مع بطاطس في صلصة خفيفة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سجق بقري",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر البطاطس وقطّعها مكعبات وقطّع السجق شرايح.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البطاطس في الزيت 10 دقايق لحد ما تاخد لون دهبي.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البصل والسجق وقلّب 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الصلصة وربع كوباية ماية والملح وغطّي 8 دقايق لحد ما البطاطس تطرى — السجق لازم يستوي تمامًا من جوه.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "حمّر البطاطس الأول لحد ما تاخد لون، وبعدين ضيف السجق عشان يطلّع دهنه وتاخد البطاطس نكهته."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-004"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

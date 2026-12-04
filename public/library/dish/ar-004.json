@@ -1,0 +1,171 @@
+{
+  "id": "ar-004",
+  "name": "فتوش",
+  "recipe": {
+    "name": "فتوش",
+    "description": "فتوش، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فجل",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خيار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خسة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أعواد بصل أخضر",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نعناع",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش عربي مكعبات محمص",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سماق",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع كل الخضروات قطع متوسطة وقلبها مع بعض في وعاء كبير."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل الصلصة: اخلط السماق والملح والثوم مع الزيت والليمون في وعاء صغير."
+      },
+      {
+        "order": 3,
+        "instruction": "صب الصلصة على الخضروات وقلب كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "حط مكعبات العيش المحمص فوق السلطة قبل التقديم مباشرة عشان تفضل مقرمشة."
+      }
+    ],
+    "tips": [
+      "حمّر العيش وافتّه على الفتوش في آخر لحظة قبل التقديم، عشان يفضل مقرمش وميشربش من الدقة ويطري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-004"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.907Z",
+  "sources": [
+    "https://www.justfood.tv/وصفات/25427/طريقة-عمل-الفتوش"
+  ],
+  "coreIds": [
+    "lettuce",
+    "cucumber",
+    "bread",
+    "sumac"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "mt-003",
+  "name": "كفتة بالطماطم في الصينية",
+  "recipe": {
+    "name": "كفتة بالطماطم في الصينية",
+    "description": "كفتة مفرومة مع خضار في صينية واحدة، سهلة ومشبعة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات لحمة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع بصلة مبشورة وبقدونس وملح وفلفل وبهارات وشكّلها أصابع."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البطاطس شرائح سميكة والبصل والطماطم حلقات."
+      },
+      {
+        "order": 3,
+        "instruction": "رص البطاطس في صينية وفوقها الكفتة وحوالين الطماطم والبصل."
+      },
+      {
+        "order": 4,
+        "instruction": "رش زيت وقليل من المية وغطّيها بورق قصدير."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 30 دقيقة، شيل الغطا واتركها 15 دقيقة تتحمر، لحد ما الكفتة تستوي من جوه ومفيهاش لون وردي."
+      }
+    ],
+    "tips": [
+      "اعمل الكفتة أصابع بحجم واحد عشان تستوي مع بعض، وغطّي الصينية بالقصدير أول نص ساعة عشان تفضل طرية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-003"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "tomato",
+    "potato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

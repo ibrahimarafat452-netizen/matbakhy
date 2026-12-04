@@ -1,22 +1,43 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Home from '../pages/Home';
+import Fridge from '../pages/Fridge';
+import Fageny from '../pages/Fageny';
+import World from '../pages/World';
+import { UX2, WORLD } from '../components/world/worldFlag';
+import { GearFab } from '../components/ux2/GearFab';
+import { initSfx } from '../components/ux2/sfx';
+import { InstallPill } from '../components/ux2/InstallPill';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { UpdateBanner } from '../components/layout/UpdateBanner';
+import { OfflineBanner } from '../components/layout/OfflineBanner';
+import { Welcome } from '../components/home/Welcome';
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useRecipes } from '../hooks/useRecipes';
+import { saveServings } from '../components/ux2/servings';
+import { cacheRecipes, type StoredRecipe } from '@/services/storage';
+import { libraryRecipeById } from '../components/ux2/pickDish';
+import { isDishLinkId } from '../pages/dishLinkId';
 import { BottomNav } from '../components/layout/BottomNav';
+import { LiveBackdrop } from '../components/ui/LiveBackdrop';
 import { Toaster } from '../components/ui/Toaster';
 import { Splash } from '../pages/Splash';
 import { useStore } from './store';
+import { initMotion } from '../motion/reduced';
 import { HIDE_NAV } from '../components/layout/BottomNav';
 
+const FoodMapWorld = lazy(() => import('../components/ux2/foodmap/FoodMapWorld'));
 const Ingredients = lazy(() => import('../pages/Ingredients'));
+const Stove = lazy(() => import('../pages/Stove'));
 const Loading = lazy(() => import('../pages/Loading'));
 const Results = lazy(() => import('../pages/Results'));
 const RecipeDetail = lazy(() => import('../pages/RecipeDetail'));
 const Cooking = lazy(() => import('../pages/Cooking'));
 const Favorites = lazy(() => import('../pages/Favorites'));
 const History = lazy(() => import('../pages/History'));
+const Daftar = lazy(() => import('../pages/Daftar'));
 const Settings = lazy(() => import('../pages/Settings'));
 const Credits = lazy(() => import('../pages/Credits'));
+const DishLink = lazy(() => import('../pages/DishLink'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
 function Page({ children, plain }: { children: React.ReactNode; plain?: boolean }) {
@@ -32,27 +53,79 @@ function Page({ children, plain }: { children: React.ReactNode; plain?: boolean 
     </motion.div>
   );
 }
+/** UX2: there is no recipe page any more; any link to a dish goes straight into the steps screen */
+function RecipeToCook() {
+  const { id = '' } = useParams(); const { servings } = useRecipes(); const nav = useNavigate();
+  useEffect(() => { saveServings(id, servings); nav(`/cook/${id}`, { replace: true }); }, [id, servings, nav]);
+  return null;
+}
+/** /cook/<id> on a cold load (typed address, reload, or a share link's landing): the recipe may not be in this
+ *  device's stores yet. Resolve it from the static library first - the same source as /d/<id> - cache it, then
+ *  render the steps screen. Only an id the library does not have shows not-found (QA 2026-12-04: «الوصفة مش موجودة»
+ *  on direct load of /cook/eg-028, and on reload after a share link). */
+function CookRoute() {
+  const { id = '' } = useParams();
+  const { getById, servings } = useRecipes();
+  const [lib, setLib] = useState<{ id: string; ok: boolean } | null>(null);
+  const inStore = !!getById(id);
+  const badId = !isDishLinkId(id);
+  useEffect(() => {
+    if (inStore || badId) return;
+    let alive = true;
+    void libraryRecipeById(id).then((r) => {
+      if (!alive) return;
+      if (r && r.id) {
+        cacheRecipes([{ ...r, matchStatus: 'unknown' } as unknown as StoredRecipe]); // same shape the server stamps
+        saveServings(r.id, servings); // the app-flow default, not the dish's own (QA 3 item 5)
+      }
+      setLib({ id, ok: !!(r && r.id) });
+    });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inStore, badId, id]);
+  const ready = inStore || (lib?.id === id && lib.ok);
+  const miss = badId || (lib?.id === id && !lib.ok);
+  if (miss) return <NotFound />;
+  if (!ready) return <div className="min-h-dvh" aria-busy />;
+  return <Cooking />;
+}
 export function App() {
   const loc = useLocation();
   const { splashSeen, set } = useStore();
-  useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
+  useEffect(() => { initMotion(); }, []);
+  useEffect(() => (UX2 ? initSfx() : undefined), []);
+  // a targeted scroll (location.state.homeTo) is handled by the page itself; otherwise start at the top
+  useEffect(() => { if (!(loc.state as { homeTo?: string } | null)?.homeTo) window.scrollTo(0, 0); }, [loc.pathname]);
   const key = loc.pathname.startsWith('/recipe/') ? loc.pathname : loc.pathname.startsWith('/results') ? '/results' : loc.pathname;
   const plain = /^\/(recipe|results)/.test(loc.pathname);
-  const navShown = !HIDE_NAV.some((r) => r.test(loc.pathname));
+  // UX2: pages outside the camera scenes sit on a cream paper card over the blurred kitchen, never on a flat screen
+  const KNOWN = /^\/(|fridge|fageny|stove|daftar|loading|cook\/[^/]+)$/;
+  // paper pages, plus any unknown address (the not-found page), so nothing falls outside the kitchen world
+  const paper = UX2 && (/^\/(recipe|results|favorites|history|settings|credits|ingredients|map)/.test(loc.pathname) || (!KNOWN.test(loc.pathname) && loc.pathname !== '/'));
+  const warm = UX2 && /^\/cook/.test(loc.pathname);
+  const navShown = !WORLD && !HIDE_NAV.some((r) => r.test(loc.pathname));
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip bg-cream md:border-x md:border-line" dir="rtl">
+    <div className={`isolate mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip bg-cream md:border-x md:border-line${UX2 ? ' ux2' : ''}${paper ? ' ux2paper' : ''}${warm ? ' ux2warm' : ''}`} dir="rtl">
+      <LiveBackdrop />
+      {paper && <div className="uxbg" aria-hidden><img src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} /></div>}
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-golden focus:p-3">تخطي للمحتوى</a>
-      <main id="main">
+      <main id="main" className={paper ? 'paper' : undefined}>
         <Suspense fallback={<div className="min-h-dvh bg-cream" aria-busy />}>
           <AnimatePresence mode="popLayout" initial={false}>
             <Page key={key} plain={plain}>
               <Routes location={loc}>
-                <Route path="/" element={<Home />} />
-                <Route path="/ingredients" element={<Ingredients />} />
+                <Route path="/" element={WORLD ? <World /> : <Home />} />
+                <Route path="/ingredients" element={UX2 ? <Navigate to="/fridge" replace state={{ from: 'world' }} /> : <Ingredients />} />
+                <Route path="/fridge" element={<Fridge />} />
+                <Route path="/fageny" element={<Fageny />} />
+                <Route path="/stove" element={<Stove />} />
+                <Route path="/daftar" element={<Daftar />} />
+                <Route path="/map" element={UX2 ? <FoodMapWorld /> : <NotFound />} />
                 <Route path="/loading" element={<Loading />} />
                 <Route path="/results" element={<Results />} />
-                <Route path="/recipe/:id" element={<RecipeDetail />} />
-                <Route path="/cook/:id" element={<Cooking />} />
+                <Route path="/recipe/:id" element={UX2 ? <RecipeToCook /> : <RecipeDetail />} />
+                <Route path="/d/:id" element={<DishLink />} />
+                <Route path="/cook/:id" element={<CookRoute />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/history" element={<History />} />
                 <Route path="/settings" element={<Settings />} />
@@ -63,8 +136,13 @@ export function App() {
           </AnimatePresence>
         </Suspense>
       </main>
-      <BottomNav />
+      {!WORLD && <BottomNav />}
+      <GearFab />
+      <InstallPill />
       <Toaster bottom={navShown ? (loc.pathname === '/' ? 160 : 96) : 96} />
+      <OfflineBanner />
+      <UpdateBanner />
+      {!WORLD && <Welcome ready={splashSeen} />}
       <AnimatePresence>{!splashSeen && <Splash onDone={() => set({ splashSeen: true })} />}</AnimatePresence>
     </div>
   );

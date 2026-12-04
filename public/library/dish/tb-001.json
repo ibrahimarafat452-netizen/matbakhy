@@ -1,0 +1,131 @@
+{
+  "id": "tb-001",
+  "name": "كوسة بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+    "zucchini"
+  ],
+  "recipe": {
+    "id": "tb-001",
+    "name": "كوسة بالصلصة",
+    "description": "كوسة مطبوخة في صلصة طماطم وثوم، أكلة بيتي خفيفة تتاكل مع رز أبيض.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 21,
+    "totalTimeMinutes": 36,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كوسة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكوسة مكعبات متوسطة والبصل شرائح رفيعة.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت في حلة وحمّر البصل 5 دقايق لحد ما يدبل.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم المفروم وقلّب نص دقيقة، وبعدين الصلصة وقلّبها دقيقة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الكوسة والملح والكمون والمية وغطّي الحلة.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 5,
+        "instruction": "سيبها على نار هادية 20 دقيقة لحد ما الكوسة تستوي والصلصة تتسبك.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 6,
+        "instruction": "قدّمها سخنة مع رز أبيض."
+      }
+    ],
+    "tips": [
+      "نشّف الكوسة كويس بعد التقطيع وحمّرها في طاسة واسعة، ولو الصلصة تقلت ضيف شوية مية سخنة وكمّل على نار هادية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -83,3 +83,16 @@ describe('nextUtcMidnightMs', () => {
     expect(nextUtcMidnightMs(noon)).toBe(12 * 3_600_000);
   });
 });
+
+describe('groq daily 429 parking time', () => {
+  it('uses retry-after (976 s) over the short reset-requests header (2m52s)', () => {
+    const h = new Headers({ 'retry-after': '976', 'x-ratelimit-reset-requests': '2m52.8s', 'x-ratelimit-remaining-requests': '998' });
+    const e = classifyHttp('groq', 429, h, JSON.stringify({ error: { message: 'Rate limit reached for model on tokens per day (TPD): Limit 200000, Used 199000' } }));
+    expect(e.code).toBe('EXHAUSTED');
+    expect(e.retryAfterMs).toBe(976_000);
+  });
+  it('a per-minute TPM 429 stays RATE_LIMIT', () => {
+    const h = new Headers({ 'retry-after': '23', 'x-ratelimit-remaining-requests': '999' });
+    expect(classifyHttp('groq', 429, h, JSON.stringify({ error: { message: 'Rate limit reached on tokens per minute (TPM)' } })).code).toBe('RATE_LIMIT');
+  });
+});

@@ -1,0 +1,126 @@
+{
+  "id": "wd-036",
+  "name": "بان كيك",
+  "recipe": {
+    "name": "بان كيك",
+    "description": "بان كيك، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "dessert",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة مذابة",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة للطاسة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الدقيق والسكر والفانيليا والبيكنج باودر والبيض واللبن والزبدة المذابة في وعاء الخلط."
+      },
+      {
+        "order": 2,
+        "instruction": "اخفق لحد ما الخليط يبقى ناعم ومتجانس."
+      },
+      {
+        "order": 3,
+        "instruction": "دوب معلقة صغيرة زبدة في طاسة غير لاصقة وحط مغرفة من الخليط."
+      },
+      {
+        "order": 4,
+        "instruction": "سيبه دقيقة لحد ما تظهر فقاعات على الوش، واقلبه على الجهة التانية ليتحمر (حوالي دقيقة)."
+      },
+      {
+        "order": 5,
+        "instruction": "كرر لحد ما الكمية تخلص، وقدم البان كيك سخن مع الزبدة وعسل أو فواكه."
+      }
+    ],
+    "tips": [
+      "سيب البان كيك المخلوط 5 دقايق قبل الطاسة، واقلبه لما الفقاقيع تظهر على السطح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-036"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.897Z",
+  "sources": [
+    "https://ouklat.com/%d8%a8%d8%a7%d9%86-%d9%83%d9%8a%d9%83-%d8%a7%d9%84%d9%88%d8%b5%d9%81%d8%a9-%d8%a7%d9%84%d8%a3%d8%b3%d8%a7%d8%b3%d9%8a%d8%a9-%d8%ae%d8%b7%d9%88%d8%a9-%d8%a8%d8%ae%d8%b7%d9%88%d8%a9-%d8%a8%d8%a7%d9%84/"
+  ],
+  "coreIds": [
+    "flour",
+    "milk",
+    "eggs",
+    "butter"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dessert",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

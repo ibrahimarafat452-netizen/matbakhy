@@ -252,20 +252,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Nalta_Jute_(1459407118).jpg"
   },
   {
-    "file": "img/ing/cauliflower.webp",
-    "title": "File:Cauliflower 2.jpg",
-    "author": "T",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Cauliflower_2.jpg"
-  },
-  {
-    "file": "img/ing/broccoli.webp",
-    "title": "File:-2018-12-10 Broccoli, Trimingham (1).JPG",
-    "author": "Kolforn",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:-2018-12-10_Broccoli,_Trimingham_(1).JPG"
-  },
-  {
     "file": "img/ing/beef.webp",
     "title": "Mutton Sliced Isolated Background",
     "author": "personalgraphic.official",
@@ -301,13 +287,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg"
   },
   {
-    "file": "img/ing/chickpeas.webp",
-    "title": "File:Ordinary chickpeas in a ceramic bowl.jpg",
-    "author": "AlixSaz",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ordinary_chickpeas_in_a_ceramic_bowl.jpg"
-  },
-  {
     "file": "img/ing/rice.webp",
     "title": "File:A bowl of rice.jpg",
     "author": "Douglas Perkins",
@@ -327,13 +306,6 @@
     "author": "dustinpsmith",
     "license": "CC BY 2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Eish_baladi.jpg"
-  },
-  {
-    "file": "img/ing/oats.webp",
-    "title": "File:Rolled oats 2.jpg",
-    "author": "Yonygg",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Rolled_oats_2.jpg"
   },
   {
     "file": "img/ing/flour.webp",
@@ -376,27 +348,6 @@
     "author": "No machine-readable author provided. Rainer Zenz assumed (based on copyright claims).",
     "license": "CC BY-SA 3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Joghurt.jpg"
-  },
-  {
-    "file": "img/ing/lemon.webp",
-    "title": "File:Lemon.jpg",
-    "author": "André Karwath aka Aka",
-    "license": "CC BY-SA 2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Lemon.jpg"
-  },
-  {
-    "file": "img/ing/mushroom.webp",
-    "title": "Free mix mushroom basket, white",
-    "author": "rawpixel (public domain)",
-    "license": "CC0",
-    "source": "https://www.rawpixel.com/image/5915218/image-background-public-domain-white"
-  },
-  {
-    "file": "img/ing/tahini.webp",
-    "title": "Ολυμπος ΤΑΧΙΝΙ Μέλη 🇬🇷 Olympus Tahini with Honey",
-    "author": "dullhunk",
-    "license": "CC BY 2.0",
-    "source": "https://www.flickr.com/photos/14829735@N00/54495665324"
   },
   {
     "file": "img/pool/stew-1.webp",
@@ -742,13 +693,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg"
   },
   {
-    "file": "img/ing/corn.webp",
-    "title": "Corn on the cob (sweet corn).jpg",
-    "author": "Nutrition, Food Safety & Health",
-    "license": "CC0",
-    "source": "https://commons.wikimedia.org/wiki/File:Corn_on_the_cob_(sweet_corn).jpg"
-  },
-  {
     "file": "img/ing/fish.webp",
     "title": "Whole raw tilapia fish.jpg",
     "author": "HaJunkiyada",
@@ -763,10 +707,59 @@
     "source": "https://commons.wikimedia.org/wiki/File:Lata_de_at%C3%BAn-Albo.jpg"
   },
   {
-    "file": "img/ing/olives.webp",
-    "title": "Green and Black Olives.jpg",
-    "author": "Bim24",
-    "license": "CC BY 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Green_and_Black_Olives.jpg"
+    "file": "img/ing/areesh_cheese.webp",
+    "title": "File:Latte 016.jpg",
+    "author": "Kagor at Ukrainian Wikipedia ; processed by Off-shell",
+    "license": "CC BY-SA 3.0 (resized)",
+    "source": "https://commons.wikimedia.org/wiki/File:Latte_016.jpg"
+  },
+  {
+    "file": "img/ing/liver.webp",
+    "title": "File:焼肉用牛レバー.jpg",
+    "author": "Ldays",
+    "license": "CC BY-SA 4.0 (resized)",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%84%BC%E8%82%89%E7%94%A8%E7%89%9B%E3%83%AC%E3%83%90%E3%83%BC.jpg"
+  },
+  {
+    "file": "img/ing/sujuk.webp",
+    "title": "File:Sucuk-1.jpg",
+    "author": "Rainer Zenz",
+    "license": "CC BY-SA 3.0 (resized)",
+    "source": "https://commons.wikimedia.org/wiki/File:Sucuk-1.jpg"
+  },
+  {
+    "file": "img/ing/basturma.webp",
+    "title": "File:Pastirma entrecote.jpg",
+    "author": "E4024",
+    "license": "CC BY-SA 4.0 (resized)",
+    "source": "https://commons.wikimedia.org/wiki/File:Pastirma_entrecote.jpg"
+  },
+  {
+    "file": "img/ing/cabbage.webp",
+    "title": "File:Chou cabus blanc 01.jpg",
+    "author": "Coyau",
+    "license": "CC BY-SA 3.0 (background isolated, resized)",
+    "source": "https://commons.wikimedia.org/wiki/File:Chou_cabus_blanc_01.jpg"
+  },
+  {
+    "file": "art/ing/ing-okra.webp",
+    "title": "Ingredient tile: okra",
+    "author": "Matbakhy art",
+    "license": "Generated for the project",
+    "source": "internal"
+  },
+  {
+    "file": "art/ing/ing-shrimp.webp",
+    "title": "Ingredient tile: shrimp",
+    "author": "Matbakhy art",
+    "license": "Generated for the project",
+    "source": "internal"
+  },
+  {
+    "file": "art/ing/ing-labneh.webp",
+    "title": "Ingredient tile: labneh",
+    "author": "Matbakhy art",
+    "license": "Generated for the project",
+    "source": "internal"
   }
 ]

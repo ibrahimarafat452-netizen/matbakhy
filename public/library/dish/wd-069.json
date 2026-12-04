@@ -1,0 +1,105 @@
+{
+  "id": "wd-069",
+  "name": "بطاطس مقلية (فرايز)",
+  "recipe": {
+    "name": "بطاطس مقلية (فرايز)",
+    "description": "أصابع بطاطس مقرمشة بتتقلي على مرحلتين.",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 130,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 150,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر البطاطس وقطّعها أصابع رفيعة."
+      },
+      {
+        "order": 2,
+        "instruction": "حطها في مية باردة ساعتين على الأقل عشان النشا يخرج."
+      },
+      {
+        "order": 3,
+        "instruction": "صفّيها كويس وسيبها تنشف على ورق مطبخ."
+      },
+      {
+        "order": 4,
+        "instruction": "سخّن الزيت (لحد تلت القلاية بس) على حرارة 140 درجة. نقّي دفعات وقلي كل دفعة 6 دقايق لحد ما تبقى دهبي فاتح، وطلّعها على ورق مطبخ وسيبها تبرد."
+      },
+      {
+        "order": 5,
+        "instruction": "ارفع الحرارة لـ180 درجة (مكعب العيش يحمّر في 30 ثانية)."
+      },
+      {
+        "order": 6,
+        "instruction": "رجّع البطاطس دفعات وقليها من 2 لـ3 دقايق لحد ما تبقى دهبي ومقرمشة، وطلّعها على ورق مطبخ ورش الملح."
+      }
+    ],
+    "tips": [
+      "ماتملاش القلاية بالزيت أكتر من التلت، وقلي البطاطس دفعات عشان حرارة الزيت ما تقعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-069"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.arabianrecipe.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d9%81%d8%b1%d8%a7%d9%8a%d8%b2-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b4-%d9%81%d8%b1%d8%a7%d9%8a%d8%b2/"
+  ],
+  "coreIds": [
+    "potato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

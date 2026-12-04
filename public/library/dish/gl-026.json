@@ -1,0 +1,104 @@
+{
+  "id": "gl-026",
+  "name": "ساندوتش بيض وجبنة بيضاء",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "bread",
+    "eggs",
+    "white_cheese"
+  ],
+  "recipe": {
+    "name": "ساندوتش بيض وجبنة بيضاء",
+    "description": "ساندوتش فطار بسيط.",
+    "mealType": "breakfast",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 6,
+    "totalTimeMinutes": 11,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 60,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اقلي البيض لحد ما يتماسك وتبّله بالملح.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "افتح العيش وحط الجبنة المفتتة والبيض والطماطم.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "اقفل الساندوتش وقطّعه نصين وقدّمه على طول."
+      }
+    ],
+    "tips": [
+      "اقلي البيض على نار متوسطة من غير ما يجف، وفتّت الجبنة البيضا في العيش عشان الحشو يبقى طري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-026"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

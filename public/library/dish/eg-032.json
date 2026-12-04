@@ -1,0 +1,177 @@
+{
+  "id": "eg-032",
+  "name": "كفتة رز",
+  "recipe": {
+    "name": "كفتة رز",
+    "description": "كفتة رز، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 80,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز ني يتطحن ناعم جدًا",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة بقري مفرومة قليلة الدهن",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وكزبرة وشبت",
+        "quantity": 80,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود وكمون حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "بصلة صغيرة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "مية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اطحن الأرز الني في مطحنة قهوة وغربله، وكرر 3 مرات لحد ما يبقى ناعم جدًا — ماتسلقوش الأول.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "فرم البصل والثوم والأعشاب ناعم في الخلاط.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط اللحمة والأرز المطحون وخليط الأعشاب والملح والفلفل والكمون بإيدك لحد ما يتجانسوا.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "شكل كور أو أصابع بإيد مدهونة بزيت، وغطيها وحطها في التلاجة نص ساعة على الأقل (ممكن لحد 24 ساعة لو بتحضر قبلها).",
+        "durationMinutes": 30
+      },
+      {
+        "order": 5,
+        "instruction": "اعمل الصوص: شوح البصل في السمن دقيقتين، ضيف الصلصة ومعجون الطماطم ومية، وسيبه على نار هادية 7-10 دقايق لحد ما يتقل.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 6,
+        "instruction": "سخن زيت بعمق 4-5 سم، وحمر الكفتة على نار متوسطة 3-4 دقايق مع القلب في النص.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 7,
+        "instruction": "حط الكفتة في الصوص السخن وسيبها تغلي خفيف 5 دقايق لحد ما اللحمة تستوي تمامًا من جوه، وقدمها مع أرز أو عيش.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "اطحن الأرز الني ناعم جدًا زي الدقيق، أي حبة خشنة هتحس بيها في الكفتة، وبلّل إيدك وانت بتشكّل الأصابع عشان متلزقش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-032"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.865Z",
+  "sources": [
+    "https://amiraspantry.com/rice-meatballs-a-k-a-koftet-roz/"
+  ],
+  "coreIds": [
+    "rice",
+    "minced_beef",
+    "dill"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

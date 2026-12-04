@@ -1,0 +1,91 @@
+{
+  "id": "hm-029",
+  "name": "أرز باللبن",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "rice",
+    "milk"
+  ],
+  "recipe": {
+    "name": "أرز باللبن",
+    "description": "أرز باللبن بسيط.",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الأرز واسلقه في كوباية ماية 10 دقايق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللبن وقلّب على نار هادية 20 دقيقة.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف السكر والفانيليا وسيبه 5 دقايق وقلّب.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "صبّه في أطباق وسيبه يبرد."
+      }
+    ],
+    "tips": [
+      "الأرز باللبن يتقلّب ع النار الهادية من غير سكر، والسكر ينزل في الآخر عشان اللبن مايقطّعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-029"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

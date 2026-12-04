@@ -1,0 +1,119 @@
+{
+  "id": "ar-015",
+  "name": "فول شامي",
+  "recipe": {
+    "name": "فول شامي",
+    "description": "فول شامي، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس مطبوخ",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وكمون حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن زبادي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس ونعناع وطماطم مفرومة وزيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتزيين"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفول واهرسه شوية مع الملح والكمون."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل صلصة البدوة: اخفق الزبادي مع الطحينة وعصير الليمون والثوم ورشة ملح لحد ما تبقى ناعمة."
+      },
+      {
+        "order": 3,
+        "instruction": "افرد الفول في طبق وصب الصلصة فوقه."
+      },
+      {
+        "order": 4,
+        "instruction": "زينه بالبقدونس والنعناع والطماطم المفرومة ورشة زيت زيتون."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمه دافي مع عيش سخن."
+      }
+    ],
+    "tips": [
+      "خفّف الطحينة بالليمون وشوية مية باردة قبل ما تقلبها مع الفول السخن، عشان تفضل سايلة ومتربطش وتتكتل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-015"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.912Z",
+  "sources": [
+    "https://noor-kitchen.com/ar/recipes/shami-foul"
+  ],
+  "coreIds": [
+    "fava",
+    "tahini",
+    "yogurt"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

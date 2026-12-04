@@ -1,0 +1,169 @@
+{
+  "id": "lt-002",
+  "name": "لومو سالتادو (لحمة مقلوبة بالبطاطس)",
+  "recipe": {
+    "name": "لومو سالتادو (لحمة مقلوبة بالبطاطس)",
+    "description": "لومو سالتادو (لحمة مقلوبة بالبطاطس)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة بقري شرايح سميكة",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة حمرا شرايح عريضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم شرايح عريضة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر حار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل أحمر أو خل عادي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس أصابع مقلية",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة مفرومة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز أبيض مسلوق للتقديم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "جهز كل حاجة مقطعة وجنب البوتاجاز قبل ما تشعل النار؛ الطبخ نفسه دقايق ومفيش وقت للتقطيع."
+      },
+      {
+        "order": 2,
+        "instruction": "اقلي البطاطس لحد ما تقرمش واحفظها سخنة."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن الطاسة لحد ما تدخن، وحمر اللحمة على دفعتين دقيقة ونص لكل دفعة لحد ما تاخد لون من بره، وشيلها."
+      },
+      {
+        "order": 4,
+        "instruction": "في نفس الطاسة قلب البصل والثوم والفلفل دقيقتين، وضيف الطماطم دقيقة؛ الخضار لازم يفضل فيه قرمشة."
+      },
+      {
+        "order": 5,
+        "instruction": "رجع اللحمة وصب الصويا والخل وقلب 30 ثانية بس واكشط قاع الطاسة."
+      },
+      {
+        "order": 6,
+        "instruction": "قلب البطاطس والكزبرة على نار مطفية وقدمه فورًا مع الأرز الأبيض."
+      }
+    ],
+    "tips": [
+      "شرايح اللحمة السميكة تتحمّر ع النار العالية، والبطاطس المقلية تتقلب معاها في آخر لحظة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-002"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.926Z",
+  "sources": [
+    "https://hanakoleah.com/%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D8%A7%D9%84%D8%A8%D9%8A%D8%B1%D9%88%D9%81%D9%8A/%D8%B7%D8%B1%D9%8A%D9%82%D9%87-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%84%D9%88%D9%85%D9%88-%D8%B3%D8%A7%D9%84%D8%AA%D8%A7%D8%AF%D9%88-%D8%A7%D9%84%D8%A8%D9%8A%D8%B1%D9%88%D9%81%D9%8A"
+  ],
+  "coreIds": [
+    "beef",
+    "potato",
+    "rice"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

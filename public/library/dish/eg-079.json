@@ -1,0 +1,155 @@
+{
+  "id": "eg-079",
+  "name": "كنافة بالقشطة",
+  "recipe": {
+    "name": "كنافة بالقشطة",
+    "description": "كنافة بالقشطة، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 10,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "كنافة شعر",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة بلدي أو زبدة سايحة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للقشطة"
+      },
+      {
+        "name": "نشا",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للقشطة"
+      },
+      {
+        "name": "سكر للقشطة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للقشطة"
+      },
+      {
+        "name": "قشطة وماء ورد (اختياري)",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر للقطر",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للقطر"
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للقطر"
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للقطر"
+      },
+      {
+        "name": "فستق مجروش للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "القطر: اغلي السكر مع المية 10 دقايق، ضيف الليمون وسيبه يبرد تمامًا."
+      },
+      {
+        "order": 2,
+        "instruction": "القشطة: اخلط اللبن البارد مع النشا والسكر، وقلب على النار لحد ما يتقل جدًا."
+      },
+      {
+        "order": 3,
+        "instruction": "شيل القشطة من النار وضيف علبة القشطة وماء الورد وسيبها تبرد."
+      },
+      {
+        "order": 4,
+        "instruction": "فك الكنافة بإيدك وقطعها قطع صغيرة واخلطها بالسمنة لحد ما كل شعرة تتدهن."
+      },
+      {
+        "order": 5,
+        "instruction": "افرد نص الكنافة في صينية واضغطها كويس، وافرد القشطة فوقها، وغطيها بباقي الكنافة واضغط."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخلها فرن 180 درجة من تحت 30 دقيقة لحد ما القاع يبقى دهبي، وبعدين من فوق دقايق للوش."
+      },
+      {
+        "order": 7,
+        "instruction": "اصب القطر البارد على الكنافة السخنة وزين بالفستق."
+      }
+    ],
+    "tips": [
+      "دوّب النشا في اللبن البارد كويس الأول، وبعدين ارفعه على النار مع تقليب مستمر، لو نزل النشا على اللبن السخن هيتكتل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-079"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.877Z",
+  "sources": [
+    "https://eltaybat.com/kunafa-cream/"
+  ],
+  "coreIds": [
+    "kunafa",
+    "cream",
+    "milk"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

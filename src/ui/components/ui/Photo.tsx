@@ -4,7 +4,7 @@ import { ImageOff } from 'lucide-react';
 
 interface Props { src: string; alt?: string; className?: string; imgClassName?: string; layoutId?: string; eager?: boolean; tint?: string; style?: React.CSSProperties; blend?: boolean }
 /** Lazy image with a blurred tinted placeholder and a graceful fallback if the file fails. */
-export function Photo({ src, alt = '', className = '', imgClassName = '', layoutId, eager, tint = '#EAE4D2', style, blend }: Props) {
+export function Photo({ src, alt = '', className = '', imgClassName = '', layoutId, eager, tint = 'rgb(var(--cream-300))', style, blend }: Props) {
   const [state, setState] = useState<'loading' | 'ok' | 'err'>('loading');
   const Wrap = layoutId ? motion.div : 'div';
   const wrapProps = layoutId ? { layoutId, transition: { type: 'spring', stiffness: 260, damping: 30 } } : {};

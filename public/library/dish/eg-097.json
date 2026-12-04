@@ -1,0 +1,130 @@
+{
+  "id": "eg-097",
+  "name": "سمبوسة بالجبنة",
+  "recipe": {
+    "name": "سمبوسة بالجبنة",
+    "description": "سمبوسة بالجبنة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عبوة عجينة سمبوسة جاهزة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة فيتا مهروسة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موزاريلا مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم ناعم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نعناع ناشف",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي للقلي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الموزاريلا والفيتا المهروسة والبقدونس والنعناع كويس وتبل بالفلفل الأسود."
+      },
+      {
+        "order": 2,
+        "instruction": "مد رقاق السمبوسة وحط معلقة كبيرة من الحشوة على طرف العجينة واقفلها مثلث."
+      },
+      {
+        "order": 3,
+        "instruction": "ادهن طرف السمبوسة بمية عشان تتلزق كويس ومتفتحش في القلي."
+      },
+      {
+        "order": 4,
+        "instruction": "كرر لحد ما تخلص الكمية."
+      },
+      {
+        "order": 5,
+        "instruction": "سخن الزيت في طاسة على نار متوسطة واقليها لحد ما تاخد لون دهبي مقرمش (حوالي 2-3 دقايق للدفعة)."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفعها على مناديل مطبخ وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "افرم الجبنة الفيتا مع الموزاريلا ونعناع، واقفل أطراف السمبوسة بمية ودقيق كويس، الجبنة السايحة بتفجر أي فتحة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-097"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.880Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/28387/%D8%A7%D9%84%D8%B3%D9%85%D8%A8%D9%88%D8%B3%D8%A9-%D8%A8%D8%A7%D9%84%D8%AC%D8%A8%D9%86/%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84%D8%A7%D8%AA/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "samosa_dough",
+    "white_cheese",
+    "mozzarella"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

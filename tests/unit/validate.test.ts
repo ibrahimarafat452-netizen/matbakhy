@@ -17,6 +17,7 @@ const ing = (name: string, type: 'selected' | 'pantry' | 'optional', extra = {})
   quantity: 1,
   unit: 'piece' as const,
   ingredientType: type,
+  core: type === 'selected',
   optional: type === 'optional',
   ...extra,
 });
@@ -68,11 +69,18 @@ describe('validator rules', () => {
       }),
       'FORBIDDEN_MAIN',
     );
+    // v4: tomato paste is assumed-present pantry - the AI types it pantry; typing it optional is FORBIDDEN_MAIN
     const ok = recipe({
-      ingredients: [...recipe().ingredients, { ...ing('صلصة طماطم', 'optional'), quantity: 1, unit: 'tbsp' }],
-      optionalAdditions: ['صلصة طماطم'],
+      ingredients: [...recipe().ingredients, { ...ing('صلصة طماطم', 'pantry'), quantity: 1, unit: 'tbsp' }],
     });
     expect(codes(ok)).toEqual([]);
+    has(
+      recipe({
+        ingredients: [...recipe().ingredients, { ...ing('صلصة طماطم', 'optional'), quantity: 1, unit: 'tbsp' }],
+        optionalAdditions: ['صلصة طماطم'],
+      }),
+      'FORBIDDEN_MAIN',
+    );
   });
   it('3d garlic: the AI may use a clove only if garlic was selected', () => {
     const withGarlic = recipe({
@@ -102,38 +110,42 @@ describe('validator rules', () => {
     expect(codes(r)).toEqual([]);
   });
   it('4 secondary additions must be flagged optional and listed in optionalAdditions', () => {
-    const lemon = { ...ing('ليمون', 'optional'), quantity: 1 };
+    // no catalog secondary entries; the path is exercised by a synthetic custom ingredient (no catalog match) the user selected as secondary
+    const ctx = { ingredients: [{ name: 'فراخ' }, { name: 'رز' }, { name: 'بصل' }, { name: 'مكون اختباري', role: 'secondary' }] };
+    const herb = { ...ing('مكون اختباري', 'optional'), quantity: 1 };
     expect(
-      codes(recipe({ ingredients: [...recipe().ingredients, lemon], optionalAdditions: ['ليمون'] })),
+      codes(recipe({ ingredients: [...recipe().ingredients, herb], optionalAdditions: ['مكون اختباري'] }), ctx),
     ).toEqual([]);
     has(
-      recipe({ ingredients: [...recipe().ingredients, lemon], optionalAdditions: [] }),
+      recipe({ ingredients: [...recipe().ingredients, herb], optionalAdditions: [] }),
       'OPTIONAL_NOT_FLAGGED',
+      ctx,
     );
     has(
       recipe({
-        ingredients: [...recipe().ingredients, { ...lemon, optional: false }],
-        optionalAdditions: ['ليمون'],
+        ingredients: [...recipe().ingredients, { ...herb, optional: false }],
+        optionalAdditions: ['مكون اختباري'],
       }),
       'OPTIONAL_NOT_FLAGGED',
+      ctx,
     );
     has(
       recipe({
-        ingredients: [...recipe().ingredients, { ...lemon, ingredientType: 'pantry' as const }],
+        ingredients: [...recipe().ingredients, { ...ing('ليمون', 'pantry'), core: false as const }],
         optionalAdditions: ['ليمون'],
       }),
       'OPTIONAL_NOT_FLAGGED',
-    );
+    ); // v4: lemon is pantry - fine as an ingredient, but listing it as an addition still needs the optional flag
     has(recipe({ optionalAdditions: ['بقدونس'] }), 'OPTIONAL_NOT_FLAGGED'); // listed but missing from ingredients
   });
-  it('4b a secondary item the user selected is a normal selected ingredient, not an addition', () => {
+  it('4b a pantry item the user explicitly selected is a normal selected ingredient, not an addition', () => {
     const r = recipe({ ingredients: [...recipe().ingredients, { ...ing('ليمون', 'selected') }] });
     expect(
       codes(r, { ingredients: [{ name: 'فراخ' }, { name: 'رز' }, { name: 'بصل' }, { name: 'ليمون' }] }),
     ).toEqual([]);
   });
   it('5 at least one selected MAIN ingredient must be used', () => {
-    has(recipe({ ingredients: [ing('ملح', 'pantry'), ing('زيت', 'pantry')] }), 'NO_SELECTED_USED');
+    has(recipe({ ingredients: [ing('ملح', 'pantry', { core: true }), ing('زيت', 'pantry')] }), 'NO_SELECTED_USED');
     has(recipe({ ingredients: [ing('ليمون', 'selected')] }), 'NO_SELECTED_USED', {
       ingredients: [{ name: 'ليمون' }],
     });
@@ -209,11 +221,12 @@ describe('batch rules: duplicates, match status, ids', () => {
     expect(r.valid[0]!.matchedIngredients).toEqual(['chicken', 'rice', 'onion']); // contract v1.1: taxonomy ids
   });
   it('10 needs_small_addition when optional additions exist (the AI does not decide)', () => {
-    const lemon = recipe({
-      ingredients: [...recipe().ingredients, { ...ing('ليمون', 'optional') }],
-      optionalAdditions: ['ليمون'],
+    const herb = recipe({
+      ingredients: [...recipe().ingredients, { ...ing('مكون اختباري', 'optional') }],
+      optionalAdditions: ['مكون اختباري'],
     });
-    expect(validateRecipes([lemon], c).valid[0]!.matchStatus).toBe('needs_small_addition');
+    const withSecondary = ctx({ ingredients: [{ name: 'فراخ' }, { name: 'رز' }, { name: 'بصل' }, { name: 'مكون اختباري', role: 'secondary' }] });
+    expect(validateRecipes([herb], withSecondary).valid[0]!.matchStatus).toBe('needs_small_addition');
   });
   it('8 same normalized name in one result is a duplicate (tashkeel and hamza ignored)', () => {
     const r = validateRecipes([recipe(), recipe({ name: 'رُز بالفراخ', dishType: 'soup' })], c);
@@ -262,19 +275,33 @@ describe('request schema', () => {
     ])
       expect(generateRequestSchema.safeParse({ ...req(), ...bad }).success, JSON.stringify(bad)).toBe(false);
   });
-  it('caps ingredient and exclusion list sizes', () => {
+  it('accepts any useful pick size and only guards the body against a hostile one', () => {
+    // 1 pick or 40 both work (main 2026-12-03): no product cap, only a body-size guard
+    for (const n of [1, 15, 40]) {
+      expect(
+        generateRequestSchema.safeParse({ ...req(), ingredients: Array.from({ length: n }, (_, i) => ({ name: `مكون${i}` })) }).success,
+      ).toBe(true);
+    }
     expect(
       generateRequestSchema.safeParse({
         ...req(),
-        ingredients: Array.from({ length: 31 }, (_, i) => ({ name: `مكون${i}` })),
+        ingredients: Array.from({ length: 201 }, (_, i) => ({ name: `مكون${i}` })),
       }).success,
     ).toBe(false);
+    expect(
+      generateRequestSchema.safeParse({
+        ...req(),
+        excludedRecipeNames: Array.from({ length: 201 }, (_, i) => `وصفة${i}`),
+      }).success,
+    ).toBe(false);
+    // the whole chicken library (21 dishes) can be excluded without a 400 (QA round 9): «غيرهم» exhaustion is a
+    // 422 NO_VALID_RECIPES from the chain, never a schema rejection
     expect(
       generateRequestSchema.safeParse({
         ...req(),
         excludedRecipeNames: Array.from({ length: 21 }, (_, i) => `وصفة${i}`),
       }).success,
-    ).toBe(false);
+    ).toBe(true);
   });
   it('JSON schema for providers is derived from the same Zod schema', () => {
     const s = JSON.stringify(aiJsonSchema());

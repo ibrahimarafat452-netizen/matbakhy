@@ -1,0 +1,156 @@
+{
+  "id": "eg-545",
+  "name": "فول أخضر بالصلصة",
+  "recipe": {
+    "name": "فول أخضر بالصلصة",
+    "description": "فول أخضر مطبوخ بالثوم وعصير الطماطم والخل والكزبرة والكمون.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 5,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول أخضر",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير طماطم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "طماطم مبشورة"
+      },
+      {
+        "name": "صلصة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت"
+      },
+      {
+        "name": "خل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل حار صحيح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية سخنة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مرق"
+      },
+      {
+        "name": "كزبرة جافة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كمون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن السمنة في حلة أو ووك."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والصلصة والخل والفول الأخضر وعصير الطماطم والفلفل الحار وكل التوابل وقلّب."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المية السخنة وقلّب كويس وسيبه على نار هادية."
+      },
+      {
+        "order": 4,
+        "instruction": "سيبه لحد ما الفول يستوي تمامًا، وقدّمه سخن."
+      }
+    ],
+    "tips": [
+      "المقادير مقسومة على النص من الوصفة الأصلية (2 كيلو فول)، والكمية الصغيرة بتخلّص أسرع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-545"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.elbalad.news/5223781"
+  ],
+  "coreIds": [
+    "green_fava",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
+import { TAXONOMY } from '../../src/contract/taxonomy';
+import { INGREDIENT_PHOTOS } from '../../src/ui/mock/images';
 import {
   CATALOG,
   CATEGORIES,
@@ -48,7 +51,18 @@ describe('catalog integrity', () => {
     expect(CATALOG.filter((i) => i.id === 'potato')).toHaveLength(1);
     expect(getById('potato')?.category).toBe('vegetables');
   });
-  it('covers the product brief catalog', () => {
+  it('okra, shrimp and white beans are selectable main tiles with drawn art; garlic stays pantry', () => {
+    for (const id of ['okra', 'shrimp', 'white_beans']) {
+      expect(roleOf(id), id).toBe('main');
+      expect(CATALOG.some((i) => i.id === id), id).toBe(true);
+      expect(INGREDIENT_PHOTOS[id], id).toBe(`/art/ing/ing-${id}.webp`);
+      expect(existsSync(`public/art/ing/ing-${id}.webp`), id).toBe(true);
+    }
+    expect(roleOf('garlic')).toBe('pantry');
+    expect(TAXONOMY.filter((t) => t.role === 'main').length).toBe(37);
+  });
+  it('covers the owner-approved v6.3 catalog (2026-12-02)', () => {
+    // 155 entries: 37 main + 37 pantry (garlic is pantry) + 81 typing. Every name resolves through matchCatalog.
     for (const n of [
       'بطاطس',
       'طماطم',
@@ -63,8 +77,7 @@ describe('catalog integrity', () => {
       'فاصوليا',
       'سبانخ',
       'ملوخية',
-      'قرنبيط',
-      'بروكلي',
+      'كرنب',
       'فراخ',
       'لحمة',
       'لحمة مفرومة',
@@ -73,25 +86,55 @@ describe('catalog integrity', () => {
       'بيض',
       'فول',
       'عدس',
-      'حمص',
       'رز',
       'مكرونة',
       'عيش',
-      'شوفان',
       'دقيق',
       'لبن',
       'جبنة بيضاء',
       'جبنة رومي',
       'جبنة موتزاريلا',
       'زبادي',
-      'قشطة',
       'ليمون',
-      'مشروم',
-      'زيتون',
-      'ذرة',
       'طحينة',
+      'بقدونس',
+      'صلصة طماطم',
+      'سمنة',
+      'مية',
+      'ملح',
+      'زيت',
+      'فلفل أسود',
+      'كمون',
+      'كزبرة ناشفة',
+      'شطة',
+      'سكر',
+      'خل',
+      'بهارات',
+      'جبنة قريش',
+      'كبدة',
+      'سجق',
+      'بسطرمة',
+      'قشطة',
+      'زيت زيتون',
+      'قرفة',
+      'حبهان',
+      'مرقة',
+      'زبدة',
+      'خميرة',
+      // v6.3 additions (owner decisions 2/3/4, 2026-12-02): حمص/زيتون/ماء زهر/بروكلي back as typing; زعتر typing
+      'نعناع',
+      'حمص',
+      'زيتون',
+      'ماء زهر',
+      'بروكلي',
+      'زعتر',
+      'كنافة',
+      'بلطي',
     ])
       expect(matchCatalog(n), n).toBeDefined();
+    // still out of the catalog entirely
+    // مشروم/فطر back as typing 'mushroom' in v6
+    for (const gone of ['ذرة']) expect(matchCatalog(gone), gone).toBeUndefined();
   });
 });
 
@@ -115,23 +158,29 @@ describe('aliases and roles', () => {
     expect(matchCatalog('كشري')).toBeUndefined();
     expect(matchCatalog('')).toBeUndefined();
   });
-  it('proteins, carbs, dairy and main vegetables are main', () => {
-    for (const i of CATALOG.filter((x) => ['protein', 'carbs', 'dairy'].includes(x.category)))
+  it('proteins, carbs, dairy and vegetables are main (typing entries excepted, v4)', () => {
+    for (const i of CATALOG.filter((x) => ['protein', 'carbs', 'dairy', 'vegetables'].includes(x.category) && x.role !== 'typing' && x.role !== 'secondary' && x.id !== 'garlic'))
       expect(i.role, i.id).toBe('main');
-    for (const i of CATALOG.filter((x) => x.category === 'vegetables')) expect(i.role, i.id).toBe('main');
+    expect(roleOf('garlic')).toBe('pantry'); // owner 2026-12-02: garlic is taken for granted, not a fridge chip
     expect(roleOf('rice')).toBe('main');
     expect(roleOf('pasta')).toBe('main');
     expect(roleOf('flour')).toBe('main');
-    expect(roleOf('oats')).toBe('main');
+    expect(roleOf('cream')).toBe('typing'); // قشطة: typed only since owner 2026-12-04 (no tile)
   });
-  it('fresh tomato is main, tomato paste is a separate secondary entry', () => {
+  it('fresh tomato is main; tomato paste is assumed-present pantry (v4)', () => {
     expect(roleOf('tomato')).toBe('main');
-    expect(roleOf('tomato_paste')).toBe('secondary');
+    expect(roleOf('tomato_paste')).toBe('pantry');
     expect(matchCatalog('معجون طماطم')?.id).toBe('tomato_paste');
   });
-  it('secondary list matches the spec', () => {
-    for (const id of ['lemon', 'parsley', 'tomato_paste', 'fresh_herbs', 'olives', 'corn', 'tahini'])
-      expect(roleOf(id), id).toBe('secondary');
+  it('typing entries match text only and never display (v4)', () => {
+    for (const id of ['tahini', 'fresh_herbs', 'olive_oil']) {
+      expect(roleOf(id), id).toBe('typing');
+      expect(selectable().some((i) => i.id === id), id).toBe(false);
+    }
+    expect(matchCatalog('قشطة')?.id).toBe('cream');
+    expect(matchCatalog('طحينة')?.id).toBe('tahini');
+    // lemon/parsley/tomato paste moved to pantry in v4
+    for (const id of ['lemon', 'parsley', 'tomato_paste']) expect(roleOf(id), id).toBe('pantry');
   });
   it('pantry defaults exist and are not selectable chips', () => {
     for (const id of [

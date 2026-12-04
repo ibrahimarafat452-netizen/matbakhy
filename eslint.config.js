@@ -14,4 +14,7 @@ export default tseslint.config(
     rules: { ...reactHooks.configs.recommended.rules },
   },
   { files: ['**/*.mjs', '**/*.js'], languageOptions: { globals: globals.node } },
+  // Audit harnesses (tests/audit) stub providers, KV and requests with deliberate `any` casts; the production code
+  // they exercise is still linted strictly.
+  { files: ['tests/audit/**/*.ts'], rules: { '@typescript-eslint/no-explicit-any': 'off', 'no-unexpected-multiline': 'off' } },
 );

@@ -1,0 +1,107 @@
+{
+  "id": "tb-024",
+  "name": "سجق بالفلفل والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+    "sujuk",
+    "pepper",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-024",
+    "name": "سجق بالفلفل والطماطم",
+    "description": "سجق بقري مع فلفل رومي وطماطم بالطاسة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 14,
+    "totalTimeMinutes": 24,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سجق بقري",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع السجق والفلفل والبصل والطماطم.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت وحمّر السجق والبصل 6 دقايق.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفلفل وقلّب 4 دقايق.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والملح وسيبهم 8 دقايق لحد ما يتسبكوا — السجق لازم يستوي تمامًا من جوه.",
+        "durationMinutes": 8
+      }
+    ],
+    "tips": [
+      "قطّع السجق بالعرض ونقّره بالسكينة قبل التحمير، وحط الفلفل بعدها لحد ما يطري من غير ما يدبل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

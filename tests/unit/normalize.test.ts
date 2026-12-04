@@ -49,7 +49,7 @@ describe('strict-key stripping', () => {
   });
 
   it('drops empty-string optional text fields (gpt-oss emits "" instead of omitting)', () => {
-    const withEmpties = { recipes: [{ ...recipe, id: '', ingredients: [{ name: 'فراخ', quantity: 1, unit: 'kg', ingredientType: 'selected', optional: false, note: '' }] }] };
+    const withEmpties = { recipes: [{ ...recipe, id: '', ingredients: [{ name: 'فراخ', quantity: 1, unit: 'kg', ingredientType: 'selected', core: true, optional: false, note: '' }] }] };
     const out = normalizeAiOutput(withEmpties) as { recipes: Record<string, unknown>[] };
     expect(out.recipes[0]).not.toHaveProperty('id');
     expect((out.recipes[0]!.ingredients as Record<string, unknown>[])[0]).not.toHaveProperty('note');
@@ -65,7 +65,7 @@ describe('strict-key stripping', () => {
   });
 
   it('keeps non-empty optional text fields', () => {
-    const withNote = { recipes: [{ ...recipe, id: 'r1', ingredients: [{ name: 'فراخ', quantity: 1, unit: 'kg', ingredientType: 'selected', optional: false, note: 'منقوعة' }] }] };
+    const withNote = { recipes: [{ ...recipe, id: 'r1', ingredients: [{ name: 'فراخ', quantity: 1, unit: 'kg', ingredientType: 'selected', core: true, optional: false, note: 'منقوعة' }] }] };
     const out = normalizeAiOutput(withNote) as { recipes: { id?: string; ingredients: { note?: string }[] }[] };
     expect(out.recipes[0]!.id).toBe('r1');
     expect(out.recipes[0]!.ingredients[0]!.note).toBe('منقوعة');
@@ -91,7 +91,7 @@ describe('enum label repair (real Workers AI failure: Arabic dishType, missing m
 });
 
 describe('difficulty, unit and ingredientType label repair', () => {
-  const ing = (o: Record<string, unknown>) => ({ name: 'a', quantity: 1, unit: 'g', ingredientType: 'selected', optional: false, ...o });
+  const ing = (o: Record<string, unknown>) => ({ name: 'a', quantity: 1, unit: 'g', ingredientType: 'selected', core: true, optional: false, ...o });
   const out = (r: Record<string, unknown>) => (normalizeAiOutput({ recipes: [{ name: 'x', steps: [], ingredients: [ing({})], ...r }] }) as { recipes: Record<string, unknown>[] }).recipes[0]!;
   it('difficulty', () => { expect(out({ difficulty: 'سهل' }).difficulty).toBe('easy'); expect(out({ difficulty: 'Medium' }).difficulty).toBe('medium'); expect(out({ difficulty: 'zzz' }).difficulty).toBe('zzz'); });
   it('unit and type labels', () => {
@@ -107,4 +107,35 @@ it('a string where a list is expected becomes a list of the same words', () => {
   const r = (normalizeAiOutput({ recipes: [{ name: 'x', steps: [], tips: 'نصيحة واحدة', optionalAdditions: 'خل،ليمون' }] }) as { recipes: Record<string, unknown>[] }).recipes[0]!;
   expect(r.tips).toEqual(['نصيحة واحدة']);
   expect(r.optionalAdditions).toEqual(['خل', 'ليمون']);
+});
+
+describe('auto-flag of a recognised optional addition', () => {
+  const ing = (name: string, o: Record<string, unknown> = {}) => ({ name, quantity: 1, unit: 'piece', ingredientType: 'selected', core: true, optional: false, ...o });
+  const run = (ingredients: unknown[], hints: Record<string, unknown>) => (normalizeAiOutput({ recipes: [{ name: 'x', steps: [], ingredients, optionalAdditions: [] }] }, hints) as { recipes: { ingredients: Record<string, unknown>[]; optionalAdditions: string[] }[] }).recipes[0]!;
+  it('lemon is pantry in catalog v4: left as pantry, never optional-listed', () => {
+    const r = run([ing('فراخ'), ing('ليمون', { ingredientType: 'pantry', core: false })], { selectedNames: ['فراخ'], pantryNames: [] });
+    expect(r.ingredients[1]).toMatchObject({ ingredientType: 'pantry', core: false });
+    expect(r.optionalAdditions).toEqual([]);
+  });
+  it('never touches a selected ingredient or a non-secondary extra', () => {
+    const r = run([ing('فراخ'), ing('ليمون')], { selectedNames: ['فراخ', 'ليمون'], pantryNames: [] });
+    expect(r.ingredients[1]).toMatchObject({ ingredientType: 'selected', core: true, optional: false });
+    expect(r.optionalAdditions).toEqual([]);
+    const r2 = run([ing('فراخ'), ing('لحمة مفرومة')], { selectedNames: ['فراخ'], pantryNames: [] });
+    expect(r2.ingredients[1]).toMatchObject({ ingredientType: 'selected', core: true }); // validator will reject it as before
+  });
+});
+
+describe('derived form of a selected ingredient', () => {
+  const rec = (name: string, type = 'selected') => ({ recipes: [{ ingredients: [{ name, quantity: 1, unit: 'piece', ingredientType: type, optional: false }], steps: [], optionalAdditions: [] }] });
+  it('renames "جبنة مبشورة" to the selected "جبنة" and keeps the wording in the note', () => {
+    const out = normalizeAiOutput(rec('جبنة مبشورة'), { selectedNames: ['مكرونة', 'جبنة'] }) as { recipes: { ingredients: { name: string; note?: string }[] }[] };
+    expect(out.recipes[0]!.ingredients[0]).toMatchObject({ name: 'جبنة', note: 'جبنة مبشورة' });
+  });
+  it('does not touch an unrelated selected name or a non-selected type', () => {
+    const a = normalizeAiOutput(rec('كمون'), { selectedNames: ['جبنة'] }) as { recipes: { ingredients: { name: string }[] }[] };
+    expect(a.recipes[0]!.ingredients[0]!.name).toBe('كمون');
+    const b = normalizeAiOutput(rec('جبنة مبشورة', 'pantry'), { selectedNames: ['جبنة'] }) as { recipes: { ingredients: { name: string }[] }[] };
+    expect(b.recipes[0]!.ingredients[0]!.name).toBe('جبنة مبشورة');
+  });
 });

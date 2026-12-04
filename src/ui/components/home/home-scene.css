@@ -1,0 +1,5 @@
+/* Fridge hotspot on the kitchen art (measured on the 804x1429 art: the white fridge with wooden handles). */
+.hs-fridge{position:absolute;left:8%;top:27%;width:24%;height:40%;border:0;background:transparent;cursor:pointer;padding:0;overflow:hidden;border-radius:18px}
+.hs-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);background-size:250% 100%;animation:hs-shine 4s ease-in-out infinite}
+@keyframes hs-shine{0%,55%{background-position:120% 0}85%,100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.hs-shine{animation:none}}

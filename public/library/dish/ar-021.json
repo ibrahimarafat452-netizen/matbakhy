@@ -1,0 +1,162 @@
+{
+  "id": "ar-021",
+  "name": "مندي دجاج",
+  "recipe": {
+    "name": "مندي دجاج",
+    "description": "مندي دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة نصين",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز بسمتي منقوع ومصفى",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بهارات مندي",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر مبشور",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر مبشور",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لمون مجفف (لومي)",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لوز محمر للتزيين",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 165 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "ادعك الفرخة بمعلقة ونص من بهارات المندي مع الملح ومعلقة زيت زيتون ولمونة مجففة."
+      },
+      {
+        "order": 3,
+        "instruction": "غطي الحلة بورق قصدير وادخلها الفرن على 200 درجة لمدة 45 دقيقة لحد ما الفرخة تستوي وعصارتها تنزل صافية."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن المرقة في حلة تانية مع الزبدة والجزر والفلفل الأخضر واللمونة التانية لحد ما تغلي."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الأرز اللي اتنقع 20 دقيقة وتصفى وباقي البهارات وقلب كويس وسيبه 10 دقايق لحد ما يتشرب المرقة."
+      },
+      {
+        "order": 6,
+        "instruction": "اعمل حفرة في نص الأرز وحط فيها الفرخة."
+      },
+      {
+        "order": 7,
+        "instruction": "شعل قطعة فحم وحطها في طبق صغير في الحفرة وصب عليها نقطة سمنة وغطي الحلة بسرعة 10 دقايق ياخد الأكل ريحة الفحم."
+      },
+      {
+        "order": 8,
+        "instruction": "طلع الطبق، اسكب الأرز في طبق التقديم وحط الفرخة فوقه وزين باللوز المحمر."
+      }
+    ],
+    "tips": [
+      "اثقب اللومي بعود أسنان قبل ما ترميه في الحلة، عشان مرارة قشرته متطغيش على الأرز ويطلع بس طعمه المدخن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-021"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.915Z",
+  "sources": [
+    "https://www.justfood.tv/وصفات/3487/طريقة-عمل-مندي-بالدجاج"
+  ],
+  "coreIds": [
+    "chicken",
+    "rice",
+    "spices",
+    "custom:dried_lime"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

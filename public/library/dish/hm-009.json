@@ -1,0 +1,102 @@
+{
+  "id": "hm-009",
+  "name": "عيش مقلي بالبيض والجبنة",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "bread",
+    "eggs",
+    "white_cheese"
+  ],
+  "recipe": {
+    "name": "عيش مقلي بالبيض والجبنة",
+    "description": "توست مقلي بالبيض والجبنة البيضاء.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "فتّت الجبنة بالشوكة.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 2,
+        "instruction": "اضرب البيض مع الجبنة والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "غمّس شرايح العيش في الخليط.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 4,
+        "instruction": "سخّن الزبدة وحمّر كل وش دقيقتين ونص لحد ما يستوي البيض.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "فتّت الجبنة البيضا واخلطها مع البيض قبل التغميس، وخلّي النار متوسطة عشان العيش مايتحرقش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-009"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

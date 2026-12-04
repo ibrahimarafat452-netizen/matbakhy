@@ -1,0 +1,104 @@
+{
+  "id": "gl-018",
+  "name": "شكشوكة الفاصوليا البيضا",
+  "cuisine": "indian",
+  "coreIds": [
+    "white_beans",
+    "eggs"
+  ],
+  "recipe": {
+    "name": "شكشوكة الفاصوليا البيضا",
+    "description": "فاصوليا بيضا بالبيض.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فاصوليا بيضاء مسلوقة",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل 3 دقايق وضيف الطماطم 6 دقايق.",
+        "durationMinutes": 9
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفاصوليا والملح 4 دقايق.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "اكسر البيض فوقها وغطّي 5 دقايق.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "اقلّب الفاصوليا البيضا مع الطماطم المتسبكة قبل البيض، وسيب الصفار شبه سايح لو بتحب شكشوكة طرية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-018"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

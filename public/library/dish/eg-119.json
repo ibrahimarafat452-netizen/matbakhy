@@ -1,0 +1,154 @@
+{
+  "id": "eg-119",
+  "name": "كعك العيد",
+  "recipe": {
+    "name": "كعك العيد",
+    "description": "كعك العيد، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 8,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 105,
+    "totalTimeMinutes": 120,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "دقيق متعدد الاستخدامات",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن دافي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمسم محمص",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ريحة كعك (من العطار)",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خميرة فورية",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر بودرة للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الدقيق في بولة العجان وضيف السمسم وريحة الكعك والملح وقلب المكونات الناشفة."
+      },
+      {
+        "order": 2,
+        "instruction": "دوب الخميرة والسكر في اللبن الدافي وسيبه متغطي 5-10 دقايق لحد ما يعمل رغاوي."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن السمنة على نار متوسطة لحد ما تسيح وتتقدح، من غير ما لونها يتغير."
+      },
+      {
+        "order": 4,
+        "instruction": "صب السمنة السخنة على خليط الدقيق — الفوران طبيعي وده اللي بيحمص الدقيق ويدي النكهة."
+      },
+      {
+        "order": 5,
+        "instruction": "اعجن على سرعة بطيئة لحد ما الدقيق يتشرب السمن كله والعجينة تنعم وتفقد حرارتها."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف خليط الخميرة واعجن لحد ما العجينة تتماسك وتنفصل عن سكينة العجان، وجرب تكور قطعة — لو مفتتحتش يبقى العجين ناجح."
+      },
+      {
+        "order": 7,
+        "instruction": "غلف العجينة وسيبها تبرد تمامًا (حوالي ساعة) عشان تتشكل بسهولة."
+      },
+      {
+        "order": 8,
+        "instruction": "شكلها كرات متساوية وانقشها بالمنقاش أو بطباعة كعك."
+      },
+      {
+        "order": 9,
+        "instruction": "ارص الكعك في صاج وادخله فرن 180 درجة لحد ما ياخد لون أشقر فاتح (10-15 دقيقة)."
+      },
+      {
+        "order": 10,
+        "instruction": "سيبه يبرد تمامًا قبل ما تتحرك من الصاج، وبعدين زينه بالسكر البودرة."
+      }
+    ],
+    "tips": [
+      "سيب العجينة ترتاح ساعة بعد ما تتعجن وتبرد قبل التشكيل، والسمسم بيتخلط مع الدقيق من الأول."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-119"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.885Z",
+  "sources": [
+    "https://www.cairo24.com/1775719"
+  ],
+  "coreIds": [
+    "flour",
+    "ghee",
+    "yeast",
+    "sesame"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "id": "wd-071",
+  "name": "اسكالوب فراخ",
+  "recipe": {
+    "name": "اسكالوب فراخ",
+    "description": "شرايح صدور فراخ مبانية ومقلية لحد ما تبقى دهبي ومقرمشة.",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 35,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقسماط",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "كورن فليكس مجروش"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "نشا"
+      },
+      {
+        "name": "بيض",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "مية"
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "بودرة ثوم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.5,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أحمر",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط البقسماط مع بودرة الثوم والبقدونس والفلفل الأحمر والفلفل الأسود والملح."
+      },
+      {
+        "order": 2,
+        "instruction": "اخفق البيض مع اللبن في طبق تاني، وحط الدقيق في طبق مسطّح."
+      },
+      {
+        "order": 3,
+        "instruction": "قسّم كل صدر شريحتين رفيعتين بسكينة حادة بشكل أفقي."
+      },
+      {
+        "order": 4,
+        "instruction": "رش الملح والفلفل على الشرايح."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي الشريحة بالدقيق، وبعدين بخليط البيض، وبعدين بالبقسماط."
+      },
+      {
+        "order": 6,
+        "instruction": "سخّن الزيت في طاسة واسعة وحمّر الشرايح من كل الجهات حوالي 5 دقايق لحد ما تستوي."
+      },
+      {
+        "order": 7,
+        "instruction": "قدّمها مع بطاطس مقلية أو مهروسة أو خضار."
+      }
+    ],
+    "tips": [
+      "اضغط البقسماط على الشريحة بإيدك بعد البيض، عشان يلزق ومايقعش وقت القلي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-071"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.mammeto.me/chicken-scallop-sauce/"
+  ],
+  "coreIds": [
+    "chicken",
+    "breadcrumbs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,6 @@
+eg-031|كفتة بالطاسة|spices
+eg-037|فراخ مشوية|spices
+eg-053|صيادية|spices
+eg-076|أم علي|mixed_nuts
+wd-048|شوربة فو بالدجاج|spices
+ar-039|كعك تمر|spices

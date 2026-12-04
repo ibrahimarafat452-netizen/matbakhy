@@ -1,0 +1,46 @@
+/* cook-fx.css v1 — مطبخي cooking-screen ambience (steam + flame)
+   Pure CSS, no images. Token colors only (#FFF4E0 cream, #FFB627 saffron).
+   Mount inside the pot/step-illustration container (position:relative on parent):
+
+   <div class="cookFX" id="cookFX">
+     <span class="steamFX"><i></i><i></i><i></i></span>
+     <span class="flameFX"></span>
+   </div>
+
+   Flame runs ONLY while a step timer is active: toggle .is-on on .cookFX.
+   Steam is ambient while the cooking screen is open.
+   Everything goes fully static under prefers-reduced-motion. */
+
+.cookFX{position:absolute;inset-inline:0;bottom:0;pointer-events:none;z-index:2}
+
+/* steam: three cream wisps rising from the pot top */
+.steamFX{position:absolute;bottom:100%;inset-inline:0;height:56px;overflow:visible}
+.steamFX i{position:absolute;bottom:-6px;width:8px;height:26px;border-radius:8px;
+  background:#FFF4E0;opacity:0;filter:blur(3px);
+  animation:steamUp 3s ease-in-out infinite}
+.steamFX i:nth-child(1){left:32%;animation-delay:0s}
+.steamFX i:nth-child(2){left:49%;animation-delay:1s;height:30px}
+.steamFX i:nth-child(3){left:65%;animation-delay:2s}
+@keyframes steamUp{
+  0%{transform:translateY(6px) scaleY(.6);opacity:0}
+  35%{opacity:.55}
+  100%{transform:translateY(-30px) scaleY(1.15);opacity:0}
+}
+
+/* flame: soft saffron glow under the pot; visible only with .is-on */
+.flameFX{position:absolute;top:100%;left:50%;width:76px;height:18px;transform:translateX(-50%);
+  opacity:0;transition:opacity .4s ease}
+.cookFX.is-on .flameFX{opacity:1}
+.flameFX::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(50% 60% at 50% 60%,#FFB627 0%,rgba(255,182,39,.45) 45%,transparent 75%);
+  filter:blur(2px);animation:flamePulse 2s ease-in-out infinite}
+@keyframes flamePulse{
+  0%,100%{transform:scaleX(.92);opacity:.75}
+  50%{transform:scaleX(1.06);opacity:1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .steamFX i,.flameFX::before{animation:none}
+  .steamFX{display:none}
+  .flameFX{display:none}
+}

@@ -1,0 +1,101 @@
+{
+  "id": "hm-008",
+  "name": "عيش بالبيض",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "bread",
+    "eggs"
+  ],
+  "recipe": {
+    "name": "عيش بالبيض",
+    "description": "فطار بيتي من عيش قديم وبيض.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 8,
+    "totalTimeMinutes": 13,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش بلدي",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع العيش مكعبات صغيرة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "اضرب البيض مع اللبن والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "سخّن السمنة وحط العيش 2 دقيقة لحد ما يتحمّر.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "صب البيض فوقه وقلّب على نار هادية 4 دقايق لحد ما يستوي.",
+        "durationMinutes": 4
+      }
+    ],
+    "tips": [
+      "حمّر العيش في السمنة الأول، وبعدين صب البيض فوقه على نار هادية لحد ما يتماسك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-008"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

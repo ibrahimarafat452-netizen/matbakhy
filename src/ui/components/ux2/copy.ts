@@ -1,0 +1,36 @@
+/** UX pass 2 copy (Egyptian Arabic). No claim here describes something that does not exist. */
+import { M } from '../stories/copy';
+export const U = {
+  settings: {
+    sound: 'الصوت', voice: 'اقرا الخطوة بصوت عالي', voiceHint: 'بيقرا الخطوة اللي قدامك وإنت بتطبخ.', noArabicVoice: 'جهازك مفيهوش صوت عربي، فالقراءة مش هتشتغل عليه.',
+    sfx: 'أصوات صغيرة', sfxHint: 'نغمة خفيفة لما تعدّي خطوة أو تخلّص.',
+    motion: 'الحركة', reduce: 'قلّل الحركة', reduceHint: 'بيوقف الحركات المتكررة في المطبخ.',
+    font: 'حجم الخط', fontM: 'عادي', fontL: 'كبير', fontXL: 'كبير جدًا',
+    mine: 'مكوناتي', mineHint: 'المكونات اللي عندك دايمًا، وأي مكون ضفته بإيدك.', custom: 'اللي ضفته بإيدك', customEmpty: 'لسه مضفتش مكونات بإيدك.', remove: 'شيل',
+    on: 'شغّال', off: 'مقفول',
+  },
+  reminder: {
+    title: 'تنبيه وقت الأكل', toggle: 'نبّهني وقت الأكل', hint: 'إشعار جديد في وقت كل وجبة: فطار وغداء وعشا.',
+    mealLabel: 'الوجبة', meals: { breakfast: 'فطار', lunch: 'غداء', dinner: 'عشا' }, timeLabel: 'الوقت',
+    rounding: 'الإشعار بيوصل في أقرب خمس دقايق لوقتك.',
+    quiet: 'مش بنبعت إشعارات من حداشر بالليل لستة الصبح. اختار وقت تاني.',
+    notsaved: 'الوقت ماحصلش، جرّب تاني.',
+    ios: 'التنبيهات المجدولة بتشتغل على أندرويد وكروم بس، ولازم التطبيق يكون متثبت على الشاشة الرئيسية. على الآيفون وفايرفوكس مش مدعومة، فممكن متجيش خالص — لو التنبيه مهم بالنسبالك سيب التطبيق مفتوح في الخلفية.',
+    denied: 'الإذن مقفول من إعدادات المتصفح. افتح إعدادات الموقع، فعّل التنبيهات، وجرّب تاني.',
+    try: 'جرّب الإشعار', tryHint: 'بيطلعلك الإشعار حالًا عشان تشوفه بعينك.',
+    unsupported: 'المتصفح ده مش بيدعم التنبيهات.',
+  },
+  fridge: { addTitle: 'مكونك مش موجود؟', addPlaceholder: 'اكتب اسم المكوّن', add: 'ضيف', added: 'اتضاف',
+    found: (n: string) => `لقيناه: ${n}`, limit: 'الاسم طويل شوية، اختصره', exists: 'المكوّن ده متضاف قبل كده', unknown: 'مش لاقيين المكوّن ده. اكتب اسمه تاني', didYouMean: (n: string) => `تقصد ${n}؟ اكتبها كده` },
+  // the map's own name lives in one place (stories/copy): the shelf chip says exactly what the map screen says
+  shelf: { title: 'رف سندس', surprise: 'فاجئني', days: 'أكلاتي', map: M.name },
+  results: { more: 'كمان أكلات', swap: 'غيّرهم', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكوّن أو اتنين', ready: 'تقدر تطبخها دلوقتي',
+    // library -> AI handover (main 2026-12-04, spec from Ibrahim): the button says what the press will do BEFORE it is pressed
+    libraryEmpty: 'مفيش جديد في المكتبة', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
+    busy: 'لحظة', widened: 'وسّعنا الفلتر عشان نلاقي أكل',
+    // the human check could not run, so the library answered: say where the dishes came from, never dress a library dish as invented
+    fallback: 'التحقق مكمّلش، دي أكلات من المكتبة',
+    // the dish she typed is not in the library: name it, never a cheerful «جرّب دي»
+    noDish: (n: string) => `مفيش عندنا ${n}. دي أكلات من المكتبة`, aiTag: 'جديدة من سندس', allowanceGone: 'خلصت محاولات النهارده، وبعد نص الليل بترجع من الأول' },
+  cook: { start: 'يلا نطبخ', missing: 'ناقص', prev: 'اللي قبلها', next: 'الخطوة اللي بعدها', done: 'خلّصنا', exit: 'اخرج من الطبخ', exitAria: 'اخرج من الطبخ وارجع للاختيارات', speak: 'اسمع الخطوة', stopSpeak: 'وقّف الصوت', step: (i: number, n: number) => `الخطوة ${i} من ${n}` },
+};

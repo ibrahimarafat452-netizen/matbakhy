@@ -1,0 +1,125 @@
+{
+  "id": "eg-575",
+  "name": "ليمون مخلل",
+  "recipe": {
+    "name": "ليمون مخلل",
+    "description": "ليمون متشقّق ومحشي بملح وثوم وكركم ومتسيّب في برطمان 3 لـ4 أسابيع.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 8,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 7,
+    "totalTimeMinutes": 27,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح خشن",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عصير ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "فلفل حار",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية مغلية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية مغلية"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الليمون كويس، واعمل في كل واحدة شقوق عميقة على شكل صليب من غير ما تقطّعها كلها."
+      },
+      {
+        "order": 2,
+        "instruction": "حط الليمون في مية مغلية من 5 لـ7 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "في وعا اخلط الملح الخشن والكركم والثوم المهروس وعصير الليمونة."
+      },
+      {
+        "order": 4,
+        "instruction": "احشي الليمون من جوه عند الشقوق بالخليط."
+      },
+      {
+        "order": 5,
+        "instruction": "حط الليمون المحشي في برطمان زجاج نضيف جدًا."
+      },
+      {
+        "order": 6,
+        "instruction": "اغلي مية واسكبها فوق الليمون لحد ما تغمره."
+      },
+      {
+        "order": 7,
+        "instruction": "اقفل البرطمان كويس وسيبه في مكان دافي ومظلم من 3 لـ4 أسابيع."
+      }
+    ],
+    "tips": [
+      "البرطمان لازم يبقى نضيف جدًا عشان المخلل يعيش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-575"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.dostor.org/4842746"
+  ],
+  "coreIds": [
+    "lemon"
+  ],
+  "cuisine": "مصري",
+  "dishType": "generic",
+  "mealTypes": [
+    "pickles"
+  ]
+}

@@ -1,82 +1,319 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { HOME_COPY } from '../components/home/homeCopy';
+import { play } from '../components/ux2/sfx';
+import { stepSeconds, shrinkPhoto } from '../components/ux2/cookTime';
+import { ingredientLine } from '../components/ux2/ingredientLine';
+import { useStore } from '../app/store';
+import { recordHistory } from '../../services/storage';
+import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
+import { stoveCardImage } from '../mock/images';
+import { Camera, Check, Heart, Share2, Star } from 'lucide-react';
+import { MascotCue } from '../components/mascot/MascotCue';
+import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button, IconButton } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Dialog';
 import { StateView } from '../components/ui/StateView';
 import { TilePattern } from '../components/ui/TilePattern';
-import { TimerRing, cue, useCountdown } from '../components/ui/TimerRing';
+import { TimerRing, cue } from '../components/ui/TimerRing';
+import { useStepTimer } from '../components/ux2/useStepTimer';
 import { useFavorites } from '../hooks/useFavorites';
 import { useRecipes } from '../hooks/useRecipes';
 import { SearchX } from 'lucide-react';
+import { RatingScreen } from '../components/rating/RatingScreen';
+import { RATING_SCREEN } from '../components/rating/ratingFlag';
 import { S } from '../strings/ar';
+import { UX2 } from '../components/world/worldFlag';
+import { loadServings, saveServings } from '../components/ux2/servings';
+import { usePrefs, setPrefs } from '../components/ux2/prefs';
+import { U } from '../components/ux2/copy';
+import { shareDishLink } from '../components/ux2/shareDish';
+import { isDishLinkId } from './dishLinkId';
+import { blip, hasArabicVoice, speak, stopSpeech, voicesReady } from '../components/ux2/sound';
+import { scaleStepText } from '@/lib/recipe-engine/scaleQty';
+import { stepIngredients } from '../components/ux2/stepIngredients';
+import { ingredientAmount } from '../components/ux2/ingredientLine';
+import { pickHandArt } from '../components/cook/hands';
+import '../components/cook/cook-fx.css';
 
-function StepTimerBlock({ seconds }: { seconds: number }) {
-  const cd = useCountdown(seconds, cue);
-  return <div className="mt-8"><TimerRing cd={cd} size={200} stroke={10} light /></div>;
+/** One step: spot art on a cream tile (steam above it, a saffron glow under it while the step timer runs), the instruction, the timer. The art is decoration and never blocks cooking. */
+function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seconds?: number; uses?: string[]; cueSlot?: React.ReactNode; timer: ReturnType<typeof useStepTimer> }) {
+  const cd = timer;
+  const ringRef = useRef<HTMLDivElement>(null);
+  const art = pickHandArt(text);
+  return (
+    /* main 2026-12-04: the step text scrolls inside its own bounded box and the pill and ring sit under it, never moving.
+       The ring stays below the step content (owner ruling); bounding the text is what guarantees the sliver at 360. */
+    <div className="flex min-h-0 w-full flex-1 flex-col">
+      {/* QA 3 (2026-12-04): on a short viewport the timer pill + ring could squeeze this scroller to nothing, so the
+          «التايمر تحت» pill looked glued over the last ingredient chips. The scroller keeps a floor and a bottom pad. */}
+      <div className="min-h-[120px] flex-1 overflow-y-auto pb-3">
+      {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
+          «المكونات» pill, the step text or the ingredient chips. */}
+      <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
+        <div className="relative h-[72px] w-[72px]" aria-hidden>
+          <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
+          <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
+        </div>
+        {seconds ? null : cueSlot}
+      </div>
+      {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
+          gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
+      <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: '10px 16px' } : undefined}>
+        <p className={`relative font-medium leading-[1.5] ${text.length > 150 ? 'text-[23px]' : text.length > 95 ? 'text-[26px]' : 'text-[30px]'} max-[360px]:text-[22px]`}>{text}</p>
+        {uses && uses.length ? <ul className="relative mt-3 flex flex-wrap gap-2" aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full px-3 py-1 text-[15px] text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
+      </div>
+      {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
+          at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
+      {/* Owner ruling (via main 2026-12-04): the ring belongs below the step content, where he feels it. The scroller
+          reaches it, and a small «التايمر تحت» pill above it makes it obvious there is a timer down there. */}
+      </div>
+      {seconds ? (
+        <>
+          <div className="mt-2 flex shrink-0 justify-center">
+            <button type="button" onClick={() => ringRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="touch inline-flex items-center gap-1 rounded-full border border-cream/30 bg-[rgba(41,40,32,0.55)] px-3 py-1 text-[13px] font-medium text-cream/85">
+              {S.cook.timerBelow}<ChevronDown size={14} aria-hidden />
+            </button>
+          </div>
+          <div ref={ringRef} className="mt-2 flex shrink-0 justify-center pb-1"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : 160} stroke={window.innerWidth <= 360 ? 8 : 9} light /></div>
+        </>
+      ) : null}
+    </div>
+  );
 }
 export default function Cooking() {
   const { id = '' } = useParams();
   const nav = useNavigate();
-  const { getById } = useRecipes();
+  const { getById, servings: pathServings } = useRecipes();
+  const prefs = usePrefs();
+  const [arVoice, setArVoice] = useState(hasArabicVoice());
+  useEffect(() => voicesReady(() => setArVoice(hasArabicVoice())), []);
   const fav = useFavorites();
   const recipe = getById(id);
   const [i, setI] = useState(0);
+  /** main 2026-12-04: cook mode opens on a preview step (photo, time, difficulty, servings, ingredients) instead of step 1.
+   *  Same screen, one step earlier: no new route and no modal. «يلا نطبخ» advances to step 1. */
+  const [started, setStarted] = useState(false);
+  const [servPick, setServPick] = useState<number | null>(null);
   const [dir, setDir] = useState(1);
   const [exit, setExit] = useState(false);
   const total = recipe?.steps.length ?? 0;
   const done = i >= total;
-  const go = (d: number) => { const n = Math.min(total, Math.max(0, i + d)); if (n === i) return; setDir(d); setI(n); if ('vibrate' in navigator) navigator.vibrate(10); };
+  const [ratingDismissed, setRatingDismissed] = useState(false);
+  const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04); was once per 7 days
+  // the «بالهنا والشفا» moment comes first; the stars only open when the cook taps «كمّل»
+  const [ratingGo, setRatingGo] = useState(false);
+  const ratingPending = done && ratingEligible && !ratingDismissed;
+  const showRating = ratingPending && ratingGo;
+  const [daftarSaved, setDaftarSaved] = useState(false);
+  const [ingOpen, setIngOpen] = useState(false);
+  const inDaftar = done && !!recipe?.id && (daftarSaved || readDaftar().some((e) => e.id === recipe.id));
+  const st = useStore(); const recorded = useRef<string | null>(null); const [photoState, setPhotoState] = useState<'' | 'saved' | 'fail' | 'art' | 'full'>('');
+  const [freedPhotos, setFreedPhotos] = useState(0);
+  const pendingPhoto = useRef<string | null>(null);
+  // UX2: the screen stays awake while cooking mode is open (released on leaving, and taken again when the tab comes back)
+  useEffect(() => {
+    if (!UX2 || !('wakeLock' in navigator)) return;
+    let lock: WakeLockSentinel | null = null; let off = false;
+    const take = () => { navigator.wakeLock.request('screen').then((l) => { if (off) void l.release(); else lock = l; }).catch(() => { /* denied: the screen may dim, cooking still works */ }); };
+    const vis = () => { if (document.visibilityState === 'visible') take(); };
+    take(); document.addEventListener('visibilitychange', vis);
+    return () => { off = true; document.removeEventListener('visibilitychange', vis); void lock?.release(); };
+  }, []);
+  // a finished cook goes in the notebook and recent recipes once, and the picks are released (the steps screen used to skip this)
+  useEffect(() => {
+    if (!UX2) return;
+    if (!done) { recorded.current = null; return; }
+    if (!recipe?.id || recorded.current === recipe.id) return;
+    recorded.current = recipe.id;
+    st.set({ selection: [], lastSelection: st.selection.length ? st.selection : st.lastSelection });
+    recordHistory(recipe);
+    recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [done, recipe?.id]);
+  const go = (d: number) => { const n = Math.min(total, Math.max(0, i + d)); if (n === i) return; if (UX2) blip(n >= total ? 'done' : 'step'); setDir(d); setI(n); if ('vibrate' in navigator) navigator.vibrate(10); };
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); if (e.key === 'Escape') setExit(true); };
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
   });
-  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} /></div>;
-  const step = recipe.steps[i];
+  // Hooks first, early returns after (owner bug 2026-12-04: going back from the steps screen to Home went white).
+  // The recipe comes from the store, and leaving the scene resets the store while this page is still animating out,
+  // so `recipe` can become undefined on a later render. With the two speech effects below the `if (!recipe)` return,
+  // that render called two fewer hooks and React threw #300 and unmounted the whole tree.
+  const factorC = recipe && UX2 ? (servPick ?? loadServings(recipe.id ?? '') ?? pathServings ?? recipe.servings) / (recipe.servings || 1) : 1;
+  const shownServings = recipe ? Math.max(1, Math.round((recipe.servings || 1) * factorC)) : 1;
+  const missingAdds = ((recipe as { optionalAdditions?: string[]; matchStatus?: string } | undefined)?.matchStatus === 'needs_small_addition'
+    ? (recipe as { optionalAdditions?: string[] }).optionalAdditions ?? []
+    : []);
+  const step = recipe?.steps[i];
+  // QA 2026-12-04: the timer used to live inside the step block, so leaving the step threw it away. It is held per
+  // step here, above the early returns, so it keeps counting while the cook reads another step.
+  const timerSeconds = step?.timerSeconds ?? (UX2 ? stepSeconds(step?.instruction ?? '') || undefined : undefined);
+  const timer = useStepTimer(recipe?.id ?? '', i, timerSeconds ?? 0, cue);
+  const spoken = step ? scaleStepText(step.instruction, factorC) : '';
+  useEffect(() => { if (UX2 && prefs.voice && arVoice && spoken) speak(spoken); else stopSpeech(); }, [spoken, prefs.voice, arVoice]);
+  useEffect(() => () => stopSpeech(), []);
+  /** Share this dish: the public /d/<id> page, so whoever gets the link opens the dish itself (src=share marks it a share).
+   *  Native sheet where the phone has one, clipboard where it does not. Only real library ids have a page to point at. */
+  const shareDish = async () => {
+    if (!recipe || !isDishLinkId(recipe.id)) return;
+    const out = await shareDishLink(recipe.id ?? '', recipe.name, window.location.origin, {
+      share: typeof navigator !== 'undefined' && navigator.share ? (d) => navigator.share(d) : undefined,
+      copy: typeof navigator !== 'undefined' && navigator.clipboard ? (t) => navigator.clipboard.writeText(t) : undefined,
+    });
+    if (out === 'copied') st.pushToast(S.common.shareCopied);
+    else if (out === 'failed') st.pushToast(S.toast.genFailed);
+  };
+  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} pose="sad" /></div>;
   if (!step && !done) return null; // done: last step passed, step is undefined but the finish screen must still render
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-olive text-cream">
+    <div className="relative flex h-dvh flex-col overflow-hidden bg-olive text-cream">
+      {UX2 && <><img src="/art/scene/scene-stove-2x.webp" alt="" aria-hidden draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" /><div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(rgba(38,18,4,.78), rgba(38,18,4,.7) 55%, rgba(38,18,4,.82))' }} /></>}
       <div className="pointer-events-none absolute inset-y-0 start-0 w-12 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }} aria-hidden><TilePattern id="cook-tile" opacity={0.06} size={64} /></div>
       <header className="relative z-10 px-4 pt-3">
+        {/* interface review 2026-12-04: the dish name was truncated to «فلفل ش…» between the counter and «المكونات».
+            Two rows now: the title owns its line at 17/700, then the step counter and the ingredients pill. */}
         <div className="flex items-center gap-2">
           <IconButton label={S.cook.exit} onClick={() => setExit(true)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
-          <span className="flex-1 truncate text-base text-cream/80">{recipe.name}</span>
-          <span className="text-base text-cream/80" aria-live="polite">{done ? '' : S.cook.step(i + 1, total)}</span>
+          <h1 className="flex-1 text-[17px] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
+          {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
+          {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to
+              the title, native sheet with a copy fallback, and the URL is the public dish page so a friend opens the dish. */}
+          {started && isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
         </div>
-        <div className="mt-3 flex gap-1.5 px-2" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
-          {Array.from({ length: total }, (_, k) => <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream/20"><motion.span className="block h-full rounded-full bg-golden" initial={false} animate={{ width: k <= i ? '100%' : '0%' }} transition={{ duration: 0.3 }} /></span>)}
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-sm text-cream/80" aria-live="polite">{done || !started ? '' : S.cook.step(i + 1, total)}</span>
+          {UX2 && started && <button type="button" aria-expanded={ingOpen} onClick={() => { setIngOpen((o) => !o); if (UX2) blip('step'); }} className="touch ms-auto rounded-full border border-cream/40 px-3 text-sm text-cream/80">{S.detail.ingredients}</button>}
         </div>
+        {started && <div className="mt-3 flex gap-1.5 px-2" role="progressbar" aria-label={S.cook.progress} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
+          {Array.from({ length: total }, (_, k) => <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream/20"><motion.span className="block h-full origin-right rounded-full bg-golden" initial={false} animate={{ scaleX: k <= i ? 1 : 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} /></span>)}
+        </div>}
       </header>
-      <div className="relative flex flex-1 flex-col overflow-hidden px-8">
+      {done && showRating ? (
+        <RatingScreen onClose={() => setRatingDismissed(true)} dishId={recipe?.id} dishName={recipe?.name} />
+      ) : (
+      <div className={`relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-8 ${done ? '' : 'pb-4'}`}>
         <AnimatePresence mode="wait" custom={dir} initial={false}>
-          {done ? (
-            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="flex flex-1 flex-col items-center justify-center text-center">
-              <motion.div animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} className="mb-8 flex h-32 w-32 items-center justify-center rounded-full border-2 border-golden/70"><span className="h-20 w-20 rounded-full bg-golden/90" /></motion.div>
-              <h1 className="display text-[44px]">{S.cook.done}</h1>
-              <p className="mt-3 text-xl text-cream/80">{S.cook.doneText}</p>
-              <div className="mt-10 flex w-full flex-col gap-3">
-                <Button variant="golden" size="lg" onClick={() => { if (!fav.isFav(recipe.id)) fav.toggle(recipe); }} disabled={fav.isFav(recipe.id)} className="disabled:bg-cream disabled:text-olive disabled:opacity-100">{fav.isFav(recipe.id) ? S.results.saved : S.cook.save}</Button>
-                <Button variant="outlineLight" size="lg" onClick={() => nav('/')}>{S.cook.home}</Button>
+          {!started ? (
+            <motion.div key="preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="flex min-h-full flex-1 flex-col pb-2">
+              <img src={stoveCardImage(recipe)} alt="" aria-hidden draggable={false} className="h-32 w-full rounded-[20px] object-cover" />
+              {/* the share control sits with the dish's own title, where a cook looks when she wants to send the dish on */}
+              <div className="mt-4 flex items-center gap-2">
+                <h2 className="display text-[28px] leading-tight">{recipe.name}</h2>
+                {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="shrink-0 text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
+              </div>
+              <p className="mt-1 text-base text-cream/80">{S.results.mins(recipe.totalTimeMinutes)} · {S.results.difficulty[recipe.difficulty]}</p>
+              <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
+                <span className="text-base text-cream/90">{S.results.servings(shownServings)}</span>
+                <span className="flex items-center gap-1">
+                  <button type="button" aria-label={S.common.more} onClick={() => setServPick(Math.min(12, shownServings + 1))} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">+</button>
+                  <button type="button" aria-label={S.common.fewer} onClick={() => setServPick(Math.max(1, shownServings - 1))} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
+                </span>
+              </div>
+              {/* main 2026-12-04: the list ran to the panel edge and the last row looked cut, with «يلا نطبخ» right under it.
+                  It now ends with real room and a fade, so the button never reads as part of the list. */}
+              <div className="relative mt-4">
+                <div className="max-h-[42vh] overflow-y-auto rounded-[20px] p-4 pb-4" style={{ background: 'rgba(41,40,32,0.38)' }}>
+                  <h3 className="mb-2 text-base font-bold">{S.detail.ingredients}</h3>
+                  {missingAdds.length > 0 && <p className="mb-2 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
+                  <ul className="flex flex-col gap-1.5" aria-label={S.detail.ingredients}>
+                    {recipe.ingredients.map((ing) => <li key={ing.name} className="text-[15px] leading-relaxed text-cream/90">{ingredientLine(ing, factorC)}</li>)}
+                  </ul>
+                </div>
+
+              </div>
+            </motion.div>
+          ) : done ? (
+            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-col items-center justify-center py-4 text-center">
+              <motion.div animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }} className="mb-4 flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-golden/70"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-golden/90 text-olive"><svg viewBox="0 0 14 14" width="32" height="32" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span></motion.div>
+              <MascotCue moment="cookDone" className="mb-2 shrink-0" />
+              <h1 className="display text-[40px] leading-tight">{S.cook.done}</h1>
+              <p className="mt-2 text-lg text-cream/80">{S.cook.doneText}</p>
+              <div className="mt-6 flex w-full shrink-0 flex-col gap-2.5">
+                {inDaftar || daftarSaved
+                  ? <button type="button" onClick={() => nav('/daftar')} className="touch flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden"><Check size={18} aria-hidden />{S.cook.daftarSaved}</button>
+                  : (
+                    <div className="flex gap-3">
+                      <Button variant="outlineLight" size="lg" className="flex-1" onClick={() => { if (!inDaftar && recipe.id) { recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) }); play('save'); setDaftarSaved(true); } }}>{S.cook.daftarSave}</Button>
+                      <Button variant="outlineLight" size="lg" className="px-5" onClick={() => { if (!fav.isFav(recipe.id)) { play('save'); fav.toggle(recipe); } }} disabled={fav.isFav(recipe.id)} aria-label={S.cook.save}><Heart size={20} aria-hidden /></Button>
+                    </div>
+                  )}
+                {UX2 && (
+                  <label className="touch inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-golden px-5 text-lg font-bold text-olive">
+                    <Camera size={22} aria-hidden />{photoState === 'saved' ? 'الصورة اتحفظت في أكلاتي' : 'صوّر أكلتك وخلّيها في أكلاتي'}
+                    <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (!f || !recipe.id) return; shrinkPhoto(f).then((d) => { pendingPhoto.current = d; const r = setPhoto(recipe.id!, d); setPhotoState(r === 'ok' ? 'saved' : r === 'full' ? 'full' : 'fail'); if (r === 'ok') play('save'); }).catch(() => setPhotoState(/^image\//.test(f.type) || /\.(heic|heif|avif|webp|png|jpe?g)$/i.test(f.name) ? 'art' : 'fail')); e.target.value = ''; }} />
+                  </label>
+                )}
+                {photoState === 'art' && <p className="text-base text-cream/80" role="status">الصورة دي مش بتفتح عندنا، جرّب صورة تانية.</p>}
+                {photoState === 'saved' && freedPhotos > 0 && <p className="text-base text-cream/80" role="status">فضّينا {freedPhotos} صورة قديمة عشان صورتك تتحفظ.</p>}
+                {photoState === 'full' && (
+                  <div className="rounded-2xl border border-golden/50 p-3 text-base text-cream/90" role="status">
+                    مساحة الصور على الجهاز اتملّت. لو عايز، نفضّي صور أكلات قديمة ونسيب الأكلة دي؟
+                    <button type="button" className="touch mt-2 min-h-11 rounded-full border-2 border-golden/70 px-4 font-bold text-golden"
+                      onClick={() => { const pending = pendingPhoto.current; if (!pending) return; const r = savePhotoFreeingSpace(recipe.id!, pending); setFreedPhotos(r.removed); setPhotoState(r.result === 'ok' ? 'saved' : r.result === 'full' ? 'full' : 'fail'); if (r.result === 'ok') play('save'); }}>فضّي مساحة</button>
+                  </div>
+                )}
+                {photoState === 'fail' && <p className="text-base text-cream/80" role="status">مقدرناش نحفظ الصورة. جرّب تاني.</p>}
+                {ratingPending && (
+                  <button type="button" onClick={() => setRatingGo(true)} className="touch flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden"><Star size={18} aria-hidden />{S.cook.rate}</button>
+                )}
+                <Button variant="outlineLight" size="lg" onClick={() => (ratingPending ? setRatingGo(true) : nav('/'))}>{ratingPending ? S.cook.cont : S.cook.home}</Button>
               </div>
             </motion.div>
           ) : (
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
-              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex flex-1 touch-pan-y flex-col justify-center py-8">
+              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex min-h-0 flex-1 touch-pan-y flex-col justify-start pb-2 pt-2">
               <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
-              <p className="relative text-[30px] font-medium leading-[1.55]">{step?.instruction}</p>
-              {step?.timerSeconds ? <StepTimerBlock key={i} seconds={step.timerSeconds} /> : null}
+              <StepBlock key={i} text={scaleStepText(step?.instruction ?? '', factorC)} seconds={timerSeconds} timer={timer} uses={UX2 ? stepIngredients(step?.instruction ?? '', recipe.ingredients, factorC) : undefined} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
+      )}
+      {UX2 && ingOpen && (
+        <div className="absolute inset-0 z-30 flex flex-col bg-olive/97 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={S.detail.ingredients}>
+          <header className="flex items-center gap-2 px-4 pt-3">
+            <IconButton label={S.common.close} onClick={() => setIngOpen(false)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
+            <h2 className="flex-1 text-lg font-bold text-cream">{S.detail.ingredients}</h2>
+            <span className="text-sm text-cream/70">الكميات على {shownServings}</span>
+          </header>
+          <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-3">
+            {([['selected', S.detail.have], ['pantry', S.detail.pantry], ['optional', S.detail.optional]] as const).map(([type, label]) => {
+              const items = recipe.ingredients.map((ing, k) => ({ ing, k })).filter((x) => x.ing.ingredientType === type);
+              if (!items.length) return null;
+              return (
+                <div key={type} className="mb-5">
+                  <h3 className="mb-2 text-base font-bold text-golden">{label}</h3>
+                  <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">
+                    {items.map(({ ing, k }) => (
+                      <li key={k} className="flex min-h-12 items-center justify-between gap-3 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
+                        <span className="text-base">{ing.name}</span>
+                        <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(ing, factorC)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
       {!done && (
-        <footer className="relative z-10 flex gap-3 px-6 pb-[max(24px,env(safe-area-inset-bottom))] pt-3">
-          <Button variant="outlineLight" size="lg" className="flex-1" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
-          <Button variant="golden" size="lg" className="flex-[1.4]" onClick={() => go(1)}>{S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
+        /* main 2026-12-04: the nav bar is its own row, fixed to the bottom of the column, on the safe area. One row, two
+           buttons, a real gap, and nothing else in it. A long label used to overflow its pill and paint over its neighbour. */
+        <footer className="relative z-10 flex w-full shrink-0 gap-2 border-t border-cream/10 bg-olive/85 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
+          {started ? (
+            <>
+              <Button variant="outlineLight" size="lg" className="min-w-0 flex-1 whitespace-nowrap px-2" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
+              <Button variant="golden" size="lg" className="min-w-0 flex-1 whitespace-nowrap px-2" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
+            </>
+          ) : (
+            <Button variant="golden" size="lg" className="w-full" onClick={() => { saveServings(recipe.id ?? '', shownServings); setStarted(true); }}>{U.cook.start}</Button>
+          )}
         </footer>
       )}
-      <ConfirmDialog open={exit} title={S.cook.exitTitle} text={S.cook.exitText} confirmLabel={S.cook.leave} cancelLabel={S.cook.stay} danger onConfirm={() => nav(`/recipe/${recipe.id}`, { replace: true })} onClose={() => setExit(false)} />
+      <ConfirmDialog open={exit} title={S.cook.exitTitle} text={S.cook.exitText} confirmLabel={S.cook.leave} cancelLabel={S.cook.stay} danger onConfirm={() => (UX2 ? nav(-1) : nav(`/recipe/${recipe.id}`, { replace: true }))} onClose={() => setExit(false)} />
     </div>
   );
 }

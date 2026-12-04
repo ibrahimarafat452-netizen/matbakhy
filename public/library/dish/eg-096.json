@@ -1,0 +1,155 @@
+{
+  "id": "eg-096",
+  "name": "فلافل محشية",
+  "recipe": {
+    "name": "فلافل محشية",
+    "description": "فلافل محشية، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "fried",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "حمص منقوع",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متقطعة مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا وربع كوب بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة وطماطم وفلفل أخضر مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "كمون وكزبرة ناشفة وملح للحشو",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "للعجين: اضرب الحمص والثوم والبصل والدقيق والكزبرة والبقدونس في الخلاط لحد ما تتكون عجينة خضرا."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البهارات والبيكنج باودر واضرب تاني لحد ما العجينة تتماسك، وسيبها ترتاح ربع ساعة."
+      },
+      {
+        "order": 3,
+        "instruction": "للحشو: شوح البصل في زيت لحد ما يذبل، وضيف البهارات والفلفل والطماطم وقلب لحد ما تستوي."
+      },
+      {
+        "order": 4,
+        "instruction": "شكل أقراص الفلافل واحشيها بخليط البصل والطماطم."
+      },
+      {
+        "order": 5,
+        "instruction": "اقليها في زيت غزير سخن على نار متوسطة لحد ما تاخد لون دهبي من الوشين (حوالي 3-5 دقايق للدفعة)."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفعها على ورق مطبخ وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "احشي أقراص الفلافل بخليط البصل والطماطم واقفلها كويس، ودقّق وشها قبل القلي عشان الحشوة متخرجش في الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-096"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.879Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/7044/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%81%D9%84%D8%A7%D9%81%D9%84-%D8%A7%D9%84%D9%85%D8%AD%D8%B4%D9%8A%D8%A9"
+  ],
+  "coreIds": [
+    "chickpeas",
+    "fresh_coriander"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

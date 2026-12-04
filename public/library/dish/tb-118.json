@@ -1,0 +1,121 @@
+{
+ "id": "tb-118",
+ "name": "لوبيا بالطماطم والبصل",
+ "cuisine": "أفريقي",
+ "coreIds": [
+  "cowpeas",
+  "tomato"
+ ],
+ "recipe": {
+  "id": "tb-118",
+  "name": "لوبيا بالطماطم والبصل",
+  "description": "لوبيا بيضاء بالطماطم والبصل والكمون.",
+  "mealType": "lunch",
+  "dishType": "legumes",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 33,
+  "totalTimeMinutes": 43,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "لوبيا",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 3,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اسلق اللوبيا لو مش مسلوقة لحد ما تطرى وصفّيها."
+   },
+   {
+    "order": 2,
+    "instruction": "حمّر البصل 4 دقايق وضيف الثوم والكمون وقلّب نص دقيقة.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الطماطم وسيبها 8 دقايق.",
+    "durationMinutes": 8
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف اللوبيا والمية والملح وسيبها على نار هادية 30 دقيقة لحد ما تتسبك.",
+    "durationMinutes": 30
+   }
+  ],
+  "tips": [
+   "اسلق اللوبيا لحد ما تطرى وصفّيها، وسيبها تتسبك 30 دقيقة على نار هادية عشان تاخد طعم البصل والكمون."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03T12:30:00.000Z",
+ "sources": [],
+ "dishType": "legumes",
+ "mealTypes": [
+  "lunch"
+ ]
+}

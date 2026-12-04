@@ -8,7 +8,7 @@ export const STORAGE_VERSION = 2;
 /** A recipe persisted on the device (favorite/history/cache): the full recipe + when it was saved. */
 export const savedRecipeSchema = aiRecipeSchema.extend({
   id: z.string().min(1),
-  matchStatus: z.enum(['fully_matched', 'needs_small_addition']),
+  matchStatus: z.enum(['fully_matched', 'needs_small_addition', 'unknown']),
   savedAt: z.number(), // epoch ms; 0 = saved before v1.1 (unknown)
 });
 export type SavedRecipe = z.infer<typeof savedRecipeSchema>;

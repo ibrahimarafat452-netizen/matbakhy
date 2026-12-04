@@ -1,0 +1,148 @@
+{
+  "id": "eg-013",
+  "name": "محشي كرنب",
+  "recipe": {
+    "name": "محشي كرنب",
+    "description": "محشي كرنب، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "كرنبة متوسطة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مغسول ومنقوع",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وكزبرة وشبت مفرومين",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون وشوية نعناع ناشف",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة خضار أو مية للسلق",
+        "quantity": 6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اقلب الكرنبة في مية مغلية وانزع الورق ورقة ورقة وهو بيلين، وقطع الأعواد الغليظة."
+      },
+      {
+        "order": 2,
+        "instruction": "انقع الأرز 10 دقايق وصفيه، واخلطه مع البصل والطماطم والخضرة والكمون والملح والسمن ومعلقتين صلصة."
+      },
+      {
+        "order": 3,
+        "instruction": "قطع الورق قطع متوسطة، احش كل قطعة بشوية حشو ولفها رول مش مضغوط."
+      },
+      {
+        "order": 4,
+        "instruction": "رتب الرولات في حلة على طبقة من أعواد الكرنب، وضيف شوربة خضار مغلية مخلوطة بصلصة تغطي المحشي."
+      },
+      {
+        "order": 5,
+        "instruction": "حط طبق مقلوب فوق المحشي عشان يثبت، واغلي 10 دقايق ثم وطي النار 40-50 دقيقة لحد ما الأرز يستوي."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه بالليمون وشوية من شوربة السلق."
+      }
+    ],
+    "tips": [
+      "اسلق ورق الكرنب لحد ما يلين من غير ما يدوب، ولف الرولات مش مضغوطة عشان الأرز لسه هينفش جوه اللفة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-013"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.845Z",
+  "sources": [
+    "https://thematbakh.com/stuffed-cabbage-rolls-recipe-egyptian-mahshi-crumb/"
+  ],
+  "coreIds": [
+    "cabbage",
+    "rice",
+    "parsley",
+    "fresh_coriander",
+    "dill",
+    "tomato_paste"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

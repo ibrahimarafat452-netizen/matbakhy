@@ -1,0 +1,125 @@
+{
+  "id": "mt-036",
+  "name": "مسقعة باللحمة",
+  "recipe": {
+    "name": "مسقعة باللحمة",
+    "description": "مسقعة بالباذنجان واللحمة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "باذنجان",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الباذنجان شرائح وحمّره في زيت."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر اللحمة مع البصل والثوم 8 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم والفلفل واتركها 10 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "رص الباذنجان والحشو في صينية."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 20 دقيقة — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "المسقعة تتعمل بباذنجان مقلي مصفي وصلصة طماطم وفلفل متسبكة، وتتحط في الفرن لحد ما تتماسك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-036"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "eggplant",
+    "pepper"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

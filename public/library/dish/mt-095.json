@@ -1,0 +1,136 @@
+{
+  "id": "mt-095",
+  "name": "أرز بالجمبري والفلفل",
+  "recipe": {
+    "id": "mt-095",
+    "name": "أرز بالجمبري والفلفل",
+    "description": "أرز بالجمبري والخضار.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جمبري منضف",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل والفلفل والثوم 4 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم المفرومة والكركم والملح واتركها 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الأرز المغسول وقلّب دقيقة، وبعدين 3 كوب مية."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي واتركه 15 دقيقة على نار هادية."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الجمبري فوق الأرز وغطّي 8 دقايق — الجمبري يستوي لما يبقى وردي وملفوف، مش شفاف."
+      },
+      {
+        "order": 6,
+        "instruction": "قلّب برفق وقدمه."
+      }
+    ],
+    "tips": [
+      "قشّر الجمبري وحمّره سريع الأول وشيله، وارجعه فوق الأرز في آخر الطبخ عشان يفضل طري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "rice",
+    "shrimp"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

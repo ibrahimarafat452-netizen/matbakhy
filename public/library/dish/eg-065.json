@@ -1,0 +1,140 @@
+{
+  "id": "eg-065",
+  "name": "كشري دمياطي",
+  "recipe": {
+    "name": "كشري دمياطي",
+    "description": "كشري دمياطي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس متقطعة مكعبات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا وبقدونس وشبت مفرومين",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل محمر للوش",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وكمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عدس أصفر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "باذنجانة شرايح مقلية",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض مسلوق شرايح للتقديم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شوح البطاطس والأرز والعدس الأصفر مع بعض في شوية سمنة أو زيت."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكزبرة والبقدونس والشبت المفرومين والمية المغلية والملح والكمون."
+      },
+      {
+        "order": 3,
+        "instruction": "سيبهم على نار هادية لحد ما يستويوا تمامًا (حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 4,
+        "instruction": "قدمه وعلى وشه الباذنجان المقلي وشرايح البيض المسلوق والبصل المحمر."
+      }
+    ],
+    "tips": [
+      "قلّي الباذنجان لوحده وصفّيه على ورق نشاف، ورصه على الوش في الآخر مع البيض والبصل المحمر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-065"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.873Z",
+  "sources": [
+    "https://www.elbalad.news/6352585"
+  ],
+  "coreIds": [
+    "rice",
+    "potato",
+    "eggs",
+    "onion",
+    "lentils",
+    "eggplant"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

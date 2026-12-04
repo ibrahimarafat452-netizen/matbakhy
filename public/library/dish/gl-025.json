@@ -1,0 +1,111 @@
+{
+  "id": "gl-025",
+  "name": "فطار بسطرمة وجبنة رومي",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "basturma",
+    "romi_cheese",
+    "eggs",
+    "bread"
+  ],
+  "recipe": {
+    "name": "فطار بسطرمة وجبنة رومي",
+    "description": "طاسة فطار بالبسطرمة والرومي والبيض.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 6,
+    "totalTimeMinutes": 9,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بسطرمة بقري",
+        "quantity": 60,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 60,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزبدة في طاسة وحمّر البسطرمة البقري دقيقة.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 2,
+        "instruction": "حط الجبنة المقطّعة فوقها 2 دقيقة لحد ما تدوب.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "اكسر البيض وغطّي 3 دقايق لحد ما البياض يتماسك والصفار يستوي زي ما بتحب.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "قدّمه مع العيش."
+      }
+    ],
+    "tips": [
+      "ماتحمّرش البسطرمة أكتر من دقيقة عشان ماتنشفش، وخلّي النار متوسطة وانت بتدوّب الجبنة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-025"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

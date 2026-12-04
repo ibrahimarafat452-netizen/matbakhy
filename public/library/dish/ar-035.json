@@ -1,0 +1,151 @@
+{
+  "id": "ar-035",
+  "name": "فول مغربي بالكمون",
+  "recipe": {
+    "name": "فول مغربي بالكمون",
+    "description": "فول مغربي بالكمون، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول جاف منقوع من الليلة اللي قبلها",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "هريسة حسب الرغبة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "صفّي الفول المنقوع واغسله كويس وحطه في حلة عميقة مع مية تغطيه بثلاث صوابع."
+      },
+      {
+        "order": 2,
+        "instruction": "سيب الفول يغلي على نار متوسطة ساعة لساعة ونص لحد ما يستوي ويتفتت بسهولة بين صوابعك، وشيل الرغوة من وقت للتاني."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن شوية من زيت الزيتون في طاسة صغيرة وشوح البصل والثوم لحد ما يدبلوا."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الكمون والبابريكا والهريسة وسيبهم دقيقة لحد ما ريحتهم تفوح."
+      },
+      {
+        "order": 5,
+        "instruction": "صب الخليط على الفول المسلوق واهرس جزء من الحبات بظهر المعلقة لقوام كريمي مع سيب حبات صحيحة."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الملح والفلفل الأسود وعصير الليمون."
+      },
+      {
+        "order": 7,
+        "instruction": "قدم الفول سخن مع رشة زيت زيتون وكزبرة خضرا وعيش سخن."
+      }
+    ],
+    "tips": [
+      "انقع الفول الجاف من الليل واسلقه في مية جديدة من غير ملح في الأول، الملح بدري بيقسّي قشرة الفول وبيأخر السوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-035"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.920Z",
+  "sources": [
+    "https://tchahit.com/kitchen/tunisia/tunisian-cumin-fava-beans"
+  ],
+  "coreIds": [
+    "fava",
+    "cumin",
+    "garlic",
+    "olive_oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "eg-127",
+  "name": "سلطة زبادي بالخيار",
+  "recipe": {
+    "name": "سلطة زبادي بالخيار",
+    "description": "سلطة زبادي بالخيار، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "زبادي",
+        "quantity": 2,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم صغير مطحون",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لمونة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نعناع ناشف مفروم",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خيار متوسطة مقشرة مقطعة مكعبات صغيرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر الخيار وقطّعه مكعبات صغيرة جدًا."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم الثوم ناعم عشان ما يبانش في السلطة."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الزبادي مع المايونيز والزيت وعصير اللمون والملح والفلفل والنعناع كويس لحد ما يبقى قوامه متماسك."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الثوم المفروم وقلّب، وبعدين ضيف الخيار وقلّب."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي السلطة وسيبها في التلاجة 30 دقيقة قبل التقديم."
+      }
+    ],
+    "tips": [
+      "اضرب الزبادي مع المايونيز الأول لحد ما يبقى ناعم، والنعناع الناشف يتفرك بين الكفين قبل ما ينزل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-127"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T05:02:03.905Z",
+  "sources": [
+    "https://www.elbalad.news/6566157"
+  ],
+  "coreIds": [
+    "yogurt",
+    "cucumber"
+  ],
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

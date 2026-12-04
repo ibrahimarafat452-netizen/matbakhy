@@ -1,0 +1,185 @@
+{
+  "id": "wd-010",
+  "name": "تاكوس لحمة بالعسل والثوم",
+  "recipe": {
+    "name": "تاكوس لحمة بالعسل والثوم",
+    "description": "تاكوس لحمة بالعسل والثوم، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 275,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة تاكوس صغيرة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفلة حمرا أو خضرا متقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص (اختياري)",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتزيين"
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتزيين"
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن طاسة على نار متوسطة لعالية وحط الفلفلة مع شوية زيت وحركها لحد ما أطرافها تتحمر وهي لسه متماسكة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللحمة المفرومة وفتتها بالمعلقة وسيبها تتحمر لحد ما الميه تتبخر وتاخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "اللحمة استوت لما يتبخر ميتها ومتبقاش فيها أي لون وردي (حوالي 6-8 دقايق)."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الثوم والبابريكا والكمون والفلفل الأسود وقلب 30 ثانية لحد ما ريحة البهارات تفوح."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف العسل والصويا صوص ومعلقة كبيرة مية وقلب دقيقة أو اتنين لحد ما اللحمة تتغطى بصلصة لامعة، وماتسيبش العسل على نار عالية عشان ميحرقش."
+      },
+      {
+        "order": 6,
+        "instruction": "رجع الفلفلة للطاسة وقلبها مع اللحمة وارفع الخليط من على النار."
+      },
+      {
+        "order": 7,
+        "instruction": "حمص أرغفة التاكوس في طاسة ناشفة 30 لـ60 ثانية للوش، واحشيها باللحمة وزين الوش بالطماطم والبصل المفروم وقدمها فورًا."
+      }
+    ],
+    "tips": [
+      "سيب اللحمة تتحمّر في الطاسة من غير تحريك دقيقتين، وبعدين ضيف العسل والثوم آخر لحظة عشان ما يتحرقوش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-010"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.890Z",
+  "sources": [
+    "https://elfann.com/cooking/1427852/%D8%AF%D9%82%D8%A7%D8%A6%D9%82-%D9%85%D8%B9%D8%AF%D9%88%D8%AF%D8%A9-%D8%AD%D8%B6%D9%91%D8%B1-%D8%A7%D9%84%D8%AA%D8%A7%D9%83%D9%88%D8%B3-%D8%A8%D8%A7%D9%84%D9%84%D8%AD%D9%85-%D8%A7%D9%84%D9%85%D9%81%D8%B1%D9%88%D9%85-%D8%A8%D8%B5%D9%84%D8%B5%D8%A9-%D8%A7%D9%84%D8%B9"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "bread",
+    "pepper",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

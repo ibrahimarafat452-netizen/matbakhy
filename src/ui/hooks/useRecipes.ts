@@ -1,12 +1,19 @@
 import { useCallback, useEffect, useRef } from 'react';
+import { UX2 } from '../components/world/worldFlag';
+import { pushRecent, readRecent } from './recentDishes';
 import { ApiError, generateRecipes } from '@/lib/api/client';
+import { generateOnPhone } from '@/lib/library/localMatch';
 import { cacheRecipes, cachedRecipe, type StoredRecipe } from '@/services/storage';
 import { useStore, type GenError, type SelectedIngredient } from '../app/store';
 import type { GenerateRequest, QuotaInfo, Recipe } from '../contract';
 import { S } from '../strings/ar';
+import { t } from '@/lib/strings';
 
-export type GenOutcome = { ok: true; recipes: Recipe[] } | { ok: false; error: GenError | 'ABORTED' };
-const MAX_EXCLUDED = 20; // contract: excludedRecipeNames max 20
+export type GenOutcome = { ok: true; recipes: Recipe[]; model?: string; libraryExhausted?: boolean; challengeFallback?: boolean } | { ok: false; error: GenError | 'ABORTED' };
+/** The contract's own cap (excludedRecipeNames max 200). It was 120, and the truncation was a real bug: past 120 shown dishes
+ *  the oldest names stopped being sent, so the library served them again, the client dropped them all as repeats and the stove
+ *  said «خلصت اختياراتك» while the library still had dishes (main 2026-12-04). */
+export const MAX_EXCLUDED = 200;
 
 function toError(e: unknown): { error: GenError | 'ABORTED'; quota?: QuotaInfo } {
   if (e instanceof DOMException && e.name === 'AbortError') return { error: 'ABORTED' };
@@ -23,6 +30,7 @@ function toError(e: unknown): { error: GenError | 'ABORTED'; quota?: QuotaInfo }
     if (e.reason === 'GLOBAL_DAILY') return { error: 'RATE_GLOBAL', ...q };
     return { error: 'RATE_BURST', ...q };
   }
+  if (e.code === 'AI_UNAVAILABLE' && e.hint === t.api.busyHint) return { error: 'BUSY', ...q };
   return { error: 'UNAVAILABLE', ...q };
 }
 // custom names omit `role`: the engine's default for unknown names is 'main' (contract: role is only honoured for custom names)
@@ -40,19 +48,28 @@ export function useRecipes() {
     const c = ref.current;
     const body: GenerateRequest = {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
-      preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick },
-      excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), count,
+      preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 && c.prefs.complete ? { hearty: true } : {}) },
+      excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count,
     };
     inflight?.abort();
     const ctl = new AbortController();
     inflight = ctl;
     try {
       const res = await generateRecipes(body, ctl.signal);
+      // «سفرة» sends hearty:true and the server's hearty rule is the only one. Filtering again here could empty a page the
+      // cook can actually make and show «مفيش أكل» over real dishes (R4), so the client no longer drops cards.
       cacheRecipes(res.recipes as StoredRecipe[]);
-      set({ quota: res.quota });
-      return { ok: true, recipes: res.recipes, quota: res.quota };
+      set({ quota: res.quota, prefsDropped: res.metadata?.prefsDropped ?? [] });
+      return { ok: true, recipes: res.recipes, quota: res.quota, model: res.metadata?.model, libraryExhausted: res.metadata?.libraryExhausted, challengeFallback: res.metadata?.challengeFallback === true };
     } catch (e) {
       const f = toError(e);
+      if (f.error === 'NETWORK' || f.error === 'CHALLENGE') { // no server (or the verification could not mint): serve the library on the phone instead of an error: match on the phone (library index and dish files, else saved dishes)
+        const local = await generateOnPhone(body).catch(() => null);
+        if (local && !ctl.signal.aborted) {
+          cacheRecipes(local.recipes as StoredRecipe[]);
+          return { ok: true, recipes: local.recipes, model: 'library-phone' }; // a phone-side library match is a library dish, never an invented one
+        }
+      }
       if (f.quota) set({ quota: f.quota });
       return { ok: false, error: f.error };
     } finally {
@@ -61,32 +78,55 @@ export function useRecipes() {
   }, [set]);
 
   /** New suggestions (3). `fresh` starts a new session; otherwise every name already shown is excluded. */
-  const generate = useCallback(async (fresh = true): Promise<GenOutcome> => {
+  const generate = useCallback(async (fresh = true, quiet = false): Promise<GenOutcome> => {
     const c = ref.current;
     if (c.selection.length) set({ lastSelection: c.selection });
-    const out = await run(3, fresh ? [] : c.shownNames);
-    if (out.ok) set((s) => ({ results: out.recipes, round: fresh ? 0 : s.round + 1, genError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
-    else if (out.error !== 'ABORTED') {
+    set({ softError: null });
+    let out = await run(1, fresh ? [] : c.shownNames); // contract v1.2: one recipe per request
+    if (!fresh && out.ok) { // never re-show a served dish, whatever the server sent back
+      const seen = new Set(c.shownNames.map((n) => n.trim()));
+      const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));
+      out = novel.length ? { ...out, recipes: novel } : { ok: false, error: 'NO_RECIPES' };
+    }
+    if (out.ok) pushRecent(out.recipes.map((r) => r.name));
+    if (out.ok) set((s) => ({ results: out.recipes, resultsHead: out.recipes.length, resultsModel: out.model ?? null, libraryDry: out.libraryExhausted ?? false, challengeFallback: out.challengeFallback === true, aiNames: (out.model ?? '').startsWith('library') ? [] : out.recipes.map((r) => r.name), round: fresh ? 0 : s.round + 1, genError: null, softError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
+    else if (out.error !== 'ABORTED' && !quiet) {
       // a failed "another" keeps the recipes already on screen
-      if (!fresh && c.results.length) pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed);
-      else set({ genError: out.error });
+      if (!fresh && c.results.length) { const msg = out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed; set({ softError: msg }); pushToast(msg); }
+      else set({ genError: out.error, resultsModel: null });
     }
     return out;
   }, [run, set, pushToast]);
-  const another = useCallback(() => generate(false), [generate]);
+  /** Fresh dishes for the stove's «غيّرهم» past the last page: never replaces the cards on screen. The caller collects batches
+   *  (`alsoSeen` = names it already collected this tap) and swaps them in once. Every shown name is excluded; a returned dish
+   *  that was already served is dropped, so an empty list comes back as NO_RECIPES. */
+  const more = useCallback(async (alsoSeen: string[], count: 1 | 3 = 1): Promise<GenOutcome> => {
+    const c = ref.current;
+    const seen = new Set([...c.shownNames, ...alsoSeen].map((n) => n.trim()));
+    const out = await run(count, [...c.shownNames, ...alsoSeen]);
+    if (!out.ok) return out;
+    const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));
+    if (!novel.length) return { ok: false, error: 'NO_RECIPES' };
+    pushRecent(novel.map((r) => r.name));
+    const fromAi = !(out.model ?? '').startsWith('library');
+    set((s) => ({ shownNames: [...s.shownNames, ...novel.map((r) => r.name)].slice(-MAX_EXCLUDED), libraryDry: out.libraryExhausted ?? s.libraryDry, aiNames: fromAi ? [...s.aiNames, ...novel.map((r) => r.name)].slice(-120) : s.aiNames }));
+    return { ...out, recipes: novel };
+  }, [run, set]);
+  const another = useCallback((quiet = false) => generate(false, quiet), [generate]);
 
   /** Replace only card `index` with one new recipe (count 1). The other cards and the old name are excluded. */
   const swap = useCallback(async (index: number): Promise<GenOutcome> => {
     const c = ref.current;
+    set({ softError: null });
     const out = await run(1, [...c.shownNames, ...c.results.map((r) => r.name)]);
     if (out.ok && out.recipes[0]) {
       const next = out.recipes[0];
       set((s) => ({ results: s.results.map((r, i) => (i === index ? next : r)), shownNames: [...s.shownNames, next.name].slice(-MAX_EXCLUDED) }));
-    } else if (!out.ok && out.error !== 'ABORTED') pushToast(out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.swapFailed);
+    } else if (!out.ok && out.error !== 'ABORTED') { const msg = out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.swapFailed; set({ softError: msg }); pushToast(msg); }
     return out;
   }, [run, set, pushToast]);
 
   const cancel = useCallback(() => { inflight?.abort(); }, []);
   const getById = useCallback((id: string): Recipe | undefined => results.find((r) => r.id === id) ?? st.favorites.find((r) => r.id === id) ?? st.history.find((h) => h.recipe.id === id)?.recipe ?? cachedRecipe(id), [results, st.favorites, st.history]);
-  return { results, generate, another, swap, cancel, getById, genError: st.genError, state: st.dev.results, detailState: st.dev.detail, servings: st.servings, setServings: (n: number) => set({ servings: Math.min(12, Math.max(1, n)) }) };
+  return { results, resultsModel: st.resultsModel, generate, another, more, swap, cancel, getById, genError: st.genError, softError: st.softError, state: st.dev.results, detailState: st.dev.detail, servings: st.servings, setServings: (n: number) => set({ servings: Math.min(12, Math.max(1, n)) }) };
 }

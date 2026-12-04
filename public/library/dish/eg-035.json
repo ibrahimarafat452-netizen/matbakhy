@@ -1,0 +1,191 @@
+{
+  "id": "eg-035",
+  "name": "شاورما فراخ",
+  "recipe": {
+    "name": "شاورما فراخ",
+    "description": "شاورما فراخ، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 150,
+    "totalTimeMinutes": 165,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور أو أفخاد فراخ شرايح رفيعة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروسة",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عيش",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "طماطم شرايح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "بصل شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "مخلل",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "طحينة أو ثومية",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الزبادي مع الليمون والزيت والثوم وكل البهارات والملح."
+      },
+      {
+        "order": 2,
+        "instruction": "تبّل شرايح الفراخ في الخليط كويس، وغطيها ودخلها التلاجة ساعتين على الأقل — ولو بالليل يبقى أحسن."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن طاسة كبيرة على نار قوية بشوية زيت، وشوح الفراخ 5-7 دقايق لحد ما تستوي تمامًا من جوه وتاخد لون — ماتقدمهاش ولو شوية نية."
+      },
+      {
+        "order": 4,
+        "instruction": "قدمها في العيش مع الطماطم والبصل والمخلل والطحينة أو الثومية."
+      }
+    ],
+    "tips": [
+      "جمد صدور الفراخ ساعة في الفريزر قبل التقطيع، التجميدة الخفيفة بتخليك تقطعها شرايح رفيعة متساوية زي محلات الشاورما."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-035"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.859Z",
+  "sources": [
+    "https://worldinthekitchen.com/recipes-by-country/egypt/shawarma/"
+  ],
+  "coreIds": [
+    "chicken",
+    "yogurt",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

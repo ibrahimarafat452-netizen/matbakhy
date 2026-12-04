@@ -1,0 +1,156 @@
+{
+  "id": "eg-082",
+  "name": "زلابية",
+  "recipe": {
+    "name": "زلابية",
+    "description": "زلابية، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق منخول",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية دافية",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاسترد بودر (أو نشا)",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خميرة فورية",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر للشربات",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشربات"
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشربات"
+      },
+      {
+        "name": "ليمون ورشة فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشربات"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والكاسترد والخميرة والسكر والملح."
+      },
+      {
+        "order": 2,
+        "instruction": "صب المية الدافية بالتدريج وقلب بمضرب سلك لحد ما تبقى عجينة شبه سايلة ناعمة."
+      },
+      {
+        "order": 3,
+        "instruction": "اعجن بالمضرب في اتجاه واحد لحد ما التكتلات تختفي."
+      },
+      {
+        "order": 4,
+        "instruction": "غطي العجينة وسيبها تختمر حوالي ساعة لحد ما حجمها يكبر."
+      },
+      {
+        "order": 5,
+        "instruction": "فرغ الهواء منها بالتقليب بالمعلقة."
+      },
+      {
+        "order": 6,
+        "instruction": "بلل إيدك ومعلقة صغيرة بالزيت وشكل كرات الزلابية."
+      },
+      {
+        "order": 7,
+        "instruction": "اقليها في زيت غزير سخن على نار متوسطة مع التقليب لحد ما تاخد لون دهبي من كل الجهات (حوالي 3-4 دقايق للدفعة)."
+      },
+      {
+        "order": 8,
+        "instruction": "حطها في الشربات البارد على طول وقدمها."
+      }
+    ],
+    "tips": [
+      "سيب عجين الزلابية يختمر لحد ما يتضاعف ويطلع فقاقيع، واقلي في زيت متوسط عشان تنفش من جوه ومتاخدش لون غامق بره."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-082"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.853Z",
+  "sources": [
+    "https://www.cairo24.com/2380045"
+  ],
+  "coreIds": [
+    "flour",
+    "custom:custard",
+    "oil"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

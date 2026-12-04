@@ -1,0 +1,104 @@
+{
+  "id": "tb-037",
+  "name": "طاجن بيض بالبسطرمة والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+    "eggs",
+    "basturma",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-037",
+    "name": "طاجن بيض بالبسطرمة والطماطم",
+    "description": "بيض في طاجن مع بسطرمة وطماطم.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 8,
+    "totalTimeMinutes": 13,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسطرمة",
+        "quantity": 60,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الطماطم صغير والبسطرمة شرائح رفيعة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة في طاجن صغير على النار وحمّر البسطرمة دقيقة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم وسيبها 4 دقايق.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 4,
+        "instruction": "اكسر البيض فوقها وغطّي 4 دقايق لحد ما الأبيض يتماسك",
+        "durationMinutes": 4
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمه في الطاجن مع عيش."
+      }
+    ],
+    "tips": [
+      "البسطرمة مالحة، فقلّل الملح خالص ودوق قبل التقديم، ونزّل البيض في الآخر عشان الصفار يفضل طري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

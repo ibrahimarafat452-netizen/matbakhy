@@ -6,7 +6,10 @@ import { AddIngredient, BasketTray, FlightLayer, IngredientTile, type Flight } f
 import { TopBar } from '../components/layout/TopBar';
 import { Skeleton } from '../components/ui/Skeleton';
 import { StateView } from '../components/ui/StateView';
+import { ev } from '@/lib/ev';
 import { useIngredients } from '../hooks/useIngredients';
+import { normalizeText } from '../../lib/ingredients/normalize';
+import { getById } from '../../lib/ingredients/taxonomy';
 import { TINT_FOR } from '../mock/ingredients';
 import { S } from '../strings/ar';
 
@@ -18,9 +21,18 @@ export default function Ingredients() {
   const [flights, setFlights] = useState<Flight[]>([]);
   const fk = useRef(0);
   const refs = useRef<Record<string, HTMLElement | null>>({});
-  const query = q.trim();
-  const filtered = useMemo(() => ing.catalog.filter((c) => !query || c.nameAr.includes(query)), [ing.catalog, query]);
-  const customs = ing.selection.filter((s) => s.custom && (!query || s.nameAr.includes(query)));
+  // Owner 2026-12-02: tolerant Arabic matching — any spelling (رز/أرز/ارز) finds the same ingredient; aliases searched too.
+  const query = normalizeText(q);
+  const filtered = useMemo(
+    () =>
+      ing.catalog.filter((c) => {
+        if (!query) return true;
+        const t = getById(c.id);
+        return [c.nameAr, ...(t?.aliases ?? [])].some((n) => normalizeText(n).includes(query));
+      }),
+    [ing.catalog, query],
+  );
+  const customs = ing.selection.filter((s) => s.custom && (!query || normalizeText(s.nameAr).includes(query)));
 
   useEffect(() => {
     if (query) return;
@@ -47,7 +59,7 @@ export default function Ingredients() {
     }
   };
   const jump = (c: typeof cat) => { setCat(c); const el = refs.current[c]; if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 200, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
-  const done = () => { ing.commit(); nav('/'); };
+  const done = () => { ev('ingredients_pick'); ing.commit(); nav('/', { state: { homeTo: 'serv' } }); };
 
   let body;
   if (ing.state === 'loading') body = <div className="grid grid-cols-3 gap-x-3 gap-y-6 px-6 pt-6">{Array.from({ length: 12 }, (_, i) => <div key={i} className="flex flex-col items-center gap-2"><Skeleton className="h-[88px] w-[88px] rounded-full" /><Skeleton className="h-4 w-14 rounded-full" /></div>)}</div>;

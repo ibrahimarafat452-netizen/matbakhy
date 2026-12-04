@@ -1,0 +1,147 @@
+{
+  "id": "eg-011",
+  "name": "ملوخية",
+  "recipe": {
+    "name": "ملوخية",
+    "description": "ملوخية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "ملوخية خضرة مفرومة أو مجمدة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة للشوربة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 15,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوربة فراخ جاهزة (بديل عن سلق الفرخة)",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ مع البصل وورق اللورا والحبهان 40 دقيقة لحد ما تستوي، وصف الشوربة واحتفظ بيها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر قطع الفراخ في السمن 5 دقايق لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن الشوربة وضيف عليها الملوخية المفرومة، وقلب على نار هادية 5-8 دقايق من غير ما تغلي غلية جامدة (عشان الملوخية ما تنزلش)."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل الطشة: دق الثوم وشوحه في السمن لحد ما يديبل، ضيف الكزبرة الناشفة وقلب لحد ما تاخد لون دهبي فاتح."
+      },
+      {
+        "order": 5,
+        "instruction": "صب الطشة على الملوخية وهي سخنة على نار هادية واسمع التششة، وقلب."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها مع أرز أبيض والفراخ محمرة، وليمون وشطة على جنب."
+      }
+    ],
+    "tips": [
+      "لما تنزّل الملوخية في الشوربة سيبها تغلي غلوة واحدة بس وطفي عليها، الغلي الكتير بيفصل ورقتها عن ميتها وبتنزل في القاع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-011"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.844Z",
+  "sources": [
+    "https://www.196flavors.com/molokhia/"
+  ],
+  "coreIds": [
+    "molokhia",
+    "chicken",
+    "garlic",
+    "dried_coriander",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

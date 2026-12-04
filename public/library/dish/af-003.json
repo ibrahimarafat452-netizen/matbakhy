@@ -1,0 +1,163 @@
+{
+  "id": "af-003",
+  "name": "شوربة فريك جزائرية",
+  "recipe": {
+    "name": "شوربة فريك جزائرية",
+    "description": "شوربة فريك جزائرية، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 6,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 90,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فريك مغسول",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مكعبات صغيرة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حمص منقوع",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صغيرة كزبرة خضرا مفرومة",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر حلو",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لترين مية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قلب اللحمة مع البصل والزيت والتوابل ونص الكزبرة في حلة على نار متوسطة 8 دقايق لحد ما اللحمة تتلون."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم المبشورة والمعجون والحمص وبعدين المية وسيب الحلة تغلي 35 دقيقة لحد ما اللحمة تستوي وتطري."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفريك بالتدريج مع التقليب عشان ما يتكتلش وسيبه على نار هادية 20 دقيقة مع التقليب من وقت للتاني لحد ما يستوي والشوربة تتقل."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف باقي الكزبرة قبل ما تطفي النار بدقيقتين وقدمها سخنة مع ليمون."
+      }
+    ],
+    "tips": [
+      "شوّح الفريك المغسول دقيقتين مع البصل قبل ما تنزّل بالمية، بيديله طعم محمص وبيمنع تعجن حباته في الشوربة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-003"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.921Z",
+  "sources": [
+    "https://elfahras.com/recipes/chorba-frik/"
+  ],
+  "coreIds": [
+    "freekeh",
+    "beef",
+    "chickpeas"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

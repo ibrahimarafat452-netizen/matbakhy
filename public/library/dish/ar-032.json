@@ -1,0 +1,186 @@
+{
+  "id": "ar-032",
+  "name": "حريرة",
+  "recipe": {
+    "name": "حريرة",
+    "description": "حريرة، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 85,
+    "totalTimeMinutes": 95,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "عدس مغسول",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حمص منقوع",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود كرفس مفروم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة وبقدونس مفرومة",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مطحونة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شعيرية رفيعة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2.5,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط البصل والكرفس ونص الأعشاب والتوابل والزيت في حلة كبيرة وقلبهم 5 لـ8 دقايق لحد ما البصل يدبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الحمص المنقوع والعدس والطماطم ومعجون الطماطم والمية وسيب الحلة تغلي على نار هادية 45 لـ60 دقيقة لحد ما البقول تستوي والحمص يتفتت بين صوابعك."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الشعيرية وباقي الأعشاب وسيبها 10 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "اخفق الدقيق مع كوب مية لحد ما يذوب خالص من غير تكتلات."
+      },
+      {
+        "order": 5,
+        "instruction": "صب خليط الدقيق على الحريرة بالتدريج مع التقليب المستمر وسيبها تغلي 10 دقايق مع التقليب لحد ما القوام يتقل."
+      },
+      {
+        "order": 6,
+        "instruction": "ظبط الملح وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اطحن نص الحمص والعدس مع الطماطم في الخلاط ورجّعهم للشوربة، عشان الحريرة تيجي كثيفة وحريرية من غير دقيق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-032"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.919Z",
+  "sources": [
+    "https://elfahras.com/recipes/harira-marocaine/"
+  ],
+  "coreIds": [
+    "lentils",
+    "chickpeas",
+    "tomato",
+    "pasta"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

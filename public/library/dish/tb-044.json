@@ -1,0 +1,114 @@
+{
+  "id": "tb-044",
+  "name": "طاجن زبادي بالأرز والبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+    "rice",
+    "yogurt"
+  ],
+  "recipe": {
+    "id": "tb-044",
+    "name": "طاجن زبادي بالأرز والبيض",
+    "description": "رز وبيض مسلوق في صلصة زبادي دافية، وجبة خفيفة بيتي.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 19,
+    "totalTimeMinutes": 29,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق البيض 10 دقايق وقشّره وقطّعه.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة وقلّب الرز المغسول دقيقتين وضيف المية والملح وغطّي 15 دقيقة على نار هادية.",
+        "durationMinutes": 17
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الزبادي مع الثوم المهروس وسخّنه على نار هادية جداً دقيقة من غير ما يغلي.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "رص الرز في طبق وفوقه البيض وصب الزبادي."
+      }
+    ],
+    "tips": [
+      "سخّن الزبادي على نار هادية جداً ومن غير غليان عشان مايتقطّعش، وحطه على الرز وهو دافي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

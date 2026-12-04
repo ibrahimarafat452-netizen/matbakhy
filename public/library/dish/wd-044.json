@@ -1,0 +1,175 @@
+{
+  "id": "wd-044",
+  "name": "بيبيمباب كوري",
+  "recipe": {
+    "name": "بيبيمباب كوري",
+    "description": "بيبيمباب كوري، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 2,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز مغسول",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة شرايح طولية",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيارة شرايح طولية",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفلة حمرا شرايح طولية",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فطر طازج متقطع",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت سمسم",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي وملح ورشة فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سبانخ",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الأرز في مية بملح لحد ما يستوي، وصفيه وحطه في طبق كبير."
+      },
+      {
+        "order": 2,
+        "instruction": "شوح شرايح الجزر في معلقة زيت صغيرة برشة ملح لحد ما تدبل، وطلعها ورصها فوق الأرز."
+      },
+      {
+        "order": 3,
+        "instruction": "كرر نفس الطريقة مع الخيار وبعدين الفلفل الأحمر، ورصهم جنب الجزر."
+      },
+      {
+        "order": 4,
+        "instruction": "قلب الفطر والسبانخ مع معلقة صويا ورشة ملح وشوحهم لحد ما يستويوا، ورصهم جنب الخضار."
+      },
+      {
+        "order": 5,
+        "instruction": "قلب اللحمة المفرومة مع باقي الصويا والثوم والعسل والفلفل الأسود وزيت السمسم، وشوحها في الطاسة 4 لـ6 دقايق لحد ما تستوي تمامًا ويتغير لونها من جوه."
+      },
+      {
+        "order": 6,
+        "instruction": "رص اللحمة جنب الخضار فوق الأرز."
+      },
+      {
+        "order": 7,
+        "instruction": "اقلي البيضة عيون في معلقة زيت لحد ما البياض يستوي تمامًا والصفار يفضل سايح، وحطها فوق كل المكونات وقدم الطبق."
+      }
+    ],
+    "tips": [
+      "رتّب الخضار على الأرز في شكل دوائر ولا تقلّبها، وقدّمها مع البيض المقلي والصوص الحار."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-044"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.901Z",
+  "sources": [
+    "https://www.justfood.tv/وصفات/30903/طريقة-عمل-بيبيمباب-الكوري"
+  ],
+  "coreIds": [
+    "rice",
+    "minced_beef",
+    "eggs",
+    "carrot",
+    "spinach"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "wd-004",
+  "name": "كاربونارا",
+  "recipe": {
+    "name": "كاربونارا",
+    "description": "مكرونة كريمي بالبيض والجبنة الرومي مع البسطرمة والتركي المدخن.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باستا",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسطرمة",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحم تركي مدخن مقطع شرايح",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صفار بيض",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الباستا في مية مغلية مملحة (حوالي 10-12 دقيقة) واحتفظ بـ 8 معالق كبيرة من مية السلق."
+      },
+      {
+        "order": 2,
+        "instruction": "قطع البسطرمة والتركي المدخن شرايح متساوية وحطهم في طاسة على النار مع الشطة لحد ما تاخد لون وتقرمش."
+      },
+      {
+        "order": 3,
+        "instruction": "في وعاء جانبي اخفق صفار البيض مع مية السلق وضيف نص كمية الجبنة الرومي واخفق كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "حط الباستا في طبق التقديم وضيف عليها خليط البسطرمة والتركي المدخن."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف خليط صفار البيض وقلب كويس لحد ما يتغطى بيه، ونكه بالملح والفلفل الأسود."
+      },
+      {
+        "order": 6,
+        "instruction": "زين بباقي الجبنة وقدمها سخنة — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      }
+    ],
+    "tips": [
+      "اضرب صفار البيض مع الجبنة بعيد عن النار، وحركه مع المكرونة الساخنة وهي خارجة من المية عشان ماتتبيّضش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-004"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.888Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/30769/%D9%83%D8%A7%D8%B1%D8%A8%D9%88%D9%86%D8%A7%D8%B1%D8%A7-%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "pasta",
+    "eggs",
+    "romi_cheese",
+    "basturma"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

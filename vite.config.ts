@@ -52,7 +52,7 @@ function apiDevPlugin(): Plugin {
         kv.clear();
         out = new Response(null, { status: 204 });
       } else if (url.startsWith('/api/quota')) out = await quotaGet({ request: webReq, env });
-      else if (url.startsWith('/api/health')) out = healthGet();
+      else if (url.startsWith('/api/health')) out = healthGet({ env });
       else if (url.startsWith('/api/recipes/generate')) out = await handleGenerate(webReq, env);
       else return next();
       res.statusCode = out.status;
@@ -84,16 +84,15 @@ const fromConfig = () => ({
       source: JSON.stringify({
         name: appConfig.name,
         short_name: appConfig.name,
-        lang: 'ar-EG',
+        lang: 'ar',
         dir: 'rtl',
         display: 'standalone',
         start_url: '/',
-        background_color: '#f8f5ec',
-        theme_color: '#f8f5ec',
+        background_color: '#0F5B3A',
+        theme_color: '#0F5B3A',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
           { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       }),

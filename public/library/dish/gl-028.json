@@ -1,0 +1,104 @@
+{
+  "id": "gl-028",
+  "name": "ساندوتش لبنة بالخيار",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "bread",
+    "labneh",
+    "cucumber"
+  ],
+  "recipe": {
+    "name": "ساندوتش لبنة بالخيار",
+    "description": "ساندوتش خفيف.",
+    "mealType": "breakfast",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 5,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبنة",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افرد اللبنة على العيش.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "حط شرايح الخيار والطماطم.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "اقفل الساندوتش وقدّمه فورًا مع شوية زيت زيتون."
+      }
+    ],
+    "tips": [
+      "افرد اللبنة على العيش بالمعلقة وحط الخيار المتفرّغ من بذره، عشان الساندوتش مايبوظش بالمية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-028"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "mt-017",
+  "name": "شوربة لحمة بالخضار",
+  "recipe": {
+    "name": "شوربة لحمة بالخضار",
+    "description": "شوربة لحمة بالخضار.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 80,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مكعبات",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق اللحمة مع البصل وورقة اللورا في لتر ونص مية وشيل الريم."
+      },
+      {
+        "order": 2,
+        "instruction": "غطّي واتركها 45 دقيقة لحد ما اللحمة تطرى — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الجزر والبطاطس مقطعين مكعبات صغيرة."
+      },
+      {
+        "order": 4,
+        "instruction": "اتركها 20 دقيقة لحد ما الخضار يطرى."
+      },
+      {
+        "order": 5,
+        "instruction": "ضبّط الملح والفلفل وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اللحمة المكعبات تتغلي وتتنضف من الرغوة قبل الخضار، وكده الشوربة ماتبقاش غامقة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-017"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "potato",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

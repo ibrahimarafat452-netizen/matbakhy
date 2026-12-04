@@ -1,0 +1,96 @@
+{
+  "id": "gl-031",
+  "name": "بيض بالبطاطس المحمّرة",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "eggs",
+    "potato"
+  ],
+  "recipe": {
+    "name": "بيض بالبطاطس المحمّرة",
+    "description": "بيض مع بطاطس مقلية.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 23,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البطاطس مكعبات صغيرة وحمّرها 10 دقايق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البصل 2 دقيقة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "اضرب البيض وصبّه فوقها وقلّب 3 دقايق.",
+        "durationMinutes": 3
+      }
+    ],
+    "tips": [
+      "بطاطس البيض لازم تتحمّر الأول لوحدها لحد ما تتدهّب، وبعدين البيض المخفوق يتحط ع النار الواطية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-031"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

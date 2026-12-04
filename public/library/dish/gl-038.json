@@ -1,0 +1,100 @@
+{
+ "id": "gl-038",
+ "name": "سلطة فاصوليا بيضا بالخيار",
+ "cuisine": "egyptian",
+ "coreIds": [
+  "white_beans",
+  "cucumber"
+ ],
+ "recipe": {
+  "name": "سلطة فاصوليا بيضا بالخيار",
+  "description": "سلطة بروتين بارد.",
+  "mealType": "lunch",
+  "dishType": "salad",
+  "servings": 3,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 0,
+  "totalTimeMinutes": 10,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "فاصوليا بيضاء مسلوقة",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "خيار",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ليمون",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الخيار والطماطم مكعبات.",
+    "durationMinutes": 5
+   },
+   {
+    "order": 2,
+    "instruction": "اخلطهم بالفاصوليا والليمون والزيت والملح.",
+    "durationMinutes": 2
+   },
+   {
+    "order": 3,
+    "instruction": "سيبه في التلاجة 10 دقايق عشان الطعم يتجانس وقدّمه بارد."
+   }
+  ],
+  "tips": [
+   "برّد الفاصوليا المسلوقة كويس قبل ما تخلطها بالخيار والطماطم، وسيب السلطة في التلاجة 10 دقايق عشان الطعم يتجانس."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "gl-038"
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03",
+ "sources": [
+  "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+ ],
+ "dishType": "salad",
+ "mealTypes": ["lunch", "dinner"]
+}

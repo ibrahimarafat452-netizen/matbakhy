@@ -1,0 +1,87 @@
+{
+  "id": "hm-058",
+  "name": "رز بالبسلة",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "rice",
+    "peas"
+  ],
+  "recipe": {
+    "name": "رز بالبسلة",
+    "description": "أرز بالبسلة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الأرز.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الأرز للسمنة والملح و3 كوبايات ماية والبسلة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "سيبه يغلي ثم غطّي على نار هادية 18 دقيقة.",
+        "durationMinutes": 18
+      }
+    ],
+    "tips": [
+      "قلّب الأرز في السمنة دقيقة قبل ما تضيف المية والبسلة، وماتفتحش الغطا وهو بيستوي عشان يفرط."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-058"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

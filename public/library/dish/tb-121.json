@@ -1,0 +1,128 @@
+{
+  "id": "tb-121",
+  "name": "كوسة محشية بالجبنة والسبانخ",
+  "cuisine": "عالمي",
+  "coreIds": [
+    "zucchini",
+    "spinach",
+    "white_cheese"
+  ],
+  "recipe": {
+    "id": "tb-121",
+    "name": "كوسة محشية بالجبنة والسبانخ",
+    "description": "كوسة مفضّية محشية سبانخ وجبنة بيضاء ومتسوّية بالفرن.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 24,
+    "totalTimeMinutes": 54,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "كوسة",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سبانخ",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 190 درجة. قسّم الكوسة نصين طولي وفضّيها بمعلقة واحتفظ باللب.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل واللب المفروم في الزيت 5 دقايق وضيف السبانخ المقطّعة 4 دقايق وصفّيها.",
+        "durationMinutes": 9
+      },
+      {
+        "order": 3,
+        "instruction": "فتّت الجبنة واخلطها مع البيض والسبانخ والملح والفلفل.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "املا الكوسة بالحشو ورصها في صينية.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها الفرن على 190 درجة لمدة 25 دقيقة لحد ما الوش يحمّر والكوسة تطرى.",
+        "durationMinutes": 25
+      }
+    ],
+    "tips": [
+      "فرّغ الكوسة بالمعلقة وسيب الجدار رفيع عشان ماتتقطعش، وصفّي السبانخ كويس قبل الحشي عشان الحشو مايسيّحش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

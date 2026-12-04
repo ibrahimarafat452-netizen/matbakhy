@@ -1,0 +1,106 @@
+{
+  "id": "eg-534",
+  "name": "ساندوتش بسطرمة بالجبنة الرومي",
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T14:30:00.000Z",
+  "coreIds": [
+    "bread",
+    "basturma",
+    "romi_cheese"
+  ],
+  "cuisine": "مصري",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ],
+  "recipe": {
+    "name": "ساندوتش بسطرمة بالجبنة الرومي",
+    "description": "ساندوتش بسطرمة بالجبنة الرومي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 7,
+    "totalTimeMinutes": 12,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش بلدي مفتوح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسطرمة شرائح",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي مبشورة",
+        "quantity": 80,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم شرائح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "جرجير",
+        "quantity": 1,
+        "unit": "handful",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الطاسة على نار وسط وحمّر شرائح البسطرمة نصف دقيقة لكل جنب لحد ما الحواف تبقى ذهبية وتطلع دهنها وريحتها.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "شيل البسطرمة وحط العيش المفتوح في نفس الطاسة دقيقة ياخد الدهن ويتحمّص من جوّه.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 3,
+        "instruction": "رص البسطرمة وجبنة الرومي المبشورة على العيش، وغطّي الطاسة دقيقة على نار هادية لحد ما الجبنة تسيح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والجرجير لو حابب، اقفل الساندوتش وقطعه نصين وقدّمه سخن.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "البسطرمة والرومي مالحة لوحدهم، فمتزوّدش ملح خالص، وسيح الجبنة على نار هادية عشان ماتفصلش زيت."
+    ],
+    "optionalAdditions": [
+      "طماطم",
+      "جرجير"
+    ],
+    "matchedIngredients": [
+      "bread",
+      "basturma",
+      "romi_cheese"
+    ],
+    "id": "eg-534"
+  }
+}

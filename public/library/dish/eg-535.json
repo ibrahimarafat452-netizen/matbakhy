@@ -1,0 +1,108 @@
+{
+  "id": "eg-535",
+  "name": "طاجن سمك بالطحينة",
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T15:45:00.000Z",
+  "coreIds": [
+    "fish",
+    "tahini"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "dinner",
+    "lunch"
+  ],
+  "recipe": {
+    "name": "طاجن سمك بالطحينة",
+    "description": "طاجن سمك بالطحينة، طبق مصري",
+    "mealType": "dinner",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سمك فيليه",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن على 190 درجة، وقطّع البصل حلقات وافرشه في قاع الطاجن.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الطحينة مع عصير ليمونة وميّة بالتدريج لحد ما تبقى سايلة زي الكريمة، وضيف رشة كمون وملح.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "رصّ فيليه السمك فوق البصل، وغطّيه بخليط الطحينة وشرائح الطماطم.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "دخّل الطاجن الفرن على 190 درجة لمدة 25 دقيقة لحد ما السمك يستوي ويتفتت بالشوكة والطحينة تبقى ذهبية من الحواف.",
+        "durationMinutes": 25
+      },
+      {
+        "order": 5,
+        "instruction": "رش بقدونس مفروم لو حابب وقدّمه سخن مع رز أبيض.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "الطحينة بتلزق لو اتسقت على نار عالية، فسيّحها بميّة باردة وافردها بإيدك؛ ولو الخليط تقل ضيف ميّة ملعقة ملعقة."
+    ],
+    "optionalAdditions": [
+      "بقدونس"
+    ],
+    "matchedIngredients": [
+      "fish",
+      "tahini"
+    ],
+    "id": "eg-535"
+  }
+}

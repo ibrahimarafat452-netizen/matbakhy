@@ -1,20 +1,35 @@
-import { Check, ChevronRight, Minus, Plus, Share2, TriangleAlert, SearchX, Timer } from 'lucide-react';
+import { HOME_COPY } from '../components/home/homeCopy';
+import { Check, ChevronRight, Flag, Minus, Plus, Share2, TriangleAlert, SearchX, Timer } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { FavButton, MetaRow, qtyText } from '../components/recipe/parts';
+import { scaleIngredientText, scaleStepText } from '@/lib/recipe-engine/scaleQty';
 import { Button, IconButton } from '../components/ui/Button';
 import { Photo } from '../components/ui/Photo';
 import { DemoBadge, Pill } from '../components/ui/Chip';
 import { RollingNumber } from '../components/ui/RollingNumber';
 import { Skeleton } from '../components/ui/Skeleton';
+import { dishTip } from '../components/ux2/dishTip';
+import { saveServings } from '../components/ux2/servings';
+import { UX2 } from '../components/world/worldFlag';
+import { CompleteSpread } from '../components/spread/CompleteSpread';
+import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { StateView } from '../components/ui/StateView';
+import { Sheet } from '../components/ui/Dialog';
+import { reportProblem } from '@/lib/api/client';
 import { TimerRing, cue, useCountdown } from '../components/ui/TimerRing';
 import { useFavorites } from '../hooks/useFavorites';
 import { useHistory } from '../hooks/useHistory';
 import { useRecipes } from '../hooks/useRecipes';
 import { useStore } from '../app/store';
 import { recipeImage } from '../mock/images';
+import { MascotCue } from '../components/mascot/MascotCue';
+import { PotHero } from '../components/recipe/PotHero';
+import { RECIPE_COPY } from '../components/recipe/recipeCopy';
+import { catalogByName } from '../components/play/catalog';
+import { IngredientCircle } from '../components/ui/IngredientCircle';
+import { useQuota } from '../hooks/useQuota';
 import type { Recipe } from '../contract';
 import { S } from '../strings/ar';
 
@@ -28,7 +43,7 @@ function StepTimer({ seconds }: { seconds: number }) {
     </div>
   );
 }
-function Group({ title, items, checked, toggle, optional }: { title: string; items: { i: number; ing: Recipe['ingredients'][number] }[]; checked: Set<number>; toggle: (i: number) => void; optional?: boolean }) {
+function Group({ title, items, checked, toggle, optional, factor = 1 }: { factor?: number; title: string; items: { i: number; ing: Recipe['ingredients'][number] }[]; checked: Set<number>; toggle: (i: number) => void; optional?: boolean }) {
   if (!items.length) return null;
   return (
     <div className="mt-4">
@@ -40,7 +55,8 @@ function Group({ title, items, checked, toggle, optional }: { title: string; ite
             <li key={i} className="border-b border-line last:border-0">
               <button type="button" aria-pressed={on} onClick={() => toggle(i)} className="touch flex min-h-14 w-full items-center gap-3 px-4 py-2 text-start">
                 <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${on ? 'border-olive bg-olive text-cream' : 'border-line'}`}>{on && <Check size={16} aria-hidden />}</span>
-                <span className={`flex-1 text-base ${on ? 'text-ink-soft line-through decoration-2' : 'font-medium'}`}>{ing.name}</span>
+                <IngredientCircle name={ing.name} image={catalogByName(ing.name)?.image} tint={catalogByName(ing.name)?.tint} size={40} />
+                <span className={`flex-1 text-base ${on ? 'text-ink-soft line-through decoration-2' : 'font-medium'}`}>{UX2 ? scaleIngredientText(ing.name, factor) : ing.name}</span>
                 <span className={`text-base ${on ? 'text-ink-soft line-through' : 'text-ink-soft'}`}>{qtyText(ing.quantity, ing.unit)}</span>
               </button>
             </li>
@@ -51,16 +67,23 @@ function Group({ title, items, checked, toggle, optional }: { title: string; ite
   );
 }
 
-export default function RecipeDetail() {
+function RecipeDetailInner() {
   const { id = '' } = useParams();
   const nav = useNavigate();
   const rec = useRecipes();
   const fav = useFavorites();
   const hist = useHistory();
-  const { pushToast } = useStore();
+  const { pushToast, servings: chosenServings } = useStore();
   const recipe = rec.getById(id);
-  const [servings, setServings] = useState(recipe?.servings ?? 2);
+  const [servings, setServings] = useState(UX2 ? chosenServings : recipe?.servings ?? 2);
+  useEffect(() => { if (UX2 && recipe?.id) saveServings(recipe.id, servings); }, [servings, recipe?.id]);
+  const quota = useQuota();
+  const [busy, setBusy] = useState(false);
   const [checked, setChecked] = useState<Set<number>>(new Set());
+  // «في غلطة؟» (owner 6:45 AM): report a problem with this recipe; stored internally, never shown back.
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportText, setReportText] = useState('');
+  const [reportBusy, setReportBusy] = useState(false);
   const { scrollY } = useScroll();
   const imgY = useTransform(scrollY, [0, 360], [0, 90]);
   const barOpacity = useTransform(scrollY, [230, 300], [0, 1]);
@@ -68,23 +91,46 @@ export default function RecipeDetail() {
 
   if (rec.detailState === 'loading') return <div aria-busy><Skeleton className="h-[360px] w-full" /><div className="space-y-4 p-6"><Skeleton className="h-10 w-2/3 rounded-full" /><Skeleton className="h-5 w-full rounded-full" /><Skeleton className="h-40 w-full rounded-card" /></div></div>;
   if (rec.detailState === 'error') return <div className="min-h-dvh"><StateView icon={TriangleAlert} tone="tomato" title={S.errors.generic.title} text={S.errors.generic.text} action={S.nav.back} onAction={() => nav(-1)} /></div>;
-  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} /></div>;
+  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} pose="sad" /></div>;
 
+  // exact photo only: the image helper falls back to a guess when the id has no match, so compare against a no-id lookup
+  const exact = recipeImage(recipe) !== recipeImage({ name: recipe.name, dishType: recipe.dishType });
+  const tip = UX2 ? (dishTip(recipe) ? RECIPE_COPY.tipPrefix + dishTip(recipe) : '') : recipe.tips[0] && recipe.tips[0].length <= 90 ? RECIPE_COPY.tipPrefix + recipe.tips[0] : '';
+  const left = quota.remaining;
+  const suggestAnother = async () => {
+    if (left <= 0 || busy) return;
+    setBusy(true);
+    const out = await rec.another();
+    setBusy(false);
+    if (out.ok && out.recipes[0]) nav(`/recipe/${out.recipes[0].id}`, { replace: true });
+  };
+  const factor = servings / (recipe.servings || servings);
   const groups = (t: string) => recipe.ingredients.map((ing, i) => ({ i, ing })).filter((x) => x.ing.ingredientType === t);
   const toggle = (i: number) => setChecked((c) => { const n = new Set(c); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const share = async () => {
     const data = { title: recipe.name, text: recipe.description, url: window.location.href };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); pushToast(S.common.shareCopied); } } catch { /* cancelled */ }
   };
+  const sendReport = async () => {
+    const text = reportText.trim();
+    if (!text || reportBusy) return;
+    setReportBusy(true);
+    try {
+      await reportProblem({ recipeId: recipe.id ?? '', recipeName: recipe.name, text });
+      pushToast(S.detail.reportDone); setReportOpen(false); setReportText('');
+    } catch { pushToast(S.detail.reportFail); }
+    setReportBusy(false);
+  };
   return (
-    <div className="pb-[112px]">
+    <div className="pb-[130px]">
       <motion.div style={{ opacity: barOpacity }} className="pointer-events-none fixed inset-x-0 top-0 z-40 mx-auto flex h-16 max-w-[430px] items-center gap-2 border-b border-line bg-cream/95 px-4 backdrop-blur-md [&>*]:pointer-events-auto">
         <IconButton label={S.nav.back} onClick={() => nav(-1)}><ChevronRight size={24} aria-hidden /></IconButton>
-        <span className="flex-1 truncate text-lg font-bold">{recipe.name}</span>
+        <span className="!pointer-events-none flex-1 truncate text-lg font-bold">{recipe.name}</span>
       </motion.div>
       <div className="relative h-[380px] overflow-hidden">
-        <motion.div style={{ y: imgY }} className="absolute inset-x-0 -top-10 bottom-0"><Photo src={recipeImage(recipe)} alt={recipe.name} layoutId={`photo-${recipe.id}`} className="h-full w-full" eager /></motion.div>
+        <motion.div style={{ y: imgY }} className="absolute inset-x-0 -top-10 bottom-0">{exact ? <Photo src={recipeImage(recipe)} alt={recipe.name} layoutId={`photo-${recipe.id}`} className="h-full w-full" eager /> : <PotHero />}</motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-transparent" />
+        <span className="absolute bottom-[104px] start-4 rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 py-1.5 text-[13.5px] font-black text-[#3b2a06] shadow-[0_4px_12px_rgba(0,0,0,0.25)]">{RECIPE_COPY.badge}</span>
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-3">
           <IconButton label={S.nav.back} onClick={() => nav(-1)} className="bg-black/30 text-white backdrop-blur-sm"><ChevronRight size={24} aria-hidden /></IconButton>
           <div className="flex gap-2">
@@ -94,14 +140,17 @@ export default function RecipeDetail() {
         </div>
       </div>
       <div className="relative -mt-8 rounded-t-[32px] bg-cream px-6 pt-8">
+        {tip && <MascotCue moment="recipeTip" inline text={tip} className="absolute end-4 -top-[76px] z-10" />}
         <DemoBadge className="mb-3 border border-line text-ink-soft" />
         <h1 className="display text-[36px]">{recipe.name}</h1>
+        {recipe.aiPrepared && <p className="mt-1 text-sm text-ink-soft">{HOME_COPY.dish.prepared}</p>}
+        <DishStoryButton name={recipe.name} />
         <p className="mt-3 text-base leading-relaxed text-ink-soft">{recipe.description}</p>
         <MetaRow recipe={recipe} servings={servings} className="mt-4 text-ink" />
 
         <section className="mt-8" aria-labelledby="sv"><h2 id="sv" className="sr-only">{S.detail.servings}</h2>
           <div className="flex items-center justify-between rounded-card border border-line bg-surface p-4">
-            <div><p className="text-base font-bold">{S.detail.servings}</p><p className="text-[15px] text-ink-soft">{S.detail.servingsNote}</p></div>
+            <div><p className="text-base font-bold">{S.detail.servings}</p><p className="text-[15px] text-ink-soft">{UX2 ? 'الكميات بتتظبط على العدد' : S.detail.servingsNote}</p></div>
             <div className="flex items-center gap-3">
               <IconButton label={S.common.fewer} onClick={() => setServings((s) => Math.max(1, s - 1))} className="border-2 border-line text-olive"><Minus size={20} aria-hidden /></IconButton>
               <span className="w-10 text-center text-3xl font-bold text-olive" role="status"><RollingNumber value={servings} /></span>
@@ -113,9 +162,9 @@ export default function RecipeDetail() {
         <section className="mt-12" aria-labelledby="ig">
           <div className="flex items-end justify-between"><h2 id="ig" className="section-title">{S.detail.ingredients}</h2><span className="text-base font-medium text-olive" aria-live="polite">{S.detail.ready(checked.size, recipe.ingredients.length)}</span></div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream-300"><motion.div className="h-full rounded-full bg-olive" animate={{ width: `${(checked.size / recipe.ingredients.length) * 100}%` }} /></div>
-          <Group title={S.detail.have} items={groups('selected')} checked={checked} toggle={toggle} />
-          <Group title={S.detail.pantry} items={groups('pantry')} checked={checked} toggle={toggle} />
-          <Group title={S.detail.optional} items={groups('optional')} checked={checked} toggle={toggle} optional />
+          <Group title={S.detail.have} items={groups('selected')} checked={checked} toggle={toggle} factor={factor} />
+          <Group title={S.detail.pantry} items={groups('pantry')} checked={checked} toggle={toggle} factor={factor} />
+          <Group title={S.detail.optional} items={groups('optional')} checked={checked} toggle={toggle} optional factor={factor} />
         </section>
 
         <section className="mt-8" aria-labelledby="st">
@@ -125,7 +174,7 @@ export default function RecipeDetail() {
               <li key={s.order} className="flex gap-4">
                 <span className="w-10 shrink-0 text-[40px] font-bold leading-none text-golden-600" aria-hidden>{s.order}</span>
                 <div className="min-w-0 flex-1 pt-1">
-                  <p className="text-lg leading-relaxed"><span className="sr-only">{`خطوة ${s.order}: `}</span>{s.instruction}</p>
+                  <p className="text-lg leading-relaxed"><span className="sr-only">{`خطوة ${s.order}: `}</span>{UX2 ? scaleStepText(s.instruction, factor) : s.instruction}</p>
                   {s.durationMinutes ? <Pill className="mt-2 bg-olive-100 text-olive">{S.results.mins(s.durationMinutes)}</Pill> : null}
                   {s.timerSeconds ? <StepTimer seconds={s.timerSeconds} /> : null}
                 </div>
@@ -133,11 +182,38 @@ export default function RecipeDetail() {
             ))}
           </ol>
           {recipe.tips.length > 0 && <div className="mt-8 rounded-card bg-golden-100 p-5"><h3 className="mb-1 font-bold text-olive">{S.detail.tips}</h3>{recipe.tips.map((t) => <p key={t} className="text-base leading-relaxed">{t}</p>)}</div>}
+          {recipe.meatOptional && (
+            <div className="mt-4 rounded-card bg-cream-200 p-5">
+              <p className="text-base leading-relaxed"><span className="font-bold text-olive">{S.detail.meatOptional}: </span>{S.detail.meatOptionalNote}</p>
+            </div>
+          )}
         </section>
+        {UX2 && <CompleteSpread dish={recipe} />}
+
+        <div className="mt-10 flex flex-col items-center gap-1 pb-4 text-center">
+          {rec.softError && !busy && <p role="alert" className="mb-2 w-full rounded-card border border-tomato/40 bg-tomato/10 px-4 py-3 text-base font-medium text-ink">{rec.softError}</p>}
+          <button type="button" disabled={left <= 0 || busy} onClick={suggestAnother} className="touch min-h-12 px-4 text-base font-bold text-olive underline decoration-olive/40 underline-offset-4 disabled:opacity-50">{busy ? RECIPE_COPY.anotherBusy : RECIPE_COPY.another}</button>
+          <p className="text-[15px] text-ink-soft" aria-live="polite">{left <= 0 ? RECIPE_COPY.none : left === 1 ? RECIPE_COPY.leftOne : RECIPE_COPY.left(left)}</p>
+          <button type="button" onClick={() => setReportOpen(true)} className="touch mt-3 inline-flex min-h-11 items-center gap-2 px-4 text-[15px] font-bold text-ink-soft"><Flag size={16} aria-hidden />{S.detail.report}</button>
+        </div>
       </div>
       <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-[430px] bg-gradient-to-t from-cream via-cream/95 to-transparent px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-6">
-        <Button size="lg" className="w-full rounded-[28px]" onClick={() => nav(`/cook/${recipe.id}`)}>{S.detail.start}</Button>
+        <Button size="lg" className="w-full rounded-[28px]" onClick={() => nav(`/cook/${recipe.id}`)}>{RECIPE_COPY.start}</Button>
       </div>
+      <Sheet open={reportOpen} onClose={() => setReportOpen(false)} title={S.detail.reportTitle}>
+        <div className="pb-2">
+          <textarea value={reportText} onChange={(e) => setReportText(e.target.value.slice(0, 280))} rows={4} placeholder={S.detail.reportPlaceholder}
+            className="w-full rounded-2xl border-[1.5px] border-line bg-surface p-4 text-[16px] leading-relaxed text-ink placeholder:text-ink-soft/70 focus:border-olive focus:outline-none" />
+          <button type="button" disabled={!reportText.trim() || reportBusy} onClick={sendReport}
+            className="touch mt-4 h-12 w-full rounded-full bg-olive text-[16px] font-bold text-cream disabled:opacity-50">{S.detail.reportSend}</button>
+        </div>
+      </Sheet>
     </div>
   );
+}
+
+/** Keyed by id so "suggest another" (same route, new id) starts with fresh servings and checked state. */
+export default function RecipeDetail() {
+  const { id = '' } = useParams();
+  return <RecipeDetailInner key={id} />;
 }

@@ -1,0 +1,85 @@
+{
+  "id": "eg-059",
+  "name": "بيض بالسجق",
+  "recipe": {
+    "name": "بيض بالسجق",
+    "description": "بيض بالسجق، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سجق بقري متقطع دوائر وسط",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون أو زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في طاسة على النار حط الزيت أو الزبدة وضيف شرايح السجق وطبخها كويس مع التقليب حوالي 5 دقايق لحد ما يتغير لونها وتنضج من جوه."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البيض مع التوابل لحد ما البيض يستوي على قد ما تحب."
+      },
+      {
+        "order": 3,
+        "instruction": "قدمه مع خضار وعيش."
+      }
+    ],
+    "tips": [
+      "حمّر دوائر السجق من الوشين الأول وشيلها من الطاسة، وبعدين اقلي البيض في نفس دهنها عشان ياخد طعمها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-059"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.872Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/26009/%D8%A8%D9%8A%D8%B6-%D9%85%D9%82%D9%84%D9%8A-%D8%A8%D8%A7%D9%84%D8%B3%D8%AC%D9%82/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D9%81%D8%B7%D9%88%D8%B1/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "eggs",
+    "sujuk"
+  ],
+  "cuisine": "مصري",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

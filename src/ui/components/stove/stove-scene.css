@@ -1,0 +1,123 @@
+/* stove scene - designer spec stove-scene-spec (2026-12-02), mock stove.html (2c2e52041564bd71).
+   Results = 3 steaming pots + floating dish cards; zoom per pot; recipe sheet; cooking mode in-scene.
+   Touch-layer rule (dc7fc41 lesson): every life layer/overlay is pointer-events:none. */
+.stove-stage{position:relative;width:100%;height:100dvh;overflow:hidden;background:#f7e9d2}
+.stove-stage .artwrap{position:absolute;inset:0;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.stove-stage.zoom .artwrap{transform:scale(1.75);transform-origin:var(--oz,50% 40%)}
+.stove-stage .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+
+/* steam - CSS life layer above each pot */
+.stove-stage .steam{position:absolute;width:34px;height:90px;pointer-events:none;opacity:.85}
+.stove-stage .steam i{position:absolute;bottom:0;width:10px;height:10px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95),transparent 70%);
+  filter:blur(3px);animation:stove-rise 2.6s ease-in infinite}
+.stove-stage .steam i:nth-child(2){left:11px;animation-delay:.9s}
+.stove-stage .steam i:nth-child(3){left:22px;animation-delay:1.7s}
+@keyframes stove-rise{0%{transform:translateY(0) scale(.7);opacity:0}
+  25%{opacity:.9}100%{transform:translateY(-85px) scale(2.1);opacity:0}}
+
+.stove-stage .topbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;
+  justify-content:space-between;align-items:center;z-index:7}
+.stove-stage .tag{background:#FFF8EC;border:2.5px solid #E3B96B;border-radius:999px;
+  padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;color:#7a3d12;
+  box-shadow:0 3px 10px rgba(90,45,8,.25);cursor:pointer;min-height:44px}
+.stove-stage .tag.plain{cursor:default}
+
+/* dish cards floating above pots */
+.stove-stage .pots{position:absolute;inset:0;transition:opacity .4s}
+.stove-stage.zoom .pots{opacity:0;pointer-events:none}
+.stove-stage .dish-pos{position:absolute;transform:translateY(-100%)}
+.stove-stage .dish{width:110px;background:rgba(255,253,247,.97);
+  border:2.5px solid #E3B96B;border-radius:16px;padding:7px 7px 8px;text-align:center;
+  box-shadow:0 6px 16px rgba(60,30,8,.3);cursor:pointer;font:inherit;
+  transition:border-color .15s;animation:stove-bob2 3.2s ease-in-out infinite}
+.stove-stage .dish-pos:nth-child(2) .dish{animation-delay:.5s}
+.stove-stage .dish-pos:nth-child(3) .dish{animation-delay:1s}
+@keyframes stove-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.stove-stage .dish:active{transform:scale(.94)}
+.stove-stage .dish img{width:123px;height:64px;object-fit:cover;border-radius:10px;pointer-events:none}
+.stove-stage .dish .nm{font-size:15.5px;font-weight:800;color:#5a3410;margin-top:5px}
+.stove-stage .dish .fant{display:inline-block;margin-top:4px;margin-inline-end:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#5a3410;color:#FFF8EC}
+.stove-stage .dish .st{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;
+  padding:3px 9px;border-radius:999px;background:#E9F3E2;color:#4a6b33}
+.stove-stage .dish .st.miss{background:#FBEFD8;color:#9A6B24}
+.stove-stage .dish.on{border-color:#B4781F;background:#FFF3D9}
+
+/* recipe sheet */
+.stove-stage .sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF8EC;
+  border-top:3.5px solid #E3B96B;border-radius:26px 26px 0 0;padding:16px 20px 20px;
+  box-shadow:0 -14px 40px rgba(90,45,8,.35);transform:translateY(105%);
+  transition:transform .5s cubic-bezier(.16,1,.3,1);max-height:62%;overflow-y:auto;z-index:8}
+.stove-stage.zoom .sheet{transform:translateY(0)}
+.stove-stage .sheet h2{margin:0;font-size:20px;color:#7a3d12}
+.stove-stage .sheet .sum{font-size:13.5px;font-weight:600;color:#8a5a2e;margin:5px 0 10px}
+.stove-stage .stepsbox{border:2px solid #E3B96B;border-radius:14px;background:#fffdf7;margin-bottom:12px}
+.stove-stage .stepsbox summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:14.5px;
+  font-weight:800;color:#7a3d12}
+.stove-stage .stepsbox summary::after{content:'▾';float:left;color:#9A6B24}
+.stove-stage .stepsbox ol{margin:0;padding:0 20px 12px 14px;font-size:13.5px;color:#5a3410;line-height:1.9}
+.stove-stage .go{width:100%;border:0;border-radius:16px;background:#9A5224;color:#FFF8EC;
+  font:inherit;font-size:17.5px;font-weight:800;padding:15px;cursor:pointer;
+  box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
+
+/* cooking mode */
+.stove-stage .cook{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 18px 26px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:9}
+.stove-stage.cooking .cook{opacity:1}
+/* the card only receives taps while cooking is visible - an invisible tappable card over the sheet was the dc7fc41 bug all over again */
+.stove-stage .stepcard{pointer-events:none}
+.stove-stage.cooking .stepcard{pointer-events:auto}
+.stove-stage.cooking .sheet{transform:translateY(105%)}
+.stove-stage .stepcard{position:relative;background:rgba(255,253,247,.98);border:3px solid #E3B96B;border-radius:22px;
+  padding:18px 18px 16px;box-shadow:0 10px 30px rgba(60,30,8,.35)}
+.stove-stage .stepcard .cnt{font-size:13px;font-weight:800;color:#9A6B24}
+.stove-stage .stepcard .txt{font-size:19px;font-weight:800;color:#5a3410;line-height:1.7;margin:8px 0 14px}
+.stove-stage .stepnav{display:flex;gap:10px}
+.stove-stage .stepnav button{flex:1;border:2.5px solid #B4781F;border-radius:14px;background:#fffdf7;
+  font:inherit;font-size:15px;font-weight:800;color:#9A5224;padding:12px;cursor:pointer;min-height:44px}
+.stove-stage .stepnav button.primary{background:#9A5224;color:#FFF8EC}
+
+/* shamsoon - same fixed spot as the fridge scene, clear of the pots */
+.stove-stage .shamsoon{position:absolute;left:4px;bottom:44px;width:96px;pointer-events:none;
+  transform-origin:50% 96%;animation:stove-rock 2.4s ease-in-out infinite;z-index:5;
+  transition:opacity .3s}
+@keyframes stove-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.stove-stage .shamsoon.gone{opacity:0;pointer-events:none}
+.stove-stage .bubble{position:absolute;left:8px;bottom:132px;background:#fffdf7;
+  transition:bottom .25s ease}
+.stove-stage .bubble{
+  border:2.5px solid #B4781F;border-radius:14px;padding:6px 8px;font-size:12.5px;
+  font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);
+  width:104px;text-align:center;animation:stove-bob 3s ease-in-out infinite;z-index:6;
+  transition:opacity .3s;pointer-events:none}
+@keyframes stove-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.stove-stage.zoom .bubble,.stove-stage.zoom .shamsoon{opacity:0;pointer-events:none}
+.stove-stage .cookSham{position:absolute;top:-38px;left:12px;width:66px;pointer-events:none;
+  transform-origin:50% 96%;animation:stove-rock 2.4s ease-in-out infinite}
+.stove-stage .plate{z-index:6;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;opacity:.9;pointer-events:none;white-space:nowrap;text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  .stove-stage *{animation-duration:.01s!important;transition-duration:.01s!important}
+  .stove-stage.zoom .artwrap{transform:none}
+}
+
+.stove-stage .plate.pill{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;color:#8a5a2e;font-weight:600;font-size:10.5px;opacity:1}
+
+/* UX pass 2: the pot itself is a touch target (not only the card floating above it) */
+.stove-stage .lines{position:absolute;top:62px;left:0;right:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.stove-stage .missline,.stove-stage .filterline{padding:4px 14px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.6;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.stove-stage .missline{background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12}
+.stove-stage .filterline{background:#FFF3D6;border:1.5px solid #C9A227;color:#7a5a12}
+.stove-stage .pothit{position:absolute;width:116px;height:120px;z-index:3;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stove-stage .tipbox{border:2px solid #E3B96B;border-radius:14px;background:#fffdf7;margin-bottom:12px;padding:11px 14px;font-size:15px;line-height:1.8;color:#5a3410}
+.stove-stage .tipbox b{color:#9A5224}
+.stove-stage .dish .miss{display:block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12;font-size:11.5px;font-weight:800;line-height:1.5}
+
+/* the ingredient list the cook can open from the dish sheet before starting (UX2) */
+.sheet .ingList { margin: 8px 0 4px; padding: 0; list-style: none; max-height: 42vh; overflow-y: auto; border: 1px solid rgba(120,80,30,.18); border-radius: 14px; background: rgba(255,252,245,.72); }
+.sheet .ingList li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid rgba(120,80,30,.12); font-size: 15px; }
+.sheet .ingList li:last-child { border-bottom: 0; }
+.sheet .ingList b { color: #8a5a12; white-space: nowrap; }
+
+/* QA 3 item 1: with «المكونات» open the sheet scrolls; the cook button stays pinned to its bottom edge so it can never be pushed below the fold */
+.stove-stage .sheet .go{position:sticky;bottom:-8px;margin-top:10px;z-index:3;box-shadow:0 -10px 0 8px #FFF8EC,0 8px 20px -6px rgba(120,60,10,.55)}

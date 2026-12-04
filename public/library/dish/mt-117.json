@@ -1,0 +1,129 @@
+{
+  "id": "mt-117",
+  "name": "سمك مقلي بالدقيق مع سلطة",
+  "recipe": {
+    "id": "mt-117",
+    "name": "سمك مقلي بالدقيق مع سلطة",
+    "description": "سمك مقلي مع سلطة طماطم وخيار.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سمك",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خيارة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضّف السمك وتبّله بالملح والكمون والليمون."
+      },
+      {
+        "order": 2,
+        "instruction": "قلّبه في الدقيق."
+      },
+      {
+        "order": 3,
+        "instruction": "اقليه في زيت سخن 4 دقايق من كل جهة — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      },
+      {
+        "order": 4,
+        "instruction": "قطّع الطماطم والخيار واعمل سلطة بالليمون."
+      },
+      {
+        "order": 5,
+        "instruction": "اتأكد إن السمك استوى."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه سخن."
+      }
+    ],
+    "tips": [
+      "لف السمك في الدقيق وانفض الزيادة، وحطه في زيت سخن جداً عشان القشرة تتقفل وماتشربش زيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish",
+    "flour"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

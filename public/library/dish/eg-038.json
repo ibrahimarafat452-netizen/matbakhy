@@ -1,0 +1,159 @@
+{
+  "id": "eg-038",
+  "name": "فراخ بانية",
+  "recipe": {
+    "name": "فراخ بانية",
+    "description": "فراخ بانية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ مفلية ومقسومة نصين رفيعين",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مبشورة أو مضروبة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفرومة",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح (معلقة للتتبيلة والباقي للبقسماط)",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضات + معلقة مية",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقسماط",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقسماط بانكو",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أوريجانو",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "غطي الفراخ بالبصل والثوم ومعلقة ملح وفلفل وسيبها في التلاجة طول الليل."
+      },
+      {
+        "order": 2,
+        "instruction": "اخفق البيض مع المية في طبق، واخلط البقسماط مع باقي الملح والبهارات في طبق تاني، وحط الدقيق في طبق تالت."
+      },
+      {
+        "order": 3,
+        "instruction": "قلّب كل قطعة في الدقيق وانفض الزيادة، وبعدين في البيض، وبعدين في البقسماط وغطيها كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن زيت في طاسة على نار متوسطة عالية، واقلي القطع 2-3 دقايق على كل وش لحد ما تاخد لون دهبي وتستوي تمامًا من جوه ومتبقاش وردي (وفرها على دفعات)."
+      },
+      {
+        "order": 5,
+        "instruction": "صفيها على ورق مطبخ وقدمها مع بصل وبقدونس. ولو عايزها بالفرن: 190 درجة حوالي 15-20 دقيقة مع القلب في النص."
+      }
+    ],
+    "tips": [
+      "بعد ما تغطي البانيه بالبقسماط اضغط عليه كويس وسيبه في التلاجة ربع ساعة قبل القلي، عشان القشرة متفكش في الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-038"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.866Z",
+  "sources": [
+    "https://sugarandgarlic.com/chicken-pane-egyptian-breaded-chicken/"
+  ],
+  "coreIds": [
+    "chicken",
+    "breadcrumbs",
+    "eggs",
+    "flour"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "eg-111",
+  "name": "ويكة نوبية",
+  "recipe": {
+    "name": "ويكة نوبية",
+    "description": "ويكة نوبية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بامية صغيرة أو وسط",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة لحم أو دجاج",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن بلدي أو زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة جافة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرن فلفل أخضر حار حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون (اختياري)",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل البامية كويس وشيل الجزء العلوي، وقطعها حلقات أو قطع صغيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "في حلة حط الشوربة وسيبها تغلي، وضيف البامية وسيبها على نار متوسطة لحد ما تستوي وتبقى طرية (حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 3,
+        "instruction": "في طاسة حمر الثوم والكزبرة الجافة في السمنة لحد ما ياخدوا لون (الطشة)."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطشة على البامية مع الملح والفلفل الحار."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف عصير الليمون حسب الرغبة وقدمها مع أرز أو عيش."
+      }
+    ],
+    "tips": [
+      "الويكة بتبقى لزجة وحلوة لو قلّبتها ع النار الهادية، وطرّي البامية الأول في شوية مرقة من غير ما تتفتت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-111"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.883Z",
+  "sources": [
+    "https://elkanananews.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d9%88%d9%8a%d9%83%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a3%d9%83%d9%84%d8%a9-%d8%b5%d8%b9%d9%8a%d8%af%d9%8a%d8%a9-%d9%84/"
+  ],
+  "coreIds": [
+    "okra",
+    "broth",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

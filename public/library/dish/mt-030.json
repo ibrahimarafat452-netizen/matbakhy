@@ -1,0 +1,116 @@
+{
+  "id": "mt-030",
+  "name": "ملوخية بالفراخ",
+  "recipe": {
+    "name": "ملوخية بالفراخ",
+    "description": "ملوخية بالفراخ والتقلية.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فرخة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملوخية مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ مع بصلة وملح 40 دقيقة لحد ما تستوي."
+      },
+      {
+        "order": 2,
+        "instruction": "هات الفراخ وصفّي المرق وسخنه."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الملوخية على المرق واتركها تغلي 5 دقايق من غير غطا."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل تقلية الثوم والكزبرة في زيت وصبها على الملوخية."
+      },
+      {
+        "order": 5,
+        "instruction": "حمّر الفراخ المسلوقة في طاسة أو فرن 200 درجة بشوية زيت وقدمها مع الملوخية والأرز."
+      }
+    ],
+    "tips": [
+      "الملوخية بالفراخ تتحط على الفرخة بعد سلقها ومرقتها، والتقلية بالثوم والكزبرة في الآخر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-030"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "molokhia"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

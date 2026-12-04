@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="شارة: 3 أيام متتالية">
+<title>3 أيام متتالية</title>
+<circle cx="36" cy="36" r="31" fill="rgba(255,182,39,.16)" stroke="#0F5B3A" stroke-width="3"/>
+<circle cx="36" cy="36" r="25" stroke="#0F5B3A" stroke-width="1.6" stroke-dasharray="2.5 4" opacity=".55"/>
+<path d="M33 18c2.4 6.5-7.5 9.8-7.5 18.2a7.5 7.5 0 0 0 15 0c0-3.3-1.5-5.2-3-7.3.9-1.8 1.5-4.2-.7-8.1z" fill="#FFB627" stroke="#0F5B3A" stroke-width="2.4"/><path d="M1 0.8 q6.5 -2 6.5 2.4 t-5.5 2.6 q5.5 0 5.5 2.6 t-7 2.6" transform="translate(33.25 48)" stroke="#0F5B3A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

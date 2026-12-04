@@ -1,0 +1,118 @@
+{
+  "id": "wd-052",
+  "name": "تورتيا إسبانية بالبطاطس",
+  "recipe": {
+    "name": "تورتيا إسبانية بالبطاطس",
+    "description": "تورتيا إسبانية بالبطاطس، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "بطاطس مقشرة شرايح رفيعة",
+        "quantity": 800,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضات",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع البطاطس شرايح رفيعة حوالي 3 مم والبصل شرايح، الرقة بتخليهم يستووا بالتساوي."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في طاسة على نار هادية وحط البطاطس والبصل والملح بحيث الزيت يغطيهم تقريبًا."
+      },
+      {
+        "order": 3,
+        "instruction": "سيبهم 25 دقيقة يستووا على هادي من غير ما يتلونوا، البطاطس بتتسلق في الزيت مش بتتقلي، وقلب برفق كل شوية."
+      },
+      {
+        "order": 4,
+        "instruction": "صفي البطاطس والبصل في مصفاة واحتفظ بالزيت لاستخدام تاني."
+      },
+      {
+        "order": 5,
+        "instruction": "اخفق البيض مع رشة ملح وقلب فيه البطاطس الدافية وسيبهم 10 دقايق، البطاطس بتشرب البيض وده سر التماسك."
+      },
+      {
+        "order": 6,
+        "instruction": "في طاسة نضيفة بمعلقتين زيت على نار متوسطة صب الخليط، وحرك الحواف لجوه أول دقيقتين وبعدين سيبها 6 دقايق لحد ما الحواف تتماسك والقلب يفضل طري."
+      },
+      {
+        "order": 7,
+        "instruction": "حط طبق مسطح فوق الطاسة واقلبها بحركة واحدة حاسمة، وزحلق التورتيا رجوع للطاسة بالوش الني لتحت."
+      },
+      {
+        "order": 8,
+        "instruction": "سيبها 5 دقايق كمان مع إدخال الحواف لجوه بمعلقة عشان الشكل يبقى دائري ناعم."
+      },
+      {
+        "order": 9,
+        "instruction": "سيبها ترتاح 5 دقايق قبل التقطيع، وبتتاكل سخنة أو بحرارة الأوضة."
+      }
+    ],
+    "tips": [
+      "سيّح البطاطس والبصل في زيت الزيتون على نار هادية من غير ما تتلوّن، وبعدين اخلطه بالبيض واقلب التورتيا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-052"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.905Z",
+  "sources": [
+    "https://hanakoleah.com/المطبخ-الاسباني/طريقه-عمل-التورتيا-الاسبانيه-بالبطاطس"
+  ],
+  "coreIds": [
+    "potato",
+    "eggs",
+    "olive_oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

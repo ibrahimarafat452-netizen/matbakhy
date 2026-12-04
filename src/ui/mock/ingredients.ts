@@ -2,14 +2,9 @@ import { TAXONOMY, type TaxonomyCategory } from '../contract/taxonomy';
 import { INGREDIENT_PHOTOS } from './images';
 
 export interface CatalogIngredient { id: string; nameAr: string; category: TaxonomyCategory; image?: string; tint: string }
-/** The brief's 49 selectable ingredients, in display order; pantry-role taxonomy items are kept for Settings only. */
-const SELECTABLE: string[] = [
-  'potato','tomato','onion','garlic','zucchini','carrot','cucumber','pepper','eggplant','peas','green_beans','spinach','molokhia','cauliflower','broccoli',
-  'chicken','beef','minced_beef','fish','tuna','eggs','fava','lentils','chickpeas',
-  'rice','pasta','bread','oats','flour',
-  'milk','white_cheese','romi_cheese','mozzarella','yogurt','cream',
-  'lemon','mushroom','olives','corn','tahini',
-];
+// Selectable = taxonomy roles main/secondary (catalog v4), in taxonomy display order. Pantry stays for Settings;
+// 'typing' entries never display (text-match only, owner 2026-12-02).
+const SELECTABLE: string[] = TAXONOMY.filter((t) => t.role === 'main' || t.role === 'secondary').map((t) => t.id);
 const TINTS = ['#F3E3C8', '#E3EAD9', '#F7E2DB', '#FAF0D7', '#E4EADF', '#F1E6D6'];
 export const CATALOG: CatalogIngredient[] = SELECTABLE.map((id, i) => {
   const t = TAXONOMY.find((x) => x.id === id)!;
@@ -17,5 +12,5 @@ export const CATALOG: CatalogIngredient[] = SELECTABLE.map((id, i) => {
 });
 export const CATEGORIES: TaxonomyCategory[] = ['vegetables', 'protein', 'carbs', 'dairy', 'extras'];
 export const PANTRY_DEFAULT = TAXONOMY.filter((t) => t.role === 'pantry').map((t) => ({ id: t.id, nameAr: t.nameAr }));
-export const USUAL_DEFAULT = ['onion', 'tomato', 'garlic', 'eggs', 'rice'];
+export const USUAL_DEFAULT = ['onion', 'tomato', 'eggs', 'rice'];
 export const TINT_FOR = (key: string) => TINTS[[...key].reduce((a, c) => a + c.charCodeAt(0), 0) % TINTS.length]!;

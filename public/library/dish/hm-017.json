@@ -1,0 +1,119 @@
+{
+  "id": "hm-017",
+  "name": "سمك مقلي بالطحينة",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "fish"
+  ],
+  "recipe": {
+    "name": "سمك مقلي بالطحينة",
+    "description": "سمك مقلي مع صوص طحينة.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 3,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 35,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضّف السمك واغسله وتبّله بالملح والكمون والليمون 10 دقايق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "قلّب السمك في الدقيق.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "سخّن الزيت وحمّر السمك 5 دقايق من كل ناحية لحد ما يستوي ويتفتفت بالشوكة.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط الطحينة مع الليمون وشوية ماية.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمه مع الصوص."
+      }
+    ],
+    "tips": [
+      "قلّب السمك في الدقيق قبل القلي على طول، وخفف الطحينة بالليمون والمية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-017"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

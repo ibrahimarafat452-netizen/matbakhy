@@ -1,0 +1,132 @@
+{
+  "id": "eg-019",
+  "name": "بامية باللحمة",
+  "recipe": {
+    "name": "بامية باللحمة",
+    "description": "بامية باللحمة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "بامية صغيرة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة ضاني أو عجل مكعبات",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مهروسة أو صلصة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوربة أو مية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر راس البامية قشرة خفيفة من غير ما تفتح الحبة عشان ما تبقاش لزجة."
+      },
+      {
+        "order": 2,
+        "instruction": "شوح اللحمة مع البصل لحد ما تتحمر، وضيف مية تغطيها واسلقها 45-60 دقيقة لحد ما تطرى قبل ما تضيف البامية — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البامية والطماطم والملح وكمل سوا على نار هادية."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل طشة الثوم بالكزبرة في السمن وصبها على البامية في آخر 10 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها مع أرز أبيض."
+      }
+    ],
+    "tips": [
+      "بلاش تفتح الغطا كتير والبامية بتستوي، واعصر ليمونة على الوش قبل التقديم، كده بتقلّل التزتيق بتاعها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-019"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.847Z",
+  "sources": [
+    "https://www.allrecipes.com/recipe/227986/egyptian-bamia/"
+  ],
+  "coreIds": [
+    "okra",
+    "beef"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

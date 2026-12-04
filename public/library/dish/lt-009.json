@@ -1,0 +1,203 @@
+{
+  "id": "lt-009",
+  "name": "شوربة التورتيلا المكسيكية",
+  "recipe": {
+    "name": "شوربة التورتيلا المكسيكية",
+    "description": "شوربة التورتيلا المكسيكية، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي مفروم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة صغيرة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صدور فراخ مخلية",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم صغيرة مقطعة مكعبات",
+        "quantity": 14,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا بيضا مسلوقة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ذرة مسلوقة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة تورتيلا ذرة صغيرة شرايح",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة مبشورة (موتزاريلا أو رومي)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبل صدور الفراخ بالملح والفلفل كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في حلة وشوح الفلفل والبصل 5 دقايق لحد ما يلينوا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم والكمون والشطة وقلب دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفراخ المتبلة والمرقة والمية والطماطم والفاصوليا والذرة، وغطي الحلة واطبخ على نار هادية 25 لـ30 دقيقة لحد ما الفراخ تستوي تمامًا وتتقطع بسهولة."
+      },
+      {
+        "order": 5,
+        "instruction": "ادهن شرايح التورتيلا زيت ورشة ملح واخبزها في فرن ساخن على 180 درجة حوالي 20 دقيقة لحد ما تبقى دهبية ومقرمشة."
+      },
+      {
+        "order": 6,
+        "instruction": "طلع الفراخ من الشوربة وفتتها بشوكتين شرايح رفيعة."
+      },
+      {
+        "order": 7,
+        "instruction": "رجع الفراخ للشوربة وقلب، ودوق وظبط الملح والفلفل."
+      },
+      {
+        "order": 8,
+        "instruction": "قدم الشوربة سخنة مزينة بشرايح التورتيلا والجبنة."
+      }
+    ],
+    "tips": [
+      "شرايح التورتيلا تتقلى أو تتحمص وتتحط ع الشوربة في آخر لحظة عشان تبقى مقرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-009"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.929Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/17781/%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%AA%D9%88%D8%B1%D8%AA%D9%8A%D9%84%D8%A7-%D8%A7%D9%84%D9%85%D9%83%D8%B3%D9%8A%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D8%A7%D8%B1%D8%A9/%D8%A7%D9%84%D8%B4%D9%88%D8%B1%D8%A8%D8%A9/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "chicken",
+    "tomato",
+    "broth",
+    "custom:corn",
+    "green_beans"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

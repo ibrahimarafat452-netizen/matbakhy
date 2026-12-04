@@ -1,0 +1,169 @@
+{
+  "id": "wd-028",
+  "name": "بيف ستروجانوف",
+  "recipe": {
+    "name": "بيف ستروجانوف",
+    "description": "بيف ستروجانوف، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "شرايح لحمة بقري",
+        "quantity": 450,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فطر متقطع",
+        "quantity": 225,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 60,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة لحمة",
+        "quantity": 125,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مستردة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كريمة",
+        "quantity": 250,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت مع الزبدة في طاسة على نار متوسطة واقلي البصل مع الفطر 10 دقايق وطلعهم."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف شرايح اللحمة لنفس الطاسة واقليها على نار عالية 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "اللحمة استوت لما يتغير لونها تمامًا وميبقاش فيها وردي."
+      },
+      {
+        "order": 4,
+        "instruction": "صب الخل مع المرقة والمستردة واللورا والملح والفلفل، ورجع البصل والفطر، وسيبهم لحد الغليان."
+      },
+      {
+        "order": 5,
+        "instruction": "سخن الكريمة في حلة منفصلة على نار هادية وضيف البقدونس وحرك."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم الستروجانوف مع الكريمة في طبق التقديم فورًا."
+      }
+    ],
+    "tips": [
+      "قطّع اللحمة شرايح رفيعة عكس الألياف وحمّرها سريع، وضيف المستردة والكريمة على نار واطية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-028"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.894Z",
+  "sources": [
+    "https://yummy.layalina.com/%D8%A8%D9%8A%D9%81-%D8%B3%D8%AA%D8%B1%D9%88%D8%AC%D8%A7%D9%86%D9%88%D9%81-beef-stroganoff-%D8%AD%D8%B6%D8%B1%D9%8A%D9%87%D8%A7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-689191.html"
+  ],
+  "coreIds": [
+    "beef",
+    "mushroom",
+    "cream"
+  ],
+  "cuisine": "روسي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

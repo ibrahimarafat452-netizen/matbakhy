@@ -1,0 +1,142 @@
+{
+  "id": "eg-018",
+  "name": "مسقعة",
+  "recipe": {
+    "name": "مسقعة",
+    "description": "مسقعة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باذنجان متوسط شرايح",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر مقطع",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم ناضجة أو علبة طماطم مهروسة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا وكزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة (اختيارية)",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس شرايح سميكة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "رش شرايح الباذنجان بملح وسيبها تتعرق ربع ساعة، نشفها وادهنها بزيت واشويها في الفرن على 190 درجة (أو اقليها) لحد ما تلين، واعمل نفس الحاجة مع شرايح البطاطس."
+      },
+      {
+        "order": 2,
+        "instruction": "شوح البصل والفلفل والثوم في زيت، ولو هتستخدم لحمة مفرومة شوحها هنا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم والبهارات وسيبها تتسبك صلصة تقيلة."
+      },
+      {
+        "order": 4,
+        "instruction": "رتب في صنية: طبقة باذنجان، طبقة بطاطس، طبقة صلصة، وكرر، واختم بالصلصة."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن على 190 درجة لمدة 15-20 دقيقة تتجمع، وقدمها مع عيش — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "ملّح شرايح الباذنجان وسيبها نص ساعة تعرق قبل القلي، كده بتقلل ماص الزيت وبيطلع قوام المسقعة مش مزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-018"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.846Z",
+  "sources": [
+    "https://www.themediterraneandish.com/egyptian-moussaka/"
+  ],
+  "coreIds": [
+    "eggplant",
+    "pepper",
+    "garlic",
+    "potato"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

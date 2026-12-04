@@ -5,17 +5,22 @@ import { aiRecipeSchema, type AiRecipe, type GenerateRequest, type MatchStatus, 
 
 export type RejectReason =
   | 'SCHEMA_INVALID' | 'SELECTED_NOT_PROVIDED' | 'FORBIDDEN_MAIN' | 'OPTIONAL_NOT_FLAGGED' | 'NO_SELECTED_USED'
-  | 'TIME_MISMATCH' | 'QUICK_TOO_LONG' | 'SERVINGS_MISMATCH' | 'STEPS_ORDER' | 'STEP_COUNT' | 'DUPLICATE' | 'NUTRITION_TEXT';
+  | 'TIME_MISMATCH' | 'QUICK_TOO_LONG' | 'SERVINGS_MISMATCH' | 'STEPS_ORDER' | 'STEP_COUNT' | 'DUPLICATE' | 'NUTRITION_TEXT' | 'HARAM';
 export interface Rejection { index: number; name?: string; reasons: { code: RejectReason; detail?: string }[] }
 export interface ValidationResult { valid: Recipe[]; rejected: Rejection[] }
 
 export interface Selected { key: string; role: Role; nameAr: string }
 export interface Context {
+  /** invent mode («فاجئني»): selected-usage rules are off — the invention picks its own catalog mains (owner-approved exception). */
+  invent?: boolean;
   selected: Selected[];
   pantryKeys: Set<string>;
   servings: number;
   quick: boolean;
   excluded: string[];
+  /** the requested meal and the device's recently served dish names (library ranking only) */
+  mealType?: GenerateRequest['mealType'];
+  recent?: string[];
 }
 
 /** Builds the validation context from a (schema-valid) request. Custom names are sanitised the same way as in the UI. */
@@ -24,14 +29,14 @@ export function buildContext(req: GenerateRequest): Context {
   const seen = new Set<string>();
   for (const i of req.ingredients) {
     const byId = i.id ? getById(i.id) : undefined; // contract v1.1: a known catalog id wins over the name
-    const r = byId ? { kind: 'catalog' as const, ingredient: byId } : resolveInput(i.name);
+    const r = byId ? { kind: 'catalog' as const, ingredient: byId } : resolveInput(i.name, { strict: true }); // server side: never guess a catalog item from a typo (سلمون->ليمون, كينوا->فينو measured); the client resolves typos before sending
     if (r.kind === 'invalid') continue;
     const s: Selected = r.kind === 'catalog' ? { key: r.ingredient.id, role: r.ingredient.role, nameAr: r.ingredient.nameAr } : { key: r.id, role: i.role ?? 'main', nameAr: r.nameAr };
     if (!seen.has(s.key)) { seen.add(s.key); selected.push(s); }
   }
   const pantryKeys = new Set<string>();
   for (const p of req.pantryIngredients) { const c = matchCatalog(p); pantryKeys.add(c ? c.id : customId(p)); }
-  return { selected, pantryKeys, servings: req.servings, quick: req.preferences.quick, excluded: req.excludedRecipeNames };
+  return { invent: req.mode === 'invent' || req.mode === 'dish', selected, pantryKeys, servings: req.servings, quick: req.preferences.quick, excluded: req.excludedRecipeNames, mealType: req.mealType, recent: req.recentRecipeNames };
 }
 
 // Longest catalog name/alias that appears as whole words inside the AI's ingredient name ("فراخ مسلوقة" -> chicken).
@@ -67,8 +72,11 @@ export function validateOne(raw: unknown, ctx: Context): { recipe?: AiRecipe; re
     const sel = selByKey.get(key) ?? ctx.selected.find((s) => s.key === customId(ing.name));
     const isSelected = !!sel;
     const isPantry = role === 'pantry' || ctx.pantryKeys.has(key);
-    if (ing.ingredientType === 'selected' && !isSelected) { add('SELECTED_NOT_PROVIDED', ing.name); continue; }
-    if (isSelected) { if (ing.ingredientType === 'selected' && sel.role === 'main') usedSelected.add(sel.key); if (ing.ingredientType === 'selected') continue; }
+    if (ing.ingredientType === 'selected') {
+      if (isSelected) { if (sel.role === 'main') usedSelected.add(sel.key); }
+      else if (!ctx.invent) { add('SELECTED_NOT_PROVIDED', ing.name); }
+      continue;
+    }
     if (isPantry) { if (ing.ingredientType !== 'pantry') add('FORBIDDEN_MAIN', `${ing.name} is pantry but typed ${ing.ingredientType}`); continue; }
     const secondary = isSelected ? sel.role === 'secondary' : role === 'secondary';
     if (!secondary) { add('FORBIDDEN_MAIN', ing.name); continue; }
@@ -78,7 +86,7 @@ export function validateOne(raw: unknown, ctx: Context): { recipe?: AiRecipe; re
   }
   for (const n of optionalNames) if (!flaggedOptional.has(n) && !r.ingredients.some((i) => normalizeText(i.name) === n && i.optional)) add('OPTIONAL_NOT_FLAGGED', `listed but not an optional ingredient: ${n}`);
   if (r.ingredients.some((i) => i.optional && i.ingredientType !== 'optional')) add('OPTIONAL_NOT_FLAGGED', 'optional flag without optional type');
-  if (usedSelected.size === 0) add('NO_SELECTED_USED');
+  if (usedSelected.size === 0 && !ctx.invent) add('NO_SELECTED_USED');
 
   if (r.totalTimeMinutes !== r.prepTimeMinutes + r.cookTimeMinutes) add('TIME_MISMATCH', `${r.prepTimeMinutes}+${r.cookTimeMinutes}!=${r.totalTimeMinutes}`);
   if (ctx.quick && r.totalTimeMinutes > 30) add('QUICK_TOO_LONG', String(r.totalTimeMinutes));

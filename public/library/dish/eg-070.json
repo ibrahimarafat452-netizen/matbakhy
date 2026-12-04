@@ -1,0 +1,153 @@
+{
+  "id": "eg-070",
+  "name": "شوربة فراخ",
+  "recipe": {
+    "name": "شوربة فراخ",
+    "description": "شوربة فراخ، طبق مصري",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 70,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فرخة (أو أوراك)",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 8,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عود كرفس",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شعرية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل وعصير ليمونة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم للتزيين",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفرخة في المية مع البصلة والجزرة والكرفس واللورا والحبهان حوالي 40 دقيقة لحد ما تستوي تمامًا (اللحم بينفصل عن العظم بسهولة)."
+      },
+      {
+        "order": 2,
+        "instruction": "طلع الفرخة وصفي المرقة، وفصص اللحم وشيل الجلد والعظم."
+      },
+      {
+        "order": 3,
+        "instruction": "في حلة حمر الشعرية في السمنة لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف المرقة والجزر والكرفس متقطعين صغير وسيبها تغلي 10 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "رجع الفراخ المفصصة وتبّل بالملح والفلفل وسيبها 5 دقايق."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها سخنة مع عصرة ليمون وبقدونس."
+      }
+    ],
+    "tips": [
+      "اسلق الفرخة على نار هادية من غير غليان عنيف، الغليان القوي بيكدّر الشوربة، وضيف الشعرية في آخر عشر دقايق بس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-070"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.874Z",
+  "sources": [
+    "https://eltaybat.com/chicken-vermicelli-soup/"
+  ],
+  "coreIds": [
+    "chicken",
+    "pasta",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

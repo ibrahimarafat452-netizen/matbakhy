@@ -1,0 +1,194 @@
+{
+  "id": "wd-050",
+  "name": "باييا خضار",
+  "recipe": {
+    "name": "باييا خضار",
+    "description": "باييا خضار، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "زيت نباتي",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة بيضا متقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فطر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم ومعلقة بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرق خضار",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "إكليل الجبل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 225,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بازلاء خضرا",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرضي شوكي",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وكزبرة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في حلة وحط البصل والثوم والفطر والفاصوليا واقليهم 3 دقايق لحد ما يطروا."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكركم والبابريكا ومعجون الطماطم والأرز وقلب كويس لحد ما الحبة تتغلف بالتوابل."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المرق وإكليل الجبل وسيبه يغلي، تبل بالملح والفلفل، وطي النار وسيبه 20 دقيقة مع تقليب كل شوية لحد ما الأرز يمتص معظم السوايل."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والبازلاء والأرضي شوكي وسيبه على نار هادية 4 لـ5 دقايق تانيين لحد ما الأرز يستوي تمامًا ويبقى طري."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف البقدونس المفروم مع التقليب وارفع من على النار."
+      },
+      {
+        "order": 6,
+        "instruction": "اغرف في طبق التقديم وزين بالكزبرة وفلفل أحمر حار لو حابب."
+      }
+    ],
+    "tips": [
+      "حمّر معجون الطماطم مع الكركم والبابريكا قبل الأرز، وخلّي الأرز ياخد مرقته من غير ما تحرّكه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-050"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.904Z",
+  "sources": [
+    "https://www.fatafeat.com/recipe/7243/طريقة-عمل-باييا-بالخضار"
+  ],
+  "coreIds": [
+    "rice",
+    "peas",
+    "green_beans"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

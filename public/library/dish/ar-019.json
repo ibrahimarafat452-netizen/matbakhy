@@ -1,0 +1,191 @@
+{
+  "id": "ar-019",
+  "name": "كبسة دجاج",
+  "recipe": {
+    "name": "كبسة دجاج",
+    "description": "كبسة دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قطع فراخ (من فرخة كاملة متقطعة)",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز بسمتي منقوع ومصفي",
+        "quantity": 2.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم ناعم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقطعة مكعبات",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر مقشر مبشور",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية سخنة",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لوز محمص للتزيين",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعفران وهيل وقرفة وبهارات مشكلة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتوابل"
+      },
+      {
+        "name": "فلفل أبيض ولومي مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتوابل"
+      },
+      {
+        "name": "جوزة الطيب وكمون وكزبرة ناشفة وملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط توابل الكبسة مع بعض في وعاء وحطها جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "سيح الزبدة في حلة كبيرة وشوح الثوم والبصل دقايق لحد ما يدبلوا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف قطع الفراخ وقلبها على نار عالية حوالي 10 دقايق لحد ما تتحمر من بره."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف معجون الطماطم والطماطم المكعبات فوق الفراخ."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الجزر وخليط التوابل وباقي البهارات وقلب كويس."
+      },
+      {
+        "order": 6,
+        "instruction": "صب المية السخنة، وغطي الحلة ووطي النار وسيب الفراخ حوالي 30 دقيقة لحد ما تستوي تمامًا وتبقى بيضا من جوه جنب العظم."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف الأرز فوق خليط الفراخ وسيبه 25 دقيقة لحد ما يستوي."
+      },
+      {
+        "order": 8,
+        "instruction": "ضيف الزبيب وغطي تاني وسيبه على نار هادية 5 لـ10 دقايق إضافية لحد ما الأرز يستوي تمامًا."
+      },
+      {
+        "order": 9,
+        "instruction": "حط الكبسة في طبق التقديم وزينها باللوز المحمص وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "شوّح البصل والثوم قبل الفراخ، وضيف الأرز المنقوع المصفي فوق الخليط وماتقلّبوش كتير عشان يفضل مفلفل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-019"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.914Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/35403/كبسة-الدجاج-على-الطريقة-السعودية/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "rice",
+    "chicken",
+    "spices"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "wd-078",
+  "name": "سوشي كاليفورنيا",
+  "recipe": {
+    "name": "سوشي كاليفورنيا",
+    "description": "لفائف سوشي بأرز سوشي وكابوريا وأفوكادو وخيار ملفوفة في ورق نوري.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 2,
+    "prepTimeMinutes": 40,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 80,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "أرز سوشي مغسول",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ورق نوري",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أصابع كابوريا",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أفوكادو مقطع مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خيار زيادة"
+      },
+      {
+        "name": "خيار مقطع مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "أفوكادو زيادة"
+      },
+      {
+        "name": "خل أرز",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "خل أبيض"
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عسل"
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط المية والأرز في قدر على النار لحد ما يغلي، وبعدين هدّي النار وسيبه يستوي ويبرد على جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الخل والملح والسكر في وعاء صغير وحطه المايكرويف أقل من دقيقة، وبعدين اخلطه مع الأرز."
+      },
+      {
+        "order": 3,
+        "instruction": "افرد ورق بلاستيك على سطح صلب وفوقه ورق النوري المقطع نصين، ووزّع طبقة أرز فوقه."
+      },
+      {
+        "order": 4,
+        "instruction": "اقلب ورق النوري بالأرز على الورق البلاستيك، ووزّع فوقه الخيار والكابوريا والأفوكادو."
+      },
+      {
+        "order": 5,
+        "instruction": "لفّ الورق كويس واضغط برفق، وكرر لحد ما تخلص الكمية."
+      },
+      {
+        "order": 6,
+        "instruction": "حط اللفائف في التلاجة 60 دقيقة، وبعدين شيل الورق البلاستيك وقطّعها قطع متساوية وقدّمها بالصويا صوص."
+      }
+    ],
+    "tips": [
+      "سيب الأرز يبرد لحد ما يبقى فاتر قبل ما تفرده على النوري، واضغط اللفة برفق عشان تمسك وتتقطع حلو."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-078"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/16809/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B3%D9%88%D8%B4%D9%8A-%D8%A7%D9%84%D9%83%D8%A7%D9%84%D9%8A%D9%81%D9%88%D8%B1%D9%86%D9%8A%D8%A7-%D8%B1%D9%88%D9%84"
+  ],
+  "coreIds": [
+    "sushi_rice",
+    "nori",
+    "crab_sticks"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

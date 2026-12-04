@@ -1,0 +1,175 @@
+{
+  "id": "lt-004",
+  "name": "إمباناداس اللحم الأرجنتينية",
+  "recipe": {
+    "name": "إمباناداس اللحم الأرجنتينية",
+    "description": "إمباناداس اللحم الأرجنتينية، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 6,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 120,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "بيضات مسلوقين مفرومين",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيتون شرايح",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للتشويح",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والملح وضيف الزبدة وافركها بصوابعك لحد ما القوام يبقى زي الفتفت."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف المية بالتدريج واعجن لحد ما تتكون عجينة، وغلفها ودخلها التلاجة ترتاح 30 دقيقة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "شوح البصل في الزيت على نار متوسطة 8 لـ10 دقايق لحد ما يبقى شفاف وطري."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف اللحمة المفرومة وحمرها 6 لـ8 دقايق مع تفتيتها بمعلقة خشب لحد ما يتغير لونها وتستوي."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف البابريكا والكمون والفلفل وقلب، وارفع من على النار وسيب الحشوة تبرد."
+      },
+      {
+        "order": 6,
+        "instruction": "بعد ما تبرد اخلط معاها البيض المسلوق المفروم والزيتون."
+      },
+      {
+        "order": 7,
+        "instruction": "افرد العجينة على سطح مهدود دقيق واقطع دوائر قطرها حوالي 12 سم."
+      },
+      {
+        "order": 8,
+        "instruction": "حط معلقتين حشوة في نص كل دائرة، وبل الأطراف مية، واقفلها نص دايرة واضغط على الأطراف كويس أو ادعكها بشوكة."
+      },
+      {
+        "order": 9,
+        "instruction": "رصها في صاج مفروش ورق زبدة واخبزها في فرن ساخن على 200 درجة 20 لـ25 دقيقة لحد ما تنتفخ وتاخد لون دهبي."
+      }
+    ],
+    "tips": [
+      "الإمباناداس بتتقفل بشوكة على الحواف، وبعدين تتحمّر في زيت سخن لحد ما تتدهب من الجهتين."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-004"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.927Z",
+  "sources": [
+    "https://maikaja.com/ar/wasfa/argentinian-beef-empanadas"
+  ],
+  "coreIds": [
+    "flour",
+    "minced_beef",
+    "eggs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

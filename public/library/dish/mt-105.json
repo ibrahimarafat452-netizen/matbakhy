@@ -1,0 +1,128 @@
+{
+  "id": "mt-105",
+  "name": "أرز بالفراخ والخضار في الفرن",
+  "recipe": {
+    "id": "mt-105",
+    "name": "أرز بالفراخ والخضار في الفرن",
+    "description": "أرز وفراخ وخضار في صينية.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أوراك فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات فراخ",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الفراخ بالملح والبهارات."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّرها في زيت 6 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "في صينية اخلط الأرز المغسول مع الجزر والبسلة والملح و3 كوب مية."
+      },
+      {
+        "order": 4,
+        "instruction": "حط الفراخ فوق الأرز وغطّي بقصدير."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 45 دقيقة — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، ودرجتها من جوه 75°م."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن الفراخ والأرز استووا."
+      }
+    ],
+    "tips": [
+      "حمّر الأوراك الأول عشان تاخد لون، وحطها فوق الأرز بعد ما تخلطه بالمية عشان العصارة تنزل عليه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

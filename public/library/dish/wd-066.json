@@ -1,0 +1,141 @@
+{
+  "id": "wd-066",
+  "name": "ماك آند تشيز",
+  "recipe": {
+    "name": "ماك آند تشيز",
+    "description": "مكرونة في صوص جبنة شيدر كريمي على الطريقة الأمريكية، بتتحمّر في الفرن.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة صغيرة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة شيدر مبشورة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "نشا"
+      },
+      {
+        "name": "جبنة بارميزان مبشورة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "شيدر زيادة"
+      },
+      {
+        "name": "جوزة الطيب",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أبيض",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة في مية مغلية وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة في وعاء على النار وضيف الدقيق وقلّب دقيقتين."
+      },
+      {
+        "order": 3,
+        "instruction": "ارفع الوعاء عن النار وضيف الحليب بالتدريج وانت بتخفق، وضيف جوزة الطيب والملح والفلفل."
+      },
+      {
+        "order": 4,
+        "instruction": "رجّع الوعاء على النار لحد ما الصوص يتقل."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف تلات أرباع الشيدر لحد ما تدوب خالص، وبعدين المكرونة."
+      },
+      {
+        "order": 6,
+        "instruction": "حط الخليط في طبق فرن، رش باقي الشيدر والبارميزان، وادخّله الفرن على 180 درجة لحد ما وشه يحمّر (حوالي 15 دقيقة)."
+      }
+    ],
+    "tips": [
+      "ضيف الحليب على الزبدة والدقيق شوية شوية وانت بتخفق بعيد عن النار، وضيف الشيدر والصوص سخن عشان يدوب ناعم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-066"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/26272/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%85%D8%A7%D9%83-%D8%A7%D9%86%D8%AF-%D8%AA%D8%B4%D9%8A%D8%B2"
+  ],
+  "coreIds": [
+    "pasta",
+    "cheddar_cheese",
+    "milk"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

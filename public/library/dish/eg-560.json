@@ -1,0 +1,218 @@
+{
+  "id": "eg-560",
+  "name": "سلطة الرنجة",
+  "recipe": {
+    "name": "سلطة الرنجة",
+    "description": "رنجة مقشّرة ومفتّتة مع طماطم وفلفل وبصل وخلطة طحينة وزبادي، سلطة شم النسيم والفطار.",
+    "mealType": "breakfast",
+    "dishType": "salad",
+    "servings": 5,
+    "prepTimeMinutes": 40,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رنجة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "طماطم مقطعة مكعبات",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خيار"
+      },
+      {
+        "name": "فلفل أخضر مقطع مكعبات صغيرة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "فلفل ألوان"
+      },
+      {
+        "name": "بصل مقطع (ينقع ساعتين في ملح وخل)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل أخضر"
+      },
+      {
+        "name": "بصل أخضر (ينقع ساعتين في ملح وخل)",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل عادي"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "طحينة زيادة ومية"
+      },
+      {
+        "name": "شبت",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "خل أبيض أو تفاح",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عصير ليمون"
+      },
+      {
+        "name": "زيت",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت زيتون"
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "شطة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "رمان",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط البصل والبصل الأخضر في وعا مع شوية ملح وخل ساعتين قبل التقديم عشان الريحة تروح."
+      },
+      {
+        "order": 2,
+        "instruction": "في وعا حط الطحينة والزبادي والخل وقلّب كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفلفل الأسود والكمون والشطة والزيت والثوم وقلّب."
+      },
+      {
+        "order": 4,
+        "instruction": "مرّر الرنجة على نار هادية من الجهتين 10 دقايق، وقشّرها وقطّعها حتت صغيرة وشيل الشوك."
+      },
+      {
+        "order": 5,
+        "instruction": "حط الرنجة في وعا كبير وضيف الطماطم والفلفل الأخضر والبصل والبصل الأخضر والشبت والبقدونس وعصير الليمون والرمان."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف خليط الطحينة وقلّب لحد ما يتمزج وقدّمها مع عيش بلدي."
+      }
+    ],
+    "tips": [
+      "فتّت الرنجة بإيدك وفتّش عن الشوك حتة حتة قبل ما تخلطها بالخضار والطحينة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-560"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D8%B3%D9%84%D8%B7%D8%A9-%D8%A7%D9%84%D8%B1%D9%86%D8%AC%D8%A9"
+  ],
+  "coreIds": [
+    "renga",
+    "tahini"
+  ],
+  "cuisine": "مصري",
+  "dishType": "salad",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

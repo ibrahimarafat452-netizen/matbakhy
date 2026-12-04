@@ -1,0 +1,133 @@
+{
+  "id": "tb-125",
+  "name": "طاجن بطاطا حلوة بالعدس",
+  "cuisine": "أفريقي",
+  "coreIds": [
+    "sweet_potato",
+    "lentils"
+  ],
+  "recipe": {
+    "id": "tb-125",
+    "name": "طاجن بطاطا حلوة بالعدس",
+    "description": "بطاطا حلوة وعدس في صلصة طماطم وتوابل دافية.",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 27,
+    "totalTimeMinutes": 42,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطا حلوة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عدس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر البطاطا وقطّعها مكعبات، وقطّع البصل والطماطم.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل 4 دقايق وضيف الثوم والكمون والقرفة والطماطم وسيبهم 5 دقايق.",
+        "durationMinutes": 9
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف العدس المغسول والبطاطا والمية والملح وسيبها على نار هادية 25 دقيقة لحد ما العدس والبطاطا يطروا.",
+        "durationMinutes": 25
+      }
+    ],
+    "tips": [
+      "قطّع البطاطا الحلوة مكعبات كبيرة شوية عشان ما تدوبش في الطاجن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

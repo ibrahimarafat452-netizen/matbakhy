@@ -1,0 +1,155 @@
+{
+  "id": "tb-116",
+  "name": "طاجن خضار بالليمون المخلي والزيتون",
+  "cuisine": "مغربي",
+  "coreIds": [
+    "potato",
+    "carrot",
+    "peas"
+  ],
+  "recipe": {
+    "id": "tb-116",
+    "name": "طاجن خضار بالليمون المخلي والزيتون",
+    "description": "طاجن مغربي من البطاطس والجزر والبسلة بالليمون المخلي والزيتون.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 32,
+    "totalTimeMinutes": 47,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ليمون مخلي",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيتون",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البطاطس والجزر مكعبات وقطّع الليمون المخلي شرائح صغيرة.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الثوم والكركم والكمون نص دقيقة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البطاطس والجزر والمية والملح وسيبها على نار هادية 20 دقيقة.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف البسلة والزيتون والليمون المخلي وسيبها 12 دقيقة لحد ما كل حاجة تطرى.",
+        "durationMinutes": 12
+      }
+    ],
+    "tips": [
+      "الليمون المخلي والزيتون مالحين، دوّق قبل ما تزود ملح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "eg-537",
+  "name": "كفتة مشوية",
+  "recipe": {
+    "name": "كفتة مشوية",
+    "description": "كفتة لحمة مفرومة بتتشوي على الفحم أو الشواية، من أشهر أكلات العزايم والعيد.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة بقري مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مبشورة ومعصورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة (طعمه أخف)"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "حبهان مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true,
+        "substitute": "قرفة بدل الحبهان"
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "طماطم صغيرة مبشورة ومعصورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "أسياخ أو أعواد خشب",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "شكّلها أصابع وشوّيها على صينية الفرن أو طاسة"
+      },
+      {
+        "name": "ليمون للتقديم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعصر البصل والطماطم المبشورين كويس من المية."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط اللحمة مع البصل والطماطم والملح والفلفل والكزبرة والحبهان والبابريكا واعجنهم كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "شكّل الكفتة أصابع على الأسياخ، وحطها في الفريزر نص ساعة عشان تتماسك."
+      },
+      {
+        "order": 4,
+        "instruction": "سخّن الفحم أو الشواية وحط الكفتة وقلّبها كل شوية لحد ما تستوي من كل الجهات (حوالي 15 لـ20 دقيقة). تعرف إنها استوت لما تبقى بنية من برّه ومفيش لون وردي جواها لما تقطع واحدة."
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمها سخنة مع الليمون والسلطة والعيش."
+      }
+    ],
+    "tips": [
+      "لو الأسياخ خشب انقعها في مية دافية 20 دقيقة قبل ما تحط عليها الكفتة.",
+      "نص ساعة في الفريزر هو اللي بيخلّي الكفتة متتفتتش على النار."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-537"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/3022/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%83%D9%81%D8%AA%D8%A9-%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A9"
+  ],
+  "coreIds": [
+    "minced_beef"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

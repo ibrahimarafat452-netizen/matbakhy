@@ -1,0 +1,160 @@
+{
+  "id": "eg-041",
+  "name": "حمام محشي",
+  "recipe": {
+    "name": "حمام محشي",
+    "description": "حمام محشي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 95,
+    "totalTimeMinutes": 105,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "حمامات متنضفين ومتنشفين",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فريك مغسول ومنقوع ومتصفي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن بلدي",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كبد وقوانص حمام مفرومة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية للسلق مع بصلة وورق لورا وحبهان",
+        "quantity": 2,
+        "unit": "l",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شوح البصل في معلقة سمن لحد ما يدبل، وضيف الكبد والقوانص المفرومة وقلب لحد ما تتحمر."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفريك المتصفي مع البهارات والقرفة والملح والفلفل والحبهان، وقلب 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف نص كوب مية وغطي على نار هادية لحد ما الفريك يشرب المية ويستوي نص استواء."
+      },
+      {
+        "order": 4,
+        "instruction": "تبّل الحمام من جوه وبره بملح وفلفل، واحشه بالفريك من غير ما تدوس — الفريك بينفخ وهو بيستوي فسيب له مكان."
+      },
+      {
+        "order": 5,
+        "instruction": "اقفل فتحة الحشو بخللة أو بدبوس الجناحات."
+      },
+      {
+        "order": 6,
+        "instruction": "اسلق الحمام في المية المغلية مع بصلة وورق لورا وحبهان على نار هادية 40 دقيقة لحد ما يستوي ويطرى."
+      },
+      {
+        "order": 7,
+        "instruction": "طلعه من الشوربة وسيبه يبرد شوية، وادهنه بالسمن الباقي من كل الجهات."
+      },
+      {
+        "order": 8,
+        "instruction": "حمره تحت الشواية مع التقليب لحد ما ياخد لون دهبي مقرمش من كل النواحي، واتأكد إن الحمام والحشو استووا تمامًا (بدون لون وردي عند الفخذ)."
+      }
+    ],
+    "tips": [
+      "اسلق الحمام نص سوى الأول في المية المتبللة، وبعدين احشيه بالفريك، كده العظم يستوي مع الحشوة في نفس التوقيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-041"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.859Z",
+  "sources": [
+    "https://tabkhetk.com/en/recipe/egyptian-stuffed-pigeon-hamam-mahshi-with-freekeh"
+  ],
+  "coreIds": [
+    "pigeon",
+    "freekeh"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

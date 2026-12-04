@@ -1,0 +1,105 @@
+{
+  "id": "hm-027",
+  "name": "حمص بالكمون والليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "chickpeas"
+  ],
+  "recipe": {
+    "name": "حمص بالكمون والليمون",
+    "description": "حمص سخن بالكمون والليمون.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "حمص مسلوق",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الحمص بميّته 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم المهروس والكمون والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "اسكب الحمص في طبق وحط الليمون والزيت.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "سخّن الحمص بمية سلقه شوية، وانزل الليمون والزيت في الآخر عشان الطعم يفضل طازة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-027"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ],
+  "kind": "both"
+}

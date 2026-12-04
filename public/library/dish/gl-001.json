@@ -1,0 +1,124 @@
+{
+  "id": "gl-001",
+  "name": "تبولة بالبرغل",
+  "cuisine": "lebanese",
+  "coreIds": [
+    "parsley",
+    "bulgur",
+    "green_onion"
+  ],
+  "recipe": {
+    "name": "تبولة بالبرغل",
+    "description": "سلطة شامية بالبقدونس والبرغل.",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 2,
+    "totalTimeMinutes": 27,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "برغل ناعم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 3,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل أخضر",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نعناع",
+        "quantity": 1,
+        "unit": "handful",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع البرغل في ماية 15 دقيقة وصفّيه واعصره.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "وأنت مستني البرغل ينقع، فرم البقدونس والنعناع والبصل الأخضر ناعم وقطّع الطماطم مكعبات صغيرة."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط كله مع الليمون وزيت الزيتون والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "سيبها 10 دقايق في التلاجة قبل التقديم."
+      }
+    ],
+    "tips": [
+      "البرغل ينقع في مية ربع ساعة ويتصفّى ويتعصر، من غير سلق، وبعدها يتخلط بالبقدونس والنعناع والطماطم والليمون."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-001"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "eg-122",
+  "name": "طاجن بطاطس باللحمة المفرومة",
+  "recipe": {
+    "name": "طاجن بطاطس باللحمة المفرومة",
+    "description": "طاجن بطاطس باللحمة المفرومة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 75,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس متوسطة مقطعة شرائح",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية أو مرق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات لحمة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في طاسة على النار سخّن الزيت وحط البصل وقلّبه لحد ما يدبل، وبعدين ضيف الثوم واللحمة المفرومة وقلّب لحد ما يتغير لونها."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم المبشورة والملح والفلفل الأسود وبهارات اللحمة، وسيبه لحد ما يتسبك ويبقى الخليط متماسك."
+      },
+      {
+        "order": 3,
+        "instruction": "نصّف البطاطس في الزيت أو اسلقها نص سوا عشان تستوي أسرع في الطاجن."
+      },
+      {
+        "order": 4,
+        "instruction": "في طاجن فرن رص طبقة بطاطس وبعدها طبقة لحمة مفرومة، وكرر الطبقات لحد ما الكمية تخلص، وصب شوية مرق أو مية."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخل الطاجن فرن متوسط الحرارة على 190 درجة من 30 لـ 40 دقيقة لحد ما كل حاجة تستوي ويبقى لونه دهبي."
+      }
+    ],
+    "tips": [
+      "قطّع البطاطس شرايح رفيعة بنفس السُمك، ورتب المفرومة المتبلة بينهم عشان الطاجن كله يستوي مع بعض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-122"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T23:06:47.440Z",
+  "sources": [
+    "https://www.youm7.com/story/2026/5/19/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B7%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D8%B7%D8%B3-%D8%A8%D8%A7%D9%84%D9%84%D8%AD%D9%85-%D8%A7%D9%84%D9%85%D9%81%D8%B1%D9%88%D9%85-%D9%81%D9%89-%D8%A7%D9%84%D9%81%D8%B1%D9%86/7420702",
+    "https://www.algomhor.com/353854"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "potato",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

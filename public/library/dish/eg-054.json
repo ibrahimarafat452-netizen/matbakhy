@@ -1,0 +1,180 @@
+{
+  "id": "eg-054",
+  "name": "سمك سنجاري",
+  "recipe": {
+    "name": "سمك سنجاري",
+    "description": "سمك سنجاري، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك (بوري أو ماكريل أو بلطي) مفتوح ومتنضف",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي حلقات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل حلقات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم حلقات",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ليمون حلقات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شبت وبقدونس وكزبرة خضرا مفرومين",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل أبيض",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات سمك",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افتح السمك ونضفه كويس بالملح والخل واغسله وسيبه يتصفي."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم الثوم والخضرة المشكلة."
+      },
+      {
+        "order": 3,
+        "instruction": "قطع الليمون والطماطم والفلفل والبصل حلقات."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط الثوم المفروم مع الكمون والملح والكزبرة الناشفة والخل وبهارات السمك وعصير الليمون."
+      },
+      {
+        "order": 5,
+        "instruction": "ادهن صينية فرن بزيت وحط فيها فويل، وحط السمك مفتوح وغطيه بالتتبيلة كويس."
+      },
+      {
+        "order": 6,
+        "instruction": "وزع الفلفل والبصل والطماطم والخضرة وعلى الوش حلقات الليمون، وصب شوية عصير ليمون ورشة زيت."
+      },
+      {
+        "order": 7,
+        "instruction": "ادخلها فرن 180 درجة نص ساعة لحد ما السمك يستوي تمامًا من جوه (اللحم يتفكك بالشوكة وميبقاش شفاف)."
+      }
+    ],
+    "tips": [
+      "افتح السمكة من ضهرها واثنيها زي الكتاب وحط الخلطة جواها، وغطي الصينية بفويل أول عشرين دقيقة عشان متنشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-054"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.871Z",
+  "sources": [
+    "https://ahlmasrnews.com/news/how-to-make/1076723/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B3%D9%85%D9%83-%D8%B3%D9%86%D8%AC%D8%A7%D8%B1%D9%8A"
+  ],
+  "coreIds": [
+    "fish",
+    "dill"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

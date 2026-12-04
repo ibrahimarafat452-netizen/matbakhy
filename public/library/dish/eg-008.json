@@ -1,0 +1,121 @@
+{
+  "id": "eg-008",
+  "name": "فول بالحمص",
+  "recipe": {
+    "name": "فول بالحمص",
+    "description": "فول بالحمص، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حمص مسلوق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل أحمر مفروم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفول والحمص مع شوية مية مغلية واهرسهم هرص خشن."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البصل والليمون والكمون والملح والفلفل وقلب."
+      },
+      {
+        "order": 3,
+        "instruction": "صب الزيت على الوش ورش البقدونس."
+      },
+      {
+        "order": 4,
+        "instruction": "قدمه دافي مع عيش بلدي."
+      }
+    ],
+    "tips": [
+      "اهرس الفول بشوية من ميته قبل الحمص، واعصر الليمون في الآخر قبل التقديم مباشرة عشان طعمه يفضل طازه وميطيرش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-008"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.843Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D9%81%D9%88%D9%84-%D8%A8%D8%A7%D9%84%D8%AD%D9%85%D8%B5"
+  ],
+  "coreIds": [
+    "fava",
+    "chickpeas"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

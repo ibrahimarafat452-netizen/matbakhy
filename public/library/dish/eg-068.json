@@ -1,0 +1,128 @@
+{
+  "id": "eg-068",
+  "name": "شوربة مج",
+  "recipe": {
+    "name": "شوربة مج",
+    "description": "شوربة مج، طبق مصري",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس أسمر مغسول ومتصفي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رأس بصل مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة دجاج أو مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم متقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بطاطس متقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الزيت في حلة كبيرة على النار وضيف البصل والثوم وقلبهم دقيقة لحد ما ريحتهم تفوح."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم والبطاطس والعدس وقلب 4-5 دقايق، وتبّل بالملح والفلفل والكمون."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المرقة أو المية وسيب الخليط يغلي لحد ما العدس يستوي تمامًا (حوالي 30-40 دقيقة)."
+      },
+      {
+        "order": 4,
+        "instruction": "اسكبها في أطباق التقديم وزينها بالبقدونس، وقدمها مع عيش."
+      }
+    ],
+    "tips": [
+      "قلي البصل المفروم في سمن لحد ما يتغمق قبل ما تحطه على وش شوربة المج، التقلية دي هي كلمة السر في طعمها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-068"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.874Z",
+  "sources": [
+    "https://yummy.layalina.com/%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%B9%D8%AF%D8%B3-%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%B1-465380.html"
+  ],
+  "coreIds": [
+    "lentils",
+    "cumin"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

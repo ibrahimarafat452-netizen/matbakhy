@@ -1,0 +1,149 @@
+{
+  "id": "eg-577",
+  "name": "فطيرة بالجبنة والزيتون",
+  "recipe": {
+    "name": "فطيرة بالجبنة والزيتون",
+    "description": "عجينة بف مغطّاة بحشوة موزاريلا وفيتا وزيتون أسود وبيض وزعتر، وبتتخبز دهبي.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عجينة بف باستري جاهزة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيتون أسود مقطع",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "معلقتين لبن"
+      },
+      {
+        "name": "جبنة فيتا أو بيضاء",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "جبنة شيدر مبشورة"
+      },
+      {
+        "name": "لبن",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زعتر مجفف",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زبدة (لدهن الوش والصينية)",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت"
+      },
+      {
+        "name": "دقيق (لفرد العجينة)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في وعا اخلط الموزاريلا والزيتون والبيض واللبن والفيتا والزعتر."
+      },
+      {
+        "order": 2,
+        "instruction": "افرد عجينة البف على سطح مرشوش بدقيق."
+      },
+      {
+        "order": 3,
+        "instruction": "وزّع الحشوة على العجينة بالتساوي."
+      },
+      {
+        "order": 4,
+        "instruction": "اطوي العجينة مستطيل أو مربع."
+      },
+      {
+        "order": 5,
+        "instruction": "ادهن وش الفطيرة بالزبدة."
+      },
+      {
+        "order": 6,
+        "instruction": "سخّن الفرن على 180 درجة."
+      },
+      {
+        "order": 7,
+        "instruction": "حط الفطيرة في صينية خبز مدهونة بالزبدة."
+      },
+      {
+        "order": 8,
+        "instruction": "اخبزها من 20 لـ25 دقيقة لحد ما تبقى دهبي ومقرمشة."
+      }
+    ],
+    "tips": [
+      "اطوي العجينة كويس وكبّس الأطراف عشان الحشوة متطلعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-577"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/33227/%D9%81%D8%B7%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%AC%D8%A8%D9%86%D8%A9-%D9%88%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86/%D9%85%D8%B9%D8%AC%D9%86%D8%A7%D8%AA/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "puff_pastry",
+    "mozzarella",
+    "olives"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast",
+    "snack"
+  ]
+}

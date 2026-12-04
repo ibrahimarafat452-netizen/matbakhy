@@ -1,0 +1,125 @@
+{
+  "id": "hm-019",
+  "name": "مكرونة بالبشاميل البيتي",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "pasta",
+    "minced_beef",
+    "milk",
+    "flour",
+    "butter"
+  ],
+  "recipe": {
+    "name": "مكرونة بالبشاميل البيتي",
+    "description": "مكرونة فرن مصرية بالبشاميل.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 5,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 65,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة 8 دقايق وصفّيها.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل واللحمة المفرومة 10 دقايق لحد ما تستوي تمامًا وتتبّل بالملح.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "اذوّب الزبدة واضرب الدقيق 2 دقيقة وضيف اللبن شوية شوية وقلّب 6 دقايق لحد ما يتخن.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "فرد نص المكرونة في صينية وحط اللحمة وغطّي بباقي المكرونة والبشاميل.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 20 دقيقة لحد ما الوش يحمّر.",
+        "durationMinutes": 20
+      }
+    ],
+    "tips": [
+      "صب البشاميل وهو سخن على المكرونة وافرده بالمعلقة لحد الأطراف عشان الوش يتحمّر كله."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-019"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,5 +1,8 @@
 # Contract changelog
 
+## 1.2.0 (2026-12-03)
+- Taxonomy snapshot (catalog v6.4), additive for consumers: `labneh` (dairy, main) added to the snapshot (it was already main in src/lib/ingredients/taxonomy.ts); `okra` and `shrimp` change role typing -> main, so they become selectable fridge tiles with drawn art (public/art/ing/ing-okra|shrimp|labneh.webp). No ids removed or renamed, schemas unchanged. Garlic stays pantry.
+
 ## 1.1.0 (2026-12-01)
 - RATE_LIMITED errors carry `error.reason`: DEVICE_DAILY | IP_DAILY | GLOBAL_DAILY | BURST.
 - New error code CHALLENGE_REQUIRED (403): the Turnstile/human check failed or is missing; the client should re-run the check and retry, not treat it as a bad request.

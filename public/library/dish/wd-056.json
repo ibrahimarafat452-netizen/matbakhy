@@ -1,0 +1,129 @@
+{
+  "id": "wd-056",
+  "name": "سمك متوسطي بالليمون والأعشاب",
+  "recipe": {
+    "name": "سمك متوسطي بالليمون والأعشاب",
+    "description": "سمك متوسطي بالليمون والأعشاب، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فيليه سمك أبيض منزوع الجلد والشوك",
+        "quantity": 680,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عصير ليمون طازج",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس طازج مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كزبرة خضرة مفرومة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح وربع صغيرة فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شرايح ليمون للتزيين",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 190 درجة ونشف قطع الفيليه كويس بمنشفة ورقية، التنشيف مهم عشان السطح يتحمر مش يتسلق ببخاره."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط زيت الزيتون مع عصير الليمون والثوم ونص كمية البقدونس والكزبرة والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "رص الفيليه في صينية مبطنة بورق زبدة وادهنه بالتتبيلة من الجهتين، وسيبه 10 دقايق بس، الليمون لو طوّل بيفكك نسيج السمك."
+      },
+      {
+        "order": 4,
+        "instruction": "حط شريحة ليمون فوق كل قطعة وادخلها الفرن على 190 درجة لمدة 12 لـ15 دقيقة حسب سماكة الفيليه — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      },
+      {
+        "order": 5,
+        "instruction": "السمك استوى لما اللحم يبقى معتم ويتفكك بسهولة بالشوكة، أو حرارة أعمق نقطة فيه 63 درجة."
+      },
+      {
+        "order": 6,
+        "instruction": "انثر باقي البقدونس والكزبرة الطازجة فوقه وقدمه سخن فورًا مع شرايح الليمون."
+      }
+    ],
+    "tips": [
+      "متسيبش السمك في الليمون أكتر من 10 دقايق قبل الفرن، لأن الليمون لو طوّل بيفكك نسيج السمك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-056"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.906Z",
+  "sources": [
+    "https://eeina.com/recipes/baked-lemon-herb-fish.html"
+  ],
+  "coreIds": [
+    "fish",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

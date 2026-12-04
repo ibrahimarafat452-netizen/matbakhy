@@ -1,0 +1,129 @@
+{
+  "id": "mt-075",
+  "name": "فراخ بالبصل والليمون والخردل على الطريقة السنغالية",
+  "recipe": {
+    "id": "mt-075",
+    "name": "فراخ بالبصل والليمون والخردل على الطريقة السنغالية",
+    "description": "فراخ بالبصل والليمون على طريقة غرب أفريقيا.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خردل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الفراخ بالملح والفلفل وعصير ليمونة وسيبها ساعة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 2,
+        "instruction": "اشوي الفراخ في الفرن 200 درجة 25 دقيقة."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر البصل شرائح مع الخردل وعصير الليمونة التانية 15 دقيقة على نار هادية."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفراخ للبصل وكوب مية."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركها 15 دقيقة، وتأكد إن الفراخ استوت."
+      },
+      {
+        "order": 6,
+        "instruction": "اطبخ الأرز بكوبين ونص مية وملح 15 دقيقة على نار هادية وقدمه مع الفراخ."
+      }
+    ],
+    "tips": [
+      "سيب الفراخ في الملح والفلفل والليمون ساعة قبل الشوي، وسيب البصل يستوي مع الخردل لحد ما يبقى صوص."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "onion",
+    "lemon"
+  ],
+  "cuisine": "سنغالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

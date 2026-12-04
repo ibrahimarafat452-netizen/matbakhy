@@ -1,0 +1,105 @@
+{
+  "id": "hm-003",
+  "name": "سجق بالبيض",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "sujuk",
+    "eggs"
+  ],
+  "recipe": {
+    "name": "سجق بالبيض",
+    "description": "فطار سريع بالسجق والبيض.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سجق بقري",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع السجق شرايح رفيعة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر السجق في طاسة من غير زيت كتير 4 دقايق لحد ما يطلّع دهنه.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البصل لو هتحطه وقلّب دقيقتين.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "اكسر البيض فوق السجق وقلّب أو سيبه عيون على نار هادية 3 دقايق لحد ما يستوي.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمه بعيش بلدي."
+      }
+    ],
+    "tips": [
+      "قطّع السجق البقري حلقات وحمّره من غير زيت، وبعدين انزل البيض في نفس الدهن اللي طلع منه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-003"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

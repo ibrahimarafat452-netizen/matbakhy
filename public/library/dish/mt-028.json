@@ -1,0 +1,117 @@
+{
+  "id": "mt-028",
+  "name": "فراخ بالمكرونة في الفرن",
+  "recipe": {
+    "name": "فراخ بالمكرونة في الفرن",
+    "description": "مكرونة فراخ بالصلصة البيضاء.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدر فراخ مسلوق مفتت",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة قلم",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة بيضاء",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة نص سوا وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل وضيف الفراخ المفتتة والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الفراخ بالمكرونة وحطها في صينية."
+      },
+      {
+        "order": 4,
+        "instruction": "صب الصلصة البيضاء من فوق."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 20 دقيقة لحد ما وجهها يحمر — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر 75°م."
+      }
+    ],
+    "tips": [
+      "اسلق المكرونة نص سلقة بس لأنها هتكمل في الفرن، وفرد الصلصة البيضاء من فوق عشان تتحمّر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-028"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "pasta"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

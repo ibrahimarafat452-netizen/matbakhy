@@ -1,0 +1,126 @@
+{
+  "id": "gl-002",
+  "name": "فتوش بالعيش المحمّص",
+  "cuisine": "lebanese",
+  "coreIds": [
+    "lettuce",
+    "cucumber",
+    "bread"
+  ],
+  "recipe": {
+    "name": "فتوش بالعيش المحمّص",
+    "description": "سلطة شامية بالعيش المقرمش.",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "خس",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سماق",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع العيش وحمّصه في الفرن على 190 درجة لمدة 5 دقايق لحد ما يقرمش.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الخضار مكعبات.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الليمون والزيت والسماق والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "قلّب الخضار بالصوص وحط العيش قبل التقديم مباشرة.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "قطّع عيش الفتوش وحمّصه في الفرن لحد ما يتقصف، وحطه ع السلطة قبل التقديم مباشرة عشان مايبلش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-002"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

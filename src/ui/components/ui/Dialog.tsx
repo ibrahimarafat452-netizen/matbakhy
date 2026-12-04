@@ -30,5 +30,14 @@ export function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel = S
   );
 }
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
-  return <Overlay open={open} onClose={onClose} sheet><h2 className="section-title mb-4">{title}</h2>{children}</Overlay>;
+  // The panel owns the height: title stays put, the body scrolls inside it, and the close button comes last.
+  // Without this the sheet could grow past the viewport and the bottom of a long story was cut off.
+  return (
+    <Overlay open={open} onClose={onClose} sheet>
+      <div className="flex max-h-[calc(100dvh-2rem)] min-h-0 flex-col">
+        <h2 className="section-title mb-4 shrink-0">{title}</h2>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">{children}</div>
+      </div>
+    </Overlay>
+  );
 }

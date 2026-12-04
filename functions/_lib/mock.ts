@@ -31,6 +31,7 @@ const ing = (name: string, type: 'selected' | 'pantry' | 'optional', over: Parti
   quantity: type === 'pantry' ? null : 1,
   unit: type === 'pantry' ? null : ('piece' as const),
   ingredientType: type,
+  core: type === 'selected',
   optional: type === 'optional',
   ...over,
 });

@@ -1,0 +1,147 @@
+{
+  "id": "wd-034",
+  "name": "أرز مقلي بالخضار",
+  "recipe": {
+    "name": "أرز مقلي بالخضار",
+    "description": "أرز مقلي بالخضار، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز مفلفل",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود كرفس مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بروكلي زهيرات صغيرة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفلة حمرا صغيرة مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بازلاء مجمدة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في طاسة واسعة على نار متوسطة وضيف البصل والكرفس وقلب 5 دقايق، وبعدين اخفق البيض وضيفه وقلب لحد ما يستوي زي الأرز المقلي."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفلفل الأحمر والبروكلي والبازلاء والصويا والفلفل الأسود وقلب 10 دقايق لحد ما الخضار يدبل."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الأرز المفلفل واخلط وسيبه على النار 15 دقيقة لحد ما النكهات تتمازج."
+      },
+      {
+        "order": 4,
+        "instruction": "قدمه سخن جنب فراخ أو لحمة مشوية حسب الرغبة."
+      }
+    ],
+    "tips": [
+      "استخدم أرز مفلفل ومبرد، وقلّب الخضار على نار عالية قبل الأرز عشان تفضل مقرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-034"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.896Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/18860/%D8%A3%D8%B1%D8%B2-%D9%85%D9%82%D9%84%D9%8A-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1-%D8%B3%D8%B1%D9%8A%D8%B9-%D9%88%D8%B3%D9%87%D9%84/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "rice",
+    "broccoli",
+    "peas",
+    "soy_sauce",
+    "eggs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

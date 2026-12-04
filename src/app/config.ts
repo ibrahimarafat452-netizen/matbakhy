@@ -1,8 +1,8 @@
 // The ONLY place the app name lives. Everything user-visible (header, page title, PWA manifest, footer) reads it.
-// Name confirmed by Ibrahim 2026-12-01 (via main): مطبخي / Matbakhy. Change it here and nowhere else.
+// Name picked by Ibrahim 2026-12-03 (via main): مطبخ سندس. Change it here and nowhere else.
 export const appConfig = {
-  name: 'مطبخي',
-  nameLatin: 'Matbakhy',
+  name: 'مطبخ سندس',
+  nameLatin: 'Matbakh Sundus',
   tagline: 'النهارده هتاكل إيه؟',
   nameStatus: 'confirmed',
 } as const;

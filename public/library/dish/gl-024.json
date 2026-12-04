@@ -1,0 +1,118 @@
+{
+ "id": "gl-024",
+ "name": "مكرونة بصلصة التونة والفلفل",
+ "cuisine": "egyptian",
+ "coreIds": [
+  "pasta",
+  "tuna",
+  "pepper"
+ ],
+ "recipe": {
+  "name": "مكرونة بصلصة التونة والفلفل",
+  "description": "مكرونة بالتونة والفلفل في صلصة.",
+  "mealType": "lunch",
+  "dishType": "pasta",
+  "servings": 3,
+  "prepTimeMinutes": 8,
+  "cookTimeMinutes": 20,
+  "totalTimeMinutes": 28,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "مكرونة",
+    "quantity": 250,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "تونة معلّبة",
+    "quantity": 1,
+    "unit": "can",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 2,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اسلق المكرونة 10 دقايق وصفّيها.",
+    "durationMinutes": 10
+   },
+   {
+    "order": 2,
+    "instruction": "حمّر الفلفل المقطّع والثوم 4 دقايق.",
+    "durationMinutes": 4
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الطماطم المبشورة والملح 6 دقايق.",
+    "durationMinutes": 6
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف التونة وقلّب دقيقتين ثم اخلطها بالمكرونة.",
+    "durationMinutes": 3
+   }
+  ],
+  "tips": [
+   "اخلط المكرونة بالصلصة وهي سخنة، ولو نشفت ضيف شوية من مية سلقها عشان تلزق في الحبة."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "gl-024"
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03",
+ "sources": [
+  "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+ ],
+ "dishType": "pasta",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

@@ -1,0 +1,108 @@
+// Recipe library contract (owner decision 2026-12-02, via main): a strong core-ingredient match serves a
+// library dish with no AI call; AI-generated dishes are stored back so the library grows.
+// Two tiers: the reviewed base library ships as static assets (public/library/), auto-added dishes live in KV.
+import { z } from 'zod';
+import { aiRecipeSchema, dishTypeSchema } from './schema';
+
+/** One line of the matching index. coreIds are taxonomy ids; ingredients outside the catalog use custom:<normalized>. */
+export const libraryIndexEntrySchema = z.strictObject({
+  id: z.string().min(1).max(60),
+  name: z.string().min(1).max(80),
+  cuisine: z.string().max(40).optional(),
+  /** every one of these must be present in the user's selection for a strong match (owner rule: secondary differences tolerated) */
+  coreIds: z.array(z.string().min(1).max(60)).min(1).max(12),
+  /** the 1-3 ids that make the dish THE dish (scripts/defining.json, one line per dish). A dish is hidden only when one of these is missing with no swap. Absent = derived from coreIds (protein, starch, anything the name says). */
+  defIds: z.array(z.string().min(1).max(60)).min(1).max(3).optional(),
+  /** every catalog id the dish's full ingredient list names (generated from the dish files by the phrase resolver).
+   *  coreIds says what the dish IS; allIds says what it USES, which is what a cook's pick is matched against. */
+  allIds: z.array(z.string().min(1).max(60)).max(60).optional(),
+  /** false until the reviewer passes the dish (seed core/secondary split is a proposal until then) */
+  /** owner rule 2026-12-04 (via main): a missing ingredient the reviewer gave a substitute for is tolerable and
+   *  is NAMED in the label; a missing core ingredient with no substitute blocks the dish. `for` is the ingredient
+   *  name as the dish writes it, `text` the swap the reviewer approved. Absent = nothing is substitutable. */
+  swaps: z.array(z.strictObject({ for: z.string().min(1).max(80), text: z.string().min(1).max(120) })).max(16).optional(),
+  /** every id the dish REQUIRES: its essential (core:true) ids plus its needed (core:false, optional:false) ids.
+   *  Optional ids are never listed. Absent = coreIds only (the shipped tier carries no needed split yet). */
+  reqIds: z.array(z.string().min(1).max(60)).max(60).optional(),
+  reviewed: z.boolean(),
+  /** true when a full dish file ships with the static tier (public/library/dish/<id>.json); absent/false = index-only, not serveable */
+  hasContent: z.boolean().optional(),
+  /** meal fit + dish family (scripts/classify-library.py for the static tier, the AI's own fields for live dishes). Absent = unclassified. */
+  dishType: dishTypeSchema.optional(),
+  mealTypes: z.array(z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'pickles'])).max(4).optional(),
+  /** true when the item is served as it is (bread, pickles, tahini, a cold salad, yogurt): no steps to cook.
+   *  The spread shows it as «تتقدّم زي ما هي» instead of opening a step screen (Ibrahim via main 2026-12-03). */
+  servedAsIs: z.boolean().optional(),
+  /** what the record is (Ibrahim via main 2026-12-04): 'dish' (default) is served as a main dish; 'side' only appears under «كمّل سفرتك» and never as a dish
+   *  (not matched, not searched, not counted as a dish); 'both' is a dish AND a side. One record, never two. */
+  kind: z.enum(['dish', 'side', 'both']).optional(),
+  /** preference tags (public/library/tags.json, merged at load). Absent = untagged: never matches a selected preference. */
+  healthy: z.boolean().optional(),
+  quick: z.boolean().optional(),
+  economy: z.boolean().optional(),
+  /** live-intake dishes are stored in ONE KV batch key per generation (free-tier write budget: 1 write for the whole
+   *  batch instead of one per dish). Absent = a static dish or an older per-dish key. */
+  batch: z.string().max(40).optional(),
+  /** a cured dish (فسيخ, ملوحة, مخلل): the days it needs before it is ready. Mirrors the dish schema: the static index is
+   *  generated from the dish files, so any field a dish may carry must also parse here. A field missing here fails the
+   *  WHOLE index and silently empties the library (found 2026-12-04: four pickles with curingDays took the library down
+   *  on staging: every request fell through to the AI chain and answered 503). */
+  curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
+});
+export const libraryIndexSchema = z.array(libraryIndexEntrySchema).max(5000);
+export type LibraryIndexEntry = z.infer<typeof libraryIndexEntrySchema>;
+
+/** A full stored recipe. KV value at lib:dish:<id>. Never carries user data: dish content + metadata only. */
+export const libraryDishSchema = z.strictObject({
+  id: z.string().min(1).max(60),
+  name: z.string().min(1).max(80),
+  /** Classification and matching metadata live IN the dish (single source of truth); the static index is generated from these files. */
+  cuisine: z.string().max(40).optional(),
+  coreIds: z.array(z.string().min(1).max(60)).min(1).max(12).optional(),
+  dishType: dishTypeSchema.optional(),
+  mealTypes: z.array(z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'pickles'])).max(4).optional(),
+  recipe: aiRecipeSchema,
+  reviewed: z.boolean(),
+  source: z.enum(['pipeline', 'live']),
+  addedAt: z.string().max(40),
+  /** pipeline honesty log: the sources actually read. Internal metadata, stripped at serve (loadLibraryDish returns recipe only).
+   *  Cap 500: percent-encoded Arabic URLs legitimately run ~360 chars (v11 content); the old 300 was sized for Latin URLs. */
+  sources: z.array(z.string().max(500)).max(10).optional(),
+  /** a سفرة item served as it is (pickles, tahini, bread, a cold salad): no cooking steps */
+  servedAsIs: z.boolean().optional(),
+  /** what the record is (Ibrahim via main 2026-12-04): 'dish' (default) is served as a main dish; 'side' only appears under «كمّل سفرتك» and never as a dish
+   *  (not matched, not searched, not counted as a dish); 'both' is a dish AND a side. One record, never two. */
+  kind: z.enum(['dish', 'side', 'both']).optional(),
+  /** a cured dish (فسيخ, ملوحة, مخلل): the days it needs before it is ready. Display only; cookTimeMinutes stays 0. */
+  curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
+});
+export type LibraryDish = z.infer<typeof libraryDishSchema>;
+
+/** Auto-added (live) dishes are appended to this KV key: a JSON array of index entries. */
+export const LIBRARY_KV_INDEX_KEY = 'lib:index';
+export const libraryKvKey = (id: string) => `lib:dish:${id}`;
+/** One KV value holding every dish a single intake stored: { [dishId]: dish }. The index entry carries the batch id. */
+export const libraryBatchKey = (batch: string) => `lib:batch:${batch}`;
+
+/** Preference tags, one record per dish id (public/library/tags.json). Data only; a backend can serve the same shape. */
+export const dishTagSchema = z.strictObject({ id: z.string().min(1).max(60), healthy: z.boolean(), quick: z.boolean(), economy: z.boolean() });
+export const dishTagsSchema = z.array(dishTagSchema).max(5000);
+export type DishTag = z.infer<typeof dishTagSchema>;
+
+export interface PrefFlags { healthy?: boolean; quick?: boolean; economy?: boolean; hearty?: boolean }
+const PREF_KEYS = ['healthy', 'quick', 'economy'] as const;
+/** Multi-select semantics: every selected preference must hold (AND). Untagged dishes never satisfy a selected preference. */
+export const fitsPrefs = (e: PrefFlags, prefs: PrefFlags): boolean => PREF_KEYS.every((k) => !prefs[k] || e[k] === true);
+/** Gradual widening: when fewer than `min` dishes fit every selected preference, drop preferences one at a time
+ *  (economy first, then quick, healthy last) until enough fit. Returns the kept dishes and the preferences that were dropped. */
+export function widenByPrefs<T extends PrefFlags>(items: T[], prefs: PrefFlags, min = 3): { items: T[]; dropped: Array<(typeof PREF_KEYS)[number]> } {
+  const cur: PrefFlags = { ...prefs };
+  const dropped: Array<(typeof PREF_KEYS)[number]> = [];
+  let kept = items.filter((e) => fitsPrefs(e, cur));
+  for (const k of ['economy', 'quick', 'healthy'] as const) {
+    if (kept.length >= min || !cur[k]) continue;
+    cur[k] = false; dropped.push(k);
+    kept = items.filter((e) => fitsPrefs(e, cur));
+  }
+  return { items: kept, dropped };
+}

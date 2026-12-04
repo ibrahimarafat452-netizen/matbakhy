@@ -1,0 +1,119 @@
+{
+  "id": "eg-130",
+  "name": "توست بالجبنة في الفرن",
+  "recipe": {
+    "name": "توست بالجبنة في الفرن",
+    "description": "توست بالجبنة في الفرن، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "sandwich",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "شرايح توست",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شرايح جبنة شيدر",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شرايح جبنة رومي",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جرجير للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن على 190 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "ادهن التوست بالزبدة."
+      },
+      {
+        "order": 3,
+        "instruction": "حط الجبنة فوق التوست، ورص الشرايح في صينية عليها ورق زبدة."
+      },
+      {
+        "order": 4,
+        "instruction": "دخّل الصينية الفرن على 190 درجة لمدة حوالي 5 دقايق لحد ما الجبنة تدوب."
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمه مع جرجير طازة."
+      }
+    ],
+    "tips": [
+      "حط الجبنة الرومي تحت الموتزاريلا عشان تدوب بدري، وخلي التوست في الفرن لحد ما أطرافه تحمر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-130"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T05:02:51.659Z",
+  "sources": [
+    "https://www.masrtimes.com/423792"
+  ],
+  "coreIds": [
+    "bread",
+    "cheddar_cheese",
+    "romi_cheese",
+    "mozzarella"
+  ],
+  "cuisine": "مصري",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

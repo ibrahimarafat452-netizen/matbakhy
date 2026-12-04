@@ -1,0 +1,140 @@
+{
+  "id": "eg-043",
+  "name": "طاجن لحمة بالبصل",
+  "recipe": {
+    "name": "طاجن لحمة بالبصل",
+    "description": "طاجن لحمة بالبصل، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 5,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 135,
+    "totalTimeMinutes": 150,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة ناعمة (فلتو أو موزة)",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة حلقات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار وفلفل رومي حلقات",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كبير مرق لحمة (وكوبين للإضافة في آخر الخطوات)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود وكبابة صيني وجوزة طيب وحبهان مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق اللحمة على نار هادية لحد ما تستوي وتطرى تمامًا واحتفظ بالمرق (الوقت بيختلف حسب نوع اللحمة وحجم القطع)."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاجن حط الزبدة وشوح اللحمة مع رشة ملح وفلفل لحد ما يتغير لونها."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم وقلب لحد ما ريحته تفوح، وضيف البهارات والفلفل الحار والبصل وقلب لحد ما يدهّب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والصلصة والسكر والفلفل الرومي، وقلب لحد ما ريحتهم تفوح، وغطي وسيب لحد ما تبقى صلصة تقيلة."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف مرق اللحمة السخن وسيب الطاجن على النار لحد ما اللحمة تتشرب من الصلصة، وقدمه مع أرز أبيض أو بالشعرية."
+      }
+    ],
+    "tips": [
+      "اختار قطعة فلتو أو موزة متخططة بدهن خفيف، اللحمة الخالية من الدهن خالص بتنشف في الطواجن الطويلة مهما غطيتها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-043"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.866Z",
+  "sources": [
+    "https://www.youm7.com/story/2021/7/21/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B7%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%84%D8%AD%D9%85%D8%A9-%D8%A8%D8%A7%D9%84%D8%A8%D8%B5%D9%84/5397854"
+  ],
+  "coreIds": [
+    "beef",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

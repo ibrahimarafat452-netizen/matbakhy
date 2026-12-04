@@ -1,0 +1,176 @@
+{
+  "id": "eg-580",
+  "name": "شوربة كريمة الفراخ بالمشروم",
+  "recipe": {
+    "name": "شوربة كريمة الفراخ بالمشروم",
+    "description": "شوربة كريمية بصدور الفراخ والمشروم والحليب والكريمة والزعتر.",
+    "mealType": "lunch",
+    "dishType": "soup",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 80,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ مكعبات",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فطر (مشروم) شرايح",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ (قشطة)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "حليب مع معلقة دقيق زيادة"
+      },
+      {
+        "name": "مرق دجاج",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية ومكعب مرقة"
+      },
+      {
+        "name": "حليب",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "مرق"
+      },
+      {
+        "name": "بصل مفروم ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل أخضر"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "نشا"
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة"
+      },
+      {
+        "name": "زعتر مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بقدونس للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزيت على نار متوسطة وضيف البصل وقلّبه لحد ما يدبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم دقيقة وبعدين الدجاج وقلّبه لحد ما لونه يتغير."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المشروم وقلّب، وبعدين الدقيق وقلّب كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الملح والفلفل الأسود والزعتر وقلّب."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف المرق والحليب والكريمة وقلّب باستمرار لحد ما الخليط يغلي."
+      },
+      {
+        "order": 6,
+        "instruction": "اسكبها في أطباق وزيّنها بالبقدونس وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "قلّب باستمرار بعد الحليب عشان الدقيق ميتكتلش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-580"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC-%D8%A8%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D9%85-%D9%88%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85%D8%A9"
+  ],
+  "coreIds": [
+    "chicken",
+    "mushroom",
+    "cream"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

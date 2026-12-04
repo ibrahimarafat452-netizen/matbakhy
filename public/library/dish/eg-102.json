@@ -1,0 +1,105 @@
+{
+  "id": "eg-102",
+  "name": "أرز بالشعرية",
+  "recipe": {
+    "name": "أرز بالشعرية",
+    "description": "أرز بالشعرية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز مصري",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فنجان صغير شعرية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمر الشعرية في الزيت مع التقليب المستمر لحد ما تاخد اللون الدهبي الفاتح."
+      },
+      {
+        "order": 2,
+        "instruction": "اغسل الأرز كويس وصفيه من المية."
+      },
+      {
+        "order": 3,
+        "instruction": "صب الأرز على الشعرية وقلب كام مرة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف المية والملح وقلب مرة واحدة بس عشان الأرز ميتعجنش."
+      },
+      {
+        "order": 5,
+        "instruction": "أول ما الأرز يتشرب المية وطي النار."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبه حوالي 25 دقيقة لحد ما يستوي تمامًا وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "حمّر الشعرية في الزيت لحد ما تاخد لون ذهبي غامق بس مش محروق، اللون ده هو اللي بيدي الأرز طعمه ولونه المميز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-102"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.880Z",
+  "sources": [
+    "https://www.foodtodayeg.com/Section-1/وصفات/طريقة-عمل-الأرز-بالشعرية-25103"
+  ],
+  "coreIds": [
+    "rice",
+    "pasta",
+    "oil"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

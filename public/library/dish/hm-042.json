@@ -1,0 +1,111 @@
+{
+  "id": "hm-042",
+  "name": "ملوخية بالثوم والكزبرة",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "molokhia"
+  ],
+  "recipe": {
+    "name": "ملوخية بالثوم والكزبرة",
+    "description": "ملوخية خضرا بالتقلية.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "ملوخية مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن المرقة لحد الغليان وضيف الملوخية وقلّب.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "سيبها على نار هادية 10 دقايق من غير ما تغلي جامد.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر الثوم المهروس والكزبرة في السمنة لحد ما ريحتهم تفوح، حوالي دقيقة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف التقلية على الملوخية وهي سخنة وقلّب.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمها مع أرز أو عيش."
+      }
+    ],
+    "tips": [
+      "الثوم والكزبرة يتحمّروا في سمنة سخنة وينزلوا ع الملوخية فوراً، وكده الطعم يفوح صح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-042"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

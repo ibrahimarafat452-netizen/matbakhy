@@ -1,0 +1,100 @@
+{
+  "id": "eg-086",
+  "name": "مهلبية قمر الدين",
+  "recipe": {
+    "name": "مهلبية قمر الدين",
+    "description": "مهلبية قمر الدين، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 155,
+    "totalTimeMinutes": 170,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "قمر الدين",
+        "quantity": 350,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكسرات للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة على النار حط المية والسكر وقمر الدين وقلب لحد ما يتجانس تمامًا."
+      },
+      {
+        "order": 2,
+        "instruction": "في طبق جنبي دوب النشا في شوية مية."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف خليط النشا على الحلة وقلب لحد ما يوصل للقوام المناسب (يتقل)."
+      },
+      {
+        "order": 4,
+        "instruction": "صبها في كاسات التقديم وزين بالمكسرات."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها التلاجة حوالي ساعتين لحد ما تتماسك وتبرد."
+      }
+    ],
+    "tips": [
+      "قطّع قمر الدين وانقعه في مية دافية من الليل لحد ما يدوب خالص، وبعدين اضربه في الخلاط قبل النشا عشان ميتبقاش فيه قطع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-086"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.877Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/11918/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%d8%b9%d9%85%d9%84-%d9%85%d9%87%d9%84%d8%a8%d9%8a%d8%a9-%d9%82%d9%85%d8%b1-%d8%a7%d9%84%d8%af%d9%8a%d9%86"
+  ],
+  "coreIds": [
+    "qamar_el_din",
+    "cornstarch"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

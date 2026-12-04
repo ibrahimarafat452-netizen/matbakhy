@@ -2,8 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { createStore, type Backend } from '../../src/services/storage/versionedStore';
 import { defaultRequest, requestSchema } from '../../src/services/storage';
-import { reducer, fromCatalog } from '../../src/features/recipe-generation/requestStore';
-import { getById } from '../../src/lib/ingredients/taxonomy';
 
 const mem = (): Backend & { m: Map<string, string> } => {
   const m = new Map<string, string>();
@@ -84,33 +82,5 @@ describe('versioned store', () => {
   it('request schema rejects out-of-range servings', () => {
     expect(requestSchema.safeParse({ ...defaultRequest(), servings: 13 }).success).toBe(false);
     expect(requestSchema.safeParse(defaultRequest()).success).toBe(true);
-  });
-});
-
-describe('selection reducer', () => {
-  const s0 = { req: defaultRequest(), previous: [] };
-  const chicken = fromCatalog(getById('chicken')!);
-  const lemon = fromCatalog(getById('lemon')!);
-  it('toggle adds and removes; add never duplicates', () => {
-    const a = reducer(s0, { type: 'toggle', item: chicken });
-    expect(a.req.selected).toHaveLength(1);
-    expect(reducer(a, { type: 'add', item: chicken }).req.selected).toHaveLength(1);
-    expect(reducer(a, { type: 'toggle', item: chicken }).req.selected).toHaveLength(0);
-  });
-  it('clear then restore brings the selection back', () => {
-    const a = reducer(reducer(s0, { type: 'add', item: chicken }), { type: 'add', item: lemon });
-    const c = reducer(a, { type: 'clear' });
-    expect(c.req.selected).toHaveLength(0);
-    expect(c.previous).toHaveLength(2);
-    expect(reducer(c, { type: 'restore' }).req.selected).toHaveLength(2);
-  });
-  it('replaceSelected dedupes by id', () => {
-    expect(
-      reducer(s0, { type: 'replaceSelected', items: [chicken, chicken, lemon] }).req.selected,
-    ).toHaveLength(2);
-  });
-  it('secondary items keep the secondary role', () => {
-    expect(lemon.role).toBe('secondary');
-    expect(chicken.role).toBe('main');
   });
 });

@@ -5,5 +5,5 @@ import { TopBar } from '../components/layout/TopBar';
 import { S } from '../strings/ar';
 export default function NotFound() {
   const nav = useNavigate();
-  return <div className="min-h-dvh"><TopBar onBack={() => nav('/')} /><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} /></div>;
+  return <div className="min-h-dvh"><TopBar onBack={() => nav('/')} /><StateView h1 icon={SearchX} title={S.errors.notFoundPage.title} text={S.errors.notFoundPage.text} action={S.errors.notFoundPage.action} onAction={() => nav('/')} pose="sad" /></div>;
 }

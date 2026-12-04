@@ -1,0 +1,139 @@
+{
+  "id": "eg-571",
+  "name": "سلطة باذنجان مشوي",
+  "recipe": {
+    "name": "سلطة باذنجان مشوي",
+    "description": "باذنجان مشوي في الفرن ومقشّر ومقطّع، فوقه ثوم محمّر وتتبيلة زيت وخل بلسميك وريحان.",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 70,
+    "totalTimeMinutes": 80,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "خل بلسميك",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "خل أبيض"
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عسل"
+      },
+      {
+        "name": "أوريغانو",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ريحان طازج مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن على 175 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل ثقوب في الباذنجان بسكينة وحطه في صينية وادخّله الفرن على 175 درجة ساعة أو لحد ما يبقى طري، وبعدين اطلّعه وسيبه يبرد تمامًا."
+      },
+      {
+        "order": 3,
+        "instruction": "سخّن معلقة زيت زيتون في طاسة على نار متوسطة وقلّب فيها الثوم لحد ما يتحمّر، وبعدين شيله وسيبه على جنب."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط باقي الزيت مع الخل البلسميك والأوريغانو والسكر والريحان لحد ما السكر يدوب، وتبّله بالملح والفلفل."
+      },
+      {
+        "order": 5,
+        "instruction": "قشّر الباذنجان وافرمه حتت صغيرة وحطه في طبق التقديم."
+      },
+      {
+        "order": 6,
+        "instruction": "وزّع الثوم المحمّر فوقه وبعدين خليط الزيت والخل وقدّمه."
+      }
+    ],
+    "tips": [
+      "اسيب الباذنجان يبرد قبل التقشير عشان متتحرقش إيدك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-571"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/7519/%D8%B3%D9%84%D8%B7%D8%A9-%D8%A7%D9%84%D8%A8%D8%A7%D8%B0%D9%86%D8%AC%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A/%D8%A7%D9%84%D8%B3%D9%84%D8%B7%D8%A7%D8%AA/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "eggplant"
+  ],
+  "cuisine": "مصري",
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

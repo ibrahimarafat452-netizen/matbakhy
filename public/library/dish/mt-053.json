@@ -1,0 +1,117 @@
+{
+  "id": "mt-053",
+  "name": "فراخ بالبطاطس والجبنة البيضاء",
+  "recipe": {
+    "id": "mt-053",
+    "name": "فراخ بالبطاطس والجبنة البيضاء",
+    "description": "فراخ وبطاطس بالجبنة البيضاء.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أوراك فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء مفتتة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الأوراك بالملح والفلفل والثوم."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البطاطس شرائح سميكة ورصها في صينية وفوقها الأوراك."
+      },
+      {
+        "order": 3,
+        "instruction": "رش الزيت وادخلها فرن 200 درجة مغطاة 40 دقيقة — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، ودرجتها من جوه 75°م."
+      },
+      {
+        "order": 4,
+        "instruction": "شيل الغطا وفتّت الجبنة البيضاء على البطاطس."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركها 10 دقايق لحد ما تتحمر، وتأكد إن الفراخ استوت من جوه."
+      }
+    ],
+    "tips": [
+      "فتّت الجبنة البيضا بعد ما تشيل الغطا وسيبها 10 دقايق تتحمر، عشان ماتتحرقش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "potato",
+    "white_cheese"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

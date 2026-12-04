@@ -22,11 +22,11 @@ export const recipe = (over: Partial<AiRecipe> = {}): AiRecipe => ({
   totalTimeMinutes: 35,
   difficulty: 'easy',
   ingredients: [
-    { name: 'فراخ', quantity: 300, unit: 'g', ingredientType: 'selected', optional: false },
-    { name: 'رز', quantity: 1, unit: 'cup', ingredientType: 'selected', optional: false },
-    { name: 'بصل', quantity: 1, unit: 'piece', ingredientType: 'selected', optional: false },
-    { name: 'ملح', quantity: null, unit: null, ingredientType: 'pantry', optional: false },
-    { name: 'زيت', quantity: 2, unit: 'tbsp', ingredientType: 'pantry', optional: false },
+    { name: 'فراخ', quantity: 300, unit: 'g', ingredientType: 'selected', core: true, optional: false },
+    { name: 'رز', quantity: 1, unit: 'cup', ingredientType: 'selected', core: true, optional: false },
+    { name: 'بصل', quantity: 1, unit: 'piece', ingredientType: 'selected', core: true, optional: false },
+    { name: 'ملح', quantity: null, unit: null, ingredientType: 'pantry', core: false, optional: false },
+    { name: 'زيت', quantity: 2, unit: 'tbsp', ingredientType: 'pantry', core: false, optional: false },
   ],
   steps: [
     { order: 1, instruction: 'قطّع الفراخ وحمّرها في الزيت.' },
@@ -45,19 +45,19 @@ export const threeValid = (): AiRecipe[] => [
     name: 'شوربة فراخ',
     dishType: 'soup',
     ingredients: [
-      { name: 'فراخ', quantity: 250, unit: 'g', ingredientType: 'selected', optional: false },
-      { name: 'بصل', quantity: 1, unit: 'piece', ingredientType: 'selected', optional: false },
-      { name: 'ملح', quantity: null, unit: null, ingredientType: 'pantry', optional: false },
+      { name: 'فراخ', quantity: 250, unit: 'g', ingredientType: 'selected', core: true, optional: false },
+      { name: 'بصل', quantity: 1, unit: 'piece', ingredientType: 'selected', core: true, optional: false },
+      { name: 'ملح', quantity: null, unit: null, ingredientType: 'pantry', core: false, optional: false },
     ],
   }),
   recipe({
     name: 'فراخ مقلية',
     dishType: 'fried',
     ingredients: [
-      { name: 'فراخ', quantity: 400, unit: 'g', ingredientType: 'selected', optional: false },
-      { name: 'ملح', quantity: null, unit: null, ingredientType: 'pantry', optional: false },
-      { name: 'زيت', quantity: 4, unit: 'tbsp', ingredientType: 'pantry', optional: false },
-      { name: 'كمون', quantity: 1, unit: 'tsp', ingredientType: 'pantry', optional: false },
+      { name: 'فراخ', quantity: 400, unit: 'g', ingredientType: 'selected', core: true, optional: false },
+      { name: 'ملح', quantity: null, unit: null, ingredientType: 'pantry', core: false, optional: false },
+      { name: 'زيت', quantity: 4, unit: 'tbsp', ingredientType: 'pantry', core: false, optional: false },
+      { name: 'كمون', quantity: 1, unit: 'tsp', ingredientType: 'pantry', core: false, optional: false },
     ],
   }),
 ];

@@ -1,0 +1,177 @@
+{
+  "id": "wd-031",
+  "name": "جيروس لحم",
+  "recipe": {
+    "name": "جيروس لحم",
+    "description": "جيروس لحم، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة ضاني مفرومة",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لحمة بقري مفرومة",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مردقوش",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "روزماري",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعتر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خبز بيتا وتزاتزيكي وسبانخ وطماطم وبصل أحمر",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي (للتزاتزيكي)",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افرم البصل ناعم في محضرة الطعام."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط البصل مع اللحمتين وتبل بالثوم والزعتر والكمون والمردقوش والروزماري والفلفل والملح، وامزج بالإيد لحد ما يتجانس."
+      },
+      {
+        "order": 3,
+        "instruction": "شكل الخليط أصابع."
+      },
+      {
+        "order": 4,
+        "instruction": "اطبخ الأصابع في طاسة غير لاصقة على نار متوسطة دقايق على كل جنب لحد ما يبقى لونها بني ومقرمشة (حوالي 4-5 دقايق للجنب)."
+      },
+      {
+        "order": 5,
+        "instruction": "اللحمة استوت لما تتقطع وتبقى بني من جوه من غير وردي."
+      },
+      {
+        "order": 6,
+        "instruction": "حمص الخبز لحد ما يبقى طري."
+      },
+      {
+        "order": 7,
+        "instruction": "حط التزاتزيكي (الزبادي المتبل) في قاع البيتا وبعدين السبانخ واللحمة والطماطم والبصل الأحمر."
+      },
+      {
+        "order": 8,
+        "instruction": "اطو الجيروس نصين ولفه بورق شمع وقدمه فورًا."
+      }
+    ],
+    "tips": [
+      "اعجن اللحمة مع البصل والزعتر وسيبها ساعة، وشويها شرايح على سيخ لحد ما أطرافها تتحمّر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-031"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:33:52.264Z",
+  "sources": [
+    "https://www.fatafeat.com/recipe/121743/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D8%AA%D8%B4-%D9%84%D8%AD%D9%85-%D8%A7%D9%84%D8%AC%D9%8A%D8%B1%D9%88"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "bread"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

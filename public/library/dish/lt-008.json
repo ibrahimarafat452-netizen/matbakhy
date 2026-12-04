@@ -1,0 +1,134 @@
+{
+  "id": "lt-008",
+  "name": "أرز مكسيكي بالطماطم",
+  "recipe": {
+    "name": "أرز مكسيكي بالطماطم",
+    "description": "أرز مكسيكي بالطماطم، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "طماطم مقطعة بعصيرها",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "مع عصير الطماطم يبقى مجموع السوائل ثلاثة أكواب ونص"
+      },
+      {
+        "name": "أرز مغسول ومصفي",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مقطعة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "صفي الطماطم وقطعها واحتفظ بعصير العلبة، وضيف عليه مية لحد ما السائل كله يبقى 3 أكواب ونص، واخلط معاه المرقة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في طاسة كبيرة على نار متوسطة وضيف الأرز وقلبه لحد ما كل حبة تتغلف بالزيت."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم والبصل والكمون وقلب دقيقة، وبعدين ضيف الطماطم واطبخ لحد ما سوائلها تتبخر."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الـ3 أكواب ونص سائل وقلب، وهدي النار لحد ما الأرز يعلو شوية فوق مستوى السائل."
+      },
+      {
+        "order": 5,
+        "instruction": "غطي القدر وسيبه على نار واطية جدًا حوالي 15 دقيقة لحد ما يتشرب السائل كله ويستوي الأرز."
+      }
+    ],
+    "tips": [
+      "الأرز المكسيكي يتحمّر الأول في الزيت لحد ما يدهّب، وبعدين عصير الطماطم المتقطعة ينزل عليه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-008"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.929Z",
+  "sources": [
+    "https://www.fatafeat.com/recipe/8052/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%A3%D8%B1%D8%B2-%D8%A7%D9%84%D9%85%D9%83%D8%B3%D9%8A%D9%83%D9%8A"
+  ],
+  "coreIds": [
+    "rice",
+    "tomato",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

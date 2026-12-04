@@ -1,0 +1,150 @@
+{
+  "id": "wd-053",
+  "name": "جازباتشو",
+  "recipe": {
+    "name": "جازباتشو",
+    "description": "جازباتشو، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "طماطم ناضجة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيار",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر حلو",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 5,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خبز باجيت بايت",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون (حوالي ربع كوب)",
+        "quantity": 60,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 20,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح (حوالي معلقة صغيرة)",
+        "quantity": 6,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مثلجة",
+        "quantity": 100,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 0.25,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع الخبز البايت في شوية مية 5 دقايق وبعدين اعصره."
+      },
+      {
+        "order": 2,
+        "instruction": "قطع الطماطم والخيار والفلفل الأحمر والبصل والثوم قطع كبيرة تناسب الخلاط."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الخضار مع الخبز والخل والملح دقيقتين لحد ما الخليط يبقى ناعم جدًا."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف زيت الزيتون في خيط رفيع والخلاط شغال لحد ما الشوربة تفتح لونها وتبقى كريمي."
+      },
+      {
+        "order": 5,
+        "instruction": "صفيها في مصفاة، ولو تقيلة خففها بالمية المثلجة."
+      },
+      {
+        "order": 6,
+        "instruction": "دخلها التلاجة ساعتين على الأقل (وقت سلبي مش محسوب) لحد ما تبقى ساقعة جدًا."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمها ساقعة جدًا مع خيط زيت زيتون على الوش، وينفع مكعبات خيار وفلفل وخبز محمص فوقها."
+      }
+    ],
+    "tips": [
+      "استعمل طماطم ناضجة جداً وانقع الخبز في المية قبل الخلط، وبرّد الجازباتشو ساعتين قبل التقديم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-053"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.905Z",
+  "sources": [
+    "https://platemap.app/ar/recipes/spanish-gazpacho"
+  ],
+  "coreIds": [
+    "tomato",
+    "cucumber",
+    "pepper",
+    "bread"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

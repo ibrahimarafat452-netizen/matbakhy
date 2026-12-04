@@ -11,6 +11,8 @@ export default defineConfig({
   projects: [
     { name: 'prod', testMatch: /ui\.spec\.ts/, use: { baseURL: 'http://127.0.0.1:4174' } },
     { name: 'demo', testMatch: /badge\.spec\.ts/, use: { baseURL: 'http://127.0.0.1:4175' } },
+    // UX2 + world build: the /map route and the sheet state machine only exist when both flags are on (staging shape).
+    { name: 'ux2', testMatch: /ux2-.*\.spec\.ts/, use: { baseURL: 'http://127.0.0.1:4176' } },
   ],
   webServer: [
     {
@@ -20,6 +22,10 @@ export default defineConfig({
     {
       command: 'npx vite build --mode demo --outDir dist-ui-demo && npx vite preview --outDir dist-ui-demo --port 4175 --strictPort --host 127.0.0.1 --bypass-lock',
       url: 'http://127.0.0.1:4175', reuseExistingServer: !!process.env.REUSE, timeout: 120_000,
+    },
+    {
+      command: 'VITE_UX2=1 VITE_WORLD=1 VITE_OPENING_SCENE=1 VITE_STOVE_SCENE=1 VITE_FAGENY=1 VITE_DAFTAR=1 VITE_RATING=1 VITE_DISH_SEARCH=1 VITE_DISH_AI=1 VITE_EV=1 npx vite build --outDir dist-ui-ux2 && npx vite preview --outDir dist-ui-ux2 --port 4176 --strictPort --host 127.0.0.1 --bypass-lock',
+      url: 'http://127.0.0.1:4176', reuseExistingServer: !!process.env.REUSE, timeout: 120_000,
     },
   ],
 });

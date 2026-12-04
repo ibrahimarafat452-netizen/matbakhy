@@ -1,0 +1,154 @@
+{
+  "id": "eg-071",
+  "name": "شوربة خضار",
+  "recipe": {
+    "name": "شوربة خضار",
+    "description": "شوربة خضار، طبق مصري",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بازلاء",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا خضرا",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لسان عصفور",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية",
+        "quantity": 6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شوح البصل في السمنة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البازلاء والفاصوليا الخضرا وقلب."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المية المغلية وسيبها على النار 5 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الجزر وسيبها تغلي 5-10 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف لسان العصفور والبطاطس والكوسا وسيبها لحد ما الخضار والمكرونة يستويوا تمامًا، وتبّل بالملح والفلفل."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها سخنة."
+      }
+    ],
+    "tips": [
+      "قطّع الخضار كله بنفس الحجم تقريبًا، ونزّل الجزر والبطاطس قبل الكوسا والفاصوليا لأنهم بياخدوا وقت أطول في السوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-071"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.874Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/2594/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%AE%D8%B6%D8%A7%D8%B1-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9"
+  ],
+  "coreIds": [
+    "potato",
+    "carrot",
+    "zucchini",
+    "green_beans"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

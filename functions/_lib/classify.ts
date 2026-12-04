@@ -39,10 +39,10 @@ export function classifyHttp(provider: string, status: number, headers: Headers 
     }
     if (provider === 'groq') {
       const remaining = headers?.get('x-ratelimit-remaining-requests');
-      if ((remaining != null && Number(remaining) === 0) || DAILY.test(msg)) return new ProviderError('EXHAUSTED', 'groq daily limit', parseDurationMs(headers?.get('x-ratelimit-reset-requests')) ?? retryAfter(headers) ?? 30 * MIN);
+      if ((remaining != null && Number(remaining) === 0) || DAILY.test(msg)) return new ProviderError('EXHAUSTED', 'groq daily limit', Math.max(retryAfter(headers) ?? 0, parseDurationMs(headers?.get('x-ratelimit-reset-requests')) ?? 0) || 30 * MIN); // retry-after is the authoritative wait for a daily (TPD/RPD) 429; the reset-requests header alone parked a TPD-exhausted model for only ~3 min
       return new ProviderError('RATE_LIMIT', 'groq rate limit', retryAfter(headers) ?? MIN);
     }
-    if (DAILY.test(msg)) return new ProviderError('EXHAUSTED', `${provider} daily limit`, nextUtcMidnightMs(now));
+    if (DAILY.test(msg) || (provider === 'openrouter' && /per[-\s]*day|daily/i.test(msg + bodyText))) return new ProviderError('EXHAUSTED', `${provider} daily limit`, nextUtcMidnightMs(now)); // OpenRouter free-model limits reset on the UTC day
     return new ProviderError('RATE_LIMIT', `${provider} 429`, retryAfter(headers) ?? MIN);
   }
   if (status === 400 && (body?.error?.status === 'FAILED_PRECONDITION' || /location is not supported|API key not valid|API_KEY_INVALID|API key expired|key.*(invalid|revoked)|billing.*(required|enabled)/i.test(msg + details)))

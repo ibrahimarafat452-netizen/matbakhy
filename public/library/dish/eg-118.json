@@ -1,0 +1,155 @@
+{
+  "id": "eg-118",
+  "name": "فطير بالجبنة والعسل",
+  "recipe": {
+    "name": "فطير بالجبنة والعسل",
+    "description": "فطير بالجبنة والعسل، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 100,
+    "totalTimeMinutes": 110,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء مالحة مفتتة للحشو",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل للحشو والوش",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انخل الدقيق مع الملح."
+      },
+      {
+        "order": 2,
+        "instruction": "دوب السكر وعصير الليمون في المية."
+      },
+      {
+        "order": 3,
+        "instruction": "اعمل حفرة في الدقيق وضيف المية على مراحل مع العجن لحد ما تتكون عجينة متماسكة، وسيبها ترتاح ساعة."
+      },
+      {
+        "order": 4,
+        "instruction": "قطع العجينة كرات متساوية (حوالي 5-6 كرات)."
+      },
+      {
+        "order": 5,
+        "instruction": "امزج الزيت بالسمنة، وافرد كل كرة على سطح مدهون بأطراف صوابعك لدائرة كبيرة رفيعة."
+      },
+      {
+        "order": 6,
+        "instruction": "رد أطراف الدائرة للداخل زي الظرف وحطها جنب، وكرر مع باقي الكرات."
+      },
+      {
+        "order": 7,
+        "instruction": "حط كل عجينة مثنية في نص اللي بعدها ورد أطرافها، وكرر لحد ما تخلص الكرات — كل ما الكرات تزيد الطبقات تزيد."
+      },
+      {
+        "order": 8,
+        "instruction": "افرد العجينة الأخيرة بأطراف صوابعك (مش بالشوبك)، ووزع الجبنة عليها ونص كمية العسل، واقفلها على شكل ظرف."
+      },
+      {
+        "order": 9,
+        "instruction": "حطها في صينية وادخلها فرن سخن على 200 درجة لحد ما تاخد لون دهبي (حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 10,
+        "instruction": "اطلعها وقطعها ووزع باقي العسل على الوش وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "افرد عجينة الفطير رقيقة واتركها ترتاح، وحط العسل بعد الخروج من الفرن عشان الجبنة المالحة مايتحرقش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-118"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.884Z",
+  "sources": [
+    "https://ouklat.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d9%85%d8%b4%d9%84%d8%aa%d8%aa-%d8%a8%d8%a7%d9%84%d8%ac%d8%a8%d9%86-%d9%88%d8%a7%d9%84%d8%b9%d8%b3%d9%84/",
+    "https://www.atyabtabkha.com/recipe/%d9%81%d8%b7%d9%8a%d8%b1-%d8%a8%d8%a7%d9%84%d8%ac%d8%a8%d9%86%d8%a9-%d9%88%d8%a7%d9%84%d8%b9%d8%b3%d9%84-%d8%a7%d9%84%d8%b4%d9%87%d9%8a%d8%a9"
+  ],
+  "coreIds": [
+    "flour",
+    "ghee",
+    "honey",
+    "white_cheese"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

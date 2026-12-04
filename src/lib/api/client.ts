@@ -1,7 +1,8 @@
 // Typed client for the Loqma API. Mirrors the backend's typed errors; supports AbortController cancel
 // and a single automatic retry on pure network failures (never on typed server errors).
 import type { ErrorCode, GenerateRequest, GenerateResponse, QuotaInfo, RateLimitReason } from '@/lib/recipe-engine/schema';
-import { getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
+import { getTurnstileLastError, getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
+import { ev } from '@/lib/ev';
 
 export class ApiError extends Error {
   constructor(
@@ -29,20 +30,34 @@ async function parseError(res: Response): Promise<ApiError> {
 }
 
 async function post(path: string, body: unknown, signal?: AbortSignal, turnstileToken?: string | null): Promise<Response> {
+  // R9: a hung request must end. 30 s total; the caller's own abort still wins and stays an AbortError.
+  const timer = new AbortController();
+  const tid = setTimeout(() => timer.abort(), 30000);
+  const onAbort = () => timer.abort();
+  signal?.addEventListener('abort', onAbort);
   try {
     return await fetch(path, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        ...(turnstileToken ? { 'x-turnstile-token': turnstileToken } : {}),
+        ...(turnstileToken ? { 'x-turnstile-token': turnstileToken } : turnstileEnabled && getTurnstileLastError() ? { 'x-turnstile-diag': getTurnstileLastError()! } : {}),
       },
       body: JSON.stringify(body),
-      signal: signal ?? null,
+      signal: timer.signal,
     });
-  } catch (e) {
-    if (e instanceof DOMException && e.name === 'AbortError') throw e;
-    throw new ApiError('NETWORK', '', 0); // offline / DNS / refused
+  } catch {
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    throw new ApiError('NETWORK', '', 0); // offline / DNS / refused / timed out
+  } finally {
+    clearTimeout(tid);
+    signal?.removeEventListener('abort', onAbort);
   }
+}
+
+/** «في غلطة؟» (owner 6:45 AM): a problem report about a recipe. Stored internally, never shown back. */
+export async function reportProblem(input: { recipeId: string; recipeName: string; text: string }): Promise<void> {
+  const res = await post('/api/report', input);
+  if (!res.ok) throw await parseError(res);
 }
 
 const sleep = (ms: number, signal?: AbortSignal) =>
@@ -57,8 +72,10 @@ const sleep = (ms: number, signal?: AbortSignal) =>
 export async function generateRecipes(req: GenerateRequest, signal?: AbortSignal): Promise<GenerateResponse> {
   // Turnstile tokens are single-use: every attempt (including retries) gets a fresh one.
   const freshToken = () => (turnstileEnabled ? getTurnstileToken() : Promise.resolve(null));
-  let res = await post('/api/recipes/generate', req, signal, await freshToken());
-  if (!res.ok && res.status === 403 && turnstileEnabled) {
+  const firstToken = await freshToken();
+  let res = await post('/api/recipes/generate', req, signal, firstToken);
+  // a second mint only helps when the first request carried a token that was refused; with no token a retry would just wait for another failed mint
+  if (!res.ok && res.status === 403 && turnstileEnabled && firstToken) {
     // CHALLENGE_REQUIRED: reset the widget and retry once with a fresh challenge
     const err = await parseError(res.clone());
     if (err.code === 'CHALLENGE_REQUIRED') {
@@ -72,6 +89,7 @@ export async function generateRecipes(req: GenerateRequest, signal?: AbortSignal
     res = await post('/api/recipes/generate', req, signal, await freshToken());
   }
   if (!res.ok) throw await parseError(res);
+  ev('generate');
   return (await res.json()) as GenerateResponse;
 }
 

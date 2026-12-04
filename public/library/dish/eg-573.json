@@ -1,0 +1,142 @@
+{
+  "id": "eg-573",
+  "name": "مخلل خيار",
+  "recipe": {
+    "name": "مخلل خيار",
+    "description": "خيار بلدي صغير متخلّل في ملح وخل وسكر مع ثوم وفلفل حار، يتاكل بعد يوم.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "خيار بلدي صغير الحجم",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل أبيض",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عصير ليمون"
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عسل"
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية"
+      },
+      {
+        "name": "ثوم مقشّر",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل حار",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود حب",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل رومي أخضر",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الخيار كويس بالمية الجارية ومتقشّروش."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الخيار أربع أرباع وحطه بالطول في وعا زجاج."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف شرايح الفلفل الحار وحب الفلفل الأسود، والثوم وشرايح الفلفل الرومي لو حابب."
+      },
+      {
+        "order": 4,
+        "instruction": "ذوّب الملح في المية وضيف الخل والسكر وقلّب."
+      },
+      {
+        "order": 5,
+        "instruction": "صب المحلول فوق الخيار وتأكد إنه مغطّيه كويس."
+      },
+      {
+        "order": 6,
+        "instruction": "اقفل الوعا كويس وسيبه في المطبخ 24 ساعة وبعدين حطه في التلاجة. ممكن تاكله تاني يوم."
+      }
+    ],
+    "tips": [
+      "اختار الخيار البلدي الصغير، خيار الصوب بيطرّي في المخلل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-573"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.cairo24.com/1964097"
+  ],
+  "coreIds": [
+    "cucumber"
+  ],
+  "cuisine": "مصري",
+  "dishType": "generic",
+  "mealTypes": [
+    "pickles"
+  ],
+  "curingDays": [
+    1,
+    1
+  ]
+}

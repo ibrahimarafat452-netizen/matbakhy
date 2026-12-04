@@ -1,0 +1,188 @@
+{
+  "id": "eg-576",
+  "name": "فطيرة بالسبانخ",
+  "recipe": {
+    "name": "فطيرة بالسبانخ",
+    "description": "فطاير مثلثة بعجينة خميرة وحشوة سبانخ وبصل بالسماق والليمون، بتتخبز في الفرن.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 5,
+    "prepTimeMinutes": 40,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سبانخ مفرومة",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خميرة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "مية"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "عسل"
+      },
+      {
+        "name": "مية دافية",
+        "quantity": 1.67,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية دافية"
+      },
+      {
+        "name": "بصل مفروم ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل أخضر"
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "سماق",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في وعا صغير اخلط الخميرة والسكر وتلت كوباية مية وسيبهم حوالي 10 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "في وعا تاني اخلط الدقيق والملح والزبادي وزيت الزيتون."
+      },
+      {
+        "order": 3,
+        "instruction": "قلّب وضيف خليط الخميرة وباقي المية."
+      },
+      {
+        "order": 4,
+        "instruction": "اعجن الخليط لحد ما تطلع عجينة متماسكة."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي العجينة بقطعة قماش وسيبها على جنب."
+      },
+      {
+        "order": 6,
+        "instruction": "للحشوة: في وعا حط السبانخ والبصل وزيت الزيتون والسماق وعصير الليمون وتبّلها بالملح والفلفل الأسود."
+      },
+      {
+        "order": 7,
+        "instruction": "اخلط الحشوة كويس وحطها في مصفاة عشان تشيل السوايل."
+      },
+      {
+        "order": 8,
+        "instruction": "افرد العجينة على سطح فيه شوية دقيق وقطّعها دواير."
+      },
+      {
+        "order": 9,
+        "instruction": "حط شوية حشوة سبانخ في نص كل دايرة."
+      },
+      {
+        "order": 10,
+        "instruction": "شكّل العجين مثلثات ورصّها في صينية فرن مدهونة بزيت."
+      },
+      {
+        "order": 11,
+        "instruction": "ادخّلها فرن سخن على 200 درجة حوالي 20 دقيقة لحد ما تستوي."
+      }
+    ],
+    "tips": [
+      "شيل السوايل من الحشوة كويس عشان العجينة متتبلش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-576"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d9%81%d8%b7%d9%8a%d8%b1%d8%a9-%d8%b3%d8%a8%d8%a7%d9%86%d8%ae-2884469"
+  ],
+  "coreIds": [
+    "flour",
+    "spinach",
+    "yeast"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast",
+    "snack"
+  ]
+}

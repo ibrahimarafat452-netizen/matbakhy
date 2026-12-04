@@ -1,0 +1,154 @@
+{
+  "id": "mt-128",
+  "name": "فراخ بالخضار وصلصة في الصينية مع رز",
+  "recipe": {
+    "name": "فراخ بالخضار وصلصة في الصينية مع رز",
+    "description": "صينية فراخ بخضار الموسم وصلصة، تتقدم مع رز أبيض.",
+    "mealType": "dinner",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 75,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فراخ مقطعة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز مصري",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الفراخ بالملح والفلفل والثوم والصلصة وملعقتين زيت."
+      },
+      {
+        "order": 2,
+        "instruction": "رص الفراخ في صينية مع البطاطس والبصل والفلفل المقطعين."
+      },
+      {
+        "order": 3,
+        "instruction": "اسكب كوب مية سخنة وغطّيها بقصدير."
+      },
+      {
+        "order": 4,
+        "instruction": "ادخلها فرن 200 درجة 45 دقيقة، وشيل القصدير وكمل 10 دقايق، وخلي الفراخ تستوي من جوه كويس."
+      },
+      {
+        "order": 5,
+        "instruction": "للرز، سخّن باقي الزيت وقلّب الرز المغسول دقيقة وضيف 3 أكواب مية مغلية وملح، واتركه 15 دقيقة على نار هادية."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم الصينية مع الرز."
+      }
+    ],
+    "tips": [
+      "غطّي الصينية أول 45 دقيقة عشان الفراخ تستوي من جوّه، وبعدين اكشف 10 دقايق عشان الوش يتحمّر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-128"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:00:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "potato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "dinner",
+    "lunch"
+  ]
+}

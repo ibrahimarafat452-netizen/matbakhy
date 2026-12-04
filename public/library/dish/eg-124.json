@@ -1,0 +1,121 @@
+{
+  "id": "eg-124",
+  "name": "مكرونة بالتونة",
+  "recipe": {
+    "name": "مكرونة بالتونة",
+    "description": "مكرونة بالتونة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "تونة مصفّاة من الزيت",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغلي مية بملح وانزّل المكرونة لحد ما تستوي، وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة سخّن الزيت على نار متوسطة وقلّب البصل لحد ما يدبل."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف التونة المهروسة وقلّبها مع البصل، وتبّل بالملح والفلفل الأسود وعصير اللمون."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط المكرونة المسلوقة مع التونة، وقدّمها سخنة برشة بقدونس."
+      }
+    ],
+    "tips": [
+      "صفّي التونة كويس من الزيت قبل ما تنزلها، وحطها آخر حاجة في المكرونة عشان مايفتتش حجمها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-124"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T23:06:47.447Z",
+  "sources": [
+    "https://www.alayamegy.com/492933"
+  ],
+  "coreIds": [
+    "pasta",
+    "tuna"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

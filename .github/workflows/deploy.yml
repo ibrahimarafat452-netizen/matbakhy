@@ -44,6 +44,18 @@ jobs:
           # Public Turnstile site key (same value as TURNSTILE_SITEKEY in wrangler.toml);
           # without it the client ships with the challenge disabled and every generate is 403.
           VITE_TURNSTILE_SITE_KEY: 0x4AAAAAAGbRmw_4IzQm6qad
+          # STAGING SHAPE FOR PREVIEWS ONLY: every non-main ref builds with the redesign flags on; main builds exactly as before (flags empty).
+          # Drop or flip these lines at launch, when the owner approves the production build.
+          VITE_RATING: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_OPENING_SCENE: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_FAGENY: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_STOVE_SCENE: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_DAFTAR: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_WORLD: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_UX2: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_EV: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_DISH_SEARCH: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
+          VITE_DISH_AI: ${{ github.ref != 'refs/heads/main' && '1' || '' }}
       - name: Upload dist
         uses: actions/upload-artifact@v4
         with:

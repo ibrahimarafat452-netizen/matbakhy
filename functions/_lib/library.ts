@@ -1,0 +1,680 @@
+// Server-side recipe library: match -> serve (no provider calls) and intake (store validated generations).
+// Owner decision 2026-12-02 (via main). All behaviour is behind env flags, default OFF:
+//   LIBRARY_ENABLED=1            master switch
+//   LIBRARY_COUNTS_QUOTA=1       owner decision (a) pending: a library serve uses one of the device's 3/day
+//   LIBRARY_SERVE_UNREVIEWED=1   owner decision (b) pending: serve dishes the reviewer has not passed yet
+import { normalizeText, stripArticle } from '../../src/lib/ingredients/normalize';
+import { CATALOG, customId, getById, matchCatalog } from '../../src/lib/ingredients/taxonomy';
+import type { Recipe } from '../../src/lib/recipe-engine/schema';
+import { defOf, scoreDish } from './scoring';
+import type { Context } from '../../src/lib/recipe-engine/validate';
+import { haramHit, haramText } from './enrich';
+import { dishTagsSchema, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
+import type { Env, KV } from './types';
+
+/** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
+export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry[]): Promise<LibraryIndexEntry[]> {
+  let base: LibraryIndexEntry[] = staticIndex ?? [];
+  if (!staticIndex && env.ASSETS) {
+    try {
+      const res = await env.ASSETS.fetch(new Request('https://assets.library/library/index.json'));
+      if (res.ok) {
+        const parsed = libraryIndexSchema.safeParse(await res.json());
+        // A broken static index means "no static library", never a 500 for the user. It must still be LOUD: one field
+        // the schema does not know empties the whole library and sends every request to the AI chain (2026-12-04).
+        if (parsed.success) base = parsed.data;
+        else console.error('library index rejected: ' + parsed.error.issues.length + ' issues, first: ' + JSON.stringify(parsed.error.issues[0]?.path ?? []));
+      } else console.error('library index asset not ok: ' + res.status);
+    } catch (e) { console.error('library index unreadable: ' + (e instanceof Error ? e.message : 'unknown')); }
+  }
+  let extra: LibraryIndexEntry[] = [];
+  try {
+    // LIBRARY_MULTI: only the static library is served; dishes auto-added from earlier generations stay out of every result
+    const raw = env.LIBRARY_MULTI === '1' ? null : await env.QUOTA_KV?.get(LIBRARY_KV_INDEX_KEY);
+    if (raw) {
+      const parsed = libraryIndexSchema.safeParse(JSON.parse(raw));
+      if (parsed.success) extra = parsed.data;
+    }
+  } catch { /* unreadable KV index -> auto-added tier empty */ }
+  const seen = new Set(extra.map((e) => e.id));
+  const merged = [...extra, ...base.filter((e) => !seen.has(e.id))];
+  if (staticIndex || !env.ASSETS) return merged;
+  // preference tags: a separate data file merged by dish id; a missing/broken file just leaves dishes untagged
+  try {
+    const res = await env.ASSETS.fetch(new Request('https://assets.library/library/tags.json'));
+    const tags = res.ok ? dishTagsSchema.safeParse(await res.json()) : null;
+    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy } : e; }); }
+  } catch { /* untagged */ }
+  return merged;
+}
+
+/** An entry is serveable only when its full dish exists: static entries ship content under public/library/dish/,
+ *  live (KV-intake) entries always store their dish next to the index entry. Index-only seed rows never match. */
+/** A jar of pickles is never a meal suggestion (Ibrahim 2026-12-04 14:05): the only meal tag it has is 'pickles', so it is found by name and in the spread, never in breakfast/lunch/dinner/snack results. */
+const pickleOnly = (e: LibraryIndexEntry): boolean => !!e.mealTypes?.length && e.mealTypes.every((m) => (m as string) === 'pickles');
+const serveable = (e: LibraryIndexEntry): boolean => e.kind !== 'side' && !pickleOnly(e) && (e.hasContent === true || e.id.startsWith('live:'));
+/** Serving depends on having a recipe, not on the badge. `reviewed` records one fact - an external source URL is
+ *  on file - and that fact is display only. It used to gate serving too, which put a mark on 535 dishes and tied
+ *  "we can show where this came from" to "we are willing to cook it" (owner decision via main, 2026-12-04). */
+const allowed = (e: LibraryIndexEntry, serveUnreviewed: boolean): boolean =>
+  e.id.startsWith('live:') ? serveUnreviewed || e.reviewed : true;
+
+/** Everything the cook can count on: the selected items plus every pantry-role catalog entry (salt, oil, garlic ...) and the
+ *  device's own pantry list. Pantry is "silently assumed present everywhere" (catalog v6.3), so a dish whose core lists
+ *  oil/lemon/cumin/garlic must not be blocked by the fridge selection. */
+const PANTRY_IDS = CATALOG.filter((i) => i.role === 'pantry').map((i) => i.id);
+/** Does the dish use anything the cook picked (its whole ingredient list, not only its core)? */
+const usesPick = (e: LibraryIndexEntry, sel: ReadonlySet<string>): boolean =>
+  (e.allIds?.length ? e.allIds : e.coreIds).some((id) => sel.has(id));
+/** A protein the cook picked as a main is never answered with a dish that does not use it at all (owner rule):
+ *  a dinner of minced beef must not come back as guacamole that only matched the tomato. A dish that uses the
+ *  protein anywhere still qualifies; a dish that ignores it is out of the pool for this request. */
+const pickedProteins = (sel: ReadonlySet<string>): string[] => [...sel].filter((id) => getById(id)?.category === 'protein');
+const usesPickedProtein = (e: LibraryIndexEntry, proteins: readonly string[]): boolean =>
+  !proteins.length || (e.allIds?.length ? e.allIds : e.coreIds).some((id) => proteins.includes(id));
+/** ZONES (Ibrahim final, via main 2026-12-04). A dish is never hidden for what is merely missing: it is hidden ONLY when one of its
+ *  defining ids (1-3, scripts/defining.json) is absent and nothing the cook has can stand in for it. Everything else shows, in this order:
+ *  ready (0 missing), then missing 1-2 (named, with the swap). That is the whole library list: the 3+ tier was cancelled
+ *  (Ibrahim voice 2026-12-04 3:56-3:58, confirmed by main 3:59 «شلت منطقة ٣+» - past 1-2 the cook gets the Sundus AI offer,
+ *  a shopping list comes back later as its own feature). No percentages. */
+export const SWAP_FAMILIES: readonly (readonly string[])[] = [
+  ['beef', 'lamb', 'minced_beef'],
+  ['chicken', 'turkey'],
+  ['fish', 'tilapia', 'mullet', 'seabass', 'mackerel', 'sardines'],
+  ['white_beans', 'red_beans', 'black_beans', 'cowpeas'],
+  ['butter', 'ghee', 'oil'],
+  ['yogurt', 'labneh'],
+  ['lettuce', 'cucumber'],
+  ['white_cheese', 'romi_cheese', 'cheddar_cheese', 'mozzarella_cheese', 'areesh_cheese'],
+];
+const familyOf = (id: string): readonly string[] => SWAP_FAMILIES.find((f) => f.includes(id)) ?? [];
+/** Arabic names for the library ids the catalog does not carry (custom: ids and a few real foods), so a card never shows a raw id or silently drops a missing item. */
+export const EXTRA_NAMES: Readonly<Record<string, string>> = {
+  'custom:custard': 'كاسترد', 'custom:bechamel': 'بشاميل', 'custom:kecap_manis': 'كيتشاب مانيس', 'custom:dried_lime': 'ليمون أسود مجفف', 'custom:corn': 'ذرة',
+  'custom:sun_dried_tomato': 'طماطم مجففة', 'custom:pickled_carrot': 'جزر مخلل', 'custom:gochujang': 'جوتشوجانج', 'custom:coconut_milk': 'لبن جوز الهند',
+  'custom:kimchi': 'كيمتشي', 'custom:pizza_dough': 'عجينة بيتزا', 'custom:teriyaki_sauce': 'صلصة تيرياكي', 'custom:pesto': 'بيستو', 'custom:peanut_butter': 'زبدة فول سوداني',
+  turkey: 'ديك رومي', nori: 'ورق نوري', salmon: 'سلمون', artichoke: 'خرشوف', puff_pastry: 'عجينة مورقة (بف باستري)', cashew: 'كاجو', sushi_rice: 'أرز سوشي',
+  lamb_ribs: 'ريش ضاني', mokhasi: 'مخاصي', beetroot: 'بنجر', green_fava: 'فول أخضر', crab_sticks: 'كراب ستيك (عيدان كابوريا)', lamb_leg: 'فخذة ضاني',
+};
+const nameOfId = (id: string): string => getById(id)?.nameAr || EXTRA_NAMES[id] || (id.startsWith('custom:') ? id.slice(7) : '');
+/** A pick also counts as its family for finding dishes: tilapia is a fish pick, beef a lamb pick (the card then names the swap). */
+export const expandPicks = (keys: string[]): Set<string> => new Set(keys.flatMap((k) => [k, ...familyOf(k)]));
+/** What the cook has that can stand in for a missing id: the dish's own reviewed swap first, else a same-family item. */
+export type Standin = { text: string } | { id: string } | undefined;
+export const standinFor = (e: LibraryIndexEntry, id: string, have: ReadonlySet<string>): Standin => {
+  const nm = normalizeText(nameOfId(id));
+  const own = nm && e.swaps?.find((s) => { const f = normalizeText(s.for); return f === nm || f.split(' ').map(stripArticle)[0] === stripArticle(nm); });
+  if (own) return { text: own.text };
+  const f = familyOf(id).find((x) => x !== id && have.has(x));
+  return f ? { id: f } : undefined;
+};
+/** Core ids the cook lacks, each with its stand-in when there is one. */
+export const missingList = (e: LibraryIndexEntry, have: ReadonlySet<string>): { id: string; standin: Standin }[] =>
+  e.coreIds.filter((id) => !have.has(id)).map((id) => ({ id, standin: standinFor(e, id, have) }));
+/** True when a defining id is absent and nothing stands in for it: the only reason a dish is hidden. */
+export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): boolean =>
+  defOf(e).some((id) => !have.has(id) && !standinFor(e, id, have));
+/** 0 ready, 1 missing 1-2, 2 missing 3+. */
+export const zoneOf = (n: number): 0 | 1 | 2 => (n === 0 ? 0 : n <= 2 ? 1 : 2);
+/** Labels for the card: «فراخ (ممكن لحمة بدلها)». Names already in the dish title are kept (a swapped title food is still missing). */
+export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): string[] =>
+  missingList(e, have).flatMap(({ id, standin }) => {
+    const nm = nameOfId(id);
+    if (!nm) return [];
+    if (!standin) return [nm];
+    return ['text' in standin ? `${nm} (${standin.text})` : `${nm} (ممكن ${nameOfId(standin.id)} بدلها)`];
+  });
+/** Stable zone order for a served list: ready, then 1-2 missing, then 3+ (fewest missing first). With 2+ picks the dish using more picks comes first inside its zone. */
+export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>): T[] {
+  const key = (e: T) => { const m = e.coreIds.filter((id) => !have.has(id)).length; const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length; return { z: zoneOf(m), m, u }; };
+  const ks = new Map(list.map((e) => [e, key(e)]));
+  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.z - y.z || (sel.size >= 2 ? y.u - x.u : 0) || (x.z === 2 ? x.m - y.m : 0); });
+}
+export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
+
+/** «سفرة» anchors per meal. Breakfast: legumes only (فول، طعمية، بصارة); eggs, fried, sandwich and pastry alone are not a spread. Lunch/dinner/any: the strong families, never a breakfast/snack-only dish. */
+const SPREAD_HEARTY = ['stew', 'rice', 'grill', 'stuffed', 'fish', 'pasta', 'legumes'];
+const spreadAnchorOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolean =>
+  meal === 'breakfast'
+    ? e.dishType === 'legumes' && (e.mealTypes ?? []).includes('breakfast')
+    : SPREAD_HEARTY.includes(e.dishType ?? '') && !(e.mealTypes ?? []).every((m) => m === 'snack' || m === 'breakfast');
+
+/** Meal fit: a classified dish must list the requested meal; an unclassified one (no mealTypes) is allowed but ranked last. 'any' = no filter. */
+/** Sweets and desserts: never offered as غدا or عشا. A dessert for dinner is a wrong dish even when it uses the pick. */
+const SWEET_WORDS = ['كحك', 'بسبوسة', 'بقلاوة', 'أم علي', 'ام علي', 'غريبة', 'كنافة', 'مهلبية', 'بسبوسه', 'حلوى', 'كيك', 'بسكويت', 'مربى', 'كريم كراميل', 'رز بلبن'];
+const isSweet = (e: LibraryIndexEntry): boolean => e.dishType === 'dessert' || SWEET_WORDS.some((w) => e.name.includes(w));
+const mealOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolean => {
+  if (isSweet(e) && meal && meal !== 'any' && meal !== 'breakfast' && meal !== 'snack') return false;
+  return !meal || meal === 'any' || !e.mealTypes || e.mealTypes.includes(meal);
+};
+
+/** A dish may be offered with something missing only when every missing core item is MINOR.
+ *  Rule (owner, via main): a missing PRIMARY ingredient rules the dish out. Primary = the protein, the starchy base (rice, pasta, bread, flour),
+ *  anything named in the dish's own title, and any custom/unknown id. Minor = everything else the dish lists as core: pantry items, spices,
+ *  dairy and cream, nuts and dried fruit, sauces, and vegetables the title does not name (yogurt in a shawarma, raisins, a missing spice). */
+const inTitle = (name: string, id: string): boolean => {
+  const c = CATALOG.find((x) => x.id === id);
+  if (!c) return false;
+  const t = normalizeText(name);
+  return [c.nameAr, ...c.aliases].some((w) => { const n = normalizeText(w); return n.length >= 3 && t.includes(n.startsWith('ال') ? n.slice(2) : n); });
+};
+
+/** `coverage` is the share of the dish's own core ingredients the cook actually has: the honest measure of
+ *  "how much of this dish is already in the kitchen" (main 2026-12-03: rank by it, and never surface a dish
+ *  where most of it is missing). */
+export type Cand = { e: LibraryIndexEntry; missing: number; used: number; coverage: number };
+/** Share of the dish the cook can actually put on the table: its whole ingredient list when the index knows it
+ *  (allIds), else its core. Pantry staples are already in `have`, so a dish is not punished for salt and cumin. */
+const coverageOf = (e: LibraryIndexEntry, have: Set<string>): number => {
+  const all = e.allIds?.length ? e.allIds : e.coreIds;
+  return all.length ? all.filter((id) => have.has(id)).length / all.length : 0;
+};
+/** Below this share of the dish the cook has, the dish is not offered as a match at all. */
+export const MIN_COVERAGE = 0; // no hidden percentage rule: hidden only by hiddenFor()
+/** Rank: reviewed, then fewest missing, then not recently served, then richer use of the selection (more selected items in the dish),
+ *  then classified before unclassified, then index order (stable). */
+function rank(cands: Cand[], ctx: Context): Cand[] {
+  const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
+  const idx = new Map(cands.map((c, n) => [c.e.id, n]));
+  // R10 (auditor 2026-12-04): a cold starter led a fish pick - سيفيتشي came back as the first suggestion for سمك.
+  // When the cook picks a protein, a salad or a dip is never the dish to lead with; it stays in the list, below the
+  // cooked dishes. With no protein in the pick (a salad of vegetables) nothing is demoted.
+  const proteinPicked = pickedProteins(new Set(ctx.selected.map((s) => s.key))).length > 0;
+  const starter = (e: LibraryIndexEntry): number => Number(proteinPicked && (e.dishType === 'salad' || e.dishType === 'dip'));
+  return [...cands].sort((a, b) =>
+    Number(b.e.reviewed) - Number(a.e.reviewed)
+    || Number(!mealOk(a.e, ctx.mealType)) - Number(!mealOk(b.e, ctx.mealType)) // a dish of the meal the cook chose leads
+    || starter(a.e) - starter(b.e)
+    || a.missing - b.missing
+    || b.coverage - a.coverage
+    || Number(recent.has(normalizeText(a.e.name))) - Number(recent.has(normalizeText(b.e.name)))
+    || b.used - a.used
+    || Number(!a.e.mealTypes) - Number(!b.e.mealTypes)
+    || idx.get(a.e.id)! - idx.get(b.e.id)!);
+}
+const typeOf = (e: LibraryIndexEntry): string => e.dishType ?? 'generic';
+/** Exclusion key: the name with punctuation and brackets dropped. The client sends back the names it was served, and
+ *  sanitizeName strips brackets, so «أرز كون بويو (أرز أصفر بالفراخ)» came back as «أرز كون بويو أرز أصفر بالفراخ» and the
+ *  dish was served again on the next «غيرهم» (QA step 3, exhaustion). */
+export const exclusionKey = (s: string): string => normalizeText(s).replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+/** What may be offered for the requested meal: a sweet never is (unless the cook asked for فطار or سناك), and a dish
+ *  outside the meal must at least have one of the picks in its CORE. Fewer sensible dishes beat a full list of junk. */
+const sensibleOutside = (e: LibraryIndexEntry, ctx: Context, sel: ReadonlySet<string>): boolean => {
+  const sweetOk = ctx.mealType === 'breakfast' || ctx.mealType === 'snack' || ctx.mealType === 'any';
+  if (isSweet(e) && !sweetOk) return false;
+  return mealOk(e, ctx.mealType) || e.coreIds.some((id) => sel.has(id));
+};
+
+/** The Cairo day as a seed: the same fridge gives a different order tomorrow, and everyone gets the same order
+ *  on the same day (no per-request randomness to debug or to make results feel arbitrary). */
+export function daySeed(now: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '00';
+  const day = `${get('year')}-${get('month')}-${get('day')}`;
+  let h = 0;
+  for (let i = 0; i < day.length; i++) h = (h * 31 + day.charCodeAt(i)) % 100000;
+  return h;
+}
+/** Rotate inside bands of equal fit (main 2026-12-03): variety never lets a weaker dish jump a stronger one,
+ *  because only dishes that tie on reviewed/missing/recent/used swap places. */
+function rotateBands(ranked: Cand[], seed: number, recent: ReadonlySet<string>): Cand[] {
+  const key = (c: Cand) => `${Number(c.e.reviewed)}|${c.missing}|${recent.has(normalizeText(c.e.name)) ? 1 : 0}|${c.used}`;
+  const out: Cand[] = [];
+  let i = 0;
+  while (i < ranked.length) {
+    const k = key(ranked[i]!);
+    let j = i;
+    while (j < ranked.length && key(ranked[j]!) === k) j++;
+    const band = ranked.slice(i, j);
+    const start = band.length ? ((seed % band.length) + band.length) % band.length : 0;
+    out.push(...band.slice(start), ...band.slice(0, start));
+    i = j;
+  }
+  return out;
+}
+/** Ranking with the day's rotation applied. Use this anywhere the cook sees an ordered list. */
+export function rankForDay(cands: Cand[], ctx: Context, seed: number = daySeed()): Cand[] {
+  const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
+  return rotateBands(rank(cands, ctx), seed, recent);
+}
+/** Greedy diversity: take the best-ranked dish of each not-yet-used dish family first; only when families run out repeat one. */
+export function diversify(ranked: Cand[], limit: number, avoidTypes: Set<string> = new Set()): LibraryIndexEntry[] {
+  const out: LibraryIndexEntry[] = []; const used = new Set(avoidTypes);
+  for (const c of ranked) { if (out.length >= limit) break; if (!used.has(typeOf(c.e))) { out.push(c.e); used.add(typeOf(c.e)); } }
+  for (const c of ranked) { if (out.length >= limit) break; if (!out.includes(c.e)) out.push(c.e); }
+  return out;
+}
+
+/** The candidate pool for a pick. Meal fit comes first: any dish of the meal that uses a pick keeps the strict pool, so
+ *  results still match the meal the cook chose. The filter widens to the whole library only when it would otherwise
+ *  answer «مفيش أكلة» - either the meal pool is empty, or no dish of that meal uses any of the picks (shrimp has five
+ *  dishes and none of them is tagged dinner). The ranking still prefers dishes that fit the meal. */
+const MIN_POOL = 1;
+const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean): LibraryIndexEntry[] => {
+  const excluded = new Set(ctx.excluded.map(exclusionKey));
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  // A sweet is never offered for غدا or عشا, not even when the pool widens to other meals: «دقيق» for lunch used to come
+  // back with شباكية. A pick that NAMES the sweet is an explicit ask and is honoured (the cook typed كنافة).
+  const sweetOk = ctx.mealType === 'breakfast' || ctx.mealType === 'snack' || ctx.mealType === 'any';
+  const typed = ctx.selected.map((s) => normalizeText(s.nameAr ?? ''));
+  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && isSweet(e) && [...sel, ...typed].some((k) => dishNameScore(k, e.name) > 0);
+  const have = haveSet(ctx);
+  // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
+  const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!isSweet(e) || sweetOk || namedSweet(e)));
+  // a named sweet also overrides the meal tag: كنافة typed at lunch is the cook's ask, not a lunch idea
+  const strict = base.filter((e) => mealOk(e, ctx.mealType) || namedSweet(e));
+  if (!ctx.mealType || ctx.mealType === 'any') return strict;
+  // the pick itself decides: widen for every pick this meal does not cover. Judged per pick, not for the whole set -
+  // «جمبري + رز» at dinner used to widen on nothing, because the rice dishes satisfied "some strict dish uses a pick",
+  // and the shrimp (five dishes, all lunch-tagged) was silently dropped: the cook got a rice dish with no shrimp in it.
+  if (sel.size) {
+    const ids = (e: LibraryIndexEntry) => e.allIds ?? e.coreIds;
+    // A protein the cook picked is never stranded by the meal gate: the dishes of another meal that use it join the
+    // pool (after the meal's own dishes, so meal fit still ranks first). Vegetables and carbs keep the old behaviour.
+    // A dish "covers" a protein pick only when it is really about it: the protein is in its core AND the dish is centred
+    // on it - the name says so, or (for eggs) the dish is an egg dish. دورو وات lists eggs in its core but is a chicken
+    // stew, and it used to be the lunch answer for «بيض» (main: a protein pick must return dishes of it).
+    const EGG_DISH = new Set(['eggs']);
+    const centred = (e: LibraryIndexEntry, id: string): boolean => e.coreIds.includes(id) && (EGG_DISH.has(id) ? e.dishType === 'eggs' : inTitle(e.name, id)); // «بيضاء» contains «بيض», so eggs never go by title
+    const centredOn = new Set([...sel].filter((id) => strict.some((e) => centred(e, id))));
+    const proteinUncovered = [...sel].filter((id) => !centredOn.has(id) && getById(id)?.category === 'protein');
+    if (proteinUncovered.length) {
+      const extra = base.filter((e) => !strict.includes(e) && ids(e).some((id) => proteinUncovered.includes(id)));
+      if (extra.length) return strict.concat(extra);
+    }
+    // the pick itself decides: widen when NO dish of this meal uses any of the picks (shrimp has five dishes and not one
+    // of them is tagged dinner, so a dinner pick used to come back empty even though the library had dishes for it)
+    if (!strict.some((e) => ids(e).some((id) => sel.has(id)))) return base;
+  }
+  if (strict.length >= MIN_POOL) return strict;
+  return base;
+};
+
+/** Strong core match (owner rule): every core ingredient of the dish is available (selected or pantry); secondary differences tolerated.
+ *  Fits the requested meal, avoids dish families already shown this round (excluded names) and dishes served recently, reviewed first.
+ *  Excluded names are honoured. Deterministic. */
+export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean): LibraryIndexEntry | undefined {
+  const have = haveSet(ctx);
+  const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // a pantry item alone never makes a match
+  const proteins = pickedProteins(sel);
+  const strong: Cand[] = pool(ctx, index, serveUnreviewed)
+    .filter((e) => e.coreIds.every((id) => have.has(id)) && e.coreIds.some((id) => sel.has(id)) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
+    .map((e) => ({ e, missing: 0, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
+  // families already shown this round: look up the excluded names in the index
+  const shown = new Set(index.filter((e) => ctx.excluded.some((n) => normalizeText(n) === normalizeText(e.name))).map(typeOf));
+  return diversify(rank(strong, ctx), 1, shown)[0];
+}
+
+/** Closest-options fallback (owner 2026-12-02: library is the stable core, AI a bonus): dishes missing at most
+ *  2 core ingredients, ranked as above, and chosen so the three differ in dish family. */
+export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, _legacyMinorOnly?: boolean): LibraryIndexEntry[] {
+  void _legacyMinorOnly; // kept so older callers compile: the hiding rule is now hiddenFor() only
+  const have = haveSet(ctx);
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
+  const proteins = pickedProteins(sel);
+  const cands: Cand[] = pool(ctx, index, serveUnreviewed)
+    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
+    .filter(({ e, missing, used }) => missing > 0 && used > 0 && usesPick(e, sel) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel));
+  // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
+  // comes before one that only lists them as secondary, then the closest (fewest missing) wins (QA round 5).
+  const coreHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id)).length;
+  const missingOf = (e: LibraryIndexEntry) => e.coreIds.filter((id) => !have.has(id)).length;
+  // Between two equally close dishes the one that uses the pick that MAKES the meal wins: a dinner of جمبري+رز must
+  // answer with a shrimp dish, never with a rice dish that only matched the carb (QA round 9, dinner protein sweep).
+  const proteinHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
+  const byProtein = proteins.length > 0;
+  // R10: the same starter rule as rank(), applied here too - this final sort overrides the ranked order, so a salad
+  // was free to lead again (سيفيتشي came back first for سمك at dinner).
+  const starterRank = (e: LibraryIndexEntry): number => Number(byProtein && (e.dishType === 'salad' || e.dishType === 'dip'));
+  return diversify(rank(cands, ctx), limit).sort((a, b) =>
+    zoneOf(missingOf(a)) - zoneOf(missingOf(b)) || starterRank(a) - starterRank(b) || (byProtein ? proteinHits(b) - proteinHits(a) : 0) || coreHits(b) - coreHits(a) || proteinHits(b) - proteinHits(a) || missingOf(a) - missingOf(b));
+}
+
+/** Levenshtein distance capped: true when `a` and `b` are at most `cap` edits apart. */
+const withinEdits = (a: string, b: string, cap: number): boolean => {
+  if (Math.abs(a.length - b.length) > cap) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const v = Math.min(prev[j]! + 1, cur[j - 1]! + 1, prev[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1));
+      cur[j] = v; if (v < best) best = v;
+    }
+    if (best > cap) return false;
+    prev = cur;
+  }
+  return prev[b.length]! <= cap;
+};
+
+/** How much a typed pick looks like a dish NAME rather than an ingredient (QA round 9): «سمبوسه» -> سمبوسة بالجبنة,
+ *  «سمبوسك» one letter off, «محشى» -> محشي كرنب. 0 means "not this dish". */
+const dishNameScore = (pick: string, dishName: string): number => {
+  const p = stripArticle(normalizeText(pick));
+  const d = normalizeText(dishName);
+  if (p.length < 3 || !d) return 0;
+  if (p === d) return 100;
+  const words = d.split(' ').map((w) => stripArticle(w));
+  if (words[0] === p) return 90; // «محشي كرنب» for «محشي»
+  if (words.includes(p)) return 70; // the pick is one of the dish's own words
+  if (p.length >= 5 && withinEdits(p, words[0]!, 1)) return 60; // one typo on the dish's head word («سمبوسك»)
+  if (p.length >= 8 && withinEdits(p, d, 2)) return 40;
+  return 0;
+};
+
+/** A typed pick that IS a dish name (كشري, سمبوسك) must reach dishNameLibrary, never the typo matcher:
+ *  كشري is one letter from كاري, so fuzzyMatchCatalog turned a koshari request into a curry (2026-12-04 audit:
+ *  a POST with كشري answered 403 CHALLENGE instead of the كشري dish). Exact name or head word only - a fuzzy
+ *  hit here would swallow real ingredient typos. */
+export function looksLikeDishName(name: string, index: LibraryIndexEntry[]): boolean {
+  const p = stripArticle(normalizeText(name));
+  if (p.length < 3) return false;
+  return index.some((e) => {
+    const d = normalizeText(e.name);
+    if (!d) return false;
+    return p === d || stripArticle(d.split(' ')[0] ?? '') === p;
+  });
+}
+
+/** Dishes whose NAME the cook just typed. Runs only when nothing matched on ingredients, so it never overrides a real
+ *  core match, and it only ever returns reviewed library dishes - never an invention (QA round 9: a typo variant used
+ *  to fall through to the AI chain and come back as a fabricated mock dish). */
+export function dishNameLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 6): LibraryIndexEntry[] {
+  // Only names the catalog does NOT know: a real ingredient («فراخ») keeps the core-match path, so this can never
+  // turn a normal pick into a name coincidence.
+  const picks = ctx.selected.filter((s) => s.role !== 'pantry' && s.key.startsWith('custom:')).map((s) => s.nameAr);
+  if (!picks.length || picks.length > 2) return [];
+  const excluded = new Set(ctx.excluded.map(exclusionKey));
+  const empty = new Set<string>();
+  return index
+    .filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !excluded.has(exclusionKey(e.name)) && sensibleOutside(e, ctx, empty))
+    .map((e) => ({ e, s: Math.max(...picks.map((p) => dishNameScore(p, e.name))) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || Number(!mealOk(a.e, ctx.mealType)) - Number(!mealOk(b.e, ctx.mealType)) || a.e.id.localeCompare(b.e.id))
+    .slice(0, limit)
+    .map((x) => x.e);
+}
+
+/** A thin pick - one or two items, a protein on its own - still gets dishes (Ibrahim's rule): every dish whose CORE is
+ *  one of the picks is offered, closest first, even when it needs more than the two tolerated items. This never claims a
+ *  match: the caller labels these as suggestions, and nothing is invented. */
+export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3): LibraryIndexEntry[] {
+  const have = haveSet(ctx);
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  if (!sel.size || sel.size > 2) return [];
+  const proteins = pickedProteins(sel);
+  const cands: Cand[] = pool(ctx, index, serveUnreviewed)
+    .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
+    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
+  if (!cands.length) return [];
+  // Same owner rule as every other pool: a protein the cook picked is never answered with a dish that ignores it
+  // (audit 2026-12-04: a chicken+rice snack led with رز بلبن, which has no chicken in it).
+  const proteinHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
+  const ranked = rankForDay(cands, ctx);
+  return diversify(proteins.length ? [...ranked].sort((a, b) => proteinHits(b.e) - proteinHits(a.e)) : ranked, limit);
+}
+
+/** R3: one served set never holds two dishes of the same family built from almost the same ingredients (مجدرة / مجدرة مصرية,
+ *  كوسة مقلية بالزبادي twice). Same dishType and >= 70% of the combined core ids shared (Jaccard) = a repeat; the first (best ranked) stays. */
+export const OVERLAP_DUP = 0.7;
+export function sameDish(a: LibraryIndexEntry, b: LibraryIndexEntry): boolean {
+  if (!a.dishType || a.dishType !== b.dishType) return false;
+  const x = new Set(a.coreIds); const y = new Set(b.coreIds);
+  const union = new Set([...x, ...y]).size;
+  if (!union) return false;
+  let both = 0;
+  for (const id of x) if (y.has(id)) both++;
+  return both / union >= OVERLAP_DUP;
+}
+export function dedupeSimilar<T>(items: T[], entry: (t: T) => LibraryIndexEntry, kept: LibraryIndexEntry[] = [], better?: (cand: T, held: T) => boolean): T[] {
+  const out: T[] = [];
+  for (const it of items) {
+    const e = entry(it);
+    const k = kept.findIndex((x) => x.id === e.id || sameDish(x, e));
+    if (k < 0) { kept.push(e); out.push(it); continue; }
+    // a near-duplicate: the better-matching dish takes the held one's place (it keeps the position)
+    const at = out.findIndex((o) => entry(o).id === kept[k]!.id);
+    if (better && at >= 0 && kept[k]!.id !== e.id && better(it, out[at]!)) { out[at] = it; kept[k] = e; }
+  }
+  return out;
+}
+/** Same name root = the first word of the dish name (شكشوكة مصرية / شكشوكة بالطماطم والفلفل). */
+const nameRoot = (name: string): string => stripArticle(normalizeText(name).split(' ')[0] ?? '');
+/** Which of two near-duplicate dishes takes the place (true = `a` replaces the held `b`). Fewer missing first. Then, when the names have
+ *  different roots, the dish whose NAME says more of the cook's picks; inside one name root the reviewed Egyptian classic wins
+ *  (main 2026-12-04: eg-057 شكشوكة مصرية over gl-004). A tie keeps the better-ranked held dish. */
+export function prefersNearDuplicate(a: LibraryIndexEntry, b: LibraryIndexEntry, missA: number, missB: number, sel: ReadonlySet<string>): boolean {
+  if (missA !== missB) return missA < missB;
+  if (nameRoot(a.name) !== nameRoot(b.name)) {
+    const na = namedPicks(a.name, sel), nb = namedPicks(b.name, sel);
+    if (na !== nb) return na > nb;
+  } else {
+    const classic = (e: LibraryIndexEntry): boolean => e.reviewed && (e.cuisine === 'مصري' || e.cuisine === 'egyptian');
+    if (classic(a) !== classic(b)) return classic(a);
+    return false;
+  }
+  return a.reviewed && !b.reviewed;
+}
+/** How many of the cook's picks the dish NAMES («مجدرة بالعدس والبصل» for lentils + onion). */
+const namedPicks = (name: string, sel: ReadonlySet<string>): number => {
+  const t = normalizeText(name);
+  return [...sel].filter((id) => { const c = CATALOG.find((x) => x.id === id); return !!c && [c.nameAr, ...c.aliases].some((w) => { const n = normalizeText(w); const s = n.startsWith('ال') ? n.slice(2) : n; return s.length >= 3 && t.includes(s); }); }).length;
+};
+
+/** LIBRARY_MULTI=1 (default off): every strong match (diversified, best first) followed by the near misses (1-2 core items missing,
+ *  fewest missing first). Same pool, ranking and meal fit as matchLibrary/closestLibrary. */
+export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, strongLimit = 8, nearLimit = 6, prefs?: PrefFlags): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; dropped: string[] } {
+  const have = haveSet(ctx);
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const cands: Cand[] = pool(ctx, index, serveUnreviewed)
+    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
+    .filter(({ e, used }) => used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && !hiddenFor(e, have))
+    // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
+    .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType));
+  const seed = daySeed();
+  // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
+  const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
+  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e)).sort((a, b) => (sel.size >= 2 ? b.used - a.used : 0));
+  // Near misses: fewest missing first, then the dish that actually uses this cook's picks (scoreDish), so a
+  // big pick is never answered with a dish that ignores it just because that dish is long (main 2026-12-03).
+  const scoreOf = (e: LibraryIndexEntry) => scoreDish(e, have, sel).score;
+  // A protein the cook picked is never answered with a dish that ignores it: the dish using that protein comes first
+  // among equally good near misses (QA round 9).
+  const proteinOf = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
+  // R10: this final sort overrides the ranked order, so the starter rule has to hold here as well.
+  const starterNear = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
+  const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
+  // missing 1-2 only: a dish missing 3+ is never served from the library (owner ruling 2026-12-04: «شلت منطقة ٣+»)
+  let near = rankForDay(cands.filter((c) => c.missing > 0 && c.missing <= 2), ctx, seed)
+    .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing)
+    .sort(byZone); // zones first (stable): 1 missing, then 2; the order above holds inside each zone
+  let dropped: string[] = [];
+  if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
+    // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
+    const w = widenByPrefs(strong.concat(near).map((c) => ({ c, healthy: c.e.healthy, quick: c.e.quick, economy: c.e.economy })), prefs);
+    const fit = new Set(w.items.map((x) => x.c));
+    strong = strong.filter((c) => fit.has(c)); near = near.filter((c) => fit.has(c)); dropped = w.dropped;
+  }
+  // a swap page (names already shown are excluded): the dishes shown before count as held, so a near-duplicate sibling of a shown dish stays
+  // suppressed instead of coming back later (it used to return as a «ready» dish after near ones, breaking ready -> 1-2 -> 3+ order)
+  const shownKeys = new Set(ctx.excluded.map(exclusionKey));
+  const shownBefore = shownKeys.size ? index.filter((e) => shownKeys.has(exclusionKey(e.name))) : [];
+  const seen: LibraryIndexEntry[] = [...shownBefore];
+  // between near-duplicates the dish with fewer missing wins, then the one whose NAME says more of the cook's picks, then the better ranked
+  const better = (a: Cand, b: Cand): boolean => prefersNearDuplicate(a.e, b.e, a.missing, b.missing, sel);
+  // first page: one of each near-duplicate group. Later pages: a dish that duplicates one ALREADY SHOWN stays suppressed, but dishes that only
+  // resemble each other are all served in zone order, so a sibling can never return one per page (a «ready» dish after near ones).
+  const paged = shownBefore.length > 0;
+  const notShown = (c: Cand): boolean => !shownBefore.some((x) => x.id === c.e.id || sameDish(x, c.e));
+  const strongOut = paged ? diversify(strong.filter(notShown), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit);
+  seen.length = 0; shownBefore.forEach((e) => seen.push(e)); strongOut.forEach((e) => seen.push(e));
+  const nearOut = paged ? near.filter(notShown).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e);
+  return { strong: strongOut, near: nearOut, dropped };
+}
+
+/** Load and validate a stored dish; returns a serveable Recipe or null (bad/missing data -> caller falls through to the AI chain).
+ *  Live tier (KV) wins over the static asset; the hook is a test double. */
+/** per-isolate cache of intake batches: a serve of two dishes from one generation reads the batch key once */
+const batchMem = new Map<string, Record<string, unknown>>();
+async function readBatch(kv: KV | undefined, batch: string): Promise<Record<string, unknown> | null> {
+  const hit = batchMem.get(batch);
+  if (hit) return hit;
+  if (!kv) return null;
+  try {
+    const raw = await kv.get(libraryBatchKey(batch));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    if (batchMem.size > 200) batchMem.clear();
+    batchMem.set(batch, parsed);
+    return parsed;
+  } catch { return null; }
+}
+
+export async function loadLibraryDish(env: Env, id: string, hook?: Record<string, unknown>, meta?: LibraryIndexEntry): Promise<Recipe | null> {
+  try {
+    let raw: string | null | undefined;
+    if (hook && id in hook) raw = JSON.stringify(hook[id]);
+    else {
+      if (meta?.batch) { const b = await readBatch(env.QUOTA_KV, meta.batch); if (b && id in b) raw = JSON.stringify(b[id]); }
+      if (!raw) raw = await env.QUOTA_KV?.get(libraryKvKey(id));
+      if (!raw && env.ASSETS) {
+        const res = await env.ASSETS.fetch(new Request(`https://assets.library/library/dish/${encodeURIComponent(id)}.json`));
+        if (res.ok) raw = await res.text();
+      }
+    }
+    if (!raw) return null;
+    const parsed = libraryDishSchema.safeParse(JSON.parse(raw));
+    if (!parsed.success) return null;
+    const d = parsed.data;
+    // Runtime halal gate (cheap, on every serve): CI walks the static library, but a dish can also arrive from KV or
+    // from an older asset build. A hit withholds the dish instead of showing it.
+    // The gate covers the recipe AND the dish's own name: the served title comes from the dish record / index entry,
+    // so a clean recipe stored under «كاربونارا بالجامبون» must be withheld too (found by the pork test).
+    const dishName = [d.name, meta?.name].filter((x): x is string => typeof x === 'string' && x.length > 0).join(' ');
+    if (haramHit(haramText(d.recipe)) || (dishName && haramHit(dishName))) {
+      console.error(`library dish withheld: haram term in ${id}`);
+      return null;
+    }
+    // the pipeline stored every static dish as generic/any: the index carries the real family and meal
+    // the dish carries its own classification; the index entry only backs dishes stored before the consolidation
+    const dishType = d.dishType ?? meta?.dishType ?? d.recipe.dishType;
+    // «pickles» is a library tag, never a meal a cook requests: a jar of torshi is served as any-time food
+    const tag = d.mealTypes?.[0] ?? meta?.mealTypes?.[0];
+    const mealType = d.recipe.mealType !== 'any' ? d.recipe.mealType : tag && tag !== 'pickles' ? tag : d.recipe.mealType;
+    return { ...d.recipe, dishType, mealType, id: d.recipe.id ?? d.id, matchStatus: 'unknown' };
+  } catch {
+    return null;
+  }
+}
+
+/** Arabic names for the core ids a dish is missing, honest about what it does not know (QA round 9):
+ *  an id the taxonomy has no name for is dropped instead of printed raw («ناقصك dried_lime»), and a name already
+ *  inside the dish name is dropped too («ملوخية ناقصك ملوخية»). Custom ids carry the cook's own words, so they stay. */
+export const missingCoreNames = (ids: string[], dishName: string): string[] => {
+  const dish = normalizeText(dishName);
+  const out: string[] = [];
+  for (const id of ids) {
+    const name = id.startsWith('custom:') ? id.slice(7) : getById(id)?.nameAr;
+    if (!name) continue;
+    const n = normalizeText(name);
+    if (!n || dish.includes(n) || out.includes(name)) continue;
+    out.push(name);
+  }
+  return out;
+};
+
+/** Closest dishes carry an honest partial status; the missing core names go into optionalAdditions so the
+ *  existing "تحتاج إضافة بسيطة" badge lists them. */
+export async function loadClosestDishes(env: Env, entries: LibraryIndexEntry[], ctx: Context, hook?: Record<string, unknown>): Promise<Recipe[]> {
+  const have = haveSet(ctx);
+  const out: Recipe[] = [];
+  for (const e of entries) {
+    const r = await loadLibraryDish(env, e.id, hook, e);
+    if (r) {
+      out.push({
+        ...r,
+        matchStatus: 'needs_small_addition',
+        matchedIngredients: e.coreIds.filter((id) => have.has(id)),
+        optionalAdditions: missingLabels(e, have),
+      });
+    }
+  }
+  return out;
+}
+
+/** Store validated AI generations so the library grows (owner rule). Only new names are added; entries start
+ *  unreviewed. ONE batch key holds every dish of a generation plus ONE index write, so the cost is 2 writes per
+ *  generation no matter how many dishes it stores (was 1 + 1 per dish; free-tier budget, main 2026-12-04).
+ *  The index read-modify-write can lose a concurrent append (KV last-writer-wins): the batch still exists, only
+ *  discoverability is delayed - accepted. */
+/** Units and quantities that sit next to a food word in an AI-written ingredient line. */
+const UNIT_WORDS = new Set(['كوب', 'كوبان', 'كوبين', 'ملعقه', 'معلقه', 'حبه', 'كيلو', 'كيلوجرام', 'جرام', 'جرامات', 'فص', 'فصوص', 'راس', 'مقدار', 'علبه', 'شريحه', 'شرائح', 'نصف', 'ربع', 'ثلث', 'ملعقة', 'ملعقتين', 'كاس', 'كاسه']);
+/** True when an AI core ingredient line names a real catalog food somewhere in it. */
+const coreLooksReal = (name: string): boolean =>
+  normalizeText(name).split(' ').some((w) => w.length >= 2 && !UNIT_WORDS.has(w) && Boolean(matchCatalog(w)));
+
+export async function intakeLibrary(kv: KV | undefined, index: LibraryIndexEntry[], recipes: Recipe[], now: number): Promise<number> {
+  if (!kv) return 0;
+  const known = new Set(index.map((e) => normalizeText(e.name)));
+  let added = 0;
+  const pending: LibraryIndexEntry[] = [];
+  // free-tier KV budget (main 2026-12-04): one batch key per generation instead of one key per dish, so a 3-dish
+  // generation costs 2 writes (batch + index) and the 137/day cap still fits the 1,000-writes/day plan.
+  const batchId = String(now);
+  const batch: Record<string, unknown> = {};
+  for (const r of recipes) {
+    const norm = normalizeText(r.name);
+    if (!norm || known.has(norm)) continue;
+    const id = `live:${norm}`.slice(0, 60);
+    // Core = the ingredients the AI tagged core:true (owner 6:30 AM), resolved to the Context.selected id space.
+    const coreIds = [...new Set(r.ingredients.filter((i) => i.core === true).map((i) => matchCatalog(i.name)?.id ?? customId(i.name)))].slice(0, 12);
+    if (coreIds.length === 0) continue;
+    // M2: a dish whose core is only junk text («حاجة غريبة») is not a dish and is never stored. A core id alone is not
+    // enough: real AI names carry units and quantities («كوب أرز» resolves to a custom id), so the check looks for a
+    // real food WORD inside the core names. Junk has none.
+    // the stored dish is an AiRecipe; match status is computed at serve time
+    const aiRecipe: Omit<Recipe, 'matchStatus'> = { ...r };
+    delete (aiRecipe as { matchStatus?: string }).matchStatus;
+    const realCore = r.ingredients.some((i) => i.core === true && coreLooksReal(i.name)) || coreIds.some((cid) => !cid.startsWith('custom:'));
+    if (!realCore) continue;
+    const dish = { id, name: r.name, coreIds, dishType: r.dishType, ...(r.mealType !== 'any' ? { mealTypes: [r.mealType] } : {}), recipe: aiRecipe, reviewed: false, source: 'live' as const, addedAt: new Date(now).toISOString() };
+    if (!libraryDishSchema.safeParse(dish).success) continue;
+    batch[id] = dish;
+    pending.push({ id, name: r.name, coreIds, reviewed: false, dishType: r.dishType, batch: batchId, ...(r.mealType !== 'any' ? { mealTypes: [r.mealType] } : {}) });
+    known.add(norm);
+    added++;
+  }
+  // ONE batch write + ONE index write for the whole request (was one key per dish plus the index; docs/KV-BUDGET.md).
+  if (pending.length) {
+    try { await kv.put(libraryBatchKey(batchId), JSON.stringify(batch)); } catch { return 0; }
+    try {
+      const raw = await kv.get(LIBRARY_KV_INDEX_KEY);
+      const current = raw ? libraryIndexSchema.safeParse(JSON.parse(raw)) : null;
+      const list = current?.success ? current.data : [];
+      const fresh = pending.filter((e) => !list.some((x) => x.id === e.id));
+      if (fresh.length && list.length + fresh.length <= 5000) await kv.put(LIBRARY_KV_INDEX_KEY, JSON.stringify([...list, ...fresh]));
+    } catch { /* dish keys exist; discoverability is delayed, accepted */ }
+  }
+  return added;
+}
+
+/** Does the library still hold a dish this cook has not seen? Mirrors the serve order exactly (ready, missing 1-2, a typed
+ *  dish name) with everything already shown excluded, so the stove can relabel «غيّرهم» before the press instead of
+ *  promising a library page it cannot deliver (main 2026-12-04: the label must never lie). The 3+ closest/thin tier is
+ *  cancelled (owner ruling 2026-12-04), so it no longer counts as «more». Pure index work: no KV reads, no dish loads. */
+export function libraryHasMore(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, alsoSeen: string[], _multi: boolean, prefs?: PrefFlags): boolean {
+  if (!index.length) return false;
+  const seen = alsoSeen.filter((n) => !!n && !!n.trim());
+  const c2: Context = { ...ctx, excluded: [...ctx.excluded, ...seen] };
+  try {
+    const m = multiLibrary(c2, index, serveUnreviewed, 8, 6, prefs);
+    if (m.strong.length || m.near.length) return true;
+    if (dishNameLibrary(c2, index, serveUnreviewed, 1).length) return true;
+    // closest/thin dishes (3+ missing) no longer count as «more»: past ready and missing 1-2 the next press is a
+    // Sundus generation, not a shopping page (owner ruling 2026-12-04). serveClosest still exists for the
+    // AI-cannot-serve fallback; it is just never the answer to «غيّرهم».
+  } catch {
+    return true; // an unreadable library never claims «nothing left»
+  }
+  return false;
+}

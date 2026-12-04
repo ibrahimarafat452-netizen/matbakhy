@@ -1,0 +1,135 @@
+{
+  "id": "wd-002",
+  "name": "سباجيتي بالثوم والزيت",
+  "recipe": {
+    "name": "سباجيتي بالثوم والزيت",
+    "description": "سباجيتي بالثوم والزيت، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سباجيتي",
+        "quantity": 340,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم متقطع شرائح",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قرن فلفل أحمر حار متقطع",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 30,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 100,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 20,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة بارميزان مبشورة",
+        "quantity": 40,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سلق مية كتيرة مملحة واسلق فيها السباجيتي حسب تعليمات العبوة."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة سخن نص الزيت مع الثوم والفلفل الحار، ولما الثوم ياخد لون دهبي ضيف مغرفة صغيرة من مية السلق وسيبه 3 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "قبل ما السباجيتي تستوي بدقيقتين صفها وضيفها على الطاسة."
+      },
+      {
+        "order": 4,
+        "instruction": "قلب السباجيتي في الصوص لحد ما تستوي تمامًا وتمتص السوائل، وضيف الزبدة وشوية من مية السلق لو محتاجة."
+      },
+      {
+        "order": 5,
+        "instruction": "ارفع من على النار وضيف البارميزان والبقدونس وباقي الزيت، وقدمها."
+      }
+    ],
+    "tips": [
+      "حمّر شرايح الثوم في زيت دافي لحد ما تدهّب، ولو اتحرق ارميه واعمل غيره عشان الطعم مرّ."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-002"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.886Z",
+  "sources": [
+    "https://www.barilla.com/ar/recipe/all/spaghetti-with-garlic-chilli-and-olive-oil"
+  ],
+  "coreIds": [
+    "pasta",
+    "garlic",
+    "olive_oil",
+    "chili"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,10 +1,11 @@
 import { expect, test, type Page, type Route } from '@playwright/test';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { appConfig } from '../../src/app/config';
 
 // New UI (src/ui) end to end against the real handler + mock provider. Server quota is the truth:
 // we read /api/quota with the page's own cookie jar.
-const home = async (p: Page) => { await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click(); };
+const home = async (p: Page) => { await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click(); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {}); };
 const pick = async (p: Page, names: string[]) => { for (const n of names) await p.getByRole('button', { name: n, exact: true }).click(); };
 const serverQuota = async (p: Page) => (await (await p.request.get('/api/quota')).json()) as { limit: number; used: number; remaining: number; resetAt: number };
 const scenario = (p: Page, name: string) => p.route('**/api/recipes/generate', (r: Route) => r.continue({ headers: { ...r.request().headers(), 'x-mock-scenario': name } }));
@@ -14,11 +15,12 @@ async function suggest(p: Page, names = ['فراخ', 'رز', 'بصل']) {
   await p.getByRole('button', { name: 'يلا نختار المكونات' }).click();
   await pick(p, names);
   await p.getByRole('button', { name: 'تمام', exact: true }).click();
-  await p.getByRole('button', { name: 'اقترحلي أكلات' }).click();
+  await p.getByRole('button', { name: 'اقترحلي أكلة' }).click();
 }
-const ANOTHER = 'اقترح غيرهم';
-const cards = (p: Page) => p.locator('article');
-const quotaText = (p: Page) => p.getByText(/متبقي لك النهارده/);
+const ANOTHER = 'اقترح غيرها'; // contract v1.2: one recipe per request, shown straight on the recipe screen
+const START = 'ابدأ الطبخ خطوة بخطوة';
+const startBtn = (p: Page) => p.getByRole('button', { name: START }).last(); // the outgoing screen can still be mounted during the route fade
+const title = (p: Page) => p.locator('h1:not(.sr-only)').first();
 
 test.beforeEach(async ({ page }, ti) => { ti.setTimeout(60_000); await page.request.get('/api/__test-reset'); });
 
@@ -28,7 +30,7 @@ test('no demo badge in the production build, and no external requests', async ({
   await home(p);
   await expect(p.getByText('عرض تجريبي')).toHaveCount(0);
   await suggest(p);
-  await expect(cards(p)).toHaveCount(3);
+  await expect(startBtn(p)).toBeVisible();
   await expect(p.getByText('عرض تجريبي')).toHaveCount(0);
   expect(external).toEqual([]);
 });
@@ -36,19 +38,17 @@ test('no demo badge in the production build, and no external requests', async ({
 test('full journey: quota from server, generate, detail, favorite + history persist across reload', async ({ page: p }) => {
   const errs: string[] = []; p.on('pageerror', (e) => { if (!/ServiceWorker/.test(String(e))) errs.push(String(e)); }); // sw.js is built by the full build script, not by this vite-only build
   await home(p);
-  await expect(quotaText(p)).toContainText('5 من 5');
+  expect((await serverQuota(p)).remaining).toBe(5);
   await suggest(p);
-  await expect(cards(p)).toHaveCount(3);
+  await expect(startBtn(p)).toBeVisible();
   expect((await serverQuota(p)).remaining).toBe(4);
-  const first = (await cards(p).first().locator('h2').innerText()).trim();
+  const first = (await title(p).innerText()).trim();
   expect(first).toBe('فراخ مع رز');
-  await cards(p).first().locator('button[aria-pressed]').first().click();
-  await cards(p).first().getByRole('link').first().click();
-  await expect(p.getByRole('button', { name: 'ابدأ الطبخ' })).toBeVisible();
+  await p.getByRole('button', { name: 'ضيفها للمفضلة' }).click();
   await p.reload();
-  await expect(p.getByRole('button', { name: 'ابدأ الطبخ' })).toBeVisible(); // recipe survives reload via cache
+  await expect(startBtn(p)).toBeVisible(); // recipe survives reload via cache
   await home(p);
-  await expect(quotaText(p)).toContainText('4 من 5'); // quota restored from /api/quota on load
+  expect((await serverQuota(p)).remaining).toBe(4); // quota restored from /api/quota on load
   await p.getByRole('link', { name: 'المفضلة' }).click();
   await expect(p.getByText(first).first()).toBeVisible();
   await p.getByRole('link', { name: 'آخر وصفات' }).click();
@@ -58,17 +58,17 @@ test('full journey: quota from server, generate, detail, favorite + history pers
 
 test('quota runs 5 to 0 through the UI, then the DEVICE_DAILY state', async ({ page: p }) => {
   await home(p); await suggest(p);
-  await expect(cards(p)).toHaveCount(3);
+  await expect(startBtn(p)).toBeVisible();
   expect((await serverQuota(p)).remaining).toBe(4);
   for (let left = 3; left >= 0; left--) {
-    await p.getByRole('button', { name: ANOTHER }).click();
+    await p.getByRole('button', { name: ANOTHER }).last().click();
     await expect(async () => expect((await serverQuota(p)).remaining).toBe(left)).toPass();
-    await expect(cards(p)).toHaveCount(3);
+    await expect(startBtn(p)).toBeVisible();
   }
-  // 6th request: the server refuses with RATE_LIMITED / DEVICE_DAILY; the UI keeps the recipes and says so
-  await p.getByRole('button', { name: ANOTHER }).click().catch(() => {});
-  await p.getByRole('link', { name: 'الرئيسية' }).click().catch(() => {});
-  await expect(quotaText(p)).toContainText('0 من 5');
+  // at 0 the quiet link is disabled (no numeric counter anywhere: the pill is gone)
+  await expect(p.getByRole('button', { name: ANOTHER }).last()).toBeDisabled();
+  await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click({ timeout: 3000 }).catch(() => {}); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {});
+  expect((await serverQuota(p)).remaining).toBe(0);
 });
 
 test('RATE_LIMITED reason picks the text: DEVICE_DAILY vs GLOBAL_DAILY vs BURST', async ({ page: p }) => {
@@ -94,42 +94,40 @@ test('CHALLENGE_REQUIRED shows a retryable error, retry succeeds once the challe
   let blocked = true;
   await p.route('**/api/recipes/generate', (r) => (blocked ? r.fulfill(apiError(403, 'CHALLENGE_REQUIRED')) : r.continue()));
   await home(p); await suggest(p);
-  await expect(p.getByText('التحقق مكمّلش').first()).toBeVisible(); // dedicated challenge copy, not the generic error
+  await expect(p.getByText('التحقق مكمّلش')).toBeVisible(); // own copy for a failed challenge (main 2026-12-03)
   blocked = false;
   await p.getByRole('button', { name: 'جرّب تاني' }).click();
-  await expect(cards(p)).toHaveCount(3);
+  await expect(startBtn(p)).toBeVisible();
 });
 
 test('offline: NETWORK error shows the offline state, retry works when back online', async ({ page: p }) => {
   await home(p);
   await p.route('**/api/recipes/generate', (r) => r.abort('internetdisconnected')); // fetch rejects like an offline phone
   await suggest(p);
-  await expect(p.getByText('مفيش اتصال بالنت')).toBeVisible();
-  await p.unroute('**/api/recipes/generate');
-  await p.getByRole('button', { name: 'جرّب تاني' }).click();
-  await expect(cards(p)).toHaveCount(3);
+  // With no server the app now matches on the phone (library index), so dishes appear; with nothing local it shows the offline state.
+  const offlineScreen = p.getByText('مفيش اتصال بالنت');
+  await expect(offlineScreen.or(p.getByText('اقتراحات النهارده'))).toBeVisible({ timeout: 20_000 });
+  if (await offlineScreen.isVisible()) {
+    await p.unroute('**/api/recipes/generate');
+    await p.getByRole('button', { name: 'جرّب تاني' }).click();
+    await expect(startBtn(p)).toBeVisible();
+  }
 });
 
-test('swap (count 1) and suggest-others (count 3) each deduct one generation; only the swapped card changes', async ({ page: p }) => {
+test('suggest another (count 1, excludes the shown name) deducts one generation and shows a different recipe', async ({ page: p }) => {
   await home(p); await suggest(p);
-  await expect(cards(p)).toHaveCount(3);
-  const names = await p.locator('article h2').allTextContents();
+  await expect(startBtn(p)).toBeVisible();
+  const first = (await title(p).innerText()).trim();
   expect((await serverQuota(p)).remaining).toBe(4);
-  await p.getByRole('button', { name: 'بدّلها' }).nth(1).click();
+  await p.getByRole('button', { name: ANOTHER }).last().click();
   await expect(async () => expect((await serverQuota(p)).remaining).toBe(3)).toPass();
-  await expect(cards(p)).toHaveCount(3);
-  const after = await p.locator('article h2').allTextContents();
-  expect(after[0]).toBe(names[0]);
-  expect(after[1]).not.toBe(names[1]);
-  expect(after[2]).toBe(names[2]);
-  await p.getByRole('button', { name: ANOTHER }).click();
-  await expect(async () => expect((await serverQuota(p)).remaining).toBe(2)).toPass();
+  await expect(async () => expect((await title(p).innerText()).trim()).not.toBe(first)).toPass();
 });
 
 test('failed generation is refunded (provider returns malformed output)', async ({ page: p }) => {
   await scenario(p, 'malformed');
   await home(p); await suggest(p);
-  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible({ timeout: 20_000 });
+  await expect(p.getByText('حاجة غلط حصلت')).toBeVisible({ timeout: 20_000 });
   expect((await serverQuota(p)).remaining).toBe(5);
 });
 
@@ -137,17 +135,18 @@ test('all providers down: AI_UNAVAILABLE state with retry, nothing deducted', as
   let down = true;
   await p.route('**/api/recipes/generate', (r) => (down ? r.fulfill(apiError(503, 'AI_UNAVAILABLE')) : r.continue()));
   await home(p); await suggest(p);
-  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible({ timeout: 15_000 });
+  await expect(p.getByText('حاجة غلط حصلت')).toBeVisible({ timeout: 15_000 });
   expect((await serverQuota(p)).remaining).toBe(5);
   down = false;
   await p.getByRole('button', { name: 'جرّب تاني' }).click();
-  await expect(cards(p)).toHaveCount(3);
+  await expect(startBtn(p)).toBeVisible();
 });
 
 test('NO_VALID_RECIPES shows the empty state; credits link present, no privacy page', async ({ page: p }) => {
   await scenario(p, 'empty');
   await home(p); await suggest(p);
-  await expect(p.getByText('مفيش أكلة طلعت')).toBeVisible({ timeout: 15_000 });
+  // the empty state's copy changed with the library-first screen: it now names what to add
+  await expect(p.getByText('مفيش أكلة بالمكونات دي')).toBeVisible({ timeout: 15_000 });
   await home(p);
   await expect(p.getByRole('link', { name: 'الحقوق' })).toBeVisible();
   await expect(p.getByText(/الخصوصية/)).toHaveCount(0);
@@ -155,7 +154,12 @@ test('NO_VALID_RECIPES shows the empty state; credits link present, no privacy p
 
 test('app name comes from one place', async ({ page: p }) => {
   await home(p);
-  await expect(p.getByText('مطبخي').first()).toBeVisible();
+  // the tab title and the settings line both read the same constant
+  await expect(p).toHaveTitle(new RegExp(appConfig.name));
+  await p.getByRole('button', { name: 'الإعدادات' }).first().click();
+  await expect(p.getByText(new RegExp(appConfig.name)).first()).toBeVisible();
+  // the two names from before the rename must be gone everywhere
+  await expect(p.getByText('مطبخي')).toHaveCount(0);
   await expect(p.getByText('لُقمة')).toHaveCount(0);
 });
 
@@ -171,7 +175,7 @@ test('chained 429: two simulated providers exhaust, the third answers (failover 
   const seen = p.waitForResponse('**/api/recipes/generate');
   await home(p); await suggest(p);
   const body = (await (await seen).json()) as { recipes: unknown[]; metadata: { model: string; attempts: number } };
-  await expect(cards(p)).toHaveCount(3);
+  await expect(startBtn(p)).toBeVisible();
   expect(body.metadata.attempts).toBe(3); // sim-primary 429, sim-fallback 429, mock answers
   expect(body.metadata.model).toBe('mock-fixtures');
 });
@@ -179,7 +183,7 @@ test('chained 429: two simulated providers exhaust, the third answers (failover 
 test('all simulated providers down (chain-down): AI_UNAVAILABLE state, quota refunded', async ({ page: p }) => {
   await scenario(p, 'chain-down');
   await home(p); await suggest(p);
-  await expect(p.getByText('حصلت مشكلة صغيرة')).toBeVisible({ timeout: 20_000 });
+  await expect(p.getByText('حاجة غلط حصلت')).toBeVisible({ timeout: 20_000 });
   expect((await serverQuota(p)).remaining).toBe(5); // failed generation is refunded
 });
 
@@ -189,42 +193,50 @@ test('every local image has a credit and loads', async ({ request }) => {
   const files: string[] = [];
   const walk = (d: string) => readdirSync(d).forEach((f) => { const q = join(d, f); if (statSync(q).isDirectory()) walk(q); else files.push(q.replace(/^public\//, '')); });
   walk('public/img');
-  expect(files.length).toBe(110);
-  expect(credits.length).toBe(110);
+  // Every photographed dish/ingredient in public/img has a credit, and the only other credited files are the
+  // project-generated fridge tiles under public/art/ing (credited as internal, no third party involved).
+  const artCredits = credits.filter((c) => c.file.startsWith('art/'));
+  expect(files.length).toBeGreaterThan(0);
+  expect(credits.length).toBe(files.length + artCredits.length);
   for (const f of files) {
     const c = credits.find((x) => x.file === f);
     expect(c, `credit for ${f}`).toBeTruthy();
     expect(c!.author.length).toBeGreaterThan(0);
-    expect(c!.license).toMatch(/CC|Public/);
-    expect(c!.source).toMatch(/^https:/);
+    if (c!.source === 'internal') {
+      // project-generated art: no third party, so no licence URL, but it still has to say so
+      expect(c!.license).toBe('Generated for the project');
+    } else {
+      expect(c!.license).toMatch(/CC|Public/);
+      expect(c!.source).toMatch(/^https:/);
+    }
   }
   for (const f of files) {
     const r = await request.get('/' + f);
     expect(r.status(), f).toBe(200);
     expect(r.headers()['content-type']).toContain('image/webp');
   }
-  // no dangling entries: every credited file exists
-  for (const c of credits) expect(files, c.file).toContain(c.file);
+  // no dangling entries: every credited file exists on disk (photos and art tiles alike)
+  for (const c of credits) expect(existsSync(join('public', c.file)), c.file).toBe(true);
 });
 
 test('credits page renders the list, and fails loudly when credits.json is broken', async ({ page: p }) => {
   await p.goto('/credits');
   const items = p.locator('main').getByRole('listitem');
   await expect(items.first()).toBeVisible();
-  expect(await items.count()).toBe(110);
+  const listed = JSON.parse(readFileSync('public/credits.json', 'utf8')) as unknown[];
+  expect(await items.count()).toBe(listed.length); // derived, never hardcoded
   await p.route('**/credits.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{broken' }));
-  await p.goto('/');
+  await home(p);
   await p.getByRole('link', { name: 'الحقوق' }).click();
   await expect(p.getByRole('alert')).toBeVisible();
   await expect(p.getByText('قايمة الحقوق مش متاحة دلوقتي')).toBeVisible();
 });
 
+// Rewritten for one recipe per request (contract v1.2).
 test('cooking mode: after the last step the finish screen shows (not a blank page)', async ({ page: p }) => {
   await home(p);
   await suggest(p);
-  await expect(cards(p)).toHaveCount(3);
-  await cards(p).first().getByRole('link').first().click();
-  await p.getByRole('button', { name: 'ابدأ الطبخ' }).click();
+  await startBtn(p).click();
   const next = p.getByRole('button', { name: 'التالي' });
   const m = (await p.getByText(/خطوة \d+ من \d+/).first().innerText()).match(/من (\d+)/);
   const total = Number(m![1]);
@@ -233,4 +245,75 @@ test('cooking mode: after the last step the finish screen shows (not a blank pag
     await next.click();
   }
   await expect(p.getByRole('heading', { name: 'بالهنا والشفا' })).toBeVisible();
+});
+
+test('a failed "suggest others" keeps the recipe AND shows a persistent inline message (never silent)', async ({ page: p }) => {
+  await home(p); await suggest(p);
+  await expect(startBtn(p)).toBeVisible();
+  await p.route('**/api/recipes/generate', (r) => r.fulfill(apiError(403, 'CHALLENGE_REQUIRED')));
+  await p.getByRole('button', { name: ANOTHER }).click();
+  const msg = p.getByRole('alert').filter({ hasText: 'التحقق مكمّلش' });
+  await expect(msg).toBeVisible();
+  await p.waitForTimeout(6000); // longer than any toast: the inline message must still be there
+  await expect(msg).toBeVisible();
+  await expect(startBtn(p)).toBeVisible();
+});
+
+test('welcome shows once after the splash, then never again', async ({ page: p }) => {
+  await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click();
+  const welcome = new RegExp(`أهلاً بيك في ${appConfig.name}!`);
+  await expect(p.getByRole('heading', { name: welcome })).toBeVisible();
+  await expect(p.getByText('بدون تسجيل، جرّب على طول.')).toBeVisible();
+  await p.getByRole('button', { name: 'يلا نبدأ' }).click();
+  await expect(p.getByRole('heading', { name: welcome })).toBeHidden();
+  await p.reload(); await p.getByRole('button', { name: 'تخطي' }).click({ timeout: 3000 }).catch(() => {});
+  await expect(p.getByRole('button', { name: 'يلا نبدأ' })).toHaveCount(0);
+});
+
+test('offline banner appears when the connection drops and goes away when back', async ({ page: p, context }) => {
+  await home(p);
+  await expect(p.getByRole('status').filter({ hasText: 'مفيش نت دلوقتي' })).toHaveCount(0);
+  await context.setOffline(true);
+  await expect(p.getByRole('status').filter({ hasText: 'المكتبة المحلية شغالة' })).toBeVisible();
+  await context.setOffline(false);
+  await expect(p.getByRole('status').filter({ hasText: 'مفيش نت دلوقتي' })).toHaveCount(0);
+});
+
+test('cooking: each step shows spot art, steam is present, glow only while a timer runs', async ({ page: p }) => {
+  await home(p); await suggest(p);
+  await startBtn(p).click();
+  await expect(p.locator('svg use[href^="/art/cook/hands-sprite.svg#h-"]').first()).toBeAttached();
+  await expect(p.locator('.steamFX i')).toHaveCount(3);
+  await expect(p.locator('.cookFX.is-on')).toHaveCount(0);
+  let timed = false;
+  for (let g = 0; g < 12 && !timed; g++) {
+    if (await p.getByRole('timer').count()) { timed = true; break; }
+    const nx = p.getByRole('button', { name: /^(التالي|الخطوة الجاية)/ }); if (await nx.count()) await nx.click(); else break;
+  }
+  if (timed) {
+    await p.getByRole('button', { name: /ابدأ|شغّل|ابدأ العد/ }).first().click().catch(() => {});
+    await expect(p.locator('.cookFX.is-on')).toHaveCount(1);
+  }
+});
+
+test('home: daily tip card sits under the day dish and shows its label', async ({ page: p }) => {
+  await home(p);
+  const card = p.getByTestId('daily-tip');
+  await expect(card).toBeVisible();
+  await expect(card.getByRole('heading', { name: 'نصيحة اليوم' })).toBeVisible();
+  // source-ful tips deliberately show no source line in the UI; a source-less tip shows its own label.
+  // So: the card carries real tip text, and never leaks a URL or a «المصدر:» line.
+  const tipText = (await card.innerText()).trim();
+  expect(tipText.length).toBeGreaterThan(20);
+  expect(tipText).not.toContain('http');
+  expect(tipText).not.toContain('المصدر:');
+});
+
+test('home: the rights link is at least 44px tall and 12px text', async ({ page: p }) => {
+  await home(p);
+  const l = p.getByRole('link', { name: 'الحقوق' }).first();
+  await l.scrollIntoViewIfNeeded();
+  const b = (await l.boundingBox())!;
+  expect(b.height).toBeGreaterThanOrEqual(44); expect(b.width).toBeGreaterThanOrEqual(44);
+  expect(await l.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(12);
 });

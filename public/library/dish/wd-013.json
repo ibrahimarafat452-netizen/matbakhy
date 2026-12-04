@@ -1,0 +1,137 @@
+{
+  "id": "wd-013",
+  "name": "ناتشوز بالجبنة",
+  "recipe": {
+    "name": "ناتشوز بالجبنة",
+    "description": "ناتشوز بالجبنة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "ناتشوز (تورتيلا تشيبس)",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة شيدر",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "pinch",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتزيين"
+      },
+      {
+        "name": "فلفل ألوان متقطع",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتزيين"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة على النار دوب الزبدة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الدقيق وقلب لحد ما يتجانس مع الزبدة."
+      },
+      {
+        "order": 3,
+        "instruction": "صب اللبن وقلب باستمرار عشان ميتكتلش."
+      },
+      {
+        "order": 4,
+        "instruction": "تبل بالملح والبابريكا وضيف الجبنة وقلب لحد ما تدوب ويتكون صوص ناعم."
+      },
+      {
+        "order": 5,
+        "instruction": "صب صوص الجبنة على الناتشوز وزين الوش بالطماطم والفلفل وقدمه فورًا."
+      }
+    ],
+    "tips": [
+      "اعمل صوص الجبنة بزبدة ودقيق ولبن على نار هادية، وصبّه على الناتشوز وقت التقديم عشان يفضل مقرمش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-013"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.890Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/12217/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%86%D8%A7%D8%AA%D8%B4%D9%88%D8%B2-%D8%A8%D8%B5%D9%84%D8%B5%D8%A9-%D8%A7%D9%84%D8%AC%D8%A8%D9%86"
+  ],
+  "coreIds": [
+    "nachos",
+    "cheddar_cheese",
+    "milk",
+    "pepper"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

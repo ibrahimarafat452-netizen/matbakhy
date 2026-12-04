@@ -1,0 +1,252 @@
+{
+  "id": "wd-068",
+  "name": "هوت دوج",
+  "recipe": {
+    "name": "هوت دوج",
+    "description": "ساندوتش هوت دوج بصوص خضار وجبنة شيدر بيتحمّر في الفرن.",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 10,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش هوت دوج",
+        "quantity": 10,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت زيتون"
+      },
+      {
+        "name": "سجق بقري",
+        "quantity": 10,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "كاتشب",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "صلصة طماطم مع شوية سكر"
+      },
+      {
+        "name": "جبنة شيدر مبشورة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "جبنة موزاريلا"
+      },
+      {
+        "name": "مسطردة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "خيار مخلل شرايح",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أخضر مخلل",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصل أخضر مفروم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيتون أسود شرايح",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصل مفروم خشن",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "طماطم مقشرة ومفرومة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "صلصة طماطم"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "فلفل أخضر حلو مفروم",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "شطة مجروشة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اظبط الفرن على 180 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن معلقتين زيت في مقلاة كبيرة على نار متوسطة، وحمّر السجق من كل الجهات 10 لـ12 دقيقة لحد ما يستوي من جوه ويبقى لونه بني (اقطع واحدة وتأكد إن مفيش جزء وردي). طلّعه على ورق مطبخ."
+      },
+      {
+        "order": 3,
+        "instruction": "اعمل صوص الخضار: سخّن الزيت وقلّب البصل والثوم ثواني، وضيف الطماطم وقلّب لحد ما تلين شوية."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفلفل والبقدونس والكمون والشطة والبابريكا والملح والفلفل الأسود، وسيب الخضار تلين شوية من غير ما تسلق."
+      },
+      {
+        "order": 5,
+        "instruction": "افتح العيش طولي من غير ما تفصله، وادهنه بالمايونيز والكاتشب والمسطردة."
+      },
+      {
+        "order": 6,
+        "instruction": "حط السجق جوه العيش، وفوقه صوص الخضار والمخلل والبصل الأخضر والزيتون."
+      },
+      {
+        "order": 7,
+        "instruction": "رصّ الساندوتشات جنب بعض في طبق فرن، ورش الجبنة وادخّلها الفرن 180 درجة 5 دقايق، وبعدين شغّل الشواية دقيقتين لحد ما الجبنة تدوب وتتحمّر."
+      }
+    ],
+    "tips": [
+      "سيب الخضار تلين شوية بس في الصوص من غير ما تسلقها، عشان تفضل فيها قرمشة فوق السجق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-068"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D9%8A%D8%AA%D8%B4%D8%A7%D8%AA-%D8%A7%D9%84%D9%87%D9%88%D8%AA-%D8%AF%D9%88%D8%AC"
+  ],
+  "coreIds": [
+    "bread",
+    "sujuk"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

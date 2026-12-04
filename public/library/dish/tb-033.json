@@ -1,0 +1,135 @@
+{
+  "id": "tb-033",
+  "name": "محشي بطاطس باللحمة المفرومة",
+  "cuisine": "مصري",
+  "coreIds": [
+    "potato",
+    "minced_beef"
+  ],
+  "recipe": {
+    "id": "tb-033",
+    "name": "محشي بطاطس باللحمة المفرومة",
+    "description": "بطاطس مفضّية ومحشية لحمة مفرومة ومطبوخة في صلصة.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 40,
+    "cookTimeMinutes": 53,
+    "totalTimeMinutes": 93,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر البطاطس وفضّيها من الوسط بالمعلقة.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في ملعقة زيت 4 دقايق وضيف اللحمة المفرومة وقلّبها 8 دقايق لحد ما تتغير لونها بالكامل، وضيف الملح والكمون والبقدونس.",
+        "durationMinutes": 13
+      },
+      {
+        "order": 3,
+        "instruction": "املا البطاطس بالحشو بعد ما يبرد شوية.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "حمّر البطاطس في باقي الزيت 6 دقايق.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 5,
+        "instruction": "رصها في حلة وصب المية والصلصة وغطّي واطبخها 35 دقيقة لحد ما البطاطس تطرى — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه.",
+        "durationMinutes": 35
+      }
+    ],
+    "tips": [
+      "فرّغ البطاطس وهو ني بمعلقة صغيرة بالراحة عشان ميتكسرش، وحمّر الحشو الأول عشان يستوي جواه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

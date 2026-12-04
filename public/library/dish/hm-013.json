@@ -1,0 +1,108 @@
+{
+  "id": "hm-013",
+  "name": "جزر بالعيش المحمّص",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "carrot",
+    "bread"
+  ],
+  "recipe": {
+    "name": "جزر بالعيش المحمّص",
+    "description": "جزر مسلوق مهروس بالكمون مع العيش.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جزر",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش بلدي",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر الجزر وقطّعه أصابع.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "اسلقه في ماية بملح 12 دقيقة لحد ما يطرى.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 3,
+        "instruction": "قطّع العيش مكعبات وحمّره في الزيت دقيقتين.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "اهرس الجزر مع الثوم والكمون وقدّمه فوق العيش.",
+        "durationMinutes": 3
+      }
+    ],
+    "tips": [
+      "اهرس الجزر وهو سخن مع الثوم والكمون، وحمّر العيش في الزيت لحد ما يقرمش وقدّمه فوقه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-013"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

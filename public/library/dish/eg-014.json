@@ -1,0 +1,149 @@
+{
+  "id": "eg-014",
+  "name": "محشي كوسا",
+  "recipe": {
+    "name": "محشي كوسا",
+    "description": "محشي كوسا، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "كوسا صغيرة رفيعة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مغسول ومنقوع",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة (اختيارية — ينفع نباتي)",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصلة مبشورة ومعصورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مدقوقة",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوربة للسلق",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "احفر الكوسا بالمنقرة من غير ما تخرم القاع، واحتفظ بالكوسا مغسولة."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الأرز مع اللحمة والبصل والثوم والطماطم والسمنة والحبهان والملح وشوية شوربة، واعجنهم بإيدك."
+      },
+      {
+        "order": 3,
+        "instruction": "احش كل كوساية 3/4 بس عشان الأرز بيكبر، ومن غير ضغط."
+      },
+      {
+        "order": 4,
+        "instruction": "رتب الكوسا في حلة واسعة وغرقه بشوربة سخنة مع رشة ملح."
+      },
+      {
+        "order": 5,
+        "instruction": "حط طبق مقلوب فوقه، اغلي 10 دقايق ثم وطي النار 45-60 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه سخن مع شوية من الشوربة."
+      },
+      {
+        "order": 7,
+        "instruction": "لو هتعملها من غير لحمة، استخدم شوربة خضار في السلق. ولو فيها لحمة، لازم تستوي تمامًا: مفيش لون وردي من جوه والعصارة صافية."
+      }
+    ],
+    "tips": [
+      "احفر الكوسا بفراغ بسيط من بره بعد ما تفضيها، عشان الحشوة توصل للقاع، ومتملّيش الكوسة للآخر لأن الأرز بينفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "meatOptional": true,
+    "id": "eg-014"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.845Z",
+  "sources": [
+    "https://eltaibat.com/en/recipes/mahshi-kousa/"
+  ],
+  "coreIds": [
+    "zucchini",
+    "rice"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

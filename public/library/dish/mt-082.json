@@ -1,0 +1,138 @@
+{
+  "id": "mt-082",
+  "name": "فراخ ستير فراي",
+  "recipe": {
+    "id": "mt-082",
+    "name": "فراخ ستير فراي",
+    "description": "فراخ وخضار مقلية سريعة بصويا صوص.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ شرائح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الخضار شرائح رفيعة."
+      },
+      {
+        "order": 2,
+        "instruction": "تبّل الفراخ بمعلقة صويا والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "سخّن الزيت جامد وحمّر الفراخ 5 دقايق وشيلها."
+      },
+      {
+        "order": 4,
+        "instruction": "حمّر الخضار والثوم 3 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "رجّع الفراخ وضيف باقي الصويا."
+      },
+      {
+        "order": 6,
+        "instruction": "قلّب دقيقتين وقدمها مع أرز — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر 75°م."
+      }
+    ],
+    "tips": [
+      "سخّن الطاسة جامد قبل الفراخ، وقلّب الفلفل والجزر دقيقتين بس عشان يفضلوا مقرمشين."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "pepper",
+    "carrot"
+  ],
+  "cuisine": "صيني",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "wd-065",
+  "name": "مكرونة أرابياتا",
+  "recipe": {
+    "name": "مكرونة أرابياتا",
+    "description": "بيني في صوص طماطم حار بالثوم وزيت الزيتون، مرشوش بالبارميزان والبقدونس.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة بيني",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقشرة ومقطعة",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "طماطم معلبة"
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 3,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "معجون طماطم"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "شطة مجروشة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "فلفل أسود"
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "جبنة بارميزان مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيتون أسود شرايح",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن زيت الزيتون في قدر، وقلّب فيه الثوم والشطة المجروشة دقيقة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف صلصة الطماطم والطماطم المقشرة المقطعة وقلّب."
+      },
+      {
+        "order": 4,
+        "instruction": "بهّر بالملح والفلفل الأسود وسيب الخليط لحد ما يتسبّك."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف المكرونة المسلوقة وقلّب لحد ما تتغطى بالصوص."
+      },
+      {
+        "order": 6,
+        "instruction": "اسكبها في الطبق وزيّنها بالبارميزان والزيتون الأسود والبقدونس."
+      }
+    ],
+    "tips": [
+      "الشطة هي اللي بتخلّي الأرابياتا أرابياتا، زوّدها على ذوقك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-065"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/6508/%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D8%A7%D8%B1%D8%A7%D8%A8%D9%8A%D8%A7%D8%AA%D8%A7-%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88/%D9%85%D9%83%D8%B1%D9%88%D9%86%D8%A9-%D9%88%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88"
+  ],
+  "coreIds": [
+    "pasta",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

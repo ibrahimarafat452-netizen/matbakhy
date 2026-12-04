@@ -1,0 +1,131 @@
+{
+  "id": "wd-072",
+  "name": "ساندوتش كلوب",
+  "recipe": {
+    "name": "ساندوتش كلوب",
+    "description": "توست محمّص بطبقات من التيركي والشيدر والخضار وصوص كريمي.",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 7,
+    "cookTimeMinutes": 3,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش توست",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "تيركي مدخن",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "فراخ مسلوقة شرايح"
+      },
+      {
+        "name": "جبنة شيدر شرايح",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "جبنة رومي شرايح"
+      },
+      {
+        "name": "جبن كريمي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "جبنة بيضاء مهروسة"
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "زبادي"
+      },
+      {
+        "name": "خس شرايح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خيار شرايح"
+      },
+      {
+        "name": "طماطم شرايح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خيار شرايح"
+      },
+      {
+        "name": "خيار مخلل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّص التوست على الوشين."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الجبن الكريمي مع المايونيز."
+      },
+      {
+        "order": 3,
+        "instruction": "ادهن طبقة من الخليط على شريحة توست."
+      },
+      {
+        "order": 4,
+        "instruction": "حط شريحة شيدر وبعدها شريحة تيركي."
+      },
+      {
+        "order": 5,
+        "instruction": "حط الخس والطماطم والخيار المخلل وغطّي بشريحة التوست الأخيرة."
+      }
+    ],
+    "tips": [
+      "قطّع الساندوتش مثلثات وثبّت كل واحد بعود خشب، عشان الطبقات متتزحلقش وهو بيتقدم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-072"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/15642/%D9%83%D9%84%D9%88%D8%A8-%D8%B3%D8%A7%D9%86%D8%AF%D9%88%D8%AA%D8%B4-%D8%B3%D9%87%D9%84-%D9%88%D8%B3%D8%B1%D9%8A%D8%B9/%D8%A7%D9%84%D8%B3%D9%86%D8%AF%D9%88%D9%8A%D8%B4%D8%A7%D8%AA/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "bread",
+    "turkey"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

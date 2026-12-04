@@ -1,0 +1,181 @@
+{
+  "id": "ar-006",
+  "name": "كبة مقلية",
+  "recipe": {
+    "name": "كبة مقلية",
+    "description": "كبة مقلية، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "برغل ناعم",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "لحمة بقري مفرومة (لعجينة الكبة)",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "بطاطس مسلوقة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "بهار مشكل وقرفة وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "بهار سادة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "مية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "لحمة بقري مفرومة (للحشوة)",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "صنوبر",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "بهار مشكل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعجن البرغل الناعم مع اللحمة والبطاطس المسلوقة والبهارات وملعقة ملح وكوب ونص مية لحد ما تتكون عجينة متماسكة تتشكل."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل الحشوة: قلي اللحمة في السمنة مع البصل والصنوبر والبهار المشكل وملعقة ملح صغيرة 5 لـ7 دقايق لحد ما اللحمة تستوي ويتغير لونها تمامًا."
+      },
+      {
+        "order": 3,
+        "instruction": "خد قطعة من العجينة وكورها واعمل فيها ثقب بالصباع ورققها من جوه."
+      },
+      {
+        "order": 4,
+        "instruction": "احشي الفجوة بالحشوة واقفلها بخفة وشكلها على شكل حبة كبة."
+      },
+      {
+        "order": 5,
+        "instruction": "اقلي الكبة في زيت غزير ساخن 3 لـ4 دقايق لكل دفعة لحد ما تاخد لون دهبي مقرمش من كل الجهات."
+      },
+      {
+        "order": 6,
+        "instruction": "طلعها على ورق مطبخ وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "بلّل إيدك بمية باردة وانت بتشكّل أقراص الكبة، وحافظ على الزيت متوسط الحرارة عشان جدار البرغل ميتشققش في القلي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-006"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.907Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/2174/الكبة-المقلية-على-الطريقة-الأصلية/المقبلات/وصفات-رمضانية"
+  ],
+  "coreIds": [
+    "bulgur",
+    "minced_beef",
+    "pine_nuts"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

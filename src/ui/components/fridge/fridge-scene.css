@@ -1,0 +1,133 @@
+/* fridge scene v2 - designer spec fridge-v2-spec (2026-12-02), mock fridge2.html (24bfb4007f236447).
+   One connected scene: intro+meal -> zoom to open fridge -> ingredient cards -> single sheet.
+   Touch-layer rule (dc7fc41 lesson): every transparent overlay is pointer-events:none. */
+.fridge-stage{position:relative;width:100%;height:100dvh;overflow:hidden;overflow:clip;background:#f7e9d2}
+.fridge-stage .artwrap{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.fridge-stage.zoom .artwrap{transform:scale(1.65);transform-origin:64% 38%}
+.fridge-stage .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
+.fridge-stage .art.open{opacity:0;transition:opacity .55s ease .35s;pointer-events:none}
+.fridge-stage.zoom .art.open{opacity:1}
+.fridge-stage .burst{position:absolute;left:30%;top:12%;width:66%;height:70%;pointer-events:none;
+  background:radial-gradient(ellipse at 55% 40%, rgba(225,245,255,.95), rgba(190,225,250,.4) 55%, transparent 75%);
+  mix-blend-mode:screen;opacity:0}
+.fridge-stage.zoom .burst{animation:fridge-burst 1.6s ease-out .6s}
+@keyframes fridge-burst{0%{opacity:0;transform:scale(.6)}25%{opacity:.9}100%{opacity:0;transform:scale(1.25)}}
+
+/* phase 0: intro + meal pick */
+.fridge-stage .intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;padding-bottom:34px;gap:12px;transition:opacity .4s,transform .4s}
+.fridge-stage.zoom .intro{opacity:0;transform:translateY(30px);pointer-events:none}
+.fridge-stage .mealtitle{background:#fffdf7;border:2.5px solid #B4781F;border-radius:16px;
+  padding:8px 18px;font-size:17px;font-weight:800;color:#7a3d12;
+  box-shadow:0 4px 12px rgba(120,60,10,.25)}
+.fridge-stage .meals{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:0 16px 0 108px}
+.fridge-stage .meal{border:2.5px solid #E3B96B;background:#FFF8EC;border-radius:18px;
+  padding:12px 20px;font-size:16.5px;font-weight:700;color:#7a3d12;cursor:pointer;
+  box-shadow:0 4px 12px -4px rgba(90,45,8,.3);transition:transform .12s;min-height:44px}
+.fridge-stage .meal:active{transform:scale(.93)}
+.fridge-stage .meal.on{background:#E8A33D;border-color:#B4781F;color:#5a3410}
+
+/* phase 1: picking */
+.fridge-stage .topbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;
+  justify-content:space-between;opacity:0;transition:opacity .5s .9s;pointer-events:none}
+.fridge-stage.zoom .topbar{opacity:1}
+.fridge-stage .tag{background:#FFF8EC;border:2.5px solid #E3B96B;border-radius:999px;
+  padding:6px 14px;font-size:13.5px;font-weight:700;color:#7a3d12;
+  box-shadow:0 3px 10px rgba(90,45,8,.25)}
+.fridge-stage .tag b{color:#9A5224}
+
+/* v3 categorized grid (designer fridge-v3-spec): rail 56px right (thumb zone) + 3-column cards, panel lifted 152px off the bottom */
+.fridge-stage .rail{position:absolute;top:15%;right:3%;width:56px;display:flex;flex-direction:column;gap:8px;
+  opacity:0;transition:opacity .5s .4s;pointer-events:none;z-index:4}
+.fridge-stage.zoom .rail{opacity:1;pointer-events:auto}
+.fridge-stage .cat{width:56px;min-height:52px;border:2.5px solid var(--cc,#E3B96B);background:rgba(255,253,247,.95);
+  border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+  box-shadow:0 3px 9px rgba(20,40,60,.22);transition:transform .12s,background .15s;padding:4px 2px;font:inherit}
+.fridge-stage .cat:active{transform:scale(.92)}
+.fridge-stage .cat .ic{width:14px;height:14px;border-radius:50%;background:var(--cc);border:2px solid rgba(0,0,0,.12)}
+.fridge-stage .cat.on .ic{background:#fffdf7}
+.fridge-stage .cat .cn{font-size:10.5px;font-weight:800;color:#5a3410;text-align:center;line-height:1.15}
+.fridge-stage .cat.on{background:var(--cc,#E8A33D);border-color:#7a3d12}
+.fridge-stage .cat.on .cn{color:#fffdf7}
+.fridge-stage .gridpanel{position:absolute;top:15%;left:3%;right:calc(3% + 64px);bottom:152px;
+  opacity:0;transition:opacity .5s .4s;pointer-events:none;z-index:3}
+.fridge-stage.zoom .gridpanel{opacity:1;pointer-events:auto}
+.fridge-stage .gscroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 40px;
+  -webkit-mask-image:linear-gradient(180deg,#000 92%,transparent 99.5%);mask-image:linear-gradient(180deg,#000 92%,transparent 99.5%)}
+.fridge-stage .cathead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;background:var(--cc);color:#fffdf7;
+  border-radius:12px;padding:6px 12px;margin:0 0 8px;font-size:13.5px;font-weight:800;box-shadow:0 3px 8px rgba(20,40,60,.25)}
+.fridge-stage .cathead small{font-weight:600;opacity:.9;margin-inline-start:auto;font-size:11px}
+.fridge-stage .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.fridge-stage .ing{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,253,247,.97);
+  border:2.5px solid #E3B96B;border-radius:14px;padding:7px 4px 6px;cursor:pointer;box-shadow:0 3px 9px rgba(20,40,60,.22);
+  transition:transform .12s,border-color .15s,background .15s;min-height:86px;font:inherit}
+.fridge-stage .ing:active{transform:scale(.93)}
+.fridge-stage .ing img{width:44px;height:44px;object-fit:contain;pointer-events:none}
+.fridge-stage .ing .nm{font-size:12px;font-weight:800;color:#5a3410;text-align:center;line-height:1.2}
+.fridge-stage .ing .ck{position:absolute;top:4px;inset-inline-start:5px;width:20px;height:20px;border-radius:50%;border:2px solid #D8C8A8;
+  display:grid;place-items:center;font-size:11px;color:transparent;transition:.15s}
+.fridge-stage .ing.on{border-color:#B4781F;background:#FFF3D9}
+.fridge-stage .ing.on .ck{background:#9A5224;border-color:#9A5224;color:#FFF8EC}
+.fridge-stage .ing.on .ck::after{content:'✓'}
+
+.fridge-stage .plate{z-index:6;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;opacity:.9;pointer-events:none;white-space:nowrap;text-align:center}
+
+.fridge-stage .next{position:absolute;bottom:16px;right:calc(3% + 64px + 8px);z-index:4;border:0;border-radius:16px;
+  background:#9A5224;color:#FFF8EC;font:inherit;font-size:16.5px;font-weight:800;
+  padding:13px 26px;box-shadow:0 8px 20px -6px rgba(120,60,10,.55);cursor:pointer;
+  opacity:0;transform:translateY(16px);transition:.35s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.fridge-stage.zoom.has .next{opacity:1;transform:translateY(0);pointer-events:auto}
+
+/* phase 2: servings + prefs sheet */
+.fridge-stage .sheet{z-index:8;position:absolute;left:0;right:0;bottom:0;background:#FFF8EC;
+  border-top:3.5px solid #E3B96B;border-radius:26px 26px 0 0;padding:18px 20px 22px;
+  box-shadow:0 -14px 40px rgba(90,45,8,.35);transform:translateY(105%);
+  transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.fridge-stage.sheetup .sheet{transform:translateY(0)}
+.fridge-stage .sheet h2{margin:0 0 4px;padding-inline-end:46px;font-size:19px;color:#7a3d12}
+.fridge-stage .sheet .sheet-x{position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;display:grid;place-items:center;
+  border:0;border-radius:50%;background:transparent;color:#8a5a2e;cursor:pointer;padding:0}
+.fridge-stage .sheet .q{font-size:14.5px;font-weight:700;color:#8a5a2e;margin:14px 0 8px}
+.fridge-stage .sheet .q-first{margin-top:6px}
+.fridge-stage .stepper{display:flex;align-items:center;gap:18px;justify-content:center}
+.fridge-stage .stepper button{width:52px;height:52px;border-radius:50%;border:2.5px solid #B4781F;
+  background:#fffdf7;font-size:26px;font-weight:800;color:#9A5224;cursor:pointer;
+  transition:transform .12s}
+.fridge-stage .stepper button:active{transform:scale(.9)}
+.fridge-stage .stepper .val{font-size:30px;font-weight:800;color:#7a3d12;min-width:70px;text-align:center}
+.fridge-stage .stepper .val small{display:block;font-size:12px;font-weight:600;color:#8a5a2e}
+.fridge-stage .prefs{display:flex;flex-wrap:wrap;gap:9px}
+.fridge-stage .pref{border:2px solid #E3B96B;background:#fffdf7;border-radius:999px;
+  padding:9px 18px;font-size:14.5px;font-weight:700;color:#7a3d12;cursor:pointer;min-height:44px}
+.fridge-stage .pref.on{background:#E8A33D;border-color:#B4781F;color:#5a3410}
+.fridge-stage .go{margin-top:16px;width:100%;border:0;border-radius:16px;background:#9A5224;
+  color:#FFF8EC;font:inherit;font-size:17.5px;font-weight:800;padding:15px;cursor:pointer;
+  box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
+
+/* shamsoon - fixed bottom-left on the empty door strip, never over the cards */
+.fridge-stage .shamsoon{position:absolute;left:4px;bottom:44px;width:123px;pointer-events:none;
+  transform-origin:50% 96%;animation:fridge-rock 2.4s ease-in-out infinite;z-index:5}
+@keyframes fridge-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.fridge-stage .bubble{position:absolute;left:8px;bottom:132px;background:#fffdf7;
+  border:2.5px solid #B4781F;border-radius:14px;padding:6px 8px;font-size:12.5px;
+  font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);
+  width:104px;text-align:center;animation:fridge-bob 3s ease-in-out infinite;z-index:6;
+  transition:opacity .3s;pointer-events:none}
+@keyframes fridge-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.fridge-stage.sheetup .bubble,.fridge-stage.sheetup .shamsoon{opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .fridge-stage *{animation-duration:.01s!important;transition-duration:.01s!important}
+  .fridge-stage.zoom .artwrap{transform:none}
+  .fridge-stage .art.open{transition-delay:0s}
+}
+
+/* credit leaves with the zoom (designer v3 spec): it must not show through the open-fridge cards */
+.fridge-stage .plate{transition:opacity .4s ease}
+.fridge-stage.zoom .plate{opacity:0}
+
+.fridge-stage .plate.pill{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;color:#8a5a2e;font-weight:600;font-size:10.5px;opacity:1;z-index:6}
+.fridge-stage.zoom .plate.pill{opacity:0}
+
+/* empty open fridge: the kitchen question sits beside Sundus, in the strip under the faded cards */
+.fridge-stage.zoom .bubble.kitchen{left:104px;right:auto;bottom:44px;max-width:200px;z-index:9}

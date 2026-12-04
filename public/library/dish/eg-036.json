@@ -1,0 +1,185 @@
+{
+  "id": "eg-036",
+  "name": "شاورما لحمة",
+  "recipe": {
+    "name": "شاورما لحمة",
+    "description": "شاورما لحمة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 6,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 210,
+    "totalTimeMinutes": 240,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "لحمة بقري فلتو أو موزة أو سيرلوين شرايح رفيعة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مقطعة أرباع",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خلطة بهارات شاورما",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقطعة للتقديم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل أحمر مقطع للتقديم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم للتقديم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طحينة للتقديم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عيش للتقديم",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الزبادي والبصل والخل والليمون والزيت والثوم وبهارات الشاورما والملح.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "تبّل اللحمة في الخليط وسيبها في التلاجة 3 ساعات على الأقل، أو لحد الصبح لو تقدر.",
+        "durationMinutes": 180
+      },
+      {
+        "order": 3,
+        "instruction": "طلع اللحمة من التلاجة حوالي 20 دقيقة قبل الطبخ.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 4,
+        "instruction": "سخن طاسة تقيلة على نار متوسطة عالية بشوية دهن أو زيت، وطبخ اللحمة على دفعات من غير زحمة، وسيب كل دفعة تتحمر قبل ما تقلب لحد ما تاخد أطراف مكرملة وتستوي تمامًا.",
+        "durationMinutes": 25
+      },
+      {
+        "order": 5,
+        "instruction": "رجع كل اللحمة للطاسة وضيف الطماطم والبصل الأحمر وقلب دقيقتين، وضيف البقدونس.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 6,
+        "instruction": "سيبها ترتاح كام دقيقة قبل ما تحشي بيها العيش مع الطحينة.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "قطّع اللحمة شرايح رفيعة عكس اتجاه الألياف، وتبّلها بالزبادي والبهارات من الليل، الألياف المقطوعة صح هي سر الشاورما الطرية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-036"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.865Z",
+  "sources": [
+    "https://cheznermine.com/2026/06/28/beef-shawarma-recipe-authentic-egyptian-style-%D8%B4%D8%A7%D9%88%D8%B1%D9%85%D8%A7-%D9%85%D8%B5%D8%B1%D9%89/"
+  ],
+  "coreIds": [
+    "beef",
+    "yogurt",
+    "garlic",
+    "spices"
+  ],
+  "cuisine": "مصري",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

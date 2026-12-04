@@ -1,0 +1,161 @@
+{
+  "id": "eg-027",
+  "name": "حواوشي",
+  "recipe": {
+    "name": "حواوشي",
+    "description": "حواوشي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة (ينفع نصها ضاني)",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مفرومة ناعم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة ناعم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل ألوان مفروم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار مفروم (حسب الرغبة)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروسة بملح",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوية نعناع وبقدونس مفرومين ناعم",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون وكزبرة ناشفة وملح وفلفل أسود",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرغفة عيش بلدي",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 200 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم البصل والطماطم والفلفل ناعم جدًا، واهرس الثوم بملح."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط اللحمة مع كل الخضار والنعناع والبقدونس ومعجون الطماطم والليمون والبهارات لحد ما تتداخل."
+      },
+      {
+        "order": 4,
+        "instruction": "افتح كل رغيف نصين، واحش كل نص بطبقة رفيعة من الخليط (حوالي ربع كوب للنص) — ماتحشيش بكتير عشان يستوي بالتساوي."
+      },
+      {
+        "order": 5,
+        "instruction": "رص الأرغفة في صينية وادخلها الفرن على 200 درجة لمدة حوالي 20 دقيقة لحد ما اللحمة تستوي تمامًا والوش ياخد لون دهبي — لو العيش بيلون بسرعة نقص الحرارة لـ190 وماتقلبوش."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه سخن مع مخلل."
+      }
+    ],
+    "tips": [
+      "دسّ خليط اللحمة جوه العيش البلدي في طبقة رفيعة متساوية للأطراف، ومتكثرهاش عشان العيش ميفتحش في الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-027"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.857Z",
+  "sources": [
+    "https://thematbakh.com/hawawshi-recipe-authentic-egyptian-food-recipes/"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "bread"
+  ],
+  "cuisine": "مصري",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

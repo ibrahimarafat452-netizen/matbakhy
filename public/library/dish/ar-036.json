@@ -1,0 +1,146 @@
+{
+  "id": "ar-036",
+  "name": "بغرير",
+  "recipe": {
+    "name": "بغرير",
+    "description": "بغرير، طبق عالمي",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سميد ناعم",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خميرة فورية",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية دافية",
+        "quantity": 4.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة وسكر حبيبات للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والسميد والسكر والملح والخميرة في بولة وقلبهم."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الزيت والبيض وبعدين المية بالتدريج واخلط بالهاند بلندر لحد ما تحصل على عجينة سايلة."
+      },
+      {
+        "order": 3,
+        "instruction": "غطي البولة وسيب العجينة تتخمر 30 دقيقة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 4,
+        "instruction": "قلب العجينة وسخن طاسة غير لاصقة على نار متوسطة وادهنها زبدة."
+      },
+      {
+        "order": 5,
+        "instruction": "صب كمية مناسبة من العجينة وحرك الطاسة تغطي قاعها كلها."
+      },
+      {
+        "order": 6,
+        "instruction": "غطي الطاسة وسيب البغرير دقيقتين تلاتة لحد ما الفقاعات تظهر على وشه والوش ينشف والقاع ياخد لون دهبي فاتح."
+      },
+      {
+        "order": 7,
+        "instruction": "طلّعه من الطاسة من غير ما تقلبه وكرر لحد ما الكمية تخلص."
+      },
+      {
+        "order": 8,
+        "instruction": "ادهن كل بغرير بالزبدة أول ما يطلع من النار ورش سكر وقدمه."
+      }
+    ],
+    "tips": [
+      "صب عجين البغرير على طاسة سخنة مدهونة زبدة، ولما الفقاقيع تظهر والوش ينشف يبقى استوى."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-036"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.920Z",
+  "sources": [
+    "https://www.supermama.me/posts/البغرير-الجزائري"
+  ],
+  "coreIds": [
+    "semolina",
+    "flour",
+    "yeast",
+    "eggs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

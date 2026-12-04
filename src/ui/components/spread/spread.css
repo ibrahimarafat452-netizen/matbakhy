@@ -1,0 +1,19 @@
+.spread{margin:20px 0 8px;padding:14px;border-radius:20px;background:#FFF8EC;border:2.5px solid #E3B96B;direction:rtl}
+.spread h2{margin:0 0 8px;font-size:19.5px;font-weight:800;color:#7a3d12}
+.spread ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.spread li{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:6px 14px;border-radius:14px;background:#fffdf7;border:2px solid #EBD3A0;font-size:16px;font-weight:700;color:#3a2208}
+.spread li .stg{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#E7F1E4;color:#2F6B43}
+.spread li.missing .stg{background:#F6E8D2;color:#8a5a2e}
+.spread-line{margin:6px 0 10px;font-size:12.5px;line-height:1.5;color:#7a3d12;direction:rtl;text-align:center}
+.spread-line b{font-weight:800}
+.spread.full{margin:10px 0 12px;box-shadow:0 3px 10px rgba(90,50,10,.18)}
+.spread.full li{min-height:44px;font-size:15.5px}
+.spread li.main{background:#F6E8D2;border-color:#D9B56B}
+.spread li.main .stg{background:#9A5224;color:#fff}
+.spread li .open{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;margin:-6px -14px;padding:6px 14px;border:0;background:none;font:inherit;color:inherit;text-align:right;cursor:pointer;border-radius:14px}
+.spread li .open:active{background:#F6E8D2}
+.spread li:has(.open) .nm{text-decoration:underline;text-decoration-color:#C8A15E;text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* «سفرة كاملة» on the results sheet: the cook turns the full spread on for this device (main 2026-12-03) */
+.spreadToggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:10px 0 4px;padding:8px 18px;border-radius:999px;border:2px solid #D9B56B;background:#FFF8E2;color:#7A3D12;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.spreadToggle.on{background:#0F5B3A;border-color:#0A4229;color:#FFF8E2}

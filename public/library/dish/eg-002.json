@@ -1,0 +1,151 @@
+{
+  "id": "eg-002",
+  "name": "طعمية",
+  "recipe": {
+    "name": "طعمية",
+    "description": "طعمية، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فول مدشوش منقوع بالليل ومصفي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرة مفرومة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شبت مفروم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمسم للوش (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افرم الفول المنقوع مع البصل والثوم والخضرة في الكبة لحد ما يبقى عجين ناعم متماسك."
+      },
+      {
+        "order": 2,
+        "instruction": "تبل بالملح والكمون والكزبرة الناشفة وقلب كويس، ولو العجين تقيل ضيف مية شوية شوية."
+      },
+      {
+        "order": 3,
+        "instruction": "شكل أقراص وغطي الوش بالسمسم لو حابب."
+      },
+      {
+        "order": 4,
+        "instruction": "اقلي في زيت ساخن متوسط النار لحد ما تاخد لون دهبي من الوشين وتقرمش."
+      },
+      {
+        "order": 5,
+        "instruction": "طلعها على ورق مطبخ وقدمها سخنة مع عيش بلدي وسلطة."
+      }
+    ],
+    "tips": [
+      "صفّي الفول المدشوش كويس جدًا من مية النقع قبل الفرم، لأن أي مية زيادة بتخلي خليط الطعمية يهري ويتفكك في الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-002"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.837Z",
+  "sources": [
+    "https://www.allrecipes.com/recipe/254743/taameya-egyptian-falafel/"
+  ],
+  "coreIds": [
+    "fava",
+    "parsley",
+    "fresh_coriander",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

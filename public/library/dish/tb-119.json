@@ -1,0 +1,137 @@
+{
+  "id": "tb-119",
+  "name": "لازانيا الباذنجان والكوسة",
+  "cuisine": "إيطالي",
+  "coreIds": [
+    "eggplant",
+    "zucchini",
+    "mozzarella"
+  ],
+  "recipe": {
+    "id": "tb-119",
+    "name": "لازانيا الباذنجان والكوسة",
+    "description": "طبقات باذنجان وكوسة بصلصة طماطم وجبنة موتزاريلا بدل المكرونة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 5,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 190 درجة. قطّع الباذنجان والكوسة شرائح طولية رفيعة.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "رص الشرائح في صينية ورشّ عليها ملح ودهنها بالزيت، وادخلها الفرن على 190 درجة لمدة 15 دقيقة، وبعدين اقلبها.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر البصل 4 دقايق وضيف الثوم والطماطم المقطّعة والملح والفلفل وسيبها 10 دقايق لحد ما تتسبك.",
+        "durationMinutes": 14
+      },
+      {
+        "order": 4,
+        "instruction": "في طاجن رص طبقة خضار وصلصة وجبنة، وكرر الطبقات وخلّي الجبنة آخر طبقة.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 5,
+        "instruction": "ادخله الفرن على 190 درجة لمدة 25 دقيقة لحد ما الوش يحمّر وسيبه 5 دقايق قبل التقطيع.",
+        "durationMinutes": 30
+      }
+    ],
+    "tips": [
+      "حمّر شرايح الباذنجان والكوسة في الفرن بدل القلي، وافردهم طبقات بين الصلصة والموتزاريلا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

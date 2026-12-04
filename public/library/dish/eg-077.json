@@ -1,0 +1,138 @@
+{
+  "id": "eg-077",
+  "name": "أم علي بالرقاق",
+  "recipe": {
+    "name": "أم علي بالرقاق",
+    "description": "أم علي بالرقاق، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرغفة رقاق محمص ومتكسر قطع وسط",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "l",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مشكلة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوز هند",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة متقطعة مكعبات",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قشطة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 180 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "افرد قطع الرقاق في صينية فرن ووزع عليها الزبيب والمكسرات وجوز الهند."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن اللبن مع السكر والفانيليا على النار لحد ما السكر يدوب."
+      },
+      {
+        "order": 4,
+        "instruction": "اصب اللبن السخن على الرقاق ووزع الزبدة والقشطة على الوش."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها الفرن على 180 درجة لمدة 15-20 دقيقة لحد ما الوش يتحمر ويبقى دهبي."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اكسر أرغفة الرقاق المحمص قطع وسط مش صغيرة أوي، عشان تشرب اللبن من غير ما تتحول لعجينة وتفقد شكلها في الطبق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-077"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.875Z",
+  "sources": [
+    "https://www.her-news.com/125353",
+    "https://www.dostor.org/5456934"
+  ],
+  "coreIds": [
+    "roqaq",
+    "milk",
+    "mixed_nuts"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

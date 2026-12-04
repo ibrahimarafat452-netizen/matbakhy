@@ -1,0 +1,136 @@
+{
+  "id": "eg-106",
+  "name": "لوبيا باللحمة",
+  "recipe": {
+    "name": "لوبيا باللحمة",
+    "description": "لوبيا باللحمة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لوبيا منقوعة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم متقطعة",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرقة لحم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل اللوبيا وانقعها يوم كامل لو تقدر، وبعدين اسلقها مغطاة على نار متوسطة لحد ما تلين، وضيف الملح وصفيها."
+      },
+      {
+        "order": 2,
+        "instruction": "اضرب الطماطم في الخلاط لحد ما تبقى عصير."
+      },
+      {
+        "order": 3,
+        "instruction": "في حلة دوب السمن وقلب البصل لحد ما يذبل، وضيف اللحمة وقلبها على نار هادية لحد ما تستوي تمامًا (حوالي 10-15 دقيقة)."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف عصير الطماطم والكمون وقلب وغطي الحلة لحد ما الطماطم تتسبك."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف صلصة الطماطم والمرقة واللوبيا وقلب وسيبها تغلي شوية لحد ما تتجانس."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اسلق اللوبيا المنقوعة لوحدها الأول لحد ما تلين، وبعدين نزّلها على اللحمة المفرومة المتسبكة، عشان تستوي متساوية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-106"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.881Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/29268/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%84%D9%88%D8%A8%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D9%84%D8%AD%D9%85%D8%A9/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "cowpeas",
+    "minced_beef"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -2,7 +2,9 @@
 import { z } from 'zod';
 
 export const UNITS = ['g', 'kg', 'ml', 'l', 'cup', 'tbsp', 'tsp', 'piece', 'clove', 'pinch', 'can', 'bunch', 'handful', 'none'] as const;
-export const DISH_TYPES = ['stew', 'grill', 'stuffed', 'pastry', 'soup', 'generic', 'fried', 'dip', 'sandwich', 'salad', 'eggs', 'dessert', 'pasta', 'legumes', 'rice', 'fish'] as const;
+export const DISH_TYPES = ['stew', 'grill', 'stuffed', 'pastry', 'soup', 'generic', 'fried', 'dip', 'sandwich', 'salad', 'eggs', 'dessert', 'pasta', 'legumes', 'rice', 'fish', 'side'] as const;
+// 'pickles' is a library-only meal tag (a jar of torshi is not a meal you request): it lives on the library dish
+// schema, not on a generate request, so the request enum stays the five the user can actually pick.
 export const MEAL_TYPES = ['breakfast', 'lunch', 'dinner', 'snack', 'any'] as const;
 export const ERROR_CODES = ['INVALID_REQUEST', 'RATE_LIMITED', 'CHALLENGE_REQUIRED', 'AI_TIMEOUT', 'AI_UNAVAILABLE', 'NO_VALID_RECIPES'] as const;
 /** Why a request was rate-limited. DEVICE_DAILY: this phone hit its daily cap. IP_DAILY: the shared network hit its cap. GLOBAL_DAILY: the service-wide daily cap. BURST: too many requests in one minute. */
@@ -24,8 +26,13 @@ export const recipeIngredientSchema = z.strictObject({
   quantity: z.number().min(0).max(100000).nullable(),
   unit: unitSchema.nullable(),
   ingredientType: z.enum(['selected', 'pantry', 'optional']),
+  /** Owner 6:30 AM: the AI tags every ingredient core vs secondary. core = the dish is not itself without it. */ 
+  core: z.boolean(),
   optional: z.boolean(),
   note: txt(120).optional(),
+  /** What the cook can use instead when this row is missing (the swap table's answer). A row with a substitute
+   *  never blocks a dish, so the field has to survive validation or every reviewer dish carrying one is rejected. */
+  substitute: txt(120).optional(),
 });
 export const recipeStepSchema = z.strictObject({
   order: z.number().int().min(1).max(30),
@@ -45,11 +52,19 @@ export const aiRecipeSchema = z.strictObject({
   cookTimeMinutes: mins,
   totalTimeMinutes: mins,
   difficulty: z.enum(['easy', 'medium', 'hard']),
-  ingredients: z.array(recipeIngredientSchema).min(1).max(30),
+  ingredients: z.array(recipeIngredientSchema).min(1).max(30).refine((arr) => arr.some((i) => i.core), { message: 'at least one core ingredient' }),
   steps: z.array(recipeStepSchema).min(1).max(30),
   tips: z.array(txt(200)).max(6),
   optionalAdditions: z.array(txt(60)).max(6),
   matchedIngredients: z.array(txt(60)).max(30),
+  /** set by the library pipeline, never by the AI: meat-optional dishes render «اللحمة اختيارية».
+   *  Owner 6:00 AM: no source display in the app (no source line, no single-source card); sources stay
+   *  internal metadata on the stored dish record. */
+  meatOptional: z.boolean().optional(),
+  /** «فاجئني» invent mode (owner 2026-12-02): a shamshon invention carries its badge everywhere it is served. Internal tag; UI renders «من خيال شمشون». */
+  inventedBy: z.literal('shamshon').optional(),
+  /** dish-by-name search miss (DISH_AI): the cook asked for this dish by name and AI prepared it on tap. Internal tag; UI renders «جهّزناها بالذكاء الاصطناعي». */
+  aiPrepared: z.literal(true).optional(),
 });
 export type AiRecipe = z.infer<typeof aiRecipeSchema>;
 
@@ -59,7 +74,8 @@ export const aiOutputSchema = z.strictObject({
   reason: txt(200).optional(),
 });
 
-export type MatchStatus = 'fully_matched' | 'needs_small_addition';
+/** 'unknown': library-served dishes are matched by name/family, not by a per-ingredient comparison, so the UI must not claim a match either way. */
+export type MatchStatus = 'fully_matched' | 'needs_small_addition' | 'unknown';
 /** A recipe that passed the validator. Match status is computed by the engine, never by the AI. */
 export type Recipe = Omit<AiRecipe, 'id'> & { id: string; matchStatus: MatchStatus };
 
@@ -71,18 +87,32 @@ export const requestIngredientSchema = z.strictObject({
   role: z.enum(['main', 'secondary']).optional(),
 });
 export const generateRequestSchema = z.strictObject({
-  ingredients: z.array(requestIngredientSchema).min(1).max(30),
+  /** No product cap on pick size (main 2026-12-03): 1 pick or 40 both work. The 200 here is only a body-size
+   *  guard against a hostile request, not a limit on what a cook can choose. */
+  ingredients: z.array(requestIngredientSchema).max(200),
   pantryIngredients: z.array(txt(40)).max(20).default([]),
   mealType: mealTypeSchema,
   servings: z.number().int().min(1).max(12),
-  preferences: z.strictObject({ healthy: z.boolean(), quick: z.boolean() }),
-  excludedRecipeNames: z.array(txt(80)).max(20).default([]),
+  preferences: z.strictObject({ healthy: z.boolean(), quick: z.boolean(), economy: z.boolean().optional(), hearty: z.boolean().optional() }),
+  excludedRecipeNames: z.array(txt(80)).max(200).default([]),
+  /** dishes this device was served in earlier sessions/days: a soft preference for the library (avoid when alternatives exist), never a hard exclusion */
+  recentRecipeNames: z.array(txt(80)).max(40).optional(),
   count: z.union([z.literal(1), z.literal(3)]),
+  /** «فاجئني» invent mode (owner 2026-12-02): shamshon invents a new dish. Only honoured when the server flag INVENT_ENABLED=1. */
+  mode: z.enum(['invent', 'dish']).optional(),
+  /** mode 'dish': the dish the cook typed in the Home search. Only honoured when the server flag DISH_AI_ENABLED=1. */
+  dishName: txt(60).optional(),
+}).superRefine((v, ctx) => {
+  // Invent mode may run with zero selected ingredients (full freedom, owner-approved design); every other request needs at least one.
+  if (v.mode === 'dish' && !(v.dishName ?? '').trim()) ctx.addIssue({ code: 'custom', path: ['dishName'], message: 'dishName required' });
+  if (v.mode === undefined && v.ingredients.length === 0)
+    ctx.addIssue({ code: 'custom', path: ['ingredients'], message: 'at least one ingredient' });
 });
 export type GenerateRequest = z.infer<typeof generateRequestSchema>;
 
-export interface GenerateResponse { recipes: Recipe[]; metadata: { model: string; attempts: number; requestId: string }; quota: QuotaInfo }
-export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number }
+export interface GenerateResponse { recipes: Recipe[]; metadata: { model: string; attempts: number; requestId: string; /** true when the library has no unseen dish left for this selection: the next «غيّرهم» is a real AI generation (main 2026-12-04) */ libraryExhausted?: boolean; /** preferences the server had to drop to find enough dishes (R4): the client says so in one line */ prefsDropped?: string[]; /** the human check could not run, so the library answered instead of the AI path (main 2026-12-04): the screen says where the dish came from, and a library dish is never shown as invented */ challengeFallback?: boolean; /** the typed dish name is not in the library at all: these are library dishes served instead, and the screen says so in plain words */ dishNotInLibrary?: boolean }; quota: QuotaInfo }
+/** pressure: present (true) only when the global newcomer reserve is active and shared capacity is nearly used; the UI shows the reassurance line to devices that have not used any generation yet. */
+export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number; pressure?: boolean }
 export type ErrorCode = (typeof ERROR_CODES)[number];
 export interface ApiError { error: { code: ErrorCode; message: string; hint?: string; requestId: string; reason?: RateLimitReason }; quota?: QuotaInfo }
 

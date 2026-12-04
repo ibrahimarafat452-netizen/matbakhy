@@ -1,0 +1,95 @@
+/* Motion system v1 (MOTION-SPEC). Rules: transform and opacity only (stroke-dashoffset for the check mark),
+   will-change only on live layers, nothing changes layout. Tokens live in tokens.css. */
+@keyframes m-drift { to { transform: translate3d(-32px, 32px, 0); } }
+@keyframes m-breathe { 50% { opacity: .7; transform: scale(1.06); } }
+@keyframes m-rise { to { opacity: 1; transform: none; } }
+@keyframes m-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.12, 1.35); opacity: 0; } }
+@keyframes m-plate-in { to { opacity: 1; transform: none; } }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+@keyframes m-steam { 0% { opacity: 0; transform: translate(0, 40px) scaleY(.6); } 30% { opacity: .8; } 100% { opacity: 0; transform: translate(14px, -40px) scaleY(1.2); } }
+@keyframes m-fade-in { to { opacity: 1; } }
+@keyframes m-bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+@keyframes m-rattle { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-5px) rotate(-3deg); } 60% { transform: translateY(-2px) rotate(2.5deg); } }
+@keyframes m-bubble { 0% { opacity: 0; transform: translateY(0) scale(.5); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-70px) scale(1.1); } }
+@keyframes m-sweep { 0% { transform: translateX(250%); } 100% { transform: translateX(-120%); } }
+@keyframes m-card-in { to { opacity: 1; transform: none; } }
+@keyframes m-zoom-out { to { transform: scale(1); } }
+@keyframes m-pop { to { transform: scale(1); } }
+@keyframes m-wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-6px); } }
+@keyframes m-pop-pick { 0% { transform: scale(1); } 28% { transform: scale(.9); } 65% { transform: scale(1.16); } 100% { transform: scale(1); } }
+@keyframes m-check-draw { to { stroke-dashoffset: 0; } }
+@keyframes m-spin-once { to { transform: rotate(360deg); } }
+@keyframes m-heart { 0% { transform: scale(1); } 30% { transform: scale(1.6); } 65% { transform: scale(.9); } 100% { transform: scale(1); } }
+@keyframes m-ripple { 0% { transform: scale(0); opacity: .35; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes m-tip { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: none; } }
+
+@keyframes m-drift-rev { to { transform: translate3d(32px, -32px, 0); } }
+.m-drift-rev { animation: m-drift-rev 44s linear infinite alternate; }
+@keyframes m-bob-soft { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2.5deg); } }
+.m-drift { animation: m-drift 30s linear infinite alternate; }
+.m-bob { animation: m-bob-soft 3.4s ease-in-out infinite; }
+
+@keyframes m-dot-pop { 0% { transform: scale(1); } 45% { transform: scale(1.5); } 100% { transform: scale(1); } }
+.m-dot-pop { animation: m-dot-pop 420ms var(--spring); }
+@keyframes m-chip-pop { 0% { transform: scale(1); } 40% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.m-chip-pop { animation: m-chip-pop 360ms var(--spring); }
+@keyframes m-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+.m-breathe { animation: m-breathe 2.4s ease-in-out infinite; }
+
+/* favorite burst: ring + 8 particles, ~600ms total, decorative */
+@keyframes m-fav-ring { 0% { transform: scale(.45); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+.m-fav-ring { animation: m-fav-ring 520ms var(--out) forwards; }
+@keyframes m-fav-particle { 0% { transform: rotate(var(--a)) translateX(6px) scale(1); opacity: 1; } 70% { opacity: 1; } 100% { transform: rotate(var(--a)) translateX(44px) scale(.3); opacity: 0; } }
+.m-fav-particle { animation: m-fav-particle 560ms var(--out) forwards; }
+
+@keyframes m-backdrop-in { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+.m-backdrop-in { animation: m-backdrop-in 1.4s var(--out) both; }
+/* living backdrop: slow glow drift/breathe, neutralized by the reduced-motion block and paused in hidden tabs */
+@keyframes m-glow-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(34px, 28px, 0) scale(1.14); } }
+.m-glow-a { animation: m-glow-a 24s ease-in-out infinite alternate; }
+@keyframes m-glow-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-30px, -36px, 0) scale(1); } }
+.m-glow-b { animation: m-glow-b 30s ease-in-out infinite alternate; }
+@keyframes m-glow-c { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-24px, 34px, 0) scale(1.18); } }
+.m-glow-c { animation: m-glow-c 27s ease-in-out infinite alternate; }
+
+/* unified home (designer pack): waves at the hero edge, plate glow, drifting leaves */
+@keyframes m-wave { from { transform: translateX(0); } to { transform: translateX(-26px); } }
+.m-wave { animation: m-wave 9s ease-in-out infinite alternate; }
+@keyframes m-glow-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.m-glow-pulse { animation: m-glow-pulse 6s ease-in-out infinite; }
+@keyframes m-leaf { 0% { transform: translate3d(-40px, 0, 0) rotate(-20deg); opacity: 0; } 12% { opacity: .5; } 88% { opacity: .5; } 100% { transform: translate3d(440px, 70px, 0) rotate(40deg); opacity: 0; } }
+.m-leaf { animation: m-leaf var(--d, 20s) linear infinite; animation-delay: var(--dl, 0s); }
+
+@keyframes m-twinkle { 0%,100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+.m-twinkle { animation: m-twinkle 3.2s ease-in-out infinite; }
+
+/* live layers: promoted only while animating (never on static content) */
+.m-live { will-change: transform, opacity; }
+.m-word { display: inline-block; opacity: 0; transform: translateY(52px) rotate(4deg); animation: m-rise .7s var(--out) forwards; }
+.m-fade-up { opacity: 0; transform: translateY(16px); animation: m-rise .6s var(--out) forwards; }
+.m-cta-ring { position: relative; }
+.m-cta-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid rgb(var(--gold)); animation: m-ring 2.4s ease-out 1.6s infinite; pointer-events: none; }
+.m-plate { opacity: 0; transform: scale(.7) translateY(60px); animation: m-plate-in .9s var(--spring) .9s forwards; }
+.m-spin-slow { animation: m-spin 60s linear infinite; }
+.m-steam { opacity: 0; animation: m-steam 3s ease-out infinite; }
+.m-float { opacity: 0; animation: m-fade-in .6s var(--spring) forwards, m-bob 3.2s ease-in-out infinite; }
+.m-card-in { opacity: 0; transform: translateY(46px) scale(.96); animation: m-card-in .6s var(--out) forwards; animation-delay: calc(var(--i, 0) * 140ms); }
+.m-zoom-out { transform: scale(1.12); animation: m-zoom-out 1.2s var(--out) forwards; }
+.m-badge-pop { transform: scale(0); animation: m-pop .5s var(--spring) forwards; animation-delay: calc(var(--i, 0) * 140ms + 500ms); }
+.m-press { transition: transform var(--t-fast) var(--out); }
+.m-press:active:not(:disabled) { transform: scale(.96); }
+.m-pick { animation: m-pop-pick var(--t-slow) var(--spring); }
+.m-check-draw path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: m-check-draw 300ms var(--out) forwards; }
+.m-heart-pop { animation: m-heart 600ms var(--spring); }
+.m-ripple { position: absolute; border-radius: 9999px; background: currentColor; pointer-events: none; animation: m-ripple 600ms var(--out) forwards; }
+
+/* Central reduced-motion switch: every animation jumps to its end state, the background is still.
+   The same condition drives JS motion through motion/reduced.ts (html[data-motion="reduce"]). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .m-drift, .m-bob, .m-steam, .m-float, .m-spin-slow, .m-cta-ring::after, .m-glow-a, .m-glow-b, .m-glow-c, .m-drift-rev, .m-wave, .m-glow-pulse, .m-leaf, .m-twinkle { animation: none !important; }
+  .m-leaf { opacity: 0; }
+  .m-steam, .m-cta-ring::after { opacity: 0; }
+  .m-float { opacity: 1; }
+}
+html[data-visible="no"] html[data-visible="no"] .m-spin-slow, html[data-visible="no"] .m-float, html[data-visible="no"] .m-steam, html[data-visible="no"] .m-glow-a, html[data-visible="no"] .m-glow-b, html[data-visible="no"] .m-glow-c, html[data-visible="no"] .m-drift, html[data-visible="no"] .m-bob, html[data-visible="no"] .m-drift-rev { animation-play-state: paused; }

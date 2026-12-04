@@ -1,0 +1,126 @@
+{
+  "id": "gl-004",
+  "name": "شكشوكة بالطماطم والفلفل",
+  "cuisine": "levantine",
+  "coreIds": [
+    "eggs",
+    "tomato",
+    "pepper"
+  ],
+  "recipe": {
+    "name": "شكشوكة بالطماطم والفلفل",
+    "description": "بيض في صلصة طماطم وفلفل مشهور في المغرب والشام.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البصل والفلفل وحمّرهم في الزيت 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والطماطم والبابريكا والملح وسيبها 10 دقايق لحد ما تتخن.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "اعمل 4 فتحات واكسر فيها البيض.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "غطّيها 5 دقايق لحد ما البياض يتجمّد والصفار زي ما تحب.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "اعمل بالمعلقة حفر في صلصة الشكشوكة المتسبكة، واكسر فيها البيض وغطي لحد ما بياضه يتماسك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-004"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

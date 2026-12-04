@@ -1,0 +1,180 @@
+{
+  "id": "eg-555",
+  "name": "فتة كوارع",
+  "recipe": {
+    "name": "فتة كوارع",
+    "description": "كوارع مسلوقة فوق عيش مقرمش ورز وصلصة وتقلية ثوم وخل، من أكلات العزايم والمناسبات.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 120,
+    "totalTimeMinutes": 150,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "كوارع",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش مقطّع قطع صغيرة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز منقوع ومصفّى",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 10,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "طماطم مهروسة مطبوخة"
+      },
+      {
+        "name": "مرق كوارع أو لحمة",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية مع مكعب مرقة"
+      },
+      {
+        "name": "سمنة",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زبدة"
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمنة"
+      },
+      {
+        "name": "خل تفاح",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "خل أبيض"
+      },
+      {
+        "name": "دقيق (لغسيل الكوارع)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الكوارع كويس وحطها في مية وخل وملح ودقيق عشان تشيل الريحة."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق الكوارع على النار ساعة لساعة ونص، واحتفظ بالمرق."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر ربع كمية الثوم في نص معلقة سمنة وضيف صلصة الطماطم والملح والفلفل واتركهم لحد ما يغلظوا."
+      },
+      {
+        "order": 4,
+        "instruction": "شوّح الرز في الزيت وضيف كوبين مرق كوارع وشوية ملح وفلفل واتركه على نار هادية لحد ما يستوي."
+      },
+      {
+        "order": 5,
+        "instruction": "قطّع العيش مربعات صغيرة وحمّرها في زيت سخن لحد ما تقرمش."
+      },
+      {
+        "order": 6,
+        "instruction": "حمّر ربع تاني من الثوم في نص معلقة سمنة وضيف نص الخل وكوب ونص مرق واتركهم يغلوا."
+      },
+      {
+        "order": 7,
+        "instruction": "حط العيش في طبق كبير واسكب عليه خليط الثوم، وبعدين الرز، وبعدين الصلصة فوقه."
+      },
+      {
+        "order": 8,
+        "instruction": "حمّر باقي الثوم بسمنة قليلة وضيف باقي الخل ونص كوب مرق واسكب الخليط على وش الفتة."
+      },
+      {
+        "order": 9,
+        "instruction": "حط الكوارع فوق الفتة وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "الكوارع بتتسلق قبل الفتة، يعني جهّزها من بدري.",
+      "اسكب المرق والصلصة على العيش وقت التقديم بس، عشان الفتة تفضل ماسكة ومتتحولش لعجينة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-555"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.foodtodayeg.com/Section-1/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%81%D8%AA%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%B1%D8%B9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84-11695"
+  ],
+  "coreIds": [
+    "trotters",
+    "bread",
+    "rice"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

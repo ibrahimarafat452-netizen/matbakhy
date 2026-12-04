@@ -2,7 +2,9 @@ import { Clock, Trash2, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { GearButton } from '../components/layout/TopBar';
+import { GearButton, TopBar } from '../components/layout/TopBar';
+import { UX2, WORLD } from '../components/world/worldFlag';
+import '../components/ux2/daftarPages.css';
 import { Button, IconButton } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Dialog';
 import { Photo } from '../components/ui/Photo';
@@ -22,8 +24,10 @@ export default function History() {
   const list = state === 'empty' ? [] : history;
   const groups = (['today', 'yesterday', 'older'] as const).map((g) => ({ g, items: list.filter((h) => dayGroup(h.at) === g) })).filter((x) => x.items.length);
   return (
-    <div className="min-h-dvh pb-[150px]">
-      <header className="flex h-16 items-center justify-between ps-6 pe-4"><h1 className="text-[28px] font-bold">{S.history.title}</h1><GearButton /></header>
+    <div className={`min-h-dvh pb-[150px]${UX2 ? ' dp' : ''}`}>
+      {WORLD ? <TopBar title={S.history.title} onBack={() => nav('/settings')} /> : (
+        <header className="flex h-16 items-center justify-between ps-6 pe-4"><h1 className="text-[28px] font-bold">{S.history.title}</h1><GearButton /></header>
+      )}
       {state === 'loading' ? (
         <div className="space-y-3 px-6 pt-2" aria-busy>{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-24 w-full rounded-card" />)}</div>
       ) : state === 'error' ? <StateView icon={TriangleAlert} tone="tomato" title={S.errors.generic.title} text={S.errors.generic.text} action={S.common.retry} onAction={() => window.location.reload()} />
@@ -32,11 +36,11 @@ export default function History() {
         <div className="px-6">
           {groups.map(({ g, items }) => (
             <section key={g} className="mt-6 first:mt-2" aria-label={S.history[g]}>
-              <h2 className="section-title mb-3">{S.history[g]}</h2>
+              <h2 className={`section-title mb-3${UX2 ? ' dp-day' : ''}`}>{S.history[g]}</h2>
               <ul className="space-y-3">
                 <AnimatePresence initial={false}>
                   {items.map((h) => (
-                    <motion.li key={h.recipe.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -40 }} className="flex items-center gap-3 rounded-card border border-line bg-surface p-3">
+                    <motion.li key={h.recipe.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -40 }} className={`flex items-center gap-3 rounded-card border border-line bg-surface p-3${UX2 ? ' dp-row' : ''}`}>
                       <Link to={`/recipe/${h.recipe.id}`} className="flex min-w-0 flex-1 items-center gap-4">
                         <Photo src={recipeImage(h.recipe)} className="h-16 w-16 shrink-0 rounded-full" />
                         <div className="min-w-0"><p className="line-clamp-2 text-lg font-bold leading-snug">{h.recipe.name}</p><p className="text-[15px] text-ink-soft">{clockTime(h.at)} · {S.results.mins(h.recipe.totalTimeMinutes)}</p></div>

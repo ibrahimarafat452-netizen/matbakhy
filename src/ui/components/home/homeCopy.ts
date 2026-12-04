@@ -1,0 +1,31 @@
+/** Home copy added by the redesign. Not in ar.ts (developer-owned): move these when merging. Neutral wording on purpose. */
+export const HOME_COPY = {
+  surprise: 'فاجئني',
+  quickTitle: 'اختار اللي موجود في البيت',
+  quickAll: 'اختار من كل المكونات',
+  servingsNote: 'هنظبطلك المقادير والخطوات على قد العدد بالظبط',
+  guides: { meal: 'اختار الوجبة اللي نفسك فيها', have: 'دوس على المكونات الموجودة عندك', serv: 'حدد العدد اللي هتطبخ ليه', prefs: 'صحي أو سريعة، لو حابب' },
+  suggest: 'اقترحلي أكلة',
+  quota: (n: number) => `باقي لك ${n}`,
+  needOne: 'اختار مكوّنًا واحدًا على الأقل',
+  tipLabel: 'نصيحة',
+  tipText: 'اختار المكونات اللي عندك وهنظبط لك الوصفة على قدها', // neutral until image-match lands; then use the spec text
+  dish: {
+    label: 'اكتب اسم أكلتك',
+    placeholder: 'اكتب اسم الأكلة',
+    clear: 'امسح',
+    close: 'اقفل',
+    none: 'مفيش أكلة بالاسم ده عندنا',
+    closest: 'تقصد واحدة من دول؟',
+    orElse: 'لو أكلتك مش من دول',
+    byIngredients: 'دوّر بالمكونات اللي عندك',
+    askAi: 'دوس هنا وسندس هتعملها لك',
+    asking: 'سندس بتجهّزها...',
+    quota: 'خلّصت محاولات النهارده. جرّب بكرة.',
+    busy: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.',
+    fail: 'سندس مقدرتش تجهّزها دلوقتي. جرّب تاني بعد شوية.',
+    openFail: 'الأكلة دي مفتحتش دلوقتي. جرّب تاني.',
+    prepared: 'جهّزتها سندس',
+    fallbackLibrary: 'التحقق مكمّلش، دي نسخة المكتبة',
+  },
+};

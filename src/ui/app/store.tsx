@@ -14,15 +14,20 @@ import {
 export interface SelectedIngredient { id: string; nameAr: string; custom?: boolean }
 export type ViewState = 'normal' | 'loading' | 'empty' | 'error';
 export type DevScreen = 'ingredients' | 'results' | 'detail' | 'favorites' | 'history';
-export interface Prefs { healthy: boolean; quick: boolean }
+/** complete = «سفرة»: kept on the device only (never sent to the server); the results screen filters to hearty dishes that have real sides */
+export interface Prefs { healthy: boolean; quick: boolean; economy?: boolean; complete?: boolean }
 export interface Toast { id: number; text: string; actionLabel?: string; onAction?: () => void }
 /** Why the last generation failed; Results renders the matching state view. */
-export type GenError = 'NETWORK' | 'RATE_DEVICE' | 'RATE_IP' | 'RATE_GLOBAL' | 'RATE_BURST' | 'NO_RECIPES' | 'CHALLENGE' | 'UNAVAILABLE';
+export type GenError = 'NETWORK' | 'RATE_DEVICE' | 'RATE_IP' | 'RATE_GLOBAL' | 'RATE_BURST' | 'NO_RECIPES' | 'CHALLENGE' | 'UNAVAILABLE' | 'BUSY';
 
 interface State {
   selection: SelectedIngredient[]; lastSelection: SelectedIngredient[]; mealType: MealType; servings: number; prefs: Prefs;
   favorites: SavedRecipe[]; history: HistoryEntry[]; pantry: string[]; usual: string[]; quota: QuotaInfo;
-  results: Recipe[]; round: number; shownNames: string[]; genError: GenError | null;
+  results: Recipe[]; /** how many of `results` came from the generation itself; the rest were appended by «غيّرهم» pages (0 = all) */ resultsHead: number; /** preferences the server widened away from for this page (R4) */ prefsDropped: string[]; round: number; shownNames: string[]; genError: GenError | null; softError: string | null;
+  /** server metadata.model of the last generation ('library' / 'library-closest' when the library served); null for AI serves */
+  resultsModel: string | null;
+  /** the server said the library has no unseen dish left for this selection, so the next «غيّرهم» is an AI round (main 2026-12-04) */
+  libraryDry: boolean; /** the human check could not run and the library answered instead (main 2026-12-04): the stove says where the dishes came from */ challengeFallback: boolean; /** the dish name she typed is not in the library: the stove names it instead of pretending (main 2026-12-04) */ dishMissed: string | null; /** dishes added by an AI round, tagged «جديدة من سندس» on the stove */ aiNames: string[];
   dev: Record<DevScreen, ViewState>; toasts: Toast[]; splashSeen: boolean;
 }
 export const toSaved = (r: Recipe): SavedRecipe => ({ ...r, savedAt: Date.now() });
@@ -38,15 +43,27 @@ const bySaved = (a: SavedRecipe, b: SavedRecipe) => b.savedAt - a.savedAt;
 /** Server quota is authoritative; this placeholder only shows until /api/quota answers. */
 const placeholderQuota = (): QuotaInfo => ({ limit: 5, used: 0, remaining: 5, resetAt: 0 });
 
+/** QA 3 (2026-12-04): a reload on /stove or /results used to lose the fridge picks. They ride sessionStorage now -
+    the same tab gets them back after a reload; a genuinely new session starts with a fresh fridge. */
+const SELECTION_KEY = 'loqma.selection';
+const readSessionSelection = (): SelectedIngredient[] => {
+  try {
+    const j = JSON.parse(sessionStorage.getItem(SELECTION_KEY) ?? '[]') as unknown;
+    return Array.isArray(j)
+      ? j.filter((x): x is SelectedIngredient => !!x && typeof x === 'object' && typeof (x as SelectedIngredient).id === 'string' && typeof (x as SelectedIngredient).nameAr === 'string')
+      : [];
+  } catch { return []; }
+};
+
 export const init = (): State => {
   const req = requestStore.load();
   const last = req.selected.map(fromItem);
   return {
-    selection: [], lastSelection: last, mealType: req.mealType, servings: req.servings,
+    selection: readSessionSelection(), lastSelection: last, mealType: req.mealType, servings: req.servings,
     prefs: { healthy: req.healthy, quick: req.quick },
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
-    quota: placeholderQuota(), results: [], round: 0, shownNames: [], genError: null,
+    quota: placeholderQuota(), results: [], resultsHead: 0, prefsDropped: [], resultsModel: null, libraryDry: false, challengeFallback: false, dishMissed: null, aiNames: [], round: 0, shownNames: [], genError: null, softError: null,
     dev: { ingredients: 'normal', results: 'normal', detail: 'normal', favorites: 'normal', history: 'normal' }, toasts: [], splashSeen: false,
   };
 };
@@ -64,7 +81,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const dismissToast = useCallback((id: number) => setS((x) => ({ ...x, toasts: x.toasts.filter((t) => t.id !== id) })), []);
   const pushToast = useCallback((text: string, actionLabel?: string, onAction?: () => void) => {
     const id = tid.current++;
-    setS((x) => ({ ...x, toasts: [...x.toasts.slice(-1), { id, text, ...(actionLabel ? { actionLabel } : {}), ...(onAction ? { onAction } : {}) }] }));
+    setS((x) => ({ ...x, toasts: [...x.toasts.filter((t) => t.text !== text).slice(-1), { id, text, ...(actionLabel ? { actionLabel } : {}), ...(onAction ? { onAction } : {}) }] }));
     setTimeout(() => dismissToast(id), actionLabel ? 5000 : 2600);
   }, [dismissToast]);
 
@@ -79,6 +96,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     requestStore.save({ ...defaultRequest(), selected: s.lastSelection.map(toItem), mealType: s.mealType, servings: s.servings,
       healthy: s.prefs.healthy, quick: s.prefs.quick });
   }, [s.lastSelection, s.mealType, s.servings, s.prefs]);
+  useEffect(() => { try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify(s.selection)); } catch { /* private mode: memory only */ } }, [s.selection]);
 
   const value = useMemo(() => ({ ...s, set, pushToast, dismissToast }), [s, set, pushToast, dismissToast]);
   return <C.Provider value={value}>{children}</C.Provider>;

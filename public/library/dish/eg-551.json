@@ -1,0 +1,195 @@
+{
+  "id": "eg-551",
+  "name": "طاجن ضاني بالخضار",
+  "recipe": {
+    "name": "طاجن ضاني بالخضار",
+    "description": "لحم ضاني مع بطاطس وجزر وكوسة وبسلة في صلصة طماطم، ويتسوّى في الطاجن.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة ضاني",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "أي خضار تتوفر عندك"
+      },
+      {
+        "name": "جزر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "أي خضار تتوفر عندك"
+      },
+      {
+        "name": "كوسة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "أي خضار تتوفر عندك"
+      },
+      {
+        "name": "بسلة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "عصير طماطم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "طماطم مبشورة"
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مكعب مرقة دجاج",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بهار مشكّل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مرق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن زيت الزيتون على نار متوسطة وقلّب اللحمة 5 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفلفل الحار والبصل والثوم واستمر في التقليب."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الملح والفلفل الأسود والبهار وقلّب، وغطّي الحلة 5 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "شيل الحلة من على النار وضيف عصير الطماطم والمرقة وقلّب."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الكوسة والجزر والبطاطس والبسلة وصب كوباية مية مغلية."
+      },
+      {
+        "order": 6,
+        "instruction": "سيب الخليط على النار 30 دقيقة."
+      },
+      {
+        "order": 7,
+        "instruction": "حط كل المكونات في طاجن متوسط واتركه يتسوّى."
+      }
+    ],
+    "tips": [
+      "اللحمة الضاني محتاجة وقتها، لو لسه صلبة بعد الـ30 دقيقة كمّل على نار هادية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-551"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://ahlmasrnews.com/news/how-to-make/12975662/%D8%A7%D9%84%D9%84%D8%AD%D9%85-%D8%A7%D9%84%D8%B6%D8%A7%D9%86%D9%8A-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B7%D8%A7%D8%AC%D9%86-%D8%A7%D9%84%D9%84%D8%AD%D9%85-%D8%A7%D9%84%D8%B6%D8%A7%D9%86%D9%8A-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1"
+  ],
+  "coreIds": [
+    "lamb"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

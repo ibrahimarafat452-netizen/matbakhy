@@ -48,7 +48,7 @@ import { savedRecipeSchema, type SavedRecipe } from '@/contract/storage';
 
 const storedRecipeSchema = aiRecipeSchema.extend({
   id: z.string().min(1),
-  matchStatus: z.enum(['fully_matched', 'needs_small_addition']),
+  matchStatus: z.enum(['fully_matched', 'needs_small_addition', 'unknown']),
 });
 const recipeRecord = z.record(z.string(), storedRecipeSchema);
 export type StoredRecipe = z.infer<typeof storedRecipeSchema>;
@@ -83,6 +83,12 @@ export function cacheRecipes(recipes: StoredRecipe[]): void {
   if (keys.length > RECIPE_CACHE_CAP) for (const k of keys.slice(0, keys.length - RECIPE_CACHE_CAP)) delete all[k];
   recipeCacheStore.save(all);
 }
+/** Every dish saved on this phone (recipe cache, favorites, history), cache order first. For the offline fallback. */
+export const cachedRecipes = (): StoredRecipe[] => {
+  const seen = new Set<string>(); const out: StoredRecipe[] = [];
+  for (const r of [...Object.values(recipeCacheStore.load()), ...Object.values(favoritesStore.load()), ...historyStore.load().map((e) => e.recipe)] as StoredRecipe[]) { if (r?.id && !seen.has(r.id)) { seen.add(r.id); out.push(r); } }
+  return out;
+};
 export const cachedRecipe = (id: string): StoredRecipe | undefined =>
   recipeCacheStore.load()[id] ?? favoritesStore.load()[id] ?? historyStore.load().find((e) => e.recipe.id === id)?.recipe;
 
@@ -149,7 +155,9 @@ export const cookStepOf = (recipeId: string): number => cookStore.load()[recipeI
 export const pantryStore = createStore<string[]>({
   key: 'loqma.pantry',
   version: 1,
-  schema: z.array(z.string().min(1).max(60)).max(30),
+  // cap sized above the taxonomy pantry count (36 after the v1.1 library mapping); was 30, which silently
+  // rejected every save once the catalog grew past it
+  schema: z.array(z.string().min(1).max(60)).max(80),
   defaults: () => CATALOG.filter((i) => i.role === 'pantry').map((i) => i.id),
 });
 export const pantryItems = () => CATALOG.filter((i) => i.role === 'pantry');

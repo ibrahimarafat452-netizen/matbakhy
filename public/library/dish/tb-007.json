@@ -1,0 +1,127 @@
+{
+  "id": "tb-007",
+  "name": "باذنجان وسبانخ بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+    "eggplant",
+    "spinach"
+  ],
+  "recipe": {
+    "id": "tb-007",
+    "name": "باذنجان وسبانخ بالصلصة",
+    "description": "طبخة خضار واحدة بالباذنجان والسبانخ والطماطم.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 21,
+    "totalTimeMinutes": 36,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سبانخ",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الباذنجان مكعبات وحمّره في ملعقتين زيت 8 دقايق وارفعه.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "في نفس الحلة حمّر البصل 4 دقايق وضيف الثوم نص دقيقة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المقطعة والملح والكمون وسيبها 8 دقايق لحد ما تدبل.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف السبانخ المغسولة والمقطّعة وقلّب 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 5,
+        "instruction": "رجّع الباذنجان وسيب الحلة على نار هادية 10 دقايق وقدّمها بعيش.",
+        "durationMinutes": 10
+      }
+    ],
+    "tips": [
+      "قطّع السبانخ وضيفها بعد الطماطم وقلّبها 5 دقايق بس، عشان تفضل لونها أخضر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

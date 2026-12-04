@@ -1,0 +1,137 @@
+{
+  "id": "mt-076",
+  "name": "جولوف رايس بالفراخ",
+  "recipe": {
+    "id": "mt-076",
+    "name": "جولوف رايس بالفراخ",
+    "description": "أرز بصلصة الطماطم والفلفل مع الفراخ.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 80,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الطماطم والفلفل والبصل في الخلاط."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الفراخ في الزيت 8 دقايق وشيلها."
+      },
+      {
+        "order": 3,
+        "instruction": "اطبخ الخليط في نفس الحلة 15 دقيقة لحد ما يتسبك، وضيف الكاري والشطة والملح."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الأرز المغسول وكوبين مية وارجع الفراخ."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي واتركها 25 دقيقة على نار هادية."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن الفراخ والأرز استووا."
+      }
+    ],
+    "tips": [
+      "اطبخ خليط الطماطم والفلفل لحد ما يتسبك ويبقى غامق قبل ما تضيف الأرز، ده اللي بيدّي الجولوف لونه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "tomato"
+  ],
+  "cuisine": "غرب أفريقي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "eg-557",
+  "name": "سمك بالطحينة والصنوبر",
+  "recipe": {
+    "name": "سمك بالطحينة والصنوبر",
+    "description": "سمك متسوّي في الفرن ومغطّى بصوص طحينة وبصل مقلي، ومرشوش بالصنوبر والبقدونس، بيتقدّم دافي أو بارد.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 65,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك (فيليه أو أي سمك أبيض)",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صنوبر",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "لوز أو كاجو محمّص"
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل أبيض"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 80,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "مية",
+        "quantity": 80,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية باردة بالتحديد"
+      },
+      {
+        "name": "بقدونس",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 20,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن على 180 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "نضّف السمك وتبّله بالملح وسيبه في التلاجة، وبعدين طلّعه لحد ما يوصل لحرارة الأوضة."
+      },
+      {
+        "order": 3,
+        "instruction": "رش السمك بزيت الزيتون وادخّله الفرن على 180 درجة لحد ما اللحم يبقى سهل الفرط بالشوكة."
+      },
+      {
+        "order": 4,
+        "instruction": "في الوقت ده قلّي البصل في زيت الزيتون لحد ما يصفرّ."
+      },
+      {
+        "order": 5,
+        "instruction": "صب العصير والمية على الطحينة شوية شوية وقلّب لحد ما تبقى كريمية، وزوّد عصير الليمون على ذوقك."
+      },
+      {
+        "order": 6,
+        "instruction": "اخلط البصل مع الطحينة وصبها على السمك وادخّل الصينية الفرن على 180 درجة حوالي 20 دقيقة."
+      },
+      {
+        "order": 7,
+        "instruction": "رش الصنوبر والبقدونس على الوش وقدّمه."
+      }
+    ],
+    "tips": [
+      "الصوص ممكن يتخلط من بدري، بس صبّ العصير شوية شوية عشان الطحينة متتحبّبش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-557"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.chefmostafa.com/2023/08/tahini-fish.html"
+  ],
+  "coreIds": [
+    "fish",
+    "tahini",
+    "pine_nuts"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

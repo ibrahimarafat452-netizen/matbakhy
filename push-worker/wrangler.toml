@@ -1,0 +1,21 @@
+# Cron worker for meal-reminder pushes. Deploy separately from the Pages project:
+#   cd push-worker && npx wrangler deploy        (staging first; production only after the owner's go). Production go: given by main on 2026-12-04 at the owner's instruction (he asked for working meal reminders)
+#   npx wrangler secret put VAPID_PRIVATE_JWK    (value printed once by scripts/gen-vapid.mjs; never committed)
+# The KV id below is the SAME namespace as the Pages project's QUOTA_KV (read-only use here).
+name = "matbakhy-push"
+main = "index.ts"
+compatibility_date = "2026-11-15"
+
+[vars]
+REMINDERS_PUSH = "1"   # ON since 2026-12-04 (main gave the go at the owner's instruction). Flip to "0" here AND on the Pages project to stop sends.
+VAPID_SUBJECT = "mailto:admin@matbakhy.pages.dev"
+
+# Each device sends on its own picked meal times (main 2026-12-04): the cron runs every 5 minutes, all day, and the code works out
+# Cairo time itself (UTC+2 winter, UTC+3 summer), serves only the 5-minute step that is due, and does nothing in quiet hours (23:00-06:00).
+# A picked minute is rounded to the nearest 5 (the settings caption says so).
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "QUOTA_KV"
+id = "862793666a31490a84f7cd01bce89962"

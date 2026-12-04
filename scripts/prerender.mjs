@@ -6,6 +6,11 @@ import { execFileSync } from 'node:child_process';
 execFileSync('npx', ['vite', 'build', '--ssr', 'src/app/ssr.tsx', '--outDir', 'dist-ssr', '--logLevel', 'error'], { stdio: 'inherit' });
 const { render } = await import('../dist-ssr/ssr.js');
 const html = render('/');
+// A render that fell back to client rendering (or dumped an error) would be baked into the HTML and
+// shipped, leaking build paths and shipping a broken shell. Fail the build instead.
+const POISON = ['data-stck', 'Switched to client rendering', 'Minified React error'];
+const hit = POISON.find((s) => html.includes(s));
+if (hit) { console.error(`prerender failed: output contains "${hit}"\n---\n${html.slice(0, 800)}`); process.exit(1); }
 const path = 'dist/index.html';
 const page = readFileSync(path, 'utf8');
 const marker = '<div id="root"></div>';

@@ -1,0 +1,122 @@
+{
+  "id": "eg-003",
+  "name": "فول مدمس",
+  "recipe": {
+    "name": "فول مدمس",
+    "description": "فول مدمس، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس معلب",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروسة",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون للوش",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وطماطم مقطعة للتزيين (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فول مطبوخ (بديل عن العلبة)",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفول بشوية من ميته على نار هادية."
+      },
+      {
+        "order": 2,
+        "instruction": "اهرسه هرص خشن (سيب حبايات سليمة)، وضيف الثوم والليمون والكمون والملح وقلب."
+      },
+      {
+        "order": 3,
+        "instruction": "اسكبه في الطبق واعمل حفرة في النص وصب زيت الزيتون."
+      },
+      {
+        "order": 4,
+        "instruction": "زين بالبقدونس والطماطم وقدمه مع عيش بلدي."
+      }
+    ],
+    "tips": [
+      "اهرس نص الفول بس وسيب حبات سليمة، وبلاش نار خالص، الفول المعلب جاهز وبس محتاج يتدفى على أخف حرارة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-003"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.838Z",
+  "sources": [
+    "https://www.196flavors.com/egypt-ful-medames/"
+  ],
+  "coreIds": [
+    "fava",
+    "garlic",
+    "cumin"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

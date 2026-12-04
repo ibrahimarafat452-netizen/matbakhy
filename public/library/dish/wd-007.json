@@ -1,0 +1,133 @@
+{
+  "id": "wd-007",
+  "name": "ريزوتو بالفطر",
+  "recipe": {
+    "name": "ريزوتو بالفطر",
+    "description": "ريزوتو بالفطر، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فطر",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز أربوريو",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة فراخ مغلية",
+        "quantity": 5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت على نار متوسطة وقلي البصل لحد ما يطري، وضيف الفطر وقلب باستمرار لحد ما يتحمر."
+      },
+      {
+        "order": 2,
+        "instruction": "تبل بالملح والفلفل الأسود وضيف الأرز وقلب دقيقتين."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الشوربة المغلية شوية شوية مع التقليب المستمر، وكمل طبخ 25 لـ30 دقيقة لحد ما الأرز يطري."
+      },
+      {
+        "order": 4,
+        "instruction": "نشا الأرز هو اللي بيتقل الشوربة اللي لسه متشربتش، فالقوام يبقى كريمي."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الجبنة الرومي والبقدونس وقلب، وقدم الريزوتو مع جبنة رومي زيادة — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      }
+    ],
+    "tips": [
+      "ضيف المرقة الدافية غرفة غرفة وحرّك الأربوريو لحد ما يبقى كريمي، ماتغطيش الحلة ولا تسكب كلها مرة واحدة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-007"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.889Z",
+  "sources": [
+    "https://www.fatafeat.com/recipe/7151/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B1%D9%8A%D8%B2%D9%88%D8%AA%D9%88-%D8%A8%D8%A7%D9%84%D9%81%D8%B7%D8%B1"
+  ],
+  "coreIds": [
+    "rice",
+    "mushroom",
+    "romi_cheese"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

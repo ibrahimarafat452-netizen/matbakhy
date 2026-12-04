@@ -1,0 +1,218 @@
+{
+  "id": "lt-001",
+  "name": "أرز كون بويو (أرز أصفر بالفراخ)",
+  "recipe": {
+    "name": "أرز كون بويو (أرز أصفر بالفراخ)",
+    "description": "أرز كون بويو (أرز أصفر بالفراخ)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 6,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فراخ مقطعة بالعظم",
+        "quantity": 1.2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري متوسط الحبة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي أحمر مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي أخضر مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مبشورة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا مدخنة أو عادية",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعفران أو رشة كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أوريجانو",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لتر مرقة فراخ سخنة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بازلاء",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 60,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة للتقديم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبل قطع الفراخ بملح وفلفل وبابريكا وأوريجانو وسيبها 20 دقيقة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن زيت الزيتون في حلة واسعة وضحلة وحمر الفراخ على نار عالية 5 دقايق لكل وش لحد ما تدهب، وطلعها."
+      },
+      {
+        "order": 3,
+        "instruction": "في نفس الحلة ودهن الفراخ شوح البصل والفلفل الأحمر والأخضر على نار هادية 12 لـ15 دقيقة لحد ما يدوبوا ويحلو، وضيف الثوم دقيقتين."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم المبشورة والبابريكا المدخنة واطبخ 10 دقايق لحد ما تتقل والزيت يطلع على الوش."
+      },
+      {
+        "order": 5,
+        "instruction": "انقع الزعفران في 3 معالق من المرقة السخنة 10 دقايق قبل الاستخدام عشان يطلق لونه وطعمه."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الأرز للخليط وقلبه 3 دقايق لحد ما كل حبة تتغطى بالزيت وتلمع."
+      },
+      {
+        "order": 7,
+        "instruction": "صب المرقة السخنة ومية الزعفران وورق اللورا ورجع الفراخ وادفنه في الأرز، ودوق وظبط الملح دلوقتي."
+      },
+      {
+        "order": 8,
+        "instruction": "سيبها تغلي 5 دقايق مكشوفة على نار عالية، وبعدين هدي النار وغطي 18 لـ20 دقيقة من غير تقليب خالص."
+      },
+      {
+        "order": 9,
+        "instruction": "وزع البازلاء على الوش في آخر 5 دقايق، واقفل النار وسيب الحلة مغطاة 10 دقايق (وقت سلبي مش محسوب) — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      },
+      {
+        "order": 10,
+        "instruction": "فك الأرز بشوكة برفق وقدمه مع شرايح ليمون."
+      }
+    ],
+    "tips": [
+      "الفراخ بالعظم تتحمّر الأول وتتسلق، والأرز يتشرب مرقتها وزعفران أو كركم عشان لونه أصفر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-001"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.926Z",
+  "sources": [
+    "https://hanakoleah.com/%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D9%86%D9%8A/%D8%B7%D8%B1%D9%8A%D9%82%D9%87-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%A7%D8%B1%D9%88%D8%B2-%D9%83%D9%88%D9%86-%D8%A8%D9%88%D9%84%D9%88-%D8%A7%D9%84%D8%A7%D8%B1%D8%B2-%D8%A8%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC-%D8%A7%D9%84%D8%A7%D8%B3%D8%A8%D8%A7%D9%86%D9%8A"
+  ],
+  "coreIds": [
+    "chicken",
+    "rice",
+    "pepper",
+    "broth"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

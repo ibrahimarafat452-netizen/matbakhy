@@ -1,0 +1,117 @@
+{
+  "id": "eg-029",
+  "name": "كبدة فراخ",
+  "recipe": {
+    "name": "كبدة فراخ",
+    "description": "كبدة فراخ، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كبدة فراخ متنضفة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفرومة",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عيش طازج للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في طاسة على نار متوسطة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم وحمره بسرعة لحد ما ياخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الكبدة وقلبها حوالي 5-7 دقايق لحد ما تستوي تمامًا من جوه ومتبقاش حمرا نية."
+      },
+      {
+        "order": 4,
+        "instruction": "تبّل بالكمون والبابريكا والملح والفلفل وقلب كويس."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها سخنة مع عيش طازج."
+      }
+    ],
+    "tips": [
+      "كبدة الفراخ بتستوي في دقايق، نزّلها في الزيت السخن على نار عالية وقلّب بسرعة، لو قعدت بتنشف وتطلع زي الفتات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-029"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.862Z",
+  "sources": [
+    "https://nationaldishrecipes.com/national-dish-egypt-chicken-liver-with-garlic-recipe/"
+  ],
+  "coreIds": [
+    "liver",
+    "garlic",
+    "cumin"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

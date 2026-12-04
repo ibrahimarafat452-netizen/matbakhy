@@ -32,10 +32,12 @@ async function readHttpFailure(provider: string, res: Response): Promise<never> 
 }
 
 export class GeminiProvider implements AiProvider {
-  readonly name = 'gemini';
   constructor(
     private key: string,
     readonly model: string,
+    readonly name = 'gemini',
+    /** false: do not send responseJsonSchema (the lite models reject our schema as "too many states"); the prompt and the strict validator carry the shape. */
+    private useSchema = true,
   ) {}
   async generateRecipes(input: AiInput, opts: { signal: AbortSignal }): Promise<unknown> {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.model)}:generateContent`;
@@ -50,7 +52,7 @@ export class GeminiProvider implements AiProvider {
           contents: [{ role: 'user', parts: [{ text: input.user }] }],
           generationConfig: {
             responseMimeType: 'application/json',
-            responseJsonSchema: input.schema,
+            ...(this.useSchema ? { responseJsonSchema: input.schema } : {}),
             temperature: 0.7,
             maxOutputTokens: 4096,
           },
@@ -75,7 +77,9 @@ export class OpenAiCompatProvider implements AiProvider {
     private baseUrl: string,
     private key: string,
     readonly model: string,
-    private classifier: 'groq' | 'workersai',
+    private classifier: 'groq' | 'workersai' | 'openrouter' | 'zai',
+    /** Ceiling for a count=1 answer (observed 700 to 1,250 completion tokens). Groq counts the requested ceiling against its 8K tokens-per-minute bucket, so a lower one lets more calls through. Unset keeps 4096. */
+    private maxTokensOne?: number,
   ) {}
   async generateRecipes(input: AiInput, opts: { signal: AbortSignal }): Promise<unknown> {
     let res: Response;
@@ -90,12 +94,16 @@ export class OpenAiCompatProvider implements AiProvider {
             { role: 'system', content: input.system },
             { role: 'user', content: input.user },
           ],
-          response_format: { type: 'json_schema', json_schema: { name: 'loqma_recipes', schema: input.schema, strict: false } },
+          // Groq's constrained decoder 400s on our schema (measured 2026-12-02: "Failed to validate JSON" on the
+          // production chainlog; plain JSON mode answers in ~1.6s with valid output). Prompt + validator carry it.
+          // Z.ai GLM: json_object mode + thinking disabled measured valid 2026-12-02 (scripts/zai-quality-test.mjs);
+          // its json_schema support is unproven, so it gets the plain mode too.
+          ...(this.classifier === 'groq' ? {} : this.classifier === 'zai' ? { response_format: { type: 'json_object' } } : { response_format: { type: 'json_schema', json_schema: { name: 'loqma_recipes', schema: input.schema, strict: false } } }),
           temperature: 0.7,
-          max_tokens: 4096,
+          max_tokens: input.count === 1 && this.maxTokensOne ? this.maxTokensOne : 4096,
           // gpt-oss is a reasoning model: at default/medium effort a 3-recipe full-schema answer takes
           // 13-30s+ and dies at the budget edge (the production UNAVAILABLEs). Low effort: ~1s Groq, ~8s Workers AI.
-          reasoning_effort: 'low',
+          ...(this.classifier === 'openrouter' ? { reasoning: { effort: 'low' } } : this.classifier === 'zai' ? { thinking: { type: 'disabled' } } : { reasoning_effort: 'low' }),
         }),
       });
     } catch (e) {
@@ -116,18 +124,46 @@ export class OpenAiCompatProvider implements AiProvider {
 }
 
 /** Chain order: Groq first (same gpt-oss-20b model as Workers AI but ~2s vs ~8-12s, both at reasoning_effort low), Workers AI second, Gemini last (20 RPD free quota exhausts early daily). Mock only outside production or when nothing is configured. */
+const csv = (v?: string): string[] => (v ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+
 export function buildProviders(env: Env): AiProvider[] {
   const out: AiProvider[] = [];
   const isTest = env.APP_ENV === 'test';
-  if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq'));
+  // Staging default (main 10:51): explicit mock, so a missing/throttled provider key can never take the path down. AI_PROVIDERS=live opts into the real chain.
+  // Production NEVER gets a mock: a mock dish is a fabricated recipe, and no generated dish may reach a user. With no real
+  // provider configured in production the chain is empty and the caller falls back to the library.
+  // A mock dish is a fabricated recipe, so a mock provider may exist only where no cook can see it: vitest and the
+  // local vite dev/preview server (both APP_ENV=test). Staging and production NEVER build one, whatever AI_PROVIDERS
+  // says - QA round 9 got «سمبوسه» answered by model "mock-fixtures" on staging while /api/health reported mock:false.
+  // Outside test/dev an empty chain means library-only answers, never a mock.
+  const mockAllowed = isTest || env.APP_ENV === 'dev';
+  if (env.AI_PROVIDERS === 'mock') {
+    if (!mockAllowed) { console.error(`refusing mock providers in ${env.APP_ENV ?? 'unknown'}: library only`); return []; }
+    return [new MockProvider(env.MOCK_SCENARIO ?? 'valid', Number(env.MOCK_DELAY_MS) || 0)];
+  }
+  if (env.GROQ_API_KEY && !isTest) out.push(new OpenAiCompatProvider('groq', 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, env.GROQ_MODEL ?? 'openai/gpt-oss-20b', 'groq', Number(env.GROQ_MAX_TOKENS_ONE) || undefined));
+  // Extra Groq models on the SAME key: each model has its own RPD/TPD pool (https://console.groq.com/docs/rate-limits). Default off.
+  // Example: GROQ_EXTRA_MODELS="openai/gpt-oss-120b". gpt-oss models take reasoning_effort; other ids are used as given.
+  if (env.GROQ_API_KEY && !isTest)
+    for (const m of csv(env.GROQ_EXTRA_MODELS)) out.push(new OpenAiCompatProvider(`groq-${m.split('/').pop()}`, 'https://api.groq.com/openai/v1', env.GROQ_API_KEY, m, 'groq', Number(env.GROQ_MAX_TOKENS_ONE) || undefined));
   if (env.CF_ACCOUNT_ID && env.CF_AI_TOKEN && !isTest)
     out.push(new OpenAiCompatProvider('workersai', `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/v1`, env.CF_AI_TOKEN, env.WORKERSAI_MODEL ?? '@cf/openai/gpt-oss-20b', 'workersai'));
+  // OpenRouter free models (id ending :free): 20 RPM and 50 requests/day until credits are bought (https://openrouter.ai/docs/api-reference/limits). Third pool, after Groq and Workers AI.
+  if (env.OPENROUTER_API_KEY && !isTest) out.push(new OpenAiCompatProvider('openrouter', 'https://openrouter.ai/api/v1', env.OPENROUTER_API_KEY, env.OPENROUTER_MODEL ?? 'baidu/ernie-5.5-flash-preview:free', 'openrouter'));
+  // Z.ai GLM free tier (owner's key, staging test 2026-12-02): valid Egyptian JSON but a heavily throttled pool
+  // (mostly 429s within ~250ms). Fourth slot, after OpenRouter, before Gemini.
+  if (env.ZAI_API_KEY && !isTest) out.push(new OpenAiCompatProvider('zai', 'https://api.z.ai/api/paas/v4', env.ZAI_API_KEY, env.ZAI_MODEL ?? 'glm-4.7-flash', 'zai'));
   if (env.GEMINI_API_KEY && !isTest) out.push(new GeminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL ?? 'gemini-3.8-flash'));
+  // Extra Gemini models on the SAME key, sent without responseJsonSchema (lite models reject it). Separate free pool per model. Default off.
+  if (env.GEMINI_API_KEY && !isTest)
+    for (const m of csv(env.GEMINI_EXTRA_MODELS)) out.push(new GeminiProvider(env.GEMINI_API_KEY, m, `gemini-${m.replace(/^gemini-/, '')}`, false));
   // Test-only chain scenarios: browser-visible via the x-mock-scenario header in dev/preview.
   if (isTest && env.MOCK_SCENARIO === 'chain-429')
     return [new SimulatedFailProvider('sim-primary', 'EXHAUSTED'), new SimulatedFailProvider('sim-fallback', 'EXHAUSTED'), new MockProvider('valid', Number(env.MOCK_DELAY_MS) || 0)];
   if (isTest && env.MOCK_SCENARIO === 'chain-down')
     return [new SimulatedFailProvider('sim-primary', 'EXHAUSTED'), new SimulatedFailProvider('sim-fallback', 'UNAVAILABLE')];
-  if (isTest || out.length === 0) out.push(new MockProvider(env.MOCK_SCENARIO ?? 'valid', Number(env.MOCK_DELAY_MS) || 0));
+  if (isTest) out.push(new MockProvider(env.MOCK_SCENARIO ?? 'valid', Number(env.MOCK_DELAY_MS) || 0));
+  else if (out.length === 0 && mockAllowed) out.push(new MockProvider(env.MOCK_SCENARIO ?? 'valid', Number(env.MOCK_DELAY_MS) || 0));
+  else if (out.length === 0) console.error(`${env.APP_ENV ?? 'unknown'} has no AI provider configured: library-only answers`);
   return out;
 }

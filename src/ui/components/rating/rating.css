@@ -1,0 +1,29 @@
+/* Rating screen - designer spec 2026-12-02 (noon-light family). transform/opacity only; reduced-motion stops all. */
+.rating-stage{position:relative;flex:1;overflow:hidden;min-height:400px}
+.rating-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(6px) saturate(1.05);transform:scale(1.06)}
+.rating-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(120,60,10,.18),rgba(90,45,8,.42))}
+.rating-lightpulse{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 55% 32%,rgba(255,196,110,.5),transparent 70%);mix-blend-mode:soft-light;opacity:.3;animation:rating-pulse 6.5s ease-in-out infinite alternate}
+@keyframes rating-pulse{from{opacity:.18}to{opacity:.42}}
+.rating-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(340px,88%);background:#FFF8EC;border:3px solid #E3B96B;border-radius:26px;box-shadow:0 18px 50px -12px rgba(90,45,8,.45);padding:132px 22px 22px; /* QA 3 (2026-12-04): the mascot's feet reach ~119px into the card (192w at 700x800 art, top:-100); 96 let them sit on the heading */text-align:center;animation:rating-card-in .35s cubic-bezier(.16,1,.3,1) both}
+@keyframes rating-card-in{from{transform:translate(-50%,-50%) scale(.92);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.rating-shamsoon{position:absolute;left:50%;top:-100px;transform:translateX(-50%);width:192px;transform-origin:50% 96%;animation:rating-rock 2.4s ease-in-out infinite}
+@keyframes rating-rock{0%,100%{transform:translateX(-50%) rotate(-4deg)}50%{transform:translateX(-50%) rotate(5deg)}}
+.rating-card h1{margin:0 0 6px;font-size:24px;font-weight:800;color:#7a3d12}
+.rating-sub{margin:0 0 16px;font-size:14.5px;line-height:1.7;color:#8a5a2e;min-height:1em}
+.rating-stars{display:flex;justify-content:center;gap:6px;margin:2px 0 14px;direction:ltr}
+.rating-star{width:46px;height:46px;display:grid;place-items:center;cursor:pointer;border:0;background:transparent;padding:0;animation:rating-starpop .5s cubic-bezier(.34,1.56,.64,1) both}
+.rating-star svg{width:38px;height:38px}
+.rating-star .fill{fill:#D9C5A3}
+.rating-star.on .fill{fill:#E8A33D}
+@keyframes rating-starpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.rating-feedback{width:100%;box-sizing:border-box;border:2px solid #E3B96B;border-radius:14px;background:#fffdf7;padding:10px 12px;font:inherit;font-size:14px;color:#5a3410;min-height:76px;resize:none;margin-bottom:12px}
+.rating-feedback::placeholder{color:#b98d5a}
+.rating-btn{display:block;width:100%;border:0;border-radius:16px;padding:13px;font:inherit;font-size:16.5px;font-weight:700;cursor:pointer;margin-bottom:8px}
+.rating-btn:disabled{opacity:.6;cursor:default}
+.rating-btn-p{background:#9A5224;color:#FFF8EC;box-shadow:0 6px 16px -6px rgba(120,60,10,.5)}
+.rating-btn-g{background:transparent;color:#8a5a2e;font-weight:600;font-size:14px;padding:8px}
+.rating-thanks{font-size:15px;color:#8a5a2e;line-height:1.7;margin:0 0 14px}
+.rating-error{font-size:13px;color:#8f2d12;margin:0 0 8px}
+.rating-spark{position:absolute;border-radius:50%;background:#F5C15C;opacity:0;pointer-events:none;animation:rating-sparkle 1.6s ease-out infinite}
+@keyframes rating-sparkle{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-46px) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.rating-stage *{animation:none!important}}

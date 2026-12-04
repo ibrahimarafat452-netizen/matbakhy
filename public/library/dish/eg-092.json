@@ -1,0 +1,139 @@
+{
+  "id": "eg-092",
+  "name": "عيش شمسي",
+  "recipe": {
+    "name": "عيش شمسي",
+    "description": "عيش شمسي، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 6,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 325,
+    "totalTimeMinutes": 355,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "خميرة طازجة",
+        "quantity": 10,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للخميرة"
+      },
+      {
+        "name": "مية دافية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للخميرة"
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للخميرة"
+      },
+      {
+        "name": "دقيق أبيض",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "مية دافية للعجين",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "ردة للتغطية والتشكيل",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "للخميرة: اعجن الخميرة مع كوب مية دافية وكوب دقيق من كمية الخميرة وسيبها حوالي 4 ساعات.",
+        "durationMinutes": 240
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف نص كوب المية الباقي ونص كوب الدقيق الباقي واعجن وسيب العجينة مغطاة لحد ما تختمر ويتضاعف حجمها.",
+        "durationMinutes": 60
+      },
+      {
+        "order": 3,
+        "instruction": "للعيش: اعجن الدقيق والملح والمية الدافية وضيف عجينة الخميرة واعجن لحد ما تبقى طرية مناسبة للخبز.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 4,
+        "instruction": "شكل العجينة أقراص بحجم كف الإيد وحطها على دقيق وبعدين على ردة.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 5,
+        "instruction": "سيب الأقراص في مكان واسع في الشمس حوالي ربع ساعة وقلب كل قرص على الجهة التانية لحد ما ينتفخ.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 6,
+        "instruction": "اعمل شقوق في كل قرص وسخن الفرن على 220 درجة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 7,
+        "instruction": "اخبز الأقراص على 220 درجة حوالي 10-15 دقيقة لحد ما تستوي وتتحمر.",
+        "durationMinutes": 15
+      }
+    ],
+    "tips": [
+      "غطي العيش الشمسي بالردة وهو بيختمر وقبل ما يدخل الفرن، الردة بتعمل القشرة المميزة وبتمنع الوش ينشف وهو بيخبز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-092"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.879Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/31457/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B9%D9%8A%D8%B4-%D8%A7%D9%84%D8%B4%D9%85%D8%B3%D9%8A"
+  ],
+  "coreIds": [
+    "flour",
+    "yeast",
+    "bran"
+  ],
+  "cuisine": "مصري",
+  "servedAsIs": true,
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

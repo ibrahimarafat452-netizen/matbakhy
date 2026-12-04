@@ -1,0 +1,172 @@
+{
+  "id": "eg-548",
+  "name": "فراخ محمرة بالسمن",
+  "recipe": {
+    "name": "فراخ محمرة بالسمن",
+    "description": "فرخة مسلوقة بالحبهان والمستكة وبعدين متدهونة بالسمن ومتحمّرة في الفرن، أكلة الجمعة المصرية.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 65,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة متوسطة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زبدة دايبة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "زبدة"
+      },
+      {
+        "name": "بصلة مقطعة نصين (للسلق)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "حبهان",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مستكة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "عود قرفة صغير",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الفرخة في حلة وغطّيها بمية ساقعة، وضيف البصلة والحبهان والورق لورا والمستكة والقرفة ومعلقة ملح."
+      },
+      {
+        "order": 2,
+        "instruction": "أول ما تغلي شيل الرغوة، وبعدين وطّي النار وسيب الفرخة تستوي حوالي 30 دقيقة، وبعدين طلّعها وسيبها تنشف 10 دقايق واحتفظ بالشوربة."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط السمن أو الزبدة مع الثوم والبابريكا والكمون والفلفل ورشة ملح وصلصة الطماطم لو حابب اللون الأحمر."
+      },
+      {
+        "order": 4,
+        "instruction": "ادهن الفرخة المسلوقة من برة ومن جوه وحطها في صينية."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخّلها فرن 220 درجة على الرف العالي من 20 لـ25 دقيقة، وشغّل الشواية آخر 5 دقايق لحد ما الوش يدهّب."
+      },
+      {
+        "order": 6,
+        "instruction": "قدّمها مع رز أبيض وسلطة، واستخدم الشوربة في الرز."
+      }
+    ],
+    "tips": [
+      "السلق الأول بيضمن إن الفرخة تستوي من جوه، والتحمير بياخد دقايق بس.",
+      "نشّف الفرخة كويس بعد السلق بفوطة ورق قبل الدهان، عشان الوش يدهّب ويقرمش في الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-548"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://farmhouseeg.com/blog/el-ferakh-el-mohammara/"
+  ],
+  "coreIds": [
+    "chicken",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

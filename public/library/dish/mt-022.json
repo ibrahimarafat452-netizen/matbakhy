@@ -1,0 +1,118 @@
+{
+  "id": "mt-022",
+  "name": "صيادية سمك",
+  "recipe": {
+    "name": "صيادية سمك",
+    "description": "صيادية بالأرز البني والسمك المقلي.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 75,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "سمك",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل السمك بالملح والكمون واقلِه في زيت سخن لحد ما يتحمر، وشيله."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والثوم كتير لحد ما يبقى بني غامق، وشيل نصه."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف مية على البصل واغلي 10 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "صفّي المرق وضيف الأرز والملح واتركه 20 دقيقة على نار هادية."
+      },
+      {
+        "order": 5,
+        "instruction": "قدم الأرز بالسمك والبصل المحمّر فوقه — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      }
+    ],
+    "tips": [
+      "لون الصيادية من البصل المحمّر الغامق جداً، حمّره على نار هادية لحد ما يبقى بني من غير ما يتحرق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-022"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish",
+    "rice",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "hm-050",
+  "name": "فول بالسجق",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "fava",
+    "sujuk"
+  ],
+  "recipe": {
+    "name": "فول بالسجق",
+    "description": "فول مدمس مع سجق بقري.",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 17,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سجق بقري",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع السجق ودوّره في طاسة 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفول والطماطم المقطّعة وسيبها 5 دقايق — السجق لازم يستوي تمامًا من جوه.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "قدّمه سخن مع العيش."
+      }
+    ],
+    "tips": [
+      "السجق يتحمّر لوحده الأول وبعدين الفول يتسخن في دهنه، وكده ينقل النكهة من غير مايتزوّد زيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-050"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

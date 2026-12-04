@@ -1,0 +1,132 @@
+{
+  "id": "lt-005",
+  "name": "سيفيتشي (سمك متبل بالليمون)",
+  "recipe": {
+    "name": "سيفيتشي (سمك متبل بالليمون)",
+    "description": "سيفيتشي (سمك متبل بالليمون)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فيليه سمك أبيض طازة جدًا (قاروص أو دنيس)",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون أخضر طازة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصلة حمرا شرايح رفيعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مبشور",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة مفرومة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بطاطا حلوة مسلوقة شرايح للتقديم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ذرة مسلوقة للتقديم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع السمك مكعبات متساوية حوالي 2 سم."
+      },
+      {
+        "order": 2,
+        "instruction": "انقع شرايح البصل في مية مثلجة 10 دقايق عشان تخف حدتها وصفيها."
+      },
+      {
+        "order": 3,
+        "instruction": "ملح السمك وسيبه دقيقتين قبل الليمون."
+      },
+      {
+        "order": 4,
+        "instruction": "صب الليمون مع الثوم والفلفل وقلب، وسيبه 15 دقيقة بس في التلاجة؛ أكتر من كده القوام بيبقى مطاط"
+      },
+      {
+        "order": 5,
+        "instruction": "قلب البصل والكزبرة وقدمه فورًا مع البطاطا الحلوة والذرة."
+      }
+    ],
+    "tips": [
+      "السيفيتشي يتنقع في عصير الليمون الأخضر ١٥ دقيقة بس لحد ما السمك يبيّض، وبعدين يتقدم على طول."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-005"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.928Z",
+  "sources": [
+    "https://hanakoleah.com/%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D8%A7%D9%84%D8%A8%D9%8A%D8%B1%D9%88%D9%81%D9%8A/%D8%B7%D8%B1%D9%8A%D9%82%D9%87-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B3%D9%8A%D9%81%D9%8A%D8%AA%D8%B4%D9%8A-%D8%A7%D9%84%D8%A8%D9%8A%D8%B1%D9%88%D9%81%D9%8A-%D8%A8%D8%A7%D9%84%D8%B3%D9%85%D9%83"
+  ],
+  "coreIds": [
+    "fish"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

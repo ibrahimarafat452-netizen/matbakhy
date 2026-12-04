@@ -1,0 +1,102 @@
+{
+  "id": "eg-061",
+  "name": "فول بالبيض",
+  "recipe": {
+    "name": "فول بالبيض",
+    "description": "فول بالبيض، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس جاهز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل أو طماطم مفرومة للتقديم (حسب الرغبة)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في طاسة متوسطة سخن السمن على نار هادية."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفول المدمس وقلب لحد ما يسخن."
+      },
+      {
+        "order": 3,
+        "instruction": "اكسر البيض على طول فوق الفول من غير خفق وسيبه يتماسك شوية."
+      },
+      {
+        "order": 4,
+        "instruction": "قلب البيض مع الفول برفق لحد ما يتداخلوا من غير ما البيض يفقد قوامه ويستوي تمامًا."
+      },
+      {
+        "order": 5,
+        "instruction": "تبّل بالملح والفلفل وقدمه سخن مع العيش البلدي، وينفع تزينه ببصل أو طماطم."
+      }
+    ],
+    "tips": [
+      "اهرس الفول بالسمن وهو سخن الأول، وبعدين اعمل حفرة في النص واكسر فيها البيضة وغطي الطاسة دقيقتين تستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-061"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.873Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/3571431"
+  ],
+  "coreIds": [
+    "fava",
+    "eggs",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

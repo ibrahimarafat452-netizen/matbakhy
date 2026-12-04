@@ -169,7 +169,12 @@ describe('formatQuantity (Egyptian Arabic)', () => {
     expect(formatQuantity(null, null)).toBe(TO_TASTE);
     expect(formatQuantity(0, 'g')).toBe(TO_TASTE);
   });
-  it('off-grid numbers fall back to a plain number', () => {
-    expect(formatQuantity(1.3, 'cup')).toBe('1.3 كوباية');
+  it('snaps a scaled amount to a fraction a cook can measure, never a raw decimal', () => {
+    expect(formatQuantity(1.3, 'cup')).toBe('كوباية وتلت');
+    expect(formatQuantity(0.13, 'cup')).toBe('ملعقتين كبيرتين'); // a fifth of a cup is two spoons, not 0.13
+    expect(formatQuantity(0.1, 'tbsp')).toBe('ربع ملعقة صغيرة');
+    expect(formatQuantity(0.06, 'cup')).toBe('ملعقة كبيرة'); // a sixteenth of a cup is one spoon
+    expect(formatQuantity(0.015, 'cup')).toBe('تلات ارباع ملعقة صغيرة'); // below a spoon it drops to small spoons
+    expect(formatQuantity(37, 'g')).toBe('35 جرام'); // grams land on a scale step
   });
 });

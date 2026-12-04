@@ -1,0 +1,138 @@
+{
+  "id": "mt-126",
+  "name": "طاجن فراخ بالزبادي والرز",
+  "recipe": {
+    "name": "طاجن فراخ بالزبادي والرز",
+    "description": "طاجن فراخ بالزبادي مع الرز، شكله كريمي وطعمه حامض خفيف.",
+    "mealType": "dinner",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أوراك فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز مصري",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الفراخ مع الزبادي والثوم والملح والفلفل وسيبها ساعة في التلاجة."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في السمن في حلة 4 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الرز المغسول وقلّبه دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "انقل الرز في طاجن وفوقه الفراخ مع تتبيلتها واسكب المية السخنة."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي بقصدير وادخله فرن 190 درجة 40 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "شيل القصدير وسيبه 10 دقايق لحد ما الوش يحمر والفراخ تستوي من جوه"
+      }
+    ],
+    "tips": [
+      "خلي الزبادي في درجة حرارة الغرفة قبل الاستعمال عشان ما يقطّعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-126"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:00:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "yogurt"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "dinner",
+    "lunch"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "wd-040",
+  "name": "شوربة بصل فرنسية",
+  "recipe": {
+    "name": "شوربة بصل فرنسية",
+    "description": "شوربة بصل فرنسية، طبق عالمي",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "بصل شرايح",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي مبشورة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رغيف خبز قمح محمص ومتقطع",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود بصل أخضر مفروم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط كوب من المرقة في حلة على نار هادية وضيف البصل والملح والفلفل والكمون وزيت الزيتون وسيب البصل لحد ما يتحمر."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الدقيق وحرك باستمرار، وضيف باقي المرقة واللورا وحرك لحد ما الخليط يتقل."
+      },
+      {
+        "order": 3,
+        "instruction": "سيبه على نار قوية لحد ما يبدأ يغلي، وبعدين وطي النار وسيبه 25 دقيقة — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      },
+      {
+        "order": 4,
+        "instruction": "اسكب الشوربة في طبق التقديم وزينها بالجبنة والخبز المحمص."
+      }
+    ],
+    "tips": [
+      "حمّر البصل على نار هادية 25 دقيقة لحد ما يبقى عنبري، وبعدين حط العيش والجبنة فوق الشوربة وادخلها الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-040"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.899Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/32370/%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%A8%D8%B5%D9%84-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B5%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D8%B4%D9%88%D8%B1%D8%A8%D8%A9/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "onion",
+    "broth",
+    "romi_cheese",
+    "bread"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

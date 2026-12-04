@@ -1,0 +1,96 @@
+{
+  "id": "gl-013",
+  "name": "كيساديا بالجبنة",
+  "cuisine": "mexican",
+  "coreIds": [
+    "fino",
+    "mozzarella"
+  ],
+  "recipe": {
+    "name": "كيساديا بالجبنة",
+    "description": "ساندوتش مشوي بالجبنة.",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 8,
+    "totalTimeMinutes": 13,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش فينو",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افتح العيش وحط الجبنة والفلفل.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزبدة في طاسة وحمّر العيش دقيقتين من كل ناحية.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "قطّعها وقدّمها.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "حمّر الفينو على نار متوسطة من الناحيتين وغطّي الطاسة شوية، لحد ما الموتزاريلا تسيح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-013"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

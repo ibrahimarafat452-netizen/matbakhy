@@ -1,0 +1,159 @@
+{
+  "id": "ar-007",
+  "name": "كبة لبنية",
+  "recipe": {
+    "name": "كبة لبنية",
+    "description": "كبة لبنية، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 105,
+    "totalTimeMinutes": 120,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "برغل ناعم",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "لحمة هبرة مفرومة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجينة"
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "جوز متقطع ناعم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "بصلة صغيرة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "ملح وفلفل أسود وزيت للتقلية",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للحشوة"
+      },
+      {
+        "name": "لبن زبادي رائب",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "لللبن"
+      },
+      {
+        "name": "نشا مذاب في شوية مية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "لللبن"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل البرغل وانقعه في مية نص ساعة (وقت سلبي مش محسوب) وبعدين صفيه كويس وافرمه في الخلاط على الشفرة الناعمة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف لحمة الهبرة للبرغل وادعكهم، وبعدين افرم المزيج تاني في الخلاط وتبل بالملح والفلفل وادعك بإيدك."
+      },
+      {
+        "order": 3,
+        "instruction": "اعمل الحشوة: قلي اللحمة والبصل في زيت 5 لـ7 دقايق لحد ما تستوي ويتغير لونها، وضيف الجوز وتبل."
+      },
+      {
+        "order": 4,
+        "instruction": "كور قطع صغيرة من العجينة واعمل ثقب في نصها ورققها كويس."
+      },
+      {
+        "order": 5,
+        "instruction": "احشي الفجوة بالحشوة واقفلها بخفة، وكرر لحد ما تخلص الكمية."
+      },
+      {
+        "order": 6,
+        "instruction": "اعمل في كل حبة 4 لـ6 ثقوب بالشوكة عشان اللبن يدخل جواها وقت الطبخ."
+      },
+      {
+        "order": 7,
+        "instruction": "انخل اللبن مع النشا وحطهم في حلة على النار مع تقليب مستمر لحد ما يغلي ويتقل."
+      },
+      {
+        "order": 8,
+        "instruction": "نزل حبات الكبة في اللبن الغالي وسيبها تستوي على نار متوسطة 15 دقيقة لحد ما تتماسك وتطفو."
+      },
+      {
+        "order": 9,
+        "instruction": "قدمها سخنة مع أرز مفلفل حسب الرغبة."
+      }
+    ],
+    "tips": [
+      "اخفق النشا في اللبن الزبادي البارد الأول وقلّب في اتجاه واحد على نار هادية، عشان اللبن مايفرطش وهو بيغلي بالكبة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-007"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.908Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/17758/كبة-لبنية-بطريقة-سهلة/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "bulgur",
+    "minced_beef",
+    "yogurt"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

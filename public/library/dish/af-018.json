@@ -1,0 +1,180 @@
+{
+  "id": "af-018",
+  "name": "تشاكالاكا",
+  "recipe": {
+    "name": "تشاكالاكا",
+    "description": "تشاكالاكا، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فاصوليا بيضاء مسلوقة أو علبة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر مبشور",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي أحمر مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي أخضر مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقطعة أو علبة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل طازج مبشور",
+        "quantity": 15,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر حار مفروم أو اتنين",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "note": "حسب الذوق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في طاسة واسعة واطبخ البصل 5 دقايق على نار متوسطة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والزنجبيل والفلفل الحار والكاري والبابريكا وقلبهم دقيقة تحمص البهارات."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفلفل الرومي والجزر وقلب واطبخهم 5 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم ونكه بالملح والفلفل واطبخ على نار هادية 10 دقايق مع التقليب من وقت للتاني."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الفاصوليا واطبخها 5 دقايق كمان؛ الخضار لازم يفضل فيه قرمشة خفيفة"
+      },
+      {
+        "order": 6,
+        "instruction": "دوق وظبط الملح والحراقة وقدمها دافية أو بحرارة الأوضة مع عيش أو مشاوي."
+      }
+    ],
+    "tips": [
+      "شوّح البصل والفلفل الرومي لحد ما يلينوا خالص قبل الطماطم، وضيف الفاصوليا في الآخر بس تشرب من الصلصة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-018"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.925Z",
+  "sources": [
+    "https://vegetive.com/ar/wasafat/chakalaka/"
+  ],
+  "coreIds": [
+    "pepper",
+    "tomato",
+    "carrot",
+    "green_beans"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

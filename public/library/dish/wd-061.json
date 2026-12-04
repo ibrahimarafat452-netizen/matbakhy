@@ -1,0 +1,160 @@
+{
+  "id": "wd-061",
+  "name": "بيتزا خضار",
+  "recipe": {
+    "name": "بيتزا خضار",
+    "description": "عجينة بيتزا بصلصة وموزاريلا وخضار مشكّلة (فلفل وطماطم وبصل ومشروم وزيتون).",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عجينة بيتزا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "عيش فينو أو بلدي كقاعدة"
+      },
+      {
+        "name": "جبنة موتزاريلا مبشورة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة بيتزا",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "صلصة طماطم مع شوية سكر"
+      },
+      {
+        "name": "فلفل أخضر شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "فلفل ألوان"
+      },
+      {
+        "name": "طماطم شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "طماطم مهروسة"
+      },
+      {
+        "name": "بصل شرايح رفيعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل أخضر"
+      },
+      {
+        "name": "فطر (مشروم) شرايح",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خضار تانية"
+      },
+      {
+        "name": "زيتون أسود شرايح",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "أعشاب إيطالية مجففة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "افرد عجينة البيتزا على سطح مرشوش دقيق لسمك متوسط."
+      },
+      {
+        "order": 2,
+        "instruction": "انقل العجينة لصينية مدهونة زيت واعمل فيها ثقوب بالشوكة."
+      },
+      {
+        "order": 3,
+        "instruction": "وزّع صلصة البيتزا على العجينة وتجنّب الأطراف."
+      },
+      {
+        "order": 4,
+        "instruction": "وزّع الفلفل والطماطم والبصل والفطر والزيتون والأعشاب."
+      },
+      {
+        "order": 5,
+        "instruction": "رش زيت الزيتون فوقها."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخّلها فرن 160 درجة 15 دقيقة."
+      },
+      {
+        "order": 7,
+        "instruction": "اخرج الصينية ووزّع الموزاريلا فوقها وارجعها الفرن على 160 درجة 10 لـ15 دقيقة لحد ما الجبنة تدوب وتتحمّر."
+      },
+      {
+        "order": 8,
+        "instruction": "قطّعها وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "نشّف الفطر والطماطم بفوطة مطبخ قبل ما تفرشهم، عشان مياههم متبلّش وش البيتزا وتطلع مبلولة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-061"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/10501/%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1"
+  ],
+  "coreIds": [
+    "custom:pizza_dough",
+    "mozzarella"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

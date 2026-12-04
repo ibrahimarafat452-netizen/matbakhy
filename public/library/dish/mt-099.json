@@ -1,0 +1,121 @@
+{
+  "id": "mt-099",
+  "name": "برجر لحمة بيتي",
+  "recipe": {
+    "id": "mt-099",
+    "name": "برجر لحمة بيتي",
+    "description": "أقراص لحمة مفرومة في العيش.",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرغفة عيش صغير",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع نص البصل مبشور والملح والفلفل."
+      },
+      {
+        "order": 2,
+        "instruction": "قسّمها 4 أقراص مفلطحة."
+      },
+      {
+        "order": 3,
+        "instruction": "سخّن طاسة بشوية زيت وحمّر الأقراص 5 دقايق من كل جهة لحد ما تستوي من جوه."
+      },
+      {
+        "order": 4,
+        "instruction": "سخّن العيش."
+      },
+      {
+        "order": 5,
+        "instruction": "رص الطماطم والبصل شرائح واحشي البرجر."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه سخن."
+      }
+    ],
+    "tips": [
+      "اعمل حفرة صغيرة في نص قرص البرجر بإصبعك قبل الشوي، عشان مايتنفّخش في النص."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "bread"
+  ],
+  "cuisine": "أمريكي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

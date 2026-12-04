@@ -1,0 +1,184 @@
+{
+  "id": "lt-010",
+  "name": "أرز بالجمبري",
+  "recipe": {
+    "name": "أرز بالجمبري",
+    "description": "أرز بالجمبري، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 3,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "زيت نباتي",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مكعبات صغيرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جمبري مقشر ونظيف ومصفي",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل أسود",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري مغسول ومصفي",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوب",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ترباع مية مغلية",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل أخضر مفروم للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في حلة كبيرة وضيف البصل والثوم وقلبهم دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكمون والفلفل الأسود والبابريكا وقلب لحد ما الخليط يبني."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الجمبري والنار عالية عشان ياخد صدمة، وقلبه مع الخليط 6 دقايق لحد ما يستوي وياخد لون دهبي."
+      },
+      {
+        "order": 4,
+        "instruction": "طلع الجمبري في طبق جنب."
+      },
+      {
+        "order": 5,
+        "instruction": "في نفس الحلة ضيف العسل الأسود والملح والكركم والأرز وقلب لحد ما الأرز ياخد من لون وطعم الخليط."
+      },
+      {
+        "order": 6,
+        "instruction": "صب المية المغلية وأول ما تغلي هدي النار وغطي الحلة وسيب الأرز حوالي 20 دقيقة لحد ما يستوي."
+      },
+      {
+        "order": 7,
+        "instruction": "اتأكد إن الأرز استوى كويس وضيف فوقه الجمبري وقلبهم مع بعض."
+      },
+      {
+        "order": 8,
+        "instruction": "قدمه سخن متزين بالبصل الأخضر."
+      }
+    ],
+    "tips": [
+      "الجمبري يتقلب دقيقتين فقط في الزيت الساخن، وبعدين يرجع على الأرز قبل التقديم عشان مايتحولش مطاطي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-010"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.929Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/30731/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%A3%D8%B1%D8%B2-%D8%A8%D8%A7%D9%84%D8%AC%D9%85%D8%A8%D8%B1%D9%8A-%D9%85%D8%AB%D9%84-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85"
+  ],
+  "coreIds": [
+    "shrimp",
+    "rice"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "eg-009",
+  "name": "فول نابت",
+  "recipe": {
+    "name": "فول نابت",
+    "description": "فول نابت، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول بلدي ناشف",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للشوربة"
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للشوربة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انبت الفول: انقعه يوم وليلة ثم صفيّه وغطيه في مكان دافي يومين مع تبليله بالمية، لحد ما تطلع النابتة."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق الفول النابت في مية بملح لحد ما يستوي."
+      },
+      {
+        "order": 3,
+        "instruction": "كسناك: قدمه في طبق مع كمون وليمون وملح."
+      },
+      {
+        "order": 4,
+        "instruction": "كشوربة: شوح بصلة في زيت، ضيف الفول بميته ومعلقة كمون حب، وسيبه يغلي، وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "الفول النابت بينضج بسرعة، اسلقه ربع ساعة بس وذوق حبة، لو زاد عن كده بيتهرى ويفقد قرمشته اللي هي أساس الطبق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-009"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.843Z",
+  "sources": [
+    "https://theegyptiankitchen.com/sprouted-bean-snack-or-soup-ful-nabet/"
+  ],
+  "coreIds": [
+    "fava"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

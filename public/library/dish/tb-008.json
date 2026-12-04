@@ -1,0 +1,126 @@
+{
+  "id": "tb-008",
+  "name": "رز بالسبانخ والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+    "spinach",
+    "rice"
+  ],
+  "recipe": {
+    "id": "tb-008",
+    "name": "رز بالسبانخ والثوم",
+    "description": "سبانخ مطبوخة مع رز في حلة واحدة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سبانخ",
+        "quantity": 750,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل السبانخ وقطّعها واغسل الرز.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 5 دقايق وضيف الثوم نص دقيقة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف السبانخ وقلّب 5 دقايق لحد ما تدبل.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الرز والملح والمية وسيبها تغلي، وبعدين وطّي النار وغطّي 20 دقيقة.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 5,
+        "instruction": "اعصر الليمون وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "حمّر البصل والثوم لحد ما تفوح ريحتهم قبل السبانخ، وضيف الرز والمية على طول بعد ما السبانخ تدبل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

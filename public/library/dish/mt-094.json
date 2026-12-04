@@ -1,0 +1,125 @@
+{
+  "id": "mt-094",
+  "name": "مكرونة بالجمبري والطماطم",
+  "recipe": {
+    "id": "mt-094",
+    "name": "مكرونة بالجمبري والطماطم",
+    "description": "مكرونة وجمبري بصلصة الطماطم.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جمبري منضف",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة 10 دقايق وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والثوم 3 دقايق وضيف الطماطم المبشورة والملح."
+      },
+      {
+        "order": 3,
+        "instruction": "اتركها 10 دقايق لحد ما تتسبك."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الجمبري واتركه 4 دقايق بس لحد ما يبقى وردي."
+      },
+      {
+        "order": 5,
+        "instruction": "اخلطها بالمكرونة وقدمها."
+      }
+    ],
+    "tips": [
+      "ضيف الجمبري على الصلصة في آخر 3 دقايق بس، لأنه لو زاد على كده بيبقى زي المطاط."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "pasta",
+    "tomato",
+    "shrimp"
+  ],
+  "cuisine": "إيطالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch"
+  ]
+}

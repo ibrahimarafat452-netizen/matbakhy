@@ -1,0 +1,143 @@
+{
+  "id": "wd-062",
+  "name": "بيتزا مشروم",
+  "recipe": {
+    "name": "بيتزا مشروم",
+    "description": "عجينة بيتزا بصلصة وطماطم ومشروم وشيدر وموزاريلا.",
+    "mealType": "lunch",
+    "dishType": "generic",
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عجينة بيتزا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "عيش فينو كقاعدة"
+      },
+      {
+        "name": "فطر (مشروم) شرايح",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة شيدر مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "موزاريلا زيادة"
+      },
+      {
+        "name": "صلصة بيتزا",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "صلصة طماطم مع شوية سكر"
+      },
+      {
+        "name": "طماطم أنصاف شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "طماطم مهروسة"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "سميد (لبطانة الصينية)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن على 180 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "ادهن الصينية بزيت أو بطّنها بسميد."
+      },
+      {
+        "order": 3,
+        "instruction": "افرد العجينة بالنشابة لسمك 1 سم على قد حجم الصينية."
+      },
+      {
+        "order": 4,
+        "instruction": "حط العجينة في الصينية وادهنها بالصلصة."
+      },
+      {
+        "order": 5,
+        "instruction": "رص عليها شرايح الطماطم والمشروم."
+      },
+      {
+        "order": 6,
+        "instruction": "رش جبنة الشيدر وادخّلها الفرن على 180 درجة 30 دقيقة."
+      },
+      {
+        "order": 7,
+        "instruction": "اخرجها ورش الموزاريلا وارجعها الفرن على 180 درجة 5 دقايق لحد ما الجبنة تسيح."
+      },
+      {
+        "order": 8,
+        "instruction": "سيبها تهدى شوية وقطّعها."
+      }
+    ],
+    "tips": [
+      "رش الموزاريلا في آخر 5 دقايق بس، عشان الجبنة تسيح من غير ما تتحرق أو تنشف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-062"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.shamlola.com/recipes/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7-%D8%A8%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D9%85-2"
+  ],
+  "coreIds": [
+    "custom:pizza_dough",
+    "mushroom",
+    "mozzarella"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "generic",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

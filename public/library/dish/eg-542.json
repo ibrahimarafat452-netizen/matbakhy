@@ -1,0 +1,146 @@
+{
+  "id": "eg-542",
+  "name": "بوري مشوي",
+  "recipe": {
+    "name": "بوري مشوي",
+    "description": "سمك بوري متبّل بالثوم والكمون والخل ومشوي على الفحم، بيتقدّم مع رز أبيض وسلطة.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 3,
+    "prepTimeMinutes": 45,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 65,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك بوري منضف ومغسول",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "خل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كزبرة خضرا مفرومة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أخضر حار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت زيتون للدهان",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل شقوق صغيرة في السمك عشان التتبيلة توصل جوّه."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الفلفل الأخضر والثوم والليمون والخل والكمون والكزبرة والملح والفلفل الأسود."
+      },
+      {
+        "order": 3,
+        "instruction": "تبّل السمك بجزء من التتبيلة وسيبه أطول وقت ممكن."
+      },
+      {
+        "order": 4,
+        "instruction": "جهّز الشواية بالفحم وادهن شبكة الشوي بالزيت عشان السمك ميلزقش."
+      },
+      {
+        "order": 5,
+        "instruction": "ادهن السمك بزيت الزيتون وارصه على الشبكة وشويه على الوشين لحد ما يستوي."
+      },
+      {
+        "order": 6,
+        "instruction": "حطه في الطبق وانثر عليه باقي التتبيلة وقدمه مع رز أبيض وسلطة."
+      }
+    ],
+    "tips": [
+      "دهن الشبكة والسمك بالزيت هو اللي بيمنع الالتصاق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-542"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.hiamag.com/%D9%85%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/1568751-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B3%D9%85%D9%83-%D8%A8%D9%88%D8%B1%D9%89-%D9%85%D8%B4%D9%88%D9%89-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%81%D8%AD%D9%85"
+  ],
+  "coreIds": [
+    "fish"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

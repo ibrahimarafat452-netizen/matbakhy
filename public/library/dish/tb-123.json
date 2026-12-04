@@ -1,0 +1,143 @@
+{
+  "id": "tb-123",
+  "name": "ورق سلق محشي بالرز",
+  "cuisine": "شامي",
+  "coreIds": [
+    "chard",
+    "rice"
+  ],
+  "recipe": {
+    "id": "tb-123",
+    "name": "ورق سلق محشي بالرز",
+    "description": "ورق سلق ملفوف على رز بالأعشاب ومطبوخ بالليمون.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 45,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 85,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "سلق",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شبت",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل ورق السلق وسلقه 2 دقيقة وصفّيه، وشيل العروق السميكة.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الرز المغسول مع البصل والطماطم والبقدونس والشبت المفروم والملح وملعقتين زيت.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "حط معلقة حشو على كل ورقة ولفّها.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 4,
+        "instruction": "رص اللفايف في حلة وصب فوقها المية والليمون وباقي الزيت، وغطّيها بطبق مقلوب.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 5,
+        "instruction": "اطبخها على نار هادية 40 دقيقة لحد ما الرز يستوي.",
+        "durationMinutes": 40
+      }
+    ],
+    "tips": [
+      "شيل عروق ورق السلق السميكة وسلقه ثانية قبل اللف، عشان يتلوي من غير ما يتقطّع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

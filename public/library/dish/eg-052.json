@@ -1,0 +1,145 @@
+{
+  "id": "eg-052",
+  "name": "سمك صنية",
+  "recipe": {
+    "name": "سمك صنية",
+    "description": "سمك صنية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك بوري منظف أو سمك فيليه",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلات متوسطة شرائح",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رشة كزبرة ناشفة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 190 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الثوم والليمون والكمون والكزبرة والملح والفلفل وتبّل بيهم السمك."
+      },
+      {
+        "order": 3,
+        "instruction": "شوح البصل في الزيت لحد ما ياخد لون دهبي مائل للبني، وضيف الطماطم والفلفل الأخضر وقلب لحد ما يتجانسوا."
+      },
+      {
+        "order": 4,
+        "instruction": "حط السمك في صينية فرن ووزع خليط البصل والطماطم فوقه وحواليه."
+      },
+      {
+        "order": 5,
+        "instruction": "غطي الصينية بفويل وادخلها الفرن على 190 درجة لمدة 25-35 دقيقة حسب حجم السمك لحد ما يستوي تمامًا (اللحم يتفكك بالشوكة وميبقاش شفاف)."
+      },
+      {
+        "order": 6,
+        "instruction": "شيل الفويل في آخر كام دقيقة لو عايز الوش يتحمر، وقدمها سخنة مع أرز صيادية."
+      }
+    ],
+    "tips": [
+      "رص حلقات البصل والطماطم تحت السمك وفوقيه، البصل اللي تحت بيحمي السمك من قاع الصينية وبيطعمه وهو بيستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-052"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.871Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4393616"
+  ],
+  "coreIds": [
+    "fish",
+    "onion",
+    "pepper"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "eg-004",
+  "name": "فول إسكندراني",
+  "recipe": {
+    "name": "فول إسكندراني",
+    "description": "فول إسكندراني، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فول مدمس",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر وأحمر وأصفر مكعبات صغيرة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خل وعصير لمونة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون وشطة حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شوح البصل والفلفل في الزيت على نار متوسطة لحد ما يلينوا."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والبهارات وقلب دقيقة لحد ما ريحة الثوم تطلع."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفول وهرس جزء بسيط منه وهو بيتحرك مع الخليط."
+      },
+      {
+        "order": 4,
+        "instruction": "اقفل النار وضيف الخل والليمون وقلب، وقدمه دافي مع العيش."
+      }
+    ],
+    "tips": [
+      "اهرس الفول وهو لسه سخن وقلّب فيه الفلفل الألوان والبصل الخام في الآخر، عشان الخضار يفضل كرانشي وطعمه واضح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-004"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.838Z",
+  "sources": [
+    "https://arabicfoodtips.com/top-5-egyptian-foul-mudammas-recipes-fava-beans/",
+    "https://travelshelper.com/world-of-food/egyptian-national-dishes/alexandrian-ful-iskandarani/"
+  ],
+  "coreIds": [
+    "fava",
+    "pepper",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

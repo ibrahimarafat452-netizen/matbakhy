@@ -1,0 +1,178 @@
+{
+  "id": "af-015",
+  "name": "بيلاو شرق أفريقي",
+  "recipe": {
+    "name": "بيلاو شرق أفريقي",
+    "description": "بيلاو شرق أفريقي، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 5,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مكعبات صغيرة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مغسول",
+        "quantity": 750,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروسة بشوية ملح",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون حب",
+        "quantity": 4,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرنفل مطحون",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جرام ماسالا",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة لحمة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس متوسطة (اختياري)",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع اللحمة مكعبات صغيرة وقشر البطاطس."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في حلة غير لاصقة وضيف البصل ومكعبات اللحمة وشوحهم 6 لـ8 دقايق لحد ما اللحمة تتلون والبصل ياخد لون دهبي غامق."
+      },
+      {
+        "order": 3,
+        "instruction": "حمص حبوب الكمون والحبهان في طاسة ناشفة دقيقة واطحنهم مع القرنفل والجرام ماسالا والفلفل الأسود."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف خلطة البهارات على اللحمة وقلبها دقيقة لحد ما ريحتها تفوح وبعدين ضيف مكعبات المرقة والثوم."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف مية تكفي لكمية الأرز (حوالي 5 أكواب) والبطاطس وقلب كويس."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الأرز المغسول وقلبه مرة واحدة يتغطى بالخليط وغطي الحلة."
+      },
+      {
+        "order": 7,
+        "instruction": "اطبخ على نار متوسطة حوالي 20 دقيقة مع قلبة أو اتنين بس بمعلقة خشب لحد ما الأرز يستوي ويتشرب السائل واللحمة تطري."
+      },
+      {
+        "order": 8,
+        "instruction": "ارفع من النار وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "حمّر البصل لحد ما ياخد لون دهبي غامق قبل ما تنزّل بمكعبات اللحمة، من اللون ده بييجي لون البيلاو كله."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-015"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.924Z",
+  "sources": [
+    "https://www.africanfoodmap.com/recipes/recipe-7/"
+  ],
+  "coreIds": [
+    "rice",
+    "beef",
+    "potato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

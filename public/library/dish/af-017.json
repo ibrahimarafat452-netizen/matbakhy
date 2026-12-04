@@ -1,0 +1,187 @@
+{
+  "id": "af-017",
+  "name": "دجاج بيري بيري",
+  "recipe": {
+    "name": "دجاج بيري بيري",
+    "description": "دجاج بيري بيري، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 90,
+    "totalTimeMinutes": 120,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة كاملة",
+        "quantity": 1.2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي مشوية ومقشرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر حار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهار حلو",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق غار مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الفلفل الحار والفلفل الرومي والشطة والثوم وصلصة الطماطم في الخلاط واهرسهم كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الخل والزيت وورق الغار واخلط تاني."
+      },
+      {
+        "order": 3,
+        "instruction": "نكه بالملح والفلفل الأسود والبهارات المشكلة والبابريكا والبهار الحلو واخلط 5 دقايق لحد ما تتجانس الصلصة."
+      },
+      {
+        "order": 4,
+        "instruction": "اغسل الفرخة وصفيها وادهنها بالصلصة من كل الجهات."
+      },
+      {
+        "order": 5,
+        "instruction": "سيب الفرخة متبلة في التلاجة 12 ساعة على الأقل (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 6,
+        "instruction": "حط الفرخة في صينية مغطاة بورق قصدير."
+      },
+      {
+        "order": 7,
+        "instruction": "اشويها في فرن ساخن على 220 درجة حوالي 90 دقيقة لحد ما تستوي تمامًا وعصارتها تنزل صافية وتحمر."
+      },
+      {
+        "order": 8,
+        "instruction": "طلعها وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "اعمل شقوق رفيعة بالسكينة في جلد الفرخة ولحمها قبل التتبيلة، عشان صوص البيري بيري يوصل لجوا مش بس على الوش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-017"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.925Z",
+  "sources": [
+    "https://dlwaqty.com/recipes/dg-g-lbyry-byry-lmshoy-mn-lmtbkh-lbrtgh-ly"
+  ],
+  "coreIds": [
+    "chicken",
+    "chili",
+    "garlic",
+    "oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

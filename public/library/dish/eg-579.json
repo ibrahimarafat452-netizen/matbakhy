@@ -1,0 +1,136 @@
+{
+  "id": "eg-579",
+  "name": "شوربة شعرية",
+  "recipe": {
+    "name": "شوربة شعرية",
+    "description": "شعرية محمّرة في الزبدة تتسوّى في مرق دجاج مع بصل وكركم، شوربة رمضان.",
+    "mealType": "lunch",
+    "dishType": "soup",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 75,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة شعرية",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرق دجاج",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية ومكعب مرقة"
+      },
+      {
+        "name": "مية",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية"
+      },
+      {
+        "name": "بصل مفروم ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل أخضر"
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زنجبيل مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزبدة على نار متوسطة لحد ما تدوب."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الشعرية وقلّب 3 لـ4 دقايق لحد ما تبقى دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البصل والبهارات وقلّب دقيقة، وضيف المرق وقلّب كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "سيب الشوربة تغلي، وغطّي القدر وسيبها على نار هادية جدًا من 30 لـ40 دقيقة لحد ما تستوي."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف باقي المية وسيبها 5 دقايق وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "زوّد المرق شوية لو عايزها أخف، وسيبها تغلي 5 دقايق بعد الإضافة عشان القوام يظبط."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-579"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%B4%D8%B9%D8%B1%D9%8A%D8%A9"
+  ],
+  "coreIds": [
+    "pasta"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

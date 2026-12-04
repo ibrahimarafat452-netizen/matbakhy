@@ -1,0 +1,108 @@
+{
+  "id": "hm-026",
+  "name": "عدس بالأرز والبصل",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "lentils",
+    "rice",
+    "onion"
+  ],
+  "recipe": {
+    "name": "عدس بالأرز والبصل",
+    "description": "أكلة عدس وأرز بيتية.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "عدس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العدس واسلقه في 4 كوبايات ماية 15 دقيقة.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الأرز والملح والكمون وسيبها 15 دقيقة على نار هادية.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 3,
+        "instruction": "قطّع البصل شرايح وحمّره في الزيت 10 دقايق لحد ما يبقى بني غامق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 4,
+        "instruction": "قدّم الأرز بالعدس مع البصل المحمّر."
+      }
+    ],
+    "tips": [
+      "العدس بالأرز والبصل يتسبك بنفس المية، والبصل المحمّر يتحط ع الوش في الآخر للقرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-026"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

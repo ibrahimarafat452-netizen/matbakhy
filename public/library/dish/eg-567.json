@@ -1,0 +1,157 @@
+{
+  "id": "eg-567",
+  "name": "باذنجان رومي بالطحينة",
+  "recipe": {
+    "name": "باذنجان رومي بالطحينة",
+    "description": "باذنجان رومي مقلي فوقه صوص طحينة بالثوم والليمون وزيت الزيتون، مرشوش بالرمان والجرجير.",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "باذنجان رومي حلقات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "أي زيت نباتي"
+      },
+      {
+        "name": "مية (للصوص)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية باردة"
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "حب رمان",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "جرجير",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قلّي حلقات الباذنجان في الزيت لحد ما تدهّب."
+      },
+      {
+        "order": 2,
+        "instruction": "في وعا اخلط الطحينة مع المية وعصير الليمون والملح والفلفل والكمون والثوم وزيت الزيتون وقلّب كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "حط الباذنجان في طبق وصب عليه صوص الطحينة."
+      },
+      {
+        "order": 4,
+        "instruction": "زيّن بالجرجير وحب الرمان وقدّمه."
+      }
+    ],
+    "tips": [
+      "نشّف الباذنجان بعد القلي على ورق مطبخ عشان ميبقاش دهن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-567"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.elbalad.news/6658729"
+  ],
+  "coreIds": [
+    "eggplant",
+    "tahini"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

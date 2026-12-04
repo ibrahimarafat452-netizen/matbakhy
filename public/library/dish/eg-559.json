@@ -1,0 +1,128 @@
+{
+  "id": "eg-559",
+  "name": "سبيط مقلي",
+  "recipe": {
+    "name": "سبيط مقلي",
+    "description": "سبيط (حبّار) متبّل بالثوم والكمون والليمون ومتقلّب في الدقيق ومقلي لحد ما يقرمش.",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 75,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 90,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "كاليماري (سبيط)",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "substitute": "نشا"
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "أي زيت نباتي"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "خل"
+      },
+      {
+        "name": "كمون ناعم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضّف السبيط وافصل الراس عن الجسم وشيل الجلد اللاصق."
+      },
+      {
+        "order": 2,
+        "instruction": "ادعكه بالملح والدقيق واشطفه كويس بمية باردة."
+      },
+      {
+        "order": 3,
+        "instruction": "قطّعه حتت مناسبة وتبّله بالملح والثوم والفلفل والكمون وعصير الليمون وسيبه ساعة."
+      },
+      {
+        "order": 4,
+        "instruction": "سخّن الزيت في طاسة، وقلّب السبيط في الدقيق وحطه في الزيت لحد ما يتحمّر."
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمه سخن مع سلطة خضرا ورز صيادية."
+      }
+    ],
+    "tips": [
+      "متزحمش الطاسة، السبيط بيطلّع مية ولو كتير هيتسلق مش هيتحمّر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-559"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/4545/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B3%D8%A8%D9%8A%D8%B7-%D8%A7%D9%84%D9%85%D9%82%D9%84%D9%8A"
+  ],
+  "coreIds": [
+    "squid",
+    "flour"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

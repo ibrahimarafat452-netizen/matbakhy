@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        olive: { DEFAULT: '#354B35', 700: '#2B3E2B', 600: '#415A41', 500: '#4C694C', 100: '#E4EADF', 50: '#F0F3EC' },
-        herb: { DEFAULT: '#6E8658', 700: '#5A7147', 100: '#E3EAD9' },
-        tomato: { DEFAULT: '#C9664B', 700: '#A9503A', 100: '#F7E2DB' },
-        golden: { DEFAULT: '#E7B85E', 600: '#D4A247', 100: '#FAF0D7' },
-        cream: { DEFAULT: '#F8F5EC', 200: '#F1ECDD', 300: '#EAE4D2' },
-        line: '#E8E2D8',
-        surface: '#FFFDF8',
-        ink: { DEFAULT: '#292820', soft: '#6B655A' },
+        // every color reads a CSS variable from styles/tokens.css (palette switch = swap the variables)
+        olive: { DEFAULT: 'rgb(var(--brand) / <alpha-value>)', 700: 'rgb(var(--brand-dark) / <alpha-value>)', 600: 'rgb(var(--brand-light) / <alpha-value>)', 500: 'rgb(var(--brand-500) / <alpha-value>)', 100: 'rgb(var(--brand-100) / <alpha-value>)', 50: 'rgb(var(--brand-50) / <alpha-value>)' },
+        herb: { DEFAULT: 'rgb(var(--herb) / <alpha-value>)', 500: 'rgb(var(--herb-500) / <alpha-value>)', 600: 'rgb(var(--herb-600) / <alpha-value>)', 700: 'rgb(var(--herb-700) / <alpha-value>)', 100: 'rgb(var(--herb-100) / <alpha-value>)' },
+        tomato: { DEFAULT: 'rgb(var(--tomato) / <alpha-value>)', 500: 'rgb(var(--tomato-500) / <alpha-value>)', 600: 'rgb(var(--tomato-600) / <alpha-value>)', 700: 'rgb(var(--tomato-700) / <alpha-value>)', 100: 'rgb(var(--tomato-100) / <alpha-value>)' },
+        golden: { DEFAULT: 'rgb(var(--gold) / <alpha-value>)', 600: 'rgb(var(--gold-600) / <alpha-value>)', 100: 'rgb(var(--gold-100) / <alpha-value>)' },
+        cream: { DEFAULT: 'rgb(var(--cream) / <alpha-value>)', 200: 'rgb(var(--cream-200) / <alpha-value>)', 300: 'rgb(var(--cream-300) / <alpha-value>)' },
+        line: 'rgb(var(--line) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        ink: { DEFAULT: 'rgb(var(--ink) / <alpha-value>)', soft: 'rgb(var(--soft) / <alpha-value>)' },
         success: '#3F7A4A',
         danger: '#B5402F',
         disabled: '#C9C4B7',

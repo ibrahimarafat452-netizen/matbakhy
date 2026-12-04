@@ -1,0 +1,137 @@
+{
+  "id": "mt-073",
+  "name": "كسكسي بالفراخ والخضار",
+  "recipe": {
+    "id": "mt-073",
+    "name": "كسكسي بالفراخ والخضار",
+    "description": "كسكسي بالفراخ والخضار المسلوقة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 80,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كسكس",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر الفراخ والبصل في الزيت 8 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكركم والملح والفلفل وغطّي بالمية."
+      },
+      {
+        "order": 3,
+        "instruction": "اتركها 30 دقيقة، وبعدين ضيف الجزر."
+      },
+      {
+        "order": 4,
+        "instruction": "بعد 10 دقايق ضيف الكوسة واتركها 10 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "رش الكسكس بمية سخنة وملح وسيبه 10 دقايق وفكّه بالشوكة."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم الكسكس والفراخ والخضار بمرقهم."
+      }
+    ],
+    "tips": [
+      "افرك الكسكسي بإيدك مع شوية زيت بعد ما ينقع في المية السخنة عشان يتفكك ومايتكتلش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "couscous",
+    "carrot"
+  ],
+  "cuisine": "مغربي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

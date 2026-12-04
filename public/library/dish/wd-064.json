@@ -1,0 +1,143 @@
+{
+  "id": "wd-064",
+  "name": "مكرونة بينك صوص",
+  "recipe": {
+    "name": "مكرونة بينك صوص",
+    "description": "مكرونة في صوص وردي من صلصة الطماطم والكريمة والموزاريلا.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "طماطم مهروسة"
+      },
+      {
+        "name": "كريمة طبخ (قشطة)",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "substitute": "لبن مع معلقة نشا"
+      },
+      {
+        "name": "جبنة موتزاريلا مبشورة",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "جبنة شيدر"
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة وصفّيها وحطها على جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت في قدر على نار متوسطة، وقلّب فيه الثوم والبصل لحد ما يدبلوا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الملح والفلفل الأسود وبعدين صلصة الطماطم، وسيبها على نار متوسطة لحد ما تغلي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الكريمة وقلّب لحد ما تتجانس."
+      },
+      {
+        "order": 5,
+        "instruction": "حط المكرونة والجبنة المبشورة وسيبها على نار هادية 4 دقايق وانت بتقلّب."
+      },
+      {
+        "order": 6,
+        "instruction": "اسكبها في طبق التقديم وقدّمها سخنة."
+      }
+    ],
+    "tips": [
+      "استعمل مكرونة تمسك الصوص زي الفوسيلي أو البيني."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-064"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/23777/%D8%A8%D8%A7%D8%B3%D8%AA%D8%A7-%D8%A8%D9%8A%D9%86%D9%83-%D8%B5%D9%88%D8%B5/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "pasta",
+    "tomato_paste",
+    "cream"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

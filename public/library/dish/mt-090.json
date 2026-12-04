@@ -1,0 +1,122 @@
+{
+  "id": "mt-090",
+  "name": "فراخ بالكريمة والمشروم",
+  "recipe": {
+    "id": "mt-090",
+    "name": "فراخ بالكريمة والمشروم",
+    "description": "صدور فراخ بصلصة المشروم والكريمة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مشروم",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل الصدور بالملح والفلفل وحمّرها في الزبدة 6 دقايق من كل جهة وشيلها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والمشروم في نفس الطاسة 6 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الكريمة وسيبها دقيقتين."
+      },
+      {
+        "order": 4,
+        "instruction": "رجّع الفراخ واتركها 5 دقايق على نار هادية."
+      },
+      {
+        "order": 5,
+        "instruction": "اتأكد إن الفراخ استوت من جوه والعصارة صافية والصدر 75°م."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها مع أرز أو بطاطس."
+      }
+    ],
+    "tips": [
+      "حمّر المشروم مع البصل لحد ما ينشّف ميّته قبل ما تضيف الكريمة، عشان الصوص مايبقاش مايّع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "cream",
+    "mushroom"
+  ],
+  "cuisine": "فرنسي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

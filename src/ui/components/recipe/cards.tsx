@@ -22,7 +22,7 @@ export function HeroRecipeCard({ recipe, servings, fav, onFav, onSwap, swapping,
   return (
     <motion.article key={recipe.id} initial={{ opacity: 0, rotateY: -12, y: 12 }} animate={{ opacity: 1, rotateY: 0, y: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 26 }} className="relative overflow-hidden rounded-card bg-olive">
       <div className="relative aspect-[4/5]">
-        <Photo src={recipeImage(recipe)} alt="" layoutId={`photo-${recipe.id}`} className="absolute inset-0" eager />
+        <Photo src={recipeImage(recipe)} alt="" layoutId={`photo-${recipe.id}`} className="!absolute inset-0" eager />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1d2a1d] via-[#1d2a1d]/55 to-transparent" />
         <Link to={`/recipe/${recipe.id}`} onClick={onOpen} className="absolute inset-0 z-0" aria-label={recipe.name} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-2 p-6 text-white">

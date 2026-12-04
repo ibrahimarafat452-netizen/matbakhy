@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { cleanSrc, dayKey, parseBeacon, readDays, recordEvents } from '../../functions/_lib/events';
+import type { Env } from '../../functions/_lib/types';
+
+const fakeKv = () => {
+  const m = new Map<string, string>(); let puts = 0;
+  return { puts: () => puts, kv: { get: async (k: string) => m.get(k) ?? null, put: async (k: string, v: string) => { puts++; m.set(k, v); } } };
+};
+const env = (kv: unknown, extra: Partial<Env> = {}) => ({ EV_ENABLED: '1', QUOTA_KV: kv, ...extra }) as unknown as Env;
+const now = new Date('2026-12-02T10:00:00Z');
+
+describe('usage counters', () => {
+  it('whitelists names and cleans the source', () => {
+    expect(parseBeacon(JSON.stringify({ e: ['first_open', 'evil', 'first_open', 'generate'], src: 'TikTok' }))).toEqual({ events: ['first_open', 'generate'], src: 'tiktok' });
+    expect(parseBeacon('{"e":["nope"]}')).toBeNull();
+    expect(parseBeacon('x'.repeat(600))).toBeNull();
+    expect(cleanSrc('<script>')).toBe('direct');
+  });
+  it('one KV write per beacon, grouped by event and source', async () => {
+    const f = fakeKv();
+    await recordEvents(env(f.kv), ['first_open', 'ingredients_pick'], 'fb', now);
+    await recordEvents(env(f.kv), ['first_open'], 'fb', now);
+    expect(f.puts()).toBe(2);
+    const [d] = await readDays(env(f.kv), 1, now);
+    expect(d!.c['first_open|fb']).toBe(2);
+    expect(d!.c['ingredients_pick|fb']).toBe(1);
+    expect(dayKey(now)).toBe('ev:2026-12-02');
+  });
+  it('stops counting at the daily write cap and is off by default', async () => {
+    const f = fakeKv();
+    const e = env(f.kv, { EV_DAILY_WRITE_CAP: '2' });
+    expect(await recordEvents(e, ['generate'], 'direct', now)).toBe('ok');
+    expect(await recordEvents(e, ['generate'], 'direct', now)).toBe('ok');
+    expect(await recordEvents(e, ['generate'], 'direct', now)).toBe('capped');
+    expect(f.puts()).toBe(2);
+    expect(await recordEvents({ QUOTA_KV: f.kv } as unknown as Env, ['generate'], 'direct', now)).toBe('off');
+  });
+});

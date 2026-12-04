@@ -1,0 +1,126 @@
+{
+  "id": "tb-015",
+  "name": "طاجن بطاطس بالصلصة",
+  "cuisine": "مصري",
+  "coreIds": [
+    "potato"
+  ],
+  "recipe": {
+    "id": "tb-015",
+    "name": "طاجن بطاطس بالصلصة",
+    "description": "بطاطس مكعبات في صلصة طماطم تتسوّى في الفرن.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 190 درجة. قشّر البطاطس وقطّعها مكعبات وقطّع البصل.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الثوم والصلصة وقلّب دقيقة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المية والملح والكمون وسيبها تغلي 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "حط البطاطس في طاجن وصب عليها الصلصة وغطّي بورق قصدير.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها الفرن على 190 درجة لمدة 30 دقيقة، وبعدين شيل الغطا وسيبها 10 دقايق لحد ما تستوي والصلصة تتسبك.",
+        "durationMinutes": 40
+      }
+    ],
+    "tips": [
+      "حمّر البصل الأول وبعدين صب الصلصة على البطاطس، وماتحرّكش الطاجن كتير عشان البطاطس ماتتهرّسش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

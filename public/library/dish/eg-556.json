@@ -1,0 +1,166 @@
+{
+  "id": "eg-556",
+  "name": "ديك رومي بالفرن",
+  "recipe": {
+    "name": "ديك رومي بالفرن",
+    "description": "ديك رومي متبّل بالزبدة والثوم ومحشي بالرز والجبنة الرومي، ومتسوّي في الفرن على خضار، أكلة العزايم والأعياد.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 8,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 130,
+    "totalTimeMinutes": 150,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "ديك رومي",
+        "quantity": 4,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "رز بسمتي (للحشو)",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "فريك"
+      },
+      {
+        "name": "جبنة رومي مبشورة (للحشو)",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "جبنة موتزاريلا"
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس حلقات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بطاطا"
+      },
+      {
+        "name": "جزر حلقات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كرفس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصل حلقات عريضة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "زيت (لسلق الرز)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "سمن"
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الديك كويس وانقعه ساعة في مية وملح."
+      },
+      {
+        "order": 2,
+        "instruction": "نشّفه كويس من جوه بفوطة."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الثوم والزبدة والملح والفلفل وادهن الديك بالخليط من جوه وبين الجلد واللحم."
+      },
+      {
+        "order": 4,
+        "instruction": "جهّز صينية فرن كبيرة تساع الديك وحط فيها البطاطس والجزر والكرفس والبصل."
+      },
+      {
+        "order": 5,
+        "instruction": "للحشو: اسلق الرز بشوية زيت وحط عليه الجبنة الرومي المبشورة."
+      },
+      {
+        "order": 6,
+        "instruction": "احشي الديك بالرز والجبنة وحطه في الصينية، وادخّله الفرن على 200 درجة ساعتين لحد ما ينضج."
+      }
+    ],
+    "tips": [
+      "لو الديك مجمّد فكّه في التلاجة قبلها بيوم أو أكتر حسب حجمه، وبعدين اغسله وتبّله.",
+      "لو الجلد دهّب بدري غطّي الديك بورق قصدير وكمّل الفرن، عشان الوش ميتحرقش لحد ما الداخل يستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-556"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%af%d9%8a%d9%83-%d8%b1%d9%88%d9%85%d9%8a-%d9%85%d8%ad%d8%b4%d9%8a-1467691"
+  ],
+  "coreIds": [
+    "turkey"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

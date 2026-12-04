@@ -1,0 +1,115 @@
+{
+  "id": "mt-027",
+  "name": "شوربة سمك",
+  "recipe": {
+    "name": "شوربة سمك",
+    "description": "شوربة سمك بالطماطم.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك فيليه",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل في زيت 3 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم المفرومة والكمون واتركها 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف لتر مية واتركها تغلي 10 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف السمك وسيبه 10 دقايق على نار هادية — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      },
+      {
+        "order": 5,
+        "instruction": "ضبّط الملح والفلفل وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "السمك الفيليه يتحط في الشوربة في آخر عشر دقايق بس عشان مايتفتتش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-027"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

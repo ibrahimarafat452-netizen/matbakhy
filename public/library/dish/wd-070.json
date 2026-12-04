@@ -1,0 +1,122 @@
+{
+  "id": "wd-070",
+  "name": "ستيك مشوي بالزبدة والثوم",
+  "recipe": {
+    "name": "ستيك مشوي بالزبدة والثوم",
+    "description": "شرايح ستيك متبّلة بتتحمّر في المقلاة وبعدين بتتغطّى بزبدة وثوم.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 35,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "شرايح ستيك لحم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "ثوم",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "روزماري",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل شرايح الستيك بالملح والفلفل والزيت وسيبها 30 دقيقة على الأقل."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن مقلاة على النار وحط الستيك المتبّل."
+      },
+      {
+        "order": 3,
+        "instruction": "سيب الستيك 2 لـ3 دقايق على كل وش لحد ما يستوي."
+      },
+      {
+        "order": 4,
+        "instruction": "طلّع الستيك في طبق، وحط الزبدة والثوم في نفس المقلاة."
+      },
+      {
+        "order": 5,
+        "instruction": "رجّع الستيك على الزبدة والثوم وضيف الروزماري."
+      },
+      {
+        "order": 6,
+        "instruction": "قدّم الشرايح سخنة."
+      }
+    ],
+    "tips": [
+      "نشّف الشرايح بورق مطبخ قبل التتبيل، وسيبها 5 لـ10 دقايق ترتاح بعد الشوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-070"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://al-ain.com/article/butter-steak"
+  ],
+  "coreIds": [
+    "beef",
+    "butter"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

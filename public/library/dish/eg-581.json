@@ -1,0 +1,186 @@
+{
+  "id": "eg-581",
+  "name": "شوربة خضار باللحمة",
+  "recipe": {
+    "name": "شوربة خضار باللحمة",
+    "description": "شوربة لحمة وجزر وبطاطس وكوسة وذرة في مرق اللحمة بالكمون والكزبرة.",
+    "mealType": "lunch",
+    "dishType": "soup",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة بقري مقطعة قطع صغيرة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر شرايح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس مكعبات صغيرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "أي خضار متوفر"
+      },
+      {
+        "name": "كوسة شرايح رقيقة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "أي خضار متوفر"
+      },
+      {
+        "name": "ذرة حلوة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "substitute": "بصل بودرة"
+      },
+      {
+        "name": "مرق لحمة",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "مية"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "substitute": "زيت عادي"
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "بقدونس أو شبت للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزيت على نار متوسطة وقلّب البصل والثوم لحد ما يطروا ويبقوا شفافين."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف قطع اللحمة وقلّبها لحد ما تتحمر من كل الجهات."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الجزر والبطاطس والكوسة وقلّبهم 5 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف المرق أو المية وسيبها تغلي على نار متوسطة، وبعدين وطّي النار وسيبها من 20 لـ30 دقيقة لحد ما اللحمة تبقى طرية."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الذرة وكمّل 5 دقايق تانية."
+      },
+      {
+        "order": 6,
+        "instruction": "اظبط الملح والفلفل وضيف الكمون والكزبرة وقلّب."
+      },
+      {
+        "order": 7,
+        "instruction": "قدّمها سخنة بالبقدونس أو الشبت."
+      }
+    ],
+    "tips": [
+      "فيها لحمة وخضار وذرة فبتشبع كوجبة لوحدها، وبتبقى أحلى لما تتقدم سخنة بالبقدونس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-581"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-04T10:30:00.000Z",
+  "sources": [
+    "https://www.lahloba.com/article/60727/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D8%A7%D9%84%D8%AE%D8%B6"
+  ],
+  "coreIds": [
+    "beef",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

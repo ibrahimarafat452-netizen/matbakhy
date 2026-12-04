@@ -1,0 +1,145 @@
+{
+  "id": "mt-120",
+  "name": "شوربة فراخ بالرز والجزر",
+  "recipe": {
+    "name": "شوربة فراخ بالرز والجزر",
+    "description": "شوربة فراخ دافية بالرز والجزر، مناسبة لليالي البرد.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 55,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز مصري",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كرفس",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1.5,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزيت في حلة وقلّب البصلة المفرومة 3 دقايق لحد ما تدبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفراخ والمية والملح وسيبها تغلي وشيل الرغوة."
+      },
+      {
+        "order": 3,
+        "instruction": "خفّف النار واتركها 20 دقيقة لحد ما الفراخ تستوي، وخلي بالك الفراخ تستوي للآخر والعصار يطلع صافي."
+      },
+      {
+        "order": 4,
+        "instruction": "طلّع الفراخ وفتتها شرايح صغيرة."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الرز المغسول والجزر المقطع مكعبات صغيرة والكرفس للمرق واتركها 15 دقيقة لحد ما الرز يطرى."
+      },
+      {
+        "order": 6,
+        "instruction": "ارجع الفراخ المفتتة وضيف الفلفل وسيبها 3 دقايق، وقدمها سخنة مع عصرة ليمون."
+      }
+    ],
+    "tips": [
+      "حط الرز في الشوربة قبل التقديم بربع ساعة بس عشان ماينفش ويشرب المرقة كلها، ولو الشوربة تقلت ضيف مية سخنة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-120"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:00:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

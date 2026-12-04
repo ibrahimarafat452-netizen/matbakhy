@@ -1,0 +1,161 @@
+{
+  "id": "wd-029",
+  "name": "جولاش مجري",
+  "recipe": {
+    "name": "جولاش مجري",
+    "description": "جولاش مجري، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 95,
+    "totalTimeMinutes": 120,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مكعبات",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بذور كراوية",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة لحمة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مكعبات",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جزر متقطع",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطس متقطعة",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة كبيرة دوب الزبدة وضيف البصل وقلبه شوية."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكراوية والبابريكا واخلطهم كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "غطي مكعبات اللحمة بالدقيق وضيفها على البصل واطبخهم 2-3 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف المرقة وبعدين الطماطم والبطاطس والجزر والملح والفلفل."
+      },
+      {
+        "order": 5,
+        "instruction": "قلب وسيبهم لحد الغليان، وبعدين وطي النار وسيب الجولاش على نار هادية لحد ما اللحمة والخضار يستووا تمامًا (حوالي ساعة لساعة ونص) — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      },
+      {
+        "order": 6,
+        "instruction": "اللحمة استوت لما الشوكة تدخل فيها بسهولة من غير مقاومة."
+      }
+    ],
+    "tips": [
+      "حمّر البصل جامد قبل البابريكا، وسيب الجولاش يستوي على نار هادية لحد ما اللحمة تطري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-029"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.894Z",
+  "sources": [
+    "https://www.webteb.com/diet/recipes/%D8%A7%D9%84%D8%BA%D9%88%D9%84%D8%A7%D8%B4_790"
+  ],
+  "coreIds": [
+    "beef",
+    "paprika",
+    "broth"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

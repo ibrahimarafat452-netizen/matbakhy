@@ -1,10 +1,13 @@
 import { Check } from 'lucide-react';
 import { motion } from 'framer-motion';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 export function ToggleChip({ selected, onClick, icon, children }: { selected: boolean; onClick: () => void; icon?: ReactNode; children: ReactNode }) {
+  const [was, setWas] = useState(selected);
+  const [n, setN] = useState(0);
+  if (selected !== was) { setWas(selected); if (selected) setN((x) => x + 1); }
   return (
-    <motion.button type="button" role="switch" aria-checked={selected} onClick={onClick} whileTap={{ scale: 0.97 }}
-      className={`touch inline-flex h-12 items-center gap-2 rounded-full border-2 px-5 text-base font-medium transition-colors ${selected ? 'border-olive bg-olive text-cream' : 'border-line bg-surface text-ink'}`}>
+    <motion.button key={selected ? n : 'off'} type="button" role="switch" aria-checked={selected} onClick={onClick} whileTap={{ scale: 0.97 }}
+      className={`touch inline-flex h-12 items-center gap-2 rounded-full border-2 px-5 text-base font-medium transition-colors ${selected && n ? 'm-chip-pop ' : ''}${selected ? 'border-olive bg-olive text-cream' : 'border-line bg-surface text-ink'}`}>
       {selected ? <Check size={18} aria-hidden /> : icon}
       {children}
     </motion.button>

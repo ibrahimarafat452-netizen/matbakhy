@@ -10,8 +10,11 @@ const emit = () => listeners.forEach((l) => l(state));
 let reloading = false;
 export function registerSW(): void {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator) || !import.meta.env.PROD) return;
+  // A controller change means an update took over - but the FIRST install also fires it when the worker claims the
+  // page, and reloading then would loop. Only reload when this page was already controlled.
+  const hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (reloading) return;
+    if (reloading || !hadController) return;
     reloading = true;
     location.reload();
   });

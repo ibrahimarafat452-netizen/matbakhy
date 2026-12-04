@@ -1,0 +1,113 @@
+/** How good a library dish is for what the cook actually picked. Size-agnostic on purpose: the same
+ *  signals work for one ingredient or forty, with no cap anywhere (main 2026-12-03, the app's foundation).
+ *
+ *  Signals, all in [0,1] except the counts:
+ *  - coverage: the share of the dish's own core ingredients the cook has.
+ *  - defining: the share of the dish's defining ingredients (protein, starchy base, or anything named in
+ *    the dish's own title) the cook has. A dish missing its defining part is not a match, it is a wish.
+ *  - usage: the share of the cook's own picks the dish actually uses - a dish that uses three of forty picks
+ *    is thin, a dish that uses three of three is a hit. Nothing is normalised away by a fixed target.
+ *  Nothing here reads a hard limit; callers may pass any number of picks. */
+import { CATALOG } from '../../src/lib/ingredients/taxonomy';
+import { normalizeText } from '../../src/lib/ingredients/normalize';
+import type { LibraryIndexEntry } from '../../src/contract/library';
+
+const cat = new Map(CATALOG.map((c) => [c.id, c]));
+
+const inTitle = (name: string, id: string): boolean => {
+  const c = cat.get(id);
+  if (!c) return false;
+  const t = normalizeText(name);
+  return [c.nameAr, ...c.aliases].some((w) => {
+    const n = normalizeText(w);
+    return n.length >= 3 && t.includes(n.startsWith('ال') ? n.slice(2) : n);
+  });
+};
+
+/** A defining ingredient: the protein, the starchy base, or the thing the dish is named after. */
+
+/** Egyptian taste first (Ibrahim via main 2026-12-03): the kitchen is global, but for the picks an Egyptian cook
+ *  makes the Egyptian classic must come first. A small bonus, never a filter: a clearly better foreign dish still wins. */
+const EGYPTIAN = new Set(['مصري', 'egyptian']);
+const ARAB = new Set(['شامي', 'لبناني', 'فلسطيني', 'سعودي', 'مغربي', 'تونسي', 'levantine', 'lebanese', 'moroccan']);
+export function tasteRank(cuisine?: string): number {
+  if (!cuisine) return 0;
+  if (EGYPTIAN.has(cuisine)) return 2;
+  return ARAB.has(cuisine) ? 1 : 0;
+}
+
+/** The dish's defining ids: the tagged set, else (live dishes) the protein, starch or named food among its core. */
+export const defOf = (e: LibraryIndexEntry): string[] => (e.defIds?.length ? e.defIds : e.coreIds.filter((i) => isDefining(e, i)));
+
+export function isDefining(e: LibraryIndexEntry, id: string): boolean {
+  const c = cat.get(id);
+  if (!c) return true; // unknown/custom: assume it matters, never guess it away
+  if (c.role === 'pantry') return false;
+  return c.category === 'protein' || c.category === 'carbs' || inTitle(e.name, id);
+}
+
+export interface DishScore {
+  coverage: number;
+  defining: number;
+  /** share of the cook's picks this dish uses, 0..1 */
+  usage: number;
+  /** 0..1, higher is a better fit for this exact pick */
+  score: number;
+  /** dishes missing a defining ingredient are never offered as matches */
+  blocked: boolean;
+  missing: number;
+  usedPicks: number;
+}
+
+/** `have` = picks plus pantry staples. `picks` = only what the cook chose (pantry is not a pick). */
+export function scoreDish(e: LibraryIndexEntry, have: ReadonlySet<string>, picks: ReadonlySet<string>): DishScore {
+  const core = e.coreIds;
+  if (!core.length) return { coverage: 0, defining: 0, usage: 0, score: 0, blocked: true, missing: 0, usedPicks: 0 };
+  const covered = core.filter((i) => have.has(i));
+  const definingIds = defOf(e);
+  const definingCovered = definingIds.filter((i) => have.has(i));
+  // what the dish uses, not only what it is: a tray bake that calls for your broccoli uses it
+  const all = e.allIds?.length ? e.allIds : core;
+  const usedPicks = all.filter((i) => picks.has(i)).length;
+  const coverage = covered.length / core.length;
+  const defining = definingIds.length ? definingCovered.length / definingIds.length : 1;
+  // The share of what the cook actually has: two of two is a hit, two of thirty is not (main 2026-12-03).
+  const usage = picks.size ? usedPicks / picks.size : 0;
+  const missing = core.length - covered.length;
+  const blocked = defining < 1;
+  // Weighted, then a hard penalty for a dish whose defining part is not in the kitchen.
+  const raw = coverage * 0.4 + defining * 0.25 + usage * 0.35;
+  // Egyptian taste first: a small bonus on top of the match score, never a filter (Ibrahim via main 2026-12-03)
+  return { coverage, defining, usage, score: (blocked ? raw * 0.25 : raw) + 0.05 * tasteRank(e.cuisine), blocked, missing, usedPicks };
+}
+
+export type Group = 'most' | 'some' | 'few';
+/** Three honest buckets instead of one long list, so a big pick reads well and a tiny pick is not padded.
+ *  The bar is relative to the best dish found for this pick: with forty ingredients no single dish eats half
+ *  of them, so an absolute share would leave the top bucket permanently empty and say nothing.
+ *  `most` = compared with what else we found, this dish uses the most of the cook's own picks and most of it
+ *  is here; `some` = a real fit; `few` = it touches the pick lightly (never hidden, just ranked last). */
+export function groupFor(s: DishScore, picks: number, maxUsed: number): Group {
+  if (s.blocked) return 'few';
+  const n = Math.max(picks, 1);
+  const mostNeed = Math.min(n, Math.max(2, Math.ceil(maxUsed * 0.6)));
+  const someNeed = Math.min(n, Math.max(1, Math.ceil(maxUsed * 0.3)));
+  if (s.coverage >= 0.6 && s.usedPicks >= mostNeed) return 'most';
+  if (s.coverage >= 0.4 || s.usedPicks >= someNeed) return 'some';
+  return 'few';
+}
+
+/** Rank any number of dishes for any number of picks. Never returns an empty list because of size:
+ *  a huge pick simply has more `most` entries, a tiny pick leans on `some` and `few`. */
+export function rankDishes(
+  entries: LibraryIndexEntry[],
+  have: ReadonlySet<string>,
+  picks: ReadonlySet<string>,
+): { most: LibraryIndexEntry[]; some: LibraryIndexEntry[]; few: LibraryIndexEntry[] } {
+  const scored = entries.map((e) => ({ e, s: scoreDish(e, have, picks) }));
+  const maxUsed = scored.reduce((m, x) => Math.max(m, x.s.usedPicks), 0);
+  const byScore = (a: { e: LibraryIndexEntry; s: DishScore }, b: { e: LibraryIndexEntry; s: DishScore }) =>
+    b.s.score - a.s.score || b.s.usedPicks - a.s.usedPicks || a.s.missing - b.s.missing || a.e.id.localeCompare(b.e.id);
+  const pick = (g: Group) => scored.filter((x) => groupFor(x.s, picks.size, maxUsed) === g).sort(byScore).map((x) => x.e);
+  return { most: pick('most'), some: pick('some'), few: pick('few') };
+}

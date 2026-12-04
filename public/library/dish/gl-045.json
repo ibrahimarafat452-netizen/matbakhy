@@ -1,0 +1,87 @@
+{
+  "id": "gl-045",
+  "name": "بطاطس بالجبنة الموتزاريلا",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "potato",
+    "mozzarella"
+  ],
+  "recipe": {
+    "name": "بطاطس بالجبنة الموتزاريلا",
+    "description": "بطاطس مهروسة بالجبنة.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطس",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق البطاطس 15 دقيقة واهرسها بالزبدة والملح.",
+        "durationMinutes": 18
+      },
+      {
+        "order": 2,
+        "instruction": "افرد في صينية وحط الجبنة فوقها.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "ادخلها فرن 200 درجة 10 دقايق.",
+        "durationMinutes": 10
+      }
+    ],
+    "tips": [
+      "اهرس البطاطس وهي سخنة عشان تطلع ناعمة، وحط الموتزاريلا في آخر الفرن لحد ما تسيح وتحمر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-045"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch"
+  ]
+}

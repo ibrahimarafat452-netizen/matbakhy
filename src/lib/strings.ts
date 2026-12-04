@@ -21,6 +21,7 @@ export const t = {
   empty: { title: 'لسه مفيش حاجة هنا', hint: 'أول ما تضيف حاجة هتلاقيها هنا.' },
   error: { title: 'حصلت مشكلة', hint: 'جرّب تاني بعد شوية.' },
   api: {
+    methodNotAllowed: 'الطريقة دي مش مدعومة هنا.',
     errors: {
       INVALID_REQUEST: 'الطلب فيه حاجة مش مظبوطة.',
       RATE_LIMITED: 'وصلت للحد المسموح.',
@@ -35,7 +36,11 @@ export const t = {
     burstHint: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.',
     globalHint: 'الخدمة مزدحمة النهارده. جرّب بكرة.',
     noValidHint: 'جرّب تضيف مكوّن تاني أو تغيّر اختياراتك.',
-    retryHint: 'جرّب تاني بعد شوية.',
+    pantryOnlyHint: 'المكوّن ده لوحده مش كفاية، اختار مكوّن تاني معاه.',
+    weakOnlyHint: 'المكوّنات دي لوحدها مش وجبة. ضيف حاجة أساسية معاها زي فراخ أو لحمة أو رز.',
+    retryHint: 'حاجة غلط حصلت... جرّب تاني',
+    /** the counters cannot be written (daily KV write budget gone): the AI path is paused until the budget resets at 02:00 Cairo */
+    busyHint: 'سندس بتجهّز كتير النهارده، جرّب بعد ٢ الفجر',
     turnstileHint: 'التحقق مكمّلش. جرّب تاني.',
   },
   notFound: {
@@ -44,7 +49,7 @@ export const t = {
     cta: 'ارجع للرئيسية',
   },
   stepper: { inc: 'زوّد', dec: 'قلّل' },
-  meal: { label: 'نوع الوجبة', breakfast: 'فطار', lunch: 'غدا', dinner: 'عشا', snack: 'سناك', any: 'أي وقت' },
+  meal: { label: 'نوع الوجبة', breakfast: 'فطار', lunch: 'غداء', dinner: 'عشا', snack: 'سناك', any: 'أي وقت' },
   servings: 'عدد الأفراد',
   prefs: {
     label: 'تفضيلات (اختياري)',
@@ -146,7 +151,6 @@ export const t = {
   },
   credit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات',
   quota: {
-    pill: (remaining: number, limit: number) => `متبقي لك النهارده ${remaining} من ${limit}`,
     unknown: 'عداد النهارده مش متاح دلوقتي',
   },
   loading: {
@@ -163,7 +167,7 @@ export const t = {
     matchAdd: 'تحتاج إضافة بسيطة',
     addNote: (items: string) => `إضافة اختيارية: ${items}.`,
     minutes: (n: number) => `${n} دقيقة`,
-    people: (n: number) => `${n} أفراد`,
+    people: (n: number) => (n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : `${n} ${n <= 10 ? 'أفراد' : 'فرد'}`),
     share: 'شارك الاقتراحات',
     shareCopied: 'اتنسخت قايمة الاقتراحات',
     changeServings: 'عدد الأفراد',
@@ -189,8 +193,8 @@ export const t = {
   },
   cook: {
     stepOf: (n: number, total: number) => `خطوة ${n} من ${total}`,
-    next: 'التالي',
-    prev: 'السابق',
+    next: 'الخطوة اللي بعدها',
+    prev: 'اللي قبلها',
     exit: 'ارجع للوصفة',
     startTimer: 'ابدأ المؤقت',
     pauseTimer: 'وقّف',

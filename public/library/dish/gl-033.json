@@ -1,0 +1,101 @@
+{
+  "id": "gl-033",
+  "name": "أرز بالكبدة والبصل",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "rice",
+    "liver",
+    "onion"
+  ],
+  "recipe": {
+    "name": "أرز بالكبدة والبصل",
+    "description": "أرز مطبوخ مع الكبدة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كبدة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكبدة مكعبات صغيرة.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في السمنة 3 دقايق وضيف الكبدة 6 دقايق لحد ما تستوي تمامًا.",
+        "durationMinutes": 9
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الأرز المغسول والملح و3 كوبايات ماية.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي على نار هادية 18 دقيقة.",
+        "durationMinutes": 18
+      }
+    ],
+    "tips": [
+      "ماتزودش تحمير الكبدة عن 6 دقايق على نار متوسطة، وكمّلها مع الأرز عشان ماتنشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-033"
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

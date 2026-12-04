@@ -1,0 +1,163 @@
+{
+  "id": "eg-128",
+  "name": "سجق إسكندراني بالبصل والطماطم",
+  "recipe": {
+    "name": "سجق إسكندراني بالبصل والطماطم",
+    "description": "سجق إسكندراني بالبصل والطماطم، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "إلا ربع سجق بقري",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم كبيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل ألوان",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزيت في طاسة على نار متوسطة."
+      },
+      {
+        "order": 2,
+        "instruction": "قلّب البصل والثوم في الزيت لحد ما ياخدوا لون دهبي فاتح."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف السجق والفلفل الألوان والفلفل الحار وكمّل تقليب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم والتوابل وورق اللورا."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي الطاسة وسيبها على نار هادية 10 دقايق، وقلّب من وقت للتاني لحد ما السجق يستوي."
+      },
+      {
+        "order": 6,
+        "instruction": "قدّمه سخن."
+      }
+    ],
+    "tips": [
+      "قلّب السجق مع البصل والفلفل قبل الطماطم، عشان دهن السجق ينزل ويتشرب فيهم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-128"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T05:02:03.910Z",
+  "sources": [
+    "https://www.cairo24.com/2134536"
+  ],
+  "coreIds": [
+    "sujuk",
+    "onion",
+    "tomato",
+    "pepper"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}
