@@ -1,0 +1,124 @@
+{
+  "id": "tb-018",
+  "name": "مكرونة بالتونة والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+    "pasta",
+    "tuna",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-018",
+    "name": "مكرونة بالتونة والطماطم",
+    "description": "مكرونة بصلصة طماطم وتونة، غدا سريع.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 14,
+    "totalTimeMinutes": 24,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "تونة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغلي المية بملح واسلق المكرونة 10 دقايق لحد ما تستوي، وصفّيها.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 3 دقايق وضيف الثوم نص دقيقة.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المبشورة والملح وسيبها 6 دقايق لحد ما تتسبك.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف التونة المصفّاة وقلّب دقيقة، وبعدين اخلطها بالمكرونة وقدّمها سخنة.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "فُت التونة بعد ما تصفّيها من الزيت، وضيفها آخر حاجة على الصلصة عشان ماتتفتّتش لدرجة الهرس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

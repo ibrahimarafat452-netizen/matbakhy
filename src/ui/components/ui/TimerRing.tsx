@@ -1,0 +1,47 @@
+import { useEffect, useRef, useState } from 'react';
+import { UX2 } from '../world/worldFlag';
+import { play } from '../ux2/sfx';
+import { Pause, Play, RotateCcw } from 'lucide-react';
+import { S } from '../../strings/ar';
+
+export function useCountdown(totalSec: number, onDone?: () => void) {
+  const [left, setLeft] = useState(totalSec); const [running, setRunning] = useState(false);
+  const done = useRef(onDone);
+  useEffect(() => { done.current = onDone; });
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setLeft((l) => { if (l <= 1) { clearInterval(t); setRunning(false); done.current?.(); return 0; } return l - 1; }), 1000);
+    return () => clearInterval(t);
+  }, [running]);
+  return { left, running, start: () => { if (left > 0) setRunning(true); }, pause: () => setRunning(false), reset: () => { setRunning(false); setLeft(totalSec); }, total: totalSec };
+}
+export const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+export function cue() {
+  if ('vibrate' in navigator) navigator.vibrate([10, 60, 10]);
+  if (UX2) { play('timer'); return; }
+  try { const A = window.AudioContext; const c = new A(); const o = c.createOscillator(); const g = c.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.12, c.currentTime + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.9); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 1); } catch { /* no audio */ }
+}
+export function TimerRing({ cd, size = 220, stroke = 10, light, big }: { cd: ReturnType<typeof useCountdown>; size?: number; stroke?: number; light?: boolean; big?: boolean }) {
+  const r = (size - stroke) / 2; const c = 2 * Math.PI * r; const frac = cd.total ? cd.left / cd.total : 0;
+  const fg = light ? 'rgb(var(--gold))' : 'rgb(var(--brand))'; const bg = light ? 'rgb(var(--cream) / .18)' : 'rgb(var(--line))';
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="relative" style={{ width: size, height: size }} role="timer" aria-label={fmt(cd.left)}>
+        <svg width={size} height={size} className="-rotate-90" aria-hidden>
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={bg} strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={fg} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - frac)} style={{ transition: 'stroke-dashoffset 1s linear' }} />
+        </svg>
+        <div className={`absolute inset-0 flex flex-col items-center justify-center tabular-nums ${light ? 'text-cream' : 'text-olive'}`} dir="ltr">
+          <span className={`${big ? 'text-6xl' : 'text-4xl'} font-bold`}>{fmt(cd.left)}</span>
+          {cd.left === 0 && <span className="mt-1 text-base" dir="rtl">{S.cook.timerDone}</span>}
+        </div>
+      </div>
+      <div className="flex gap-3">
+        <button type="button" onClick={cd.running ? cd.pause : cd.start} className={`touch inline-flex h-12 items-center gap-2 rounded-full px-5 font-bold ${light ? 'bg-golden text-olive' : 'bg-olive text-cream'}`}>
+          {cd.running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}{cd.running ? S.cook.pause : cd.left === 0 ? S.cook.reset : S.cook.resume}
+        </button>
+        <button type="button" onClick={cd.reset} aria-label={S.cook.reset} className={`touch flex h-12 w-12 items-center justify-center rounded-full border-2 ${light ? 'border-cream/40 text-cream' : 'border-olive text-olive'}`}><RotateCcw size={18} aria-hidden /></button>
+      </div>
+    </div>
+  );
+}

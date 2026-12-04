@@ -1,0 +1,152 @@
+{
+  "id": "af-009",
+  "name": "دجاج ياسا",
+  "recipe": {
+    "name": "دجاج ياسا",
+    "description": "دجاج ياسا، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 65,
+    "totalTimeMinutes": 85,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1.2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلات كبار شرايح رفيعة",
+        "quantity": 5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ليمون (عصير)",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خردل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكعبات مرقة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار (اختياري)",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبل الفراخ بالبصل وعصير الليمون والثوم والخردل والملح والفلفل ساعتين على الأقل (وقت سلبي مش محسوب) ويفضل ليلة في التلاجة."
+      },
+      {
+        "order": 2,
+        "instruction": "طلع الفراخ من التتبيلة وحمرها في طاسة 6 لـ8 دقايق لكل جهة لحد ما تاخد لون دهبي من بره."
+      },
+      {
+        "order": 3,
+        "instruction": "شوح بصل التتبيلة في الزيت 15 لـ20 دقيقة لحد ما يتكرمل ويدبل خالص ويبقى طري وحلو."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف باقي التتبيلة ومكعبات المرقة وشوية مية وسيبها على نار هادية 10 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "ارجع الفراخ المحمرة والفلفل الحار وغطي الحلة."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبها على نار هادية 20 لـ25 دقيقة مع قلب الفراخ في النص لحد ما تستوي تمامًا وتطري والصلصة تتقل."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمه فوق أرز أبيض."
+      }
+    ],
+    "tips": [
+      "تبّل الفراخ في البصل والخردل والليمون من الليل، وشوّح البصل لوحده الأول لحد ما يكرمل قبل ما ترجع الفراخ للحلة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-009"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.923Z",
+  "sources": [
+    "https://www.recettesafricaines.com/ar/recettes/55"
+  ],
+  "coreIds": [
+    "chicken",
+    "onion",
+    "lemon",
+    "mustard"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

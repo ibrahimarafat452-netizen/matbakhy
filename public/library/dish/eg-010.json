@@ -1,0 +1,145 @@
+{
+  "id": "eg-010",
+  "name": "بصارة",
+  "recipe": {
+    "name": "بصارة",
+    "description": "بصارة، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فول مدشوش منقوع بالليل",
+        "quantity": 1.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شبت (أوراق وأعواد طرية)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح للتقلية",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفول مع البصل والثوم في مية تغطيهم لحد ما الفول يلين تمامًا (حوالي نص ساعة)."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الخضرة وقلب وسيبه 5 دقايق تستوي."
+      },
+      {
+        "order": 3,
+        "instruction": "اضرب الخليط بالهاند بلندر لحد ما يبقى بيوريه متجانس وتبّل بالملح والفلفل والكمون."
+      },
+      {
+        "order": 4,
+        "instruction": "قلي بصلة شرايح في زيت لحد ما تبقى بنية ومقرمشة."
+      },
+      {
+        "order": 5,
+        "instruction": "اسكب البصارة في طبق، زينها بالبصل المقلي وزيت الزيتون، وقدمها مع عيش وبصل أخضر."
+      }
+    ],
+    "tips": [
+      "ادعك البصارة بالمعلقة وهي بتتسبك لحد ما تبقى ناعمة، وقلي بصل التقلية لوحده لحد ما يتغمق، ده اللي بيديها وشها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-010"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.844Z",
+  "sources": [
+    "https://www.themediterraneandish.com/egyptian-fava-bean-dip-bissara/"
+  ],
+  "coreIds": [
+    "fava",
+    "parsley",
+    "fresh_coriander",
+    "dill",
+    "onion",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

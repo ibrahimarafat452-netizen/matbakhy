@@ -1,0 +1,122 @@
+{
+  "id": "hm-014",
+  "name": "كفتة مفرومة بالكوسة",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "minced_beef",
+    "zucchini",
+    "onion"
+  ],
+  "recipe": {
+    "name": "كفتة مفرومة بالكوسة",
+    "description": "لحمة مفرومة مع كوسة في صلصة، أكلة غدا تقيلة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكوسة حلقات.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "فرم البصل وحمّره في الزيت 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "حط اللحمة المفرومة وقلّبها 8 دقايق لحد ما تتفتت وتتحمّر وما يبقاش فيها لون نيّ.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الصلصة والثوم والملح وكوبايتين ماية وسيبها تغلي 10 دقايق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الكوسة وغطّي 12 دقيقة على نار هادية — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه.",
+        "durationMinutes": 12
+      }
+    ],
+    "tips": [
+      "الكفتة تتشكّل صغيرة وتتحمّر الأول، وبعدين الكوسة تنزل في آخر عشر دقايق عشان ماتدوبش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-014"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

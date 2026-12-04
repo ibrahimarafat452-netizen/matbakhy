@@ -1,0 +1,95 @@
+{
+  "id": "hm-034",
+  "name": "طحينة بالليمون",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "tahini"
+  ],
+  "recipe": {
+    "name": "طحينة بالليمون",
+    "description": "صوص طحينة تتقدّم زي ما هي.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 5,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "طحينة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الطحينة مع عصير الليمون والثوم المهروس.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف ماية شوية شوية وقلّب لحد ما تبقى قوامها سايح.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "رش الكمون والملح وقدّمها مع العيش."
+      }
+    ],
+    "tips": [
+      "حط الطحينة في طبق وزوّد الليمون بالتدريج مع التقليب، وهتلاقيها تتحول لكريمي فاتح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-034"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

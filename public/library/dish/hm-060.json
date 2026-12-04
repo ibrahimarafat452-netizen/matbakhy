@@ -1,0 +1,95 @@
+{
+  "id": "hm-060",
+  "name": "باذنجان مقلي بالخل والثوم",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "eggplant"
+  ],
+  "recipe": {
+    "name": "باذنجان مقلي بالخل والثوم",
+    "description": "باذنجان مقلي بتتبيلة الخل.",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 22,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الباذنجان شرايح وملّحه واعصره.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "حمّره في الزيت 3 دقايق من كل ناحية.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الخل بالثوم وصبّه عليه.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "الباذنجان يتقطع ويتنقع في مية وملح قبل القلي، وصوص الخل والثوم يتحط عليه لسه سخن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-060"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

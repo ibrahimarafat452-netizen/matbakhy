@@ -1,0 +1,171 @@
+{
+  "id": "eg-040",
+  "name": "بط محشي",
+  "recipe": {
+    "name": "بط محشي",
+    "description": "بط محشي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 135,
+    "totalTimeMinutes": 150,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "بطة كاملة متنضفة",
+        "quantity": 2,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلات مفرومين",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للمارتة"
+      },
+      {
+        "name": "كمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للمارتة"
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للمارتة"
+      },
+      {
+        "name": "حبهان",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للمارتة"
+      },
+      {
+        "name": "جوزة طيب مبشورة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للمارتة"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للمارتة"
+      },
+      {
+        "name": "سمن بلدي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للمارتة"
+      },
+      {
+        "name": "زبيب (حسب الرغبة)",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز مغسول",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ليمونة وملح لدعك البطة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة وورق لورا وحبهان للشوربة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "ادعك البطة كويس بالليمون والملح واغسلها وصفيها."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل المارتة: شوح البصل في السمن البلدي لحد ما يدبل، وتبّل بالكمون والفلفل الأسود والحبهان وجوزة الطيب والملح، وضيف الزبيب لو بتحبه — الخليط ده هو اللي الدمايطة بيسموه «مارتة»."
+      },
+      {
+        "order": 3,
+        "instruction": "اسلق البطة في مية مغلية مع بصلة وورق لورا وحبهان حوالي 45 دقيقة، أو لحد ما الورك يتحرك بسهولة (الوقت بيختلف بحجم البطة)، واحتفظ بالشوربة."
+      },
+      {
+        "order": 4,
+        "instruction": "سوّي الأرز في شوربة البط لحد ما يستوي — على الطريقة الدمياطية شوربة البط هي اللي بتنضج الأرز،."
+      },
+      {
+        "order": 5,
+        "instruction": "احش البطة بخليط المارتة والأرز من غير ما تدوس عليه، وحط باقي الأرز فرشة في الصينية."
+      },
+      {
+        "order": 6,
+        "instruction": "ادهن البطة بسمنة وادخلها فرن ساخن 175 درجة حوالي 20 دقيقة لحد ما الوش ياخد لون دهبي، واتأكد إن الحشو سخن تمامًا من جوه لحد ما حرارته توصل 74 درجة (لو معاك ترمومتر)، وقدمها على فرشة الأرز."
+      }
+    ],
+    "tips": [
+      "اشقّ جلد البطة في كذا مكان من غير ما توصل للحم، عشان الدهن الكتير يسيح منها في الفرن والجلد يطلع مقرمش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-040"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.852Z",
+  "sources": [
+    "https://elbaladtv.net/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d8%a8%d8%b7-%d8%a7%d9%84%d8%af%d9%85%d9%8a%d8%a7%d8%b7%d9%8a-%d8%a8%d8%a7%d9%84%d9%85%d8%b1%d8%aa%d8%a9-%d9%81%d9%8a%d8%af%d9%8a%d9%88",
+    "https://raseef22.net/article/1077066/",
+    "https://easymediterraneandishes.com/egyptian-duck-with-freekeh/"
+  ],
+  "coreIds": [
+    "duck",
+    "rice",
+    "onion",
+    "cumin"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

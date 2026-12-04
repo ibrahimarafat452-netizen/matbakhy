@@ -1,0 +1,35 @@
+import { useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { TilePattern } from '../components/ui/TilePattern';
+import { S } from '../strings/ar';
+import { MASCOT_NAME, POSE_SRC } from '../components/mascot/poses';
+import './splash.css';
+
+/** The first two seconds: the guide herself, the name, and the kitchen's own colours.
+ *  One gentle breath on her, one rise on the words, nothing else moving. */
+export function Splash({ onDone }: { onDone: () => void }) {
+  const reduce = useReducedMotion();
+  useEffect(() => { const t = setTimeout(onDone, 1500); return () => clearTimeout(t); }, [onDone]);
+  return (
+    <motion.div role="button" tabIndex={0} aria-label="تخطي" onClick={onDone} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onDone()}
+      className="splash fixed inset-0 z-[100] mx-auto flex max-w-[430px] flex-col items-center justify-center overflow-hidden text-ink" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.3 } }}>
+      <div className="splash-glow" aria-hidden />
+      <div className="splash-arch" aria-hidden />
+      <div className="splash-halo" aria-hidden />
+      <TilePattern id="splash-tile" opacity={0.05} color="#B5702F" draw size={96} />
+      <div className="splash-vignette" aria-hidden />
+      <div className="splash-sill" aria-hidden />
+      <motion.img src={POSE_SRC.idle} alt="" aria-hidden draggable={false}
+        className="splash-girl relative h-[62vh] max-h-[540px] w-auto select-none"
+        initial={reduce ? false : { opacity: 0, y: 18, scale: 0.96 }}
+        animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -6, 0], scale: 1 }}
+        transition={reduce ? { duration: 0.3 } : { opacity: { duration: 0.5 }, y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.6, ease: 'easeOut' } }} />
+      <motion.h1 initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.5 }}
+        className="splash-name relative mt-6 px-6 text-center text-[44px] font-bold">{S.app.name}</motion.h1>
+      <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}
+        className="splash-tag relative">{S.app.tagline}</motion.p>
+      <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85, duration: 0.4 }}
+        className="splash-status relative"><span className="splash-dots" aria-hidden><i /><i /><i /></span>{MASCOT_NAME} بتجهّز المطبخ</motion.p>
+    </motion.div>
+  );
+}

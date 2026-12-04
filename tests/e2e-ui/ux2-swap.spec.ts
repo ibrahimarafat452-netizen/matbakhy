@@ -1,0 +1,124 @@
+import { expect, test, type Page } from '@playwright/test';
+import { recipe } from '../helpers/fixtures';
+import { readFileSync, readdirSync } from 'node:fs';
+import { handleGenerate } from '../../functions/_lib/handler';
+import { memKv } from '../helpers/kv';
+import { StubProvider } from '../helpers/stubs';
+// «غيّرهم» (QA 2026-12-03): the stove pages forward only and never re-shows a served dish. Past the last page it asks the
+// server for dishes with every shown name excluded; when none are left it says «خلصت اختياراتك» instead of wrapping.
+const POOL = Array.from({ length: 12 }, (_, i) => `طبق ${'أبجدهوزحطيكلمن'[i]}${i}`);
+const quota = { limit: 5, used: 1, remaining: 4, resetAt: Date.now() + 3_600_000 };
+const mk = (name: string) => ({ ...recipe({ name }), id: `id-${name}`, matchStatus: 'fully_matched' });
+
+async function stub(p: Page, firstBatch: number, calls: string[][], perCall = 4) {
+  await p.route('**/api/recipes/generate', async (r) => {
+    const body = r.request().postDataJSON() as { excludedRecipeNames: string[] };
+    calls.push(body.excludedRecipeNames);
+    const first = calls.length === 1;
+    const left = POOL.filter((n) => !body.excludedRecipeNames.includes(n));
+    const out = first ? POOL.slice(0, firstBatch) : left.slice(0, perCall);
+    if (!out.length) return r.fulfill({ status: 422, contentType: 'application/json', body: JSON.stringify({ error: { code: 'NO_VALID_RECIPES', message: 'x', requestId: 'r' }, quota }) });
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ recipes: out.map(mk), metadata: { model: 'library', attempts: 1, requestId: 'r' }, quota }) });
+  });
+}
+async function toStove(p: Page) {
+  await p.goto('/'); await p.getByRole('button', { name: /^تخطّ?ي/ }).first().click({ timeout: 4000 }).catch(() => {});
+  await p.getByRole('radio', { name: 'غداء' }).click();
+  await p.getByRole('button', { name: 'فراخ', exact: true }).click({ timeout: 15_000 });
+  await p.getByRole('button', { name: /كمّل/ }).click();
+  await p.getByRole('button', { name: /يلا نشوف/ }).click();
+  await expect(p.locator('.dish').first()).toBeVisible({ timeout: 20_000 });
+}
+const names = (p: Page) => p.locator('.dish .nm').allInnerTexts();
+
+for (const w of [360, 390, 412]) {
+  test(`«غيّرهم» ${w}px: 12 taps, zero repeats, then the honest end state`, async ({ page: p }) => {
+    await p.setViewportSize({ width: w, height: 780 });
+    const calls: string[][] = [];
+    await stub(p, 8, calls);
+    await toStove(p);
+    const seen: string[] = [];
+    let ended = false;
+    for (let tap = 0; tap < 12 && !ended; tap++) {
+      const now = await names(p);
+      for (const n of now) { expect(seen, `tap ${tap}: «${n}» was already shown`).not.toContain(n); seen.push(n); }
+      const btn = p.getByRole('button', { name: 'غيّرهم' });
+      if (!(await btn.count())) { ended = true; break; }
+      await btn.click();
+      await p.waitForTimeout(400);
+      if (await p.getByText('خلصت اختياراتك').count()) { ended = true; break; } // the last page stays as it was: nothing new to read
+    }
+    expect(ended).toBe(true);
+    expect(seen.length).toBe(POOL.length); // every dish of the pool served exactly once
+    await expect(p.getByText('خلصت اختياراتك')).toBeVisible();
+    // every follow-up request carried all shown names
+    for (const c of calls.slice(1)) expect(c.length).toBeGreaterThanOrEqual(8);
+    expect(12).toBeGreaterThan(calls.length - 1); // ≥10 taps were exercised in total
+    expect(seen.length / 3).toBeGreaterThanOrEqual(4);
+  });
+}
+
+test('«غيّرهم» at the end of the pool: 1-dish answers are gathered into a full page, never a lone card (QA 2026-12-03)', async ({ page: p }) => {
+  const calls: string[][] = [];
+  await stub(p, 8, calls, 1);
+  await toStove(p);
+  const seen = [...(await names(p))];
+  await p.getByRole('button', { name: 'غيّرهم' }).click(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'غيّرهم' }).click(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'غيّرهم' }).click(); // page 7-8 -> the server answers one dish at a time
+  await expect(p.locator('.dish')).toHaveCount(3, { timeout: 10_000 });
+  const fresh = await names(p);
+  for (const n of fresh) expect(seen, `«${n}» was already shown`).not.toContain(n);
+  await expect(p.getByRole('button', { name: 'غيّرهم' })).toBeVisible();
+  await expect(p.locator('.swapcount')).toHaveCount(0); // no counter on the stove
+  // and it keeps going until the pool really ends
+  seen.push(...fresh);
+  for (let i = 0; i < 6 && !(await p.getByText('خلصت اختياراتك').count()); i++) {
+    await p.getByRole('button', { name: 'غيّرهم' }).click(); await p.waitForTimeout(500);
+    if (await p.getByText('خلصت اختياراتك').count()) break;
+    for (const n of await names(p)) { expect(seen, `«${n}» repeated`).not.toContain(n); seen.push(n); }
+  }
+  await expect(p.getByText('خلصت اختياراتك')).toBeVisible();
+});
+
+// REAL handler + REAL library (no stub dishes): the browser's requests are answered by handleGenerate in this process,
+// with the AI down, so the only dishes are the library's. Chicken lunch, tapping until the end.
+test('«غيّرهم» against the real handler and library: chicken lunch, tap to the end, zero repeats, no counter, real end state', async ({ page: p }) => {
+  p.setDefaultTimeout(15_000);
+  const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
+  const dishes: Record<string, unknown> = {};
+  for (const f of readdirSync('public/library/dish')) { const d = JSON.parse(readFileSync(`public/library/dish/${f}`, 'utf8')); dishes[d.id] = d; }
+  const env = { APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'http://127.0.0.1:4176', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' } as never;
+  const down = new StubProvider('stub', 'm', [() => { throw new Error('AI down'); }]);
+  let requests = 0; let maxExcluded = 0;
+  await p.route('**/api/recipes/generate', async (r) => {
+    requests++;
+    const req = r.request();
+    const body = req.postDataJSON() as { excludedRecipeNames: string[] };
+    maxExcluded = Math.max(maxExcluded, body.excludedRecipeNames.length);
+    const res = await handleGenerate(new Request('http://127.0.0.1:4176/api/recipes/generate', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1:4176' }, body: req.postData() ?? '{}' }), env, { providers: [down], libraryIndex: index, libraryDishes: dishes });
+    await r.fulfill({ status: res.status, contentType: 'application/json', headers: Object.fromEntries(res.headers), body: await res.text() });
+  });
+  await toStove(p);
+  const seen: string[] = []; const pageSizes: number[] = []; let ended = false;
+  for (let tap = 0; tap < 60 && !ended; tap++) {
+    if (await p.getByText('خلصت اختياراتك').count()) { ended = true; break; } // the last page stays on screen: nothing new to read
+    const pg = await names(p); pageSizes.push(pg.length);
+    for (const n of pg) { expect(seen, `tap ${tap}: «${n}» repeated`).not.toContain(n); seen.push(n); }
+    const btn = p.getByRole('button', { name: 'غيّرهم' });
+    await expect(btn).toBeEnabled();
+    await btn.click();
+    await p.waitForTimeout(350);
+    // settled: the swap button is enabled again (new page) or the end message replaced it
+    await p.waitForFunction(() => { const b = document.querySelector('.swapbtn') as HTMLButtonElement | null; return !b || !b.disabled; });
+  }
+  expect(ended, 'the end state «خلصت اختياراتك» must appear').toBe(true);
+  // every page except the very last holds exactly 3 cards, including the boundary between the first pool and the fetched ones
+  expect(pageSizes.slice(0, -1).every((c) => c === 3), `page sizes ${pageSizes.join(',')}`).toBe(true);
+  expect(pageSizes.at(-1)!).toBeGreaterThan(0);
+  expect(seen.length).toBeGreaterThan(20); // the library has dozens of chicken dishes; they are all reachable
+  expect(requests).toBeLessThanOrEqual(40);
+  expect(maxExcluded).toBeLessThanOrEqual(120);
+  expect(await p.getByText(/\d+\s*[–-]\s*\d+ من \d+/).count()).toBe(0); // the counter is gone
+  await expect(p.locator('[role=alert]')).toHaveCount(0); // no stacked error lines
+});

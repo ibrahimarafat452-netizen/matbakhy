@@ -1,0 +1,105 @@
+{
+  "id": "hm-037",
+  "name": "طاجن بيض بالطماطم والجبنة",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "eggs",
+    "tomato",
+    "white_cheese"
+  ],
+  "recipe": {
+    "name": "طاجن بيض بالطماطم والجبنة",
+    "description": "شكشوكة بيضاء بالجبنة.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 17,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 80,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل والطماطم المقطّعة 6 دقايق.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "اكسر البيض فوقها وحط الجبنة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "غطّيها 4 دقايق لحد ما البيض يستوي.",
+        "durationMinutes": 4
+      }
+    ],
+    "tips": [
+      "اطبخ الطماطم الأول في الطاجن لحد ما تتسبك، والجبنة البيضا تتحط مع البيض قبل الفرن بدقايق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-037"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

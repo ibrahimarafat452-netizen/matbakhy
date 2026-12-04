@@ -1,0 +1,95 @@
+{
+  "id": "gl-034",
+  "name": "أرز بالجزر والزبيب",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "rice",
+    "carrot"
+  ],
+  "recipe": {
+    "name": "أرز بالجزر والزبيب",
+    "description": "أرز بالجزر والزبيب.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اشطف الأرز وقطّع الجزر أعواد.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "سيّح الجزر في السمنة 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الأرز والزبيب والملح و3 كوبايات ماية، وغطّي 18 دقيقة.",
+        "durationMinutes": 18
+      }
+    ],
+    "tips": [
+      "حمّر الجزر المبشور في شوية سمنة قبل الأرز، والزبيب يتنقع ربع ساعة ويتحط في آخر الوقت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-034"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

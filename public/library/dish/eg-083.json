@@ -1,0 +1,159 @@
+{
+  "id": "eg-083",
+  "name": "قطايف",
+  "recipe": {
+    "name": "قطايف",
+    "description": "قطايف، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 10,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 55,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سميد ناعم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خميرة فورية",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية دافية (تقريبي)",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مفرومة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "سكر ورشة قرفة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "علبة قشطة (بديل حشو المكسرات)",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "قطر بارد",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اضرب الدقيق والسميد والسكر والخميرة والبيكنج باودر والمية في الخلاط لحد ما يبقى خليط سايل وناعم."
+      },
+      {
+        "order": 2,
+        "instruction": "غطيه وسيبه نص ساعة لحد ما يظهر على وشه فقاعات."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن طاسة تيفال على نار متوسطة من غير زيت وصب معلقة كبيرة من الخليط."
+      },
+      {
+        "order": 4,
+        "instruction": "سيبها لحد ما الوش كله يعمل عيون وينشف من غير ما تقلبها (حوالي دقيقة ونص)."
+      },
+      {
+        "order": 5,
+        "instruction": "رصها على فوطة نضيفة وغطيها عشان متنشفش."
+      },
+      {
+        "order": 6,
+        "instruction": "احشيها بالمكسرات واقفلها كاملة، أو بالقشطة واقفل نصها بس."
+      },
+      {
+        "order": 7,
+        "instruction": "قطايف المكسرات: اقليها لحد ما تدهّب وحطها في القطر البارد على طول. قطايف القشطة: اسقيها قطر من غير قلي."
+      }
+    ],
+    "tips": [
+      "صب عجين القطايف على صاج سخن من غير دهن، ولما الفقاقيع تفتح والوش ينشف شيلها، ماتقلبهاش على الوش التاني أبدًا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-083"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.877Z",
+  "sources": [
+    "https://eltaybat.com/qatayef/"
+  ],
+  "coreIds": [
+    "flour",
+    "semolina",
+    "mixed_nuts"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

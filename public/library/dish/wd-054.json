@@ -1,0 +1,116 @@
+{
+  "id": "wd-054",
+  "name": "مكرونة بصلصة البستو",
+  "recipe": {
+    "name": "مكرونة بصلصة البستو",
+    "description": "مكرونة بصلصة البستو، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عبوة مكرونة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مجففة مفرومة شرايح",
+        "quantity": 0.33,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة بستو جاهزة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي مبشورة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة في مية بملح لحد ما تستوي وصفيها وسيبها جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن زيت الزيتون في طاسة على نار متوسطة وقلب الثوم لحد ما تطلع ريحته من غير ما يتلون."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط المكرونة مع الطماطم المجففة وصلصة البستو والجبنة الرومي في طبق التقديم."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الثوم بالزيت وقلب وقدمها دافية."
+      }
+    ],
+    "tips": [
+      "ضيف الطماطم المجففة مع الزيت والثوم، وسيب البستو بعد ما تطفي النار عشان ما يفقدش لونه الأخضر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-054"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.905Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/23477/مكرونة-بصلصة-البستو-المنزلية/مكرونة-وباستا/وصفات"
+  ],
+  "coreIds": [
+    "pasta",
+    "custom:pesto",
+    "garlic",
+    "custom:sun_dried_tomato",
+    "romi_cheese"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

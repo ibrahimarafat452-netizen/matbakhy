@@ -1,0 +1,119 @@
+{
+  "id": "mt-062",
+  "name": "شكشوكة بيض بالسجق والفلفل الرومي",
+  "recipe": {
+    "id": "mt-062",
+    "name": "شكشوكة بيض بالسجق والفلفل الرومي",
+    "description": "شكشوكة بيض بالسجق.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيضات",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سجق بقري",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر السجق شرائح 4 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفلفل والثوم وقلّب 3 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المقطعة والملح واتركها 8 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل فجوات في الصلصة واكسر البيض فيها."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي 4 دقايق لحد ما البيض يستوي وقدمها بالعيش."
+      }
+    ],
+    "tips": [
+      "حمّر السجق في الطاسة الأول لحد ما يطلّع دهنه، وبعدين اطبخ الفلفل والطماطم فيه قبل ما تكسر البيض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "eggs",
+    "sujuk",
+    "tomato",
+    "pepper"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

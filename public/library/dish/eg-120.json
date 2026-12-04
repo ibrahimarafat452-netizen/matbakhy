@@ -1,0 +1,93 @@
+{
+  "id": "eg-120",
+  "name": "غريبة ناعمة",
+  "recipe": {
+    "name": "غريبة ناعمة",
+    "description": "غريبة ناعمة، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن مذاب",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر بودرة ناعم",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في وعاء عميق اخلط السكر البودرة مع الدقيق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف السمن المذاب واعجن كويس بالعجانة أو بالإيد لحد ما العجين يتماسك (لو متماسكش ضيف معلقة سمن زيادة)."
+      },
+      {
+        "order": 3,
+        "instruction": "حط العجين في التلاجة 15 دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن الفرن على 180 درجة."
+      },
+      {
+        "order": 5,
+        "instruction": "شكل العجين دواير وارصه في صينية مدهونة بشوية زيت."
+      },
+      {
+        "order": 6,
+        "instruction": "حط الصينية في الرف الأوسط الأول وبعدين انقلها للرف العلوي عشان متتشققش، وسيبها في الفرن على 180 درجة لمدة 10 دقايق."
+      },
+      {
+        "order": 7,
+        "instruction": "سيب الغريبة تبرد تمامًا قبل التقديم — بتتكسر وهي سخنة."
+      }
+    ],
+    "tips": [
+      "اتدلّك الغريبة بالسمن المذاب مع السكر البودرة بس لحد ما تتلم، وماتسخنهاش في الفرن أكتر من لون كريمي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-120"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.885Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/29845/%D8%A7%D9%84%D8%BA%D8%B1%D9%8A%D8%A8%D8%A9-%D8%A7%D9%84%D9%86%D8%A7%D8%B9%D9%85%D8%A9-%D8%A8%D9%80-3-%D9%85%D9%83%D9%88%D9%86%D8%A7%D8%AA-%D9%81%D9%82%D8%B7/%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "flour",
+    "ghee",
+    "sugar"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

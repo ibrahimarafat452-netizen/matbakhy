@@ -1,0 +1,118 @@
+{
+  "id": "mt-116",
+  "name": "أرز بالسجق والفلفل",
+  "recipe": {
+    "id": "mt-116",
+    "name": "أرز بالسجق والفلفل",
+    "description": "أرز بالسجق والخضار.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سجق بقري",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع السجق وحمّره 5 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفلفل والثوم والطماطم 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الأرز المغسول وقلّب دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف 3 كوب مية وملح."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي واتركه 18 دقيقة — السجق لازم يستوي تمامًا من جوه."
+      }
+    ],
+    "tips": [
+      "فتّ السجق دوائر صغيرة وحمّره قبل الأرز، وهتلاقي دهنه كفاية فمتزودش زيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "rice",
+    "sujuk",
+    "pepper",
+    "tomato"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

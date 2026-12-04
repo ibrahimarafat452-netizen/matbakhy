@@ -1,0 +1,140 @@
+// @vitest-environment node
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// Turnstile client (invisible mode): a FRESH widget per mint, removed after use; silent retry with a new
+// widget on error/timeout; background prefetch; single-use tokens never shared; nothing visible.
+// Node env with a hand-stubbed DOM (module touches createElement, head/body.appendChild, style, remove).
+
+type Cb = { callback: (t: string) => void; 'error-callback': () => void };
+interface Api { render: ReturnType<typeof vi.fn>; remove: ReturnType<typeof vi.fn>; widgets: Cb[] }
+
+function installDom() {
+  const body = { appendChild: vi.fn((n: unknown) => n) };
+  const documentStub = {
+    readyState: 'loading',
+    createElement: (tag: string) => (tag === 'script' ? ({} as { onload?: () => void }) : { style: { cssText: '' }, setAttribute: vi.fn(), remove: vi.fn() }),
+    head: { appendChild: (n: { onload?: () => void }) => { queueMicrotask(() => n.onload?.()); return n; } },
+    body,
+  };
+  const windowStub: { turnstile?: unknown; addEventListener: (e: string, f: () => void) => void } = { addEventListener: vi.fn() };
+  Object.assign(globalThis, { document: documentStub, window: windowStub });
+  return windowStub;
+}
+function installApi(w: { turnstile?: unknown }): Api {
+  const api: Api = { widgets: [], render: vi.fn(), remove: vi.fn() };
+  api.render.mockImplementation((_el: unknown, o: Cb) => { api.widgets.push(o); return `w${api.widgets.length}`; });
+  w.turnstile = api;
+  return api;
+}
+async function load() {
+  vi.resetModules();
+  vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'test-site-key');
+  return await import('@/lib/turnstile');
+}
+const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
+
+describe('turnstile token minting', () => {
+  let api: Api;
+  beforeEach(() => { vi.useFakeTimers(); api = installApi(installDom()); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
+
+  it('renders a fresh widget per mint, resolves its token, removes the widget', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    expect(api.render).toHaveBeenCalledTimes(1);
+    api.widgets[0]!.callback('tok-1');
+    expect(await p).toBe('tok-1');
+    expect(api.remove).toHaveBeenCalledWith('w1');
+  });
+
+  it('an errored widget is discarded and a brand-new widget is tried (silent retry)', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    api.widgets[0]!['error-callback']();
+    await flush();
+    expect(api.render).toHaveBeenCalledTimes(2);
+    api.widgets[1]!.callback('tok-2');
+    expect(await p).toBe('tok-2');
+  });
+
+  it('a stalled widget times out per attempt; after all attempts fail the mint resolves null', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    for (let i = 0; i < 8; i++) { await flush(); await vi.advanceTimersByTimeAsync(13_000); }
+    expect(await p).toBeNull();
+    expect(api.render.mock.calls.length).toBeGreaterThanOrEqual(3);
+    expect(api.remove.mock.calls.length).toBe(api.render.mock.calls.length); // no leaked widgets
+  });
+
+  it('prefetch mints in the background; the next call returns that token without a new challenge, once', async () => {
+    const m = await load();
+    m.prefetchTurnstile();
+    await flush();
+    api.widgets[0]!.callback('pre-1');
+    await flush();
+    const before = api.render.mock.calls.length;
+    const t = await m.getTurnstileToken();
+    expect(t).toBe('pre-1');
+    await flush();
+    // single use: a refill mint starts for the next tap, the used token is never handed out twice
+    expect(api.render.mock.calls.length).toBe(before + 1);
+    api.widgets[1]!.callback('pre-2');
+    await flush();
+    expect(await m.getTurnstileToken()).toBe('pre-2');
+  });
+
+  it('resetTurnstile drops a cached token so the next request mints fresh', async () => {
+    const m = await load();
+    m.prefetchTurnstile();
+    await flush();
+    api.widgets[0]!.callback('stale');
+    await flush();
+    m.resetTurnstile();
+    const p = m.getTurnstileToken();
+    await flush();
+    api.widgets[1]!.callback('fresh');
+    expect(await p).toBe('fresh');
+  });
+
+  it('counts minted and failed mints for diagnostics', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    api.widgets[0]!.callback('x');
+    await p;
+    expect(m.getTurnstileStats().minted).toBe(1);
+  });
+
+  it('a tap never waits longer than the 20s budget for a token (then sends without; server answers 403, no charge)', async () => {
+    const m = await load();
+    const p = m.getTurnstileToken();
+    let done = false;
+    void p.then(() => { done = true; });
+    await flush();
+    await vi.advanceTimersByTimeAsync(19_000);
+    expect(done).toBe(false);
+    await vi.advanceTimersByTimeAsync(1_500);
+    expect(done).toBe(true);
+    expect(await p).toBeNull();
+  });
+});
+
+describe('turnstile diagnostics', () => {
+  it('records the error-callback code for the phone test (console + header), clears on success', async () => {
+    vi.useFakeTimers();
+    const api = installApi(installDom());
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const m = await load();
+    const p = m.getTurnstileToken();
+    await flush();
+    (api.widgets[0]!['error-callback'] as (c?: unknown) => void)('300030');
+    await flush();
+    expect(m.getTurnstileLastError()).toBe('300030');
+    api.widgets[1]!.callback('ok');
+    expect(await p).toBe('ok');
+    expect(m.getTurnstileLastError()).toBeNull();
+    vi.useRealTimers();
+  });
+});

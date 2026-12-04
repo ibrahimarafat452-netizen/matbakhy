@@ -1,0 +1,138 @@
+{
+  "id": "tb-120",
+  "name": "راتاتوي الخضار بالفرن",
+  "cuisine": "فرنسي",
+  "coreIds": [
+    "eggplant",
+    "zucchini",
+    "pepper",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-120",
+    "name": "راتاتوي الخضار بالفرن",
+    "description": "باذنجان وكوسة وفلفل وطماطم في صينية على الطريقة الفرنسية.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 48,
+    "totalTimeMinutes": 73,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 190 درجة. قطّع الباذنجان والكوسة وحبتين طماطم حلقات رفيعة.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 2,
+        "instruction": "اهرس باقي الطماطم مع البصل والثوم والفلفل المقطّع وزيت وملح وافرده في قاع صينية.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "رص حلقات الخضار فوق الصلصة بالتبادل في دايرة.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "رش الملح والفلفل وباقي الزيت وغطّي بورق قصدير وادخلها الفرن على 190 درجة لمدة 30 دقيقة.",
+        "durationMinutes": 30
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا وسيبها 15 دقيقة لحد ما تحمّر شوية.",
+        "durationMinutes": 15
+      }
+    ],
+    "tips": [
+      "قطّع الخضار شرايح متقاربة السمك ورتّبها في صف دائري، وشيّعها بالزيت قبل الفرن عشان ما تنشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

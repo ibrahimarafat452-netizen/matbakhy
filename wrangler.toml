@@ -1,0 +1,59 @@
+# Cloudflare Pages project config for Matbakhy (مطبخي).
+# Static assets come from `npm run build` (dist/); the API lives in functions/ (Pages Functions convention).
+name = "matbakhy"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-15"
+
+# Non-secret config. Secrets (API keys, TURNSTILE_SECRET, salts) NEVER go here:
+# local dev uses .dev.vars (gitignored, see .dev.vars.example);
+# production uses `wrangler pages secret put <NAME> --project-name matbakhy`.
+[vars]
+APP_ENV = "production"
+ALLOWED_ORIGIN = "https://matbakhy.pages.dev"  # CORS allowlist for the API; set to the final domain
+GEMINI_MODEL = "gemini-3.8-flash"
+GROQ_MODEL = "openai/gpt-oss-20b"
+WORKERSAI_MODEL = "@cf/openai/gpt-oss-20b"
+CF_ACCOUNT_ID = "d6a3743e50da5ad2035ca05fbd449d4e"  # public account identifier (Ibrahim, chat 2026-12-01)
+TURNSTILE_SITEKEY = "0x4AAAAAAGbRmw_4IzQm6qad"      # public site key (also the VITE_TURNSTILE_SITE_KEY build var)
+QUOTA_PER_DAY = "5"          # generations per device per day (swap / suggest-others count too)
+IP_DAILY_LIMIT = "150"        # per-IP hashed-fingerprint daily cap
+BURST_PER_MIN = "6"          # per-device burst limit per minute
+# Extra provider pools on the EXISTING keys. ON: this is provider slot 2 of the six (same Groq key, its own 1K RPD /
+# 200K TPD pool), so a Groq 429 on gpt-oss-20b falls through to 120b instead of costing a generation. Set to "" to drop it.
+GROQ_EXTRA_MODELS = "openai/gpt-oss-120b"
+# GROQ_MAX_TOKENS_ONE = "2500"                   # count=1 ceiling; Groq's 8K TPM bucket fits more calls
+# GEMINI_EXTRA_MODELS = "gemini-3.1-flash-lite"  # sent without responseJsonSchema; 15 RPM measured, daily limit unknown
+PROVIDER_TIMEOUT_MS = "6000" # a hung provider is cut at 6s so a fallback keeps ~9s; the LAST provider in the chain gets the whole remaining budget (target: 15s total)
+OVERALL_TIMEOUT_MS = "15000" # whole failover chain budget (target: about 15s total)
+# --- Capacity plan (owner decision 2026-12-02: lean ON, Turnstile enforced, hard cap at the provider bound) ---
+QUOTA_LEAN = "1"           # 3 KV writes/first generation, 2 after (free KV: 1,000 writes/day); burst in isolate memory; IP counts new devices
+GLOBAL_EXTRAS_CAP = "109"  # newcomer reserve: past this, only a device's first generation of the day passes. MUST stay below GLOBAL_DAILY_CAP to engage (scripts/cap.mjs: floor(137 x 0.8) = 109)
+GLOBAL_DAILY_CAP = "137"   # hard stop. Provider bound from scripts/cap.mjs (lean KV writes ~2.2/generation move the binding limit to providers: floor(0.8 x 559 / 2.5 / 1.3) = 137)
+# OPENROUTER_MODEL = "baidu/ernie-5.5-flash-preview:free"  # needs the OPENROUTER_API_KEY secret on the Pages project
+# ZAI_MODEL = "glm-4.7-flash"  # needs the ZAI_API_KEY secret; free tier heavily throttled (mostly 429s, measured 2026-12-02)
+# GLOBAL_DAILY_CAP = "2000"  # uncomment to cap total generations/day across all users
+
+# Recipe library (owner 2026-12-02: library is the core, AI a bonus; library serves are free, never counted).
+# Static tier ships only reviewed dishes (data/library-pass.json); live AI-intake dishes auto-serve (owner 6:30).
+# LIBRARY_COUNTS_QUOTA stays unset: a library serve never touches the device's 5/day.
+# LIBRARY_SERVE_UNREVIEWED stays unset: index-only seed rows and unpassed static dishes never match.
+LIBRARY_ENABLED = "1"
+# Library first: strong match -> near misses (<=2 core items missing) -> closest -> honest empty state. AI runs only in
+# invent mode, i.e. when the user asks for a new idea. Staging flag; production needs the owner's word.
+# Library-first (owner decision, relayed by main 3:40 PM): strong match, then minor near-miss, AI only when the library
+# has nothing usable. Set PER ENVIRONMENT, never in [vars]: staging gets LIBRARY_MULTI="1" from scripts/deploy-staging.sh,
+# production must have it set explicitly on the Pages project (Settings > Variables) at launch, tests run unset (=0).
+# Keeping it out of [vars] means a copy of this file can never ship the flag on by accident.
+# «فاجئني» invent mode (owner 2026-12-02): dark in production until the owner approves after his phone test.
+# deploy-staging.sh flips this to "1" on staging only.
+INVENT_ENABLED = "0"
+# Anonymous usage counters (event names only, KV, capped writes). OFF until the owner approves; staging flips it on.
+EV_ENABLED = "0"
+
+# Rate-limit / quota / circuit-breaker state. Namespace IDs come from the Cloudflare dashboard
+# (Workers & Pages > KV) or `wrangler kv namespace create QUOTA_KV` — one per environment.
+# Without this binding the app still runs, but state is per-isolate memory only (weaker limits).
+[[kv_namespaces]]
+binding = "QUOTA_KV"
+id = "862793666a31490a84f7cd01bce89962"
+preview_id = "a20fc6fb0eef4dfe976f8fbb0b817706"

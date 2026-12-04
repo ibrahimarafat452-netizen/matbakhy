@@ -1,0 +1,140 @@
+{
+  "id": "eg-037",
+  "name": "فراخ مشوية",
+  "recipe": {
+    "name": "فراخ مشوية",
+    "description": "فراخ مشوية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 270,
+    "totalTimeMinutes": 285,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فرخة كاملة",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروسة",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عيش وسلطة أو أرز للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضف الفرخة وشيل الدهن الزايد، وافتح فيها كام شق بسكينة عشان التتبيلة تدخل.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط الليمون والثوم والزيت والبابريكا والكمون والخل والملح والفلفل.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "غطي الفرخة بالتتبيلة كويس وسيبها في التلاجة 3 ساعات على الأقل (أو لحد الصبح).",
+        "durationMinutes": 180
+      },
+      {
+        "order": 4,
+        "instruction": "سخن الشواية وحط الفرخة على الشبك، وقلبها كتير لحد ما تستوي تمامًا: العصير يبقى رايق مش وردي عند الفخذ، والحرارة من جوه 74 درجة (لو معاك ترمومتر).",
+        "durationMinutes": 80
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها على لوح مع عيش وسلطة.",
+        "durationMinutes": 10
+      }
+    ],
+    "tips": [
+      "دلك الفرخة بالتتبيلة تحت الجلد مش بس فوقيه، وحطها في الفرن على صاج مفروض بصل وبطاطس عشان الشوربة اللي بتنزل متضيعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-037"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.866Z",
+  "sources": [
+    "https://nationaldishrecipes.com/national-dish-egypt-farrouj-meshwi-recipe/"
+  ],
+  "coreIds": [
+    "chicken",
+    "garlic",
+    "lemon",
+    "spices"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

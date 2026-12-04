@@ -1,0 +1,110 @@
+{
+  "id": "mt-034",
+  "name": "بسلة بالجزر واللحمة",
+  "recipe": {
+    "name": "بسلة بالجزر واللحمة",
+    "description": "بسلة وجزر بلحمة.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 70,
+    "totalTimeMinutes": 85,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر اللحمة في الزيت 10 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف صلصة وكوبين مية واتركها 45 دقيقة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الجزر والبسلة."
+      },
+      {
+        "order": 4,
+        "instruction": "اتركها 15 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "ضبّط الملح — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      }
+    ],
+    "tips": [
+      "اللحمة تتسلق لحد ما تطرى وبعدين تتحط معاها البسلة والجزر، وتتسبك في مرقتها بدون مية زيادة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-034"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "peas",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "mt-047",
+  "name": "قرنبيط بالسجق",
+  "recipe": {
+    "id": "mt-047",
+    "name": "قرنبيط بالسجق",
+    "description": "قرنبيط وسجق في صلصة طماطم.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قرنبيط",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سجق بقري",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قسّم القرنبيط زهرات وسلّقه في مية وملح 5 دقايق وصفّيه."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع السجق شرائح وحمّره في حلة 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البصل والثوم وقلّب 3 دقايق، وبعدين الطماطم المبشورة واتركها 8 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف القرنبيط وكوب مية وملح."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي واتركه على نار هادية 15 دقيقة لحد ما القرنبيط يطرى — السجق لازم يستوي تمامًا من جوه."
+      }
+    ],
+    "tips": [
+      "القرنبيط يتقسم زهرات ويتحمّر في زيت سخن لحد ما يتدهّب، وبعدين يتحط مع السجق والصلصة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "cauliflower",
+    "sujuk",
+    "onion",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

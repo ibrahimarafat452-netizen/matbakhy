@@ -1,0 +1,215 @@
+{
+  "id": "wd-045",
+  "name": "كاتسو كاري دجاج",
+  "recipe": {
+    "name": "كاتسو كاري دجاج",
+    "description": "كاتسو كاري دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدر فراخ منزوع الجلد",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق أبيض",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة مخفوقة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقسماط",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي للقلي",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة متقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "جزرة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "ورقة غار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "كاري بودر ومعلقة صغيرة دقيق",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "مرق فراخ",
+        "quantity": 0.5,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "جارام ماسالا",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "سكر بني ومعلقة كبيرة صويا",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "أرز أبيض وكوب ونص مية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للأرز"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل صوص الكاري: شوح البصل في زيت لحد ما يدبل، ضيف الجزر وقلب على نار هادية."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الدقيق والكاري وقلب دقيقة، وبعدين صب المرق بالتدريج مع التقليب لحد ما يتجانس."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف السكر البني والصويا وورق الغار وسيبه يغلي بهدوء، وبعدين وطي النار وسيبه 15 دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الجارام ماسالا وقلب، وصفي الصوص في مصفاة ورجعه على نار هادية."
+      },
+      {
+        "order": 5,
+        "instruction": "تبل صدور الفراخ بالملح والفلفل، وغمسها دقيق وبعدين بيض وبعدين بقسماط."
+      },
+      {
+        "order": 6,
+        "instruction": "اقلي الفراخ في زيت ساخن على نار متوسطة عالية 3 لـ4 دقايق لكل وش لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 7,
+        "instruction": "الفراخ استوت لما تقطع أتخن حتة وتلاقيها بيضا من جوه من غير وردي، طلعها على ورق مطبخ."
+      },
+      {
+        "order": 8,
+        "instruction": "اسلق الأرز في المية لحد ما يغلي، وطي النار وسيبه 10 لـ15 دقيقة لحد ما يستوي."
+      },
+      {
+        "order": 9,
+        "instruction": "قطع الفراخ شرايح واسكب فوقها صوص الكاري وقدمها مع الأرز."
+      }
+    ],
+    "tips": [
+      "قلّي الفراخ المبقسمة وقطّعها شرايح، وحطها فوق صوص الكاري وقت التقديم بس عشان تفضل مقرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-045"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.902Z",
+  "sources": [
+    "https://www.foodtodayeg.com/Section-1/وصفات/طريقة-عمل-دجاج-كاتسو-كاري-اليابانية-13582"
+  ],
+  "coreIds": [
+    "chicken",
+    "breadcrumbs",
+    "curry",
+    "rice"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

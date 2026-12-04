@@ -1,0 +1,135 @@
+{
+  "id": "wd-001",
+  "name": "سباجيتي بولونيز",
+  "recipe": {
+    "name": "سباجيتي بولونيز",
+    "description": "سباجيتي بولونيز، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سباجيتي",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عبوة طماطم مشوية",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوربة لحمة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة دوب الزبدة وضيف البصل المبشور وقلبه."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللحمة المفرومة وقلبها لحد ما تتشوح ويتغير لونها ويتبخر ميتها (حوالي 7-10 دقايق)."
+      },
+      {
+        "order": 3,
+        "instruction": "اللحمة استوت لما ميفضلش فيها أي لون وردي وتتفتت بسهولة بالمعلقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم المشوية والشوربة وقلب، ونكه بالملح والفلفل."
+      },
+      {
+        "order": 5,
+        "instruction": "سيب الصوص يتسبك على نار هادية (حوالي 10 دقايق)."
+      },
+      {
+        "order": 6,
+        "instruction": "في نفس الوقت اسلق السباجيتي في مية مغلية مملحة حسب تعليمات العبوة وصفها."
+      },
+      {
+        "order": 7,
+        "instruction": "قدم السباجيتي وفوقها صوص البولونيز."
+      }
+    ],
+    "tips": [
+      "سيب الصلصة تتسبّك ساعة على نار هادية، وضيف معلقة من مية السلق في الآخر عشان تلزق في المكرونة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-001"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.886Z",
+  "sources": [
+    "https://www.fatafeat.com/recipe/4804/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B3%D8%A8%D8%A7%D8%AC%D9%8A%D8%AA%D9%8A-%D8%A8%D9%88%D9%84%D9%88%D9%86%D9%8A%D8%B2"
+  ],
+  "coreIds": [
+    "pasta",
+    "minced_beef",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

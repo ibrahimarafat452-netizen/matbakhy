@@ -1,0 +1,134 @@
+{
+  "id": "ar-040",
+  "name": "معصوب",
+  "recipe": {
+    "name": "معصوب",
+    "description": "معصوب، طبق عالمي",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سمنة بلدى",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مشكلة",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش بر مقطع",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "موز مهروس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قشطة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رشة حبة البركة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن السمنة البلدى في طاسة وضيف الزبيب والمكسرات وقلبهم 5 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "طلع مزيج الزبيب والمكسرات في بولة صغيرة على جنب."
+      },
+      {
+        "order": 3,
+        "instruction": "حمص قطع العيش البر في نفس الطاسة دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الموز المهروس على العيش وهو بيتحمص وقلبهم دقايق على النار لحد ما المزيج يتجانس وبعدين اطفي النار."
+      },
+      {
+        "order": 5,
+        "instruction": "اسكب مزيج العيش والموز في الأطباق."
+      },
+      {
+        "order": 6,
+        "instruction": "وزع على الوش القشطة وبعدين مزيج الزبيب والمكسرات ورشة حبة البركة والعسل."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمه سخن أو ساقع زي ما تحب."
+      }
+    ],
+    "tips": [
+      "اهرس الموز مع العيش البر وهو دافي، وضيف القشطة والعسل على الطبق في آخر لحظة عشان المعصوب ميهدلش ويتميع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-040"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.920Z",
+  "sources": [
+    "https://www.justfood.tv/وصفات/32000/طريقة-عمل-المعصوب-اليمني"
+  ],
+  "coreIds": [
+    "banana",
+    "bread",
+    "cream",
+    "honey"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

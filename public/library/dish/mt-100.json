@@ -1,0 +1,139 @@
+{
+  "id": "mt-100",
+  "name": "كرات لحمة بالصلصة والمكرونة",
+  "recipe": {
+    "id": "mt-100",
+    "name": "كرات لحمة بالصلصة والمكرونة",
+    "description": "كور لحمة في صلصة طماطم مع مكرونة.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع بصل مبشور وبقدونس وملح وفلفل وشكلها كور صغيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الكور في زيت 6 دقايق وشيلها."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر الثوم وضيف الطماطم المبشورة والملح واتركها 8 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "رجّع الكور واتركها 15 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "اسلق المكرونة 10 دقايق."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم الكور والصلصة فوق المكرونة — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "بلّ إيدك بمية وانت بتشكّل الكرات عشان تطلع ملساء، وطبّقها على الصلصة قبل المكرونة من غير ما تقلبها جامد."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "pasta",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "إيطالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

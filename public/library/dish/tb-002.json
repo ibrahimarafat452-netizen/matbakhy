@@ -1,0 +1,111 @@
+{
+  "id": "tb-002",
+  "name": "كوسة بالبيض",
+  "cuisine": "مصري",
+  "coreIds": [
+    "zucchini",
+    "eggs"
+  ],
+  "recipe": {
+    "id": "tb-002",
+    "name": "كوسة بالبيض",
+    "description": "كوسة محمرة وبيض متقلب معاها، فطار أو عشا سريع.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 8,
+    "totalTimeMinutes": 18,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كوسة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكوسة رفيعة والبصل شرائح.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت في طاسة وحمّر البصل 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الكوسة والملح والكمون وقلّب 7 دقايق لحد ما تدبل.",
+        "durationMinutes": 7
+      },
+      {
+        "order": 4,
+        "instruction": "اكسر البيض فوق الكوسة وقلّب بالراحة لحد ما يتماسك، حوالي 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمها سخنة مع عيش."
+      }
+    ],
+    "tips": [
+      "سوّي الكوسة المبشورة مع البصل لحد ما ميّتها تنشف، وبعدين اكسر البيض عشان الأومليت مايبقاش سايح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

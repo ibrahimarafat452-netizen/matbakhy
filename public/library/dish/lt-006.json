@@ -1,0 +1,172 @@
+{
+  "id": "lt-006",
+  "name": "بيكاديو كوبي (لحمة مفرومة بالبطاطس)",
+  "recipe": {
+    "name": "بيكاديو كوبي (لحمة مفرومة بالبطاطس)",
+    "description": "بيكاديو كوبي (لحمة مفرومة بالبطاطس)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 450,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أوريجانو",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر صغيرة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة لحمة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ترباع كوب صلصة طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس صغيرة مقشرة مكعبات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيتون أخضر شرايح",
+        "quantity": 10,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة المفرومة مع الأوريجانو والكمون والملح والفلفل في طبق."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن زيت الزيتون في طاسة وشوح البصل والفلفل الأخضر والثوم حوالي 5 دقايق لحد ما يلينوا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف اللحمة وقلبها على نار عالية دقيقتين لحد ما يتغير لونها، وبعدين ضيف المرقة وصلصة الطماطم وغطي واطبخ على نار متوسطة لهادية 15 دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف مكعبات البطاطس وغطي تاني 15 دقيقة لحد ما البطاطس تستوي وتدخل فيها الشوكة بسهولة."
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا وضيف الزيتون واطبخ 15 دقيقة لحد ما السائل يتبخر واللحمة تفضل طرية مش ناشفة."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه دافي مع أرز أبيض."
+      }
+    ],
+    "tips": [
+      "الفلفل الأخضر والبصل يتقلبوا في زيت الزيتون قبل اللحمة المفرومة، والبطاطس المقلية تتحط في الطبق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-006"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.928Z",
+  "sources": [
+    "https://ar.hiloved.com/%D9%83%D9%88%D8%A8%D8%A7-%D8%A8%D9%8A%D9%83%D8%A7%D8%AF%D9%84%D9%88-%D9%85%D8%B9-%D8%A7%D9%84%D9%84%D8%AD%D9%85-%D8%A7%D9%84%D9%85%D9%81%D8%B1%D9%88%D9%85/"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "potato",
+    "onion",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

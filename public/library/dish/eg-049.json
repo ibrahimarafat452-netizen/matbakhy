@@ -1,0 +1,126 @@
+{
+  "id": "eg-049",
+  "name": "قلقاس",
+  "recipe": {
+    "name": "قلقاس",
+    "description": "قلقاس، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "قلقاس متقشر ومقطع مكعبات",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة خضار للسلق — ولو عندك شوربة بط أو لحمة تنفع مكانها",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم صحيحة",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سلق متقطع",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز بالشعرية للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق مكعبات القلقاس في شوربة الخضار 15-20 دقيقة لحد ما تستوي وتبقى طرية — الشوكة تدخل فيها زي الزبدة. القلقاس ما يتاكلش ني خالص، لازم يستوي تمامًا."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة على نار متوسطة حمر فصوص الثوم الصحيحة في السمنة 3-4 دقايق مع التقليب لحد ما تطرى وتتهرس بسهولة — ماتخليش السمنة تسخن زيادة عشان الثوم ما يتحرقش من بره."
+      },
+      {
+        "order": 3,
+        "instruction": "اهرس الثوم في الطاسة بالشوكة، وضيف الكزبرة والسلق وغطيهم 4 دقايق لحد ما يدبلوا ويقل حجمهم."
+      },
+      {
+        "order": 4,
+        "instruction": "اضرب خليط الخضار في الخلاط، وضيفه على القلقاس المسلوق بشوربته."
+      },
+      {
+        "order": 5,
+        "instruction": "سيبه يغلي 5 دقايق عشان الطعوم تتداخل، وقدمه مع أرز بالشعرية."
+      }
+    ],
+    "tips": [
+      "جفف مكعبات القلقاس كويس بعد التقشير وماتغسلهاش بعد ما تتقشر، ميتها بتخلي السلق يتزتق أكتر من اللازم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "meatOptional": true,
+    "id": "eg-049"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.862Z",
+  "sources": [
+    "https://thematbakh.com/taro-root-stew-recipe-egyptian-kolkas/"
+  ],
+  "coreIds": [
+    "taro",
+    "chard",
+    "fresh_coriander"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

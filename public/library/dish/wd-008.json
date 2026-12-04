@@ -1,0 +1,179 @@
+{
+  "id": "wd-008",
+  "name": "نيوكي بصلصة الفطر",
+  "recipe": {
+    "name": "نيوكي بصلصة الفطر",
+    "description": "نيوكي بصلصة الفطر، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 2,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "بطاطس مسلوقة ومقشرة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق أبيض",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فطر طازج",
+        "quantity": 10,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفلة ألوان شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعتر",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اهرس البطاطس المسلوقة كويس وضيف البيضة والملح والفلفل الأسود."
+      },
+      {
+        "order": 2,
+        "instruction": "اعجن وضيف الدقيق بالتدريج لحد ما القوام يسهل تشكيله."
+      },
+      {
+        "order": 3,
+        "instruction": "رش دقيق على سطح نضيف وقسم العجين كرات صغيرة، وافرد كل كرة أسطوانة رفيعة."
+      },
+      {
+        "order": 4,
+        "instruction": "قطع الأسطوانة بسكينة حتت صغيرة، وكرر لحد ما الكمية تخلص."
+      },
+      {
+        "order": 5,
+        "instruction": "اغلي مية في حلة وحط النيوكي، وهيقعد في القاع."
+      },
+      {
+        "order": 6,
+        "instruction": "النيوكي استوى لما يطفو على وش المية، ارفعه بمصفاة."
+      },
+      {
+        "order": 7,
+        "instruction": "للصلصة: في حلة حط زيت الزيتون والبصل وملح وفلفل وقلب لحد ما البصل يدبل ويبقى شفاف."
+      },
+      {
+        "order": 8,
+        "instruction": "ضيف الثوم وبعدين الفطر وحرك الحلة بإيدك من غير معلقة عشان الفطر ميتفتتش."
+      },
+      {
+        "order": 9,
+        "instruction": "ضيف الفلفلة والزعتر والكريمة وسيبهم على النار شوية لحد ما القوام يتقل."
+      },
+      {
+        "order": 10,
+        "instruction": "قدم النيوكي وفوقه الصلصة سخن."
+      }
+    ],
+    "tips": [
+      "اهرس البطاطس وهي سخنة وضيف دقيق قليل بس، عشان النيوكي يفضل خفيف ويطفو لما تسلقه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-008"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.889Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%a7%d9%84%d9%86%d9%8a%d9%88%d9%83%d9%8a-%d8%a8%d8%b5%d9%84%d8%b5%d8%a9-%d8%a7%d9%84%d9%81%d8%b7%d8%b1-1485814"
+  ],
+  "coreIds": [
+    "potato",
+    "flour",
+    "mushroom",
+    "cream"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

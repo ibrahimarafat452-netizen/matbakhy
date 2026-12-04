@@ -1,0 +1,138 @@
+{
+  "id": "tb-111",
+  "name": "رز بالفاصوليا السوداء والفلفل",
+  "cuisine": "لاتيني",
+  "coreIds": [
+    "rice",
+    "black_beans",
+    "pepper"
+  ],
+  "recipe": {
+    "id": "tb-111",
+    "name": "رز بالفاصوليا السوداء والفلفل",
+    "description": "رز وفاصوليا سوداء بالفلفل والكمون على الطريقة اللاتينية.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 18,
+    "totalTimeMinutes": 28,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا سوداء",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفاصوليا السوداء لو مش مسلوقة لحد ما تطرى وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البصل والفلفل صغير وحمّرهم في الزيت 6 دقايق وضيف الثوم والكمون نص دقيقة.",
+        "durationMinutes": 7
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الرز المغسول وقلّب دقيقة، وبعدين المية والملح وغطّي 15 دقيقة على نار هادية.",
+        "durationMinutes": 16
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفاصوليا وقلّب وسيبها 5 دقايق وقدّمها بالليمون.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "اغسل الفاصوليا السودا المعلبة وصفّيها قبل الإضافة، وضيف الفلفل مع الرز عشان ينضج مع بعض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

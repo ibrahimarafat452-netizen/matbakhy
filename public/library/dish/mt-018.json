@@ -1,0 +1,117 @@
+{
+  "id": "mt-018",
+  "name": "فتة لحمة",
+  "recipe": {
+    "name": "فتة لحمة",
+    "description": "فتة بالأرز والخل والثوم.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 85,
+    "totalTimeMinutes": 100,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق اللحمة بالملح لحد ما تطرى، حوالي ساعة، واحتفظ بالمرق."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع العيش وحمّصه في الفرن على 190 درجة لمدة 10 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "اطبخ الأرز بمرق اللحمة 15 دقيقة — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      },
+      {
+        "order": 4,
+        "instruction": "حمّر الثوم في السمن وضيف الخل واتركه دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "رتب العيش ثم الأرز وصب التقلية والمرق وقدم اللحمة فوقها."
+      }
+    ],
+    "tips": [
+      "العيش المحمّص يتحط في الطبق ويتبلل بمرقة اللحمة، وبعده الأرز واللحمة والصلصة بالخل والثوم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-018"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "bread",
+    "rice"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

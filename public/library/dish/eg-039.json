@@ -1,0 +1,201 @@
+{
+  "id": "eg-039",
+  "name": "فراخ محشية",
+  "recipe": {
+    "name": "فراخ محشية",
+    "description": "فراخ محشية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 135,
+    "totalTimeMinutes": 150,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة كاملة متنضفة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مضروبة في الخلاط",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "مسطردة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "ثوم مفرومين",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "ملح وبابريكا وبهارات مشكلة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتتبيلة"
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "بصلة كبيرة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "أرز أبيض",
+        "quantity": 2.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "مية",
+        "quantity": 2.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "زبيب",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أعواد أسنان خشب",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الطماطم والمسطردة والثوم والملح والبابريكا والبهارات."
+      },
+      {
+        "order": 2,
+        "instruction": "افتح في الفرخة فتحات بالسكينة وادهنها بالخليط من بره كويس، وسيبها في التلاجة ساعتين على الأقل (الأحسن ليلة كاملة)."
+      },
+      {
+        "order": 3,
+        "instruction": "حط الزيت في حلة على النار وضيف البصل المبشور وقلب تقليبتين، وضيف القرفة واللورا والملح (لو عايز الأرز فاتح ماتحمرش البصل كتير، ولو عايزه بني حمره)."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الأرز وقلب، وضيف كوبين ونص مية وسيبه يشرب المية."
+      },
+      {
+        "order": 5,
+        "instruction": "خد جزء من الأرز عشان تحشي بيه الفرخة قبل ما يكمل استواء، وماتملاش الفرخة بالأرز خالص عشان ينفخ."
+      },
+      {
+        "order": 6,
+        "instruction": "الأرز الباقي ضيف له الزبيب وقلب وغطيه على نار هادية لحد ما يستوي تمامًا."
+      },
+      {
+        "order": 7,
+        "instruction": "اقفل فتحة الفرخة بأعواد الأسنان وحطها في صينية فرن."
+      },
+      {
+        "order": 8,
+        "instruction": "دخلها فرن على 200 درجة حوالي ساعة ونص أو لحد ما تستوي، وقلبها على كل الجهات لحد ما تاخد لون وتستوي تمامًا: الفخذ يتحرك بسهولة والعصير رايق مش وردي، والحشو سخن من جوه (74 درجة لو معاك ترمومتر)."
+      },
+      {
+        "order": 9,
+        "instruction": "قدمها مع الأرز بالزبيب."
+      }
+    ],
+    "tips": [
+      "ملّي الفرخة بالحشوة للتمانين في المية بس واقفلها بعود أسنان، الحشوة بينفش جوه ولو زادت هتشق جلد الفرخة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-039"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.868Z",
+  "sources": [
+    "https://www.youm7.com/story/2018/2/27/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D9%81%D8%B1%D8%A7%D8%AE-%D9%85%D8%AD%D8%B4%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D8%B1%D8%B2/3668414"
+  ],
+  "coreIds": [
+    "chicken",
+    "rice",
+    "raisins",
+    "spices"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

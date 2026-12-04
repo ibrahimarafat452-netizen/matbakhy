@@ -1,0 +1,134 @@
+{
+  "id": "eg-022",
+  "name": "كوارع",
+  "recipe": {
+    "name": "كوارع",
+    "description": "كوارع، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 255,
+    "totalTimeMinutes": 270,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "كوارع مقسومة من الجزار",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق وملح خشن وليمون وخل للتنضيف",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة نصين",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "راس ثوم كاملة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ورقات لورا",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود حب",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "ادعك الكوارع بدقيق وملح خشن وعصير ليمون وخل واغسلها كويس لحد ما المية تبقى صافية."
+      },
+      {
+        "order": 2,
+        "instruction": "سلقة أولى: اغليها 10 دقايق وارمي المية (بتشيل الرائحة)."
+      },
+      {
+        "order": 3,
+        "instruction": "ارجعها في مية نظيفة مع البصل والثوم وورق اللورا والحبهان والفلفل والقرفة."
+      },
+      {
+        "order": 4,
+        "instruction": "سيبها على نار هادية 3-4 ساعات (أو حوالي ساعة في حلة الضغط) لحد ما اللحم ينفصل عن العضم بسهولة."
+      },
+      {
+        "order": 5,
+        "instruction": "تبل بالملح في آخر ساعة، وقدمها في شوربتها مع ليمون وفلفل أسود وعيش."
+      }
+    ],
+    "tips": [
+      "ادعك الكوارع بالدقيق والملح الخشن والليمون قبل أي حاجة واغسلها كذا مرة، التنضيفة دي هي اللي بتشيل الريحة نهائي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-022"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.847Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4259019"
+  ],
+  "coreIds": [
+    "trotters",
+    "onion",
+    "garlic",
+    "bay_leaf"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

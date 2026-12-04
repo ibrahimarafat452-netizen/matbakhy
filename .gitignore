@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+.dev.vars
+.wrangler
+*.log
+test-results
+playwright-report
+dist-ui-*
+.env
+.env.*
+!.env.example
+.incoming/

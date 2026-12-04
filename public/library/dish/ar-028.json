@@ -1,0 +1,202 @@
+{
+  "id": "ar-028",
+  "name": "طاجن لحم بالبرقوق",
+  "recipe": {
+    "name": "طاجن لحم بالبرقوق",
+    "description": "طاجن لحم بالبرقوق، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مقطعة مكعبات",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل مبشور",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة زعفران بودرة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نجمة يانسون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "برقوق منزوع النواة ومنقوع",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حمص مغسول ومصفى",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة خضار",
+        "quantity": 2.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لوز محمص للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن السمنة في حلة عميقة وشوح البصل لحد ما يدبل ويبقى شفاف وبعدين ضيف مكعبات اللحمة وقلبها."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الملح والفلفل والكمون والزنجبيل والكركم والقرفة والزعفران ونجمة اليانسون وقلب دقيقة لحد ما التوابل تفتح ريحتها."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المرقة تغمر اللحمة وسيبها على نار هادية 45 لـ50 دقيقة لحد ما اللحمة تستوي وتطري."
+      },
+      {
+        "order": 4,
+        "instruction": "في حلة تانية حط البرقوق والحمص على نار هادية مع شوية مية والسكر والزبدة ورشة قرفة لحد ما البرقوق يتعسل وبعدين ارفعه من النار."
+      },
+      {
+        "order": 5,
+        "instruction": "حط مكعبات اللحمة في طاجن فخار وصب فوقها البرقوق بمرقته."
+      },
+      {
+        "order": 6,
+        "instruction": "سيب الخليط يغلي على نار هادية 10 دقايق وبعدين قدمه سخن مزين باللوز."
+      }
+    ],
+    "tips": [
+      "انقع البرقوق في مية دافية ربع ساعة، وضيفه للطاجن في آخر ربع ساعة بس، لو نزل بدري هيدوب ويختفي في المرق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-028"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.918Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/34279/طاجن-اللحم-المغربي-بالبرقوق/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "beef",
+    "prunes",
+    "chickpeas",
+    "onion"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

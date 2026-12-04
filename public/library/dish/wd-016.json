@@ -1,0 +1,192 @@
+{
+  "id": "wd-016",
+  "name": "تشيز برجر",
+  "recipe": {
+    "name": "تشيز برجر",
+    "description": "تشيز برجر، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقسماط مطحون",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة مخفوقة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شرايح جبنة شيدر",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "ورق"
+      },
+      {
+        "name": "طماطم شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرغفة برجر",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في وعاء عميق اخلط اللحمة مع البقسماط والبيض المخفوق."
+      },
+      {
+        "order": 2,
+        "instruction": "تبل بالملح والفلفل والثوم والبصل البودرة والبهارات واعجن كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "شكل اللحمة أقراص دايرة وحطها في التلاجة ساعة عشان تتماسك."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن طاسة على نار متوسطة بشوية زيت وحط الأقراص وقلبها من كل الجهات (حوالي 4 دقايق للجنب)."
+      },
+      {
+        "order": 5,
+        "instruction": "عند القلب حط شريحة الشيدر على القرص عشان تدوب عليه."
+      },
+      {
+        "order": 6,
+        "instruction": "البرجر استوى لما يتقطع ويبقى بني من جوه من غير وردي وعصارته صافية."
+      },
+      {
+        "order": 7,
+        "instruction": "افتح الرغيف وحط مايونيز وخس وطماطم، وبعدين البرجر بالجبنة والبصل، وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "فتّح القرص كويس بالبقسماط والبيض، وحط شريحة الجبنة آخر دقيقة على الصاج وغطّيه لحد ما تدوب."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-016"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.891Z",
+  "sources": [
+    "https://www.foodtodayeg.com/Section-1/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%AA%D8%B4%D9%8A%D8%B2-%D8%A8%D8%B1%D8%AC%D8%B1-%D8%A7%D8%B9%D9%85%D9%84%D9%8A%D9%87-%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85-%D8%A8%D8%A7%D9%84%D8%B8%D8%A8%D8%B7-30433",
+    "https://www.lahloba.com/article/78533/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%87%D9%85%D8%A8%D8%B1%D8%AC%D8%B1-%D8%A7"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "cheddar_cheese",
+    "bread"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

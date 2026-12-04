@@ -1,0 +1,124 @@
+{
+  "id": "mt-010",
+  "name": "فراخ مسحبة بالبصل",
+  "recipe": {
+    "name": "فراخ مسحبة بالبصل",
+    "description": "فراخ مفتتة بالبصل المحمّر تتحط في العيش.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 55,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل شرائح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات فراخ",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرق",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الصدور في مية وملح وحبة بصل لحد ما تستوي، حوالي 25 دقيقة."
+      },
+      {
+        "order": 2,
+        "instruction": "فتّت الفراخ بإيدك شرائح رفيعة واحتفظ بنص كوب من المرق."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر البصل في الزيت 10 دقايق لحد ما ياخد لون دهبي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفراخ والبهارات والملح والفلفل وقلّب 3 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف المرق والليمون وسيبها دقيقتين، وقدمها في عيش أو مع أرز."
+      }
+    ],
+    "tips": [
+      "الفراخ المسحبة تتسلق وتتفتت بالإيد، وبعد كده تتقلب مع البصل المحمّر ع النار الهادية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-010"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "eg-103",
+  "name": "شعرية باللبن",
+  "recipe": {
+    "name": "شعرية باللبن",
+    "description": "شعرية باللبن، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "شعرية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر حسب الرغبة",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة قرفة حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات أو جوز هند للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط السمنة في حلة على نار متوسطة وضيف الشعرية وقلب باستمرار لحد ما تاخد لون دهبي (من غير ما تحترق)."
+      },
+      {
+        "order": 2,
+        "instruction": "صب اللبن بالتدريج على الشعرية مع التقليب وسيبه لحد ما يبدأ يغلي."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف السكر وقلب لحد ما يدوب، ووطي النار وسيب الشعرية لحد ما تستوي وتتشرب جزء من اللبن وتبقى طرية (حوالي 10-15 دقيقة)."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفانيليا ورشة القرفة وقلب؛ لو القوام تقل زيادة ضيف شوية لبن سخن."
+      },
+      {
+        "order": 5,
+        "instruction": "وزعها في أطباق التقديم وزين بالمكسرات أو جوز الهند."
+      }
+    ],
+    "tips": [
+      "حمّر الشعرية الأول في السمن لحد ما تتغمق، وبعدين صب اللبن السخن عليها بالتدريج مع تقليب عشان متلزقش في بعضها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-103"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.881Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4402423"
+  ],
+  "coreIds": [
+    "pasta",
+    "milk",
+    "sugar"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

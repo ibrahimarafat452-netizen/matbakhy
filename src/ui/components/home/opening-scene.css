@@ -1,0 +1,62 @@
+/* opening-scene.css — «نور الضهر» animated opening scene (designer spec: opening-scene-spec-a3351709.md)
+   Fixed camera: the background never moves. Life comes from transform/opacity layers only (60fps).
+   will-change only on shamsoon + steam. Reduced motion: everything static, beam at fixed .45 opacity. */
+
+@keyframes os-pulse { from { opacity: .22; } to { opacity: .5; } }
+@keyframes os-beam { from { opacity: .38; transform: skewX(-14deg) translateX(0); } to { opacity: .6; transform: skewX(-14deg) translateX(7px); } }
+@keyframes os-drift {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12% { opacity: .85; }
+  55% { opacity: .6; }
+  100% { opacity: 0; transform: translate(-26px, 120px); }
+}
+@keyframes os-rise {
+  0% { opacity: 0; transform: translateY(0) scaleY(.85); }
+  18% { opacity: .75; }
+  55% { opacity: .5; }
+  100% { opacity: 0; transform: translateY(-78px) scaleY(1.25); }
+}
+@keyframes os-rock { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+/* one entrance, then the bubble stays put (spec §2; the reference mock loops it, the spec wins) */
+@keyframes os-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+
+/* height stops above Home's fixed bottom gradient (204px + safe-area, Home.tsx:108) so Shamshoun and the bubble never slide under the cream fade */
+.os-stage { position: relative; width: 100%; height: calc(100svh - 204px - max(16px, env(safe-area-inset-bottom))); overflow: hidden; background: #f7e9d2; }
+.os-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.os-beam {
+  position: absolute; left: 26.8%; top: 23.5%; width: 52.8%; height: 51.5%; pointer-events: none;
+  background: linear-gradient(200deg, rgba(255, 222, 150, .5), rgba(255, 210, 130, .12) 60%, transparent 85%);
+  transform: skewX(-14deg); filter: blur(10px); mix-blend-mode: screen; opacity: .5;
+  animation: os-beam 8s ease-in-out infinite alternate;
+}
+.os-pulse {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 70% 55% at 55% 38%, rgba(255, 196, 110, .55), rgba(255, 170, 80, .18) 55%, transparent 75%);
+  mix-blend-mode: soft-light; opacity: .35;
+  animation: os-pulse 6.5s ease-in-out infinite alternate;
+}
+.os-steam { position: absolute; pointer-events: none; filter: blur(3.5px); opacity: 0; will-change: transform, opacity; animation: os-rise 4.2s ease-out infinite; }
+.os-mote { position: absolute; border-radius: 50%; background: #fff3d8; filter: blur(1px); opacity: 0; animation: os-drift 7s linear infinite; }
+
+.os-shamsoon { position: absolute; left: 11.5%; top: 70.5%; width: 37%; pointer-events: none; transform-origin: 50% 96%; will-change: transform; animation: os-rock 2.4s ease-in-out infinite; }
+
+.os-bubble {
+  position: absolute; left: 35.5%; top: 66.3%;
+  background: #fffdf7; border: 2.5px solid #b4642d; border-radius: 16px;
+  padding: 7px 14px; font-weight: 700; font-size: 21px; line-height: 1.25; color: #7a3d12;
+  box-shadow: 0 3px 10px rgba(120, 60, 10, .25);
+  transform-origin: 18px 100%;
+  animation: os-pop .8s ease-out 1 both;
+}
+.os-bubble::after {
+  content: ''; position: absolute; left: 14px; bottom: -11px; width: 16px; height: 16px;
+  background: #fffdf7; border-left: 2.5px solid #b4642d; border-bottom: 2.5px solid #b4642d;
+  transform: rotate(-45deg); border-bottom-right-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-stage * { animation: none !important; }
+  .os-beam { opacity: .45; }
+  .os-bubble { opacity: 1; transform: none; }
+}

@@ -1,0 +1,294 @@
+{
+  "id": "ar-031",
+  "name": "بسطيلة",
+  "recipe": {
+    "name": "بسطيلة",
+    "description": "بسطيلة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 80,
+    "totalTimeMinutes": 90,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "زيت زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل مقطع",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فرخة مقطعة من غير جلد",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة بودرة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أعواد قرفة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعفران",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة بلدى",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيض مخفوق",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لوز مقلي",
+        "quantity": 600,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر للوز",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قرفة بودرة للوز",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ماء زهر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق بسطيلة أو جلاش",
+        "quantity": 700,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة سيحة",
+        "quantity": 80,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة مخفوقة للدهن",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر بودرة وقرفة بودرة للتزيين",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط زيت الزيتون والبصل والملح في حلة ضغط على نار هادية وقلب دقايق وبعدين غطي الحلة لحد ما البصل يدبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف قطع الفراخ والفلفل الأسود والزنجبيل والكركم وربع معلقة قرفة وأعواد القرفة والزعفران مذوب في كوب مية."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف نص البقدونس والسمنة البلدى وكوب المية الباقي وقلب وبعدين اقفل حلة الضغط 25 لـ30 دقيقة لحد ما الفراخ تستوي تمامًا."
+      },
+      {
+        "order": 4,
+        "instruction": "طلع الفراخ المستوية في طبق على جنب."
+      },
+      {
+        "order": 5,
+        "instruction": "سيب خليط المرقة على النار وضيف الزبدة والعسل ومعلقة سكر وباقي البقدونس وقلب دقايق."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف البيض المخفوق على المرقة السخنة مع التقليب المستمر 3 لـ5 دقايق لحد ما البيض يستوي ويتماسك وبعدين اطفي النار."
+      },
+      {
+        "order": 7,
+        "instruction": "قطع الفراخ قطع صغيرة واخلطها مع باقي السكر وربع معلقة القرفة."
+      },
+      {
+        "order": 8,
+        "instruction": "اطحن اللوز مع سكره في المطحنة واخلطه مع القرفة وماء الزهر."
+      },
+      {
+        "order": 9,
+        "instruction": "ادهن صينية كبيرة زبدة وزيت وافرد فيها طبقات ورق البسطيلة تغطيها من جوه وتطلع بره شوية."
+      },
+      {
+        "order": 10,
+        "instruction": "ادهن الورق زيت وزبدة سيحة وحط مزيج الفراخ وبعدين مزيج البيض وبعدين مزيج اللوز."
+      },
+      {
+        "order": 11,
+        "instruction": "ثني الورق الزيادة على الحشو وادهنه بالزبدة والبيض المخفوق."
+      },
+      {
+        "order": 12,
+        "instruction": "ادخل الصينية فرن على 220 درجة لمدة 25 لـ30 دقيقة لحد ما الوش ياخد لون دهبي ويتحمر."
+      },
+      {
+        "order": 13,
+        "instruction": "طلع البسطيلة وزينها بالسكر البودرة والقرفة وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "حمّص اللوز المقلي واطحنه خشن مش ناعم، ورش طبقة منه بين ورقات الجلاش، عشان البسطيلة تفضل مقرمشة من جوه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-031"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.919Z",
+  "sources": [
+    "https://www.justfood.tv/وصفات/3252/طريقة-عمل-بسطيلة-الدجاج"
+  ],
+  "coreIds": [
+    "chicken",
+    "phyllo",
+    "almonds",
+    "eggs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

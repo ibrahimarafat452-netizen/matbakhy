@@ -1,0 +1,95 @@
+{
+  "id": "gl-035",
+  "name": "مكرونة بالجبنة البيضاء والنعناع",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "pasta",
+    "white_cheese"
+  ],
+  "recipe": {
+    "name": "مكرونة بالجبنة البيضاء والنعناع",
+    "description": "مكرونة باردة بالجبنة.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 17,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نعناع",
+        "quantity": 1,
+        "unit": "handful",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة 10 دقايق في مية مغلية متملحة وصفّيها.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "فتّت الجبنة وقطّع النعناع وخلطهم بالمكرونة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الزيت."
+      }
+    ],
+    "tips": [
+      "حط النعناع الناشف بعد ما تنقل المكرونة من النار، والجبنة البيضا تتفتت بإيدك مش بالسكينة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-035"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "eg-107",
+  "name": "فاصوليا خضراء بالصلصة",
+  "recipe": {
+    "name": "فاصوليا خضراء بالصلصة",
+    "description": "فاصوليا خضراء بالصلصة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فاصوليا خضراء",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة وسط مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم وسط متقطعة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مرق خضار",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة ليمون",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في حلة على نار متوسطة وقلب البصل لحد ما يذبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم وحركه دقيقة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفاصوليا والطماطم وقلب المكونات كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف المرق وسيبها على نار هادية 15-20 دقيقة لحد ما الفاصوليا تستوي وتبقى طرية."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الملح والفلفل ورشة الليمون قبل التقديم."
+      }
+    ],
+    "tips": [
+      "قصّ الفاصوليا الخضرا بنفس الطول، وشوّحها مع البصل الأول قبل الصلصة، التشويحة بتشيل الطعم الني وتقصر وقت السوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-107"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.882Z",
+  "sources": [
+    "https://www.cairo24.com/2321769"
+  ],
+  "coreIds": [
+    "green_beans",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

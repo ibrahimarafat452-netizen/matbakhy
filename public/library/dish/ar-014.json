@@ -1,0 +1,136 @@
+{
+  "id": "ar-014",
+  "name": "مكدوس باذنجان",
+  "recipe": {
+    "name": "مكدوس باذنجان",
+    "description": "مكدوس باذنجان، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باذنجان صغير مخصوص للمكدوس",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر متقطع صغير",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جوز متقطع صغير",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مطحونة",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر مطحون حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون بقدر ما يملأ البرطمان",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انزع راس الباذنجان بإيدك واغسله."
+      },
+      {
+        "order": 2,
+        "instruction": "اغلي الباذنجان في مية بشوية ملح 10 دقايق، وصفيه واشققه من النص بس."
+      },
+      {
+        "order": 3,
+        "instruction": "حط شوية ملح جوه كل حبة ورصها في مصفاة مغطاة ليلة كاملة (وقت سلبي مش محسوب) لحد ما يتصفى من المية."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط الثوم والجوز والملح والفلفل الأحمر."
+      },
+      {
+        "order": 5,
+        "instruction": "احشي كل حبة باذنجان بشوية من الخلطة ورصها في برطمان زجاج نضيف."
+      },
+      {
+        "order": 6,
+        "instruction": "اقلب البرطمان مفتوح يوم كامل (وقت سلبي مش محسوب) لحد ما يتصفى من المية الزيادة."
+      },
+      {
+        "order": 7,
+        "instruction": "صب زيت الزيتون لحد ما يغطي الباذنجان كله من غير أي إضافة تانية."
+      },
+      {
+        "order": 8,
+        "instruction": "غطي البرطمان وسيبه 3 أسابيع (وقت سلبي مش محسوب) وبعدها يبقى جاهز للأكل."
+      },
+      {
+        "order": 9,
+        "instruction": "لما تستخدمه خلي المعلقة ناشفة تمامًا عشان متظهرش طبقة بيضا على الوش."
+      }
+    ],
+    "tips": [
+      "بعد ما تحشي الباذنجانة بالجوز والفلفل، رصها في البرطمان وشوية كبس بإيدك، وغطيها بزيت الزيتون لحد ما يغمرها تمامًا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-014"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.912Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/2434/مكدوس-الباذنجان-بالطريقة-التقليدية/المقبلات"
+  ],
+  "coreIds": [
+    "eggplant",
+    "walnuts",
+    "pepper",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

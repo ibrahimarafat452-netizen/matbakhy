@@ -1,0 +1,146 @@
+{
+  "id": "eg-031",
+  "name": "كفتة بالطاسة",
+  "recipe": {
+    "name": "كفتة بالطاسة",
+    "description": "كفتة بالطاسة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة بقري مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم ناعم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة صغيرة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفرومين",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوزة طيب",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة زيت زيتون للطاسة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لحمة ضاني مفرومة (اختياري)",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط البصل والثوم مع البهارات وسيبهم على حرارة الجو 15 دقيقة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللحمة والبقدونس واعجن كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "شكل الخليط أصابع كفتة."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن طاسة بقاعها مدهون بشوية زيت على نار متوسطة عالية، وحمر الكفتة في الطاسة من كل الجهات."
+      },
+      {
+        "order": 5,
+        "instruction": "قلل النار وغطي الطاسة 5 دقايق، وبعدين اكشفها وسيب أي سوايل تتبخر لحد ما الكفتة تستوي تمامًا ومتبقاش حمرا نية من جوه."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها مع طحينة أو عيش."
+      }
+    ],
+    "tips": [
+      "اعصر البصل المبشور من ميته قبل ما تعجنه مع اللحمة، مية البصل بتخلي الكفتة تفك في الطاسة ومتلزقش مع بعضها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-031"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.864Z",
+  "sources": [
+    "https://www.foodofegypt.com/09/12/kofta/"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "onion",
+    "parsley",
+    "spices"
+  ],
+  "cuisine": "مصري",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

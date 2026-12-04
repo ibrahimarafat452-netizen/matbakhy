@@ -1,0 +1,110 @@
+{
+  "id": "mt-056",
+  "name": "عيش بالجبنة القريش والطماطم",
+  "recipe": {
+    "id": "mt-056",
+    "name": "عيش بالجبنة القريش والطماطم",
+    "description": "ساندوتش جبنة قريش وخضار.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جبنة قريش",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيارة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الطماطم والخيار مكعبات صغيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلطهم مع جبنة القريش في طبق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الزيت والملح وقلّب برفق."
+      },
+      {
+        "order": 4,
+        "instruction": "افتح الأرغفة من جنبها."
+      },
+      {
+        "order": 5,
+        "instruction": "احشيها بالخليط وقدمها فوراً."
+      }
+    ],
+    "tips": [
+      "عيش بالقريش والطماطم يتحشى ويتقدم على طول عشان العيش مايبلش، والخيار يتقطع رفيع جداً."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "areesh_cheese",
+    "bread",
+    "tomato",
+    "cucumber"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

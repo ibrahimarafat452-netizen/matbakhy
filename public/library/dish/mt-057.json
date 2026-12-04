@@ -1,0 +1,101 @@
+{
+  "id": "mt-057",
+  "name": "عيش بالجبنة البيضاء المقلية",
+  "recipe": {
+    "id": "mt-057",
+    "name": "عيش بالجبنة البيضاء المقلية",
+    "description": "جبنة بيضاء محمّرة في العيش.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رغيف عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الجبنة البيضاء شرائح سميكة."
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت في طاسة وحمّر الجبنة دقيقة من كل جهة لحد ما تاخد لون دهبي."
+      },
+      {
+        "order": 3,
+        "instruction": "قطّع الطماطم شرائح."
+      },
+      {
+        "order": 4,
+        "instruction": "افتح الأرغفة واحشيها بالجبنة والطماطم."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها سخنة."
+      }
+    ],
+    "tips": [
+      "الجبنة البيضا تتقلى شرايح سميكة في سمنة سخنة لحد ما تدهّب، وتتحط في العيش وهي لسه دافية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "white_cheese",
+    "bread",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

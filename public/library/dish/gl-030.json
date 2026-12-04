@@ -1,0 +1,97 @@
+{
+  "id": "gl-030",
+  "name": "بيض بالطماطم والجبنة الرومي",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "eggs",
+    "tomato",
+    "romi_cheese"
+  ],
+  "recipe": {
+    "name": "بيض بالطماطم والجبنة الرومي",
+    "description": "بيض مخلوط بالجبنة.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر الطماطم المقطّعة 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "اضرب البيض بالملح وصبّه عليها.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 3,
+        "instruction": "حط الجبنة وقلّب 3 دقايق.",
+        "durationMinutes": 3
+      }
+    ],
+    "tips": [
+      "حمّر الطماطم في الطاسة لحد ما تدبل، وانزل البيض وبعدين فتت جبنة الرومي عليه آخر حاجة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-030"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

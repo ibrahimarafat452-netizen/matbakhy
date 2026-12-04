@@ -1,0 +1,136 @@
+{
+  "id": "tb-107",
+  "name": "شكشوكة بالفلفل الحار على الطريقة التونسية",
+  "cuisine": "تونسي",
+  "coreIds": [
+    "pepper",
+    "tomato",
+    "eggs"
+  ],
+  "recipe": {
+    "id": "tb-107",
+    "name": "شكشوكة بالفلفل الحار على الطريقة التونسية",
+    "description": "بيض مطبوخ في صلصة فلفل وطماطم حراقة.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 19,
+    "totalTimeMinutes": 29,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فلفل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الفلفل والبصل والطماطم مكعبات.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والفلفل في الزيت 7 دقايق.",
+        "durationMinutes": 7
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم والكمون والشطة وقلّب نص دقيقة، وبعدين الطماطم والملح وسيبها 10 دقايق لحد ما تتسبك.",
+        "durationMinutes": 11
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل 4 فتحات واكسر البيض فيها وغطّي 5 دقايق لحد ما الأبيض يتماسك.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 5,
+        "instruction": "قدّمها في الطاسة مع عيش."
+      }
+    ],
+    "tips": [
+      "سيب الفلفل الحار يتحمّر مع الطماطم لحد ما الصوص يتخن، وكسّر البيض فيه وغطّي لحد ما بياضه يتماسك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

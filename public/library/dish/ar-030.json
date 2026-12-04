@@ -1,0 +1,170 @@
+{
+  "id": "ar-030",
+  "name": "كسكس بالخضار",
+  "recipe": {
+    "name": "كسكس بالخضار",
+    "description": "كسكس بالخضار، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كسكس يابس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية سخنة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر مكعبات صغيرة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أصفر مكعبات صغيرة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كوسا مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة صغيرة جوانح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حمص مسلوق",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط المية والكسكس في حلة على نار هادية وسيبه يغلي 10 دقايق لحد ما يستوي."
+      },
+      {
+        "order": 2,
+        "instruction": "شوح الفلفل الأصفر والأحمر والبصل في طاسة بشوية زيت لحد ما يدبلوا وحطهم على جنب."
+      },
+      {
+        "order": 3,
+        "instruction": "شوح الجزر والكوسا في نفس الطاسة لحد ما يدبلوا."
+      },
+      {
+        "order": 4,
+        "instruction": "فكك الكسكس المستوي بشوكة وضيف عليه الخضار المشوح والحمص وقلب لحد ما يتداخل."
+      },
+      {
+        "order": 5,
+        "instruction": "نكه بالملح والفلفل الأسود وضيف عصير الليمون وزيت الزيتون وقلب."
+      },
+      {
+        "order": 6,
+        "instruction": "اسكب الكسكس في طبق التقديم وزينه بالبقدونس وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "بلّل الكسكس بشوية مية وزيت وافركه بإيدك قبل التبخير، وقطّع الخضار مكعبات بنفس الحجم عشان تستوي كلها في نفس الوقت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-030"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.918Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/32842/كسكس-بالخضار-بدون-لحم/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "couscous",
+    "zucchini",
+    "carrot",
+    "pepper"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

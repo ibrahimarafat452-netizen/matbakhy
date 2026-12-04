@@ -1,0 +1,127 @@
+{
+  "id": "af-006",
+  "name": "لوبيا بيضاء بالزيت",
+  "recipe": {
+    "name": "لوبيا بيضاء بالزيت",
+    "description": "لوبيا بيضاء بالزيت، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 80,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فاصوليا بيضاء يابسة منقوعة ليلة ومصفاة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ورقة غار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "هريسة أو شطة وأكتر حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "شوح البصل والثوم المفرومين في 4 معالق من الزيت لحد ما يلينوا."
+      },
+      {
+        "order": 2,
+        "instruction": "قلب معجون الطماطم والهريسة على النار دقيقتين لحد ما ريحتهم تطلع."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفاصوليا ومية تغمرها بمقدار صباعين وسيبها تغلي على نار هادية مغطاة ساعة كاملة لحد ما الفاصوليا تستوي وتذوب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الملح في الآخر خالص مش الأول."
+      },
+      {
+        "order": 5,
+        "instruction": "اختم برا النار بآخر معلقتين زيت زيتون ني وقدمها مع عيش."
+      }
+    ],
+    "tips": [
+      "اسلق الفاصوليا المنقوعة لحد ما تلين تمامًا قبل ما تنزل الصلصة، لأنها بعد الزيت والطماطم مش هتستوي أكتر من كده."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-006"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.922Z",
+  "sources": [
+    "https://olyfo.com/ar/2026/10/16/loubia-tunisian-white-bean-stew-ar/"
+  ],
+  "coreIds": [
+    "white_beans",
+    "tomato",
+    "garlic",
+    "olive_oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

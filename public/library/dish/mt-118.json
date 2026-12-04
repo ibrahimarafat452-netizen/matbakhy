@@ -1,0 +1,121 @@
+{
+  "id": "mt-118",
+  "name": "فاصوليا بالفراخ",
+  "recipe": {
+    "id": "mt-118",
+    "name": "فاصوليا بالفراخ",
+    "description": "فراخ وفاصوليا خضرا بالصلصة.",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا خضرا",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر الفراخ في الزيت 8 دقايق وشيلها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الثوم وضيف الطماطم المبشورة 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفاصوليا المقطعة والفراخ وكوب مية والملح."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي واتركها 30 دقيقة"
+      },
+      {
+        "order": 5,
+        "instruction": "اتأكد إن الفراخ استوت."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها مع أرز."
+      }
+    ],
+    "tips": [
+      "قطّع أطراف الفاصوليا وسيّبها تستوي مع الفراخ في الصلصة، مش تضيفها من الأول عشان ماتعفّرش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "green_beans",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

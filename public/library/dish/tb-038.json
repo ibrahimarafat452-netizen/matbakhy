@@ -1,0 +1,95 @@
+{
+  "id": "tb-038",
+  "name": "بيض بالبسطرمة والجبنة الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+    "eggs",
+    "basturma",
+    "romi_cheese"
+  ],
+  "recipe": {
+    "id": "tb-038",
+    "name": "بيض بالبسطرمة والجبنة الرومي",
+    "description": "عجّة سريعة بالبسطرمة والجبنة الرومي المبشورة.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 5,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسطرمة",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 60,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخفق البيض واخلطه بالجبنة المبشورة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة في طاسة وسوّح البسطرمة دقيقة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "صب البيض وسيبه على نار هادية 4 دقايق لحد ما يتماسك، وبعدين اقلبه 2 دقيقة وقدّمه",
+        "durationMinutes": 6
+      }
+    ],
+    "tips": [
+      "قطّع البسطرمة رقيق وحمّرها في طاسة جافة، وكسّر البيض فوقها قبل ما تنزل الجبنة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

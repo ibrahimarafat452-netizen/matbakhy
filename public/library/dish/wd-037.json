@@ -1,0 +1,126 @@
+{
+  "id": "wd-037",
+  "name": "وافل",
+  "recipe": {
+    "name": "وافل",
+    "description": "وافل، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "dessert",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "وتلات ترباع لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 4,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخفق البيض مع الدقيق والسكر والبيكنج باودر والملح والفانيليا كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللبن بالتدريج مع الاستمرار في الخفق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الزيت واخفق لحد ما الخليط يتجانس."
+      },
+      {
+        "order": 4,
+        "instruction": "في ماكينة الوافل المتسخنة والمدهونة بشوية زيت صب كمية من الخليط واطبخه لحد ما الوش يستوي، واقلبه لحد ما يتحمر ويبقى لونه دهبي (حوالي 3-4 دقايق للواحدة)."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمه مع عسل أو فواكه."
+      }
+    ],
+    "tips": [
+      "سخّن الوافل ماكينة قبل ما تصب الخليط، وماتفتحش الغطا قبل ما البخار يخف عشان يطلع مقرمش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-037"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.897Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/24982/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%88%D8%A7%D9%81%D9%84"
+  ],
+  "coreIds": [
+    "flour",
+    "milk",
+    "eggs",
+    "oil"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dessert",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

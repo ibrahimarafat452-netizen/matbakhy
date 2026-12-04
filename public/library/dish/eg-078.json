@@ -1,0 +1,135 @@
+{
+  "id": "eg-078",
+  "name": "كنافة",
+  "recipe": {
+    "name": "كنافة",
+    "description": "كنافة، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "كنافة مجمدة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة مذابة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مجروشة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبيب وجوز هند",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر بودرة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشربات"
+      },
+      {
+        "name": "مية وعصير نص ليمونة ورشة فانيليا",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للشربات"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "دخل الكنافة الفريزر حوالي ساعتين قبل التحضير عشان تتفرم بسهولة."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم الكنافة في الكبة، وقلبها بإيدك مع السكر البودرة ونص السمنة."
+      },
+      {
+        "order": 3,
+        "instruction": "ادهن صينية ألومنيوم سمنة كويس من القاع والحواف."
+      },
+      {
+        "order": 4,
+        "instruction": "افرد نص الكنافة في الصينية واضغطها كويس."
+      },
+      {
+        "order": 5,
+        "instruction": "وزع المكسرات المجروشة والزبيب وجوز الهند، وغطيها بباقي الكنافة واضغط."
+      },
+      {
+        "order": 6,
+        "instruction": "اصب باقي السمنة على الوش."
+      },
+      {
+        "order": 7,
+        "instruction": "ادخلها فرن 170 درجة لحد ما الجوانب تتلون، وشغل الشواية لحد ما الوش ياخد لون دهبي (حوالي 30-40 دقيقة)."
+      },
+      {
+        "order": 8,
+        "instruction": "للشربات: اغلي السكر مع المية وضيف الليمون وسيبه يغلي 10 دقايق على نار هادية، وضيف الفانيليا وسيبه يبرد خالص."
+      },
+      {
+        "order": 9,
+        "instruction": "اصب الشربات البارد على الكنافة السخنة."
+      }
+    ],
+    "tips": [
+      "افرك الكنافة المجمدة بالسمنة المذابة خصلة خصلة بإيدك، وادوسها في الصاج كويس، عشان تطلع طبقة متماسكة مقرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-078"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.876Z",
+  "sources": [
+    "https://www.cairo24.com/1975234"
+  ],
+  "coreIds": [
+    "kunafa",
+    "ghee",
+    "mixed_nuts"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

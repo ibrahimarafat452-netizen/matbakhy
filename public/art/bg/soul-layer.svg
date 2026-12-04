@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="soul-layer" width="390" height="1600" viewBox="0 0 390 1600" preserveAspectRatio="xMidYMin slice" style="position:absolute;inset-inline:0;top:0;width:100%;pointer-events:none">
+<defs>
+<style>
+.s{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+.sa{stroke:#C98A1B}.gr{stroke:#0F5B3A}.to{stroke:#C73A24}
+</style>
+</defs>
+<!-- spice bowl with steam, top-left near عندك إيه -->
+<g transform="translate(10 30) rotate(-10) scale(0.6)" class="s sa" opacity="0.14">
+<path d="M28 46 h44 v10 q0 14 -14 14 h-16 q-14 0 -14 -14Z"/><path d="M22 46 h56"/>
+<path d="M40 36 c-3.5 -4.5 3.5 -6.5 0 -11 M54 36 c-3.5 -4.5 3.5 -6.5 0 -11 M47 32 c-3 -4 3 -5.5 0 -9.5"/>
+</g>
+<!-- chili, right edge -->
+<g transform="translate(330 60) rotate(16) scale(0.62)" class="s to" opacity="0.13">
+<path d="M32 28 Q70 30 74 62 Q74 78 60 78 Q34 76 30 44 Q29 32 32 28Z"/><path d="M32 28 q-6 -10 4 -14 q2 8 4 12"/><path d="M42 40 q14 4 20 22"/>
+</g>
+<!-- herb sprig, left -->
+<g transform="translate(6 240) rotate(8) scale(0.56)" class="s gr" opacity="0.12">
+<path d="M50 88 L50 22"/><path d="M50 72 q-20 -4 -26 -22 q20 0 26 22Z"/><path d="M50 72 q20 -4 26 -22 q-20 0 -26 22Z"/><path d="M50 46 q-15 -4 -19 -17 q15 0 19 17Z"/><path d="M50 46 q15 -4 19 -17 q-15 0 -19 17Z"/><path d="M50 24 q-8 -11 0 -19 q8 8 0 19Z"/>
+</g>
+<!-- garlic, right -->
+<g transform="translate(336 300) rotate(-12) scale(0.5)" class="s sa" opacity="0.13">
+<path d="M50 34 q-24 7 -24 32 q0 22 24 22 q24 0 24 -22 q0 -25 -24 -32Z"/><path d="M41 48 q-5 20 2 34 M59 48 q5 20 -2 34 M50 34 q-2 -12 5 -16"/>
+</g>
+<!-- tomato, left -->
+<g transform="translate(14 470) rotate(6) scale(0.5)" class="s to" opacity="0.12">
+<circle cx="50" cy="56" r="27"/><path d="M50 29 l0 -9 M41 23 q9 7 18 0 M50 21 q-7 -9 -15 -7"/>
+</g>
+<!-- spoon + fork crossed, right -->
+<g transform="translate(334 520) rotate(-8) scale(0.52)" class="s gr" opacity="0.11">
+<path d="M34 30 L62 66 q4 8 -4 10 L28 42 q-2 -10 6 -12Z"/><path d="M34 30 q-8 -10 -4 -18 M38 28 q0 -12 8 -16 M42 30 q8 -8 16 -8"/>
+<path d="M70 30 L42 66 M70 30 q8 -10 4 -18 M66 28 q0 -12 -8 -16"/>
+</g>
+<!-- pot with steam, left -->
+<g transform="translate(4 700) rotate(-6) scale(0.58)" class="s gr" opacity="0.12">
+<path d="M22 40 h56 v24 q0 14 -14 14 h-28 q-14 0 -14 -14Z"/><path d="M16 40 h68 M22 48 h-9 M78 48 h9"/><circle cx="50" cy="33" r="4.5"/>
+<path d="M40 24 c-3.5 -4.5 3.5 -6.5 0 -11 M54 24 c-3.5 -4.5 3.5 -6.5 0 -11"/>
+</g>
+<!-- lemon slice, right -->
+<g transform="translate(336 760) rotate(10) scale(0.48)" class="s sa" opacity="0.13">
+<circle cx="50" cy="50" r="26"/><path d="M50 24 v52 M24 50 h52 M32 32 l36 36 M68 32 l-36 36"/>
+</g>
+<!-- whisk, left -->
+<g transform="translate(8 930) rotate(12) scale(0.52)" class="s to" opacity="0.11">
+<path d="M36 14 L64 70"/><path d="M64 70 q10 10 2 16 q-10 6 -16 -4"/><path d="M60 74 l10 10 M64 68 l10 10"/>
+</g>
+<!-- steam curls, right -->
+<g transform="translate(340 960) rotate(-6) scale(0.56)" class="s sa" opacity="0.12">
+<path d="M38 82 c-7 -9 7 -13 0 -24 c-7 -9 7 -13 0 -22"/><path d="M58 84 c-7 -9 7 -13 0 -24 c-7 -9 7 -13 0 -22"/>
+</g>
+<!-- rolling pin, left -->
+<g transform="translate(6 1140) rotate(-14) scale(0.55)" class="s gr" opacity="0.11">
+<path d="M28 44 h44 v12 h-44Z"/><path d="M20 47 v6 M80 47 v6 M28 50 h-14 M72 50 h14"/>
+</g>
+<!-- spice mounds (cumin/paprika), right -->
+<g transform="translate(332 1180) rotate(8) scale(0.52)" class="s to" opacity="0.12">
+<path d="M28 66 q10 -22 22 -22 q12 0 22 22Z"/><path d="M36 66 h28"/>
+<path d="M40 40 q4 -6 10 -6 M52 36 q6 -2 10 2"/>
+</g>
+<!-- bay leaf, left -->
+<g transform="translate(10 1370) rotate(10) scale(0.54)" class="s sa" opacity="0.12">
+<path d="M50 60 q-16 -20 0 -44 q16 24 0 44Z"/><path d="M50 60 q-7 -22 0 -44 M50 60 L50 86"/>
+</g>
+<!-- small pepper, right -->
+<g transform="translate(336 1420) rotate(-12) scale(0.5)" class="s gr" opacity="0.11">
+<path d="M50 30 q-22 6 -22 30 q0 20 22 20 q22 0 22 -20 q0 -24 -22 -30Z"/><path d="M50 30 q-2 -10 4 -14 M42 44 q-4 18 2 30 M58 44 q4 18 -2 30"/>
+</g>
+</svg>

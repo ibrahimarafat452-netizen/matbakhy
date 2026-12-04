@@ -1,0 +1,199 @@
+{
+  "id": "wd-023",
+  "name": "بتر تشيكن",
+  "recipe": {
+    "name": "بتر تشيكن",
+    "description": "بتر تشيكن، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدر فراخ متقطع",
+        "quantity": 910,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 6,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل أبيض متقطع",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ماسالا",
+        "quantity": 3,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل مفروم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير طماطم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبل قطع الفراخ بالملح والفلفل والشطة والكركم واخلط لحد ما تتجانس."
+      },
+      {
+        "order": 2,
+        "instruction": "حط معلقتين زبدة في طاسة على النار ولما تدوب ضيف الفراخ وقلبها لحد ما تستوي."
+      },
+      {
+        "order": 3,
+        "instruction": "الفراخ استوت لما تقطع أكبر قطعة وتلاقيها بيضا من جوه من غير وردي (حوالي 8-10 دقايق)."
+      },
+      {
+        "order": 4,
+        "instruction": "طلع الفراخ من الطاسة وحطه في طبق جنب."
+      },
+      {
+        "order": 5,
+        "instruction": "للصوص: حط معلقتين زبدة في نفس الطاسة وضيف البصل، وبعدين الماسالا والشطة والكمون والزنجبيل والثوم والقرفة والملح والفلفل وقلب."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف عصير الطماطم والمية وقلب دقايق، وبعدين الكريمة وقلب تاني، وضيف الفراخ وآخر معلقتين زبدة."
+      },
+      {
+        "order": 7,
+        "instruction": "سيب الخليط على النار 15 دقيقة مع التقليب، وصبه سخن في طبق التقديم وزينه بالبقدونس."
+      }
+    ],
+    "tips": [
+      "سخّن الزبدة مع البصل لحد ما يطري، وضيف عصير الطماطم والكريمة آخر حاجة عشان الصوص يفضل ناعم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-023"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.892Z",
+  "sources": [
+    "https://www.justfood.tv/%D9%88%D8%B5%D9%81%D8%A7%D8%AA/31006/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%AA%D8%B1-%D8%AA%D8%B4%D9%8A%D9%83%D9%86"
+  ],
+  "coreIds": [
+    "chicken",
+    "butter",
+    "tomato",
+    "cream"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

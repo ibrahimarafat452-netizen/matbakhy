@@ -1,0 +1,126 @@
+{
+  "id": "mt-011",
+  "name": "محشي كوسة باللحمة",
+  "recipe": {
+    "name": "محشي كوسة باللحمة",
+    "description": "كوسة محشية أرز ولحمة في صلصة طماطم.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 90,
+    "totalTimeMinutes": 110,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "كوسة صغيرة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وكزبرة خضرا",
+        "quantity": 0.25,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "فرّغ الكوسة بالمحراق واحتفظ بلبّها، واغسلها من جوه."
+      },
+      {
+        "order": 2,
+        "instruction": "اخلط اللحمة مع الأرز المغسول ولب الكوسة المفروم والبقدونس والملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "احشي كل كوسة لحد ثلثيها بس عشان الأرز بيتمدد."
+      },
+      {
+        "order": 4,
+        "instruction": "رص الكوسة في حلة وصب فوقها الطماطم المبشورة مخففة بكوبين مية وملح."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّها بطبق مقلوب واتركها على نار هادية 45 دقيقة، وتأكد إن الأرز واللحمة استووا — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      }
+    ],
+    "tips": [
+      "احشي الكوسة بنص حشو بس عشان الأرز يتمدد، ولف الورق على الصف بالقوة من غير ما تضغط."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-011"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "zucchini",
+    "minced_beef",
+    "rice",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

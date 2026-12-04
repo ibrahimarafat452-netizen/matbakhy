@@ -1,0 +1,125 @@
+{
+  "id": "mt-081",
+  "name": "بيف ستروغانوف",
+  "recipe": {
+    "id": "mt-081",
+    "name": "بيف ستروغانوف",
+    "description": "لحمة وصلصة كريمة بالمشروم.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة شرائح رفيعة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مشروم",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خردل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبّل اللحمة بالملح والفلفل وحمّرها في الزبدة 3 دقايق على نار عالية وشيلها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل والمشروم في نفس الطاسة 6 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الخردل والكريمة وقلّب 3 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "رجّع اللحمة واتركها دقيقتين بس عشان متنشفش."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها مع أرز أو مكرونة — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      }
+    ],
+    "tips": [
+      "استوي شرايح اللحمة على نار عالية على دفعات قصيرة، وضيف الكريمة آخر حاجة عشان ماتتقطّعش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "beef",
+    "onion",
+    "cream"
+  ],
+  "cuisine": "روسي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

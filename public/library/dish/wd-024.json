@@ -1,0 +1,196 @@
+{
+  "id": "wd-024",
+  "name": "تيكا ماسالا",
+  "recipe": {
+    "name": "تيكا ماسالا",
+    "description": "تيكا ماسالا، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 5,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قطع فراخ متقطعة متوسطة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جارام ماسالا",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "زبدة وبصلة مكعبات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر بني",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة مفرومة للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبل قطع الفراخ بمكونات التتبيلة وغطيها وسيبها في التلاجة 30 دقيقة على الأقل."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في طاسة على نار عالية وحمر الفراخ على دفعات لحد ما تاخد لون دهبي (ماتحطش كمية كبيرة مرة واحدة)."
+      },
+      {
+        "order": 3,
+        "instruction": "في طاسة تانية دوب الزبدة وضيف البصل لحد ما يلين، وضيف الثوم والزنجبيل وقلب شوية."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الماسالا والكمون والكركم وحرك دقيقة، وضيف صلصة الطماطم والملح وسيبها تغلي لحد ما تتسبك (حوالي 10 دقايق)."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف السكر البني والكريمة والمية وحرك لحد ما تطلع صلصة كريمية متجانسة."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الفراخ للصلصة وسيبه يغلي فيها 10 دقايق لحد ما يتشرب النكهات."
+      },
+      {
+        "order": 7,
+        "instruction": "الفراخ استوى لما تقطع أكبر قطعة وتلاقيها بيضا من جوه من غير وردي."
+      },
+      {
+        "order": 8,
+        "instruction": "قدمه سخن مع أرز أبيض ومزين بالكزبرة."
+      }
+    ],
+    "tips": [
+      "اتبّل الفراخ في الزبادي والجارام ماسالا ساعتين، وحمّرها لوحدها قبل ما تضيفها للصوص الكريمي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-024"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.893Z",
+  "sources": [
+    "https://yummy.layalina.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%AF%D8%AC%D8%A7%D8%AC-%D8%AA%D9%8A%D9%83%D8%A7-%D9%85%D8%A7%D8%B3%D8%A7%D9%84%D8%A7-466015.html"
+  ],
+  "coreIds": [
+    "chicken",
+    "spices",
+    "yogurt",
+    "cream"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

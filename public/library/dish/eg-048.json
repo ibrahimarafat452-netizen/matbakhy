@@ -1,0 +1,102 @@
+{
+  "id": "eg-048",
+  "name": "روز معمر",
+  "recipe": {
+    "name": "روز معمر",
+    "description": "روز معمر، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أرز قصير الحبة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن (أو خليط لبن وكريمة سايقة)",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قشطة",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح (أو حسب الرغبة)",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الأرز كويس بمية دافية لحد ما المية تصفي."
+      },
+      {
+        "order": 2,
+        "instruction": "حط الأرز في طاجن فخار أو صينية فرن مدهونة بمعلقة سمنة، وصب اللبن (أو خليط اللبن والكريمة) السخن لحد ما يغطي الأرز بالكاد — لو لقيته نشف وهو في الفرن زوّد شوية لبن سخن."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الملح وقلب بهدوء ودوّق التتبيلة."
+      },
+      {
+        "order": 4,
+        "instruction": "وزع القشطة على الوش بالمعلقة من غير ما تقلب."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخله فرن ساخن 200 درجة 30-40 دقيقة، وقبل ما يستوي على الآخر دوب معلقة السمنة التانية واسكبها على الوش، وسيبه لحد ما يعمل قشرة دهبية والأرز يستوي تمامًا."
+      }
+    ],
+    "tips": [
+      "حط القشطة على وش الأرز بعد ما ترصه في الطاجن مش قبل، وادخله فرن سخن من فوق عشان الوش يحمر من غير ما ينشف."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-048"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.861Z",
+  "sources": [
+    "https://theegyptiankitchen.com/roz-muammar-creamy-baked-rice/",
+    "https://fifi.cooking/recipe/pasta-04/"
+  ],
+  "coreIds": [
+    "rice",
+    "milk",
+    "cream"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

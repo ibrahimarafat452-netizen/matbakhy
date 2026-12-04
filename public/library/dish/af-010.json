@@ -1,0 +1,134 @@
+{
+  "id": "af-010",
+  "name": "مافيه (يخنة الفول السوداني)",
+  "recipe": {
+    "name": "مافيه (يخنة الفول السوداني)",
+    "description": "مافيه (يخنة الفول السوداني)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قطع فراخ",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة فول سوداني",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جزر أو كرنب أو بامية حسب الرغبة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل حار حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز أبيض للتقديم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمر الفراخ مع البصل والثوم في الزيت 6 لـ8 دقايق لحد ما تتلون."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم المفرومة وسيب الخليط يتطبخ لحد ما الطماطم تدوب وتتكون قاعدة الصلصة."
+      },
+      {
+        "order": 3,
+        "instruction": "دوب زبدة الفول السوداني في شوية مية دافية وضيفها للحلة مع الخضار ومية تغطي المكونات."
+      },
+      {
+        "order": 4,
+        "instruction": "سيب الخليط على نار هادية 40 لـ45 دقيقة مع التقليب من وقت للتاني لحد ما الفراخ والخضار يستويوا والصلصة تتقل وتبقى كريمية."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها سخنة فوق أرز أبيض."
+      }
+    ],
+    "tips": [
+      "خفّف زبدة الفول السوداني بمغرفة من شوربة الفراخ السخنة قبل ما تضيفها لليخنة، عشان متتكتلش وتدوب بالتساوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-010"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.923Z",
+  "sources": [
+    "https://tchahit.com/kitchen/mauritania/maro-mafe"
+  ],
+  "coreIds": [
+    "chicken",
+    "peanuts",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

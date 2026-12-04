@@ -1,0 +1,101 @@
+{
+  "id": "eg-088",
+  "name": "جلاش بالمكسرات",
+  "recipe": {
+    "name": "جلاش بالمكسرات",
+    "description": "جلاش بالمكسرات، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لفة جلاش",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مشكلة مجروشة (لوز وجوز وفستق)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن مذاب",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شربات (قطر)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 180 درجة وادهن صينية الفرن بالسمن."
+      },
+      {
+        "order": 2,
+        "instruction": "افرد ورقة جلاش وادهنها بالسمن، وحط فوقها ورقة تانية وادهنها."
+      },
+      {
+        "order": 3,
+        "instruction": "وزع المكسرات على طرف الورقة ولفها رول."
+      },
+      {
+        "order": 4,
+        "instruction": "حط الرول في الصينية وكرر لحد ما تخلص الكمية."
+      },
+      {
+        "order": 5,
+        "instruction": "قطع الرولات قطع متساوية وادهن الوش بالسمن."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخلها الفرن على 180 درجة لمدة 20-25 دقيقة لحد ما يبقى لونها دهبي (الجلاش يتحمر ويقرمش)."
+      },
+      {
+        "order": 7,
+        "instruction": "اخرجها واصب عليها الشربات البارد وزين الوش بالمكسرات."
+      }
+    ],
+    "tips": [
+      "ادهن كل طبقة جلاش بالسمن المذاب بالفرشاة طبقة طبقة، ماتغمرش الحشوة في النص، عشان الوش والقاع هما اللي بيقرمشوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-088"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.878Z",
+  "sources": [
+    "https://almajmooa.com/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d8%ac%d9%84%d8%a7%d8%b4-%d8%a8%d8%a7%d9%84%d9%85%d9%83%d8%b3%d8%b1%d8%a7%d8%aa/"
+  ],
+  "coreIds": [
+    "phyllo",
+    "mixed_nuts",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

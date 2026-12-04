@@ -1,0 +1,130 @@
+{
+  "id": "tb-103",
+  "name": "شوربة بطاطا حلوة بالزنجبيل",
+  "cuisine": "عالمي",
+  "coreIds": [
+    "sweet_potato",
+    "carrot"
+  ],
+  "recipe": {
+    "id": "tb-103",
+    "name": "شوربة بطاطا حلوة بالزنجبيل",
+    "description": "شوربة كريمي من البطاطا الحلوة والزنجبيل.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 26,
+    "totalTimeMinutes": 36,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بطاطا حلوة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر البطاطا والجزر وقطّعهم مكعبات، وقطّع البصل.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "دوّب الزبدة وسوّح البصل والزنجبيل 4 دقايق.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البطاطا والجزر والمية والملح والفلفل وسيبها تغلي 20 دقيقة لحد ما تطرى.",
+        "durationMinutes": 20
+      },
+      {
+        "order": 4,
+        "instruction": "اضربها بالمضرب لحد ما تنعم وضيف اللبن لو حابب وسخّنها دقيقتين.",
+        "durationMinutes": 4
+      }
+    ],
+    "tips": [
+      "قشّر البطاطا الحلوة وقطّعها مكعبات قبل السلق، وضيف الزنجبيل المبشور مع البصل عشان تفتح نكهته."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

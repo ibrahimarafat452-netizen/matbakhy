@@ -1,0 +1,244 @@
+{
+  "id": "ar-016",
+  "name": "فلافل شامية بالحمص",
+  "recipe": {
+    "name": "فلافل شامية بالحمص",
+    "description": "فلافل شامية بالحمص، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "حمص حب ني (مش معلب ولا مسلوق)",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية للنقع",
+        "quantity": 2,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكربونات صوديوم للنقع",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مقطعة أرباع",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس بسيقانه الطرية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيكربونات للخليط",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمسم (اختياري)",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "ملح للصلصة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "مية",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع الحمص في المية مع البيكربونات 12 لـ18 ساعة (وقت سلبي مش محسوب) لحد ما يتضاعف حجمه ويتقطع بسهولة بالسكينة من غير قلب ناشف."
+      },
+      {
+        "order": 2,
+        "instruction": "صفي الحمص واشطفه وسيبه في مصفاة 15 لـ20 دقيقة ونشفه كويس، المية الزيادة بتفتت الكرات في الزيت."
+      },
+      {
+        "order": 3,
+        "instruction": "اطحن البصل والثوم والخضرة في محضرة الأكل بنبضات قصيرة، وضيف الحمص على دفعتين بنبضات قصيرة لحد ما يبقى بحجم حبات خشنة مش عجينة ناعمة."
+      },
+      {
+        "order": 4,
+        "instruction": "تبل الخليط بالكمون والكزبرة الناشفة والملح والفلفل والدقيق وربع معلقة بيكربونات والسمسم، وسيبه في التلاجة 30 دقيقة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 5,
+        "instruction": "بلل إيدك وشكل كرات بحجم معلقة كبيرة مكومة، وماتكبرهاش عن كده عشان قلبها يستوي."
+      },
+      {
+        "order": 6,
+        "instruction": "سخن الزيت لحد ما مكعب عيش يتحمر في حوالي دقيقة."
+      },
+      {
+        "order": 7,
+        "instruction": "اقلي 5 لـ6 كرات في الدفعة 3 لـ4 دقايق مع قلبها مرة لحد ما تاخد لون بني غامق مقرمش، وطلعها على شبكة أو ورق مطبخ."
+      },
+      {
+        "order": 8,
+        "instruction": "اعمل صلصة الطحينة: اخفق الطحينة مع الليمون والثوم والملح وضيف المية الباردة شوية شوية لحد ما تبقى سايلة زي القشطة الخفيفة."
+      },
+      {
+        "order": 9,
+        "instruction": "قدم الفلافل سخنة فور القلي مع صلصة الطحينة والعيش والمخلل."
+      }
+    ],
+    "tips": [
+      "استخدم الحمص الحب الناشف المنقوع من غير سلق، الحمص المسلوق أو المعلب بيخلي الفلافل تتفتت في الزيت وتطلع مزيتة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-016"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.913Z",
+  "sources": [
+    "https://madaqat.com/n/95/فلافل-مقرمشة-بالحمص"
+  ],
+  "coreIds": [
+    "chickpeas",
+    "onion",
+    "fresh_coriander",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

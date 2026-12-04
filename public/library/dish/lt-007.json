@@ -1,0 +1,174 @@
+{
+  "id": "lt-007",
+  "name": "موروز إي كريستيانوس (أرز بالفاصوليا السودا)",
+  "recipe": {
+    "name": "موروز إي كريستيانوس (أرز بالفاصوليا السودا)",
+    "description": "موروز إي كريستيانوس (أرز بالفاصوليا السودا)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فاصوليا سودا مطبوخة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية سلق الفاصوليا",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز طويل مغسول",
+        "quantity": 350,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر مكعبات صغيرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أوريجانو",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل أو عصير ليمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في حلة تقيلة وذوب البصل والفلفل على نار متوسطة 8 دقايق من غير ما ياخدوا لون؛ البصل لازم يبقى شفاف وحلو مش محمص."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والكمون والأوريجانو وحرك دقيقة عشان البهارات تفيق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الخل واكشط قاع الحلة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الفاصوليا المصفاة وورق اللورا والملح والفلفل، واهرس شوية حبات على حرف الحلة عشان تديك قوام."
+      },
+      {
+        "order": 5,
+        "instruction": "صب الـ500 مللي مية سلق (كمّلها بمية لو ناقصة) وسيبها تغلي، وبعدين ضيف الأرز دفعة واحدة."
+      },
+      {
+        "order": 6,
+        "instruction": "اطبخ مكشوف حوالي 10 دقايق لحد ما السائل يكاد يتشرب، وبعدين غطي واطبخ على أهدأ نار 18 دقيقة وماتفتحش الغطا"
+      },
+      {
+        "order": 7,
+        "instruction": "شيل ورق اللورا وارتاحه مغطي 10 دقايق (وقت سلبي مش محسوب) وانفش الأرز بالشوكة قبل التقديم."
+      }
+    ],
+    "tips": [
+      "مية سلق الفاصوليا السودا هي اللي بتتطبخ بيها الأرز، وكده لونه يبقى غامق وطعمه عميق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-007"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.928Z",
+  "sources": [
+    "https://vegetive.com/ar/wasafat/moros-y-cristianos/"
+  ],
+  "coreIds": [
+    "black_beans",
+    "rice",
+    "onion",
+    "pepper"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

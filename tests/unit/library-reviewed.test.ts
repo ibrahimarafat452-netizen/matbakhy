@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
+const dir = 'public/library/dish';
+// يستوي / يستووا (plural) / تستوي / تستووا all say the same thing: done
+const CUE = /يستو[يو]ا?|تستو[يو]ا?|يتماسك|تتماسك|العصارة|وردي|يتفتت|٧٥|75|مطفي|ملفوف|ذهبي|ذهبية/;
+// «مفروم» alone matches «بقدونس مفروم» / «بصلة مفرومة», so mince only counts with its meat
+const PROTEIN = ['فراخ', 'دجاج', 'لحمة', 'لحم', 'لحمة مفرومة', 'لحم مفروم', 'كفتة', 'سمك', 'جمبري', 'كبدة', 'سجق', 'بسطرمة'];
+/** What users actually get: only reviewed dishes are served (LIBRARY_SERVE_UNREVIEWED is unset). The merge sets
+ *  reviewed=true only for dishes that passed the structural and food-safety pass (main 2026-12-03). */
+describe('reviewed library', () => {
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
+  it('most of the library is reviewed and serveable', () => {
+    const reviewed = files.filter((d) => d.reviewed === true);
+    expect(reviewed.length).toBeGreaterThanOrEqual(500);
+    expect(files.length - reviewed.length).toBeLessThanOrEqual(10);
+  });
+  it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
+    for (const d of files.filter((x) => x.reviewed === true)) {
+      expect(d.recipe.steps.length, d.id).toBeGreaterThanOrEqual(3);
+      // stock/bouillon is not raw protein: «مرق دجاج» or «مكعب مرق فراخ» needs no doneness cue
+      const ings = d.recipe.ingredients.map((i: { name: string }) => i.name).filter((n: string) => !/مرق|شوربة|مكعب/.test(n)).join(' ');
+      if (PROTEIN.some((p) => ings.includes(p))) {
+        const text = d.recipe.steps.map((s: { instruction: string }) => s.instruction).join(' ');
+        // a no-cook cure (ceviche, gravlax) has no doneness to state; the rule is about heat
+        const cooked = /نار|سخن|اقلي|اقلى|اطبخ|اشوي|سلق|حمّر|حمر|غلي|فرن|طاجن|قلي/.test(text);
+        if (cooked) expect(CUE.test(text), d.id).toBe(true);
+      }
+    }
+  });
+  it('every dish carries its recipe id', () => {
+    for (const d of files) expect(d.recipe.id, d.id).toBe(d.id);
+  });
+});

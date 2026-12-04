@@ -1,0 +1,110 @@
+{
+  "id": "tb-022",
+  "name": "سندوتش جبنة بيضاء بالطماطم والخيار",
+  "cuisine": "مصري",
+  "coreIds": [
+    "bread",
+    "white_cheese"
+  ],
+  "recipe": {
+    "id": "tb-022",
+    "name": "سندوتش جبنة بيضاء بالطماطم والخيار",
+    "description": "عيش بلدي محشي جبنة بيضاء مهروسة وخضار طازة.",
+    "mealType": "breakfast",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 10,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خيار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اهرس الجبنة بالشوكة مع زيت الزيتون والبقدونس المفروم.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الطماطم والخيار شرائح.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "افتح العيش وافرد الجبنة وحط الخضار وقفّله وقدّمه.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "ادهن العيش بشوية زيت زيتون قبل الجبنة، وقطّع الطماطم رقيقة وحط عليها ملح عشان مايبلّش الساندوتش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "sandwich",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

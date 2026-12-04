@@ -1,0 +1,139 @@
+{
+  "id": "mt-083",
+  "name": "أرز مقلي بالفراخ والبيض",
+  "recipe": {
+    "id": "mt-083",
+    "name": "أرز مقلي بالفراخ والبيض",
+    "description": "أرز مقلي بالخضار والبيض والفراخ.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مسلوق بارد",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر الفراخ في الزيت 6 دقايق وشيلها."
+      },
+      {
+        "order": 2,
+        "instruction": "اخفق البيض وقلّبه في نفس الطاسة لحد ما يستوي وفتّته."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر الجزر والبسلة والثوم 3 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الأرز البارد وقلّب 4 دقايق على نار عالية."
+      },
+      {
+        "order": 5,
+        "instruction": "رجّع الفراخ والبيض وضيف الصويا."
+      },
+      {
+        "order": 6,
+        "instruction": "قلّب دقيقة وقدمه."
+      }
+    ],
+    "tips": [
+      "استخدم الأرز المسلوق من امبارح وبارد، عشان الحبّات تفضل مفلفلة وماتلزقش في بعض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "eggs",
+    "carrot",
+    "peas"
+  ],
+  "cuisine": "صيني",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

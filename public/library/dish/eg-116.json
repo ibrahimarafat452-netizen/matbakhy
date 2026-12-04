@@ -1,0 +1,129 @@
+{
+  "id": "eg-116",
+  "name": "عدس بالأرز والشعرية",
+  "recipe": {
+    "name": "عدس بالأرز والشعرية",
+    "description": "عدس بالأرز والشعرية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس أسمر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شعرية",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة وسط مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية لسلق العدس",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق العدس في حلة على نار متوسطة حوالي ربع ساعة وارفعه وصفي ميته جنبك."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم البصلة ناعم وشوحها في الزيت في طاسة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف العدس على البصل وقلب برفق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الأرز ومية سلق العدس والشعرية."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الملح والكركم وسيبه على نار خفيفة لحد ما الأرز يستوي تمامًا (حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه مع سلطة خضرا."
+      }
+    ],
+    "tips": [
+      "اغسل العدس وسلقه نص سلقة قبل الأرز، والشعرية تتحمّر لونها دهبي الأول وإلا هتطلع طعمها نيّة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-116"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.884Z",
+  "sources": [
+    "https://teb21.com/article/how-to-make-lentils-with-noodles-2/"
+  ],
+  "coreIds": [
+    "lentils",
+    "rice",
+    "pasta"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

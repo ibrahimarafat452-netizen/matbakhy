@@ -1,0 +1,101 @@
+{
+  "id": "mt-064",
+  "name": "شوربة فراخ بالبطاطس",
+  "recipe": {
+    "id": "mt-064",
+    "name": "شوربة فراخ بالبطاطس",
+    "description": "شوربة فراخ بالخضار.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الصدور في مية وملح 25 دقيقة لحد ما تستوي."
+      },
+      {
+        "order": 2,
+        "instruction": "فتّتها وارجعها للمرق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البطاطس والجزر المقطعين مكعبات صغيرة."
+      },
+      {
+        "order": 4,
+        "instruction": "اتركها 15 دقيقة لحد ما الخضار يطرى."
+      },
+      {
+        "order": 5,
+        "instruction": "ضبّط الملح والفلفل وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "قطّع البطاطس مكعبات متساوية وحطها في آخر نص ساعة، عشان تسوي من غير ما تدوب وتعكّر الشوربة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "potato",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

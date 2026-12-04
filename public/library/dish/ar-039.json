@@ -1,0 +1,130 @@
+{
+  "id": "ar-039",
+  "name": "كعك تمر",
+  "recipe": {
+    "name": "كعك تمر",
+    "description": "كعك تمر، طبق عالمي",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 750,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خميرة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "يانسون ناعم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شمر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون تمر (عجوة)",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخفق السمنة مع السكر واليانسون والشمر في العجانة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الدقيق والخميرة والمية واعجن كويس لحد ما العجينة تتماسك."
+      },
+      {
+        "order": 3,
+        "instruction": "سيب العجينة تتخمر 6 ساعات على الأقل (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 4,
+        "instruction": "شكل العجوة كور صغيرة واحشيها جوه كور من العجينة وشكلها زي ما تحب."
+      },
+      {
+        "order": 5,
+        "instruction": "رص الكعك في صينية وادخله فرن ساخن على 250 درجة 20 لـ25 دقيقة لحد ما يحمر وياخد لون دهبي."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبه يبرد وبعدين قدمه."
+      }
+    ],
+    "tips": [
+      "افرد العجوة بين كيس نايلون بشوبك قبل ما تحشي العجينة، عشان طبقة التمر تيجي متساوية والكعك ميتفتحش في الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-039"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.920Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/21959/كعك-التمر-بالطحين/حلويات/وصفات"
+  ],
+  "coreIds": [
+    "flour",
+    "dates",
+    "ghee",
+    "spices"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

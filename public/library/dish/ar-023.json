@@ -1,0 +1,219 @@
+{
+  "id": "ar-023",
+  "name": "ماجبوس لحمة",
+  "recipe": {
+    "name": "ماجبوس لحمة",
+    "description": "ماجبوس لحمة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 5,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 75,
+    "totalTimeMinutes": 85,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة ضاني قطع بالعظم",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز بسمتي منقوع نص ساعة ومصفى",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر مقطع",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا مفرومة",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لومي أسود مثقوب",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ورقة غار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون حب",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات مشكلة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة بلدى",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية سخنة",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن نص السمنة في حلة ضغط مفتوحة وشوح البصل مع اللومي والكمون 8 لـ10 دقايق لحد ما يبقى بني غامق من غير ما يتحرق."
+      },
+      {
+        "order": 2,
+        "instruction": "علي النار وضيف اللحمة وقلبها 6 لـ7 دقايق لحد ما تتحمر من كل الجهات."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم وقلب دقيقة لحد ما ريحته تفوح."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم المقطعة والفلفل وورق الغار والبهارات والكركم والكزبرة الناشفة والفلفل الأحمر والملح وقلب دقيقتين."
+      },
+      {
+        "order": 5,
+        "instruction": "صب المية السخنة تغمر اللحمة وضيف الكزبرة الخضرا واقفل حلة الضغط وخفض النار بعد ما تصفر وسيبها 40 دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "اطفي النار وسيب الضغط ينزل لوحده؛ اللحمة لازم تبقى مستوية وتنفصل عن العظم بضغطة معلقة."
+      },
+      {
+        "order": 7,
+        "instruction": "طلع اللحمة وغطيها، وقيس من المرقة 600 مللي تقريبًا (كوبين ونص) وارجعها للحلة."
+      },
+      {
+        "order": 8,
+        "instruction": "ضيف الأرز وباقي السمنة وسوي الوش وسيب المرقة تغلي — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية."
+      },
+      {
+        "order": 9,
+        "instruction": "غطي الحلة من غير صمام الضغط على نار هادية 15 دقيقة لحد ما الأرز يتشرب وتظهر فتحات بخار على وشه."
+      },
+      {
+        "order": 10,
+        "instruction": "قدم الأرز وفوقه قطع اللحمة."
+      }
+    ],
+    "tips": [
+      "حمّر البصل شرايح لحد ما يكرمل قبل اللحمة، واترك اللومي مثقوب يغلي مع المرق من الأول عشان طعمه يوصل لكل حبة أرز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-023"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.916Z",
+  "sources": [
+    "https://eeina.com/recipes/pressure-cooker-lamb-machboos.html"
+  ],
+  "coreIds": [
+    "lamb",
+    "rice",
+    "custom:dried_lime",
+    "onion",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

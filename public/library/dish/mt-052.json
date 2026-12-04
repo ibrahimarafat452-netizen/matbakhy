@@ -1,0 +1,127 @@
+{
+  "id": "mt-052",
+  "name": "أوراك فراخ متبلة بالزبادي والثوم بالفرن",
+  "recipe": {
+    "id": "mt-052",
+    "name": "أوراك فراخ متبلة بالزبادي والثوم بالفرن",
+    "description": "فراخ متبلة بالزبادي.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "أوراك فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الزبادي مع الثوم والملح والفلفل والبهارات."
+      },
+      {
+        "order": 2,
+        "instruction": "غطّي الأوراك بالتتبيلة وسيبها في التلاجة ساعة على الأقل (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "رص البصل شرائح في صينية والأوراك فوقه."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّيها بقصدير وادخلها فرن 200 درجة 40 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا وسيبها 15 دقيقة لحد ما تتحمر، وتأكد إن العصارة صافية."
+      }
+    ],
+    "tips": [
+      "الأوراك تتنقع في الزبادي والثوم ساعة على الأقل زي ما الخطوات بتقول، وتتشوى في فرن عالي لحد ما تتحمر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "yogurt",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

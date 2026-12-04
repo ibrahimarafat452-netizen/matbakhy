@@ -1,0 +1,22 @@
+# Local dev secrets for `wrangler pages dev`. Copy to .dev.vars (gitignored) and fill in.
+# Without ANY of these the app still runs fully on the built-in mock provider.
+
+# --- AI provider chain (failover in this order; each app gets its own keys, no pooling) ---
+GEMINI_API_KEY=          # aistudio.google.com API key (primary)
+# GROQ_API_KEY=          # console.groq.com key (fallback 1)
+# CF_ACCOUNT_ID=          # Cloudflare account ID (fallback 2)
+# CF_AI_TOKEN=       # Cloudflare API token with Workers AI read
+# Optional model overrides (defaults in functions/_lib/providers.ts):
+# GEMINI_MODEL=
+# GROQ_MODEL=
+# WORKERSAI_MODEL=
+
+# --- Anti-abuse ---
+# TURNSTILE_SECRET=      # Cloudflare Turnstile secret key; unset = challenge off (dev default)
+# DEVICE_SECRET=         # random string; signs anonymous device tokens
+# IP_SALT=               # random string; salts the hashed-IP fingerprint (rotate = forget all IPs)
+
+# --- Test-only knobs (never set in production) ---
+# APP_ENV=test
+# MOCK_SCENARIO=
+# MOCK_DELAY_MS=200

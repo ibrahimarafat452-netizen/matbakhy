@@ -1,0 +1,145 @@
+{
+  "id": "eg-023",
+  "name": "شوربة كوارع",
+  "recipe": {
+    "name": "شوربة كوارع",
+    "description": "شوربة كوارع بتتسلق من الأول على نار هادية لحد ما اللحم يطرى، وتتقدم سخنة بالليمون.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 200,
+    "totalTimeMinutes": 225,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كوارع مقسومة من الجزار",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "راس ثوم",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود حب",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 3,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود مجروش",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نضف الكوارع كويس بالملح والليمون واغسلها لحد ما المية تصفى.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "اغلي الكوارع 10 دقايق في مية وارمي المية دي عشان تشيل الرائحة.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 3,
+        "instruction": "رجعها في مية نضيفة مع البصل والثوم واللورا والحبهان والفلفل الحب، وسيبها على نار هادية 3 ساعات لحد ما اللحم ينفصل عن العضم بسهولة (حوالي ساعة في حلة الضغط).",
+        "durationMinutes": 180
+      },
+      {
+        "order": 4,
+        "instruction": "صفي الشوربة وفصص اللحم من العضم وارجعه للشوربة.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 5,
+        "instruction": "سخن الشوربة وتبل بالملح والفلفل، واعصر ليمون في الكوب عند التقديم، وقدمها سخنة جدًا مع عيش محمص.",
+        "durationMinutes": 10
+      }
+    ],
+    "tips": [
+      "شيل الرغوة البيضا أول ما تطلع على وش الشوربة بالمعلقة باستمرار، دي اللي بتكدّر المرقة وبتبوظ شكلها وطعمها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-023"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.848Z",
+  "sources": [
+    "https://www.almasryalyoum.com/news/details/4259019"
+  ],
+  "coreIds": [
+    "trotters",
+    "lemon"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

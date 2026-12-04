@@ -1,0 +1,139 @@
+{
+  "id": "eg-026",
+  "name": "رقاق بالقشطة",
+  "recipe": {
+    "name": "رقاق بالقشطة",
+    "description": "رقاق بالقشطة، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "رقاق ناشف",
+        "quantity": 10,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر حسب الرغبة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قشطة بلدي أو علبة قشطة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمنة سيحة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مشكلة (بندق ولوز وجوز هند)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل أو شربات تقيل للتقديم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن اللبن مع السكر والفانيليا لحد ما يغلي والسكر يذوب خالص."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الفرن على 180 درجة."
+      },
+      {
+        "order": 3,
+        "instruction": "غمس كل رقاقة في اللبن السخن ثواني لحد ما تطري من غير ما تتكسر، وافردها في صينية مدهونة سمنة."
+      },
+      {
+        "order": 4,
+        "instruction": "افرد نص كمية الرقاق طبقات وادهن بين كل طبقة والتانية سمنة سيحة."
+      },
+      {
+        "order": 5,
+        "instruction": "وزع القشطة على الوش ورش نص المكسرات."
+      },
+      {
+        "order": 6,
+        "instruction": "كمل باقي طبقات الرقاق المغموسة بنفس الطريقة وادهن الوش بالباقي من السمنة."
+      },
+      {
+        "order": 7,
+        "instruction": "رش باقي المكسرات على الوش."
+      },
+      {
+        "order": 8,
+        "instruction": "ادخلها الفرن على 180 درجة لمدة 25 لـ30 دقيقة لحد ما الوش ياخد لون دهبي والأطراف تتحمر."
+      },
+      {
+        "order": 9,
+        "instruction": "قدمها سخنة مع عسل أو شربات تقيل."
+      }
+    ],
+    "tips": [
+      "حمّص الرقاق في السمنة الأول لحد ما ياخد لون دهبي، وبعدين صب اللبن السخن المسكر، كده بيفضل مورق مش معجن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-026"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.915Z",
+  "coreIds": [
+    "roqaq",
+    "milk",
+    "cream",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

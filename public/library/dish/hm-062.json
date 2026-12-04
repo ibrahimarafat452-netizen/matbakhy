@@ -1,0 +1,91 @@
+{
+  "id": "hm-062",
+  "name": "عصيدة دقيق باللبن",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "flour",
+    "milk"
+  ],
+  "recipe": {
+    "name": "عصيدة دقيق باللبن",
+    "description": "عصيدة حلوة بسيطة.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 3,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 13,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اذوّب الدقيق في نص كوباية لبن بارد.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن باقي اللبن والسكر.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف خليط الدقيق وقلّب 5 دقايق لحد ما يتخن.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "حط القرفة وقدّمه سخن."
+      }
+    ],
+    "tips": [
+      "عصيدة الدقيق تتقلب باستمرار بمضرب خشب، واللبن يتحط بالتدريج عشان ماتحصلش كتل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-062"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

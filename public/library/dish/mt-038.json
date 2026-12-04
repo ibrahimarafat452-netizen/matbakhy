@@ -1,0 +1,109 @@
+{
+  "id": "mt-038",
+  "name": "فراخ بالبسلة",
+  "recipe": {
+    "name": "فراخ بالبسلة",
+    "description": "فراخ بالبسلة والجزر.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 65,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر الفراخ في الزيت 8 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الصلصة وكوب مية."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الجزر والبسلة."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي 30 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "تأكد إن الفراخ استوت من جوه."
+      }
+    ],
+    "tips": [
+      "الفراخ تتحمّر الأول لحد ما تتدهب، وبعدين البسلة والجزر ينزلوا مع الصلصة من غير مية كتيرة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-038"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "peas",
+    "carrot"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

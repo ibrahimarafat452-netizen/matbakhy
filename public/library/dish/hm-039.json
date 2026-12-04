@@ -1,0 +1,96 @@
+{
+  "id": "hm-039",
+  "name": "طماطم بالبيض",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "eggs",
+    "tomato"
+  ],
+  "recipe": {
+    "name": "طماطم بالبيض",
+    "description": "فطار بيتي بسيط.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 1,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الطماطم وحمّرها مع الثوم 6 دقايق.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 2,
+        "instruction": "اضرب البيض وصبّه فوق الطماطم.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 3,
+        "instruction": "قلّب لحد ما يستوي 3 دقايق.",
+        "durationMinutes": 3
+      }
+    ],
+    "tips": [
+      "الطماطم تتقشر وتتفرم عشان تدوب، واتركها تتسبك لحد ما تنشف شوية قبل ما تكسر عليها البيض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-039"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

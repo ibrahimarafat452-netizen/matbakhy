@@ -1,0 +1,161 @@
+{
+  "id": "af-014",
+  "name": "دورو وات (دجاج إثيوبي)",
+  "recipe": {
+    "name": "دورو وات (دجاج إثيوبي)",
+    "description": "دورو وات (دجاج إثيوبي)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 6,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 85,
+    "totalTimeMinutes": 110,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "ونص زيت زيتون",
+        "quantity": 7,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلات حمرا مفرومة ناعم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل طازج مفروم ناعم",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم ناعم",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مملوءة بهار بربرية أو بديلها",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مهروسة معلبة",
+        "quantity": 5,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أفخاذ فراخ بعظمها وجلدها",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 3,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بيضات مسلوقة مقشرة",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "هيل أسود مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في حلة كبيرة على نار هادية وضيف البصل المفروم وقليه 30 دقيقة مع التقليب الدائم لحد ما لونه يبقى دهبي."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الزنجبيل والثوم والبربرية ومعجون الطماطم وقلب كويس واطبخهم دقيقتين."
+      },
+      {
+        "order": 3,
+        "instruction": "علي النار لمتوسطة وضيف أفخاذ الفراخ وقلبها تتغطى كلها بالخليط مع الملح والفلفل."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف حوالي 6 أكواب مية تغمر الفراخ وسيبها تغلي وبعدين خفض النار وغطي الحلة حوالي ساعة لحد ما الفراخ تستوي وتطري."
+      },
+      {
+        "order": 5,
+        "instruction": "اعمل 2 لـ3 شقوق صغيرة في كل بيضة مسلوقة وضيفها للحلة وقلبها تتغمر بالصلصة التقيلة 5 دقايق ."
+      },
+      {
+        "order": 6,
+        "instruction": "رش الهيل الأسود وقدمها."
+      }
+    ],
+    "tips": [
+      "استنى على البصل المفروم يتسبك في الزيت لوحده من غير نقطة مية لحد ما يتغمق، دي نص طعم الدورو وات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-014"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.924Z",
+  "sources": [
+    "https://asif.org/ar/recipes/دورو-وات-تقليديّ-طبخة-دجاج-أثيوبيّة-لل/"
+  ],
+  "coreIds": [
+    "chicken",
+    "onion",
+    "eggs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

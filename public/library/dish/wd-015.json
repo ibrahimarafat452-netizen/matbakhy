@@ -1,0 +1,174 @@
+{
+  "id": "wd-015",
+  "name": "هامبرجر",
+  "recipe": {
+    "name": "هامبرجر",
+    "description": "هامبرجر، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "برغل ناعم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مستردة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعتر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مايونيز",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خيار مخلل",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خس طازج",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خبز برجر",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في وعاء كبير اخلط اللحمة مع البرغل وكل البهارات."
+      },
+      {
+        "order": 2,
+        "instruction": "اعجن المكونات كويس لحد ما تتجانس، وشكل اللحمة أقراص متساوية."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن الجريل وضيف شوية زبدة واطبخ الأقراص 4 دقايق لكل جنب."
+      },
+      {
+        "order": 4,
+        "instruction": "البرجر استوى لما يتقطع ويبقى بني من جوه من غير وردي وعصارته صافية (حوالي 8 دقايق إجمالي)."
+      },
+      {
+        "order": 5,
+        "instruction": "افتح الخبز ورص: مايونيز، مخلل، البرجر، الخس، وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "اعجن الهامبرجر مع البرغل الناعم بخفة من غير ضغط، وسيبه في التلاجة شوية قبل الشوي عشان يتماسك."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-015"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.891Z",
+  "sources": [
+    "https://www.lahloba.com/article/78533/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%87%D9%85%D8%A8%D8%B1%D8%AC%D8%B1-%D8%A7"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "bread",
+    "bulgur"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "eg-064",
+  "name": "كشري أصفر إسكندراني",
+  "recipe": {
+    "name": "كشري أصفر إسكندراني",
+    "description": "كشري أصفر إسكندراني، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس أصفر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مصري",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة وسط مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية مغلية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "رشة سكر وكمون وملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير طماطم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "ثوم مفروم للصوص",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "فلفل حار شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "صلصة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "سكر وكمون وشطة وملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "بيض مسلوق ومحمر",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "بصل محمر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتقديم"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الأرز والعدس كويس وصفيهم."
+      },
+      {
+        "order": 2,
+        "instruction": "شوح البصل في الزبدة والزيت مع الثوم لحد ما يدهّب، وضيف الأرز والعدس وقلب."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المية المغلية ومكعب المرقة والكمون والملح ورشة السكر، وسيبهم على نار هادية لحد ما يستويوا تمامًا."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل الصوص: شوح الثوم والفلفل الحار، وضيف عصير الطماطم والصلصة والبهارات وسيبه يتسبك."
+      },
+      {
+        "order": 5,
+        "instruction": "قدم الكشري وعلى وشه البيض المسلوق المحمر والبصل المحمر والصوص."
+      }
+    ],
+    "tips": [
+      "اسلق العدس الأصفر لوحده الأول لحد ما يدوب نص دوابة، وبعدين ضيف الأرز عليه، لأن العدس بياخد وقت أطول من الأرز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-064"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.873Z",
+  "sources": [
+    "https://ahlmasrnews.com/news/how-to-make/13154574/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%83%D8%B4%D8%B1%D9%8A-%D8%A7%D9%84%D8%A3%D8%B5%D9%81%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D8%A7%D9%86%D9%8A",
+    "https://www.cook3araby.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%83%D8%B4%D8%B1%D9%8A-%D8%A7%D9%84%D8%A7%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D8%A7%D9%86%D9%8A/"
+  ],
+  "coreIds": [
+    "rice",
+    "lentils",
+    "eggs",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

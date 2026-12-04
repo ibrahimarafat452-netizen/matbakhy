@@ -1,0 +1,139 @@
+{
+  "id": "tb-113",
+  "name": "كاري الحمص بالبطاطس والطماطم",
+  "cuisine": "هندي",
+  "coreIds": [
+    "chickpeas",
+    "potato",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-113",
+    "name": "كاري الحمص بالبطاطس والطماطم",
+    "description": "كاري نباتي بالحمص والبطاطس وصلصة طماطم وتوابل.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 32,
+    "totalTimeMinutes": 47,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "حمص",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاري",
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البطاطس مكعبات والبصل والطماطم صغير.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل 4 دقايق وضيف الثوم والزنجبيل والكاري وقلّب نص دقيقة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم وسيبها 7 دقايق.",
+        "durationMinutes": 7
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف البطاطس والحمص المسلوق والمية والملح وسيبها على نار هادية 25 دقيقة لحد ما البطاطس تطرى.",
+        "durationMinutes": 25
+      }
+    ],
+    "tips": [
+      "اتبّل الحمص بالكمون وحمّره في البصل أول، والبطاطس مقطّعة صغيرة عشان تسوي في وقت الحمص."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

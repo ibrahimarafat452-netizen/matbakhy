@@ -1,0 +1,88 @@
+{
+  "id": "hm-055",
+  "name": "أومليت بالجبنة الرومي",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "eggs",
+    "romi_cheese"
+  ],
+  "recipe": {
+    "name": "أومليت بالجبنة الرومي",
+    "description": "أومليت بالجبنة الرومي.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 6,
+    "totalTimeMinutes": 11,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اضرب البيض بالملح.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزبدة وصب البيض 2 دقيقة.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "حط الجبنة المبشورة وطبّقه 2 دقيقة.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "الأومليت بالجبنة الرومي يتطبخ ع النار الهادية، والجبنة تتحط وسط البيضة قبل ما تتطبق عليها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-055"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

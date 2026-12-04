@@ -1,0 +1,138 @@
+{
+  "id": "mt-111",
+  "name": "كفتة سمك بالبطاطس",
+  "recipe": {
+    "id": "mt-111",
+    "name": "كفتة سمك بالبطاطس",
+    "description": "أقراص سمك وبطاطس مقلية.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "سمك فيليه",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس مسلوقة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق السمك 8 دقايق وفتّته بدون شوك."
+      },
+      {
+        "order": 2,
+        "instruction": "اهرس البطاطس."
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط السمك والبطاطس والبصل المبشور والبقدونس والبيضة والتتبيل."
+      },
+      {
+        "order": 4,
+        "instruction": "شكّلها أقراص."
+      },
+      {
+        "order": 5,
+        "instruction": "اقلها في زيت سخن 3 دقايق من كل جهة."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها بالليمون — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      }
+    ],
+    "tips": [
+      "اعصر البطاطس المسلوقة بعد الهرس، وفُت السمك ونشّفه كويس قبل الشكل عشان الكفتة ماتتفكّكش في الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish",
+    "potato",
+    "onion",
+    "eggs"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

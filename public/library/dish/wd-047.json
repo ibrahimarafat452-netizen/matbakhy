@@ -1,0 +1,157 @@
+{
+  "id": "wd-047",
+  "name": "ساتيه دجاج",
+  "recipe": {
+    "name": "ساتيه دجاج",
+    "description": "ساتيه دجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "قطع صدور فراخ مخلية",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس وزنجبيل مبشور",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "صوص سمك تايلندي",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "صويا صوص ومعلقة عسل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
+        "name": "زبدة فول سوداني خشنة",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "فلفلة حمرا مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "حليب جوز هند",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أعواد خشب منقوعة في مية نص ساعة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اعمل الصوص: اخلط زبدة الفول السوداني مع الفلفل الأحمر وعصير الليمون وحليب جوز الهند في الخلاط لحد ما تبقى ناعمة، وظبط الملح والليمون على ذوقك."
+      },
+      {
+        "order": 2,
+        "instruction": "قطع صدور الفراخ شرايح طولية وقلبها في التتبيلة لحد ما تتغطى، وغطيها وسيبها في التلاجة نص ساعة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "انقع الأعواد الخشب في مية باردة نص ساعة عشان ما تحترقش."
+      },
+      {
+        "order": 4,
+        "instruction": "شك شريحة فراخ في كل عود."
+      },
+      {
+        "order": 5,
+        "instruction": "اشوي على شواية كهربا أو فرن على 200 درجة لمدة حوالي 3 دقايق لكل جهة لحد ما تاخد لون دهبي مائل للبني."
+      },
+      {
+        "order": 6,
+        "instruction": "الفراخ استوت لما تقطع أتخن شريحة وتلاقيها بيضا من جوه من غير وردي."
+      },
+      {
+        "order": 7,
+        "instruction": "قدم الأسياخ سخنة جنب صوص الساتيه، وينفع معاها أرز أو سلطة خضرا."
+      }
+    ],
+    "tips": [
+      "اتبّل الفراخ في الصويا والعسل ساعة قبل الشوي، وسوّي صوص الفول السوداني على نار هادية مع حليب جوز الهند."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-047"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.902Z",
+  "sources": [
+    "https://ouklat.com/طريقة-عمل-دجاج-ساتاي-بالصور/"
+  ],
+  "coreIds": [
+    "chicken",
+    "custom:peanut_butter",
+    "custom:coconut_milk",
+    "soy_sauce"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

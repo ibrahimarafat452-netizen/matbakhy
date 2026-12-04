@@ -1,0 +1,147 @@
+{
+  "id": "mt-096",
+  "name": "باييا بالفراخ والخضار",
+  "recipe": {
+    "id": "mt-096",
+    "name": "باييا بالفراخ والخضار",
+    "description": "أرز بالفراخ والخضار على الطريقة الإسبانية.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فرخة مقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسلة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر الفراخ في زيت 8 دقايق وشيلها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الفلفل والثوم والطماطم 6 دقايق وضيف الكركم والبابريكا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الأرز وقلّبه دقيقتين وصب 3 كوب مية وملح."
+      },
+      {
+        "order": 4,
+        "instruction": "رجّع الفراخ وضيف البسلة وغطّي 25 دقيقة على نار هادية."
+      },
+      {
+        "order": 5,
+        "instruction": "اتأكد إن الفراخ والأرز استووا."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبها 5 دقايق وقدمها"
+      }
+    ],
+    "tips": [
+      "ماتحرّكش الأرز بعد ما يتسقّى في الباييا، وسيبه يعمل طبقة مقرمشة تحت من غير تقليب."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "tomato",
+    "pepper",
+    "peas"
+  ],
+  "cuisine": "إسباني",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,42 @@
+/* دفتر شمشون: art + DOM cards, transform/opacity animation only. Every transparent overlay is pointer-events:none. */
+.daftar-stage{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:430px;transform:translateX(-50%);overflow:hidden;background:#f7e9d2;z-index:30}
+.daftar-stage .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.daftar-stage .lightpulse{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 55% at 50% 30%,rgba(255,196,110,.4),transparent 72%);mix-blend-mode:soft-light;opacity:.25;animation:daftar-pulse 6.5s ease-in-out infinite alternate}
+@keyframes daftar-pulse{from{opacity:.14}to{opacity:.36}}
+.daftar-stage .title{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#FFF8EC;border:3px solid #E3B96B;border-radius:999px;padding:8px 22px;font-size:19px;font-weight:800;color:#7a3d12;box-shadow:0 6px 18px -6px rgba(90,45,8,.45);pointer-events:none;white-space:nowrap}
+.daftar-stage .back{position:absolute;top:14px;right:12px;min-height:44px;border:2px solid #E3B96B;border-radius:999px;background:#FFF8EC;color:#7a3d12;font-weight:800;font-size:14px;padding:0 14px;z-index:5}
+.daftar-stage .entries{position:absolute;left:7%;width:86%;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:74px;gap:12px 8px;overflow-y:auto;overflow-x:hidden;align-content:start;padding:12px 2px 8px;-webkit-overflow-scrolling:touch}
+.daftar-stage .empty{grid-column:1/-1;text-align:center;color:#8a5a2e;font-weight:700;padding-top:20px}
+.daftar-stage .entry{position:relative;background:rgba(255,253,247,.94);border:2px solid #E3B96B;border-radius:14px;box-shadow:0 2px 7px rgba(90,60,20,.16)}
+.daftar-stage .entry .open{display:flex;align-items:center;gap:8px;width:100%;height:100%;border:0;background:transparent;padding:6px 8px 6px 8px;text-align:right}
+.daftar-stage .entry img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none;pointer-events:none}
+.daftar-stage .entry .nm{font-size:13.5px;font-weight:700;color:#5a3410;line-height:1.25}
+.daftar-stage .entry .dt{font-size:11px;color:#8a5a2e}
+.daftar-stage .stamp{position:absolute;left:4px;top:-10px;width:38px;height:38px;transform:rotate(-12deg);pointer-events:none}
+.daftar-stage .ribbon{position:absolute;top:-9px;right:-6px;background:#E8A33D;color:#5a3410;font-size:10.5px;font-weight:800;border-radius:8px;padding:3px 8px;transform:rotate(4deg);box-shadow:0 2px 6px rgba(90,45,8,.3);border:1.5px solid #B4781F;pointer-events:none}
+.daftar-stage .newbadge{position:absolute;bottom:-8px;right:8px;background:#4E8D5B;color:#FFFDF7;font-size:10.5px;font-weight:800;border-radius:8px;padding:3px 8px;transform:rotate(-3deg);pointer-events:none}
+.daftar-stage .thumbs{position:absolute;left:2px;bottom:0;display:flex}
+.daftar-stage .thumbs button{border:0;background:transparent;font-size:13px;padding:11px;opacity:.45;transition:transform .15s,opacity .15s}
+.daftar-stage .thumbs button.sel{opacity:1;transform:scale(1.2)}
+
+.daftar-stage .slam{position:absolute;left:50%;top:46%;width:150px;height:150px;transform:translate(-50%,-50%) rotate(-12deg);opacity:0;pointer-events:none;z-index:6}
+.daftar-stage.slamming .slam{animation:daftar-slam .55s cubic-bezier(.3,1.4,.5,1) .1s forwards}
+@keyframes daftar-slam{0%{opacity:0;transform:translate(-50%,-50%) rotate(-30deg) scale(2.6)}55%{opacity:1;transform:translate(-50%,-50%) rotate(-10deg) scale(.92)}75%{transform:translate(-50%,-50%) rotate(-13deg) scale(1.06)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}}
+.daftar-stage.slamming .art{animation:daftar-shake .4s ease .35s}
+@keyframes daftar-shake{0%,100%{transform:translateY(0)}40%{transform:translateY(3px)}60%{transform:translateY(-2px)}}
+.daftar-stage .inkdot{position:absolute;border-radius:50%;background:#9A5224;opacity:0;pointer-events:none;z-index:6}
+.daftar-stage.slamming .inkdot{animation:daftar-splat .7s ease-out .3s}
+@keyframes daftar-splat{0%{opacity:0;transform:scale(.3)}25%{opacity:.85}100%{opacity:0;transform:scale(1.4) translateY(8px)}}
+/* after the slam the big stamp leaves, the card keeps its small one */
+.daftar-stage:not(.slamming) .slam{display:none}
+
+.daftar-stage .shamsoon{position:absolute;left:10px;bottom:24px;width:118px;pointer-events:none;transform-origin:50% 96%;animation:daftar-rock 2.4s ease-in-out infinite}
+@keyframes daftar-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+.daftar-stage .hint{position:absolute;left:92px;bottom:96px;background:#fffdf7;border:2.5px solid #B4781F;border-radius:14px;padding:6px 12px;font-size:14px;font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);max-width:180px;text-align:center;pointer-events:none;animation:daftar-bob 3s ease-in-out infinite}
+@keyframes daftar-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){
+  .daftar-stage *{animation:none!important;transition:none!important}
+  .daftar-stage.slamming .slam{opacity:1;animation:none}
+}
+
+.daftar-stage .plate{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;z-index:2;position:absolute;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;pointer-events:none;white-space:nowrap;text-align:center}

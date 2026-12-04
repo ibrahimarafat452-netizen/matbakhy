@@ -1,0 +1,151 @@
+{
+  "id": "eg-110",
+  "name": "قلقاس بالسلق",
+  "recipe": {
+    "name": "قلقاس بالسلق",
+    "description": "قلقاس بالسلق، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قلقاس متقشر ومتقطع مكعبات",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سلق (الورق بس)",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوربة لحمة",
+        "quantity": 1,
+        "unit": "l",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون (اختياري)",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشر القلقاس وقطعه مكعبات متوسطة وامسحه بفوطة نضيفة، ومتغسلوش بعد التقشير عشان ميبقاش لزج."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الشوربة في حلة لحد ما تغلي وضيف القلقاس وسيبه على نار متوسطة لحد ما يستوي (حوالي 25-30 دقيقة)."
+      },
+      {
+        "order": 3,
+        "instruction": "القلقاس استوى لما تدوس على مكعب بالشوكة ينهرس بسهولة من غير مقاومة."
+      },
+      {
+        "order": 4,
+        "instruction": "افرم السلق والكزبرة الخضرا فرم ناعم."
+      },
+      {
+        "order": 5,
+        "instruction": "في طاسة سخن السمن وضيف السلق والكزبرة وقلب لحد ما يدبلوا وينشف ميتهم (حوالي 5 دقايق)."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الثوم والكزبرة الناشفة وقلب لحد ما تطلع ريحتهم (حوالي دقيقة)."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف خليط السلق على القلقاس بعد ما يستوي وقلب برفق."
+      },
+      {
+        "order": 8,
+        "instruction": "سيب الخليط يغلي على نار هادية 5 دقايق لحد ما النكهات تتجانس، وظبط الملح والفلفل."
+      },
+      {
+        "order": 9,
+        "instruction": "قدمه سخن مع أرز أبيض أو أرز بالشعرية، وعصير الليمون على الوش لو حابب."
+      }
+    ],
+    "tips": [
+      "اغسل القلقاس بعد التقطيع وسيبه ينشف، والسلق يتحط في الآخر عشان يفضل أخضر ومايدوبش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-110"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.884Z",
+  "sources": [
+    "https://www.vetogate.com/5782594",
+    "https://www.lahloba.com/article/78724/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%82%D9%84%D9%82%D8%A7%D8%B3-%D8%A8%D8%A7"
+  ],
+  "coreIds": [
+    "taro",
+    "chard",
+    "garlic",
+    "fresh_coriander"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

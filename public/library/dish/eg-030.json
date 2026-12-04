@@ -1,0 +1,177 @@
+{
+  "id": "eg-030",
+  "name": "سجق بالصلصة",
+  "recipe": {
+    "name": "سجق بالصلصة",
+    "description": "سجق بالصلصة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سجق بقري متقطع قطع صغيرة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفرومة",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار حلقات",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر شرايح",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم مقشرة ومقطعة مكعبات",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خل أبيض",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة ونص معلقة كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح بحذر (السجق مملح أصلًا)",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش بلدي للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في طاسة واسعة على نار متوسطة."
+      },
+      {
+        "order": 2,
+        "instruction": "حمر السجق على نار عالية لحد ما يتحمر ويتقرمش من كل الجهات."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البصل وقلب حوالي دقيقتين لحد ما يدبل."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الثوم والكزبرة والكمون وقلب 30 ثانية لحد ما ريحتهم تفوح."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الفلفل الأخضر والحار وقلب دقيقة."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الطماطم ومعجون الطماطم والخل والفلفل الأسود وقلب كويس."
+      },
+      {
+        "order": 7,
+        "instruction": "صب ربع كوب مية سخنة، وغطي على نار هادية حوالي 10 دقايق لحد ما الصلصة تتقل، واتأكد إن السجق استوى تمامًا."
+      },
+      {
+        "order": 8,
+        "instruction": "دوق الملح وظبطه، وقدمه سخن مع عيش بلدي السجق لازم يستوي تمامًا من جوه."
+      }
+    ],
+    "tips": [
+      "شقّ السجق وشيل الغلاف الخارجي قبل التقطيع، كده الصلصة بتدخل فيه ومتلاقيش القطعة بتنكمش وتطلع من جلدتها وهي بتتشوح."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-030"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.863Z",
+  "sources": [
+    "https://tabkhetk.com/en/recipe/alexandrian-sausage-in-tomato-sauce-egyptian-sujuk"
+  ],
+  "coreIds": [
+    "sujuk",
+    "tomato",
+    "pepper"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

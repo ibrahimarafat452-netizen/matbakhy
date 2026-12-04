@@ -1,0 +1,114 @@
+import { lazy, Suspense, useEffect } from 'react';
+import Home from '../pages/Home';
+import Fridge from '../pages/Fridge';
+import Fageny from '../pages/Fageny';
+import World from '../pages/World';
+import { UX2, WORLD } from '../components/world/worldFlag';
+import { GearFab } from '../components/ux2/GearFab';
+import { initSfx } from '../components/ux2/sfx';
+import { InstallPill } from '../components/ux2/InstallPill';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { UpdateBanner } from '../components/layout/UpdateBanner';
+import { OfflineBanner } from '../components/layout/OfflineBanner';
+import { Welcome } from '../components/home/Welcome';
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useRecipes } from '../hooks/useRecipes';
+import { saveServings } from '../components/ux2/servings';
+import { BottomNav } from '../components/layout/BottomNav';
+import { LiveBackdrop } from '../components/ui/LiveBackdrop';
+import { Toaster } from '../components/ui/Toaster';
+import { Splash } from '../pages/Splash';
+import { useStore } from './store';
+import { initMotion } from '../motion/reduced';
+import { HIDE_NAV } from '../components/layout/BottomNav';
+
+const FoodMapWorld = lazy(() => import('../components/ux2/foodmap/FoodMapWorld'));
+const Ingredients = lazy(() => import('../pages/Ingredients'));
+const Stove = lazy(() => import('../pages/Stove'));
+const Loading = lazy(() => import('../pages/Loading'));
+const Results = lazy(() => import('../pages/Results'));
+const RecipeDetail = lazy(() => import('../pages/RecipeDetail'));
+const Cooking = lazy(() => import('../pages/Cooking'));
+const Favorites = lazy(() => import('../pages/Favorites'));
+const History = lazy(() => import('../pages/History'));
+const Daftar = lazy(() => import('../pages/Daftar'));
+const Settings = lazy(() => import('../pages/Settings'));
+const Credits = lazy(() => import('../pages/Credits'));
+const NotFound = lazy(() => import('../pages/NotFound'));
+
+function Page({ children, plain }: { children: React.ReactNode; plain?: boolean }) {
+  const reduce = useReducedMotion();
+  // The very first page mounts already visible (the HTML may be prerendered): skip the
+  // entrance fade when this is the app's initial location (StaticRouter has no key, and
+  // the browser history's initial entry key is "default"). Later route changes fade in.
+  const locKey = useLocation().key;
+  const isFirst = !locKey || locKey === 'default';
+  return (
+    <motion.div initial={isFirst ? false : { opacity: 0, y: reduce || plain ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ duration: 0.24, ease: 'easeOut' }}>
+      {children}
+    </motion.div>
+  );
+}
+/** UX2: there is no recipe page any more; any link to a dish goes straight into the steps screen */
+function RecipeToCook() {
+  const { id = '' } = useParams(); const { servings } = useRecipes(); const nav = useNavigate();
+  useEffect(() => { saveServings(id, servings); nav(`/cook/${id}`, { replace: true }); }, [id, servings, nav]);
+  return null;
+}
+export function App() {
+  const loc = useLocation();
+  const { splashSeen, set } = useStore();
+  useEffect(() => { initMotion(); }, []);
+  useEffect(() => (UX2 ? initSfx() : undefined), []);
+  // a targeted scroll (location.state.homeTo) is handled by the page itself; otherwise start at the top
+  useEffect(() => { if (!(loc.state as { homeTo?: string } | null)?.homeTo) window.scrollTo(0, 0); }, [loc.pathname]);
+  const key = loc.pathname.startsWith('/recipe/') ? loc.pathname : loc.pathname.startsWith('/results') ? '/results' : loc.pathname;
+  const plain = /^\/(recipe|results)/.test(loc.pathname);
+  // UX2: pages outside the camera scenes sit on a cream paper card over the blurred kitchen, never on a flat screen
+  const KNOWN = /^\/(|fridge|fageny|stove|daftar|loading|cook\/[^/]+)$/;
+  // paper pages, plus any unknown address (the not-found page), so nothing falls outside the kitchen world
+  const paper = UX2 && (/^\/(recipe|results|favorites|history|settings|credits|ingredients|map)/.test(loc.pathname) || (!KNOWN.test(loc.pathname) && loc.pathname !== '/'));
+  const warm = UX2 && /^\/cook/.test(loc.pathname);
+  const navShown = !WORLD && !HIDE_NAV.some((r) => r.test(loc.pathname));
+  return (
+    <div className={`isolate mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip bg-cream md:border-x md:border-line${UX2 ? ' ux2' : ''}${paper ? ' ux2paper' : ''}${warm ? ' ux2warm' : ''}`} dir="rtl">
+      <LiveBackdrop />
+      {paper && <div className="uxbg" aria-hidden><img src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} /></div>}
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-golden focus:p-3">تخطي للمحتوى</a>
+      <main id="main" className={paper ? 'paper' : undefined}>
+        <Suspense fallback={<div className="min-h-dvh bg-cream" aria-busy />}>
+          <AnimatePresence mode="popLayout" initial={false}>
+            <Page key={key} plain={plain}>
+              <Routes location={loc}>
+                <Route path="/" element={WORLD ? <World /> : <Home />} />
+                <Route path="/ingredients" element={UX2 ? <Navigate to="/fridge" replace state={{ from: 'world' }} /> : <Ingredients />} />
+                <Route path="/fridge" element={<Fridge />} />
+                <Route path="/fageny" element={<Fageny />} />
+                <Route path="/stove" element={<Stove />} />
+                <Route path="/daftar" element={<Daftar />} />
+                <Route path="/map" element={UX2 ? <FoodMapWorld /> : <NotFound />} />
+                <Route path="/loading" element={<Loading />} />
+                <Route path="/results" element={<Results />} />
+                <Route path="/recipe/:id" element={UX2 ? <RecipeToCook /> : <RecipeDetail />} />
+                <Route path="/cook/:id" element={<Cooking />} />
+                <Route path="/favorites" element={<Favorites />} />
+                <Route path="/history" element={<History />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/credits" element={<Credits />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Page>
+          </AnimatePresence>
+        </Suspense>
+      </main>
+      {!WORLD && <BottomNav />}
+      <GearFab />
+      <InstallPill />
+      <Toaster bottom={navShown ? (loc.pathname === '/' ? 160 : 96) : 96} />
+      <OfflineBanner />
+      <UpdateBanner />
+      {!WORLD && <Welcome ready={splashSeen} />}
+      <AnimatePresence>{!splashSeen && <Splash onDone={() => set({ splashSeen: true })} />}</AnimatePresence>
+    </div>
+  );
+}

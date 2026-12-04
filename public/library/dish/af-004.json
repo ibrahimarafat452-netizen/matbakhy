@@ -1,0 +1,164 @@
+{
+  "id": "af-004",
+  "name": "بريك تونسي",
+  "recipe": {
+    "name": "بريك تونسي",
+    "description": "بريك تونسي، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "ورقات بريك أو ورق سبرنج رول",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس مسلوقة مهروسة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "تونة مصفاة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضات صغيرة",
+        "quantity": 8,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس مفروم",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كبار (كابرز)",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "هريسة أو شطة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة مبشورة (اختياري)",
+        "quantity": 50,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط البطاطس المهروسة مع التونة والبصل والبقدونس والكبار والهريسة والملح والفلفل لحد ما الخليط يبقى متماسك مش سايح."
+      },
+      {
+        "order": 2,
+        "instruction": "افرد ورقة بريك وحط معلقتين حشوة في نص واحد واعمل حفرة واكسر فيها بيضة، ورش جبنة لو حابب."
+      },
+      {
+        "order": 3,
+        "instruction": "اطوي الورقة نصين على شكل مثلث واضغط الحواف بأصابع مبلولة كويس عشان متفتحش."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن زيت غزير وحط البريك بحرص وسيبه دقيقة ونص بس لكل وش لحد ما يبقى ذهبي، والبياض يمسك والصفار يفضل سايح"
+      },
+      {
+        "order": 5,
+        "instruction": "وإنت بتقلي الوش الأول صب زيت سخن بالمعلقة على الوش الفوقاني عشان البياض يبدأ يمسك قبل القلبة."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفع البريك على ورق مطبخ وقدمه فورًا مع أنصاص ليمون."
+      }
+    ],
+    "tips": [
+      "اقفل أطراف ورقة البريك على البيضة بسرعة أول ما تنزل في الزيت، عشان البياض متسيلش بره الورقة ويتفشخ."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "af-004"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:33:52.314Z",
+  "sources": [
+    "https://hanakoleah.com/المطبخ-التونسي/طريقه-عمل-البريك-التونسي-بالتونه-والبيض"
+  ],
+  "coreIds": [
+    "samosa_dough",
+    "eggs",
+    "tuna",
+    "potato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

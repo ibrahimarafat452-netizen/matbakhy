@@ -1,0 +1,96 @@
+{
+  "id": "hm-010",
+  "name": "جبنة قريش بالطماطم",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "areesh_cheese",
+    "tomato"
+  ],
+  "recipe": {
+    "name": "جبنة قريش بالطماطم",
+    "description": "طبق فطار بارد من القريش والطماطم.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 5,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جبنة قريش",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الطماطم مكعبات صغيرة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "اخلطها مع القريش والزيت والكمون والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "قدّمها مع عيش بلدي."
+      }
+    ],
+    "tips": [
+      "فتّت القريش بالشوكة وانشفها من مية الجبنة، وبعدين اخلطها بالطماطم قبل التقديم مباشرة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-010"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

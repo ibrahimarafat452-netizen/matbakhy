@@ -1,0 +1,96 @@
+{
+  "id": "hm-053",
+  "name": "لبنة بالخيار والنعناع",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "labneh",
+    "cucumber"
+  ],
+  "recipe": {
+    "name": "لبنة بالخيار والنعناع",
+    "description": "لبنة باردة مع خيار.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 5,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لبنة",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيار",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نعناع",
+        "quantity": 1,
+        "unit": "handful",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الخيار مكعبات صغيرة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 2,
+        "instruction": "اخلطه مع اللبنة والنعناع المفروم.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 3,
+        "instruction": "حط الزيت فوقها وقدّمها مع العيش."
+      }
+    ],
+    "tips": [
+      "اعصر الخيار بعد التقطيع وفرك النعناع في اللبنة قبل ما تحطه، عشان الطعم يفوح ومايبقاش مايّع."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-053"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

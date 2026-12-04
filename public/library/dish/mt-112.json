@@ -1,0 +1,118 @@
+{
+  "id": "mt-112",
+  "name": "شوربة طماطم بالفراخ والأرز",
+  "recipe": {
+    "id": "mt-112",
+    "name": "شوربة طماطم بالفراخ والأرز",
+    "description": "شوربة طماطم دافية بالفراخ.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الفراخ 25 دقيقة وفتّتها واحتفظ بالمرق."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الطماطم المبشورة في زيت 5 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المرق والجزر والأرز واتركها 15 دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "رجّع الفراخ."
+      },
+      {
+        "order": 5,
+        "instruction": "ضبّط الملح والفلفل وقدمها — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      }
+    ],
+    "tips": [
+      "صفّي الطماطم المسلوقة وضيف الأرز لما المرقة تغلي، عشان الشوربة تتخن بنشا الأرز."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "tomato",
+    "rice",
+    "carrot"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

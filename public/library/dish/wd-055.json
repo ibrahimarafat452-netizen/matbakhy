@@ -1,0 +1,186 @@
+{
+  "id": "wd-055",
+  "name": "بيتزا بالبسطرمة",
+  "recipe": {
+    "name": "بيتزا بالبسطرمة",
+    "description": "بيتزا بالبسطرمة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "خميرة فورية ومعلقة بيكنج بودر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "ملح ومعلقة صغيرة سكر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "زيت زيتون ونص كوب مية دافية",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للعجين"
+      },
+      {
+        "name": "طماطم وفص ثوم وملح وفلفل أسود",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "أعشاب مفرومة (بقدونس وشبت وكزبرة)",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "بهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "بسطرمة شرايح",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للوش"
+      },
+      {
+        "name": "موتزاريلا مبشورة",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للوش"
+      },
+      {
+        "name": "زيتون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "إضافات اختيارية"
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "إضافات اختيارية"
+      },
+      {
+        "name": "مشروم",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "إضافات اختيارية"
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "إضافات اختيارية"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق مع الخميرة والبيكنج بودر والسكر والملح."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف المية الدافية وزيت الزيتون واعجن كويس لحد ما تتكون عجينة متماسكة، وسيبها تتخمر شوية (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "قسمها كرات كبيرة وافردها بقدر الصينية بالنشابة وسيبها ترتاح شوية في الصينية."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل الصوص: ارفع الطماطم مع الثوم والملح والفلفل والخضرة على نار هادية لحد ما تتسبك وتتقل."
+      },
+      {
+        "order": 5,
+        "instruction": "افرد الصوص على العجينة، وبعدين حط البسطرمة والموتزاريلا وأي إضافات تانية تحبها."
+      },
+      {
+        "order": 6,
+        "instruction": "اخبز في فرن على 220 درجة، مسخّن قبلها ربع ساعة، حوالي 20 دقيقة لحد ما العجينة تستوي وتاخد لون دهبي والجبنة تسيح وتتحمر."
+      },
+      {
+        "order": 7,
+        "instruction": "أول بيتزا غالبًا هتحتاج الوقت كله؛ اللي بعدها بتستوي أسرع عشان الفرن على 220 درجة خلاص."
+      }
+    ],
+    "tips": [
+      "افرد العجينة رقيقة وسخّن الفرن، وحط البسطرمة على الوش في آخر دقيقتين عشان ما تنشّفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-055"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.905Z",
+  "sources": [],
+  "coreIds": [
+    "flour",
+    "basturma",
+    "mozzarella",
+    "tomato"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

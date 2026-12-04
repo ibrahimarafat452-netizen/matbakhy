@@ -1,0 +1,145 @@
+{
+  "id": "ar-001",
+  "name": "حمص بالطحينة",
+  "recipe": {
+    "name": "حمص بالطحينة",
+    "description": "حمص بالطحينة، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "حمص منقوع ليلة كاملة ومغسول",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون طازج",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم ناعم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة حسب الرغبة (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية ساقعة حسب الحاجة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون للتزيين",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الحمص المنقوع في مية تغمره لحد ما يستوي تمامًا ويطري جدًا بين صوابعك."
+      },
+      {
+        "order": 2,
+        "instruction": "حط الحمص المسلوق في محضرة الأكل مع الثوم والطحينة وعصير الليمون والملح والكمون والكزبرة والشطة."
+      },
+      {
+        "order": 3,
+        "instruction": "ابدا الخلط على سرعة بطيئة وبعدين زودها بالتدريج لحد ما يبقى ناعم وكريمي."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف المية الساقعة بالتدريج مع استمرار الخلط لحد ما توصل للقوام اللي يعجبك."
+      },
+      {
+        "order": 5,
+        "instruction": "حط الحمص في طبق التقديم وزينه بزيت الزيتون وقدمه مع عيش عربي."
+      }
+    ],
+    "tips": [
+      "اطحن الحمص وهو لسه سخن من السلق مع شوية من ميته، هيطلع ناعم وكريمي من غير ما تضطر تكثر الطحينة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-001"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.906Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/32976/حمص-بالطحينة-على-طريقة-المطاعم/المقبلات/وصفات"
+  ],
+  "coreIds": [
+    "chickpeas",
+    "tahini",
+    "lemon",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "servedAsIs": true,
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

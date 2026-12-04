@@ -1,0 +1,131 @@
+{
+  "id": "tb-122",
+  "name": "فلفل رومي محشي تونة ورز",
+  "cuisine": "متوسطي",
+  "coreIds": [
+    "pepper",
+    "rice",
+    "tuna"
+  ],
+  "recipe": {
+    "id": "tb-122",
+    "name": "فلفل رومي محشي تونة ورز",
+    "description": "فلفل رومي محشي رز وتونة وطماطم.",
+    "mealType": "lunch",
+    "dishType": "stuffed",
+    "servings": 4,
+    "prepTimeMinutes": 30,
+    "cookTimeMinutes": 26,
+    "totalTimeMinutes": 56,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فلفل",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "تونة",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اقطع غطا الفلفل ونضّفه من البذور، وقطّع الطماطم والبصل صغير.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 3 دقايق وضيف الطماطم 4 دقايق والرز المغسول والملح وقلّب دقيقة.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "اخلط الخليط مع التونة المصفّاة والبقدونس واملا الفلفل بالحشو لحد تلتين.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "رص الفلفل في حلة وصب المية وغطّي واطبخ 30 دقيقة على نار هادية لحد ما الرز يستوي.",
+        "durationMinutes": 30
+      }
+    ],
+    "tips": [
+      "اقطع غطا الفلفل واملا لتلات أرباعه بس، عشان الرز يكبر وماينفجرش وقت الطبخ."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stuffed",
+  "mealTypes": [
+    "lunch"
+  ]
+}

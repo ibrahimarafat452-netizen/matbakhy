@@ -1,0 +1,131 @@
+{
+  "id": "mt-093",
+  "name": "مكرونة ألفريدو بالفراخ",
+  "recipe": {
+    "id": "mt-093",
+    "name": "مكرونة ألفريدو بالفراخ",
+    "description": "مكرونة بصلصة كريمة وفراخ.",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة 10 دقايق وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "تبّل الصدور وحمّرها في الزبدة 6 دقايق من كل جهة، وقطّعها شرائح."
+      },
+      {
+        "order": 3,
+        "instruction": "في نفس الطاسة حمّر الثوم دقيقة وضيف اللبن والكريمة."
+      },
+      {
+        "order": 4,
+        "instruction": "اتركها 5 دقايق لحد ما تتقل."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف المكرونة والفراخ وقلّب دقيقتين."
+      },
+      {
+        "order": 6,
+        "instruction": "ضبّط الملح والفلفل وقدمها فوراً — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      }
+    ],
+    "tips": [
+      "خلّي الكريمة على نار هادية وضيف شوية من مية المكرونة لو الصوص تخن، ومتسيبوش يغلي جامد."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "pasta",
+    "cream",
+    "milk"
+  ],
+  "cuisine": "إيطالي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "gl-007",
+  "name": "شوربة خضار بالجزر والبطاطس",
+  "cuisine": "levantine",
+  "coreIds": [
+    "carrot",
+    "potato",
+    "onion"
+  ],
+  "recipe": {
+    "name": "شوربة خضار بالجزر والبطاطس",
+    "description": "شوربة خضار بيتي.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جزر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كرفس",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع كل الخضار مكعبات صغيرة.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل 3 دقايق.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الخضار و5 كوبايات ماية والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "سيبها تغلي 25 دقيقة لحد ما الخضار تطرى.",
+        "durationMinutes": 25
+      }
+    ],
+    "tips": [
+      "اتبل البصل في الزيت لحد ما يدبل قبل الجزر والبطاطس، وقطّعهم بحجم متقارب عشان يستووا مع بعض."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-007"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "wd-020",
+  "name": "سوتيه دجاج بالخضار",
+  "recipe": {
+    "name": "سوتيه دجاج بالخضار",
+    "description": "سوتيه دجاج بالخضار، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 6,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور فراخ متقطعة شرايح طولية",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة حلقات",
+        "quantity": 0.25,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "باذنجان كبير مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بروكلي قطع صغيرة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا بيضا",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مرقة فراخ",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جزر حلقات رفيعة",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "تبل الفراخ بالملح والفلفل الأسود."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق الفاصوليا في مية مغلية مملحة لحد ما تستوي وصفها."
+      },
+      {
+        "order": 3,
+        "instruction": "في مية مغلية مملحة تانية حط البروكلي والجزر 5 دقايق وصفيهم."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن الجريل على نار متوسطة وادهنه نقطة زيت وحط الفراخ لحد ما لونها يتغير، واقلبها على الوش التاني."
+      },
+      {
+        "order": 5,
+        "instruction": "الفراخ استوت لما تقطع أكبر شريحة وتلاقيها بيضا من جوه من غير وردي (حوالي 4-5 دقايق للوش)."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفع الفراخ وضيف الكوسة والباذنجان والبصل وقلب 5 دقايق."
+      },
+      {
+        "order": 7,
+        "instruction": "ضيف الفاصوليا والجزر والبروكلي وقلب دقيقتين."
+      },
+      {
+        "order": 8,
+        "instruction": "ضيف الفراخ والمرقة وعصير الليمون والملح والفلفل، وغطي الجريل وسيبه على نار هادية لحد ما السوائل تنشف."
+      }
+    ],
+    "tips": [
+      "قطّع الخضار بأحجام متقاربة وضيفها حسب وقت استوائها، والباذنجان الأول وبعده الكوسة والبروكلي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-020"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.892Z",
+  "sources": [
+    "https://www.supermama.me/posts/%D8%AF%D8%AC%D8%A7%D8%AC-%D8%B3%D9%88%D8%AA%D9%8A%D9%87-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1"
+  ],
+  "coreIds": [
+    "chicken",
+    "zucchini",
+    "eggplant",
+    "broccoli"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch"
+  ]
+}

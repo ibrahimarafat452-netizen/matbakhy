@@ -1,0 +1,110 @@
+{
+  "id": "mt-055",
+  "name": "بيض مقلي بالبسطرمة والطماطم على الطريقة البيتي",
+  "recipe": {
+    "id": "mt-055",
+    "name": "بيض مقلي بالبسطرمة والطماطم على الطريقة البيتي",
+    "description": "بيض وبسطرمة وطماطم.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بيضات",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسطرمة",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن شوية زيت في طاسة صغيرة."
+      },
+      {
+        "order": 2,
+        "instruction": "حط شرائح البسطرمة وحمّرها نص دقيقة من كل جهة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم شرائح وقلّبها دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "اكسر البيض فوقهم وضيف الفلفل الأسود."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي الطاسة 3 دقايق لحد ما البيض يستوي وقدمه بالعيش."
+      }
+    ],
+    "tips": [
+      "البسطرمة تتقلى دقيقة في الطاسة الأول، وبعدين الطماطم والبيض مع بعض على نار هادية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "eggs",
+    "basturma",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

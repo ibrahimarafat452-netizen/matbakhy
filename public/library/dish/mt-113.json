@@ -1,0 +1,121 @@
+{
+  "id": "mt-113",
+  "name": "فراخ بالبروكلي والكريمة",
+  "recipe": {
+    "id": "mt-113",
+    "name": "فراخ بالبروكلي والكريمة",
+    "description": "فراخ وبروكلي بصلصة كريمة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بروكلي",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سلّق البروكلي 3 دقايق وصفّيه."
+      },
+      {
+        "order": 2,
+        "instruction": "تبّل الصدور وحمّرها في الزبدة 6 دقايق من كل جهة."
+      },
+      {
+        "order": 3,
+        "instruction": "شيلها وحمّر الثوم دقيقة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الكريمة والبروكلي والفراخ المقطعة."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركها 5 دقايق."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن الفراخ استوت — الفراخ لازم تستوي تمامًا: العصارة تطلع صافية ومفيش لون وردي جوه، والصدر ٧٥°م."
+      }
+    ],
+    "tips": [
+      "سلّق البروكلي دقيقتين بس في ميّة مغلية وحطه في الصوص قبل التقديم بشوية، عشان يفضل أخضر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "broccoli",
+    "cream"
+  ],
+  "cuisine": "فرنسي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

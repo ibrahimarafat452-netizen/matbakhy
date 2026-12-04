@@ -1,0 +1,139 @@
+{
+  "id": "mt-071",
+  "name": "فراخ مشوية على أسياخ بالزبادي والبابريكا",
+  "recipe": {
+    "id": "mt-071",
+    "name": "فراخ مشوية على أسياخ بالزبادي والبابريكا",
+    "description": "مكعبات فراخ متبلة بالزبادي ومشوية على أسياخ.",
+    "mealType": "lunch",
+    "dishType": "grill",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدور فراخ مكعبات",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الزبادي والثوم والليمون والبابريكا والزيت والملح."
+      },
+      {
+        "order": 2,
+        "instruction": "غطّي مكعبات الفراخ بالتتبيلة وسيبها ساعتين في التلاجة (وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 3,
+        "instruction": "اسيخ الفراخ مع الفلفل والبصل على أسياخ."
+      },
+      {
+        "order": 4,
+        "instruction": "اشويها في الفرن 220 درجة 20 دقيقة أو على الشواية، وقلّبها نص المدة."
+      },
+      {
+        "order": 5,
+        "instruction": "اتأكد إنها استوت من جوه والعصارة صافية."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها مع عيش وتوميّة."
+      }
+    ],
+    "tips": [
+      "انقع الأسياخ الخشب نص ساعة قبل الشوي، واتبّل الفراخ في الزبادي ساعتين على الأقل عشان تطري."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "yogurt",
+    "pepper",
+    "onion"
+  ],
+  "cuisine": "شامي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

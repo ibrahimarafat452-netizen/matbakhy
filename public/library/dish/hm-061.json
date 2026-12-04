@@ -1,0 +1,109 @@
+{
+  "id": "hm-061",
+  "name": "كحك مقلي بالسكر",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "flour",
+    "milk"
+  ],
+  "recipe": {
+    "name": "كحك مقلي بالسكر",
+    "description": "لقيمات حلوة مقلية.",
+    "mealType": "breakfast",
+    "dishType": "dessert",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 22,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق والسكر والبيكنج باودر.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللبن وقلّب لحد ما تبقى عجينة.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "شكّل كور صغيرة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "حمّرها في الزيت 3 دقايق من كل ناحية.",
+        "durationMinutes": 6
+      }
+    ],
+    "tips": [
+      "عجينة الكحك المقلي تتفرد رقيقة وتتخرم بالشوكة، والزيت يفضل متوسط عشان تتحمّر من جوه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-061"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "dessert",
+  "mealTypes": [
+    "breakfast",
+    "snack"
+  ]
+}

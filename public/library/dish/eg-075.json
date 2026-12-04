@@ -1,0 +1,118 @@
+{
+  "id": "eg-075",
+  "name": "عاشوراء",
+  "recipe": {
+    "name": "عاشوراء",
+    "description": "عاشوراء، طبق مصري",
+    "mealType": "snack",
+    "dishType": "dessert",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قمح",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر حسب الرغبة",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مستكة",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نشا مدوبة في شوية مية",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكسرات مشكلة للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع القمح وبعدين اسلقه في مية مغلية نص ساعة وصفيها."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللبن والسكر للقمح وسيبه يغلي على النار."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المستكة وسيبه يغلي مع التقليب."
+      },
+      {
+        "order": 4,
+        "instruction": "دوب النشا في المية وضيفه للقمح واللبن وقلب كويس لحد ما الخليط يتماسك."
+      },
+      {
+        "order": 5,
+        "instruction": "صبه في أطباق التقديم وزينه بالمكسرات وقدمه."
+      }
+    ],
+    "tips": [
+      "اسلق القمح الأول لوحده، وبعدين ضيف اللبن والسكر وخليه يغلي على هادي، لو نزل اللبن بدري بيتقل قبل ما القمح يستوي."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-075"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.875Z",
+  "sources": [
+    "https://www.youm7.com/story/2020/8/29/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B9%D8%A7%D8%B4%D9%88%D8%B1%D8%A7%D8%A1-%D8%A8%D8%B3%D9%87%D9%88%D9%84%D8%A9-%D9%88%D8%A8%D8%B4%D9%83%D9%84-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%85%D9%86-%D9%85%D8%B7%D8%A8%D8%AE-%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D9%86%D8%AC%D8%A7%D8%B1/4950972"
+  ],
+  "coreIds": [
+    "wheat",
+    "milk",
+    "mixed_nuts",
+    "sugar"
+  ],
+  "cuisine": "مصري",
+  "dishType": "dessert",
+  "mealTypes": [
+    "snack"
+  ]
+}

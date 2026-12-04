@@ -1,0 +1,108 @@
+{
+  "id": "mt-026",
+  "name": "سمك مشوي بالكمون",
+  "recipe": {
+    "name": "سمك مشوي بالكمون",
+    "description": "سمك بالفرن بتتبيلة الكمون.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سمك بلطي",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت أو سمن",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون وكزبرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نظّف السمك واعمل فيه شقوق."
+      },
+      {
+        "order": 2,
+        "instruction": "تبّله بالملح والكمون والكزبرة والليمون."
+      },
+      {
+        "order": 3,
+        "instruction": "رص البصل في صينية والسمك فوقه ورشه بزيت."
+      },
+      {
+        "order": 4,
+        "instruction": "ادخله فرن 200 درجة 25 دقيقة — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمه بالليمون."
+      }
+    ],
+    "tips": [
+      "السمك البلطي يتخرم جنبه قبل الشوي عشان يوصله التبل، وبصل الكمون يتحط جواه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-026"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

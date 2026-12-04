@@ -1,0 +1,260 @@
+import { UX2, WORLD } from '../components/world/worldFlag';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useStore } from '../app/store';
+import { stoveCardImage } from '../mock/images';
+import { STOVE_SCENE } from '../components/stove/stoveFlag';
+import { RatingScreen } from '../components/rating/RatingScreen';
+import { RATING_SCREEN } from '../components/rating/ratingFlag';
+import { shouldShowRating } from '../components/rating/ratingStore';
+import { S } from '../strings/ar';
+import { DAFTAR } from '../components/daftar/daftarFlag';
+import { recordCooked } from '../components/daftar/daftarStore';
+import { recordHistory } from '../../services/storage';
+import { DishStoryButton } from '../components/stories/DishStoryButton';
+import { CompleteSpread } from '../components/spread/CompleteSpread';
+import { swapEnd } from './swapOutcome';
+import { useRecipes } from '../hooks/useRecipes';
+import { goCook } from '../components/ux2/goCook';
+import { RECIPE_COPY } from '../components/recipe/recipeCopy';
+import { timeInfo } from '../components/ux2/cookTime';
+import { dishTip } from '../components/ux2/dishTip';
+import { ingredientAmount } from '../components/ux2/ingredientLine';
+import { U } from '../components/ux2/copy';
+import '../components/stove/stove-scene.css';
+
+/** Stove scene - designer spec stove-scene-spec (2026-12-02): the results are 3 steaming pots, each with a
+ *  floating dish card; tap a card -> camera zooms onto that exact pot (per-pot transform-origin) + recipe
+ *  sheet; «يلا نطبخها» -> cooking mode in the same scene; last step -> the approved rating screen.
+ *  No nav, no page hops, every life layer pointer-events:none (dc7fc41 lesson). Behind VITE_STOVE_SCENE.
+ *  Pan from the fridge scene is deferred to the unified-world frame (reported to main). */
+const POT_FX = [0.274, 0.499, 0.72] as const;
+const POT_FY = 0.354;
+const OZ = ['20% 40%', '50% 40%', '79% 40%'] as const;
+const IW = 822, IH = 1233;
+
+export default function Stove() {
+  const nav = useNavigate();
+  const st = useStore();
+  // UX2: fewest missing ingredients first (full matches, then «ناقصك مكون أو اتنين»); the sort is stable, so equal dishes keep the server order
+  const missing = (r: (typeof st.results)[number]) => (r.matchStatus === 'needs_small_addition' ? r.optionalAdditions?.length ?? 1 : 0);
+  const byMissing = (list: typeof st.results) => list.map((r, i) => ({ r, i })).sort((a, b) => missing(a.r) - missing(b.r) || a.i - b.i).map((x) => x.r);
+  // pages appended by «غيّرهم» keep their place (each is ordered inside itself when it arrives), so earlier pages never reshuffle
+  const head = st.resultsHead > 0 ? st.resultsHead : st.results.length;
+  const sorted = UX2 ? [...byMissing(st.results.slice(0, head)), ...st.results.slice(head)] : st.results.slice(0, 3);
+  const recipes = sorted;
+  // UX2: the pot sheet and the cooking mode live in the history entry, so the phone back button steps out of them inside the app
+  const ls = useLocation().state as { sel?: number; cooking?: boolean } | null;
+  const [selL, setSelL] = useState<number | null>(null);
+  const [cookingL, setCookingL] = useState(false);
+  const sel = UX2 ? (ls?.sel ?? null) : selL;
+  const cooking = UX2 ? !!ls?.cooking : cookingL;
+  const setSel = (v: number | null) => (UX2 ? nav('/stove', { state: { from: 'world', sel: v ?? undefined } }) : setSelL(v));
+  const setCooking = (v: boolean) => (UX2 ? (v ? nav('/stove', { state: { from: 'world', sel: sel ?? undefined, cooking: true } }) : undefined) : setCookingL(v));
+  const [ingOpen, setIngOpen] = useState(false);
+  const [stepIdx, setStepIdx] = useState(0);
+  const [done, setDone] = useState(false);
+  // UX2: three dishes at a time; «غيّرهم» pages to the next three (wrapping). sel is an index into the full list.
+  // Never wraps: pages run forward only; past the last page it asks for fresh dishes (shown names excluded) and, when none
+  // are left, says so (QA 2026-12-03: wrapping re-showed served dishes).
+  const rec = useRecipes();
+  const [off, setOff] = useState(0);
+  const [swapBusy, setSwapBusy] = useState(false);
+  const [exhausted, setExhausted] = useState(false);
+  const n = recipes.length;
+  const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
+  const atEnd = off + 3 >= n;
+  const swapNext = async () => {
+    if (swapBusy || exhausted) return;
+    const next = off + 3;
+    // every page but the very last holds exactly 3 dishes: a page is shown only when the pool already covers it, else the
+    // pool is topped up first (fresh dishes appended, shown names excluded), so the boundary between pools has no short page
+    if (next + 3 <= n) { setOff(next); return; }
+    setSwapBusy(true);
+    const need = next + 3 - n;
+    const batch: typeof recipes = [];
+    let err: string | null = null;
+    for (let i = 0; i < 3 && batch.length < need; i++) {
+      const out = await rec.more(batch.map((r) => r.name));
+      if (!out.ok) { err = out.error; break; }
+      batch.push(...out.recipes);
+      if (!(out.model ?? '').startsWith('library')) break; // never ask the AI repeatedly just to fill a page
+    }
+    if (batch.length) st.set({ results: [...st.results, ...byMissing(batch)], resultsHead: head });
+    if (batch.length || next < n) setOff(next); // a partial page only when the pool is really at its end
+    if (!batch.length && err) {
+      const end = swapEnd(err);
+      if (end.kind === 'exhausted') setExhausted(true);
+      else if (end.kind === 'toast') st.pushToast(end.text);
+    }
+    // breathe between fetches: a burst limit of 6 a minute is shared with every other tap on this device
+    await new Promise((r) => setTimeout(r, 1500));
+    setSwapBusy(false);
+  };
+  const immersive = false;
+  const [ratingDismissed, setRatingDismissed] = useState(false);
+  const [ratingEligible] = useState(() => RATING_SCREEN && shouldShowRating());
+  const [geom, setGeom] = useState({ s: 1, ox: 0, oy: 0 });
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!STOVE_SCENE) nav('/', { replace: true });
+    else if (!st.results.length) nav('/results', { replace: true });
+  }, [nav, st.results.length]);
+
+  useEffect(() => {
+    const measure = () => {
+      // the stage's own box, not the window: the app column caps at 430px, so desktop windows are wider than the art
+      const el = stageRef.current; if (!el) return;
+      const vw = el.clientWidth, vh = el.clientHeight;
+      const s = Math.max(vw / IW, vh / IH);
+      setGeom({ s, ox: (IW * s - vw) / 2, oy: (IH * s - vh) / 2 });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+
+  const recipe = sel !== null ? recipes[sel] : undefined;
+  const total = recipe?.steps.length ?? 0;
+  const recorded = useRef<string | null>(null);
+  // a finished cook goes into the notebook once (the daftar had no writer before this)
+  useEffect(() => {
+    if (!done) recorded.current = null;
+    if (!done || !recipe || recorded.current === recipe.id) return;
+    recorded.current = recipe.id;
+    if (UX2) st.set({ selection: [], lastSelection: st.selection.length ? st.selection : st.lastSelection }); // the meal is finished: the picks are released
+    recordHistory(recipe); // a finished cook is also a recent recipe («آخر وصفات»)
+    if (!DAFTAR) return;
+    recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) });
+  }, [done, recipe]);
+
+  const back = () => {
+    if (UX2 && (cooking || sel !== null)) { setDone(false); setStepIdx(0); nav(-1); return; }
+    if (cooking || sel !== null) { setCooking(false); setDone(false); setSel(null); setStepIdx(0); }
+    else nav('/fridge', WORLD ? { state: { from: 'world' } } : undefined);
+  };
+
+  const next = () => {
+    if (stepIdx < total - 1) setStepIdx((i) => i + 1);
+    else setDone(true);
+    if ('vibrate' in navigator) navigator.vibrate(10);
+  };
+
+  if (!STOVE_SCENE || !st.results.length) return null;
+  const potX = (i: number) => POT_FX[i]! * IW * geom.s - geom.ox;
+  const potY = POT_FY * IH * geom.s - geom.oy;
+  const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}`;
+  const showRating = done && ratingEligible && !ratingDismissed;
+  const status = (r: (typeof recipes)[number]) => r.matchStatus === 'fully_matched' ? S.stove.okAll : S.stove.missOne;
+  return (
+    <div ref={stageRef} className={cls} role="main" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
+      <div className="artwrap">
+        {(!WORLD || sel === null) && <div className={`plate${WORLD ? ' pill' : ''}`} style={{ top: (WORLD ? 0.955 : 0.725) * IH * geom.s - geom.oy }}>{S.app.credit}</div>}
+        <img className="art" src="/art/scene/scene-stove-2x.webp" alt="" draggable={false} />
+      </div>
+
+      {shownIdx.map((_, i) => (
+        <div key={`steam-${i}`} className="steam" style={{ left: potX(i) - 17, top: potY - 46 }} aria-hidden><i /><i /><i /></div>
+      ))}
+
+      <div className="topbar">
+        <span className="tag plain">{S.stove.context(S.meals[st.mealType], st.servings)}</span>
+        <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
+      </div>
+
+      {UX2 && sel === null && shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
+        <button key={`pot-${r.id}`} type="button" className="pothit" aria-label={r.name} style={{ left: potX(i) - 58, top: potY + 18 }}
+          onClick={() => { setSel(ri); setDone(false); setStepIdx(0); }} />
+      ); })}
+      <div className="pots">
+        {shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
+          <div key={r.id} className="dish-pos" style={{ left: potX(i) - 55, top: potY - 10 }}>
+            <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
+              onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
+              <img src={stoveCardImage({ inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) })} alt="" draggable={false} />
+              <div className="nm">{r.name}</div>
+              {UX2 && missing(r) > 0 && <span className="miss">{`ناقصك ${(r.optionalAdditions ?? []).slice(0, 2).join(' و')}`}</span>}
+              {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
+            </button>
+          </div>
+        ); })}
+      </div>
+
+      {recipe && (
+        <div className="sheet" role="dialog" aria-label={recipe.name}>
+          <h2>{recipe.name}</h2>
+          <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
+          {UX2 && dishTip(recipe)
+            ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>
+            : UX2 ? null : (
+              <details className="stepsbox">
+                <summary>{S.stove.showSteps}</summary>
+                <ol>
+                  {[...recipe.steps].sort((a, b) => a.order - b.order).map((sp) => <li key={sp.order}>{sp.instruction}</li>)}
+                </ol>
+              </details>
+            )}
+          {UX2 && <DishStoryButton name={recipe.name} />}
+          {UX2 && (
+            <button type="button" className={`spreadToggle${st.prefs.complete ? ' on' : ''}`} aria-pressed={!!st.prefs.complete}
+              onClick={() => st.set({ prefs: { ...st.prefs, complete: !st.prefs.complete } })}>{S.prefs.complete}</button>
+          )}
+          {UX2 && <CompleteSpread dish={recipe} compact={!st.prefs.complete} full={!!st.prefs.complete} />}
+          {UX2 && (
+            <>
+              <button type="button" className={`spreadToggle${ingOpen ? ' on' : ''}`} aria-expanded={ingOpen} onClick={() => setIngOpen((o) => !o)}>{S.detail.ingredients}</button>
+              {ingOpen && (
+                <ul className="ingList" aria-label={S.detail.ingredients}>
+                  {recipe.ingredients.map((ing, k) => (
+                    <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (st.servings || recipe.servings) / (recipe.servings || 1))}</b></li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+          <button type="button" className="go" onClick={() => { if (UX2) { goCook(nav, recipe, st.servings); return; } setCooking(true); setStepIdx(0); setDone(false); }}>{S.stove.cook}</button>
+        </div>
+      )}
+
+      <div className="cook">
+        {recipe && (
+          <div className="stepcard">
+            <img className="cookSham" src={done || stepIdx === total - 1 ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/cooking.webp'} alt="" draggable={false} />
+            {showRating ? (
+              <RatingScreen onClose={() => setRatingDismissed(true)} />
+            ) : done ? (
+              <>
+                <div className="cnt">{recipe.name}</div>
+                <div className="txt">{S.stove.finish}</div>
+                <div className="stepnav">
+                  <button type="button" className="primary" onClick={() => nav('/')}>{S.cook.home}</button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="cnt" aria-live="polite">{S.stove.step(stepIdx + 1, total)}</div>
+                <div className="txt">{recipe.steps[stepIdx]?.instruction}</div>
+                <div className="stepnav">
+                  {stepIdx > 0 && <button type="button" onClick={() => setStepIdx((i) => Math.max(0, i - 1))}>{S.stove.prev}</button>}
+                  <button type="button" className="primary" onClick={next}>{stepIdx === total - 1 ? S.stove.finish : S.stove.next}</button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+
+      {UX2 && sel === null && (n > 0 || exhausted) && (
+        <div className="swaprow">
+          {/* the stove shows three at a time; this pages to the next three (main 2026-12-03) */}
+          {/* no counter (Ibrahim 2026-12-03, via main): a "1-3 من N" label only invites more tapping */}
+          {exhausted && <span className="swapcount">{U.results.exhausted}</span>}
+          {!(exhausted && atEnd) && <button type="button" className="swapbtn" disabled={swapBusy} onClick={() => void swapNext()}>{U.results.swap}</button>}
+        </div>
+      )}
+      {sel === null && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
+      {sel === null && <img className="shamsoon" src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
+    </div>
+  );
+}

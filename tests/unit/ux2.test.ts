@@ -1,0 +1,87 @@
+import { describe, expect, it } from 'vitest';
+import { multiLibrary } from '../../functions/_lib/library';
+import type { LibraryIndexEntry } from '../../src/contract/library';
+import type { Context } from '../../src/lib/recipe-engine/validate';
+import { addCustom, getCustom, removeCustom } from '../../src/ui/components/ux2/customStore';
+
+const ctx = (keys: string[]): Context => ({
+  selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantryKeys: new Set(), servings: 2, quick: false, excluded: [],
+});
+const e = (id: string, coreIds: string[]): LibraryIndexEntry => ({ id, name: id, coreIds, reviewed: true, hasContent: true });
+
+describe('multiLibrary (LIBRARY_MULTI)', () => {
+  const idx = [
+    { ...e('a', ['chicken']), name: 'فراخ مشوية' },
+    { ...e('b', ['chicken', 'rice']), name: 'فراخ بالارز' },
+    { ...e('c', ['chicken', 'yogurt']), name: 'شاورما فراخ' },
+    { ...e('d', ['chicken', 'cream', 'cumin']), name: 'كاري دجاج' },
+    { ...e('f', ['chicken', 'sujuk']), name: 'فراخ بالسجق' },
+    { ...e('g', ['sujuk']), name: 'سجق مشوي' },
+    { ...e('h', ['chicken', 'tomato', 'zz1', 'zz2', 'zz3']), name: 'طاجن' },
+  ];
+  it('returns every strong match, then near misses where only minor items are missing', () => {
+    const m = multiLibrary(ctx(['chicken', 'rice']), idx, false);
+    expect(m.strong.map((x) => x.id).sort()).toEqual(['a', 'b']);
+    expect(m.near.map((x) => x.id).sort()).toEqual(['c', 'd']);
+  });
+  it('drops a dish the pick barely covers, however few items are missing', () => {
+    // two of three core ingredients missing from a pick that touches only one: most of the dish is not here
+    const thin = [...idx, { ...e('z', ['chicken', 'zz1', 'zz2']), name: 'طاجن غريب' }];
+    const all = [...multiLibrary(ctx(['chicken']), thin, false).strong, ...multiLibrary(ctx(['chicken']), thin, false).near].map((x) => x.id);
+    expect(all).not.toContain('z');
+  });
+  it('never offers a dish missing its protein, its title item or its starch, nor one missing 3+', () => {
+    const m = multiLibrary(ctx(['chicken']), idx, false);
+    const all = [...m.strong, ...m.near].map((x) => x.id);
+    expect(all).not.toContain('b'); // rice (starchy base) missing
+    expect(all).not.toContain('f'); // sujuk (a protein, named in the title) missing
+    expect(all).not.toContain('g'); // no overlap
+    expect(all).not.toContain('h'); // 4 missing
+    expect(all).toEqual(expect.arrayContaining(['a', 'c', 'd']));
+  });
+});
+
+describe('customStore', () => {
+  it('adds, rejects duplicates and long names, removes', () => {
+    const r = addCustom('  صنف غريب جدا ');
+    expect(r.ok).toBe(true);
+    expect(addCustom('صنف غريب جدا')).toEqual({ ok: false, reason: 'exists' });
+    expect(addCustom('x'.repeat(41))).toEqual({ ok: false, reason: 'long' });
+    expect(addCustom('  ')).toEqual({ ok: false, reason: 'empty' });
+    if (r.ok) { removeCustom(r.ing.id); expect(getCustom().some((c) => c.id === r.ing.id)).toBe(false); }
+  });
+});
+
+describe('typed ingredients are matched to the library first', () => {
+  const cases: Array<[string, string]> = [['فراخ', 'chicken'], ['لحمة', 'beef'], ['لحمه', 'beef'], ['رز', 'rice'], ['ارز', 'rice'], ['أرز', 'rice'], ['إرز', 'rice'], ['زبادى', 'yogurt'], ['معكرونه', 'pasta'], ['  الارز ', 'rice']];
+  for (const [typed, id] of cases) {
+    it(`${typed} -> ${id}`, () => {
+      const r = addCustom(typed);
+      expect(r.ok).toBe(true);
+      if (r.ok) { expect(r.known).toBe(true); expect(r.ing.id).not.toMatch(/^custom:/); removeCustom(r.ing.id); }
+    });
+  }
+  it('an unknown name stays custom', () => {
+    const r = addCustom('شىء مجهول تماما');
+    expect(r.ok && r.known === false && r.ing.id.startsWith('custom:')).toBe(true);
+    if (r.ok) removeCustom(r.ing.id);
+  });
+});
+
+import { homeArrivalResets, homeReset, mealChangeReset } from '../../src/ui/components/ux2/journey';
+describe('journey state rules', () => {
+  it('home arrival is a full refresh, except the change-meal arrival', () => {
+    expect(homeArrivalResets(null)).toBe(true);
+    expect(homeArrivalResets({})).toBe(true);
+    expect(homeArrivalResets({ stage: 'board' })).toBe(false);
+  });
+  it('home reset clears picks, results and journey state', () => {
+    const r = homeReset();
+    expect(r.selection).toEqual([]); expect(r.lastSelection).toEqual([]); expect(r.results).toEqual([]); expect(r.shownNames).toEqual([]); expect(r.round).toBe(0);
+  });
+  it('a meal change drops the results but keeps the picks (no selection key)', () => {
+    const r = mealChangeReset();
+    expect(r.results).toEqual([]); expect(r.shownNames).toEqual([]);
+    expect('selection' in r).toBe(false);
+  });
+});

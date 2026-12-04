@@ -1,0 +1,155 @@
+{
+  "id": "wd-017",
+  "name": "دجاج كرسبي",
+  "recipe": {
+    "name": "دجاج كرسبي",
+    "description": "دجاج كرسبي، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور فراخ مخلية",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "نشا",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقسماط مطحون",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة فراخ (مبشور)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا حارة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة وبصل بودرة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 500,
+        "unit": "ml",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع صدور الفراخ أصابع طويلة وسميكة."
+      },
+      {
+        "order": 2,
+        "instruction": "في وعاء حط الدقيق ونص كمية البهارات والنشا واعجنهم بالمية لحد ما تطلع عجينة سايلة متماسكة."
+      },
+      {
+        "order": 3,
+        "instruction": "في وعاء تاني حط الدقيق والبقسماط وباقي البهارات."
+      },
+      {
+        "order": 4,
+        "instruction": "سخن الزيت على النار."
+      },
+      {
+        "order": 5,
+        "instruction": "غمس أصابع الفراخ في العجينة السايلة وبعدين في خليط الدقيق والبقسماط."
+      },
+      {
+        "order": 6,
+        "instruction": "اقلي الفراخ في الزيت لحد ما تستوي وتتحمر من كل الجهات (حوالي 5-7 دقايق للدفعة)."
+      },
+      {
+        "order": 7,
+        "instruction": "الفراخ استوت لما تقطع أكبر أصبع وتلاقيه أبيض من جوه من غير وردي والقشرة دهبي ومقرمش."
+      },
+      {
+        "order": 8,
+        "instruction": "صفيه كويس على ورق وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "غطّي الفراخ بالنشا ثم الدقيق ثم البقسماط، وقلّيها على نار متوسطة عشان تتحمّر بدون ما تتحرق من بره."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-017"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.891Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/33170/%D8%AF%D8%AC%D8%A7%D8%AC-%D9%83%D8%B1%D8%B3%D8%A8%D9%8A-%D9%85%D9%82%D8%B1%D9%85%D8%B4/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "chicken",
+    "flour",
+    "breadcrumbs",
+    "cornstarch"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

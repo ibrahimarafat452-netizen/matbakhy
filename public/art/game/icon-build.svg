@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ركّب الأكلة">
+<title>ركّب الأكلة</title>
+<path d="M14 40h36c0 8-8 13-18 13s-18-5-18-13z" stroke="#0F5B3A" stroke-width="3" fill="rgba(255,182,39,.35)"/><path d="M12 40h40" stroke="#0F5B3A" stroke-width="3"/><rect x="24" y="12" width="9" height="9" rx="2" stroke="#0F5B3A" stroke-width="2.6" transform="rotate(-12 28 16)"/><circle cx="41" cy="20" r="4.5" fill="#FFB627" stroke="#0F5B3A" stroke-width="2.2"/><path d="M19 25l4.5 4.5" stroke="#0F5B3A" stroke-width="2.6"/><path d="M32 26v7" stroke="#0F5B3A" stroke-width="2.4" stroke-dasharray="2.5 3"/>
+</svg>

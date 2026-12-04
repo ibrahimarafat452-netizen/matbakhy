@@ -1,0 +1,143 @@
+{
+  "id": "tb-011",
+  "name": "شوربة سبانخ بالعدس",
+  "cuisine": "مصري",
+  "coreIds": [
+    "lentils",
+    "spinach"
+  ],
+  "recipe": {
+    "id": "tb-011",
+    "name": "شوربة سبانخ بالعدس",
+    "description": "شوربة عدس مع سبانخ، تدفّي وتشبّع.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 33,
+    "totalTimeMinutes": 43,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سبانخ",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 6,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العدس. قطّع البصل والجزر صغير.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الجزر والثوم دقيقتين.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف العدس والمية والكمون وسيبها تغلي، وبعدين وطّي النار 25 دقيقة لحد ما العدس يتفتت.",
+        "durationMinutes": 25
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف السبانخ المقطّعة والملح وسيبها 5 دقايق.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 5,
+        "instruction": "اضرب الشوربة بالمضرب لو حابب، وقدّمها بالليمون.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "سيب العدس يستوي لحد ما يتهرّى قبل ما تضيف السبانخ، وبعدين اضرب الشوربة بالمضرب لو عايزها ناعمة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

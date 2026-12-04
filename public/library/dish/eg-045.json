@@ -1,0 +1,199 @@
+{
+  "id": "eg-045",
+  "name": "مكرونة بشاميل",
+  "recipe": {
+    "name": "مكرونة بشاميل",
+    "description": "مكرونة بشاميل، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 90,
+    "totalTimeMinutes": 100,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "مكرونة قلم",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة للمكرونة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة للبشاميل",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة للحشو",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة لدهان الصينية",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جوزة طيب للبشاميل",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة مفرومة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروسة",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم (باساتا)",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة وبهار حلو وجوزة طيب وكمون وكزبرة ناشفة (للحشو)",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي مبشورة (أو بارميزان)",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة في مية بملح أقل من المكتوب على العبوة بدقيقتين، واحتفظ بكوب من مية السلق، وصفيها وقلبها مع معلقتين سمن."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل البشاميل: دوب 4 معالق سمن على نار متوسطة من غير ما تاخد لون، وقلب معها الدقيق دقيقة لحد ما ريحة الدقيق الني تروح، وضيف اللبن تدريجيًا مع تقليب مستمر لحد ما يتقل، وتبّل بجوزة الطيب وملح وفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "اعمل الحشو: شوح البصل في معلقة سمن 10-15 دقيقة لحد ما يدبل وياخد لون دهبي، وضيف الثوم دقيقة، وبعدين اللحمة المفرومة مع الكمون والكزبرة والقرفة والبهار الحلو وجوزة الطيب والملح وقلب حوالي 5 دقايق لحد ما معظم اللحمة يتغير لونها."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف صلصة الطماطم ومعجون الطماطم وكوب مية السلق، واطبخ على نار هادية 20-25 دقيقة لحد ما الخليط يتقل زي صوص البولونيز واللحمة تستوي تمامًا."
+      },
+      {
+        "order": 5,
+        "instruction": "ادهن صينية فرن، ورص نص المكرونة، فوقها الحشو، فوقها باقي المكرونة، وصب البشاميل على الوش ورش الجبنة."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخلها فرن 175 درجة على الرف الفوقاني 30-40 دقيقة لحد ما الجبنة تسيح والصينية تغلي من الأطراف."
+      },
+      {
+        "order": 7,
+        "instruction": "طلعها لحظة وولع الشواية، ورجعها 3-5 دقايق مع المتابعة المستمرة لحد ما الوش ياخد لون دهبي، وسيبها تهدى ربع ساعة قبل التقطيع."
+      }
+    ],
+    "tips": [
+      "اعمل البشاميل تقيل شوية عن المعتاد لأن المكرونة بتمص منه في الفرن، ولو كان سايل الطاجن هيطلع ناشف من جوه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-045"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.861Z",
+  "sources": [
+    "https://www.seriouseats.com/macarona-forn-recipe-11815619"
+  ],
+  "coreIds": [
+    "pasta",
+    "minced_beef",
+    "milk",
+    "flour"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "mt-042",
+  "name": "كبدة بالطماطم",
+  "recipe": {
+    "id": "mt-042",
+    "name": "كبدة بالطماطم",
+    "description": "كبدة بصلصة الطماطم والبصل.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كبدة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكبدة مكعبات صغيرة وتبّلها بالملح والكمون."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل المفروم في الزيت 5 دقايق لحد ما يدبل."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الكبدة وقلّبها 4 دقايق لحد ما يتغير لونها من برة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الطماطم المبشورة والفلفل الأسود وكوب نص مية."
+      },
+      {
+        "order": 5,
+        "instruction": "غطّي واتركها على نار هادية 10 دقايق لحد ما الصلصة تتسبك، وقدمها مع عيش — الكبدة تستوي من جوه ومفيش دم أحمر."
+      }
+    ],
+    "tips": [
+      "الكبدة تتقطع شرايح رفيعة وتتحمّر بسرعة، وبعدين الطماطم تتحط عليها بس عشان ماتنشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "liver",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

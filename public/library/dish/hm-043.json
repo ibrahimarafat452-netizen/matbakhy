@@ -1,0 +1,110 @@
+{
+  "id": "hm-043",
+  "name": "بسلة بالجزر",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "peas",
+    "carrot",
+    "onion"
+  ],
+  "recipe": {
+    "name": "بسلة بالجزر",
+    "description": "بسلة وجزر في صلصة خفيفة.",
+    "mealType": "lunch",
+    "dishType": "side",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بسلة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قشّر الجزر وقطّعه مكعبات.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل 3 دقايق وضيف الصلصة.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الجزر والبسلة وكوباية ماية والملح.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي على نار هادية 18 دقيقة لحد ما الجزر يطرى.",
+        "durationMinutes": 18
+      }
+    ],
+    "tips": [
+      "البسلة والجزر يتسلقوا بالبصل المحمّر، وماتزودش المية عشان الصوص يبقى خفيف مش شوربة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "hm-043"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "side",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

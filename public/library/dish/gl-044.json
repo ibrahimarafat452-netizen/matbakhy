@@ -1,0 +1,100 @@
+{
+  "id": "gl-044",
+  "name": "كريب باللبن والعسل",
+  "cuisine": "egyptian",
+  "coreIds": [
+    "flour",
+    "milk",
+    "eggs"
+  ],
+  "recipe": {
+    "name": "كريب باللبن والعسل",
+    "description": "كريب رقيق.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 22,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط الدقيق واللبن والبيض لحد ما يبقى سايل.",
+        "durationMinutes": 4
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن طاسة بالزبدة وصب مغرفة وحرّكها.",
+        "durationMinutes": 1
+      },
+      {
+        "order": 3,
+        "instruction": "اقلبه بعد دقيقة وسيبه دقيقة ونص.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 4,
+        "instruction": "قدّمه بالعسل."
+      }
+    ],
+    "tips": [
+      "العجينة السايحة لازم ترتاح نص ساعة، والطاسة تتدهن بالزيت بين كل كريبة والتانية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-044"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

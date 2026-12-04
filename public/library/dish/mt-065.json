@@ -1,0 +1,109 @@
+{
+  "id": "mt-065",
+  "name": "كبدة بالصلصة والبطاطس",
+  "recipe": {
+    "id": "mt-065",
+    "name": "كبدة بالصلصة والبطاطس",
+    "description": "كبدة وبطاطس بالصلصة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كبدة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اقلِ البطاطس المقطعة لحد ما تاخد لون وشيلها."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر الكبدة المتبلة بالملح والكمون 4 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المبشورة وملح واتركها 8 دقايق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف البطاطس وكوب نص مية."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركها على نار هادية 10 دقايق وقدمها — الكبدة تستوي من جوه ومفيش دم أحمر."
+      }
+    ],
+    "tips": [
+      "شيل الغشاء الرفيع من الكبدة وقلّبها على نار عالية دقايق بس، وحط الملح في الآخر عشان ماتنشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "liver",
+    "potato",
+    "tomato"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

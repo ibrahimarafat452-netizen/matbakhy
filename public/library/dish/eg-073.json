@@ -1,0 +1,85 @@
+{
+  "id": "eg-073",
+  "name": "عصيدة",
+  "recipe": {
+    "name": "عصيدة",
+    "description": "عصيدة، طبق مصري",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 15,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل أسود أو عسل نحل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سمن",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نخل الدقيق في حلة كبيرة وضيف المية تدريجيًا مع تقليب مستمر."
+      },
+      {
+        "order": 2,
+        "instruction": "حط الحلة على نار هادية وقلب المكونات 5 دقايق لحد ما تتداخل وتتماسك."
+      },
+      {
+        "order": 3,
+        "instruction": "ارفع من النار واعمل حفرة في النص وضيف العسل والسمن، وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "حمّس الدقيق في السمن على نار هادية لحد ما يغمق ويطلع ريحة البندق، لو استعجلتها هيفضل طعمه ني والعصيدة باهتة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-073"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.875Z",
+  "sources": [
+    "https://almatbakhalmasri.com/t/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D8%B9%D8%B5%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%A3%D8%B5%D9%88%D9%84%D9%87%D8%A7"
+  ],
+  "coreIds": [
+    "flour",
+    "ghee",
+    "molasses"
+  ],
+  "cuisine": "مصري",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

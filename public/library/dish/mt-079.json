@@ -1,0 +1,138 @@
+{
+  "id": "mt-079",
+  "name": "لحمة مفرومة حارة بالطماطم والفلفل على الطريقة المكسيكية",
+  "recipe": {
+    "id": "mt-079",
+    "name": "لحمة مفرومة حارة بالطماطم والفلفل على الطريقة المكسيكية",
+    "description": "لحمة مفرومة حارة بالطماطم.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل والفلفل والثوم 5 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللحمة وقلّبها 8 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المبشورة والكمون والشطة والملح."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف كوب مية وغطّي — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركها 40 دقيقة على نار هادية."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمها مع أرز."
+      }
+    ],
+    "tips": [
+      "سيب الطماطم والفلفل يتقلّوا مع اللحمة المفرومة على نار متوسطة لحد ما الصوص يبقى تخين ومايسيّحش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "tomato",
+    "onion",
+    "pepper"
+  ],
+  "cuisine": "مكسيكي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "eg-101",
+  "name": "أرز بالكبد والقوانص",
+  "recipe": {
+    "name": "أرز بالكبد والقوانص",
+    "description": "أرز بالكبد والقوانص، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز مصري",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كبد وقوانص",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبيب",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة عود",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سبع بهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوزة الطيب",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة فيها مية مغلية حط الكبد والقوانص مع خل وملح وفلفل وشوية بهارات وسلقها سلقة وصفيها."
+      },
+      {
+        "order": 2,
+        "instruction": "في طاسة سخنة فيها سمنة شوح البصل مع الثوم."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الكبد والقوانص والتوابل وشوية مية سخنة والزبيب وسيبها لحد ما تستوي تمامًا من جوه (حوالي 15-20 دقيقة للكبدة، والقوانص بتاخد أطول لحد ما تطرى)."
+      },
+      {
+        "order": 4,
+        "instruction": "للأرز: في حلة سخنة حط سمنة والأرز والتوابل وقلب."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف مية سخنة وقلب وغطي الحلة لحد ما الأرز يتشرب المية ويستوي (حوالي 15-20 دقيقة)."
+      },
+      {
+        "order": 6,
+        "instruction": "قدم الأرز وعلى وشه الكبد والقوانص."
+      }
+    ],
+    "tips": [
+      "قطّع الكبد والقوانص مكعبات صغيرة متساوية، وشوّحها على نار عالية بسرعة قبل الأرز، عشان متفرّغش ميتها وتقسو."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-101"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.880Z",
+  "sources": [
+    "https://www.elbalad.news/6451805"
+  ],
+  "coreIds": [
+    "rice",
+    "liver",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

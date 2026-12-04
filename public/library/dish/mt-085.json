@@ -1,0 +1,121 @@
+{
+  "id": "mt-085",
+  "name": "سمك بالزبدة والليمون",
+  "recipe": {
+    "id": "mt-085",
+    "name": "سمك بالزبدة والليمون",
+    "description": "سمك بصلصة الزبدة والليمون.",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فيليه سمك",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق البطاطس مقطعة 15 دقيقة وصفّيها."
+      },
+      {
+        "order": 2,
+        "instruction": "تبّل السمك بالملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "حمّر السمك في زبدة 3 دقايق من كل جهة."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف عصير الليمون ومعلقة زبدة وسيبها دقيقة — السمك يستوي لما يتفتت بالشوكة ويبقى لونه مطفي."
+      },
+      {
+        "order": 5,
+        "instruction": "رش البقدونس."
+      },
+      {
+        "order": 6,
+        "instruction": "قدمه مع البطاطس."
+      }
+    ],
+    "tips": [
+      "نشّف الفيليه بالمنشفة قبل التسوية، واقلبه مرة واحدة بس في الزبدة عشان مايتفتّتش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "fish",
+    "potato"
+  ],
+  "cuisine": "فرنسي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

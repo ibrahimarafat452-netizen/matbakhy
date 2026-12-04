@@ -1,0 +1,122 @@
+{
+  "id": "mt-101",
+  "name": "كفتة بالبطاطس والموتزاريلا",
+  "recipe": {
+    "id": "mt-101",
+    "name": "كفتة بالبطاطس والموتزاريلا",
+    "description": "كفتة وبطاطس بالجبنة.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 55,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "موتزاريلا",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع بصل وملح وفلفل وشكّلها أصابع."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البطاطس شرائح وحمّرها 8 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "رص البطاطس والكفتة والطماطم في صينية."
+      },
+      {
+        "order": 4,
+        "instruction": "ادخلها فرن 200 درجة 25 دقيقة."
+      },
+      {
+        "order": 5,
+        "instruction": "ورّش الموتزاريلا وسيبها 5 دقايق لحد ما تسيح — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن الكفتة استوت."
+      }
+    ],
+    "tips": [
+      "حط حتة موتزاريلا في قلب كل كفتة واقفل عليها كويس، وإلا هتفتح وتسيّح في الصينية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "potato",
+    "mozzarella",
+    "tomato"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

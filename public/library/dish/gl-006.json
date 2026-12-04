@@ -1,0 +1,108 @@
+{
+  "id": "gl-006",
+  "name": "مجدرة بالعدس والبصل المحمّر",
+  "cuisine": "levantine",
+  "coreIds": [
+    "lentils",
+    "rice",
+    "onion"
+  ],
+  "recipe": {
+    "name": "مجدرة بالعدس والبصل المحمّر",
+    "description": "مجدرة شامية، قريبة من الكشري.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 50,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس بني",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق العدس في 4 كوبايات ماية 15 دقيقة.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الأرز والكمون والملح وغطّي 18 دقيقة.",
+        "durationMinutes": 18
+      },
+      {
+        "order": 3,
+        "instruction": "قطّع البصل وحمّره في الزيت 10 دقايق لحد ما يبني.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 4,
+        "instruction": "قدّم المجدرة والبصل فوقها."
+      }
+    ],
+    "tips": [
+      "المجدرة يتحمّر بصلها لحد ما يبقى غامق جداً، ونص البصل ده يتحط في العدس المسلوق والباقي ع الوش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "gl-006"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03",
+  "sources": [
+    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

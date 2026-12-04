@@ -1,0 +1,211 @@
+{
+  "id": "eg-001",
+  "name": "كشري",
+  "recipe": {
+    "name": "كشري",
+    "description": "كشري، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "عدس أسمر مغسول",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز منقوع ربع ساعة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مكرونة صغيرة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حمص مسلوق",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة شرائح للتقلية",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مهروسة",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "بصلة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "ثوم مهروسة",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "خل للصلصة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "شطة حسب الرغبة",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للصلصة"
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للدقة"
+      },
+      {
+        "name": "كمون",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للدقة"
+      },
+      {
+        "name": "خل للدقة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للدقة"
+      },
+      {
+        "name": "مية",
+        "quantity": 6,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للدقة"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قلي شرايح البصل في زيت ساخن لحد ما تاخد لون دهبي وتقرمش، وطلعها على ورق، وخلي الزيت على جنب."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق العدس في مية بملح لحد ما يستوي من غير ما يتهرى، وصفيّه."
+      },
+      {
+        "order": 3,
+        "instruction": "اسلق المكرونة وصفيّها، واسلق الأرز أو سوّيه بكباية مية ونص لكل كوب مع شوية من زيت تقلية البصل."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل الصلصة: شوح البصل المبشور والثوم في معلقة من زيت التقلية، ضيف الطماطم والكزبرة والشطة والخل وملح، وسيبها تغلي لحد ما تتقل."
+      },
+      {
+        "order": 5,
+        "instruction": "اعمل الدقة: قلب الثوم مع الكمون والخل والمية وملح."
+      },
+      {
+        "order": 6,
+        "instruction": "رتب في الطبق: أرز وعدس ومكرونة، فوقهم صلصة ودقة، وخلص بالحمص والبصل المقلي."
+      }
+    ],
+    "tips": [
+      "قلي البصل شرايح في زيت كتير على نار متوسطة وقلّب باستمرار، لأن الدقة والكشري كله واقف على لون البصل المحمر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-001"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.830Z",
+  "sources": [
+    "https://www.196flavors.com/egypt-koshari/"
+  ],
+  "coreIds": [
+    "lentils",
+    "rice",
+    "pasta"
+  ],
+  "cuisine": "مصري",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

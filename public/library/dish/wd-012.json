@@ -1,0 +1,147 @@
+{
+  "id": "wd-012",
+  "name": "كيساديا جبنة",
+  "recipe": {
+    "name": "كيساديا جبنة",
+    "description": "كيساديا جبنة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "sandwich",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 25,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "خبز تورتيلا كبير",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت نباتي",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا مبشورة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فطر متقطع",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل أخضر متقطع",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة خضرا",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفلة ألوان متقطعة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "ادهن وش التورتيلا بالزيت وقلبه في طاسة على نار متوسطة."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف نص كوب جبنة."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف باقي المكونات وآخر حاجة النص التاني من الجبنة."
+      },
+      {
+        "order": 4,
+        "instruction": "غطي بالخبز التاني وادهنه بالزيت."
+      },
+      {
+        "order": 5,
+        "instruction": "اقلبه بعد 4 دقايق وحمر الوش التاني لحد ما الجبنة تدوب تمامًا (حوالي 4 دقايق)."
+      },
+      {
+        "order": 6,
+        "instruction": "قطعه مثلثات وقدمه مع زبادي أو قشطة"
+      }
+    ],
+    "tips": [
+      "حمّر الفطر لحد ما ينشّف مية، وحط الجبنة على نص التورتيلا بس وقفّلها قبل ما تحمّرها في طاسة جافة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-012"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.890Z",
+  "sources": [
+    "https://xawaash.com/ar/recipes/quesadillas/"
+  ],
+  "coreIds": [
+    "bread",
+    "mozzarella",
+    "mushroom",
+    "pepper"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "sandwich",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

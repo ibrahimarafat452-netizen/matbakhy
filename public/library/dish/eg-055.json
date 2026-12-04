@@ -1,0 +1,137 @@
+{
+  "id": "eg-055",
+  "name": "جمبري بالصلصة",
+  "recipe": {
+    "name": "جمبري بالصلصة",
+    "description": "جمبري بالصلصة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "جمبري متنضف",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مكعبات",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مكعبات صغيرة",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر حار شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شمر",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في طاسة وقطع البصل مكعبات وقلبه مع التوابل لحد ما يتغير لونه."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم مكعبات والفلفل الحار شرايح."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الثوم المفروم واستمر في التقليب."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الجمبري وشوية مية وسيبه يستوي حوالي 5-7 دقايق لحد ما يستوي تمامًا (الجمبري يبقى معتم مش شفاف)، وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "نضّف الجمبري وشيل الخيط الأسود من ضهره، ونزّله على الصلصة المتسبكة في الآخر خمس دقايق بس لأنه بيقسو لو اتطول."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-055"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.872Z",
+  "sources": [
+    "https://www.elmostaqbal.com/553560/%d8%b7%d8%b1%d9%8a%d9%82%d8%a9-%d8%b9%d9%85%d9%84-%d8%a7%d9%84%d8%ac%d9%85%d8%a8%d8%b1%d9%8a-%d8%a8%d8%a7%d9%84%d8%b5%d9%84%d8%b5%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84%d9%85%d9%86%d8%b2%d9%84-%d9%85%d8%ab/"
+  ],
+  "coreIds": [
+    "shrimp",
+    "tomato",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}

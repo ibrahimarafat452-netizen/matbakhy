@@ -1,0 +1,124 @@
+{
+  "id": "ar-003",
+  "name": "بابا غنوج",
+  "recipe": {
+    "name": "بابا غنوج",
+    "description": "بابا غنوج، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 6,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 35,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفلة خضرا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفلة حارة حسب الرغبة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون حسب الرغبة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اشوي الباذنجان بقشره في الفرن على 190 درجة لمدة حوالي 20 دقيقة لحد ما يطري من جوه تمامًا."
+      },
+      {
+        "order": 2,
+        "instruction": "شيل القشر وحط الباذنجان مع الفلفل والثوم في الخلاط واضربهم لحد ما يتجانسوا."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطحينة والخل والملح والفلفل وقلب كويس، ودوق وظبط الطعم على مزاجك."
+      },
+      {
+        "order": 4,
+        "instruction": "زين الطبق بحبات رمان أو زيت زيتون أو ورق بقدونس وقدمه."
+      }
+    ],
+    "tips": [
+      "سيب الباذنجان المشوي يتصفى في مصفاة ربع ساعة بعد التقشير، ميته لو نزلت في البابا غنوج بتمرمر طعمه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-003"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.907Z",
+  "sources": [
+    "https://www.taabkh.com/وصفة/سلطات/78-طريقة-عمل-بابا-غنوج"
+  ],
+  "coreIds": [
+    "eggplant",
+    "tahini",
+    "lemon",
+    "pepper"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

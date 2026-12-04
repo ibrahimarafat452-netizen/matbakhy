@@ -1,0 +1,130 @@
+{
+  "id": "tb-045",
+  "name": "فتة عدس بالعيش والخل والثوم",
+  "cuisine": "مصري",
+  "coreIds": [
+    "lentils",
+    "bread"
+  ],
+  "recipe": {
+    "id": "tb-045",
+    "name": "فتة عدس بالعيش والخل والثوم",
+    "description": "عيش محمص ومنقوع في شوربة عدس بصلصة خل وثوم.",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 35,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "عدس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "عيش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العدس واسلقه في المية 25 دقيقة لحد ما يتفتت، وضيف الملح.",
+        "durationMinutes": 25
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع العيش مكعبات وحمّصه في الفرن على 190 درجة أو في الطاسة 7 دقايق.",
+        "durationMinutes": 7
+      },
+      {
+        "order": 3,
+        "instruction": "سخّن الزيت وحمّر الثوم المفروم 30 ثانية وضيف الخل والكمون ودوّبهم في شوية من شوربة العدس.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "حط العيش في الطبق وصب فوقه العدس والصلصة، وقدّمه بالبصل المحمّر لو حابب.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "اعصر الخل والثوم على العدس في آخر لحظة، وفُت العيش المحمّص قبل التقديم بدقيقة عشان يفضل فيه قرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

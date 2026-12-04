@@ -1,0 +1,118 @@
+{
+  "id": "mt-046",
+  "name": "سجق بالطماطم والفلفل",
+  "recipe": {
+    "id": "mt-046",
+    "name": "سجق بالطماطم والفلفل",
+    "description": "سجق بقري مع طماطم وفلفل.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سجق بقري",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع السجق شرائح وحمّره في طاسة 5 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف البصل والفلفل شرائح والثوم وقلّب 4 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المبشورة والملح."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي واتركه على نار هادية 10 دقايق لحد ما الصلصة تتسبك — السجق لازم يستوي تمامًا من جوه."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمه مع عيش بلدي."
+      }
+    ],
+    "tips": [
+      "السجق البقري يتخرم بالشوكة قبل التحمير عشان ماينفجرش، والفلفل والطماطم يتحطوا مع الدهن اللي نزل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "sujuk",
+    "tomato",
+    "pepper",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

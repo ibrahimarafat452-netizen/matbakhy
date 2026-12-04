@@ -1,0 +1,190 @@
+{
+  "id": "wd-014",
+  "name": "تشيلي كون كارني",
+  "recipe": {
+    "name": "تشيلي كون كارني",
+    "description": "تشيلي كون كارني، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 5,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أحمر متقطع",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا وكمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة لحمة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية سخنة",
+        "quantity": 300,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مردقوش",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فاصوليا حمرا",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حمص",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ذرة حلوة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp"
+      },
+      {
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في طاسة سخن الزيت دقيقة أو اتنين وضيف البصل وحركه 5 دقايق لحد ما يدبل."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفلفل والبابريكا والكمون واطبخهم 5 دقايق مع التحريك المستمر."
+      },
+      {
+        "order": 3,
+        "instruction": "في طاسة تانية شوح اللحمة المفرومة لحد ما لونها يتغير، وضيفها على خليط البصل وارفع النار وحرك 5 دقايق لحد ما اللحمة تستوي (ميفضلش فيها وردي)."
+      },
+      {
+        "order": 4,
+        "instruction": "دوب مكعب المرقة في المية السخنة وصبه على اللحمة."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الطماطم المفرومة والمردقوش ونكه بالملح والفلفل، وضيف معجون الطماطم واخلط كويس وسيبها تغلي على نار هادية، وغطي الطاسة 10 دقايق."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف الفاصوليا والحمص والذرة وسيب الخليط يغلي 10 دقايق، وبعدين غطيه واطفي النار وسيب الطبق يرتاح 10 دقايق قبل التقديم."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمه مع أرز أبيض وجبنة شيدر وزبادي."
+      }
+    ],
+    "tips": [
+      "حمّر اللحمة جامد قبل الفلفل والبابريكا والكمون، وسيب التشيلي يتسبّك نص ساعة على الأقل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-014"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.890Z",
+  "sources": [
+    "https://www.atyabtabkha.com/recipe/%d8%aa%d8%b4%d9%8a%d9%84%d9%8a-%d9%83%d9%88%d9%86-%d9%83%d8%a7%d8%b1%d9%86%d9%8a-%d9%81%d8%ae%d8%a7%d9%85%d8%a9-%d8%a7%d9%84%d8%b7%d8%b9%d9%85-%d8%a7%d9%84%d9%85%d9%83%d8%b3%d9%8a%d9%83%d9%8a-2688886"
+  ],
+  "coreIds": [
+    "minced_beef",
+    "red_beans",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

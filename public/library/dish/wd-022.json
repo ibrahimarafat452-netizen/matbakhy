@@ -1,0 +1,244 @@
+{
+  "id": "wd-022",
+  "name": "كاري خضار",
+  "recipe": {
+    "name": "كاري خضار",
+    "description": "كاري خضار، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "زيت نباتي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل طازج مفروم",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أوراق كزبرة مفرومة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مسحوق كاري",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "هيل",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بطاطسية مكعبات",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر متقطع",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة متقطعة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "باذنجان مقشر ومتقطع",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرنبيط زهيرات",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نعناع مفروم للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بسلة (بازلاء)",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الزيت في حلة على نار متوسطة وشوح البصل دقايق لحد ما يدبل وياخد لون دهبي."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الثوم والزنجبيل والكاري والشطة والهيل وسيبهم دقيقتين."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم المفرومة والمعجون وحرك كويس."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الزبادي وسيب الخليط يغلي، ووطي النار 6 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "اضرب الخليط في الخلاط لحد ما يبقى صلصة ناعمة."
+      },
+      {
+        "order": 6,
+        "instruction": "رجعه للحلة وصب المية وضيف البطاطس والجزر والكوسة والبسلة."
+      },
+      {
+        "order": 7,
+        "instruction": "سيبه يغلي ووطي النار 10 دقايق لحد ما الخضار يستوي."
+      },
+      {
+        "order": 8,
+        "instruction": "ضيف الباذنجان والقرنبيط وحرك شوية وسيبهم على نار هادية 10 دقايق تانيين لحد ما يستووا."
+      },
+      {
+        "order": 9,
+        "instruction": "الخضار استوى لما الشوكة تدخل في البطاطس بسهولة."
+      },
+      {
+        "order": 10,
+        "instruction": "قدمه مزين بالنعناع."
+      }
+    ],
+    "tips": [
+      "اشوح الكاري مع البصل في الزيت أول ما يخف عشان يفتح طعمه، وضيف الزبادي آخر حاجة على نار واطية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-022"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.892Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/34955/%D8%AE%D8%B6%D8%A7%D8%B1-%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D8%B1%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A%D8%A9/%D9%88%D8%B5%D9%81%D8%A7%D8%AA-%D8%B7%D8%A8%D8%AE/%D9%88%D8%B5%D9%81%D8%A7%D8%AA",
+    "https://www.maggiarabia.com/ar/recipes/%D9%83%D8%A7%D8%B1%D9%8A-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1"
+  ],
+  "coreIds": [
+    "curry",
+    "potato",
+    "carrot",
+    "zucchini",
+    "peas"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

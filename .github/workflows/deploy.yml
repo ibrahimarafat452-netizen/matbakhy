@@ -1,0 +1,106 @@
+name: deploy
+
+# CI/CD for مطبخي (matbakhy).
+# Push to main -> full gate -> production deploy.
+# Push to any other branch and pull requests -> full gate -> preview deploy only.
+# Any failing step blocks the deploy. Cloudflare Pages deployments are atomic:
+# users keep the old version until the new one is fully uploaded and promoted.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  gate:
+    name: typecheck, lint, unit, secret scan, e2e, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: bash scripts/secret-scan.sh
+      - name: e2e (ui)
+        run: npm run test:e2e
+      - run: npm run build
+        env:
+          # Public Turnstile site key (same value as TURNSTILE_SITEKEY in wrangler.toml);
+          # without it the client ships with the challenge disabled and every generate is 403.
+          VITE_TURNSTILE_SITE_KEY: 0x4AAAAAAGbRmw_4IzQm6qad
+      - name: Upload dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  deploy:
+    name: deploy to Cloudflare Pages
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      # Checkout is required: wrangler picks up Pages Functions from functions/ in the repo root.
+      # Without it the deploy ships static-only and /api/* falls through to the SPA (405 on POST).
+      - uses: actions/checkout@v4
+      # wrangler bundles functions/ at deploy time; it needs the project's dependencies installed.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Deploy production
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npx --yes wrangler@4 pages deploy dist --project-name=matbakhy --branch=main --commit-hash=${{ github.sha }}
+      - name: Deploy preview
+        if: "!(github.event_name == 'push' && github.ref == 'refs/heads/main')"
+        run: npx --yes wrangler@4 pages deploy dist --project-name=matbakhy --branch=${{ github.head_ref || github.ref_name }} --commit-hash=${{ github.sha }}
+      - name: Verify the deployment actually serves the API
+        run: |
+          set -e
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            BASE="https://matbakhy.pages.dev"
+          else
+            BRANCH=$(echo "${{ github.head_ref || github.ref_name }}" | tr '/' '-')
+            BASE="https://${BRANCH}.matbakhy.pages.dev"
+          fi
+          # Propagation can take a moment; retry before declaring failure.
+          for i in $(seq 1 18); do
+            CT=$(curl -s -o /tmp/health.json -w '%{content_type}' "$BASE/api/health" || true)
+            if echo "$CT" | grep -q 'application/json' && jq -e '.ok == true' /tmp/health.json >/dev/null 2>&1; then
+              break
+            fi
+            if [ "$i" = "18" ]; then
+              echo "::error::$BASE/api/health did not return JSON {ok:true} (got content-type '$CT') — functions/ likely missing from the deploy"
+              exit 1
+            fi
+            sleep 10
+          done
+          # The generate function must answer with a typed error (400/403), never 405 (static fallback).
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$BASE/api/recipes/generate" -H 'content-type: application/json' --data '{}')
+          if [ "$CODE" = "405" ]; then
+            echo "::error::POST $BASE/api/recipes/generate returned 405 — the function is not deployed"
+            exit 1
+          fi
+          echo "API live at $BASE (health JSON ok, generate answered $CODE)"

@@ -1,0 +1,184 @@
+{
+  "id": "eg-067",
+  "name": "شوربة عدس",
+  "recipe": {
+    "name": "شوربة عدس",
+    "description": "شوربة عدس، طبق مصري",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس أصفر مغسول كويس",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة متوسطة متقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزرة متوسطة متقطعة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم متقطعة",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة حسب الرغبة (اختياري)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون أو زيت عادي",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية أو شوربة خضار",
+        "quantity": 7,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عيش محمص مقرمش",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتقديم"
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العدس 3 مرات لحد ما المية تصفي."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن الزيت في حلة كبيرة على نار متوسطة عالية وشوح البصل، وبعدين الجزر لحد ما ياخد لون خفيف."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الطماطم والثوم والبهارات وقلب لحد ما معجون الطماطم يتحمر شوية."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف العدس المغسول وقلب، وبعدين المية أو الشوربة والملح، وسيبها تغلي."
+      },
+      {
+        "order": 5,
+        "instruction": "غطي الحلة وقلل النار وسيبها تغلي بهدوء حوالي 30 دقيقة لحد ما العدس والخضار يطراوا تمامًا."
+      },
+      {
+        "order": 6,
+        "instruction": "اضرب الشوربة بالخلاط لحد ما تبقى ناعمة وكريمية، ودوق الملح."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمها سخنة مع عيش محمص وليمون."
+      }
+    ],
+    "tips": [
+      "اطحن الشوربة بالخلاط بعد ما تستوي، ولو لقيتها تقيلة خفّفها بمية سخنة، شوربة العدس لازم تكون ناعمة من غير تكات."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-067"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.870Z",
+  "sources": [
+    "https://amwhatieat.com/egyptian-red-lentil-soup-shorbat-ads/"
+  ],
+  "coreIds": [
+    "lentils",
+    "onion",
+    "carrot",
+    "cumin"
+  ],
+  "cuisine": "مصري",
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

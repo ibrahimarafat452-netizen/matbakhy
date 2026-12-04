@@ -1,0 +1,119 @@
+{
+  "id": "tb-010",
+  "name": "طاجن سبانخ بالجبنة البيضاء",
+  "cuisine": "مصري",
+  "coreIds": [
+    "spinach",
+    "white_cheese"
+  ],
+  "recipe": {
+    "id": "tb-010",
+    "name": "طاجن سبانخ بالجبنة البيضاء",
+    "description": "سبانخ مع جبنة بيضاء مفتتة وبيض، تتسوّى في الفرن.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 29,
+    "totalTimeMinutes": 44,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سبانخ",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيض",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شبت",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 190 درجة. حمّر البصل في الزيت 4 دقايق وضيف السبانخ المقطّعة وقلّب 5 دقايق وصفّيها.",
+        "durationMinutes": 9
+      },
+      {
+        "order": 2,
+        "instruction": "فتّت الجبنة واخلطها مع البيض والشبت والسبانخ والملح.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 3,
+        "instruction": "افرد الخليط في طاجن مدهون زيت.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "ادخله الفرن على 190 درجة لمدة 25 دقيقة لحد ما الوش يحمّر ويتماسك.",
+        "durationMinutes": 25
+      },
+      {
+        "order": 5,
+        "instruction": "سيبه 5 دقايق وقدّمه.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "اعصر السبانخ من ميتها كويس قبل الطاجن، ودوق الجبنة البيضاء قبل ما تملّح لأنها بتبقى مالحة لوحدها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

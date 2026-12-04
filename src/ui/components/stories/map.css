@@ -1,0 +1,9 @@
+/* Food map motion: transform and opacity only. Every loop is switched off by the one reduced-motion media query. */
+.nm-ring { transform-box: fill-box; transform-origin: center; animation: nm-ring 2.4s ease-in-out infinite; }
+@keyframes nm-ring { 0%, 100% { transform: scale(1); opacity: .9; } 50% { transform: scale(1.05); opacity: .45; } }
+.nm-shimmer { animation: nm-shimmer 7s ease-in-out infinite; }
+@keyframes nm-shimmer { 0%, 100% { opacity: .1; } 50% { opacity: .45; } }
+.nm-wave { animation: nm-bob 4s ease-in-out infinite; }
+.nm-sail { animation: nm-bob 4s ease-in-out infinite; animation-delay: -1.3s; }
+@keyframes nm-bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } }
+@media (prefers-reduced-motion: reduce) { .nm-ring, .nm-shimmer, .nm-wave, .nm-sail { animation: none !important; } }

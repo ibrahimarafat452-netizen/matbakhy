@@ -1,0 +1,155 @@
+{
+  "id": "eg-025",
+  "name": "رقاق باللحمة",
+  "recipe": {
+    "name": "رقاق باللحمة",
+    "description": "رقاق باللحمة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 110,
+    "totalTimeMinutes": 120,
+    "difficulty": "hard",
+    "ingredients": [
+      {
+        "name": "رقاق ناشف",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق (لو هتعمل الرقاق بيتي)",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "مية دافية (لعجينة الرقاق)",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "كيلو لحمة بقري مكعبات للسلق",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن بلدي",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مدقوق",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "خل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": true
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "لو هتعمل الرقاق بنفسك: اعجن الدقيق بالمية والملح لحد ما يبقى عجين مش لاصق، قطعه كور، افرد كل كورة رقيقة جدًا واخبزها على صاج سخن لحد ما تنشف وتقرمش (لو الرقاق جاهز اتخطى الخطوة دي)."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق اللحمة مع البصل والحبهان وورق اللورا ساعة ونص لحد ما تطرى، وصف الشوربة السخنة.",
+        "durationMinutes": 90
+      },
+      {
+        "order": 3,
+        "instruction": "بلل كل رقاقة بالشوربة السخنة وافرشها في صنية، ورش بين الطبقات نقاط سمن.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 4,
+        "instruction": "كمّل الطبقات لحد ما تخلص، واسقي الوش بشوربة كتير.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 5,
+        "instruction": "رتب قطع اللحمة على الوش وادخلها فرن على 190 درجة لمدة 10 دقايق، وقدمها سخنة — اللحمة الحمرا لازم تستوي من جوه: مفيش لون وردي والعصارة صافية.",
+        "durationMinutes": 10
+      }
+    ],
+    "tips": [
+      "انقع أرغفة الرقاق في مرق اللحمة السخنة لحد ما تطرى وتتشرب، ورصها طبقة طبقة مع السمن عشان متنشفش في الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-025"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.851Z",
+  "sources": [
+    "https://cardoon.com/recipes/roqaq",
+    "https://scarfgalfood.com/2020/06/09/egyptian-roqaq-dough/"
+  ],
+  "coreIds": [
+    "roqaq",
+    "beef",
+    "ghee"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

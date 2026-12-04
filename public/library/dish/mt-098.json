@@ -1,0 +1,119 @@
+{
+  "id": "mt-098",
+  "name": "سلطة فراخ بالزبادي والخيار",
+  "recipe": {
+    "id": "mt-098",
+    "name": "سلطة فراخ بالزبادي والخيار",
+    "description": "سلطة فراخ مسلوقة بالزبادي.",
+    "mealType": "lunch",
+    "dishType": "salad",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "صدر فراخ مسلوق",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خيارة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زبادي",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق الصدور 25 دقيقة لحد ما تستوي وسيبها تبرد."
+      },
+      {
+        "order": 2,
+        "instruction": "فتّتها أو قطّعها مكعبات."
+      },
+      {
+        "order": 3,
+        "instruction": "قطّع الخيار والطماطم مكعبات."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط الزبادي مع الليمون والملح والفلفل."
+      },
+      {
+        "order": 5,
+        "instruction": "اخلط كله وقدمها بارد."
+      }
+    ],
+    "tips": [
+      "قطّع الفراخ المسلوقة وهي لسه دافية في الزبادي، وضيف الخيار بالآخر عشان ماينزّش مية ويسيّح السلطة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "chicken",
+    "cucumber",
+    "tomato",
+    "yogurt"
+  ],
+  "cuisine": "متوسطي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

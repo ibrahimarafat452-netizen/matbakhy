@@ -1,0 +1,117 @@
+{
+  "id": "mt-050",
+  "name": "لحمة مفرومة بالبصل والفلفل",
+  "recipe": {
+    "id": "mt-050",
+    "name": "لحمة مفرومة بالبصل والفلفل",
+    "description": "لحمة مفرومة سوتيه بالفلفل.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حمّر البصل المفروم في الزيت 4 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف اللحمة المفرومة وقلّبها 8 دقايق لحد ما تستوي كويس وتتفتت."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الفلفل المقطع والملح والفلفل الأسود والكمون."
+      },
+      {
+        "order": 4,
+        "instruction": "اتركها على نار هادية 5 دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "قدمها في عيش بلدي أو مع أرز."
+      }
+    ],
+    "tips": [
+      "الفلفل الأخضر يتقطع شرايح ويتحط في المفروم المحمّر في آخر الوقت عشان يفضل فيه قرمشة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "pepper",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

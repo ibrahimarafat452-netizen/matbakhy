@@ -1,0 +1,162 @@
+{
+  "id": "ar-010",
+  "name": "مسخن فلسطيني",
+  "recipe": {
+    "name": "مسخن فلسطيني",
+    "description": "مسخن فلسطيني، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "قطع أفخاذ فراخ",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون بكر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصل أبيض متقطع خشن",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سماق",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بهارات مطحونة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "هيل مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون مطحون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صنوبر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عيش للتقديم",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ليمونة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 175 درجة، واخلط البهارات والهيل والكمون والسماق في وعاء صغير."
+      },
+      {
+        "order": 2,
+        "instruction": "تبل الفراخ بالملح وافركها بنص كمية البهارات كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "سخن نص كوب من الزيت في طاسة واشوح الفراخ 3 لـ5 دقايق لكل جهة لحد ما تاخد لون بني دهبي، وطلعها وسيب الدهن في الطاسة."
+      },
+      {
+        "order": 4,
+        "instruction": "في نفس الطاسة شوح البصل على نار عالية مع كشط القاع 18 لـ25 دقيقة لحد ما يطري وياخد لون دهبي، ورش باقي البهارات وقلب 30 ثانية."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف نص كوب مية وتبل بالملح وارجع الفراخ للطاسة وسيبها من غير غطا 30 لـ35 دقيقة لحد ما السوايل تنشف والفراخ تستوي تمامًا وتبقى السوايل اللي بتطلع منها صافية."
+      },
+      {
+        "order": 6,
+        "instruction": "سيب الفراخ ترتاح 10 دقايق في الطاسة."
+      },
+      {
+        "order": 7,
+        "instruction": "قلي الصنوبر في معلقة زيت على نار متوسطة حوالي 3 دقايق لحد ما ياخد لون دهبي وتطلع ريحته، وتبله برشة ملح."
+      },
+      {
+        "order": 8,
+        "instruction": "رتب العيش الدافي في طبق ووزع عليه البصل والفراخ وانثر الصنوبر ورش سماق زيادة وعصرة ليمون وقدمه."
+      }
+    ],
+    "tips": [
+      "دبغ البصل في زيت الزيتون على نار هادية لحد ما يدبل ويتحمر، وحط من زيته على العيش وهو بيتحمص تحت الفراخ."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-010"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.909Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/20483/مسخن-فلسطيني/وصفات-طبخ/وصفات"
+  ],
+  "coreIds": [
+    "chicken",
+    "onion",
+    "sumac",
+    "bread"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "eg-050",
+  "name": "جلاش باللحمة المفرومة",
+  "recipe": {
+    "name": "جلاش باللحمة المفرومة",
+    "description": "جلاش باللحمة المفرومة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 8,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 60,
+    "totalTimeMinutes": 70,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لفة جلاش (رقائق)",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل مفروم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم بودرة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معلقة صغيرة بهارات مشكلة",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للدهن (أو نصه زيت ونصه سمنة مدوبة)",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخن الفرن على 175 درجة، وحط رقائق الجلاش بين فوطتين مبلولين بلول خفيف عشان ما تنكسرش وانت شغال."
+      },
+      {
+        "order": 2,
+        "instruction": "اعمل الحشو: شوح البصل في معلقة زيت، وضيف اللحمة المفرومة وقلبها لحد ما تتحمر وتستوي تمامًا، وصفي أي دهن زايد، وتبّل بالثوم البودرة والبهارات وملح وفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "في صينية مدهونة رص 3-4 رقائق جلاش وادهن الوش بكرم بالزيت، وكرر لحد ما تخلص نص الرقائق."
+      },
+      {
+        "order": 4,
+        "instruction": "وزع حشو اللحمة بالتساوي، وكمل باقي الرقائق بنفس الطريقة: 3-4 رقائق ودهن لحد الآخر."
+      },
+      {
+        "order": 5,
+        "instruction": "ادهن الوش الأخير كويس، وقطع الجلاش مربعات قبل الفرن."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخله الفرن على 190 درجة، على الرف الأوسط، 45-60 دقيقة لحد ما ياخد لون دهبي ويقرمش، وتابعه في الآخر عشان ما يتحرقش، وقدمه دافي."
+      }
+    ],
+    "tips": [
+      "غطي لفة الجلاش بفوطة نضيفة مبلولة وانت بتشتغل، الرقائق بتنشف وتتكسر في دقايق لو اتسابت مكشوفة في الهوا."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-050"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.862Z",
+  "sources": [
+    "https://www.themediterraneandish.com/phyllo-meat-pie-recipe-egyptian-goulash/"
+  ],
+  "coreIds": [
+    "phyllo",
+    "minced_beef",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

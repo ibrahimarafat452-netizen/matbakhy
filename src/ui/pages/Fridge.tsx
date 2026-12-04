@@ -1,0 +1,257 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { CATALOG, useStore } from '../app/store';
+import type { MealType } from '../contract';
+import type { TaxonomyCategory } from '../../contract/taxonomy';
+import { OPENING_SCENE } from '../components/home/sceneFlag';
+import { S } from '../strings/ar';
+import { ContextBar } from '../components/world/ContextBar';
+import { SPREAD_WORD } from '../components/spread/copy';
+import { UX2, WORLD } from '../components/world/worldFlag';
+import { ev } from '@/lib/ev';
+import { addCustom, getCustom, removeCustom, useCustom } from '../components/ux2/customStore';
+import { U } from '../components/ux2/copy';
+import '../components/fridge/fridge-scene.css';
+
+/** Interactive fridge scene v2 - designer spec fridge-v2-spec (2026-12-02), the owner's seven points from the
+ *  8:34 voice note. One connected scene, zero page hops: shamsoon intro + meal pick -> camera zoom (1->1.65) ->
+ *  wide single-column ingredient cards (image + name + check circle) -> one bottom sheet (servings + prefs with
+ *  defaults) -> results. No bottom nav, no basket bubble; picks show in a top counter. Behind VITE_OPENING_SCENE.
+ *  Touch-layer lesson from dc7fc41: every transparent overlay over the scene is pointer-events:none. */
+const MEALS: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack', 'any'];
+type PrefId = 'any' | 'healthy' | 'quick' | 'budget' | 'full';
+const PREFS: PrefId[] = UX2 ? ['any', 'healthy', 'quick', 'budget', 'full'] : ['any', 'healthy', 'quick', 'budget'];
+
+const GROUPS: { id: TaxonomyCategory; name: string; color: string }[] = [
+  { id: 'protein', name: S.fridge.catProtein, color: '#C0522F' },
+  { id: 'vegetables', name: S.fridge.catVeg, color: '#4E7C3A' },
+  { id: 'carbs', name: S.fridge.catCarbs, color: '#B4781F' },
+  { id: 'dairy', name: S.fridge.catDairy, color: '#437AA0' },
+  { id: 'extras', name: S.fridge.catExtras, color: '#7a5aa0' },
+];
+
+export default function Fridge() {
+  const nav = useNavigate();
+  const loc = useLocation();
+  const { set, mealType: storeMeal, selection: storeSel, servings: storeServings } = useStore();
+  // entered from the kitchen world: the meal is already chosen on the board, so no meal chips; the door opens by itself
+  const fromWorld = WORLD && (loc.state as { from?: string } | null)?.from === 'world';
+  const tiles = CATALOG.filter((c) => c.image);
+  const [geom, setGeom] = useState({ s: 1, oy: 0 });
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // cover-mapping against the stage box (the app column caps at 430px): same maths as the stove pots
+    const measure = () => {
+      const el = stageRef.current; if (!el) return;
+      const vw = el.clientWidth, vh = el.clientHeight;
+      const sc = Math.max(vw / 822, vh / 1461);
+      setGeom({ s: sc, oy: (1461 * sc - vh) / 2 });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, []);
+  const [open, setOpen] = useState(false);
+  const [meal, setMeal] = useState<MealType>(fromWorld ? storeMeal : 'any');
+  // UX2: coming back to edit keeps the picks (the store holds them until the meal is finished)
+  const [picked, setPicked] = useState<string[]>(() => (UX2 ? storeSel.map((x) => x.id).filter((id) => CATALOG.some((c) => c.id === id && c.image) || getCustom().some((c) => c.id === id)) : []));
+  const custom = useCustom();
+  const [typed, setTyped] = useState('');
+  const [addMsg, setAddMsg] = useState('');
+  const [sheet, setSheet] = useState(false);
+  const [servings, setServings] = useState(UX2 ? storeServings : 2);
+  const [prefSet, setPrefSet] = useState<PrefId[]>([]);
+  const togglePref = (p: PrefId) => setPrefSet((cur) => (p === 'any' ? [] : !UX2 ? [p] : cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
+  const isOn = (p: PrefId) => (p === 'any' ? prefSet.length === 0 : prefSet.includes(p));
+  const [pose, setPose] = useState<'wave' | 'cheer'>('wave');
+  const [cat, setCat] = useState<'all' | TaxonomyCategory>('all');
+  // temporary debug instrumentation (?debug=1) per main 8:30: visible on-screen tap log for the owner's phone
+  const debug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('debug') === '1';
+  const [taps, setTaps] = useState<string[]>([]);
+  useEffect(() => {
+    if (!debug) return;
+    const h = (e: PointerEvent) => {
+      const t = e.target as HTMLElement | null;
+      const cls = (t?.className ?? '').toString().split(' ').slice(0, 2).join('.');
+      setTaps((prev) => [`${Math.round(e.clientX)},${Math.round(e.clientY)} ${t?.tagName ?? '?'}.${cls}`, ...prev].slice(0, 6));
+    };
+    window.addEventListener('pointerdown', h, true);
+    return () => window.removeEventListener('pointerdown', h, true);
+  }, [debug]);
+
+  useEffect(() => {
+    if (!fromWorld) return;
+    const t = window.setTimeout(() => { setOpen(true); setPose('cheer'); window.setTimeout(() => setPose('wave'), 1600); }, 350);
+    return () => window.clearTimeout(t);
+  }, [fromWorld]);
+
+  useEffect(() => {
+    if (!OPENING_SCENE) nav('/', { replace: true });
+  }, [nav]);
+
+  const pickMeal = useCallback((m: MealType) => {
+    setMeal(m);
+    setOpen((was) => {
+      if (was) return was;
+      setPose('cheer');
+      window.setTimeout(() => setPose('wave'), 1600);
+      if ('vibrate' in navigator) navigator.vibrate(10);
+      return true;
+    });
+  }, []);
+
+  const toggle = useCallback((id: string) => {
+    setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  }, []);
+  // UX2: keep the store copy in step with the picks, so leaving (phone back, gear) and returning loses nothing
+  useEffect(() => {
+    if (!UX2) return;
+    const chosen = [...tiles.filter((t) => picked.includes(t.id)).map((t) => ({ id: t.id, nameAr: t.nameAr })), ...getCustom().filter((c) => picked.includes(c.id))];
+    set({ selection: chosen });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [picked]);
+
+  const go = useCallback(() => {
+    const chosen = [...tiles.filter((t) => picked.includes(t.id)).map((t) => ({ id: t.id, nameAr: t.nameAr })), ...(UX2 ? getCustom().filter((c) => picked.includes(c.id)) : [])];
+    set({
+      selection: chosen, // Loading guards on selection; lastSelection is the restore copy
+      lastSelection: chosen,
+      mealType: meal,
+      servings,
+      // أي حاجة = all off, صحي = healthy, سريعة = quick, اقتصادية = economy (sent to the API and applied server-side).
+      // «كمّل سفرتك» = complete (a spread, not a filter).
+      prefs: { healthy: prefSet.includes('healthy'), quick: prefSet.includes('quick'), economy: UX2 && prefSet.includes('budget'), complete: UX2 && prefSet.includes('full') },
+    });
+    ev('ingredients_pick');
+    nav('/loading');
+  }, [tiles, picked, meal, servings, prefSet, set, nav]);
+
+  if (!OPENING_SCENE) return null;
+  const stageCls = `fridge-stage${open ? ' zoom' : ''}${picked.length ? ' has' : ''}${sheet ? ' sheetup' : ''}`;
+  const bubble = sheet || open ? '' : picked.length ? S.fridge.picked : open ? S.fridge.openBubble : S.fridge.introBubble;
+  return (
+    <div ref={stageRef} className={stageCls} role="main" aria-label={S.fridge.title}>
+      <div className="artwrap">
+        <div className={`plate${WORLD ? ' pill' : ''}`} style={{ top: (WORLD ? 0.955 : 0.645) * 1461 * geom.s - geom.oy }}>{S.app.credit}</div>
+        <img className="art closed" src="/art/scene/fridge-closed-2x.webp" alt="" draggable={false} />
+        <img className="art open" src="/art/scene/fridge-open-2x.webp" alt="" draggable={false} aria-hidden={!open} />
+      </div>
+      <div className="burst" aria-hidden />
+
+      {fromWorld ? (
+        <ContextBar ingredients={picked.length} />
+      ) : (
+        <div className="topbar" aria-hidden={!open}>
+          <span className="tag">{S.meals[meal]}</span>
+          <span className="tag" aria-live="polite"><b>{picked.length}</b> {S.fridge.countSuffix}</span>
+        </div>
+      )}
+
+      <div className="rail" role="tablist" aria-label={S.fridge.catTitle} aria-hidden={!open}>
+        {[{ id: 'all' as const, name: S.fridge.catAll, color: '#7a3d12' }, ...GROUPS.filter((g) => tiles.some((t) => t.category === g.id))].map((g) => (
+          <button key={g.id} type="button" role="tab" aria-selected={cat === g.id} tabIndex={open ? 0 : -1}
+            className={`cat${cat === g.id ? ' on' : ''}`} style={{ ['--cc' as string]: g.color }} onClick={() => setCat(g.id)}>
+            <span className="ic" aria-hidden /><span className="cn">{g.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="gridpanel" aria-hidden={!open}>
+        <div className="gscroll" role="group" aria-label={S.fridge.title}>
+          {UX2 && (
+            <section className="addbox" aria-label={U.fridge.addTitle}>
+              <div className="addtitle">{U.fridge.addTitle}</div>
+              <form className="addrow" onSubmit={(e) => {
+                e.preventDefault();
+                const r = addCustom(typed);
+                if (r.ok) {
+                  const tile = tiles.some((t) => t.id === r.ing.id);
+                  if (tile) removeCustom(r.ing.id); // a known ingredient with a tile in the fridge: just pick that tile
+                  setPicked((p) => (p.includes(r.ing.id) ? p : [...p, r.ing.id])); setTyped('');
+                  setAddMsg(r.known ? U.fridge.found(r.ing.nameAr) : U.fridge.added);
+                  if (tile) setCat('all');
+                }
+                else if (r.reason === 'exists') setAddMsg(U.fridge.exists);
+                else setAddMsg(r.reason === 'long' ? U.fridge.limit : '');
+              }}>
+                <input value={typed} onChange={(e) => { setTyped(e.target.value); setAddMsg(''); }} placeholder={U.fridge.addPlaceholder} maxLength={60} aria-label={U.fridge.addPlaceholder} enterKeyHint="done" tabIndex={open ? 0 : -1} />
+                <button type="submit" disabled={!typed.trim()} tabIndex={open ? 0 : -1}>{U.fridge.add}</button>
+              </form>
+              <div className="addmsg" aria-live="polite">{addMsg}</div>
+              {custom.length > 0 && (
+                <div className="addlist">{custom.map((c) => (
+                  <button key={c.id} type="button" className={`chip${picked.includes(c.id) ? ' on' : ''}`} aria-pressed={picked.includes(c.id)} tabIndex={open ? 0 : -1} onClick={() => toggle(c.id)}>{c.nameAr}</button>
+                ))}</div>
+              )}
+            </section>
+          )}
+          {GROUPS.filter((g) => (cat === 'all' || cat === g.id) && tiles.some((t) => t.category === g.id)).map((g) => {
+            const list = tiles.filter((t) => t.category === g.id);
+            return (
+              <section key={g.id}>
+                <div className="cathead" style={{ ['--cc' as string]: g.color }}><span>{g.name}</span><small>{list.length} {S.fridge.catCount}</small></div>
+                <div className="ggrid">
+                  {list.map((t) => {
+                    const on = picked.includes(t.id);
+                    return (
+                      <button key={t.id} type="button" className={`ing${on ? ' on' : ''}`} tabIndex={open ? 0 : -1}
+                        aria-pressed={on} onClick={() => toggle(t.id)}>
+                        <img src={t.image} alt="" loading="lazy" draggable={false} />
+                        <span className="nm">{t.nameAr}</span>
+                        <span className="ck" aria-hidden />
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+
+      <button type="button" className="next" onClick={() => setSheet(true)}>{S.fridge.next}</button>
+
+      {!fromWorld && <div className="intro">
+        <div className="mealtitle">{S.fridge.mealTitle}</div>
+        <div className="meals" role="radiogroup" aria-label={S.fridge.mealTitle}>
+          {MEALS.map((m) => (
+            <button key={m} type="button" role="radio" aria-checked={meal === m && open}
+              className={`meal${open && meal === m ? ' on' : ''}`} onClick={() => pickMeal(m)}>
+              {S.meals[m]}
+            </button>
+          ))}
+        </div>
+      </div>}
+
+      <div className="sheet" role="dialog" aria-label={S.fridge.sheetTitle} aria-hidden={!sheet}>
+        <h2>{S.fridge.sheetTitle}</h2>
+        <div className="q">{S.fridge.servingsQ}</div>
+        <div className="stepper">
+          <button type="button" aria-label={S.fridge.fewer} onClick={() => setServings((v) => Math.max(1, v - 1))}>−</button>
+          <div className="val"><span>{servings}</span><small>{S.fridge.servingsUnit}</small></div>
+          <button type="button" aria-label={S.fridge.more} onClick={() => setServings((v) => Math.min(12, v + 1))}>+</button>
+        </div>
+        <div className="q">{S.fridge.prefQ}</div>
+        <div className="prefs">
+          {PREFS.map((p) => (
+            <button key={p} type="button" className={`pref${isOn(p) ? ' on' : ''}`} aria-pressed={isOn(p)}
+              onClick={() => togglePref(p)}>
+              {p === 'any' ? S.fridge.prefAny : p === 'budget' ? S.fridge.prefBudget : p === 'full' ? SPREAD_WORD : S.prefs[p]}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="go" onClick={go}>{S.fridge.go}</button>
+      </div>
+
+      {bubble && <div className="bubble">{bubble}</div>}
+      <img className="shamsoon" src={pose === 'cheer' ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/wave.webp'} alt="" draggable={false} />
+
+      {debug && (
+        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 99, background: 'rgba(255,255,255,.95)', color: '#000', fontSize: 11, direction: 'ltr', padding: 4, fontFamily: 'monospace' }} data-testid="fridge-debug">
+          open={String(open)} sheet={String(sheet)} picked={picked.length} vw={window.innerWidth}x{window.innerHeight}
+          {taps.map((t, i) => <div key={i}>{t}</div>)}
+        </div>
+      )}
+    </div>
+  );
+}

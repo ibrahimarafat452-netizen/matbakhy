@@ -1,0 +1,142 @@
+{
+  "id": "mt-119",
+  "name": "رز بمرق الفراخ مع الفراخ المسلوقة",
+  "recipe": {
+    "name": "رز بمرق الفراخ مع الفراخ المسلوقة",
+    "description": "رز أبيض مسبّك في مرق الفراخ، وقطع الفراخ المسلوقة جنبه. أكلة بيت بسيطة وخفيفة.",
+    "mealType": "dinner",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 50,
+    "totalTimeMinutes": 60,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "فراخ مقطعة",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز مصري",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مقشرة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ورق لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "حبهان",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
+        "unit": "l",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط الفراخ في حلة مع المية والبصلة وورق اللورا والحبهان وملعقة ملح، وسيبها تغلي وشيل الرغوة."
+      },
+      {
+        "order": 2,
+        "instruction": "خفّف النار واتركها تسوّي 35 دقيقة لحد ما الفراخ تستوي، ولحد ما الفرخة تطلع عصارتها صافية من غير أي لون وردي جوه."
+      },
+      {
+        "order": 3,
+        "instruction": "طلّع الفراخ وصفّي المرق، واحتفظ بـ 3 أكواب منه."
+      },
+      {
+        "order": 4,
+        "instruction": "اغسل الرز وصفّيه، وسخّن السمن في حلة وقلّب الرز فيه دقيقتين."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف 3 أكواب مرق سخن وملح وفلفل، ودوّر على نار عالية لحد ما المرق يتشرب بالسطح."
+      },
+      {
+        "order": 6,
+        "instruction": "غطّي الحلة وقلل النار على الآخر 15 دقيقة، وبعدين اطفي النار وسيبها 5 دقايق قبل التقديم."
+      },
+      {
+        "order": 7,
+        "instruction": "قدم الرز مع الفراخ المسلوقة وشوية من المرق جنبه."
+      }
+    ],
+    "tips": [
+      "سخّن المرقة قبل ما تنزّل الرز عليها، وسيبها تغلي مرة واحدة وبعدين نار هادية وغطا مقفول عشان الحبة تفضل مفلفلة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "mt-119"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:00:00.000Z",
+  "coreIds": [
+    "chicken",
+    "rice",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking"
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+    "dinner",
+    "lunch"
+  ]
+}

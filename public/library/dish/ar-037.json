@@ -1,0 +1,114 @@
+{
+  "id": "ar-037",
+  "name": "حرشة",
+  "recipe": {
+    "name": "حرشة",
+    "description": "حرشة، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سميد ناعم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيكنج باودر",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة سيحة",
+        "quantity": 125,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.75,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط السميد والبيكنج باودر والسكر والملح في بولة وقلبهم كويس."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الزبدة السيحة وقلب لحد ما المكونات تتجانس."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف اللبن واعجن لحد ما تتكون عجينة طرية بس متماسكة."
+      },
+      {
+        "order": 4,
+        "instruction": "شكل كور صغيرة من العجينة وحطها في طبق مغطى عشان متنشفش وسيبها دقايق."
+      },
+      {
+        "order": 5,
+        "instruction": "سخن طاسة على نار متوسطة لهادية ودوس على كل كورة تبقى قرص تخين."
+      },
+      {
+        "order": 6,
+        "instruction": "اطبخ الحرشة 5 لـ10 دقايق لكل جهة على نار هادية لحد ما تبقى دهبية اللون وقدمها."
+      }
+    ],
+    "tips": [
+      "افرك السميد مع الزبدة السايحة بإيدك لحد ما يتشربها كله قبل اللبن، عشان الحرشة تطلع مفتتة ومدهنة مش معجونة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "ar-037"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.920Z",
+  "sources": [
+    "https://sahhawhana.com/كيفية_تحضير_الحرشة_المغربية"
+  ],
+  "coreIds": [
+    "semolina",
+    "butter",
+    "milk",
+    "sugar"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

@@ -1,0 +1,36 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { registerSW } from '@/lib/pwa';
+import { initEv } from '@/lib/ev';
+import { installGlobalErrorReporting } from '@/lib/reportError';
+import { App } from '@/ui/app/App';
+import { StoreProvider } from '@/ui/app/store';
+import { UX2 } from '@/ui/components/world/worldFlag';
+import { applyPrefs, usePrefs } from '@/ui/components/ux2/prefs';
+import '@/ui/styles/index.css';
+
+if (UX2) applyPrefs();
+installGlobalErrorReporting();
+initEv();
+registerSW();
+void import('@/lib/reminder').then((m) => (m.readReminder().enabled ? import('@/lib/pushClient').then((p) => p.refreshPushIfDue()) : undefined)).catch(() => {}); // keeps a push subscription fresh; no-op while the server flag is off
+
+/** UX2: the visitor's own «reduce motion» switch also reaches the framer-motion animations (the system setting keeps working too) */
+function Motion({ children }: { children: React.ReactNode }) {
+  const p = usePrefs();
+  return <MotionConfig reducedMotion={UX2 && p.reduceMotion ? 'always' : 'user'}>{children}</MotionConfig>;
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <Motion>
+      <StoreProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </StoreProvider>
+    </Motion>
+  </StrictMode>,
+);

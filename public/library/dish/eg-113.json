@@ -1,0 +1,137 @@
+{
+  "id": "eg-113",
+  "name": "لسان عصفور بالفراخ",
+  "recipe": {
+    "name": "لسان عصفور بالفراخ",
+    "description": "لسان عصفور بالفراخ، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لسان عصفور محمر",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صدر دجاج فيليه متقطع مكعبات",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوربة",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل ألوان مشكل متقطع صغير",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مبشورة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود وبهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في طاسة على النار شوح مكعبات الفراخ في الزيت لحد ما تاخد لون دهبي وتستوي من جوه (حوالي 5-7 دقايق)."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الفلفل الألوان وشوحه لحد ما يذبل."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف لسان العصفور المحمر والملح والبهارات والفلفل والثوم والبصل المبشور وخلط المكونات."
+      },
+      {
+        "order": 4,
+        "instruction": "انقل الخليط في طاجن أو صينية."
+      },
+      {
+        "order": 5,
+        "instruction": "دوب الصلصة في الشوربة وضيفها على الخليط."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخله فرن على 190 درجة لحد ما يستوي ويتشرب (حوالي 20-25 دقيقة)."
+      }
+    ],
+    "tips": [
+      "اتحمّص لسان العصفور في السمنة لحد ما يدهّب، وبعدين الشوربة السخنة تنزل عليه عشان مايعجنش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-113"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.883Z",
+  "sources": [
+    "https://www.maspero.eg/radio/2023/06/29/700206/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A8%D8%B1%D8%A7%D9%85-%D9%84%D8%B3%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B5%D9%81%D9%88%D8%B1-%D8%A8%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE-%D9%81%D9%89-(-%D8%A7%D9%84%D8%B4%D9%8A%D9%81-%D9%88%D8%A3%D9%85%D9%8A%D8%B1%D8%A9)"
+  ],
+  "coreIds": [
+    "pasta",
+    "chicken",
+    "broth"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

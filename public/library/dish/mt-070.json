@@ -1,0 +1,148 @@
+{
+  "id": "mt-070",
+  "name": "كفتة بالطحينة والبطاطس",
+  "recipe": {
+    "id": "mt-070",
+    "name": "كفتة بالطحينة والبطاطس",
+    "description": "كفتة وبطاطس بصلصة الطحينة في الفرن.",
+    "mealType": "breakfast",
+    "dishType": "dip",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 60,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "لحمة مفرومة",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "طحينة",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمونة (العصير)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط اللحمة مع بصل مبشور وبقدونس مفروم وملح وفلفل، وشكّلها أصابع."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البطاطس شرائح سميكة وحمّرها في زيت 8 دقايق."
+      },
+      {
+        "order": 3,
+        "instruction": "رص الكفتة والبطاطس والطماطم شرائح في صينية."
+      },
+      {
+        "order": 4,
+        "instruction": "اخلط الطحينة مع الليمون ونص كوب مية لحد ما تبقى سايحة وصبها فوقهم."
+      },
+      {
+        "order": 5,
+        "instruction": "ادخلها فرن 200 درجة 25 دقيقة — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه."
+      },
+      {
+        "order": 6,
+        "instruction": "اتأكد إن الكفتة استوت من جوه."
+      }
+    ],
+    "tips": [
+      "حمّر الكفتة وشرايح البطاطس قبل ما تسكب الطحينة، وخفّفها بمية وعصير ليمون عشان ماتتقطّعش في الفرن."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "minced_beef",
+    "potato",
+    "tomato",
+    "onion"
+  ],
+  "cuisine": "شامي",
+  "sources": [
+    "authored: international home cooking, pending review"
+  ],
+  "dishType": "dip",
+  "mealTypes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "id": "mt-045",
+  "name": "بيض مقلي مع السجق والبصل في الطاسة",
+  "recipe": {
+    "id": "mt-045",
+    "name": "بيض مقلي مع السجق والبصل في الطاسة",
+    "description": "بيض مع سجق بقري مقلي.",
+    "mealType": "breakfast",
+    "dishType": "eggs",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 20,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "سجق بقري",
+        "quantity": 0.5,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضات",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع السجق شرائح سميكة شوية."
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر السجق في طاسة 5 دقايق من غير زيت إضافي، لأنه بيطلّع دهنه."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البصل المقطع واتركه 3 دقايق لحد ما يدبل."
+      },
+      {
+        "order": 4,
+        "instruction": "اكسر البيض فوق السجق وقلّبه برفق مع الفلفل والملح."
+      },
+      {
+        "order": 5,
+        "instruction": "اتركه 3 دقايق لحد ما البيض يستوي وقدمه سخن بالعيش."
+      }
+    ],
+    "tips": [
+      "السجق يتحمّر لوحده الأول وبعد كده البصل، والبيض ينزل في آخر دقيقتين فوق النار الهادية."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T10:30:00.000Z",
+  "coreIds": [
+    "sujuk",
+    "eggs",
+    "onion"
+  ],
+  "cuisine": "مصري",
+  "sources": [
+    "authored: Egyptian home cooking, pending review"
+  ],
+  "dishType": "eggs",
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
+}

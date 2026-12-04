@@ -1,0 +1,113 @@
+{
+  "id": "eg-020",
+  "name": "بامية بالصلصة",
+  "recipe": {
+    "name": "بامية بالصلصة",
+    "description": "بامية بالصلصة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "بامية صغيرة",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صلصة طماطم",
+        "quantity": 1,
+        "unit": "can",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم سليمة",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حبهان مطحون",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمن أو زبدة",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شوربة خضار أو مية",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قلي البامية في السمن مع الثوم السليم دقيقتين لحد ما تاخد لون خفيف."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الصلصة والحبهان والشوربة وملح."
+      },
+      {
+        "order": 3,
+        "instruction": "وطي النار وسيبها تتسبك 20-25 دقيقة لحد ما البامية تستوي والصلصة تتقل."
+      },
+      {
+        "order": 4,
+        "instruction": "قدمها مع أرز أو عيش."
+      }
+    ],
+    "tips": [
+      "حمّر فصوص الثوم سليمة في الزيت الأول وشيلها، وارمي البامية في الزيت المتطعم، وقلّب بخفة عشان حباتها متتكسرش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-020"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.847Z",
+  "sources": [
+    "https://theegyptiankitchen.com/stewed-okra-in-tomato-sauce/"
+  ],
+  "coreIds": [
+    "okra",
+    "tomato_paste",
+    "garlic"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

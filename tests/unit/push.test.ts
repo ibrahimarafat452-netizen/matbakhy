@@ -1,0 +1,158 @@
+import { describe, expect, it, beforeEach } from 'vitest';
+import { webcrypto } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { dueSlot, ttlSeconds, inQuietHours, bucketOf, BUCKETS } from '../../functions/_lib/pushSchedule';
+import { type VapidJwk, publicKeyOf, vapidHeader, validEndpoint, fromB64u, sendEmptyPush } from '../../functions/_lib/webpush';
+import { onRequestPost as subscribe } from '../../functions/api/push/subscribe';
+import { onRequestPost as unsubscribe } from '../../functions/api/push/unsubscribe';
+import { onRequestGet as getKey } from '../../functions/api/push/key';
+import { runScheduled, type PushEnv } from '../../push-worker/index';
+import { resetGateMemory } from '../../functions/_lib/gate';
+import { CURIOSITY, TITLES } from '../../src/lib/reminderCopy';
+import type { Env, KV } from '../../functions/_lib/types';
+
+const copy = JSON.parse(readFileSync(new URL('../../src/lib/pushCopy.json', import.meta.url), 'utf8'));
+const mk = async () => { const k = await webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']); const j = await webcrypto.subtle.exportKey('jwk', k.privateKey); return { jwk: { kty: 'EC', crv: 'P-256', x: j.x!, y: j.y!, d: j.d! } as VapidJwk, pub: k.publicKey }; };
+class FakeKV { m = new Map<string, string>(); puts = 0; dels = 0;
+  async get(k: string) { return this.m.get(k) ?? null; }
+  async put(k: string, v: string) { this.puts++; this.m.set(k, v); }
+  async delete(k: string) { this.dels++; this.m.delete(k); }
+  async list({ prefix }: { prefix: string; limit?: number }) { return { keys: [...this.m.keys()].filter((n) => n.startsWith(prefix)).map((name) => ({ name })) }; } }
+const EP = 'https://fcm.googleapis.com/fcm/send/abc123';
+const post = (path: string, body: unknown, ip = '1.1.1.1') => new Request(`https://s.test/api/push/${path}`, { method: 'POST', headers: { 'cf-connecting-ip': ip }, body: JSON.stringify(body) });
+
+describe('push copy', () => {
+  it('pushCopy.json equals reminderCopy.ts, and names no dish', () => {
+    expect(copy.titles).toEqual(TITLES);
+    expect(copy.lines).toEqual(CURIOSITY);
+  });
+});
+
+describe('schedule (Cairo, DST-safe, quiet hours)', () => {
+  it('winter (UTC+2): 08:00 Cairo = 06:00Z; summer (UTC+3): 08:00 Cairo = 05:00Z', () => {
+    expect(dueSlot(Date.parse('2026-12-03T06:00:00Z'))).toMatchObject({ meal: 'breakfast', bucket: 0 });
+    expect(dueSlot(Date.parse('2026-07-03T05:00:00Z'))).toMatchObject({ meal: 'breakfast', bucket: 0 });
+    expect(dueSlot(Date.parse('2026-12-03T18:07:00Z'))).toMatchObject({ meal: 'dinner', bucket: 1 });
+  });
+  it('nothing outside the 55-minute windows and nothing in quiet hours', () => {
+    expect(dueSlot(Date.parse('2026-12-03T07:05:00Z'))).toBeNull(); // 09:05 Cairo
+    expect(dueSlot(Date.parse('2026-12-03T21:30:00Z'))).toBeNull(); // 23:30 Cairo
+    expect(dueSlot(Date.parse('2026-12-03T02:00:00Z'))).toBeNull(); // 04:00 Cairo
+    expect(inQuietHours(23 * 60)).toBe(true); expect(inQuietHours(5 * 60 + 59)).toBe(true); expect(inQuietHours(6 * 60)).toBe(false);
+  });
+  it('ttl never runs past 23:00 Cairo and is at most 2 h', () => {
+    expect(ttlSeconds(Date.parse('2026-12-03T06:00:00Z'))).toBe(7200);
+    expect(ttlSeconds(Date.parse('2026-12-03T19:30:00Z'))).toBe(5400); // 21:30 Cairo: 1.5 h to 23:00
+  });
+  it('buckets stay in range', () => { for (const id of ['a', 'bb', 'ccc', 'deadbeef']) expect(bucketOf(id)).toBeLessThan(BUCKETS); });
+});
+
+describe('VAPID', () => {
+  it('signs a verifiable ES256 JWT with the right audience', async () => {
+    const { jwk, pub } = await mk();
+    const h = await vapidHeader(EP, jwk, 'mailto:a@b.c', 1_800_000_000);
+    const t = /t=([^,]+), k=(.+)$/.exec(h)!;
+    const [a, b, c] = t[1]!.split('.');
+    const ok = await webcrypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, fromB64u(c!) as unknown as ArrayBuffer, new TextEncoder().encode(`${a}.${b}`));
+    expect(ok).toBe(true);
+    expect(JSON.parse(Buffer.from(fromB64u(b!)).toString()).aud).toBe('https://fcm.googleapis.com');
+    expect(t[2]).toBe(publicKeyOf(jwk));
+    expect(fromB64u(t[2]!).length).toBe(65);
+  });
+  it('only real push-service endpoints are accepted', () => {
+    expect(validEndpoint(EP)).toBe(true);
+    expect(validEndpoint('https://web.push.apple.com/QAbc')).toBe(true);
+    for (const bad of ['http://fcm.googleapis.com/x', 'https://evil.example/x', 'https://fcm.googleapis.com:8443/x', 'https://u@fcm.googleapis.com/x', 'https://169.254.169.254/', 5, '']) expect(validEndpoint(bad)).toBe(false);
+  });
+  it('maps push-service statuses', async () => {
+    const { jwk } = await mk();
+    const r = (s: number) => sendEmptyPush(EP, jwk, 'mailto:a@b.c', { ttlSec: 100, topic: 't' }, (async () => new Response(null, { status: s })) as typeof fetch);
+    expect([await r(201), await r(410), await r(404), await r(429), await r(503), await r(400)]).toEqual(['ok', 'gone', 'gone', 'retry', 'retry', 'error']);
+  });
+});
+
+describe('subscribe API', () => {
+  beforeEach(() => resetGateMemory());
+  const env = async (kv: FakeKV, o: Partial<Env> = {}) => ({ APP_ENV: 'test', REMINDERS_PUSH: '1', IP_SALT: 's', VAPID_PRIVATE_JWK: JSON.stringify((await mk()).jwk), QUOTA_KV: kv as unknown as KV, ...o }) as Env;
+  it('is dark while the flag is off', async () => {
+    const kv = new FakeKV();
+    expect((await subscribe({ request: post('subscribe', { endpoint: EP }), env: await env(kv, { REMINDERS_PUSH: '0' }) })).status).toBe(404);
+    expect(((await (await getKey({ request: new Request('https://s.test/api/push/key'), env: await env(kv, { REMINDERS_PUSH: '0' }) })).json()) as { enabled: boolean }).enabled).toBe(false);
+    expect(kv.puts).toBe(0);
+  });
+  it('key endpoint returns the 65-byte public key when on', async () => {
+    const j = (await (await getKey({ request: new Request('https://s.test/api/push/key'), env: await env(new FakeKV()) })).json()) as { enabled: boolean; key: string };
+    expect(j.enabled).toBe(true); expect(fromB64u(j.key).length).toBe(65);
+  });
+  it('1 subscription write + the budget counter; a repeat costs 0 writes', async () => {
+    const kv = new FakeKV(); const e = await env(kv);
+    expect((await subscribe({ request: post('subscribe', { endpoint: EP }), env: e })).status).toBe(200);
+    const first = kv.puts;
+    expect(first).toBeLessThanOrEqual(2 + 1); // sub + ip counter (first of day) + at most one global flush
+    expect((await subscribe({ request: post('subscribe', { endpoint: EP }), env: e })).status).toBe(200);
+    expect(kv.puts).toBe(first);
+    expect([...kv.m.keys()].filter((k) => k.startsWith('ps:')).length).toBe(1);
+  });
+  it('KV write budget gone: a quiet 503, never an unhandled error', async () => {
+    const kv = new FakeKV(); kv.put = async () => { throw new Error('KV put limit exceeded'); };
+    const res = await subscribe({ request: post('subscribe', { endpoint: EP }), env: await env(kv) });
+    expect(res.status).toBe(503);
+    expect(kv.m.size).toBe(0);
+  });
+  it('rejects junk endpoints and empty meal lists, stores no keys or personal data', async () => {
+    const kv = new FakeKV(); const e = await env(kv);
+    expect((await subscribe({ request: post('subscribe', { endpoint: 'https://evil.example/x' }), env: e })).status).toBe(400);
+    expect((await subscribe({ request: post('subscribe', { endpoint: EP, meals: [] }), env: e })).status).toBe(400);
+    await subscribe({ request: post('subscribe', { endpoint: EP, meals: ['dinner'] }), env: e });
+    const v = JSON.parse([...kv.m.entries()].find(([k]) => k.startsWith('ps:'))![1]);
+    expect(Object.keys(v).sort()).toEqual(['e', 'm', 't']); expect(v.m).toBe(4);
+  });
+  it('per-IP cap and global cap stop writes', async () => {
+    const kv = new FakeKV(); const e = await env(kv, { PUSH_SUB_IP_CAP: '2', PUSH_SUB_DAILY_CAP: '3' });
+    const s = async (n: number, ip: string) => (await subscribe({ request: post('subscribe', { endpoint: `https://fcm.googleapis.com/fcm/send/x${n}` }, ip), env: e })).status;
+    expect([await s(1, '9.9.9.9'), await s(2, '9.9.9.9'), await s(3, '9.9.9.9')]).toEqual([200, 200, 429]);
+    expect(await s(4, '8.8.8.8')).toBe(200);
+    expect(await s(5, '7.7.7.7')).toBe(429); // global 3 reached
+  });
+  it('unsubscribe deletes (delete quota), nothing else is written', async () => {
+    const kv = new FakeKV(); const e = await env(kv);
+    await subscribe({ request: post('subscribe', { endpoint: EP }), env: e });
+    const p = kv.puts;
+    expect((await unsubscribe({ request: post('unsubscribe', { endpoint: EP }), env: e })).status).toBe(200);
+    expect(kv.dels).toBe(1); expect(kv.puts).toBe(p);
+  });
+});
+
+describe('cron worker', () => {
+  it('sends only to subscribers of the due bucket and meal, with zero KV writes, ttl and topic set', async () => {
+    const kv = new FakeKV(); const { jwk } = await mk();
+    const now = Date.parse('2026-12-03T18:00:00Z'); // 20:00 Cairo: dinner, bucket 0
+    const put = (b: number, id: string, m: number, ep = `https://fcm.googleapis.com/fcm/send/${id}`) => kv.m.set(`ps:${b}:${id}`, JSON.stringify({ e: ep, m, t: now }));
+    put(0, 'a', 7); put(0, 'b', 4); put(0, 'c', 1); put(1, 'd', 7); kv.m.set('ps:0:bad', JSON.stringify({ e: 'https://evil.example/x', m: 7 }));
+    const calls: { url: string; h: Record<string, string> }[] = [];
+    const f = (async (u: string, i: RequestInit) => { calls.push({ url: u, h: i.headers as Record<string, string> }); return new Response(null, { status: 201 }); }) as unknown as typeof fetch;
+    const env: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
+    const r = await runScheduled(env, now, f);
+    expect(r.sent).toBe(2); expect(kv.puts).toBe(0); expect(kv.dels).toBe(0);
+    expect(calls.map((c) => c.url.split('/').pop()).sort()).toEqual(['a', 'b']);
+    expect(calls[0]!.h.ttl).toBe('7200'); expect(calls[0]!.h.topic).toBe('d20261203'); expect(calls[0]!.h['content-length']).toBe('0');
+  });
+  it('does nothing when off, outside a slot, or in quiet hours', async () => {
+    const kv = new FakeKV(); const { jwk } = await mk(); let n = 0;
+    const f = (async () => { n++; return new Response(null, { status: 201 }); }) as unknown as typeof fetch;
+    kv.m.set('ps:0:a', JSON.stringify({ e: EP, m: 7 }));
+    const on: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
+    expect((await runScheduled({ ...on, REMINDERS_PUSH: '0' }, Date.parse('2026-12-03T18:00:00Z'), f)).skipped).toBe('flag-off');
+    expect((await runScheduled(on, Date.parse('2026-12-03T10:00:00Z'), f)).skipped).toBe('no-slot');
+    expect((await runScheduled(on, Date.parse('2026-12-03T21:10:00Z'), f)).skipped).toBe('no-slot');
+    expect(n).toBe(0);
+  });
+  it('prunes dead endpoints only when PUSH_PRUNE=1', async () => {
+    const kv = new FakeKV(); const { jwk } = await mk(); const now = Date.parse('2026-12-03T18:00:00Z');
+    kv.m.set('ps:0:a', JSON.stringify({ e: EP, m: 7 }));
+    const gone = (async () => new Response(null, { status: 410 })) as unknown as typeof fetch;
+    const base: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
+    await runScheduled(base, now, gone); expect(kv.dels).toBe(0);
+    await runScheduled({ ...base, PUSH_PRUNE: '1' }, now, gone); expect(kv.dels).toBe(1);
+  });
+});

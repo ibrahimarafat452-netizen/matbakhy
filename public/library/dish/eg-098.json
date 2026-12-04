@@ -1,0 +1,126 @@
+{
+  "id": "eg-098",
+  "name": "سمبوسة باللحمة",
+  "recipe": {
+    "name": "سمبوسة باللحمة",
+    "description": "سمبوسة باللحمة، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عجينة سمبوسة أو جلاش متقطع شرايح",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة بقري مفرومة",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق مذابة في شوية مية",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سبع بهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قلب اللحمة المفرومة مع البصلة والملح والفلفل وسبع بهارات 6-8 دقايق لحد ما تستوي، ووزع الحشوة على شرايح السمبوسة."
+      },
+      {
+        "order": 2,
+        "instruction": "اطويها بإحكام على شكل مثلثات واتأكد إنها مقفولة كويس."
+      },
+      {
+        "order": 3,
+        "instruction": "الزق الطرف الأخير بخليط الدقيق والمية عشان متفتحش في القلي."
+      },
+      {
+        "order": 4,
+        "instruction": "اقليها في زيت غزير سخن لحد ما تاخد لون دهبي مقرمش (حوالي 2-3 دقايق للدفعة)، واتأكد إن الحشوة مستوية تمامًا: مفيش لون وردي من جوه."
+      },
+      {
+        "order": 5,
+        "instruction": "ارفعها على مناديل مطبخ لحد ما تتصفى من الزيت وقدمها سخنة."
+      }
+    ],
+    "tips": [
+      "شوّح اللحمة المفرومة لحد ما ميتها تنشف تمامًا قبل الحشو، الحشوة المبلولة بتطرّي عجينة السمبوسة وبتفتحها في الزيت."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-098"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.880Z",
+  "sources": [
+    "https://www.elwatannews.com/news/details/8228845"
+  ],
+  "coreIds": [
+    "samosa_dough",
+    "minced_beef",
+    "oil"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

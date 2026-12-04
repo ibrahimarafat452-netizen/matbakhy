@@ -1,0 +1,167 @@
+{
+  "id": "lt-003",
+  "name": "فيجوادا (فاصوليا سودا باللحمة)",
+  "recipe": {
+    "name": "فيجوادا (فاصوليا سودا باللحمة)",
+    "description": "فيجوادا (فاصوليا سودا باللحمة)، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 6,
+    "prepTimeMinutes": 25,
+    "cookTimeMinutes": 230,
+    "totalTimeMinutes": 255,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فاصوليا سودا منقوعة ليلة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لحمة بقري قطع (ريش أو موزة)",
+        "quantity": 700,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بسطرمة بقري أو سجق بقري",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بصلة مفرومة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مهروس",
+        "quantity": 6,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "حسب الذوق"
+      },
+      {
+        "name": "برتقالة للتقديم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "أرز أبيض للتقديم",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انقع الفاصوليا السودا في مية كتير ليلة كاملة وارمي المية واغسلها (النقع وقت سلبي مش محسوب)."
+      },
+      {
+        "order": 2,
+        "instruction": "اسلق الفاصوليا مع ورق اللورا في مية تغطيها بأربع صوابع على نار هادية ساعة ونص لحد ما تطرا."
+      },
+      {
+        "order": 3,
+        "instruction": "في حلة تانية شوح البصل والثوم في الزيت، وضيف اللحمة والسجق والبهارات وقلب حوالي 20 دقيقة لحد ما اللحمة تاخد لون."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف خليط اللحمة للفاصوليا بسوائله."
+      },
+      {
+        "order": 5,
+        "instruction": "سيب الكل على نار هادية جدًا ساعة ونص كمان مع تقليب من القاع كل شوية — اللحمة المفرومة لازم تستوي تمامًا: مفيش لون وردي من جوه. السجق لازم يستوي تمامًا من جوه."
+      },
+      {
+        "order": 6,
+        "instruction": "في آخر نص ساعة اهرس كوب من الفاصوليا ورجعه للحلة؛ ده اللي بيدي القوام الكريمي."
+      },
+      {
+        "order": 7,
+        "instruction": "دوق وظبط الملح بعد ما الفاصوليا تطرا تمامًا، وقدمها مع أرز أبيض وشرايح برتقال."
+      }
+    ],
+    "tips": [
+      "الفاصوليا السودا المنقوعة تتسلق ببطء مع اللحمة والبسطرمة، وماتتملحش غير بعد ما تطرى."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "lt-003"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.927Z",
+  "sources": [
+    "https://hanakoleah.com/%D8%A7%D9%84%D9%85%D8%B7%D8%A8%D8%AE-%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%B2%D9%8A%D9%84%D9%8A/%D8%B7%D8%B1%D9%8A%D9%82%D9%87-%D8%B9%D9%85%D9%84-%D8%A7%D9%84%D9%81%D9%8A%D8%AC%D9%88%D8%A7%D8%AF%D8%A7-%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D8%B2%D9%8A%D9%84%D9%8A%D9%87-%D8%A8%D8%A7%D9%84%D9%81%D8%A7%D8%B5%D9%88%D9%84%D9%8A%D8%A7-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D8%A1"
+  ],
+  "coreIds": [
+    "black_beans",
+    "beef",
+    "onion",
+    "garlic"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "legumes",
+  "mealTypes": [
+    "lunch"
+  ]
+}

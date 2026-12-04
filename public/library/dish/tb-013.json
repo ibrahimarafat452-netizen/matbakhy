@@ -1,0 +1,122 @@
+{
+  "id": "tb-013",
+  "name": "شوربة طماطم بالرز",
+  "cuisine": "مصري",
+  "coreIds": [
+    "tomato",
+    "rice"
+  ],
+  "recipe": {
+    "id": "tb-013",
+    "name": "شوربة طماطم بالرز",
+    "description": "شوربة طماطم بيتي بحبّات رز صغيرة.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 27,
+    "totalTimeMinutes": 37,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "طماطم",
+        "quantity": 6,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 2,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الطماطم والبصل. حمّر البصل في الزيت 4 دقايق وضيف الثوم نص دقيقة.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الطماطم وسيبها 8 دقايق لحد ما تدبل.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف المية والملح والكمون وسيبها تغلي 10 دقايق، وبعدين اضربها بالمضرب وصفّيها.",
+        "durationMinutes": 12
+      },
+      {
+        "order": 4,
+        "instruction": "رجّعها على النار وضيف الرز المغسول وسيبها 12 دقيقة لحد ما الرز يستوي.",
+        "durationMinutes": 12
+      }
+    ],
+    "tips": [
+      "اغسل الأرز مرتين وضيفه للشوربة لما تغلي، وسيبه 10 دقايق بس عشان ما يتحوّلش لعجينة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "soup",
+  "mealTypes": [
+    "dinner"
+  ]
+}

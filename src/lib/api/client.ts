@@ -1,0 +1,96 @@
+// Typed client for the Loqma API. Mirrors the backend's typed errors; supports AbortController cancel
+// and a single automatic retry on pure network failures (never on typed server errors).
+import type { ErrorCode, GenerateRequest, GenerateResponse, QuotaInfo, RateLimitReason } from '@/lib/recipe-engine/schema';
+import { getTurnstileLastError, getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
+import { ev } from '@/lib/ev';
+
+export class ApiError extends Error {
+  constructor(
+    public code: ErrorCode | 'NETWORK',
+    message: string,
+    public status: number,
+    public requestId?: string,
+    public hint?: string,
+    public quota?: QuotaInfo,
+    public reason?: RateLimitReason,
+  ) {
+    super(message || code);
+    this.name = 'ApiError';
+  }
+}
+
+async function parseError(res: Response): Promise<ApiError> {
+  try {
+    const b = (await res.json()) as { error?: { code?: ErrorCode; message?: string; requestId?: string; hint?: string; reason?: RateLimitReason }; quota?: QuotaInfo };
+    if (b?.error?.code) return new ApiError(b.error.code, b.error.message ?? '', res.status, b.error.requestId, b.error.hint, b.quota, b.error.reason);
+  } catch {
+    /* fall through to generic */
+  }
+  return new ApiError('AI_UNAVAILABLE', '', res.status);
+}
+
+async function post(path: string, body: unknown, signal?: AbortSignal, turnstileToken?: string | null): Promise<Response> {
+  try {
+    return await fetch(path, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        ...(turnstileToken ? { 'x-turnstile-token': turnstileToken } : turnstileEnabled && getTurnstileLastError() ? { 'x-turnstile-diag': getTurnstileLastError()! } : {}),
+      },
+      body: JSON.stringify(body),
+      signal: signal ?? null,
+    });
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'AbortError') throw e;
+    throw new ApiError('NETWORK', '', 0); // offline / DNS / refused
+  }
+}
+
+/** «في غلطة؟» (owner 6:45 AM): a problem report about a recipe. Stored internally, never shown back. */
+export async function reportProblem(input: { recipeId: string; recipeName: string; text: string }): Promise<void> {
+  const res = await post('/api/report', input);
+  if (!res.ok) throw await parseError(res);
+}
+
+const sleep = (ms: number, signal?: AbortSignal) =>
+  new Promise<void>((resolve, reject) => {
+    const t = setTimeout(resolve, ms);
+    signal?.addEventListener('abort', () => {
+      clearTimeout(t);
+      reject(new DOMException('Aborted', 'AbortError'));
+    });
+  });
+
+export async function generateRecipes(req: GenerateRequest, signal?: AbortSignal): Promise<GenerateResponse> {
+  // Turnstile tokens are single-use: every attempt (including retries) gets a fresh one.
+  const freshToken = () => (turnstileEnabled ? getTurnstileToken() : Promise.resolve(null));
+  let res = await post('/api/recipes/generate', req, signal, await freshToken());
+  if (!res.ok && res.status === 403 && turnstileEnabled) {
+    // CHALLENGE_REQUIRED: reset the widget and retry once with a fresh challenge
+    const err = await parseError(res.clone());
+    if (err.code === 'CHALLENGE_REQUIRED') {
+      resetTurnstile();
+      res = await post('/api/recipes/generate', req, signal, await freshToken());
+    }
+  }
+  if (!res.ok && res.status >= 500) {
+    // one automatic retry on server-side failure, then surface the typed error
+    await sleep(800, signal);
+    res = await post('/api/recipes/generate', req, signal, await freshToken());
+  }
+  if (!res.ok) throw await parseError(res);
+  ev('generate');
+  return (await res.json()) as GenerateResponse;
+}
+
+export async function getQuota(signal?: AbortSignal): Promise<QuotaInfo> {
+  let res: Response;
+  try {
+    res = await fetch('/api/quota', { signal: signal ?? null });
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'AbortError') throw e;
+    throw new ApiError('NETWORK', '', 0);
+  }
+  if (!res.ok) throw await parseError(res);
+  return (await res.json()) as QuotaInfo;
+}

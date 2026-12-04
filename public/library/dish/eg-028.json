@@ -1,0 +1,163 @@
+{
+  "id": "eg-028",
+  "name": "كبدة إسكندراني",
+  "recipe": {
+    "name": "كبدة إسكندراني",
+    "description": "كبدة إسكندراني، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كبدة بقري متقطعة شرايح رفيعة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 8,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر حار شرايح (أو شطة)",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زعتر",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر بارد شرايح",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 2,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوية بقدونس مفروم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عيش بلدي للتقديم",
+        "quantity": 4,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "نشف شرايح الكبدة كويس بورق المطبخ، وماتحطش ملح دلوقتي خالص."
+      },
+      {
+        "order": 2,
+        "instruction": "سخن معلقتين زيت في طاسة كبيرة لحد ما يدخن، وحمر نص الكمية في طبقة واحدة 45 ثانية على الوش و30 ثانية على التاني لحد ما تستوي ومتبقاش حمرا نية من جوه، من غير ما تنشف، وطلعها وكرر مع النص التاني."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف باقي الزيت والثوم والفلفل الحار والبارد، وقلب على نار قوية دقيقتين."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف الكمون والكزبرة الناشفة وقلب 30 ثانية."
+      },
+      {
+        "order": 5,
+        "instruction": "رجع الكبدة الطاسة وتبّل بالملح والفلفل الأسود وقلب 45 ثانية بس — الكبدة بتستوي بسرعة جدًا، ولازم تستوي وتطلع طرية من غير ما تنشف وتتحبب."
+      },
+      {
+        "order": 6,
+        "instruction": "ارفع من النار وضيف الليمون والبقدونس، وقدمها فورًا في العيش البلدي."
+      }
+    ],
+    "tips": [
+      "الكبدة شرايح رفيعة وعلى نار عالية دقايق قليلة، لو قعدت على النار بتقسو وتطلع مطاطية، وعصير الليمون في الآخر خالص."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-028"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.852Z",
+  "sources": [
+    "https://www.bibalex.org/alexmed/gastronomy/Eateries/Details.aspx?id=09606zK2ZDy7AVYmdt6Xqw%3D%3D"
+  ],
+  "coreIds": [
+    "liver",
+    "cumin",
+    "chili",
+    "pepper",
+    "lemon"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

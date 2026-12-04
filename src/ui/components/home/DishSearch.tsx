@@ -1,0 +1,94 @@
+import { Search, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ApiError, generateRecipes } from '@/lib/api/client';
+import { closestDishes, searchDishes, type DishEntry } from '@/lib/library/dishSearch';
+import { DISH_AI } from '@/lib/library/dishSearchFlag';
+import { cacheRecipes, type StoredRecipe } from '@/services/storage';
+import { useStore } from '../../app/store';
+import { goCook } from '../ux2/goCook';
+import { libraryRecipeById } from '../ux2/pickDish';
+import { HOME_COPY } from './homeCopy';
+
+const C = HOME_COPY.dish;
+const rowCls = 'touch flex min-h-12 w-full items-center rounded-2xl border border-line/50 bg-cream/70 px-4 text-start text-base font-bold text-olive active:scale-[0.99]';
+
+/** «نفسك في إيه؟»: finds a library dish by its name, offline (the index is a static asset the service worker keeps).
+ *  A miss shows the closest names and the ingredient search; the AI path runs only when the cook taps for it. */
+export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
+  const nav = useNavigate();
+  const st = useStore();
+  const [q, setQ] = useState('');
+  const [index, setIndex] = useState<DishEntry[] | null>(null);
+  const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const box = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    let alive = true;
+    void fetch('/library/index.json').then((r) => r.json()).then((j) => { if (alive) setIndex(j as DishEntry[]); }).catch(() => { if (alive) setIndex([]); });
+    return () => { alive = false; };
+  }, []);
+  const hits = useMemo(() => (index ? searchDishes(index, q, 6) : []), [index, q]);
+  const typed = q.trim().length >= 2;
+  const miss = typed && index !== null && hits.length === 0;
+  const near = useMemo(() => (miss && index ? closestDishes(index, q, 4) : []), [miss, index, q]);
+
+  const open = async (id: string) => {
+    if (busy) return;
+    setBusy('open'); setMsg(null);
+    const r = await libraryRecipeById(id);
+    setBusy(null);
+    if (!r) { setMsg(C.openFail); return; }
+    cacheRecipes([r as unknown as StoredRecipe]);
+    st.set({ results: [r] });
+    goCook(nav, r, st.servings || r.servings || 4);
+  };
+  const askAi = async () => {
+    if (busy) return;
+    setBusy('ai'); setMsg(null);
+    try {
+      const res = await generateRecipes({ ingredients: [], pantryIngredients: [], mealType: 'any', servings: st.servings, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1, mode: 'dish', dishName: q.trim().slice(0, 60) });
+      const r = res.recipes[0];
+      if (!r || !r.id) { setMsg(C.fail); return; }
+      cacheRecipes(res.recipes as StoredRecipe[]);
+      st.set({ results: [r], quota: res.quota });
+      goCook(nav, r, st.servings || r.servings || 4);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'RATE_LIMITED') setMsg(e.reason === 'BURST' ? C.busy : C.quota);
+      else setMsg(C.fail);
+    } finally { setBusy(null); }
+  };
+  const toIngredients = () => document.getElementById('have-h')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+
+  return (
+    <section aria-labelledby="dish-h" className="mb-6 rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)]" data-testid="dish-search">
+      <h2 id="dish-h" className="mb-3 text-xl font-black leading-tight text-olive">{C.label}</h2>
+      <div className="relative">
+        <Search size={20} aria-hidden className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-soft" />
+        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); }} placeholder={C.placeholder} aria-labelledby="dish-h"
+          className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
+        {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
+      </div>
+      {hits.length > 0 && (
+        <ul className="mt-3 flex flex-col gap-2" aria-label={C.label}>
+          {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
+        </ul>
+      )}
+      {miss && (
+        <div className="mt-3 flex flex-col gap-2" data-testid="dish-miss">
+          <p className="text-base font-bold text-ink">{C.none}</p>
+          {near.length > 0 && <>
+            <p className="text-sm text-ink-soft">{C.closest}</p>
+            <ul className="flex flex-col gap-2">{near.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}</ul>
+          </>}
+          {DISH_AI && <div className="mt-2 flex flex-col gap-2">
+            <div className="flex items-center gap-3 text-sm text-ink-soft" role="separator"><span className="h-px flex-1 bg-line/60" />{C.orElse}<span className="h-px flex-1 bg-line/60" /></div>
+            <button type="button" disabled={!!busy} onClick={() => void askAi()} className="touch flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 text-base font-bold text-[#3b2a06] disabled:opacity-60">{busy === 'ai' ? C.asking : C.askAi}</button>
+          </div>}
+          <button type="button" onClick={toIngredients} className="touch mt-1 flex min-h-12 w-full items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface px-4 text-base font-medium">{C.byIngredients}</button>
+        </div>
+      )}
+      <p role="status" aria-live="polite" className="mt-2 min-h-0 text-sm text-ink-soft">{msg}</p>
+    </section>
+  );
+}

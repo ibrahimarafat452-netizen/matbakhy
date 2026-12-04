@@ -1,0 +1,357 @@
+// Core of POST /api/recipes/generate, dependency-injectable for integration tests.
+// Pipeline: size/JSON/schema checks -> sanitise -> context -> optional Turnstile -> quota reserve ->
+// failover chain -> commit (keep reservation) on success / refund on failure. Typed errors only.
+import { runChain } from './chain';
+import { generateRequestSchema, buildContext, type GenerateResponse, type Context, type Recipe } from './engine';
+import { apiError, corsHeaders, json, log, newRequestId } from './http';
+import { buildProviders } from './providers';
+import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
+import { closestLibrary, dishNameLibrary, haveSet, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary } from './library';
+import { rankDishes } from './scoring';
+import type { LibraryIndexEntry } from '../../src/contract/library';
+import { customNameOk, sanitizeRequest } from './sanitize';
+import { ProviderHealth } from './state';
+import { t } from '../../src/lib/strings';
+import { getById, resolveInput, WEAK_IDS } from '../../src/lib/ingredients/taxonomy';
+import type { AiProvider, Env } from './types';
+import { haramHit } from './enrich';
+
+const MAX_BODY = 16 * 1024;
+
+export interface HandleDeps {
+  providers?: AiProvider[];
+  health?: ProviderHealth;
+  budgets?: { perProviderMs: number; overallMs: number };
+  maxAttempts?: number;
+  now?: () => number;
+  /** Test hook: replaces the static (ASSETS) library index. */
+  libraryIndex?: LibraryIndexEntry[];
+  /** Test hook: library dish records by id, replacing KV/ASSETS dish reads. */
+  libraryDishes?: Record<string, unknown>;
+}
+
+// 'ok' valid token; 'fail' missing/invalid token; 'unavailable' siteverify itself unreachable (Cloudflare outage).
+async function verifyTurnstile(env: Env, request: Request): Promise<'ok' | 'fail' | 'unavailable'> {
+  const token = request.headers.get('x-turnstile-token');
+  if (!token || token.length > 2048) return 'fail';
+  try {
+    const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET!, response: token });
+    const ip = request.headers.get('cf-connecting-ip');
+    if (ip) body.set('remoteip', ip);
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body, signal: AbortSignal.timeout(5_000) });
+    const out = (await res.json()) as { success?: boolean };
+    return out.success === true ? 'ok' : 'fail';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+// Daily challenge-failure counter (KV, 3-day TTL, read via CF API; no user data) so false positives are visible.
+async function bumpChallengeFailure(env: Env, ts: number, kind: string): Promise<void> {
+  try {
+    const key = `m:chal:${kind}:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
+    const n = Number(await env.QUOTA_KV?.get(key)) || 0;
+    await env.QUOTA_KV?.put(key, String(n + 1), { expirationTtl: 3 * 86400 });
+  } catch {
+    /* metric must never break the response */
+  }
+}
+
+
+// Real KV write counter (free KV allows 1,000 writes/day): every put through the wrapped namespace is counted in
+// isolate memory and flushed to m:kvw:<cairo-day> once per 20 writes (so the counter costs about 5% extra writes).
+// An isolate that is recycled can lose up to 19 counts: treat the figure as a slight undercount.
+let kvwPending = 0;
+function countKvWrites(env: Env, ts: number): Env {
+  const kv = env.QUOTA_KV;
+  if (!kv) return env;
+  const key = `m:kvw:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
+  return {
+    ...env,
+    QUOTA_KV: {
+      get: (k: string) => kv.get(k),
+      delete: (k: string) => kv.delete(k),
+      put: async (k: string, v: string, o?: { expirationTtl?: number }) => {
+        kvwPending += 1;
+        if (kvwPending >= 20 && k !== key) {
+          const add = kvwPending + 1; kvwPending = 0;
+          try { await kv.put(key, String((Number(await kv.get(key)) || 0) + add), { expirationTtl: 3 * 86400 }); } catch { /* metric only */ }
+        }
+        return kv.put(k, v, o);
+      },
+    },
+  };
+}
+
+export async function handleGenerate(request: Request, rawEnv: Env, deps: HandleDeps = {}): Promise<Response> {
+  const requestId = newRequestId();
+  const now = deps.now ?? Date.now;
+  const env = countKvWrites(rawEnv, now());
+  const started = now();
+  const device = await ensureDevice(request, env);
+  const headers: Record<string, string> = {
+    ...corsHeaders(env, request),
+    ...(device.isNew ? { 'set-cookie': deviceCookie(device, env, await signDevice(device.id, env)) } : {}),
+  };
+  const fail = (code: Parameters<typeof apiError>[0], status: number, extra: Parameters<typeof apiError>[3] = {}) => {
+    log('generate', { requestId, outcome: code, ms: now() - started });
+    return apiError(code, requestId, status, { ...extra, headers });
+  };
+
+  const len = Number(request.headers.get('content-length')) || 0;
+  if (len > MAX_BODY) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  const ctype = request.headers.get('content-type') ?? '';
+  if (!ctype.toLowerCase().includes('application/json')) return fail('INVALID_REQUEST', 415, { hint: t.api.invalidHint });
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  }
+  const parsed = generateRequestSchema.safeParse(raw);
+  if (!parsed.success) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  const clean = sanitizeRequest(parsed.data);
+  // Contract v1.1: a known catalog id wins over the name, so providers and the validator see the canonical name.
+  // M2: a typed-in name is corrected to the catalog when it is a near miss (طمطم → طماطم) and refused when it is mash
+  // («asdf», «!!!», «فراخ bxb»): junk never reaches the library, a provider or the quota. Nothing is charged here.
+  clean.ingredients = clean.ingredients.flatMap((i) => {
+    const hit = i.id ? getById(i.id) : undefined;
+    if (hit) return [{ ...i, name: hit.nameAr }];
+    const r = resolveInput(i.name, { strict: false });
+    if (r.kind === 'catalog') return [{ ...i, id: r.ingredient.id, name: r.ingredient.nameAr }];
+    if (r.kind === 'custom' && customNameOk(r.nameAr)) return [{ ...i, name: r.nameAr }];
+    console.warn('ingredient refused: not a usable ingredient name');
+    return [];
+  });
+  const ctx: Context = buildContext(clean);
+  // A pantry item on its own (garlic, salt, oil) is assumed present everywhere, so it can never be the whole request:
+  // the honest answer is to ask for a second ingredient instead of "nothing in our kitchen".
+  const pantryOnly = ctx.selected.every((s) => s.role === 'pantry');
+  // Weak picks alone (owner rule, QA round 9): tomato, onion, cucumber, pepper or carrot by itself is not a dish. Ask
+  // for a main ingredient instead of inventing a plate around a salad vegetable. Pantry items keep their own hint.
+  const weakOnly = ctx.selected.some((s) => s.role !== 'pantry') && ctx.selected.every((s) => s.role === 'pantry' || WEAK_IDS.has(s.key));
+  // «فاجئني» invent mode (owner 2026-12-02): server flag gates it (dark everywhere until the owner approves after
+  // his phone test). Invent never matches or falls back to the library server-side — the client falls back instead.
+  const dishMode = clean.mode === 'dish';
+  const invent = clean.mode === 'invent' || dishMode; // both skip the library and ask the provider for exactly one dish
+  if (clean.mode === 'invent' && env.INVENT_ENABLED !== '1') return fail('AI_UNAVAILABLE', 503, { hint: t.api.retryHint });
+  // Dish-by-name AI (main 2026-12-03 9:25, default OFF): a name that carries a haram term never reaches a provider or the quota.
+  if (dishMode && env.DISH_AI_ENABLED !== '1') return fail('AI_UNAVAILABLE', 503, { hint: t.api.retryHint });
+  if (dishMode && haramHit(clean.dishName ?? '')) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
+  if (ctx.selected.length === 0 && !invent) return fail('INVALID_REQUEST', 400, { hint: t.api.noIngredientsHint });
+  if (weakOnly && !invent) return fail('NO_VALID_RECIPES', 422, { hint: t.api.weakOnlyHint });
+
+  // Fail closed: production must never sign devices or hash IPs with the dev fallback secret, because then every
+  // device shares one key and the per-device quota becomes forgeable. Refuse to serve generate instead.
+  if (env.APP_ENV === 'production' && (!env.DEVICE_SECRET || !env.IP_SALT)) {
+    console.error('misconfigured: DEVICE_SECRET and IP_SALT are both required in production');
+    // no device cookie on this path: it would be signed with the dev fallback key and make the quota forgeable
+    const bare: Record<string, string> = { ...headers }; delete bare['set-cookie'];
+    log('generate', { requestId, outcome: 'MISCONFIG', ms: now() - started });
+    return apiError('AI_UNAVAILABLE', requestId, 503, { hint: t.api.retryHint, headers: bare });
+  }
+  const ip = await ipHash(request, env);
+  // The library path can answer without ever touching reserve(), so the burst limit has to be checked here too.
+  // The device burst is applied below, after the library decision: a pure library serve has its own higher cap.
+  // …and per IP: a client that never keeps its cookie gets a fresh device id on every call, so the device burst above
+  // never trips. Memory-only, ~30/min per hashed IP.
+  if (device.isNew && !ipBurstGate(ip, env, now())) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
+  // Recipe library (owner 2026-12-02, default OFF): a strong core match serves a stored dish before any
+  // provider call. Whether a library serve uses one of the device's 5/day is owner decision (a), flag-gated.
+  let libraryHit: Recipe | null = null;
+  let libraryMore: Recipe[] = [];
+  let libraryIndex: LibraryIndexEntry[] = [];
+  if (!invent && env.LIBRARY_ENABLED === '1') {
+    try {
+      libraryIndex = await loadLibraryIndex(env, deps.libraryIndex);
+      const entry = matchLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1');
+      if (entry) libraryHit = await loadLibraryDish(env, entry.id, deps.libraryDishes, entry);
+      if (env.LIBRARY_MULTI === '1') {
+        const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 8, 6, clean.preferences);
+        // Order the served set the way a cook reads it (main 2026-12-03): dishes that use the most of this pick
+        // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
+        const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+        const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
+        const ordered = [...g.most, ...g.some, ...g.few];
+        const strongIds = new Set(m.strong.map((e) => e.id));
+        const strongDishes = (await Promise.all(ordered.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
+        const nearDishes = await loadClosestDishes(env, ordered.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);
+        const all = [...strongDishes, ...nearDishes];
+        if (all.length) { libraryHit = all[0]!; libraryMore = all.slice(1); } else if (clean.preferences?.hearty) libraryHit = null; // «سفرة»: nothing hearty fits, so no lighter dish sneaks in
+      }
+      // Nothing matched on ingredients: the cook may have typed a DISH name («سمبوسه», «سمبوسك», «محشى»). Answer with
+      // the reviewed dish of that name before any provider is asked, so a typo can never become a fabricated plate.
+      if (!libraryHit) {
+        const named = dishNameLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 6);
+        if (named.length) {
+          const dishes = (await Promise.all(named.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
+          if (dishes.length) { libraryHit = dishes[0]!; libraryMore = dishes.slice(1); }
+        }
+      }
+    } catch { /* a library failure must never block generation: fall through to the chain */ }
+  }
+  const libraryCountsQuota = env.LIBRARY_COUNTS_QUOTA === '1';
+
+  // Closest-options fallback (owner 2026-12-02): when no strong match exists and the AI chain cannot serve
+  // (quota used or chain failure), the library offers its closest dishes instead of a bare error.
+  const serveClosest = async (): Promise<Recipe[] | null> => {
+    if (env.LIBRARY_ENABLED !== '1' || libraryIndex.length === 0) return null;
+    try {
+      let entries = closestLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3, env.LIBRARY_MULTI === '1');
+      // a thin pick (one or two items) still gets a full list: top up with the dishes whose core is one of the picks,
+      // because the closest fallback drops anything missing more than two core items
+      if (entries.length < 3) {
+        const seen = new Set(entries.map((e) => e.id));
+        entries = [...entries, ...thinLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3).filter((e) => !seen.has(e.id))].slice(0, 3);
+      }
+      const dishes = await loadClosestDishes(env, entries, ctx, deps.libraryDishes);
+      return dishes.length ? dishes : null;
+    } catch { return null; }
+  };
+
+  const pureLibrary = !!libraryHit && !libraryCountsQuota;
+  // «غيّرهم» pages through near/closest dishes once the strong matches are used up. Those serves never call a provider and
+  // never keep a reservation (the old path reserved, then refunded: 2 KV writes and the strict AI burst for nothing), so they
+  // answer here under the library gate with zero KV writes. Same dishes, same quota result (refunded = unchanged).
+  if (!libraryHit && !invent && !libraryCountsQuota && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') {
+    const closestEarly = await serveClosest();
+    if (closestEarly) {
+      if (!libraryBurstGate(device.id, env, now())) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
+      const body: GenerateResponse = { recipes: closestEarly, metadata: { model: 'library-closest', attempts: 0, requestId }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
+      log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
+      return json(body, 200, headers);
+    }
+  }
+  if (!(pureLibrary ? libraryBurstGate(device.id, env, now()) : burstGate(device.id, env, now()))) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
+  // Turnstile guards only what costs something: the AI path (main 2026-12-03 9:49). A library answer is a public static asset anyway,
+  // and a phone whose challenge widget times out must still get dishes. Called right before reserve(), after the library decision.
+  const challenge = async (): Promise<Response | null> => {
+  // Fail closed: in production a missing secret must never silently turn the challenge off.
+  // (Tests/dev run with APP_ENV != production and no secret; the site key is only configured where the challenge is expected.)
+    if (env.APP_ENV === 'production' && env.TURNSTILE_SITEKEY && !env.TURNSTILE_SECRET) {
+    await bumpChallengeFailure(env, now(), 'misconfig');
+    return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
+  }
+  if (env.TURNSTILE_SECRET) {
+    const v = await verifyTurnstile(env, request);
+    // Optional fail-open ONLY when Cloudflare's verifier is unreachable (env TURNSTILE_FAIL_OPEN=1, default off):
+    // device/IP/burst limits below still apply. A missing or invalid token always fails closed.
+    const open = v === 'unavailable' && env.TURNSTILE_FAIL_OPEN === '1';
+    if (v !== 'ok' && !open) {
+      await bumpChallengeFailure(env, now(), v);
+      // the client reports why its last mint failed (Turnstile error code, timeout, render): a counter only, no user data
+      const diag = (request.headers.get('x-turnstile-diag') ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24);
+      if (diag) await bumpChallengeFailure(env, now(), `code-${diag}`);
+      return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
+    }
+  }
+    return null;
+  };
+  if (!(libraryHit && !libraryCountsQuota)) { const denied = await challenge(); if (denied) return denied; }
+  const r = libraryHit && !libraryCountsQuota
+    ? { ok: true as const, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()), refund: async () => {} }
+    : await reserve(env.QUOTA_KV, device.id, ip, env, now(), { burstCounted: true });
+  if (!r.ok) {
+    const closest = invent ? null : await serveClosest();
+    if (closest) {
+      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId }, quota: { ...r.quota } };
+      log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: r.reason, ms: now() - started });
+      return json(body, 200, headers);
+    }
+    // The counters could not be written (KV write budget gone or KV down): refuse the AI path with a friendly typed
+    // message instead of spending a provider call with no cap behind it (auditor R6). The library already answered above.
+    const swapSession = !invent && (clean.excludedRecipeNames?.length ?? 0) > 0 && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1';
+    if (r.reason === 'unmetered' && swapSession) return fail('NO_VALID_RECIPES', 422, { hint: t.api.noValidHint }); // end of a swap session: same expected "nothing left" as below
+    if (r.reason === 'unmetered') return fail('AI_UNAVAILABLE', 503, { hint: t.api.busyHint });
+    return fail('RATE_LIMITED', 429, {
+      quota: r.quota,
+      reason: r.reason === 'device' ? 'DEVICE_DAILY' : r.reason === 'ip' ? 'IP_DAILY' : r.reason === 'burst' ? 'BURST' : 'GLOBAL_DAILY',
+      hint: r.reason === 'burst' ? t.api.burstHint : r.reason === 'global' ? t.api.globalHint : t.api.quotaHint,
+    });
+  }
+
+  if (libraryHit) {
+    const body: GenerateResponse = { recipes: [libraryHit, ...libraryMore], metadata: { model: 'library', attempts: 0, requestId }, quota: { ...r.quota } };
+    log('generate', { requestId, outcome: 'ok', provider: 'library', ms: now() - started });
+    return json(body, 200, headers);
+  }
+
+  // Library first (design agreed with the owner via main): strong match, then near misses, then the closest fallback.
+  // Only when the library has nothing usable at all does the request go to AI, and then it costs one of the 5/day.
+  if (!invent && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') {
+    const closest = await serveClosest();
+    if (closest) {
+      await r.refund();
+      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId }, quota: { ...r.quota } };
+      log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
+      return json(body, 200, headers);
+    }
+    // a pantry item on its own is not a request for a dish, and asking AI to invent one would be nonsense
+    if (pantryOnly) {
+      await r.refund();
+      log('generate', { requestId, outcome: 'pantry-only', ms: now() - started });
+      return fail('NO_VALID_RECIPES', 422, { hint: t.api.pantryOnlyHint });
+    }
+    // nothing in the library: fall through to the chain. The reservation stays counted - this is a real generation.
+    log('generate', { requestId, outcome: 'library-empty-ai', ms: now() - started });
+  }
+
+  const providers = deps.providers ?? buildProviders(env);
+  const health = deps.health ?? new ProviderHealth(env.QUOTA_KV, now);
+  const chainEvents: Record<string, unknown>[] = [];
+  const chainResult = await runChain(providers, { request: clean, ctx, count: invent ? 1 : clean.count, env, health, now, budgets: deps.budgets, maxAttempts: deps.maxAttempts, onEvent: (e) => chainEvents.push(e) });
+  // Belt and braces for the mock: even if some path built one, a fabricated dish never reaches a cook outside test/dev.
+  const mockLeak = chainResult.ok && chainResult.model === 'mock-fixtures' && env.APP_ENV !== 'test' && env.APP_ENV !== 'dev';
+  if (mockLeak) console.error('refusing mock recipes outside test/dev: library only');
+  const result = mockLeak ? ({ ok: false as const, code: 'NO_VALID_RECIPES' as const, attempts: chainResult.attempts }) : chainResult;
+
+  // Persist chain evidence for post-hoc debugging (console logs are not retained on Pages free).
+  // Internal-only: readable via the Cloudflare KV API, never exposed by a public route. No user data:
+  // provider/model/attempt/timing/rejection-path codes only.
+  const chainEvidence = { ts: now(), requestId, outcome: result.ok ? 'ok' : result.code, ingredients: clean.ingredients.length, events: chainEvents };
+  try {
+    // lean KV mode: a successful single-attempt run is logged about 1 time in 20 (free KV: 1,000 writes/day); failures and retries always
+    const skipLog = env.QUOTA_LEAN === '1' && result.ok && result.attempts <= 1 && Math.random() > 0.05;
+    if (!skipLog) await env.QUOTA_KV?.put(result.ok ? 'chainlog:lastok' : 'chainlog:lastfail', JSON.stringify(chainEvidence), { expirationTtl: 86400 });
+  } catch {
+    // KV out of daily writes or unbound: the evidence still has to reach the logs. Staging hit 1,428 writes on
+    // 2026-12-03 (free tier: 1,000/day) and every chainlog put failed silently, so two live chain failures left no
+    // trace at all. Chain debugging must never depend on KV quota.
+    console.error(JSON.stringify({ event: 'chain_evidence_unpersisted', ...chainEvidence }));
+  }
+
+  if (!result.ok) {
+    await r.refund();
+    const closest = await serveClosest();
+    if (closest) {
+      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: result.attempts, requestId }, quota: { ...r.quota } };
+      log('generate', { requestId, outcome: 'ok', provider: 'library-closest', chainCode: result.code, ms: now() - started });
+      return json(body, 200, headers);
+    }
+    // A name the catalog does not know, with nothing in the library and no provider answer, is an honest «مفيش أكلة
+    // بالمكونات دي» (422 + hint), never a bare 503/504 the cook reads as a server error (QA round 9).
+    const unknownOnly = ctx.selected.length > 0 && ctx.selected.every((s) => s.key.startsWith('custom:'));
+    if (unknownOnly) return fail('NO_VALID_RECIPES', 422, { hint: t.api.noValidHint });
+    // End of a swap session (the cook already holds dishes, the library is dry and the AI cannot add one): an expected
+    // "nothing left", a 422 like every other empty answer, so monitoring does not count the end of the pool as a 5xx.
+    if (!invent && (clean.excludedRecipeNames?.length ?? 0) > 0 && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') return fail('NO_VALID_RECIPES', 422, { hint: t.api.noValidHint });
+    const status = result.code === 'NO_VALID_RECIPES' ? 422 : result.code === 'AI_TIMEOUT' ? 504 : 503;
+    return fail(result.code, status, { hint: result.code === 'NO_VALID_RECIPES' ? t.api.noValidHint : t.api.retryHint });
+  }
+
+  // Library intake (owner rule: generations are stored back so the library grows). Never breaks the response.
+  // Invent-mode dishes carry the shamshon badge («من خيال شمشون») into storage and every future serve (owner 2026-12-02).
+  if (invent) for (const rec of result.recipes) { if (dishMode) rec.aiPrepared = true; else rec.inventedBy = 'shamshon'; }
+  if (!dishMode && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI !== '1') {
+    try { await intakeLibrary(env.QUOTA_KV, libraryIndex, result.recipes, now()); } catch { /* intake is best-effort */ }
+  }
+
+  const quota = { ...r.quota };
+  const body: GenerateResponse = {
+    recipes: result.recipes,
+    metadata: { model: result.model, attempts: result.attempts, requestId },
+    quota,
+  };
+  log('generate', { requestId, outcome: 'ok', provider: result.provider, model: result.model, attempts: result.attempts, kept: result.recipes.length, ms: now() - started });
+  return json(body, 200, headers);
+}

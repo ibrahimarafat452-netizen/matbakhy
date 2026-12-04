@@ -1,0 +1,114 @@
+{
+  "id": "tb-029",
+  "name": "مجدرة عدس بالرز",
+  "cuisine": "مصري",
+  "coreIds": [
+    "lentils",
+    "rice",
+    "onion"
+  ],
+  "recipe": {
+    "id": "tb-029",
+    "name": "مجدرة عدس بالرز",
+    "description": "عدس ورز وبصل محمّر، أكلة بيتي بسيطة.",
+    "mealType": "lunch",
+    "dishType": "rice",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 35,
+    "totalTimeMinutes": 45,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "عدس",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رز",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل العدس وسيبه يغلي في 3 أكواب مية 15 دقيقة.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع البصل شرائح وحمّره في الزيت 15 دقيقة لحد ما يبقى بني غامق، وشيل نصه.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الرز المغسول والملح والكمون ومية للعدس وسيبهم 15 دقيقة على نار هادية مغطّيين.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 4,
+        "instruction": "قدّم المجدرة بالبصل المحمّر فوقها."
+      }
+    ],
+    "tips": [
+      "سيب العدس يغلي قبل الأرز، وزوّد بصل محمّر كتير فوق المجدرة وقت التقديم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "rice",
+  "mealTypes": [
+    "lunch"
+  ]
+}

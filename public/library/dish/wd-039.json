@@ -1,0 +1,126 @@
+{
+  "id": "wd-039",
+  "name": "كريب حلو",
+  "recipe": {
+    "name": "كريب حلو",
+    "description": "كريب حلو، طبق عالمي",
+    "mealType": "breakfast",
+    "dishType": "pastry",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 30,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "دقيق",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بيضة",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "لبن",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فانيليا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كاكاو وسكر وقشطة ولبن بنسب متساوية",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "مكسرات للتزيين",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "انخل الدقيق وضيف الفانيليا والسكر والبيض واخفق بالخلاط، وبعدين ضيف الدقيق للخليط مع التقليب لحد ما تطلع عجينة سايلة."
+      },
+      {
+        "order": 2,
+        "instruction": "سيب العجينة ترتاح (حوالي 20 دقيقة، وقت سلبي)."
+      },
+      {
+        "order": 3,
+        "instruction": "حط شوية زيت في طاسة على النار وصب العجينة على شكل دايرة، وسيبها لحد ما تاخد لون دهبي واقلبها على الوش التاني (حوالي دقيقة للوش)."
+      },
+      {
+        "order": 4,
+        "instruction": "للحشو: اخفق السكر والكاكاو والقشطة واللبن في الخلاط 5 دقايق وسخنهم لحد الغليان."
+      },
+      {
+        "order": 5,
+        "instruction": "افرد معلقة من الحشو على كل قطعة كريب وزينها بالمكسرات ولفها وقدمها."
+      }
+    ],
+    "tips": [
+      "سيب خليط الكريب يرتاح نص ساعة، وافرده رقيق في الطاسة المدهونة بالزبدة قبل ما تقلبه."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-039"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.898Z",
+  "sources": [
+    "https://www.anahwa.com/268186"
+  ],
+  "coreIds": [
+    "flour",
+    "milk",
+    "eggs"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pastry",
+  "mealTypes": [
+    "breakfast"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "tb-006",
+  "name": "صينية باذنجان بالجبنة الرومي",
+  "cuisine": "مصري",
+  "coreIds": [
+    "eggplant",
+    "romi_cheese",
+    "tomato"
+  ],
+  "recipe": {
+    "id": "tb-006",
+    "name": "صينية باذنجان بالجبنة الرومي",
+    "description": "حلقات باذنجان بالفرن مع طماطم وثوم وجبنة رومي.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 23,
+    "totalTimeMinutes": 43,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 220 درجة. قطّع الباذنجان حلقات سمكها سنتيمتر ورشّها ملح وسيبها 10 دقايق، وبعدين نشّفها.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "رص الباذنجان في صينية ودهنه بزيت الزيتون، وادخله الفرن على 190 درجة لمدة 15 دقيقة لحد ما يلوّن.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 3,
+        "instruction": "اهرس الطماطم مع الثوم والملح في طبق وافرده فوق الباذنجان.",
+        "durationMinutes": 3
+      },
+      {
+        "order": 4,
+        "instruction": "فوقه الجبنة الرومي المبشورة وارجعه الفرن على 190 درجة لمدة 15 دقيقة لحد ما الجبنة تدوب وتحمّر.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 5,
+        "instruction": "رش البقدونس وقدّمه سخن."
+      }
+    ],
+    "tips": [
+      "افرد الجبنة الرومي في آخر 10 دقايق من الفرن، وبشّ زيت الزيتون على الباذنجان عشان ما ينشفش."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

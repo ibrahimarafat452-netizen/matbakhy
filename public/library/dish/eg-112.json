@@ -1,0 +1,125 @@
+{
+  "id": "eg-112",
+  "name": "جاكود نوبي",
+  "recipe": {
+    "name": "جاكود نوبي",
+    "description": "جاكود نوبي، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "ملوخية ورق متقطفة ومغسولة",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوربة أو مية بمرق دجاج",
+        "quantity": 3,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "رشة كربوناتو",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناشفة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمنة أو زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "في حلة حط المية والبصل والشوربة أو مرق الدجاج وسيبها تغلي."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف أوراق الملوخية بعد قطفها وغسلها كويس وضيف رشة الكربوناتو."
+      },
+      {
+        "order": 3,
+        "instruction": "أول ما تغلي افرك الملوخية لحد ما تدوب وتتماسك (الجاكود النوبي مفروك مش مخروط — حوالي 10-15 دقيقة)."
+      },
+      {
+        "order": 4,
+        "instruction": "اعمل طشة الثوم: حمر الثوم والكزبرة في السمنة لحد ما ياخدوا لون وريحتهم تفوح."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الطشة على الجاكود وقدمه مع عيش."
+      }
+    ],
+    "tips": [
+      "الجاكود الملوخية فيه ماتغطّيش الحلة بعد ما الورق ينزل، وطبخه خفيف عشان لونه يفضل أخضر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-112"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.857Z",
+  "sources": [
+    "https://www.bashkatibnews.com/ainalaswani/dep/feature_profile/171261051276511729"
+  ],
+  "coreIds": [
+    "molokhia",
+    "onion",
+    "broth"
+  ],
+  "cuisine": "مصري",
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}

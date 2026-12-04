@@ -1,0 +1,175 @@
+{
+  "id": "eg-053",
+  "name": "صيادية",
+  "recipe": {
+    "name": "صيادية",
+    "description": "صيادية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "أرز مصري مغسول ومتصفي كويس",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة كبيرة (أو اتنين وسط) مفرومة ناعم جدًا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر رومي مفروم ناعم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار أخضر (حسب الرغبة)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "معجون طماطم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عود قرفة",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ورقة لورا",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مكعب مرقة خضار (اختياري)",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح وفلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمك مقلي أو مشوي للتقديم",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اغسل الأرز غسلة خفيفة وصفيه لحد ما ينشف تمامًا — الأرز المصري مايتنقعش."
+      },
+      {
+        "order": 2,
+        "instruction": "شوح الأرز في شوية زيت دقيقتين مع تقليب، وارفعه من النار وسيبه على جنب."
+      },
+      {
+        "order": 3,
+        "instruction": "في حلة غير لاصقة سخن زيت الزيتون على نار متوسطة هادية وضيف البصل المفروم، وقلب باستمرار لحد ما يكرمل وياخد لون دهبي غامق — ماتسيبوش يتحرق."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف مية مغلية للبصل المكرمل، وتبّل بالملح والفلفل والقرفة والكمون واللورا ومعجون الطماطم والفلفل الرومي والحار والثوم والمرقة."
+      },
+      {
+        "order": 5,
+        "instruction": "ضيف الأرز المشوح، وزود النار وسيبه مكشوف 3-5 دقايق لحد ما معظم السائل يتبخر."
+      },
+      {
+        "order": 6,
+        "instruction": "قلل النار على أقل درجة وغطي الحلة 15-20 دقيقة لحد ما الأرز يستوي تمامًا."
+      },
+      {
+        "order": 7,
+        "instruction": "قدمه مع السمك المقلي أو المشوي."
+      }
+    ],
+    "tips": [
+      "حمّر البصل المفروم لحد ما ياخد لون الكراميل الغامق قبل الأرز، لون الصيادية وطعمها كله جاي من درجة تحمير البصل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-053"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.870Z",
+  "sources": [
+    "https://cheznermine.com/2025/08/20/sayadiah-egyptian-fish-and-seafood-rice/"
+  ],
+  "coreIds": [
+    "fish",
+    "rice",
+    "onion",
+    "spices"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "wd-003",
+  "name": "ألفريدو بالدجاج",
+  "recipe": {
+    "name": "ألفريدو بالدجاج",
+    "description": "ألفريدو بالدجاج، طبق عالمي",
+    "mealType": "lunch",
+    "dishType": "pasta",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 50,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "مكرونة فيتوتشيني أو بيني",
+        "quantity": 400,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "صدور فراخ",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مشروم طازج شرائح",
+        "quantity": 250,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم مفروم",
+        "quantity": 3,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زبدة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "لبن دافي",
+        "quantity": 4,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كريمة طبخ",
+        "quantity": 250,
+        "unit": "ml",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة موتزاريلا",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة رومي مبشورة",
+        "quantity": 100,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بهارات فراخ",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ريحان ناشف",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جوزة الطيب",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اسلق المكرونة في مية مغلية مملحة 10 دقايق أو لحد ما تستوي، واحتفظ بكوب من مية السلق."
+      },
+      {
+        "order": 2,
+        "instruction": "قطع نص الفراخ شرائح وتبلها بملح وفلفل، والباقي مكعبات صغيرة."
+      },
+      {
+        "order": 3,
+        "instruction": "في طاسة دوب معلقة زبدة وحمر الشرائح من الوشين لحد ما تاخد لون دهبي وتستوي (حوالي 5 دقايق للوش)، وطلعها وغطيها بفويل."
+      },
+      {
+        "order": 4,
+        "instruction": "الفراخ استوت لما تقطع أكبر قطعة وتلاقيها بيضا من جوه من غير أي لون وردي وعصارتها صافية."
+      },
+      {
+        "order": 5,
+        "instruction": "في نفس الطاسة ضيف باقي الزبدة والمكعبات وتبلها بالبهارات والبابريكا والريحان وجوزة الطيب وقلب لحد ما تتشرب البهارات."
+      },
+      {
+        "order": 6,
+        "instruction": "ضيف المشروم وقلب 7 دقايق، وبعدين الثوم وقلب دقايق."
+      },
+      {
+        "order": 7,
+        "instruction": "للصوص: دوب الزبدة في حلة وضيف الدقيق وقلب، وبعدين كوب مية السلق وبعدين اللبن الدافي بالتدريج مع التقليب المستمر عشان ميتكتلش."
+      },
+      {
+        "order": 8,
+        "instruction": "ضيف الموتزاريلا والجبنة الرومي وكريمة الطبخ والملح وقلب لحد ما القوام يتقل."
+      },
+      {
+        "order": 9,
+        "instruction": "ضيف المكرونة المسلوقة وخليط الفراخ والمشروم وقلب لحد ما يتجانسوا واطفي النار."
+      },
+      {
+        "order": 10,
+        "instruction": "قدمها وفوقها شرائح الفراخ ورشة جبنة رومي."
+      }
+    ],
+    "tips": [
+      "قلّب الدقيق في الزبدة دقيقة قبل اللبن الدافي، وضيف المشروم المحمّر في آخر الصوص."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "wd-003"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.888Z",
+  "sources": [
+    "https://www.elbalad.news/6208734"
+  ],
+  "coreIds": [
+    "pasta",
+    "chicken",
+    "cream",
+    "romi_cheese"
+  ],
+  "cuisine": "عالمي",
+  "dishType": "pasta",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

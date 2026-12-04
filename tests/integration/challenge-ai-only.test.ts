@@ -1,0 +1,56 @@
+// Turnstile guards only the AI path (main 2026-12-03 9:49): a phone whose challenge widget timed out sends no token
+// (and an x-turnstile-diag: timeout header). Library answers still reach it; anything that would spend a provider call does not.
+import { describe, expect, it } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { handleGenerate } from '../../functions/_lib/handler';
+import { mockValidRecipes } from '../../functions/_lib/mock';
+import type { Env } from '../../functions/_lib/types';
+import type { GenerateResponse, ApiError } from '../../src/lib/recipe-engine/schema';
+import { memKv } from '../helpers/kv';
+import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
+
+const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
+const dishes: Record<string, unknown> = {};
+for (const f of readdirSync('public/library/dish')) { const d = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8')); dishes[d.id] = d; }
+const prod = (over: Record<string, unknown> = {}): Env => ({ APP_ENV: 'production', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'https://matbakhy.pages.dev', QUOTA_KV: memKv(), TURNSTILE_SITEKEY: 'k', TURNSTILE_SECRET: 'ts', LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1', ...over } as Env);
+const spy = () => { const c = { n: 0 }; return { c, p: new StubProvider('stub', 'm', [(i) => { c.n++; return { recipes: mockValidRecipes(i.request, i.count) }; }]) }; };
+const timedOut = { 'x-turnstile-diag': 'timeout' };
+
+describe('challenge only guards the AI path', () => {
+  it('no token + timed-out widget: a library match is served (200), no provider, no token needed', async () => {
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فراخ' }, { name: 'رز' }], mealType: 'dinner', count: 3 }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(200);
+    expect(((await res.json()) as GenerateResponse).recipes.length).toBeGreaterThan(0);
+    expect(c.n).toBe(0);
+  });
+  it('no token + a request that needs the provider: 403 CHALLENGE_REQUIRED, provider never called', async () => {
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(403);
+    expect(((await res.json()) as ApiError).error.code).toBe('CHALLENGE_REQUIRED');
+    expect(c.n).toBe(0);
+  });
+  it('misconfig (site key, no secret) still fails closed for the AI path', async () => {
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner' })), prod({ TURNSTILE_SECRET: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(403);
+    expect(c.n).toBe(0);
+  });
+  it('library stays open without a token even while KV writes are gone (zero writes)', async () => {
+    const base = memKv();
+    const kv = { get: base.get.bind(base), put: async () => { throw new Error('limit'); }, delete: async () => { throw new Error('limit'); } };
+    const { p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لحمة' }, { name: 'بصل' }], mealType: 'dinner', count: 3 }), timedOut), prod({ QUOTA_KV: kv as never }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(200);
+  });
+  it('KV write budget gone and nothing in the library: the friendly «بعد ٢ الفجر» hint, not the generic one', async () => {
+    const base = memKv();
+    const kv = { get: base.get.bind(base), put: async () => { throw new Error('limit'); }, delete: async () => { throw new Error('limit'); } };
+    const { p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ QUOTA_KV: kv as never, TURNSTILE_SECRET: undefined, TURNSTILE_SITEKEY: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(503);
+    const b = (await res.json()) as ApiError;
+    expect(b.error.hint).toContain('٢ الفجر');
+  });
+});

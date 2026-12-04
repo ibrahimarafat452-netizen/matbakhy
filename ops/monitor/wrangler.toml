@@ -1,0 +1,14 @@
+# Separate free Worker for the monitor. NOT deployed. Cron triggers are free (5 per account).
+# Bind the production QUOTA_KV namespace id READ-ONLY by practice (the monitor writes only ops:* dedup keys).
+name = "matbakhy-monitor"
+main = "monitor.ts"
+compatibility_date = "2026-01-01"
+[triggers]
+crons = ["7 * * * *"]   # hourly, off the :00 mark
+[vars]
+GLOBAL_DAILY_CAP = "300"
+KV_WRITES_LIMIT = "1000"
+HEDGE_DAILY_BUDGET = "150"   # estimate
+ALERT_PERCENT = "80"
+# secrets (vault link, never in this file): ALERT_WEBHOOK_URL, ALERT_CHAT_ID
+# [[kv_namespaces]] binding = "QUOTA_KV"  id = "<production QUOTA_KV id, filled at deploy>"

@@ -1,0 +1,102 @@
+{
+  "id": "eg-095",
+  "name": "باذنجان مقلي بالثوم والخل",
+  "recipe": {
+    "name": "باذنجان مقلي بالثوم والخل",
+    "description": "باذنجان مقلي بالثوم والخل، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fried",
+    "servings": 2,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 30,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "باذنجان",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "خل",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 10,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح حسب الحاجة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت غزير للقلي",
+        "quantity": null,
+        "unit": null,
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطع الباذنجان شرايح طويلة ورش عليه ملح وسيبه 5 دقايق، وبعدين اغسله وسيبه 5 دقايق كمان."
+      },
+      {
+        "order": 2,
+        "instruction": "افرم الثوم ناعم وضيفه على كوب الخل."
+      },
+      {
+        "order": 3,
+        "instruction": "اقلي الباذنجان في زيت غزير سخن لحد ما يستوي وياخد لون (حوالي دقايق للدفعة)."
+      },
+      {
+        "order": 4,
+        "instruction": "ضيف خليط الخل والثوم على الباذنجان المقلي وسيبه 15 دقيقة لحد ما يتشرب التتبيلة."
+      },
+      {
+        "order": 5,
+        "instruction": "سيبه يبرد وقدمه بارد مع العيش والزبادي."
+      }
+    ],
+    "tips": [
+      "بعد قلي الباذنجان رصه على ورق نشاف، وصب خليط الثوم والخل عليه وهو لسه سخن عشان يشرب الدقة على طول."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-095"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.879Z",
+  "sources": [
+    "https://kitchen.sayidaty.net/node/20527/%D8%A8%D8%A7%D8%B0%D9%86%D8%AC%D8%A7%D9%86-%D8%A8%D8%A7%D9%84%D8%AE%D9%84-%D9%88%D8%A7%D9%84%D8%AB%D9%88%D9%85/%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84%D8%A7%D8%AA/%D9%88%D8%B5%D9%81%D8%A7%D8%AA"
+  ],
+  "coreIds": [
+    "eggplant",
+    "garlic",
+    "vinegar"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fried",
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "eg-034",
+  "name": "كفتة جمبري دمياطية",
+  "recipe": {
+    "name": "كفتة جمبري دمياطية",
+    "description": "كفتة جمبري دمياطية، طبق مصري",
+    "mealType": "lunch",
+    "dishType": "fish",
+    "servings": 5,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "جمبري متنضف",
+        "quantity": 750,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "أرز مطحون ناعم",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بقدونس وكزبرة خضرا",
+        "quantity": 2,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 5,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بهارات",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "نعناع",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كزبرة ناعمة",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق للتغطية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت للقلي",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جرجير للتقديم",
+        "quantity": 1,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "اخلط البقدونس والكزبرة والجمبري والأرز والثوم والبهارات والملح في الخلاط."
+      },
+      {
+        "order": 2,
+        "instruction": "شكل الخليط كور أو أصابع وقلّبه في الدقيق."
+      },
+      {
+        "order": 3,
+        "instruction": "حمر الكفتة في زيت سخن على نار متوسطة ساخنة 3-4 دقايق على كل وش لحد ما تاخد لون دهبي وتستوي من جوه (الجمبري يبقى معتم مش شفاف)، وقدمها مع الجرجير."
+      }
+    ],
+    "tips": [
+      "نشّف الجمبري كويس جدًا بمناديل قبل ما تفرمه، واخلط معاه الأرز المطحون بالتدريج لحد ما الخليط يمسك نفسه من غير ما يتقل."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": [],
+    "id": "eg-034"
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-02T16:05:09.865Z",
+  "sources": [
+    "https://www.shamlola.com/recipes/%D9%83%D9%81%D8%AA%D8%A9-%D8%A7%D9%84%D8%AC%D9%85%D8%A8%D8%B1%D9%8A-%D8%A7%D9%84%D8%AF%D9%85%D9%8A%D8%A7%D8%B7%D9%8A"
+  ],
+  "coreIds": [
+    "shrimp",
+    "rice",
+    "fresh_coriander"
+  ],
+  "cuisine": "مصري",
+  "dishType": "fish",
+  "mealTypes": [
+    "lunch"
+  ]
+}
