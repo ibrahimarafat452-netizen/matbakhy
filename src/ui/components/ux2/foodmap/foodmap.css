@@ -60,7 +60,7 @@
 .fm-pin img{display:block;width:100%;height:auto}
 .fm-pin b{position:absolute;left:0;right:0;top:20%;text-align:center;font-size:15px;font-weight:900;line-height:1.1;color:#7a3d12}
 @keyframes fmPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.fm-num{position:absolute;display:grid;place-items:center;width:30px;height:29px;background:url(/art/map/ui/badge.webp) center/100% 100% no-repeat,radial-gradient(circle,#f3dfaa 0 58%,transparent 62%);z-index:3;border:0;filter:none;color:#4a2a0a;font-size:13px;font-weight:900;pointer-events:none;box-shadow:0 3px 8px rgba(40,20,5,.4)}
+.fm-num{position:absolute;display:grid;place-items:center;width:36px;height:35px;background:url(/art/map/ui/badge.webp) center/100% 100% no-repeat,radial-gradient(circle,#f3dfaa 0 58%,transparent 62%);z-index:3;border:0;filter:none;color:#4a2a0a;font-size:18px;font-weight:800;pointer-events:none;box-shadow:0 3px 8px rgba(40,20,5,.4)}
 .fm-done{position:absolute;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:#3E9B4F;border:2.5px solid #FFF8EC;color:#fff;font-size:13px;font-weight:900;pointer-events:none;box-shadow:0 3px 8px rgba(40,20,5,.4)}
 .fm-labels{position:absolute;width:max-content;max-width:min(86vw,340px);display:flex;flex-direction:column;pointer-events:none}
 .fm-tag{display:flex;flex-direction:column;align-items:stretch;max-width:100%;border-radius:15px;border:2.5px solid #A8571F;background:linear-gradient(#FFF8E6,#F7E1AE);box-shadow:0 5px 12px rgba(40,20,5,.42),inset 0 1px 0 #fff;overflow:hidden}
