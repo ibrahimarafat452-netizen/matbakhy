@@ -152,6 +152,12 @@ export default function Stove() {
   if (!STOVE_SCENE || !st.results.length) return null;
   const potX = (i: number) => POT_FX[i]! * IW * geom.s - geom.ox;
   const potY = POT_FY * IH * geom.s - geom.oy;
+  // The stage scales by max(vw/IW, vh/IH), so on tall phones the art is wider than the screen and the side pots ride
+  // past the edge; the stage clips them. Measured at 360 wide: the third card crosses the right edge above ~855 tall
+  // (1px at 860, 13px at 940) and the first card leaves the left edge the same way. Clamp the cards and their tap
+  // targets inside the stage so every dish stays whole and tappable at any height.
+  const stageW = IW * geom.s - 2 * geom.ox;
+  const clampLeft = (x: number, w: number) => Math.min(Math.max(x, 8), Math.max(8, stageW - w - 8));
   const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}`;
   const showRating = done && ratingEligible && !ratingDismissed;
   const status = (r: (typeof recipes)[number]) => r.matchStatus === 'fully_matched' ? S.stove.okAll : S.stove.missOne;
@@ -179,12 +185,12 @@ export default function Stove() {
         </div>
       )}
       {UX2 && sel === null && shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
-        <button key={`pot-${r.id}`} type="button" className="pothit" aria-label={r.name} style={{ left: potX(i) - 58, top: potY + 18 }}
+        <button key={`pot-${r.id}`} type="button" className="pothit" aria-label={r.name} style={{ left: clampLeft(potX(i) - 58, 116), top: potY + 18 }}
           onClick={() => { setSel(ri); setDone(false); setStepIdx(0); }} />
       ); })}
       <div className="pots">
         {shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
-          <div key={r.id} className="dish-pos" style={{ left: potX(i) - 55, top: potY - 10 }}>
+          <div key={r.id} className="dish-pos" style={{ left: clampLeft(potX(i) - 55, 110), top: potY - 10 }}>
             <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <img src={stoveCardImage({ inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) })} alt="" draggable={false} />
