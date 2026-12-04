@@ -427,6 +427,23 @@ export function dedupeSimilar<T>(items: T[], entry: (t: T) => LibraryIndexEntry,
   }
   return out;
 }
+/** Same name root = the first word of the dish name (شكشوكة مصرية / شكشوكة بالطماطم والفلفل). */
+const nameRoot = (name: string): string => stripArticle(normalizeText(name).split(' ')[0] ?? '');
+/** Which of two near-duplicate dishes takes the place (true = `a` replaces the held `b`). Fewer missing first. Then, when the names have
+ *  different roots, the dish whose NAME says more of the cook's picks; inside one name root the reviewed Egyptian classic wins
+ *  (main 2026-12-04: eg-057 شكشوكة مصرية over gl-004). A tie keeps the better-ranked held dish. */
+export function prefersNearDuplicate(a: LibraryIndexEntry, b: LibraryIndexEntry, missA: number, missB: number, sel: ReadonlySet<string>): boolean {
+  if (missA !== missB) return missA < missB;
+  if (nameRoot(a.name) !== nameRoot(b.name)) {
+    const na = namedPicks(a.name, sel), nb = namedPicks(b.name, sel);
+    if (na !== nb) return na > nb;
+  } else {
+    const classic = (e: LibraryIndexEntry): boolean => e.reviewed && (e.cuisine === 'مصري' || e.cuisine === 'egyptian');
+    if (classic(a) !== classic(b)) return classic(a);
+    return false;
+  }
+  return a.reviewed && !b.reviewed;
+}
 /** How many of the cook's picks the dish NAMES («مجدرة بالعدس والبصل» for lentils + onion). */
 const namedPicks = (name: string, sel: ReadonlySet<string>): number => {
   const t = normalizeText(name);
@@ -468,7 +485,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   }
   const seen: LibraryIndexEntry[] = [];
   // between near-duplicates the dish with fewer missing wins, then the one whose NAME says more of the cook's picks, then the better ranked
-  const better = (a: Cand, b: Cand): boolean => a.missing < b.missing || (a.missing === b.missing && (namedPicks(a.e.name, sel) > namedPicks(b.e.name, sel) || (namedPicks(a.e.name, sel) === namedPicks(b.e.name, sel) && a.e.reviewed && !b.e.reviewed)));
+  const better = (a: Cand, b: Cand): boolean => prefersNearDuplicate(a.e, b.e, a.missing, b.missing, sel);
   const strongOut = diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit);
   seen.length = 0; strongOut.forEach((e) => seen.push(e));
   return { strong: strongOut, near: dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e), dropped };

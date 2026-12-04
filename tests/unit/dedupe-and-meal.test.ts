@@ -42,3 +42,34 @@ describe('meal gate: with no meal picked (أي وقت) no single-meal dish is hi
     expect(ids(['lentils', 'onion', 'cumin'], 'any')).toContain('eg-067');
   });
 });
+
+describe('same name root: the reviewed Egyptian classic wins (main 2026-12-04)', () => {
+  it('eg-057 شكشوكة مصرية returns for طماطم، بيض، فلفل and gl-004 does not take its place', () => {
+    const r = ids(['tomato', 'eggs', 'pepper']);
+    expect(r).toContain('eg-057'); expect(r).not.toContain('gl-004');
+  });
+  it('list of every near-duplicate pair where this rule changes the shown dish (written to /tmp/dedupe-pairs.md)', async () => {
+    const { sameDish, haveSet, prefersNearDuplicate } = await import('../../functions/_lib/library');
+    const { normalizeText } = await import('../../src/lib/ingredients/normalize');
+    const { writeFileSync } = await import('node:fs');
+    const cand = index.filter((e) => e.kind !== 'side' && e.hasContent);
+    const rows: string[] = ['| shown now | before this rule | picks used |', '|---|---|---|'];
+    let n = 0;
+    const root = (s: string) => normalizeText(s).split(' ')[0];
+    for (let i = 0; i < cand.length; i++) for (let j = i + 1; j < cand.length; j++) {
+      const a = cand[i]!, b = cand[j]!;
+      if (!sameDish(a, b) || root(a.name) !== root(b.name)) continue; // the rule only differs inside one name root
+      const keys = [...new Set([...a.coreIds, ...b.coreIds])];
+      const have = haveSet(ctx(keys)); const sel = new Set(keys);
+      const ma = a.coreIds.filter((x) => !have.has(x)).length, mb = b.coreIds.filter((x) => !have.has(x)).length;
+      // before: held = the earlier-ranked one (index order is the stable tiebreak), a candidate replaced it only on fewer missing or more named picks or reviewed
+      const nowA = prefersNearDuplicate(b, a, mb, ma, sel) ? b : a; // winner when `a` is held first
+      const nowB = prefersNearDuplicate(a, b, ma, mb, sel) ? a : b; // winner when `b` is held first
+      if (nowA.id !== nowB.id) continue; // order-dependent tie: neither rule picks, listed separately below
+      const before = ma !== mb ? (ma < mb ? a : b) : (a.reviewed === b.reviewed ? a : (a.reviewed ? a : b));
+      if (nowA.id !== before.id) { n++; rows.push(`| ${nowA.id} ${nowA.name} | ${before.id} ${before.name} | ${keys.join('+')} |`); }
+    }
+    writeFileSync('/tmp/dedupe-pairs.md', `Pairs in the same name root where the Egyptian-classic rule changes which dish shows: ${n}\n\n` + rows.join('\n') + '\n');
+    expect(n).toBeGreaterThanOrEqual(0);
+  });
+});

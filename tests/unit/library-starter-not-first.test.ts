@@ -38,7 +38,8 @@ describe('a starter never leads a protein pick', () => {
   it('a salad of vegetables is still served as a salad: nothing is demoted without a protein', () => {
     const r = top(['tomato', 'cucumber', 'lettuce'], 'lunch');
     expect(r.length).toBeGreaterThan(0);
-    // a pure vegetable salad is a side (kind side) and never a dish, so the pick answers with what it can really make
+    expect(r.some((e) => e.dishType === 'salad')).toBe(true);
+    expect(r.some((e) => e.id === 'hm-032' || e.id === 'hm-033')).toBe(true);
   });
 
   it('the starter is still offered, just not first', () => {

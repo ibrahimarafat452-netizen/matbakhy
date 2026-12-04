@@ -433,8 +433,8 @@
    "sumac"
   ],
   "defIds": [
-   "lettuce",
-   "bread"
+   "bread",
+   "cucumber"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -454,8 +454,7 @@
    "tomato"
   ],
   "defIds": [
-   "parsley",
-   "bulgur"
+   "parsley"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3755,7 +3754,8 @@
    "bread"
   ],
   "defIds": [
-   "bread"
+   "bread",
+   "cucumber"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4330,8 +4330,7 @@
    "cucumber"
   ],
   "defIds": [
-   "white_beans",
-   "cucumber"
+   "white_beans"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4370,8 +4369,7 @@
    "yogurt"
   ],
   "defIds": [
-   "cabbage",
-   "yogurt"
+   "cabbage"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4890,8 +4888,7 @@
   ],
   "defIds": [
    "tomato",
-   "cucumber",
-   "yogurt"
+   "cucumber"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7449,9 +7446,7 @@
    "yogurt"
   ],
   "defIds": [
-   "chicken",
-   "cucumber",
-   "yogurt"
+   "chicken"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -13143,6 +13138,7 @@
    "chicken"
   ],
   "defIds": [
+   "lettuce",
    "chicken"
   ],
   "reqIds": [
