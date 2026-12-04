@@ -59,7 +59,8 @@ describe('N4 matching on the phone', () => {
 });
 
 describe('N6 «فاجئني» library first', () => {
-  it('pool is reviewed, has content, fits the meal and skips recent dishes', () => {
+  // the surprise pool follows content + meal fit; reviewed is a badge, not a gate (owner decision via main, 2026-12-04)
+  it('pool has content, fits the meal and skips recent dishes, whatever the badge says', () => {
     const idx = [
       { id: 'a', name: 'أ', reviewed: true, hasContent: true, mealTypes: ['lunch'] },
       { id: 'b', name: 'ب', reviewed: true, hasContent: true, mealTypes: ['lunch'] },
@@ -67,8 +68,9 @@ describe('N6 «فاجئني» library first', () => {
       { id: 'd', name: 'د', reviewed: true, hasContent: false, mealTypes: ['lunch'] },
       { id: 'e', name: 'هـ', reviewed: true, hasContent: true, mealTypes: ['breakfast'] },
     ];
-    expect(surprisePool(idx, 'lunch', ['أ']).map((x) => x.id)).toEqual(['b']);
-    expect(surprisePool(idx, 'lunch', ['أ', 'ب']).map((x) => x.id)).toEqual(['a', 'b']); // never emptied by the recent list
+    expect(surprisePool(idx, 'lunch', ['أ']).map((x) => x.id)).toEqual(['b', 'c']);
+    expect(surprisePool(idx, 'lunch', ['أ', 'ب']).map((x) => x.id)).toEqual(['c']);
+    expect(surprisePool(idx, 'lunch', ['أ', 'ب', 'ج']).map((x) => x.id)).toEqual(['a', 'b', 'c']); // never emptied by the recent list
   });
   it('picks a dish with no server call and not a recent one', async () => {
     const f = offlineExceptAssets();

@@ -61,16 +61,23 @@ describe('library strong match', () => {
     expect(body.quota.used).toBe(1);
   });
 
-  it('serves unreviewed dishes only behind LIBRARY_SERVE_UNREVIEWED=1', async () => {
-    const idx = [{ ...kosharyEntry, reviewed: false }];
-    const dishes = { 'eg-001': dish('eg-001', false) };
+  // reviewed is provenance, not a serving gate (owner decision via main, 2026-12-04): a static dish with a recipe
+  // serves whatever its badge says; a live intake dish is generated and must never reach a cook unread.
+  it('serves a static dish whatever its badge says, and a live intake dish only behind LIBRARY_SERVE_UNREVIEWED=1', async () => {
+    const staticIdx = [{ ...kosharyEntry, reviewed: false }];
+    const p1 = okProvider();
+    const res1 = await handleGenerate(postGenerate(bodyRiceLentils()), makeEnv({ LIBRARY_ENABLED: '1' }), { providers: [p1], libraryIndex: staticIdx, libraryDishes: { 'eg-001': dish('eg-001', false) } });
+    expect(((await res1.json()) as GenerateResponse).metadata.model).toBe('library');
+    expect(p1.calls).toBe(0);
+    const liveIdx: LibraryIndexEntry[] = [{ ...kosharyEntry, id: 'live:eg-001', reviewed: false }];
+    const liveDishes = { 'live:eg-001': dish('live:eg-001', false) };
     const gated = okProvider();
-    const res1 = await handleGenerate(postGenerate(bodyRiceLentils()), makeEnv({ LIBRARY_ENABLED: '1' }), { providers: [gated], libraryIndex: idx, libraryDishes: dishes });
-    expect(((await res1.json()) as GenerateResponse).metadata.model).not.toBe('library');
+    const res2 = await handleGenerate(postGenerate(bodyRiceLentils()), makeEnv({ LIBRARY_ENABLED: '1' }), { providers: [gated], libraryIndex: liveIdx, libraryDishes: liveDishes });
+    expect(((await res2.json()) as GenerateResponse).metadata.model).not.toBe('library');
     expect(gated.calls).toBe(1);
     const open = okProvider();
-    const res2 = await handleGenerate(postGenerate(bodyRiceLentils()), makeEnv({ LIBRARY_ENABLED: '1', LIBRARY_SERVE_UNREVIEWED: '1' }), { providers: [open], libraryIndex: idx, libraryDishes: dishes });
-    expect(((await res2.json()) as GenerateResponse).metadata.model).toBe('library');
+    const res3 = await handleGenerate(postGenerate(bodyRiceLentils()), makeEnv({ LIBRARY_ENABLED: '1', LIBRARY_SERVE_UNREVIEWED: '1' }), { providers: [open], libraryIndex: liveIdx, libraryDishes: liveDishes });
+    expect(((await res3.json()) as GenerateResponse).metadata.model).toBe('library');
     expect(open.calls).toBe(0);
   });
 
