@@ -434,8 +434,21 @@ export async function loadLibraryDish(env: Env, id: string, hook?: Record<string
   }
 }
 
-/** Arabic display name for a taxonomy id (custom:<normalized> carries its own name). */
-const coreName = (id: string): string => (id.startsWith('custom:') ? id.slice(7) : getById(id)?.nameAr ?? id);
+/** Arabic names for the core ids a dish is missing, honest about what it does not know (QA round 9):
+ *  an id the taxonomy has no name for is dropped instead of printed raw («ناقصك dried_lime»), and a name already
+ *  inside the dish name is dropped too («ملوخية ناقصك ملوخية»). Custom ids carry the cook's own words, so they stay. */
+export const missingCoreNames = (ids: string[], dishName: string): string[] => {
+  const dish = normalizeText(dishName);
+  const out: string[] = [];
+  for (const id of ids) {
+    const name = id.startsWith('custom:') ? id.slice(7) : getById(id)?.nameAr;
+    if (!name) continue;
+    const n = normalizeText(name);
+    if (!n || dish.includes(n) || out.includes(name)) continue;
+    out.push(name);
+  }
+  return out;
+};
 
 /** Closest dishes carry an honest partial status; the missing core names go into optionalAdditions so the
  *  existing "تحتاج إضافة بسيطة" badge lists them. */
@@ -449,7 +462,7 @@ export async function loadClosestDishes(env: Env, entries: LibraryIndexEntry[], 
         ...r,
         matchStatus: 'needs_small_addition',
         matchedIngredients: e.coreIds.filter((id) => have.has(id)),
-        optionalAdditions: e.coreIds.filter((id) => !have.has(id)).map(coreName),
+        optionalAdditions: missingCoreNames(e.coreIds.filter((id) => !have.has(id)), r.name),
       });
     }
   }

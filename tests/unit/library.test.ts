@@ -1,7 +1,7 @@
 // Pure library functions: strong match, closest options, dish loading, intake. No handler here (see
 // tests/integration/library.test.ts).
 import { describe, expect, it } from 'vitest';
-import { closestLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, matchLibrary } from '../../functions/_lib/library';
+import { closestLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, matchLibrary, missingCoreNames } from '../../functions/_lib/library';
 import type { Env, KV } from '../../functions/_lib/types';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 import type { Context } from '../../src/lib/recipe-engine/validate';
@@ -191,5 +191,18 @@ describe('variety, meal fit, memory, pantry (owner 2026-12-02 9:25)', () => {
   });
   it('the next pick avoids the dish family already shown this round', () => {
     expect(matchLibrary(c(['rice', 'pasta', 'onion'], { excluded: ['يخنة ١'] }), idx, false)?.dishType).not.toBe('stew');
+  });
+});
+
+describe('missing core names (QA round 9)', () => {
+  it('drops an id the taxonomy cannot name instead of printing it raw', () => {
+    expect(missingCoreNames(['dried_lime', 'okra'], 'أي حاجة')).toEqual(['بامية']);
+  });
+  it('drops a missing name that is already inside the dish name', () => {
+    expect(missingCoreNames(['molokhia'], 'ملوخية بالطشة')).toEqual([]);
+    expect(missingCoreNames(['okra'], 'بامية بالطماطم')).toEqual([]);
+  });
+  it('keeps a real missing name in Arabic, once, and in order', () => {
+    expect(missingCoreNames(['okra', 'okra', 'tomato'], 'طاجن')).toEqual(['بامية', 'طماطم']);
   });
 });

@@ -5,9 +5,8 @@
 import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
-import { getById } from '@/lib/ingredients/taxonomy';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
-import { closestLibrary, haveSet, multiLibrary, thinLibrary } from '../../../functions/_lib/library';
+import { closestLibrary, haveSet, missingCoreNames, multiLibrary, thinLibrary } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { rankDishes } from '../../../functions/_lib/scoring';
 
@@ -50,7 +49,6 @@ export async function loadLocalDish(e: LibraryIndexEntry): Promise<Recipe | null
   } catch { return null; }
 }
 
-const coreName = (id: string): string => (id.startsWith('custom:') ? id.slice(7) : getById(id)?.nameAr ?? id);
 
 /** Library dishes for a request, strong matches first, then near ones marked as needing a small addition. Same functions as the server. */
 export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context } {
@@ -89,7 +87,7 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       const r = await loadLocalDish(e);
       if (!r) continue;
       if (strong.includes(e)) out.push(r);
-      else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: e.coreIds.filter((id) => !have.has(id)).map(coreName) });
+      else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingCoreNames(e.coreIds.filter((id) => !have.has(id)), r.name) });
       if (out.length >= 6) break;
     }
     if (out.length) return { recipes: out, source: 'library' };

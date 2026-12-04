@@ -179,7 +179,7 @@ export default function Cooking() {
               <p className="mt-3 text-xl text-cream/80">{S.cook.doneText}</p>
               <div className="mt-10 flex w-full flex-col gap-3">
                 {inDaftar || daftarSaved
-                  ? <p className="flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden" role="status"><Check size={18} aria-hidden />{S.cook.daftarSaved}</p>
+                  ? <button type="button" onClick={() => nav('/daftar')} className="touch flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden"><Check size={18} aria-hidden />{S.cook.daftarSaved}</button>
                   : (
                     <div className="flex gap-3">
                       <Button variant="outlineLight" size="lg" className="flex-1" onClick={() => { if (!inDaftar && recipe.id) { recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) }); play('save'); setDaftarSaved(true); } }}>{S.cook.daftarSave}</Button>

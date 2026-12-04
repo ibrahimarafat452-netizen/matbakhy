@@ -10,12 +10,12 @@ import { cuesFor, pickCue } from '@/lib/reminderCopy';
 import { cairoNow } from '@/lib/reminder';
 import { pushIsLive } from '@/lib/pushClient';
 
-function Switch({ label, hint, on, onChange, warn }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void; warn?: string }) {
+function Switch({ label, hint, on, onChange, warn, disabled }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void; warn?: string; disabled?: boolean }) {
   return (
     <div className="flex min-h-14 items-center gap-3 border-b border-line px-4 py-2 last:border-0">
       <div className="flex-1"><p className="text-base font-medium">{label}</p><p className="text-sm text-ink-soft">{warn ?? hint}</p></div>
-      <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)}
-        className={`touch relative h-9 w-16 shrink-0 rounded-full border-[3px] transition-colors ${on ? 'border-[#7a3d12] bg-[#B5662A]' : 'border-[#B4781F] bg-[#E8D3A8]'}`}>
+      <button type="button" role="switch" aria-checked={on} aria-label={label} disabled={disabled} onClick={() => onChange(!on)}
+        className={`touch relative h-9 w-16 shrink-0 rounded-full border-[3px] transition-colors ${on ? 'border-[#7a3d12] bg-[#B5662A]' : 'border-[#B4781F] bg-[#E8D3A8]'}${disabled ? ' opacity-50' : ''}`}>
         <span className={`absolute top-[1px] h-6 w-6 rounded-full border-2 shadow transition-all ${on ? 'start-[1px] border-[#7a3d12] bg-[#FFF3D6]' : 'start-[1.9rem] border-[#B4781F] bg-[#9A6A2A]'}`} />
         <span className="sr-only">{on ? U.settings.on : U.settings.off}</span>
       </button>
@@ -80,7 +80,7 @@ export function Ux2Settings() {
     <>
       <section aria-labelledby="u-snd"><h2 id="u-snd" className="section-title mb-2">{U.settings.sound}</h2>
         <div className="overflow-hidden rounded-card border border-line bg-surface">
-          <Switch label={U.settings.voice} hint={U.settings.voiceHint} on={p.voice} onChange={(v) => setPrefs({ voice: v })} warn={!ar && p.voice ? U.settings.noArabicVoice : undefined} />
+          <Switch label={U.settings.voice} hint={U.settings.voiceHint} on={ar && p.voice} disabled={!ar} onChange={(v) => setPrefs({ voice: v })} warn={!ar ? U.settings.noArabicVoice : undefined} />
           <Switch label={U.settings.sfx} hint={U.settings.sfxHint} on={p.sfx} onChange={(v) => setPrefs({ sfx: v })} />
         </div>
       </section>

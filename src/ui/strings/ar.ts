@@ -74,7 +74,7 @@ export const S = {
     like: 'عجبني', dislike: 'معجبنيش', back: 'رجوع', empty: 'لسه فاضي... أول أكلة هتتسجل هنا!',
   },
   fageny: {
-    title: 'فاجئني', bubble1: 'سندس مخبية مفاجأة تحت الغطاء!', bubbleLibrary: 'طلعت لك أكلة من المكتبة!',
+    title: 'فاجئني', bubble1: 'سندس مخبية مفاجأة تحت الغطاء!', open: 'افتح المفاجأة', bubbleLibrary: 'طلعت لك أكلة من المكتبة!',
     bubbleFantasy: 'سندس اخترعتها بنفسها!', badgeLibrary: 'من المكتبة', badgeFantasy: 'من خيال سندس',
     cook: 'يلا نطبخها', replay: 'مرة تانية',
   },

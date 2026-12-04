@@ -147,6 +147,7 @@ export default function Fageny() {
           <button type="button" className="fageny-btn fageny-btn-g" onClick={replay}>{S.fageny.replay}</button>
         </div>
       )}
+      {phase === 'idle' && <button type="button" className="fageny-open" onClick={open}>{S.fageny.open}</button>}
       <div className="fageny-hint" aria-live="polite">{phase === 'reveal' ? (fantasy ? S.fageny.bubbleFantasy : UX2 ? 'طلعتلك أكلة حلوة!' : S.fageny.bubbleLibrary) : S.fageny.bubble1}</div>
       <img className="fageny-shamsoon" src={phase === 'reveal' ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/surprised.webp'} alt="" draggable={false} />
     </div>

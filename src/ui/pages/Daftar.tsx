@@ -119,7 +119,7 @@ export default function Daftar() {
         </>
       )}
 
-      <div className="hint" aria-live="polite">{slam ? S.daftar.saved : S.daftar.hint}</div>
+      <div className="hint" aria-live="polite">{slam ? S.daftar.saved : list.length === 0 ? S.daftar.hint : ''}</div>
       <img className="shamsoon" src={slam ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/wave.webp'} alt="" draggable={false} />
     </div>
   );
