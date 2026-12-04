@@ -51,7 +51,7 @@ export default function Daftar() {
   const swipeEnd = (x: number) => { if (tx0.current === null) return; const dx = x - tx0.current; tx0.current = null; if (Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1); };
   const thumb = (id: string, cur: 0 | 1 | -1, v: 1 | -1) => setList(setThumb(id, cur === v ? 0 : v));
   return (
-    <div ref={ref} className={`daftar-stage${slamming ? ' slamming' : ''}`} role="main" aria-label={S.daftar.title} onTouchStart={(e) => { tx0.current = e.touches[0]!.clientX; }} onTouchEnd={(e) => swipeEnd(e.changedTouches[0]!.clientX)}>
+    <div ref={ref} className={`daftar-stage${slamming ? ' slamming' : ''}`} role="region" aria-label={S.daftar.title} onTouchStart={(e) => { tx0.current = e.touches[0]!.clientX; }} onTouchEnd={(e) => swipeEnd(e.changedTouches[0]!.clientX)}>
       <img className="art" src="/art/scene/daftar-2x.webp" alt="" draggable={false} />
       <div className="lightpulse" aria-hidden />
       <button type="button" className="back" onClick={() => nav('/')}>{S.daftar.back} ↩</button>

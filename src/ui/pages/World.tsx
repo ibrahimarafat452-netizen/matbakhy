@@ -124,7 +124,7 @@ export default function World() {
   const board = rectPx(HOT.board, geom);
   const shelf = rectPx(HOT_SHELF, geom);
   return (
-    <div ref={ref} onPointerDownCapture={() => { if (intro > 0) finishIntro(); }} className={`world${cam !== 'home' ? ' zoomed' : ''}${pulse ? ' glow' : ''}`} role="main" aria-label={S.app.name}>
+    <div ref={ref} onPointerDownCapture={() => { if (intro > 0) finishIntro(); }} className={`world${cam !== 'home' ? ' zoomed' : ''}${pulse ? ' glow' : ''}`} role="region" aria-label={S.app.name}>
       <div className="artwrap" style={reduce ? undefined : { transform: `scale(${camS.scale})`, transformOrigin: camS.origin }}>
         <img className="canvas" src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} />
         <span className="credit" style={credit}>{S.app.credit}</span>

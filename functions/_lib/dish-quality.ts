@@ -7,7 +7,7 @@ const norm = (s: string): string => s.replace(/[\u064B-\u0652\u0640]/g, '').repl
 
 /** A word in the dish name that obliges the steps to show a technique. */
 const TECHNIQUES: { name: RegExp; steps: RegExp; code: string }[] = [
-  { name: /محشي|محشو|ممبار|كرنب|ورق عنب|ورق\s*(العنب|كرنب)|دولمه/, steps: /حش|لف|املا|ملا|عبي|عب[او]/, code: 'NO_STUFFING_STEP' },
+  { name: /محشي|محشو|ممبار|ورق عنب|ورق\s*(العنب|كرنب)|دولمه/, steps: /حش|لف|املا|ملا|عبي|عب[او]/, code: 'NO_STUFFING_STEP' },
   { name: /بشاميل/, steps: /بشاميل|صوص ابيض|صلصه بيضا|ردة? (الصلصه|الصوص)|دقيق.*(لبن|حليب)|لبن.*دقيق|حليب.*دقيق|زبده.*دقيق/, code: 'NO_BECHAMEL_STEP' },
   { name: /مشوي|شوي|مشويه|كباب|كفته/, steps: /شوي|شو[يى]|اشو|جريل|فرن|فحم|تحمير/, code: 'NO_GRILL_STEP' },
   { name: /مقلي|مقليه|بانيه|مسقعه/, steps: /قل[يى]|حمر|سخن الزيت|زيت (ساخن|سخن)/, code: 'NO_FRY_STEP' },

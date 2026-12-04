@@ -135,7 +135,7 @@ export default function Fridge() {
   const kitchenAsk = open && !sheet && picked.length === 0;
   const bubble = kitchenAsk ? S.fridge.kitchenAsk : sheet || open ? '' : picked.length ? S.fridge.picked : open ? S.fridge.openBubble : S.fridge.introBubble;
   return (
-    <div ref={stageRef} className={stageCls} role="main" aria-label={S.fridge.title}>
+    <div ref={stageRef} className={stageCls} role="region" aria-label={S.fridge.title}>
       <div className="artwrap">
         <div className={`plate${WORLD ? ' pill' : ''}`} style={WORLD ? undefined : { top: 0.645 * 1461 * geom.s - geom.oy }}>{S.app.credit}</div>
         <img className="art closed" src="/art/scene/fridge-closed-2x.webp" alt="" draggable={false} />

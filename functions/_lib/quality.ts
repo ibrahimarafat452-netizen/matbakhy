@@ -10,7 +10,7 @@ const TYPE_KEYWORDS: Array<[RegExp, string]> = [
   [/بسبوسة|كنافة|مهلبية|حلو|كيك/, 'dessert'], [/فول|عدس|لوبيا|فاصوليا|حمص/, 'legumes'],
 ];
 const STRONG_TYPE: Array<[RegExp, string]> = [[/محشي|محشية/, 'stuffed'], [/شوربة/, 'soup'], [/سلطة/, 'salad'], [/سندوتش|ساندوتش/, 'sandwich'], [/شكشوكة|أومليت|اومليت|عجة/, 'eggs'], [/مكرونة|بشاميل/, 'pasta']];
-const FEMININE = /(^|\s)(اتأكدي|تأكدي|سيبي|ضيفي|حطي|اخلطي|قطعي|قشري|استني|اطبخي|شوحي|صفي|نقعي|سخني|زوّدي|زودي)(\s|$|[.،!؟])/;
+const FEMININE = /(^|\s)(اتأكدي|تأكدي|سيبي|ضيفي|حطي|اخلطي|قطعي|قشري|استني|اطبخي|شوحي|نقعي|سخني|زوّدي|زودي)(\s|$|[.،!؟])/;
 const LATIN = /[A-Za-z]{2,}/;
 
 function brokenText(s: string, minLen: number, isName = false): boolean {
@@ -86,7 +86,7 @@ const FOODS: Array<[string, string[]]> = [
   ['ارز', ['رز', 'ارز']], ['مكرونه', ['مكرونه', 'معكرونه']], ['دقيق', ['دقيق']], ['زبده', ['زبده']], ['سمن', ['سمن']], ['خل', ['خل']], ['طحينه', ['طحينه']], ['كمون', ['كمون']],
 ];
 const AR_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
-export function normalizeDigits(s: string): string { return s.replace(AR_DIGITS, (d) => String((d.charCodeAt(0) - 0x660) % 16 > 9 ? d.charCodeAt(0) - 0x6f0 : d.charCodeAt(0) - 0x660)); }
+export function normalizeDigits(s: string): string { return s.replace(AR_DIGITS, (d) => String(d.charCodeAt(0) >= 0x6f0 ? d.charCodeAt(0) - 0x6f0 : d.charCodeAt(0) - 0x660)); } // Persian ۰-۹ and Arabic-Indic ٠-٩ both land on ASCII (reviewer 2026-12-05)
 const MANDATORY_VERB = /(?<![\u0621-\u064a])(?:قلي|اقلي|تقلي|يتقلي|سلق|اسلق|حمر|حمّر|شوح|شوّح|اشوي)(?![\u0621-\u064a])/;
 const OPTIONAL_PHRASE = /(ممكن تضيف|لو حابب|لو عايز)/;
 const GARBLED = /(?:^|\s)(?:يتشوا|تسك|يتسك|تسكّ)(?:\s|$|[.،])/; // only words seen garbled in real samples; a general detector is not possible with heuristics
