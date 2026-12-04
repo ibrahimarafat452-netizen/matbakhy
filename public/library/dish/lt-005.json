@@ -17,7 +17,7 @@
         "quantity": 600,
         "unit": "g",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -25,7 +25,7 @@
         "quantity": 1,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -33,7 +33,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -65,7 +65,7 @@
         "quantity": 0.25,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -122,9 +122,7 @@
   ],
   "coreIds": [
     "fish",
-    "onion",
-    "fresh_coriander",
-    "lemon"
+    "onion"
   ],
   "cuisine": "عالمي",
   "dishType": "salad",

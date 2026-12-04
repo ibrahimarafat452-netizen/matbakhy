@@ -802,10 +802,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "chicken",
-   "olives",
-   "preserved_lemon",
-   "onion",
-   "lemon"
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3825,8 +3822,7 @@
   "coreIds": [
    "tuna",
    "cucumber",
-   "tomato",
-   "lemon"
+   "tomato"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4085,8 +4081,7 @@
   "name": "حمص بالكمون والليمون",
   "cuisine": "egyptian",
   "coreIds": [
-   "chickpeas",
-   "lemon"
+   "chickpeas"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4135,8 +4130,7 @@
   "cuisine": "egyptian",
   "coreIds": [
    "lettuce",
-   "cucumber",
-   "lemon"
+   "cucumber"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4151,8 +4145,7 @@
   "name": "طحينة بالليمون",
   "cuisine": "egyptian",
   "coreIds": [
-   "tahini",
-   "lemon"
+   "tahini"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4601,9 +4594,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "fish",
-   "onion",
-   "fresh_coriander",
-   "lemon"
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7531,10 +7522,7 @@
   "coreIds": [
    "potato",
    "carrot",
-   "peas",
-   "preserved_lemon",
-   "olives",
-   "lemon"
+   "peas"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -8038,9 +8026,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "chicken",
-   "thyme",
-   "garlic",
-   "lemon"
+   "garlic"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8684,8 +8670,7 @@
   "coreIds": [
    "fish",
    "garlic",
-   "olive_oil",
-   "lemon"
+   "olive_oil"
   ],
   "reviewed": true,
   "hasContent": true,

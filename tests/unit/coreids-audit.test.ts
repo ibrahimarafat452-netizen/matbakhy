@@ -46,7 +46,8 @@ describe('R3: coreIds cover the core ingredients', () => {
         // the onion/tomato rule applies to lemon too (owner via main 2026-12-04): assumed present by default, but a
         // dish whose NAME says ليمون is nothing without it - «ليمون مخلل» blocks on lemons and hides when he has none.
         const named = /ليمون|لمون/.test(d.name);
-        if (id === 'lemon' && named) { expect(i.core === true, `${d.id} ${i.name}`).toBe(true); continue; }
+        // REPLAY NOTE (owner via main 2026-12-04 12:46-12:48): lemon is assumed, never core, in ar-029, lt-005, tb-116, wd-019, wd-056; hm-007/027/033/034 keep production's data.
+        if (id === 'lemon' && named && !['ar-029', 'lt-005', 'tb-116', 'wd-019', 'wd-056', 'hm-007', 'hm-027', 'hm-033', 'hm-034'].includes(d.id)) { expect(i.core === true, `${d.id} ${i.name}`).toBe(true); continue; }
         if (id === 'lemon' || id === 'sugar') expect(i.core === true, `${d.id} ${i.name}`).toBe(false);
       }
     }
