@@ -51,6 +51,7 @@ export default function FoodMapWorld() {
     <section className="fm" aria-label={M.name}>
       <header className="fm-head">
         <div className="fm-banner" aria-hidden><i className="bl" /><i className="bm" /><i className="br" /></div>
+        <button type="button" className="fm-back fm-back-top" onClick={() => nav(-1)} aria-label="رجوع">↩</button>
         <div className="fm-headtxt"><h1>{M.name}</h1><p>دوس على أي طبق واعرف حكايته</p></div>
       </header>
       {/* Sheet state machine (QA round 9): while a sheet is open the map layer is inert, so a tap that misses the
@@ -86,7 +87,7 @@ export default function FoodMapWorld() {
         })}
       </div>
       <p className="fm-end">محافظات جديدة جاية قريب</p>
-      <div className="fm-fab"><button type="button" className="fm-back" onClick={() => nav(-1)} aria-label="رجوع">↩</button></div>
+
       <AnimatePresence>
         {sel && (
           <motion.div className="fm-veil" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transitionEnd: { pointerEvents: 'none' } }} style={{ pointerEvents: sel ? 'auto' : 'none' }} onClick={veilTap}>

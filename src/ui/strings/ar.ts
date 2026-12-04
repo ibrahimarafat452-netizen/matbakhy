@@ -66,7 +66,7 @@ export const S = {
   cook: {
     progress: 'تقدم الخطوات',
     next: 'اللي بعدها', finishCta: 'خلّصت', prev: 'اللي قبلها', timerBelow: 'التايمر تحت', exit: 'خروج', exitTitle: 'تخرج من الطبخ؟', exitText: 'هترجع للوصفة وتكمل وقت ما تحب.', stay: 'كمّل طبخ',
-    leave: 'اخرج', step: (a: number, b: number) => `خطوة ${a} من ${b}`, done: 'بالهنا والشفا', doneText: 'تسلم إيدك على أكلتك النهارده.', save: 'ضيفها للمفضلة', daftarSave: 'احفظها في أكلاتي', daftarSaved: 'اتحفظت في أكلاتي', cont: 'كمّل',
+    leave: 'اخرج', step: (a: number, b: number) => `خطوة ${a} من ${b}`, rate: 'قيّم الأكلة', done: 'بالهنا والشفا', doneText: 'تسلم إيدك على أكلتك النهارده.', save: 'ضيفها للمفضلة', daftarSave: 'احفظها في أكلاتي', daftarSaved: 'اتحفظت في أكلاتي', cont: 'كمّل',
     home: 'الرئيسية', timerDone: 'التايمر خلص', pause: 'وقّف', resume: 'كمّل', start: 'شغّل التايمر', reset: 'من الأول',
   },
   daftar: {

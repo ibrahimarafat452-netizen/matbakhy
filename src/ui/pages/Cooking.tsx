@@ -6,7 +6,7 @@ import { useStore } from '../app/store';
 import { recordHistory } from '../../services/storage';
 import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
 import { stoveCardImage } from '../mock/images';
-import { Camera, Check, Heart } from 'lucide-react';
+import { Camera, Check, Heart, Star } from 'lucide-react';
 import { MascotCue } from '../components/mascot/MascotCue';
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -234,6 +234,9 @@ export default function Cooking() {
                   </div>
                 )}
                 {photoState === 'fail' && <p className="text-base text-cream/80" role="status">مقدرناش نحفظ الصورة. جرّب تاني.</p>}
+                {ratingPending && (
+                  <button type="button" onClick={() => setRatingGo(true)} className="touch flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden"><Star size={18} aria-hidden />{S.cook.rate}</button>
+                )}
                 <Button variant="outlineLight" size="lg" onClick={() => (ratingPending ? setRatingGo(true) : nav('/'))}>{ratingPending ? S.cook.cont : S.cook.home}</Button>
               </div>
             </motion.div>
