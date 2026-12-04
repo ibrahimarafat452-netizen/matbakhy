@@ -2351,8 +2351,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "eggs",
-   "parsley",
-   "flour"
+   "parsley"
   ],
   "defIds": [
    "eggs"

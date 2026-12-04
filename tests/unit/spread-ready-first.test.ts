@@ -36,3 +36,12 @@ describe('«سفرة» and the meal gate (QA 4)', () => {
     expect(r.strong.length + r.near.length).toBeGreaterThan(0);
   });
 });
+
+describe('the عجة core (owner decision via main 2026-12-05)', () => {
+  it('never asks for flour on عجة: eggs and parsley are its core', () => {
+    const ojja = INDEX.find((e) => e.id === 'eg-060')!;
+    expect(ojja.coreIds).not.toContain('flour');
+    const c = buildContext(req(['بيض', 'جبنة'], { mealType: 'breakfast' } as never));
+    expect(multiLibrary(c, INDEX, false).strong.length + multiLibrary(c, INDEX, false).near.length).toBeGreaterThan(0);
+  });
+});
