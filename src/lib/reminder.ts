@@ -46,6 +46,14 @@ export function dueMinutes(time: string): number | null {
   return h * 60 + mi;
 }
 
+/** Quiet hours, Cairo: the server sends no meal push from 23:00 up to 06:00, so the settings refuse such a pick
+ *  instead of storing a time that can never fire. Same bounds as functions/_lib/pushSchedule. */
+export const QUIET_FROM = 23 * 60;
+export const QUIET_TO = 6 * 60;
+export const inQuietHours = (minutes: number): boolean => minutes >= QUIET_FROM || minutes < QUIET_TO;
+/** True when this picked time falls in quiet hours (junk is not a quiet pick: the picker's own validation handles that). */
+export const quietPick = (time: string): boolean => { const m = dueMinutes(time); return m !== null && inQuietHours(m); };
+
 /** Which meal's cue is due now: its own time has passed, it is inside its window, and it has not fired today.
  *  Returns null when nothing is due, so the worker shows at most one cue per meal per local day. */
 export function dueMeal(a: {

@@ -5,7 +5,7 @@ import { setPrefs, usePrefs, type FontSize } from './prefs';
 import { hasArabicVoice, voicesReady } from './sound';
 import { removeCustom, useCustom } from './customStore';
 import { U } from './copy';
-import { disableReminder, enableReminder, MEALS, previewReminder, readReminder, saveReminder, type Meal, type Reminder } from '@/lib/reminder';
+import { disableReminder, enableReminder, MEALS, previewReminder, quietPick, readReminder, saveReminder, type Meal, type Reminder } from '@/lib/reminder';
 import { cuesFor, pickCue } from '@/lib/reminderCopy';
 import { cairoNow } from '@/lib/reminder';
 import { pushIsLive } from '@/lib/pushClient';
@@ -48,6 +48,9 @@ export function Ux2Settings() {
     store(next);
   };
   const pickTime = async (m: Meal, t: string) => {
+    // A pick inside quiet hours would be stored and never sent: refuse it here and say why, so the picker never lies.
+    if (quietPick(t)) { setNote(U.reminder.quiet); return; }
+    setNote(null);
     const next = withHooks({ ...rem, times: { ...rem.times, [m]: t } });
     store(next);
     if (next.enabled) void enableReminder(next);

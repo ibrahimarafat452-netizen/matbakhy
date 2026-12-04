@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cairoNow, DEFAULT_REMINDER, dueMeal, dueMinutes, lastDayKey, MEAL_TIMES, MEALS } from '../../src/lib/reminder';
+import { cairoNow, DEFAULT_REMINDER, dueMeal, dueMinutes, lastDayKey, MEAL_TIMES, MEALS, quietPick } from '../../src/lib/reminder';
 import { U } from '../../src/ui/components/ux2/copy';
 
 describe('meal-time reminder', () => {
@@ -34,6 +34,11 @@ describe('meal-time reminder', () => {
     expect(cairoNow(new Date('2026-12-03T06:00:00Z'))).toEqual({ day: '2026-12-03', minutes: 8 * 60 });
     expect(cairoNow(new Date('2026-12-03T21:30:00Z'))).toEqual({ day: '2026-12-03', minutes: 23 * 60 + 30 });
     expect(cairoNow(new Date('2026-12-03T22:10:00Z'))).toEqual({ day: '2026-12-04', minutes: 10 }); // past midnight in Cairo
+  });
+
+  it('refuses a pick inside quiet hours instead of storing a time that can never fire', () => {
+    expect([quietPick('23:00'), quietPick('02:30'), quietPick('05:59')]).toEqual([true, true, true]);
+    expect([quietPick('06:00'), quietPick('22:59'), quietPick('08:00'), quietPick('nope'), quietPick('')]).toEqual([false, false, false, false, false]);
   });
 
   it('the copy carries no counters and no forbidden words', () => {
