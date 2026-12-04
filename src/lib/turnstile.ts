@@ -16,6 +16,11 @@ const WAIT_BUDGET_MS = 5_000; // longest a tap waits for a token before sending 
 // token, so making everyone stare at the loader for 20s was wrong (manual walk 2026-12-04: 25s to a library result).
 // Without a token the server serves the library and answers 403 for an AI-only request, and that 403 is the retry
 // path the UI already shows, so nothing is lost.
+const SHORT_WAIT_BUDGET_MS = 900; // once a mint has failed on this device, a tap waits this long at most: the widget that
+// just timed out will not answer in the next five seconds either (measured 2026-12-04: «غيّرهم» spent 5.0s waiting on a
+// mint that had already timed out; the request itself answered in 0.9s).
+const MINT_BACKOFF_MS = 30_000; // after a failed mint, stop retrying for this long (doubling up to 5 min), then try again
+const MINT_BACKOFF_MAX_MS = 300_000;
 const SCRIPT_WAIT_MS = 3_000; // script not loaded after this: send without a token (the server decides; library serving does not need one)
 const MAX_ATTEMPTS = 3; // fresh widgets per mint
 const TOKEN_TTL_MS = 240_000; // prefetched token is dropped after 4 min (Turnstile expires at 5)
@@ -150,6 +155,12 @@ async function mint(allowPrompt: boolean): Promise<string | null> {
 // --- prefetch + serialization ---------------------------------------------------------------
 let ready: { token: string; at: number } | null = null;
 let inflightMint: Promise<string | null> | null = null;
+// A mint that keeps failing (a phone behind a carrier NAT, a datacenter IP, a challenge script that never calls back)
+// should cost the person nothing: back off the background retries, and let a tap send at once instead of waiting out
+// a budget for a token that is not coming (measured 2026-12-04: «غيّرهم» spent 5.0s waiting on a mint that had just
+// timed out; the request itself answered in 0.9s).
+let mintBackoffUntil = 0;
+let backoffStep = 0;
 /** Counters for the diagnostics hook (see getTurnstileStats); never sent anywhere automatically. */
 const stats = { minted: 0, failed: 0 };
 
@@ -160,8 +171,14 @@ function startMint(allowPrompt = false): Promise<string | null> {
         if (t) {
           stats.minted += 1;
           lastError = null;
+          backoffStep = 0;
+          mintBackoffUntil = 0;
           ready = { token: t, at: Date.now() };
-        } else stats.failed += 1;
+        } else {
+          stats.failed += 1;
+          backoffStep = Math.min(backoffStep + 1, 5);
+          mintBackoffUntil = Date.now() + Math.min(MINT_BACKOFF_MS * 2 ** (backoffStep - 1), MINT_BACKOFF_MAX_MS);
+        }
         return t;
       })
       .finally(() => {
@@ -175,6 +192,7 @@ function startMint(allowPrompt = false): Promise<string | null> {
 export function prefetchTurnstile(): void {
   if (!SITE_KEY || typeof document === 'undefined') return;
   if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return;
+  if (Date.now() < mintBackoffUntil) return; // the last mint failed; wait out the backoff instead of hammering it
   void startMint();
 }
 
@@ -190,7 +208,11 @@ export async function getTurnstileToken(): Promise<string | null> {
   if (!SITE_KEY) return null;
   // Never make a real user wait long: use a ready token, else wait for the in-flight/new mint for at most
   // WAIT_BUDGET_MS. The mint keeps running in the background, so the next tap usually finds a token.
-  const deadline = Date.now() + WAIT_BUDGET_MS;
+  if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
+  // The last mint failed and the backoff is still running: send now. Waiting again cannot produce a token, and the
+  // server serves the library without one.
+  if (Date.now() < mintBackoffUntil) return null;
+  const deadline = Date.now() + (lastError ? SHORT_WAIT_BUDGET_MS : WAIT_BUDGET_MS);
   if (!window.turnstile) {
     const loaded = await Promise.race([loadScript().then(() => true, () => false), new Promise<boolean>((r) => setTimeout(() => r(false), SCRIPT_WAIT_MS))]);
     if (!loaded || !window.turnstile) return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null;

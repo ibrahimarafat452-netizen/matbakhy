@@ -107,6 +107,56 @@ describe('turnstile token minting', () => {
     expect(m.getTurnstileStats().minted).toBe(1);
   });
 
+  it('after a failed mint a tap sends at once instead of waiting out the budget (measured 5.0s on «غيّرهم»)', async () => {
+    const m = await load();
+    const first = m.getTurnstileToken();
+    // drive real time forward until the mint has actually given up (3 attempts x 20s)
+    for (let i = 0; i < 80 && m.getTurnstileStats().failed === 0; i++) { await flush(); await vi.advanceTimersByTimeAsync(1_000); }
+    expect(m.getTurnstileStats().failed).toBe(1);
+    expect(await first).toBeNull(); // the tap itself already gave up at its 5s budget
+    const rendersAfterFailure = api.render.mock.calls.length;
+    let done = false;
+    const second = m.getTurnstileToken();
+    void second.then(() => { done = true; });
+    await flush();
+    await vi.advanceTimersByTimeAsync(50);
+    expect(done).toBe(true); // no 5s stare: the request goes out now
+    expect(await second).toBeNull();
+    expect(api.render.mock.calls.length).toBe(rendersAfterFailure); // no new widget spun up for this tap
+  });
+
+  it('a tap during a mint that is still retrying after an earlier failure waits 1s at most', async () => {
+    const m = await load();
+    void m.getTurnstileToken();
+    for (let i = 0; i < 80 && m.getTurnstileStats().failed === 0; i++) { await flush(); await vi.advanceTimersByTimeAsync(1_000); }
+    await vi.advanceTimersByTimeAsync(30_500); // backoff over, a fresh background mint is now in flight and will also time out
+    m.prefetchTurnstile();
+    await flush();
+    let done = false;
+    const p = m.getTurnstileToken();
+    void p.then(() => { done = true; });
+    await flush();
+    await vi.advanceTimersByTimeAsync(950);
+    await flush();
+    expect(done).toBe(true);
+    expect(await p).toBeNull();
+  });
+
+  it('prefetch stays quiet during the backoff and tries again once it has passed', async () => {
+    const m = await load();
+    void m.getTurnstileToken();
+    for (let i = 0; i < 80 && m.getTurnstileStats().failed === 0; i++) { await flush(); await vi.advanceTimersByTimeAsync(1_000); }
+    expect(m.getTurnstileStats().failed).toBe(1);
+    const before = api.render.mock.calls.length;
+    m.prefetchTurnstile();
+    await flush();
+    expect(api.render.mock.calls.length).toBe(before); // backed off
+    await vi.advanceTimersByTimeAsync(31_000);
+    m.prefetchTurnstile();
+    await flush();
+    expect(api.render.mock.calls.length).toBe(before + 1); // tried again after the backoff
+  });
+
   it('a tap never waits longer than the 5s budget for a token (then sends without; server answers 403, no charge)', async () => {
     const m = await load();
     const p = m.getTurnstileToken();
