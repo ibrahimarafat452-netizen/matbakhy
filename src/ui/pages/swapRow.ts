@@ -8,10 +8,12 @@ export type SwapState = {
   offer: 'sundus' | 'swap' | 'disabled';
 };
 
-export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean; few?: boolean }): SwapState {
+export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean }): SwapState {
   const noNewInLibrary = o.libraryDry || o.exhausted;
-  if (!noNewInLibrary && !o.few) return { line: null, offer: 'swap' };
+  if (!noNewInLibrary) return { line: null, offer: 'swap' };
   if (!o.quotaLeft) return { line: 'allowanceGone', offer: 'disabled' };
-  // owner ruling 2026-12-04: when the library only had a few dishes, the Sundus offer is there at once, without a press first
-  return { line: noNewInLibrary ? 'libraryEmpty' : null, offer: 'sundus' };
+  // Owner ruling 2026-12-04 (voice 4:29, replaces the at-once offer): a short library is not a reason to offer Sundus
+  // before the cook asks. The quiet «غيّرهم» is there from the first view; Sundus appears only after a press that came
+  // back with nothing new. No Sundus button next to the first results, and no endless swap loop.
+  return { line: 'libraryEmpty', offer: 'sundus' };
 }

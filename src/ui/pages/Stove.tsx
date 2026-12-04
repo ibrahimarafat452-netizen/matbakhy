@@ -69,9 +69,9 @@ export default function Stove() {
   const n = recipes.length;
   const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
-  // few = the library only had a handful for this pick (owner ruling 2026-12-04): the Sundus offer shows at once, and the
-  // «غيّرهم» page flip is not the thing the cook is invited to press
-  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, few: n <= 3 });
+  // a short library no longer brings Sundus forward (owner voice 2026-12-04 4:29): the quiet «غيّرهم» shows first, and
+  // Sundus appears only after a press that came back with nothing new
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0 });
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
