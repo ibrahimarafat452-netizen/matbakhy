@@ -60,7 +60,7 @@ export interface Env {
   VAPID_PRIVATE_JWK?: string;
   /** VAPID contact, mailto: or https: URL. */
   VAPID_SUBJECT?: string;
-  FB_DAILY_CAP?: string; FB_IP_CAP?: string; PUSH_SUB_DAILY_CAP?: string; PUSH_SUB_IP_CAP?: string;
+  FB_DAILY_CAP?: string; FB_IP_CAP?: string; PUSH_SUB_DAILY_CAP?: string; PUSH_SUB_IP_CAP?: string; PUSH_SUB_DEVICE_CAP?: string;
   QUOTA_KV?: KV;
   /** Pages static-assets binding (automatic on Pages Functions); used to read the static reviewed-library index. */
   ASSETS?: { fetch(input: Request): Promise<Response> };

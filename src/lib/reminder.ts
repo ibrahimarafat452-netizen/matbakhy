@@ -148,7 +148,7 @@ export function permissionGranted(): boolean {
 }
 
 /** Ask for permission and hand the preference to the worker. Returns what happened so the UI can say it. */
-export async function enableReminder(r: Reminder): Promise<'ok' | 'unsupported' | 'denied'> {
+export async function enableReminder(r: Reminder): Promise<'ok' | 'unsupported' | 'denied' | 'notsaved'> {
   const support = notificationSupport();
   if (support !== 'ok') return support;
   let p: NotificationPermission = Notification.permission;
@@ -158,8 +158,11 @@ export async function enableReminder(r: Reminder): Promise<'ok' | 'unsupported' 
   await swPut(SW_REMINDER, full);
   await registerPeriodicSync();
   await checkNow();
-  void import('./pushClient').then((m) => m.enablePush(full.times)).catch(() => {}); // server push on top of the local cue; a no-op while the flag is off
-  return 'ok';
+  // server push on top of the local cue. main 2026-12-04: the save is awaited, because a picker that looks set while the
+  // server never stored the time is a lie. 'off' means the feature is not live (the local cue still works); 'error' means
+  // the server refused or the network dropped it, and the caller must say so.
+  const saved = await import('./pushClient').then((m) => m.enablePush(full.times)).catch(() => 'error' as const);
+  return saved === 'error' ? 'notsaved' : 'ok';
 }
 
 export async function disableReminder(r: Reminder): Promise<void> {

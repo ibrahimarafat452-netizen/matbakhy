@@ -40,7 +40,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const same = (a?: Partial<Record<Meal, number>>) => MEALS.every((m) => (a?.[m] ?? null) === (slots[m] ?? null));
   if (cur && cur.m === mask && same(cur.s) && typeof cur.t === 'number' && now - cur.t < REFRESH_MS) return json({ ok: true, unchanged: true }, 200, headers); // 0 writes
 
-  const gate = await takeBudget(env, request, gateClass(env, 'ps'), 1, now);
+  // counted per subscription id, not per IP: one phone changing its own meal times is the only thing that spends it
+  const gate = await takeBudget(env, request, gateClass(env, 'ps'), 1, now, id);
   if (!gate.ok) return json({ error: { code: 'RATE_LIMITED' } }, 429, headers);
   // KV write budget gone (free plan: 1,000/day, account-wide): answer a quiet 503 instead of an unhandled 500. The client
   // treats any non-ok as "try again later" and shows nothing; the local reminder keeps working.

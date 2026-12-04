@@ -107,19 +107,27 @@ describe('subscribe API', () => {
     const v = JSON.parse([...kv.m.entries()].find(([k]) => k.startsWith('ps:'))![1]);
     expect(Object.keys(v).sort()).toEqual(['e', 'm', 's', 't']); expect(v.m).toBe(4);
   });
-  it('per-IP cap and global cap stop writes', async () => {
-    const kv = new FakeKV(); const e = await env(kv, { PUSH_SUB_IP_CAP: '2', PUSH_SUB_DAILY_CAP: '3' });
-    const s = async (n: number, ip: string) => (await subscribe({ request: post('subscribe', { endpoint: `https://fcm.googleapis.com/fcm/send/x${n}` }, ip), env: e })).status;
-    expect([await s(1, '9.9.9.9'), await s(2, '9.9.9.9'), await s(3, '9.9.9.9')]).toEqual([200, 200, 429]);
-    expect(await s(4, '8.8.8.8')).toBe(200);
-    expect(await s(5, '7.7.7.7')).toBe(429); // global 3 reached
+  it('the cap counts per subscription, not per IP (carriers NAT thousands of people)', async () => {
+    const kv = new FakeKV(); const e = await env(kv, { PUSH_SUB_DEVICE_CAP: '2', PUSH_SUB_DAILY_CAP: '7' });
+    const s = async (n: number, ip: string, times?: Record<string, string>) => (await subscribe({ request: post('subscribe', { endpoint: `https://fcm.googleapis.com/fcm/send/x${n}`, ...(times ? { times } : {}) }, ip), env: e })).status;
+    // three different devices behind ONE address all save: nobody is punished for a stranger's traffic
+    expect([await s(1, '9.9.9.9'), await s(2, '9.9.9.9'), await s(3, '9.9.9.9')]).toEqual([200, 200, 200]);
+    // one device rearranging its own times spends its own budget: the third change hits its cap of 2
+    expect(await s(4, '8.8.8.8', { breakfast: '07:00' })).toBe(200);
+    expect(await s(4, '8.8.8.8', { breakfast: '07:30' })).toBe(200);
+    expect(await s(4, '8.8.8.8', { breakfast: '08:00' })).toBe(429);
+    // and the global cap still stops the endpoint as a whole
+    expect(await s(5, '7.7.7.7')).toBe(200);
+    expect(await s(6, '6.6.6.6')).toBe(200);
+    expect(await s(7, '5.5.5.5')).toBe(429); // global 7 reached
   });
   it('unsubscribe deletes (delete quota), nothing else is written', async () => {
     const kv = new FakeKV(); const e = await env(kv);
     await subscribe({ request: post('subscribe', { endpoint: EP }), env: e });
     const p = kv.puts;
     expect((await unsubscribe({ request: post('unsubscribe', { endpoint: EP }), env: e })).status).toBe(200);
-    expect(kv.dels).toBe(1 + 3); expect(kv.puts).toBe(p); // meta + the three meal-slot keys
+    expect(kv.dels).toBe(1 + 3); // meta + the three meal-slot keys
+    expect(kv.puts - p).toBeLessThanOrEqual(1); // at most the delete-budget counter, never a data write
   });
   it('moving a time deletes the old slot key and writes the new one', async () => {
     const kv = new FakeKV(); const e = await env(kv);

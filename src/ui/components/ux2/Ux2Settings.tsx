@@ -44,6 +44,7 @@ export function Ux2Settings() {
     if (!on) { store({ ...rem, enabled: false }); await disableReminder({ ...rem, enabled: false }); return; }
     const next = withHooks({ ...rem, enabled: true });
     const res = await enableReminder(next);
+    if (res === 'notsaved') { store({ ...rem, enabled: false }); setNote(U.reminder.notsaved); return; }
     if (res !== 'ok') { setNote(res === 'denied' ? U.reminder.denied : U.reminder.unsupported); return; }
     store(next);
   };
@@ -53,7 +54,11 @@ export function Ux2Settings() {
     setNote(null);
     const next = withHooks({ ...rem, times: { ...rem.times, [m]: t } });
     store(next);
-    if (next.enabled) void enableReminder(next);
+    if (next.enabled) {
+      const res = await enableReminder(next);
+      // the picker must not keep looking set when the server refused the time
+      if (res === 'notsaved') { store(rem); setNote(U.reminder.notsaved); }
+    }
   };
   /** «جرّب الإشعار»: the meal whose time is next, so the preview shows a line he would really get. */
   const nextMeal = (): Meal => {
