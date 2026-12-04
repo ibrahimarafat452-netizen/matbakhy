@@ -275,6 +275,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       if (index.length === 0) return null;
       let dishes: Recipe[] | null = null;
       let model = 'library-closest';
+      let dishNotInLibrary = false;
       if (dishMode) {
         const typed = (clean.dishName ?? '').trim();
         if (!typed) return null;
@@ -285,12 +286,20 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
           const found = (await Promise.all(named.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
           if (found.length) { dishes = found; model = 'library-dish'; }
         }
+        if (!dishes) {
+          // We do not have the dish she typed. Never a dead end, and never a claim that we do (main 2026-12-04): the
+          // screen says plainly that the name is not in the library and that these are library dishes instead.
+          const serveUnreviewed = env.LIBRARY_SERVE_UNREVIEWED === '1';
+          const pick = index.filter((e) => (e.hasContent === true || e.id.startsWith('live:')) && (serveUnreviewed || e.reviewed)).slice(0, 3);
+          const alt = pick.length ? (await Promise.all(pick.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x) : [];
+          if (alt.length) { dishes = alt; model = 'library-closest'; dishNotInLibrary = true; }
+        }
       } else {
         dishes = await serveClosest();
       }
       if (!dishes || !dishes.length) return null;
       if (!libraryBurstGate(device.id, env, now())) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
-      const body: GenerateResponse = { recipes: dishes, metadata: { model, attempts: 0, requestId, challengeFallback: true }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
+      const body: GenerateResponse = { recipes: dishes, metadata: { model, attempts: 0, requestId, challengeFallback: true, ...(dishNotInLibrary ? { dishNotInLibrary: true } : {}) }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
       log('generate', { requestId, outcome: 'ok', provider: model, reason: 'challenge-fallback', ms: now() - started });
       return json(body, 200, headers);
     } catch (e) {

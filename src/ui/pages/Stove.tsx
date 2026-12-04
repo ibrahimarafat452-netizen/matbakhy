@@ -173,7 +173,7 @@ export default function Stove() {
 
       {UX2 && (st.challengeFallback || st.prefsDropped.length > 0 || sharedMiss) && (
         <div className="lines">
-          {st.challengeFallback && <div className="filterline" role="note">{U.results.fallback}</div>}
+          {st.challengeFallback && <div className="filterline" role="note">{st.dishMissed ? U.results.noDish(st.dishMissed) : U.results.fallback}</div>}
           {st.prefsDropped.length > 0 && <div className="filterline" role="note">{U.results.widened}</div>}
           {sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
         </div>

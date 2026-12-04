@@ -29,6 +29,8 @@ export const U = {
     swapAI: 'سندس هتعملها لك أكلة جديدة', libraryEmpty: 'مفيش جديد في المكتبة', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
     busy: 'لحظة', widened: 'وسّعنا الفلتر عشان نلاقي أكل',
     // the human check could not run, so the library answered: say where the dishes came from, never dress a library dish as invented
-    fallback: 'التحقق مكمّلش، دي أكلات من المكتبة', aiTag: 'جديدة من سندس', allowanceGone: 'خلصت محاولات النهارده، وبعد نص الليل بترجع من الأول' },
+    fallback: 'التحقق مكمّلش، دي أكلات من المكتبة',
+    // the dish she typed is not in the library: name it, never a cheerful «جرّب دي»
+    noDish: (n: string) => `مفيش عندنا ${n}. دي أكلات من المكتبة`, aiTag: 'جديدة من سندس', allowanceGone: 'خلصت محاولات النهارده، وبعد نص الليل بترجع من الأول' },
   cook: { start: 'يلا نطبخ', missing: 'ناقص', prev: 'اللي قبلها', next: 'الخطوة اللي بعدها', done: 'خلّصنا', exit: 'اخرج من الطبخ', exitAria: 'اخرج من الطبخ وارجع للاختيارات', speak: 'اسمع الخطوة', stopSpeak: 'وقّف الصوت', step: (i: number, n: number) => `الخطوة ${i} من ${n}` },
 };

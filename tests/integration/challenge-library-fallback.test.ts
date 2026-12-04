@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { mockValidRecipes } from '../../functions/_lib/mock';
 import type { Env } from '../../functions/_lib/types';
-import type { GenerateResponse, ApiError } from '../../src/lib/recipe-engine/schema';
+import type { GenerateResponse } from '../../src/lib/recipe-engine/schema';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 
@@ -32,11 +32,16 @@ describe('a failed challenge falls back to the library', () => {
     expect(c.n).toBe(0);
   });
 
-  it('a name the library does not have still needs the provider, so the 403 stands (negative control)', async () => {
+  it('a name the library does not have answers with library dishes under an honest substitution flag, not a 403', async () => {
     const { c, p } = spy();
     const res = await handleGenerate(postGenerate(dishBody('سوشي'), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
-    expect(res.status).toBe(403);
-    expect(((await res.json()) as ApiError).error.code).toBe('CHALLENGE_REQUIRED');
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as GenerateResponse;
+    expect(body.metadata.dishNotInLibrary).toBe(true);
+    expect(body.metadata.challengeFallback).toBe(true);
+    expect(body.metadata.model.startsWith('library')).toBe(true); // a library dish, never dressed as invented
+    expect(body.recipes.length).toBeGreaterThan(0);
+    expect(body.recipes.every((r) => !r.aiPrepared && !r.inventedBy)).toBe(true);
     expect(c.n).toBe(0);
   });
 

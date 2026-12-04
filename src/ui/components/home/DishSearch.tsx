@@ -51,6 +51,13 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
       const r = res.recipes[0];
       if (!r || !r.id) { setMsg(C.fail); return; }
       // the check could not run, so this is the reviewed library dish of that name, served as itself (main 2026-12-04)
+      if (res.metadata?.dishNotInLibrary) {
+        // she asked for a dish we do not have: show library dishes under a line that says so, with her word in it
+        cacheRecipes(res.recipes as StoredRecipe[]);
+        st.set({ results: res.recipes, resultsHead: res.recipes.length, challengeFallback: true, dishMissed: q.trim().slice(0, 60), quota: res.quota });
+        nav('/stove');
+        return;
+      }
       if (res.metadata?.challengeFallback) st.pushToast(C.fallbackLibrary);
       cacheRecipes(res.recipes as StoredRecipe[]);
       st.set({ results: [r], quota: res.quota });
