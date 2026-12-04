@@ -11,3 +11,7 @@ dist-ui-*
 .env.*
 !.env.example
 .incoming/
+
+# python bytecode from the audit scripts (never source)
+__pycache__/
+*.pyc
