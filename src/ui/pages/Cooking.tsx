@@ -8,6 +8,7 @@ import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../co
 import { stoveCardImage } from '../mock/images';
 import { Camera, Check, Heart, Share2, Star } from 'lucide-react';
 import { MascotCue } from '../components/mascot/MascotCue';
+import { ownTip } from '../components/ux2/dishTip';
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
@@ -221,6 +222,14 @@ export default function Cooking() {
                     {recipe.ingredients.map((ing) => <li key={ing.name} className="text-[15px] leading-relaxed text-cream/90">{ingredientLine(ing, factorC)}</li>)}
                   </ul>
                 </div>
+                {/* main 2026-12-04: one tip card directly under the ingredients list, the same type as the library tip
+                    card. Nothing renders for a dish without its own tip, so there is no empty box and no layout shift. */}
+                {ownTip(recipe) !== '' && (
+                  <div className="mt-3 rounded-card bg-golden-100 p-4" data-testid="cook-tip">
+                    <h3 className="mb-1 font-bold text-olive">{S.detail.tips}</h3>
+                    <p className="text-base leading-relaxed text-ink">{ownTip(recipe)}</p>
+                  </div>
+                )}
 
               </div>
             </motion.div>

@@ -11,3 +11,10 @@ export function dishTip(r: { id?: string; tips: string[] }): string {
   let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
   return (tips as { text: string }[])[GENERAL[h % GENERAL.length]!]?.text ?? '';
 }
+
+/** The dish's OWN tip, or '' when it has none. Unlike dishTip() this never falls back to a general tip: the cook
+ *  screen card shows a tip only when it is about this dish (main 2026-12-04). */
+export function ownTip(r: { tips: string[] }): string {
+  const t = (r.tips[0] ?? '').trim();
+  return t;
+}

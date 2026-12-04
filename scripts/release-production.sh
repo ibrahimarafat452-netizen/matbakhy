@@ -8,7 +8,8 @@
 # deploys. NEVER PATCH the project env with values read back from the API: secrets come back redacted and would be wiped.
 set -euo pipefail
 : "${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN}" "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID}"
-# DISH_AI=1 turns the AI dish-by-name button on (client build flag + server flag). Off for launch (library only) until the quality gates are proven.
+# DISH_AI=1 turns the AI dish-by-name path on. It is a SERVER gate only (DISH_AI_ENABLED); the client reads /api/health at runtime,
+# so no build flag is involved and flipping it needs no rebuild. Off for launch (library only) until the quality gates are proven.
 DISH_AI=${DISH_AI:-0}
 PROD_KV=0eab7d0ddb9445c89ef5b01cd60f0d89
 PREVIEW_KV=862793666a31490a84f7cd01bce89962
@@ -16,7 +17,7 @@ PREVIEW_KV=862793666a31490a84f7cd01bce89962
 SHA=$(git rev-parse --short HEAD)
 npm test --silent
 npx tsc --noEmit
-VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 VITE_DISH_AI="$DISH_AI" \
+VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 \
   VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGbRmw_4IzQm6qad npx vite build
 # the same two steps `npm run build` runs after vite: static first paint and the service worker (offline + push)
 node scripts/prerender.mjs

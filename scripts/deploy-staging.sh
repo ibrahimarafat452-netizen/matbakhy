@@ -34,7 +34,7 @@ grep -q "$STAGING_KV" wrangler.toml || { echo "REFUSE: staging KV binding missin
 grep -q "$PROD_KV" wrangler.toml && { echo "REFUSE: production KV id in staging config"; exit 1; }
 grep -q '^TURNSTILE_SITEKEY' wrangler.toml && { echo "REFUSE: Turnstile sitekey set for staging"; exit 1; }
 
-VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 VITE_DISH_AI=1 npm run build # VITE_RATING on per main 8:10; VITE_OPENING_SCENE on for the fridge direction (owner rejected the static scene 7:52, fridge is the designer replacement per main 7:56); VITE_STOVE_SCENE on for the unified-world stove scene (main 8:44)
+VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 npm run build # VITE_RATING on per main 8:10; VITE_OPENING_SCENE on for the fridge direction (owner rejected the static scene 7:52, fridge is the designer replacement per main 7:56); VITE_STOVE_SCENE on for the unified-world stove scene (main 8:44)
 npx wrangler pages deploy dist --project-name matbakhy-staging --branch main --commit-hash "$HASH" --commit-message "staging $HASH"
 sleep 8; echo "PREFLIGHT /api/health: $(curl -s https://matbakhy-staging.pages.dev/api/health)"
 echo "STAGING DEPLOYED: $HASH (verify: curl -s https://matbakhy-staging.pages.dev/api/quota)"

@@ -4,10 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { closestDishes, searchDishes, type DishEntry } from '@/lib/library/dishSearch';
 import { missingQualifiers } from '@/lib/library/dishSearch';
-import { DISH_AI } from '@/lib/library/dishSearchFlag';
 import { cacheRecipes, type StoredRecipe } from '@/services/storage';
 import { useStore } from '../../app/store';
 import { goCook } from '../ux2/goCook';
+import { useDishAi } from '../../hooks/useDishAi';
 import { libraryRecipeById } from '../ux2/pickDish';
 import { HOME_COPY } from './homeCopy';
 
@@ -23,7 +23,8 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const [index, setIndex] = useState<DishEntry[] | null>(null);
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
-  const [aiOut, setAiOut] = useState(false); // the daily AI quota is used up: the button stays off for this visit
+  const [aiOut, setAiOut] = useState(false);
+  const aiOn = useDishAi(); // the server owns the gate (DISH_AI_ENABLED), read once per session // the daily AI quota is used up: the button stays off for this visit
   const [swap, setSwap] = useState<{ id: string; note: string } | null>(null); // a typed ingredient the matched dish does not have
   const box = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -102,7 +103,7 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
             <p className="text-sm text-ink-soft">{C.closest}</p>
             <ul className="flex flex-col gap-2">{near.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}</ul>
           </>}
-          {DISH_AI && <div className="mt-2 flex flex-col gap-2">
+          {aiOn && <div className="mt-2 flex flex-col gap-2">
             <div className="flex items-center gap-3 text-sm text-ink-soft" role="separator"><span className="h-px flex-1 bg-line/60" />{C.orElse}<span className="h-px flex-1 bg-line/60" /></div>
             <button type="button" disabled={!!busy || aiOut} onClick={() => void askAi()} className="touch flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 text-base font-bold text-[#3b2a06] disabled:opacity-60">{busy === 'ai' ? C.asking : C.askAi}</button>
           </div>}

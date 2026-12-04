@@ -8,6 +8,9 @@ let state: UpdateState = { waiting: null };
 const emit = () => listeners.forEach((l) => l(state));
 
 let reloading = false;
+let lastCheck = 0;
+/** A returning tab re-checks the worker at most once a minute; a quick app switch must not hammer the network. */
+const UPDATE_CHECK_MS = 60_000;
 export function registerSW(): void {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator) || !import.meta.env.PROD) return;
   // A controller change means an update took over - but the FIRST install also fires it when the worker claims the
@@ -19,6 +22,18 @@ export function registerSW(): void {
     location.reload();
   });
   void navigator.serviceWorker.register('/sw.js').then((reg) => {
+    // (c) main 2026-12-04: check for a new build when the tab comes back into view, so the banner appears sooner
+    // instead of only on the next full load. Never auto-activates: the update still waits for the «حدّث» tap.
+    lastCheck = Date.now();
+    const check = () => {
+      if (document.visibilityState !== 'visible') return;
+      const now = Date.now();
+      if (now - lastCheck < UPDATE_CHECK_MS) return;
+      lastCheck = now;
+      void reg.update().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
     if (reg.waiting) {
       state = { waiting: reg.waiting };
       emit();
