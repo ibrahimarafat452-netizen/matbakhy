@@ -41,7 +41,9 @@ describe('L1 index data integrity (real index)', () => {
   it('every dish has a meal type and a dish type; no single-core dish that is only a pantry item', () => {
     expect(INDEX.filter((e) => !e.mealTypes?.length).map((e) => e.id)).toEqual([]);
     const pantry = new Set(CATALOG.filter((c) => c.role === 'pantry').map((c) => c.id));
-    expect(INDEX.filter((e) => e.coreIds.every((id) => pantry.has(id))).map((e) => e.id)).toEqual([]);
+    // pickles-only dishes (eg-575 ليمون مخلل) are never served in the fridge flow (library.ts pickleOnly) and are reached by name search only (Ibrahim 2026-12-04), so a pantry-only core is fine for them
+    const pickleOnly = (e: { mealTypes?: string[] }) => !!e.mealTypes?.length && e.mealTypes.every((m) => m === 'pickles');
+    expect(INDEX.filter((e) => !pickleOnly(e) && e.coreIds.every((id) => pantry.has(id))).map((e) => e.id)).toEqual([]);
   });
   it('index has no allIds, so coverage is measured on core only (documents finding L-03)', () => {
     expect(INDEX.some((e) => (e as { allIds?: string[] }).allIds?.length)).toBe(false);
