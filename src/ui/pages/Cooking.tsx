@@ -43,20 +43,21 @@ function StepBlock({ text, seconds, uses, cueSlot }: { text: string; seconds?: n
     <>
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
-      <div className="mb-5 mt-2 flex w-full items-start justify-between gap-2">
+      <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
         <div className="relative h-[72px] w-[72px]" aria-hidden>
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
         </div>
-        {cueSlot}
+        {seconds ? <TimerRing cd={cd} size={window.innerWidth <= 360 ? 96 : 120} stroke={window.innerWidth <= 360 ? 7 : 8} light /> : cueSlot}
       </div>
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
-      <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: '14px 16px' } : undefined}>
+      <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: '10px 16px' } : undefined}>
         <p className={`relative font-medium leading-[1.5] ${text.length > 150 ? 'text-[23px]' : text.length > 95 ? 'text-[26px]' : 'text-[30px]'} max-[360px]:text-[22px]`}>{text}</p>
-        {uses && uses.length ? <ul className="relative mt-4 flex flex-wrap gap-2" aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full px-3 py-1 text-[15px] text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
+        {uses && uses.length ? <ul className="relative mt-3 flex flex-wrap gap-2" aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full px-3 py-1 text-[15px] text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
       </div>
-      {seconds ? <div className="mt-4"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 150 : 200} stroke={window.innerWidth <= 360 ? 8 : 10} light /></div> : null}
+      {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
+          at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
     </>
   );
 }
@@ -255,11 +256,11 @@ export default function Cooking() {
       {!done && (
         /* main 2026-12-04: the nav bar is its own row, fixed to the bottom of the column, on the safe area. One row, two
            buttons, a real gap, and nothing else in it. A long label used to overflow its pill and paint over its neighbour. */
-        <footer className="relative z-10 flex shrink-0 gap-3 border-t border-cream/10 bg-olive/85 px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
+        <footer className="relative z-10 flex w-full shrink-0 gap-2 border-t border-cream/10 bg-olive/85 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
           {started ? (
             <>
-              <Button variant="outlineLight" size="lg" className="flex-1 whitespace-nowrap" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
-              <Button variant="golden" size="lg" className="flex-[1.4] whitespace-nowrap" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
+              <Button variant="outlineLight" size="lg" className="min-w-0 flex-1 whitespace-nowrap px-2" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
+              <Button variant="golden" size="lg" className="min-w-0 flex-1 whitespace-nowrap px-2" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
             </>
           ) : (
             <Button variant="golden" size="lg" className="w-full" onClick={() => { saveServings(recipe.id ?? '', shownServings); setStarted(true); }}>{U.cook.start}</Button>
