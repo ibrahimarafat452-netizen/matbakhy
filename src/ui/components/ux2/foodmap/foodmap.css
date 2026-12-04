@@ -46,7 +46,7 @@
 .fm-fab{position:sticky;bottom:16px;height:0;z-index:30}
 .fm-back{position:absolute;bottom:0;inset-inline-start:14px;width:48px;height:48px;border-radius:999px;border:2.5px solid #7a3d12;background:linear-gradient(#f0c27c,#c98f45);color:#4a2a0a;font:inherit;font-size:22px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 5px 14px rgba(40,20,5,.45),inset 0 1px 0 rgba(255,248,226,.6)}
 .fm-back:active{transform:scale(.94)}
-.fm-end{margin:0;padding:10px 14px 78px;text-align:center;font-size:12.5px;font-weight:800;color:#7a3d12;background:linear-gradient(#E9C98C,#CFA064)}
+.fm-end{margin:0;padding:34px 14px 78px;text-align:center;font-size:12.5px;font-weight:800;color:#7a3d12;background:linear-gradient(#E9C98C,#CFA064)}
 .fm-trail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .fm-trail path.rim{stroke:#8a4a18;stroke-width:30;stroke-dasharray:0.1 46;opacity:.95}
 .fm-trail path.dot{stroke:#FFF3D0;stroke-width:21;stroke-dasharray:0.1 46}
@@ -76,7 +76,7 @@
 @media (max-width:380px){.fm-tn{padding:5px 10px 4px;font-size:13.5px}.fm-tg{font-size:11px}}
 .fm-end{padding-bottom:70px}
 @media (min-resolution:1.5dppx){.fm-num{background-image:url(/art/map/ui/badge@2x.webp),radial-gradient(circle,#f3dfaa 0 58%,transparent 62%)}}
-.fm-num{box-shadow:none;color:#6b3410;text-shadow:0 1px 0 rgba(255,248,226,.7)}
+.fm-num{box-shadow:none;color:#3b1d05;text-shadow:0 1px 0 rgba(255,248,226,.9),0 0 3px rgba(255,248,226,.7)}
 .fm-headtxt{padding:0 25% 0}
 .fm-headtxt{padding:0 calc(var(--bh,80px)*1.046 - 8px) 0;white-space:nowrap}
 .fm-head{--bh:clamp(74px,21.5vw,100px)}

@@ -68,7 +68,8 @@ export default function FoodMapWorld() {
           const px = d.cx * k - left; const isNext = nextStop?.id === d.id; const done = cooked.has(d.dishId);
           // main's QA 2026-12-04: the label sat on its plate photo, so it now starts below the plate's bottom edge with a real gap
           const labTop = Math.round(R + CH / 2 + 12); const right = d.cx > MAP_W / 2;
-          const badge = Math.round(0.707 * (PLATE_W / 2 + 34) * k + 15);
+          // main 2026-12-04: the badge number sat on the plate rim and read as empty at the last stop; push it clear of the art
+          const badge = Math.round(0.707 * (PLATE_W / 2 + 34) * k + 26);
           return (
             <button key={d.id} type="button" className={`fm-dish${isNext ? ' is-next' : ''}${done ? ' is-done' : ''}`} style={{ left, top: Math.round(d.cy * k - R), width: Bw, height: labTop + 96, animationDelay: `${0.05 + i * 0.12}s` }} onClick={(e) => open(d, e.timeStamp)} aria-label={`${d.gov}، ${d.dish}. افتح الحكاية`}>
               {isNext && <span className="fm-halo" style={{ width: C * 1.5, height: C * 1.5, left: px - C * 0.75, top: R - C * 0.75 }} aria-hidden />}
