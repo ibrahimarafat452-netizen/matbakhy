@@ -3,7 +3,7 @@
 import { corsHeaders, json } from '../../_lib/http';
 import { takeBudget, gateClass } from '../../_lib/gate';
 import { validEndpoint } from '../../_lib/webpush';
-import { bucketOf, subKey } from '../../_lib/pushSchedule';
+import { MEALS, bucketOf, subKey, timeKey } from '../../_lib/pushSchedule';
 import { subId } from './subscribe';
 import type { Env } from '../../_lib/types';
 
@@ -15,9 +15,13 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   if (!validEndpoint(b.endpoint)) return json({ error: { code: 'INVALID_REQUEST' } }, 400, headers);
   const id = await subId(b.endpoint);
   const key = subKey(bucketOf(id), id);
-  if ((await env.QUOTA_KV.get(key)) === null) return json({ ok: true }, 200, headers);
+  const raw = await env.QUOTA_KV.get(key);
+  if (raw === null) return json({ ok: true }, 200, headers);
+  let slots: Record<string, number> = {};
+  try { slots = (JSON.parse(raw) as { s?: Record<string, number> }).s ?? {}; } catch { /* old record */ }
   const gate = await takeBudget(env, request, gateClass(env, 'ps'), 0, Date.now());
   if (!gate.ok) return json({ error: { code: 'RATE_LIMITED' } }, 429, headers);
+  for (const m of MEALS) if (typeof slots[m] === 'number') await env.QUOTA_KV.delete(timeKey(m, slots[m]!, id));
   await env.QUOTA_KV.delete(key);
   return json({ ok: true }, 200, headers);
 };

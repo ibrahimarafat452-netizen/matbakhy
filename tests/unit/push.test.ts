@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { webcrypto } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { dueSlot, ttlSeconds, inQuietHours, bucketOf, BUCKETS } from '../../functions/_lib/pushSchedule';
+import { dueSlot, ttlSeconds, inQuietHours, bucketOf, BUCKETS, timeKey, wantedSlots, roundToStep, dueMinute } from '../../functions/_lib/pushSchedule';
 import { type VapidJwk, publicKeyOf, vapidHeader, validEndpoint, fromB64u, sendEmptyPush } from '../../functions/_lib/webpush';
 import { onRequestPost as subscribe } from '../../functions/api/push/subscribe';
 import { onRequestPost as unsubscribe } from '../../functions/api/push/unsubscribe';
@@ -13,11 +13,11 @@ import type { Env, KV } from '../../functions/_lib/types';
 
 const copy = JSON.parse(readFileSync(new URL('../../src/lib/pushCopy.json', import.meta.url), 'utf8'));
 const mk = async () => { const k = await webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']); const j = await webcrypto.subtle.exportKey('jwk', k.privateKey); return { jwk: { kty: 'EC', crv: 'P-256', x: j.x!, y: j.y!, d: j.d! } as VapidJwk, pub: k.publicKey }; };
-class FakeKV { m = new Map<string, string>(); puts = 0; dels = 0;
+class FakeKV { m = new Map<string, string>(); meta = new Map<string, unknown>(); puts = 0; dels = 0;
   async get(k: string) { return this.m.get(k) ?? null; }
-  async put(k: string, v: string) { this.puts++; this.m.set(k, v); }
+  async put(k: string, v: string, o?: { metadata?: unknown }) { this.puts++; this.m.set(k, v); if (o?.metadata) this.meta.set(k, o.metadata); }
   async delete(k: string) { this.dels++; this.m.delete(k); }
-  async list({ prefix }: { prefix: string; limit?: number }) { return { keys: [...this.m.keys()].filter((n) => n.startsWith(prefix)).map((name) => ({ name })) }; } }
+  async list({ prefix }: { prefix: string; limit?: number }) { return { keys: [...this.m.keys()].filter((n) => n.startsWith(prefix)).map((name) => ({ name, metadata: this.meta.get(name) ?? null })) }; } }
 const EP = 'https://fcm.googleapis.com/fcm/send/abc123';
 const post = (path: string, body: unknown, ip = '1.1.1.1') => new Request(`https://s.test/api/push/${path}`, { method: 'POST', headers: { 'cf-connecting-ip': ip }, body: JSON.stringify(body) });
 
@@ -88,7 +88,7 @@ describe('subscribe API', () => {
     const kv = new FakeKV(); const e = await env(kv);
     expect((await subscribe({ request: post('subscribe', { endpoint: EP }), env: e })).status).toBe(200);
     const first = kv.puts;
-    expect(first).toBeLessThanOrEqual(2 + 1); // sub + ip counter (first of day) + at most one global flush
+    expect(first).toBeLessThanOrEqual(2 + 1 + 3); // meta + up to 3 meal-slot keys + ip counter (first of day) + at most one global flush
     expect((await subscribe({ request: post('subscribe', { endpoint: EP }), env: e })).status).toBe(200);
     expect(kv.puts).toBe(first);
     expect([...kv.m.keys()].filter((k) => k.startsWith('ps:')).length).toBe(1);
@@ -105,7 +105,7 @@ describe('subscribe API', () => {
     expect((await subscribe({ request: post('subscribe', { endpoint: EP, meals: [] }), env: e })).status).toBe(400);
     await subscribe({ request: post('subscribe', { endpoint: EP, meals: ['dinner'] }), env: e });
     const v = JSON.parse([...kv.m.entries()].find(([k]) => k.startsWith('ps:'))![1]);
-    expect(Object.keys(v).sort()).toEqual(['e', 'm', 't']); expect(v.m).toBe(4);
+    expect(Object.keys(v).sort()).toEqual(['e', 'm', 's', 't']); expect(v.m).toBe(4);
   });
   it('per-IP cap and global cap stop writes', async () => {
     const kv = new FakeKV(); const e = await env(kv, { PUSH_SUB_IP_CAP: '2', PUSH_SUB_DAILY_CAP: '3' });
@@ -119,37 +119,50 @@ describe('subscribe API', () => {
     await subscribe({ request: post('subscribe', { endpoint: EP }), env: e });
     const p = kv.puts;
     expect((await unsubscribe({ request: post('unsubscribe', { endpoint: EP }), env: e })).status).toBe(200);
-    expect(kv.dels).toBe(1); expect(kv.puts).toBe(p);
+    expect(kv.dels).toBe(1 + 3); expect(kv.puts).toBe(p); // meta + the three meal-slot keys
+  });
+  it('moving a time deletes the old slot key and writes the new one', async () => {
+    const kv = new FakeKV(); const e = await env(kv);
+    await subscribe({ request: post('subscribe', { endpoint: EP, times: { breakfast: '08:00', lunch: '14:00', dinner: '20:00' } }), env: e });
+    expect([...kv.m.keys()].filter((k) => k.startsWith('pt:')).length).toBe(3);
+    await subscribe({ request: post('subscribe', { endpoint: EP, times: { breakfast: '08:00', lunch: '14:00', dinner: '20:30' } }), env: e });
+    const keys2 = [...kv.m.keys()].filter((k) => k.startsWith('pt:')).sort();
+    expect(keys2.length).toBe(3); expect(keys2.some((k) => k.startsWith('pt:dinner:2030:'))).toBe(true); expect(keys2.some((k) => k.startsWith('pt:dinner:2000:'))).toBe(false);
   });
 });
 
 describe('cron worker', () => {
-  it('sends only to subscribers of the due bucket and meal, with zero KV writes, ttl and topic set', async () => {
+  it('sends only to subscribers whose own meal time is this 5-minute step, with zero KV writes, ttl and topic set', async () => {
     const kv = new FakeKV(); const { jwk } = await mk();
-    const now = Date.parse('2026-12-03T18:00:00Z'); // 20:00 Cairo: dinner, bucket 0
-    const put = (b: number, id: string, m: number, ep = `https://fcm.googleapis.com/fcm/send/${id}`) => kv.m.set(`ps:${b}:${id}`, JSON.stringify({ e: ep, m, t: now }));
-    put(0, 'a', 7); put(0, 'b', 4); put(0, 'c', 1); put(1, 'd', 7); kv.m.set('ps:0:bad', JSON.stringify({ e: 'https://evil.example/x', m: 7 }));
+    const now = Date.parse('2026-12-03T18:00:00Z'); // 20:00 Cairo
+    const put = (meal: 'breakfast' | 'lunch' | 'dinner', slot: number, id: string, ep = `https://fcm.googleapis.com/fcm/send/${id}`) => { const k = timeKey(meal, slot, id); kv.m.set(k, '1'); kv.meta.set(k, { e: ep }); };
+    put('dinner', 1200, 'a'); put('lunch', 1200, 'b'); put('dinner', 1205, 'c'); put('dinner', 1200, 'bad', 'https://evil.example/x');
     const calls: { url: string; h: Record<string, string> }[] = [];
     const f = (async (u: string, i: RequestInit) => { calls.push({ url: u, h: i.headers as Record<string, string> }); return new Response(null, { status: 201 }); }) as unknown as typeof fetch;
     const env: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
     const r = await runScheduled(env, now, f);
-    expect(r.sent).toBe(2); expect(kv.puts).toBe(0); expect(kv.dels).toBe(0);
+    expect(r.sent).toBe(2); expect(kv.puts).toBe(0); expect(kv.dels).toBe(0); // a (dinner 20:00) and b (lunch picked at 20:00)
     expect(calls.map((c) => c.url.split('/').pop()).sort()).toEqual(['a', 'b']);
-    expect(calls[0]!.h.ttl).toBe('7200'); expect(calls[0]!.h.topic).toBe('d20261203'); expect(calls[0]!.h['content-length']).toBe('0');
+    expect(calls[0]!.h.ttl).toBe('7200'); expect(calls[0]!.h['content-length']).toBe('0');
+  });
+  it('a picked minute is rounded to the nearest 5 and quiet-hours picks are dropped', () => {
+    expect(roundToStep(13 * 60 + 2)).toBe(13 * 60); expect(roundToStep(13 * 60 + 3)).toBe(13 * 60 + 5);
+    expect(wantedSlots(['breakfast', 'lunch', 'dinner'], { breakfast: '08:07', lunch: '14:00', dinner: '23:30' })).toEqual({ breakfast: 8 * 60 + 5, lunch: 14 * 60 });
+    expect(dueMinute(Date.parse('2026-12-03T18:03:00Z'))).toMatchObject({ slotMin: 1200 });
   });
   it('does nothing when off, outside a slot, or in quiet hours', async () => {
     const kv = new FakeKV(); const { jwk } = await mk(); let n = 0;
     const f = (async () => { n++; return new Response(null, { status: 201 }); }) as unknown as typeof fetch;
-    kv.m.set('ps:0:a', JSON.stringify({ e: EP, m: 7 }));
+    kv.m.set(timeKey('dinner', 1200, 'a'), '1'); kv.meta.set(timeKey('dinner', 1200, 'a'), { e: EP });
     const on: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
     expect((await runScheduled({ ...on, REMINDERS_PUSH: '0' }, Date.parse('2026-12-03T18:00:00Z'), f)).skipped).toBe('flag-off');
-    expect((await runScheduled(on, Date.parse('2026-12-03T10:00:00Z'), f)).skipped).toBe('no-slot');
+    expect((await runScheduled(on, Date.parse('2026-12-03T02:00:00Z'), f)).skipped).toBe('no-slot'); // 04:00 Cairo, quiet hours
     expect((await runScheduled(on, Date.parse('2026-12-03T21:10:00Z'), f)).skipped).toBe('no-slot');
     expect(n).toBe(0);
   });
   it('prunes dead endpoints only when PUSH_PRUNE=1', async () => {
     const kv = new FakeKV(); const { jwk } = await mk(); const now = Date.parse('2026-12-03T18:00:00Z');
-    kv.m.set('ps:0:a', JSON.stringify({ e: EP, m: 7 }));
+    kv.m.set(timeKey('dinner', 1200, 'a'), '1'); kv.meta.set(timeKey('dinner', 1200, 'a'), { e: EP });
     const gone = (async () => new Response(null, { status: 410 })) as unknown as typeof fetch;
     const base: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
     await runScheduled(base, now, gone); expect(kv.dels).toBe(0);

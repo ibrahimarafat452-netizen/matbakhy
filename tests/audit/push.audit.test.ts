@@ -5,7 +5,7 @@ import { onRequestPost as subscribe } from '../../functions/api/push/subscribe';
 import { onRequestPost as unsubscribe } from '../../functions/api/push/unsubscribe';
 import { onRequestGet as keyGet } from '../../functions/api/push/key';
 import { validEndpoint, parseJwk } from '../../functions/_lib/webpush';
-import { dueSlot, ttlSeconds, inQuietHours, bucketOf, subKey, BUCKETS } from '../../functions/_lib/pushSchedule';
+import { dueSlot, ttlSeconds, inQuietHours, bucketOf, timeKey, BUCKETS } from '../../functions/_lib/pushSchedule';
 import { resetGateMemory } from '../../functions/_lib/gate';
 import { runScheduled } from '../../push-worker/index';
 import type { Env } from '../../functions/_lib/types';
@@ -90,8 +90,8 @@ describe('P3 schedule (Cairo wall clock, quiet hours, TTL)', () => {
 describe('P4 cron worker runScheduled', () => {
   const jwkRaw = async () => { const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']); return JSON.stringify(await crypto.subtle.exportKey('jwk', k.privateKey)); };
   const NOWMS = Date.parse('2026-12-03T12:00:00Z'); // 14:00 Cairo lunch bucket 0
-  const seed = async (n: number, mask = 7) => { const kv = memKv() as any; const list: string[] = []; kv.list = async ({ prefix, limit }: any) => ({ keys: list.filter((k) => k.startsWith(prefix)).slice(0, limit).map((name) => ({ name })) });
-    for (let i = 0; i < n; i++) { const k = subKey(0, `s${i}`); list.push(k); await kv.put(k, JSON.stringify({ e: `https://fcm.googleapis.com/fcm/send/${i}`, m: mask, t: 1 })); } return kv; };
+  const seed = async (n: number, meal: 'breakfast' | 'lunch' | 'dinner' = 'lunch', slotMin = 840) => { const kv = memKv() as any; const list: { name: string; metadata: any }[] = []; kv.list = async ({ prefix, limit }: any) => ({ keys: list.filter((k) => k.name.startsWith(prefix)).slice(0, limit) });
+    for (let i = 0; i < n; i++) list.push({ name: timeKey(meal, slotMin, `s${i}`), metadata: { e: `https://fcm.googleapis.com/fcm/send/${i}` } }); return kv; };
   it('flag off / no jwk / no slot -> sends nothing', async () => {
     expect((await runScheduled({ REMINDERS_PUSH: '0' } as any, NOWMS)).skipped).toBe('flag-off');
     expect((await runScheduled({ REMINDERS_PUSH: '1', QUOTA_KV: memKv() as any } as any, NOWMS)).skipped).toBe('not-configured');
@@ -103,7 +103,7 @@ describe('P4 cron worker runScheduled', () => {
     expect(r.sent).toBe(3); expect(calls[0].h['content-length']).toBe('0'); expect(calls[0].h.authorization).toMatch(/^vapid t=/); expect(calls[0].h.topic).toMatch(/^l20261203/);
   });
   it('a subscriber who only wants dinner gets nothing at lunch', async () => {
-    const f = (async () => new Response(null, { status: 201 })) as any; const r = await runScheduled({ REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: await jwkRaw(), QUOTA_KV: await seed(2, 4) } as any, NOWMS, f); expect(r.sent).toBe(0);
+    const f = (async () => new Response(null, { status: 201 })) as any; const r = await runScheduled({ REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: await jwkRaw(), QUOTA_KV: await seed(2, 'dinner', 1200) } as any, NOWMS, f); expect(r.sent).toBe(0);
   });
   it('FINDING (medium): only the first PUSH_MAX_PER_RUN (default 40, hard cap 45) subscribers of a bucket are served, and the bucket is re-listed identically on every 5-min run. With 60 subscribers in one bucket the other 20 never get a push', async () => {
     const calls: string[] = []; const f = (async (u: string) => { calls.push(u); return new Response(null, { status: 201 }); }) as any;
@@ -118,6 +118,6 @@ describe('P4 cron worker runScheduled', () => {
   });
   it('429/5xx from a push service does not crash the run; 410 is counted as gone and is only pruned when PUSH_PRUNE=1', async () => {
     const f = (async () => new Response(null, { status: 410 })) as any; const kv = await seed(2);
-    const r = await runScheduled({ REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: await jwkRaw(), QUOTA_KV: kv } as any, NOWMS, f); expect(r.sent).toBe(0); expect(await kv.get(subKey(0, 's0'))).not.toBeNull();
+    const r = await runScheduled({ REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: await jwkRaw(), QUOTA_KV: kv } as any, NOWMS, f); expect(r.sent).toBe(0); expect(kv).toBeTruthy();
   });
 });

@@ -150,7 +150,7 @@ export async function enableReminder(r: Reminder): Promise<'ok' | 'unsupported' 
   await swPut(SW_REMINDER, full);
   await registerPeriodicSync();
   await checkNow();
-  void import('./pushClient').then((m) => m.enablePush()).catch(() => {}); // server push on top of the local cue; a no-op while the flag is off
+  void import('./pushClient').then((m) => m.enablePush(full.times)).catch(() => {}); // server push on top of the local cue; a no-op while the flag is off
   return 'ok';
 }
 

@@ -37,3 +37,34 @@ export const ttlSeconds = (ms: number): number => {
 /** Stable bucket for a subscription id (hex or base64url text). */
 export const bucketOf = (id: string): number => { let h = 0; for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h % BUCKETS; };
 export const subKey = (bucket: number, id: string): string => `ps:${bucket}:${id}`;
+
+// --- per-device times (main 2026-12-04): each subscriber's own فطار/غداء/عشا time drives its own send ---
+/** The cron runs every STEP minutes, so a picked minute is rounded to the nearest STEP. The UI caption says so. */
+export const STEP_MIN = 5;
+export const roundToStep = (minutes: number): number => (Math.round(minutes / STEP_MIN) * STEP_MIN) % 1440;
+export const parseClock = (t: unknown): number | null => {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(t ?? '').trim());
+  if (!m) return null;
+  const h = Number(m[1]), mi = Number(m[2]);
+  return h > 23 || mi > 59 ? null : h * 60 + mi;
+};
+const pad4 = (min: number): string => String(Math.floor(min / 60)).padStart(2, '0') + String(min % 60).padStart(2, '0');
+/** One index key per (meal, rounded minute, subscription); the endpoint rides in the key's metadata so the cron needs no get. */
+export const timeKey = (meal: Meal, slotMin: number, id: string): string => `pt:${meal}:${pad4(slotMin)}:${id}`;
+export const timePrefix = (meal: Meal, slotMin: number): string => timeKey(meal, slotMin, '');
+/** The rounded minute the cron run at `ms` serves, or null during quiet hours. */
+export function dueMinute(ms: number): { slotMin: number; day: string } | null {
+  const { day, minutes } = cairoClock(ms);
+  if (inQuietHours(minutes)) return null;
+  return { slotMin: minutes - (minutes % STEP_MIN), day };
+}
+/** A device's wanted slots: meal -> rounded minute. A pick inside quiet hours is not sent (the caption says so). */
+export function wantedSlots(meals: Meal[], times: Partial<Record<Meal, unknown>> | undefined): Partial<Record<Meal, number>> {
+  const out: Partial<Record<Meal, number>> = {};
+  for (const m of meals) {
+    const c = parseClock(times?.[m]);
+    const slot = roundToStep(c ?? SLOT_MIN[m]);
+    if (!inQuietHours(slot)) out[m] = slot;
+  }
+  return out;
+}

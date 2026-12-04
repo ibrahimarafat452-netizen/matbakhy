@@ -8,6 +8,7 @@ import { U } from './copy';
 import { disableReminder, enableReminder, MEALS, previewReminder, readReminder, saveReminder, type Meal, type Reminder } from '@/lib/reminder';
 import { cuesFor, pickCue } from '@/lib/reminderCopy';
 import { cairoNow } from '@/lib/reminder';
+import { pushIsLive } from '@/lib/pushClient';
 
 function Switch({ label, hint, on, onChange, warn }: { label: string; hint: string; on: boolean; onChange: (v: boolean) => void; warn?: string }) {
   return (
@@ -29,6 +30,8 @@ export function Ux2Settings() {
   const [ar, setAr] = useState(() => hasArabicVoice());
   useEffect(() => voicesReady(() => setAr(hasArabicVoice())), []);
   const [rem, setRem] = useState(readReminder);
+  const [live, setLive] = useState(false);
+  useEffect(() => { let a = true; void pushIsLive().then((v) => { if (a) setLive(v); }); return () => { a = false; }; }, []);
   /** Three curiosity variants per meal. No dish is named, so the line is true for any fridge. */
   const withHooks = (base: Reminder): Reminder => ({
     ...base,
@@ -78,7 +81,7 @@ export function Ux2Settings() {
           <Switch label={U.settings.reduce} hint={U.settings.reduceHint} on={p.reduceMotion} onChange={(v) => setPrefs({ reduceMotion: v })} />
         </div>
       </section>
-      <section aria-labelledby="u-rem"><h2 id="u-rem" className="section-title mb-2">{U.reminder.title}</h2>
+      {live && <section aria-labelledby="u-rem"><h2 id="u-rem" className="section-title mb-2">{U.reminder.title}</h2>
         <div className="overflow-hidden rounded-card border border-line bg-surface">
           <Switch label={U.reminder.toggle} hint={U.reminder.hint} on={rem.enabled} onChange={(v) => void toggleReminder(v)} />
         </div>
@@ -98,7 +101,8 @@ export function Ux2Settings() {
           </div>
         )}
         <p className="mt-2 px-1 text-sm leading-relaxed text-ink-soft">{note ?? U.reminder.ios}</p>
-      </section>
+        {rem.enabled && <p className="mt-1 px-1 text-sm leading-relaxed text-ink-soft">{U.reminder.rounding}</p>}
+      </section>}
       <section aria-labelledby="u-fnt"><h2 id="u-fnt" className="section-title mb-2">{U.settings.font}</h2>
         <div className="flex gap-2" role="radiogroup" aria-label={U.settings.font}>
           {fonts.map((f) => (

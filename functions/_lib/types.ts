@@ -2,7 +2,7 @@ import type { GenerateRequest } from '../../src/lib/recipe-engine/schema';
 
 export interface KV {
   get(key: string): Promise<string | null>;
-  put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
+  put(key: string, value: string, opts?: { expirationTtl?: number; metadata?: unknown }): Promise<void>;
   delete(key: string): Promise<void>;
   list?(opts?: { prefix?: string }): Promise<{ keys: { name: string }[]; list_complete: boolean; cursor: string }>; // real binding always has it; test fakes may not
 }
