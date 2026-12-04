@@ -7,7 +7,7 @@ main = "index.ts"
 compatibility_date = "2026-11-15"
 
 [vars]
-REMINDERS_PUSH = "0"   # flip to "1" here AND on the Pages project to go live
+REMINDERS_PUSH = "1"   # ON since 2026-12-04 (main gave the go at the owner's instruction). Flip to "0" here AND on the Pages project to stop sends.
 VAPID_SUBJECT = "mailto:admin@matbakhy.pages.dev"
 
 # Each device sends on its own picked meal times (main 2026-12-04): the cron runs every 5 minutes, all day, and the code works out
