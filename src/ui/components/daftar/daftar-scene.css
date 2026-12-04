@@ -30,7 +30,7 @@
 /* after the slam the big stamp leaves, the card keeps its small one */
 .daftar-stage:not(.slamming) .slam{display:none}
 
-.daftar-stage .shamsoon{position:absolute;left:10px;bottom:24px;width:118px;pointer-events:none;transform-origin:50% 96%;animation:daftar-rock 2.4s ease-in-out infinite}
+.daftar-stage .shamsoon{position:absolute;left:10px;bottom:44px;width:118px;pointer-events:none;transform-origin:50% 96%;animation:daftar-rock 2.4s ease-in-out infinite}
 @keyframes daftar-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 .daftar-stage .hint{position:absolute;left:92px;bottom:96px;background:#fffdf7;border:2.5px solid #B4781F;border-radius:14px;padding:6px 12px;font-size:14px;font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);max-width:180px;text-align:center;pointer-events:none;animation:daftar-bob 3s ease-in-out infinite}
 @keyframes daftar-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -39,4 +39,4 @@
   .daftar-stage.slamming .slam{opacity:1;animation:none}
 }
 
-.daftar-stage .plate{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;z-index:2;position:absolute;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;pointer-events:none;white-space:nowrap;text-align:center}
+.daftar-stage .plate{background:#FFF8EC;border:2px solid #E3B96B;padding:2px 12px;border-radius:999px;z-index:6;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;pointer-events:none;white-space:nowrap;text-align:center}

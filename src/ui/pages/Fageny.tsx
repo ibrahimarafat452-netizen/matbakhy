@@ -131,7 +131,7 @@ export default function Fageny() {
   return (
     <div ref={coverRef} className={`fageny-stage${phase === 'anticipate' ? ' anticipate' : ''}${phase === 'reveal' ? ' reveal' : ''}${fantasy ? ' fantasy' : ''}`} role="main" aria-label={S.fageny.title}>
       {WORLD && <ContextBar />}
-      {WORLD && phase === 'idle' && <div className="plate" style={{ top: 0.955 * 1461 * cg.s - cg.oy }}>{S.app.credit}</div>}
+      {WORLD && phase === 'idle' && <div className="plate" style={WORLD ? undefined : { top: 0.955 * 1461 * cg.s - cg.oy }}>{S.app.credit}</div>}
       <img className="fageny-art closed" src="/art/scene/fageny-closed-2x.webp" alt="" draggable={false} role="button" tabIndex={0} aria-label={S.fageny.bubble1}
         onClick={open} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') open(); }} style={{ cursor: phase === 'idle' ? 'pointer' : 'default' }} />
       <img className="fageny-art open" src="/art/scene/fageny-open-2x.webp" alt="" draggable={false} aria-hidden={phase !== 'reveal'} />

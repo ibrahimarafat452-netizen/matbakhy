@@ -170,7 +170,7 @@ export default function Stove() {
   return (
     <div ref={stageRef} className={cls} role="main" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
       <div className="artwrap">
-        {(!WORLD || sel === null) && <div className={`plate${WORLD ? ' pill' : ''}`} style={{ top: (WORLD ? 0.955 : 0.725) * IH * geom.s - geom.oy }}>{S.app.credit}</div>}
+        {(!WORLD || sel === null) && <div className={`plate${WORLD ? ' pill' : ''}`} style={WORLD ? undefined : { top: 0.725 * IH * geom.s - geom.oy }}>{S.app.credit}</div>}
         <img className="art" src="/art/scene/scene-stove-2x.webp" alt="" draggable={false} />
       </div>
 
