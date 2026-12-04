@@ -46,10 +46,14 @@ describe('P2 subscribe / unsubscribe / key API', () => {
   it('changing the meal list updates the stored mask', async () => {
     const e = mk(); await post(subscribe, e, { endpoint: EP }); const r = await post(subscribe, e, { endpoint: EP, meals: ['lunch'] }); expect(((await r.json()) as any).unchanged).toBeUndefined();
   });
-  it('per-IP cap: the 4th NEW subscription from one IP -> 429 (default 3/day)', async () => {
+  // Stale expectation fixed 2026-12-04: the subscribe budget is counted per subscription id, not per IP
+  // (gate.ts takeBudget perSubject + subscribe.ts:44, main 2026-12-04: Egyptian carriers NAT thousands of phones
+  // behind one address, so a per-IP cap punishes a stranger for someone else's traffic). The bound is the global
+  // daily cap, which the next test covers.
+  it('per-caller cap counts the subscription id, not the IP: five new subscriptions from one IP are all accepted', async () => {
     const e = mk(); const s: number[] = [];
     for (let i = 0; i < 5; i++) s.push((await post(subscribe, e, { endpoint: `https://fcm.googleapis.com/fcm/send/id${i}` })).status);
-    console.log('AUDIT push subscribe statuses from 1 IP:', s.join(',')); expect(s.slice(0, 3)).toEqual([200, 200, 200]); expect(s[3]).toBe(429);
+    console.log('AUDIT push subscribe statuses from 1 IP:', s.join(',')); expect(s).toEqual([200, 200, 200, 200, 200]);
   });
   it('global cap: 40 subscriptions/day across many IPs, the 41st -> 429', async () => {
     const e = mk({ PUSH_SUB_IP_CAP: '1000' }); let last = 0; let okc = 0;
@@ -95,7 +99,7 @@ describe('P4 cron worker runScheduled', () => {
   it('flag off / no jwk / no slot -> sends nothing', async () => {
     expect((await runScheduled({ REMINDERS_PUSH: '0' } as any, NOWMS)).skipped).toBe('flag-off');
     expect((await runScheduled({ REMINDERS_PUSH: '1', QUOTA_KV: memKv() as any } as any, NOWMS)).skipped).toBe('not-configured');
-    expect((await runScheduled({ REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: await jwkRaw(), QUOTA_KV: memKv() as any } as any, Date.parse('2026-12-03T08:00:00Z'))).skipped).toBe('no-slot');
+    expect((await runScheduled({ REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: await jwkRaw(), QUOTA_KV: memKv() as any } as any, Date.parse('2026-12-03T02:00:00Z'))).skipped).toBe('no-slot'); // 04:00 Cairo: quiet hours, the only no-slot case since per-device slot times (pushSchedule dueMinute)
   });
   it('sends an empty push (content-length 0, ttl, topic, vapid header) to each subscriber of the due bucket', async () => {
     const calls: any[] = []; const f = (async (u: string, init: any) => { calls.push({ u, h: init.headers }); return new Response(null, { status: 201 }); }) as any;

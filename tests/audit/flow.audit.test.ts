@@ -70,8 +70,10 @@ describe('F2 LIBRARY_MULTI=1 flow (staging file ships this flag in the shared [v
 
 describe('F3 burst gate on the library path (finding H4)', () => {
   const lib = { libraryIndex: [{ id: 'x1', name: 'فراخ مشوية', coreIds: ['chicken'], reviewed: true, hasContent: true, dishType: 'grill', mealTypes: ['lunch'] }] as any, libraryDishes: { x1: hook('x1', 'فراخ مشوية', 'فراخ') } };
-  it('same device (cookie kept): the 7th library serve in a minute -> 429 BURST', async () => {
-    const e = mk({ QUOTA_LEAN: '1' }); let ck = ''; const st: number[] = [];
+  // Stale expectation fixed 2026-12-04: the library burst cap is 5x the AI burst (quota.ts libraryBurstGate, 30/min by
+  // default) so a cook tapping «غيّرهم» is never rate-limited. The gate is real; the old test used the AI cap.
+  it('same device (cookie kept): past the library burst cap in a minute -> 429 BURST', async () => {
+    const e = mk({ QUOTA_LEAN: '1', BURST_PER_MIN: '1' }); let ck = ''; const st: number[] = [];
     for (let i = 0; i < 8; i++) { const r = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فراخ' }], count: 1 }), ck ? { cookie: ck } : {}), e, { providers: [ai()], ...lib }); if (!ck) ck = cookieFrom(r); st.push(r.status); }
     console.log('AUDIT same-cookie library statuses', st.join(',')); expect(st.filter((x) => x === 429).length).toBeGreaterThan(0);
   });

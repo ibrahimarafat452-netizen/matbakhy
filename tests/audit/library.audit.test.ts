@@ -21,9 +21,10 @@ const E = (id: string, name: string, coreIds: string[], extra: Partial<LibraryIn
   ({ id, name, coreIds, reviewed: true, hasContent: true, dishType: 'stew', mealTypes: ['lunch'], ...extra });
 
 describe('L1 index data integrity (real index)', () => {
-  it('has 535 reviewed, serveable dishes with unique ids and unique names', () => {
-    expect(INDEX.length).toBe(535);
-    expect(INDEX.every((e) => e.reviewed && e.hasContent)).toBe(true);
+  // The count is not a rule: the index grows as dishes are added. What must hold is unique ids, unique names, content.
+  it('has a non-empty index of serveable dishes with unique ids and unique names', () => {
+    expect(INDEX.length).toBeGreaterThan(500);
+    expect(INDEX.every((e) => e.hasContent === true)).toBe(true);
     expect(new Set(INDEX.map((e) => e.id)).size).toBe(INDEX.length);
     expect(new Set(INDEX.map((e) => e.name.trim())).size).toBe(INDEX.length);
   });
@@ -93,10 +94,14 @@ describe('L3 strong match (synthetic)', () => {
     const r = matchLibrary(ctx(['فراخ', 'رز', 'بطاطس'], { excludedRecipeNames: ['فراخ بالرز'] }), idx, false);
     expect(r?.id).toBe('b');
   });
-  it('unreviewed entries are not served unless the flag is on', () => {
+  // Stale expectation fixed 2026-12-04: serving no longer depends on the reviewed badge (library.ts allowed(), owner
+  // decision via main 2026-12-04: reviewed only records that a source URL is on file). Only live intake dishes are gated.
+  it('a static dish is served with or without the reviewed badge; a live intake dish is served only with the flag on', () => {
     const u = [E('u', 'طبق', ['chicken'], { reviewed: false })];
-    expect(matchLibrary(ctx(['فراخ']), u, false)).toBeUndefined();
-    expect(matchLibrary(ctx(['فراخ']), u, true)?.id).toBe('u');
+    expect(matchLibrary(ctx(['فراخ']), u, false)?.id).toBe('u');
+    const live = [E('live:u', 'طبق', ['chicken'], { reviewed: false })];
+    expect(matchLibrary(ctx(['فراخ']), live, false)).toBeUndefined();
+    expect(matchLibrary(ctx(['فراخ']), live, true)?.id).toBe('live:u');
   });
   it('entries with hasContent=false never match', () => {
     expect(matchLibrary(ctx(['فراخ']), [E('n', 'طبق', ['chicken'], { hasContent: false })], false)).toBeUndefined();
