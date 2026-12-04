@@ -43,13 +43,14 @@ describe('cook screen tip card', () => {
     expect(ownTip({ tips: [] })).toBe('');
   });
 
-  it('the card renders only when the dish has a tip, under the ingredients list', () => {
+  it('the card renders only when the dish has a tip, and sits on the preview under the servings row', () => {
     const cooking = src('src/ui/pages/Cooking.tsx');
     expect(cooking).toContain("ownTip(recipe) !== '' &&");
     expect(cooking).toContain('data-testid="cook-tip"');
     expect(cooking).toContain('rounded-card bg-golden-100');
-    const ingAt = cooking.indexOf('aria-label={S.detail.ingredients}');
-    expect(cooking.indexOf('cook-tip')).toBeGreaterThan(ingAt);
+    // owner 2026-12-04: the preview no longer carries the ingredient list, so the card follows the servings control
+    expect(cooking.indexOf('cook-tip')).toBeGreaterThan(cooking.indexOf('setServPick(Math.max(1, shownServings - 1))'));
+    expect(cooking).not.toContain('{recipe.ingredients.map((ing) => <li key={ing.name}');
   });
 });
 

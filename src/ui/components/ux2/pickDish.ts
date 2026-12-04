@@ -21,6 +21,26 @@ export const isFamousEgyptian = (d: PickEntry): boolean => isEgyptianDish(d) && 
  *  the famous staples are allowed, never the majority. A weighting, not a filter: every dish stays eligible. */
 export const SURPRISE_MIX = { foreign: 0.6, egyptian: 0.3, famous: 0.1 } as const;
 
+/** Most surprises should be lunch (owner via main 2026-12-04): lunch 60%, dinner 20%, breakfast 15%, snack 5%.
+ *  Applied on top of the cuisine mix, which then runs inside whichever meal was picked. A meal with an empty pool
+ *  drops out and the rest is renormalised, so the surprise never goes empty and a country is never used as a filter. */
+export const MEAL_MIX = { lunch: 0.6, dinner: 0.2, breakfast: 0.15, snack: 0.05 } as const;
+export type SurpriseMeal = keyof typeof MEAL_MIX;
+const MEALS = Object.keys(MEAL_MIX) as SurpriseMeal[];
+/** A dish with no meal tags fits every meal, so it can appear in any bucket. */
+const mealsOf = (d: PickEntry): SurpriseMeal[] => (d.mealTypes && d.mealTypes.length ? (d.mealTypes as SurpriseMeal[]).filter((m) => (MEALS as string[]).includes(m)) : MEALS);
+
+/** Weighted choice over the buckets that are not empty. Undefined only when every bucket is empty. */
+function weightedBucket<T>(buckets: Record<string, T[]>, weights: Record<string, number>, rand: () => number): T[] | undefined {
+  const keys = Object.keys(buckets).filter((k) => buckets[k]!.length > 0);
+  if (!keys.length) return undefined;
+  const total = keys.reduce((sum, k) => sum + (weights[k] ?? 0), 0);
+  if (total <= 0) return buckets[keys[0]!];
+  let r = rand() * total;
+  for (const k of keys) { r -= weights[k] ?? 0; if (r <= 0) return buckets[k]!; }
+  return buckets[keys[keys.length - 1]!];
+}
+
 /** The pool a surprise draws from: dishes with content, fitting the meal when any do, minus dishes shown recently
  *  (only while something else is left, so the pool is never emptied by the recent list). Pure, so it is unit tested. */
 export function surprisePool<T extends PickEntry>(idx: T[], meal: string, recent: string[] = []): T[] {
@@ -36,11 +56,22 @@ export function surprisePool<T extends PickEntry>(idx: T[], meal: string, recent
  *  A group emptied by the meal or recent filters drops out and the rest is renormalised, so the surprise never goes
  *  empty and never falls back to a country filter. Pure (rand is injected), so it is unit tested. */
 export function surprisePick<T extends PickEntry>(pool: T[], rand: () => number = Math.random): T | undefined {
+  return surprisePickDetailed(pool, rand)?.dish;
+}
+
+/** The pick plus why it came out that way (meal and cuisine group), so a test can measure the served distribution. */
+export function surprisePickDetailed<T extends PickEntry>(pool: T[], rand: () => number = Math.random): { dish: T; meal: SurpriseMeal; cuisine: 'foreign' | 'egyptian' | 'famous' } | undefined {
   if (!pool.length) return undefined;
+  // 1) the meal: lunch first, dinner next, then breakfast, then snack
+  const mealBuckets: Record<string, T[]> = { lunch: [], dinner: [], breakfast: [], snack: [] };
+  for (const d of pool) for (const m of mealsOf(d)) mealBuckets[m]!.push(d);
+  const mealPool = weightedBucket(mealBuckets, MEAL_MIX, rand) ?? pool;
+  const meal = (MEALS.find((m) => mealBuckets[m] === mealPool) ?? 'lunch') as SurpriseMeal;
+  // 2) the cuisine, inside that meal: 60% foreign, 30% Egyptian and not famous, 10% famous
   const groups = {
-    foreign: pool.filter((d) => !isEgyptianDish(d)),
-    egyptian: pool.filter((d) => isEgyptianDish(d) && !isFamousEgyptian(d)),
-    famous: pool.filter(isFamousEgyptian),
+    foreign: mealPool.filter((d) => !isEgyptianDish(d)),
+    egyptian: mealPool.filter((d) => isEgyptianDish(d) && !isFamousEgyptian(d)),
+    famous: mealPool.filter(isFamousEgyptian),
   };
   const keys = (Object.keys(groups) as (keyof typeof groups)[]).filter((k) => groups[k]!.length > 0);
   const total = keys.reduce((sum, k) => sum + SURPRISE_MIX[k], 0);
@@ -48,7 +79,7 @@ export function surprisePick<T extends PickEntry>(pool: T[], rand: () => number 
   let chosen = keys[keys.length - 1]!;
   for (const k of keys) { r -= SURPRISE_MIX[k]; if (r <= 0) { chosen = k; break; } }
   const group = groups[chosen]!;
-  return group[Math.floor(rand() * group.length)]!;
+  return { dish: group[Math.floor(rand() * group.length)]!, meal, cuisine: chosen };
 }
 
 /** A random reviewed library dish for the meal, not shown recently. No server call: index and dish files come from the

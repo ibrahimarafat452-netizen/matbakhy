@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { isEgyptianDish, isFamousEgyptian, surprisePick, surprisePool } from '@/ui/components/ux2/pickDish';
+import { isEgyptianDish, isFamousEgyptian, surprisePick, surprisePickDetailed, surprisePool } from '@/ui/components/ux2/pickDish';
 
 type E = { id: string; name: string; hasContent?: boolean; mealTypes?: string[]; cuisine?: string };
 const idx = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as E[];
@@ -50,5 +50,38 @@ describe('the surprise leans away from the famous Egyptian staples (owner via ma
     expect(pool.map((d) => d.id)).toEqual(['a']);
     const p2 = surprisePool([pick({ id: 'a', name: 'كشري', cuisine: 'مصري' }), pick({ id: 'b', name: 'سوشي', cuisine: 'عالمي' })], 'any', ['كشري']);
     expect(p2.map((d) => d.id)).toEqual(['b']);
+  });
+});
+
+describe('the surprise leans lunch (owner via main 2026-12-04)', () => {
+  it('over the real index, most served dishes carry the lunch tag', () => {
+    const pool = surprisePool(idx, 'any', []);
+    const rand = seeded(11);
+    const n = 10000;
+    const meals = { lunch: 0, dinner: 0, breakfast: 0, snack: 0 };
+    const cuisines = { foreign: 0, egyptian: 0, famous: 0 };
+    const picked: { meal: string; cuisine: string }[] = [];
+    for (let i = 0; i < n; i++) {
+      const r = surprisePickDetailed(pool, rand)!;
+      meals[r.meal]++;
+      cuisines[r.cuisine]++;
+      const tags = r.dish.mealTypes ?? ['lunch', 'dinner', 'breakfast', 'snack'];
+      picked.push({ meal: r.meal, cuisine: r.cuisine, tags } as never);
+      for (const m of ['lunch', 'dinner', 'breakfast', 'snack'] as const) if (tags.includes(m)) (r as never as Record<string, number>);
+    }
+    const share = (k: keyof typeof meals) => meals[k] / n;
+    console.log('MEALS', JSON.stringify(Object.fromEntries(Object.entries(meals).map(([k, v]) => [k, +(v / n).toFixed(3)]))), 'CUISINES', JSON.stringify(Object.fromEntries(Object.entries(cuisines).map(([k, v]) => [k, +(v / n).toFixed(3)]))));
+    expect(share('lunch')).toBeGreaterThan(0.5);
+    expect(share('dinner')).toBeGreaterThan(0.1);
+    expect(share('dinner')).toBeLessThan(0.32);
+    expect(share('breakfast')).toBeGreaterThan(0.07);
+    expect(share('breakfast')).toBeLessThan(0.26);
+    expect(share('snack')).toBeGreaterThan(0.0);
+    expect(share('snack')).toBeLessThan(0.12);
+  });
+  it('never starves: a pool with no lunch dish still serves, and a single dish still serves', () => {
+    const noLunch = [pick({ id: 'a', name: 'توست بالجبنة', mealTypes: ['breakfast'] }), pick({ id: 'b', name: 'شوفان', mealTypes: ['breakfast'] })];
+    expect(surprisePick(noLunch, seeded(3))).toBeTruthy();
+    expect(surprisePick([pick({ id: 'c', name: 'كشري', cuisine: 'مصري' })], seeded(5))!.id).toBe('c');
   });
 });

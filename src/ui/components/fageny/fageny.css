@@ -27,6 +27,8 @@
 .fageny-btn-p{background:#9A5224;color:#FFF8EC;box-shadow:0 6px 16px -6px rgba(120,60,10,.5)}
 .fageny-btn-g{background:transparent;color:#8a5a2e;font-weight:600;font-size:14px;padding:7px}
 .fageny-open{position:absolute;right:20px;bottom:214px;z-index:3;border:0;border-radius:999px;padding:12px 24px;min-height:44px;font:inherit;font-size:16px;font-weight:800;background:#9A5224;color:#FFF8EC;box-shadow:0 8px 18px -8px rgba(120,60,10,.6);cursor:pointer}
+/* owner 2026-12-04: icon only, no words. A round 48dp target in the same place. */
+.fageny-open-icon{display:grid;place-items:center;width:48px;height:48px;padding:0;min-width:48px;min-height:48px;right:20px}
 .fageny-shamsoon{position:absolute;left:8px;bottom:200px;width:118px;pointer-events:none;transform-origin:50% 96%;animation:fageny-rock 2.4s ease-in-out infinite}
 @keyframes fageny-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 .fageny-hint{position:absolute;left:78px;bottom:276px;background:#fffdf7;border:2.5px solid #B4781F;border-radius:14px;padding:6px 12px;font-size:14.5px;font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);max-width:190px;text-align:center;animation:fageny-bob 3s ease-in-out infinite;pointer-events:none}

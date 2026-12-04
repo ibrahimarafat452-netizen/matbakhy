@@ -4,6 +4,7 @@ import { UX2 } from '../components/world/worldFlag';
 import { play } from '../components/ux2/sfx';
 import { pickLibraryRecipe } from '../components/ux2/pickDish';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Sparkles } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { generateRecipes } from '@/lib/api/client';
 import type { Recipe } from '@/lib/recipe-engine/schema';
@@ -151,7 +152,9 @@ export default function Fageny() {
           <button type="button" className="fageny-btn fageny-btn-g" onClick={replay}>{S.fageny.replay}</button>
         </div>
       )}
-      {phase === 'idle' && <button type="button" className="fageny-open" onClick={open}>{S.fageny.open}</button>}
+      {/* owner 2026-12-04: the words «افتح المفاجأة» were redundant - the surprise already sits under lunch - so the control
+          is the icon alone. The cloche itself stays tappable, and this keeps its own 48dp target and accessible name. */}
+      {phase === 'idle' && <button type="button" className="fageny-open fageny-open-icon" aria-label={S.fageny.open} onClick={open}><Sparkles size={22} aria-hidden /></button>}
       <div className="fageny-hint" aria-live="polite">{phase === 'reveal' ? (fantasy ? S.fageny.bubbleFantasy : UX2 ? 'طلعتلك أكلة حلوة!' : S.fageny.bubbleLibrary) : S.fageny.bubble1}</div>
       <img className="fageny-shamsoon" src={phase === 'reveal' ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/surprised.webp'} alt="" draggable={false} />
     </div>

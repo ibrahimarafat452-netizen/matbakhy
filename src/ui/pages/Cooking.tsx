@@ -1,7 +1,6 @@
 import { HOME_COPY } from '../components/home/homeCopy';
 import { play } from '../components/ux2/sfx';
 import { stepSeconds, shrinkPhoto } from '../components/ux2/cookTime';
-import { ingredientLine } from '../components/ux2/ingredientLine';
 import { useStore } from '../app/store';
 import { recordHistory } from '../../services/storage';
 import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
@@ -195,7 +194,7 @@ export default function Cooking() {
       {done && showRating ? (
         <RatingScreen onClose={() => setRatingDismissed(true)} dishId={recipe?.id} dishName={recipe?.name} />
       ) : (
-      <div className={`relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-8 ${done ? '' : 'pb-4'}`}>
+      <div className={`relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden px-8 ${done ? '' : 'pb-[calc(env(safe-area-inset-bottom)+24px)]'}`}>
         <AnimatePresence mode="wait" custom={dir} initial={false}>
           {!started ? (
             <motion.div key="preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="flex min-h-full flex-1 flex-col pb-2">
@@ -212,26 +211,16 @@ export default function Cooking() {
                   <button type="button" aria-label={S.common.fewer} onClick={() => setServPick(Math.max(1, shownServings - 1))} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
                 </span>
               </div>
-              {/* main 2026-12-04: the list ran to the panel edge and the last row looked cut, with «يلا نطبخ» right under it.
-                  It now ends with real room and a fade, so the button never reads as part of the list. */}
-              <div className="relative mt-4">
-                <div className="max-h-[42vh] overflow-y-auto rounded-[20px] p-4 pb-4" style={{ background: 'rgba(41,40,32,0.38)' }}>
-                  <h3 className="mb-2 text-base font-bold">{S.detail.ingredients}</h3>
-                  {missingAdds.length > 0 && <p className="mb-2 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
-                  <ul className="flex flex-col gap-1.5" aria-label={S.detail.ingredients}>
-                    {recipe.ingredients.map((ing) => <li key={ing.name} className="text-[15px] leading-relaxed text-cream/90">{ingredientLine(ing, factorC)}</li>)}
-                  </ul>
+              {/* owner 2026-12-04: the ingredient list is gone from the preview - the cook sees it once «يلا نطبخ» opens the
+                  flow (the «المكونات» pill and each step's own ingredients). The preview keeps the tip card, right under the
+                  servings row, and nothing sits under the nav bar on a short screen. */}
+              {missingAdds.length > 0 && <p className="mt-3 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
+              {ownTip(recipe) !== '' && (
+                <div className="mt-4 rounded-card bg-golden-100 p-4" data-testid="cook-tip">
+                  <h3 className="mb-1 font-bold text-olive">{S.detail.tips}</h3>
+                  <p className="text-base leading-relaxed text-ink">{ownTip(recipe)}</p>
                 </div>
-                {/* main 2026-12-04: one tip card directly under the ingredients list, the same type as the library tip
-                    card. Nothing renders for a dish without its own tip, so there is no empty box and no layout shift. */}
-                {ownTip(recipe) !== '' && (
-                  <div className="mt-3 rounded-card bg-golden-100 p-4" data-testid="cook-tip">
-                    <h3 className="mb-1 font-bold text-olive">{S.detail.tips}</h3>
-                    <p className="text-base leading-relaxed text-ink">{ownTip(recipe)}</p>
-                  </div>
-                )}
-
-              </div>
+              )}
             </motion.div>
           ) : done ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-col items-center justify-center py-4 text-center">
