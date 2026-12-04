@@ -6,7 +6,7 @@ import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
-import { closestLibrary, haveSet, missingCoreNames, multiLibrary, thinLibrary } from '../../../functions/_lib/library';
+import { closestLibrary, haveSet, missingLabels, multiLibrary, thinLibrary, zoneSort } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { rankDishes } from '../../../functions/_lib/scoring';
 
@@ -57,13 +57,13 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   const m = multiLibrary(ctx, index, false, 8, 6, req.preferences);
   const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
-  const ordered = [...g.most, ...g.some, ...g.few];
+  const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
   const strongIds = new Set(m.strong.map((e) => e.id));
   let strong = ordered.filter((e) => strongIds.has(e.id));
   let near = ordered.filter((e) => !strongIds.has(e.id));
   if (!strong.length && !near.length) {
     const seen = new Set<string>();
-    near = [...closestLibrary(ctx, index, false, 3, true), ...thinLibrary(ctx, index, false, 3)].filter((e) => !seen.has(e.id) && !!seen.add(e.id)).slice(0, 3);
+    near = [...closestLibrary(ctx, index, false, 3), ...thinLibrary(ctx, index, false, 3)].filter((e) => !seen.has(e.id) && !!seen.add(e.id)).slice(0, 3);
   }
   strong = strong.slice(0, 8);
   return { strong, near: near.slice(0, 6), ctx };
@@ -87,7 +87,7 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       const r = await loadLocalDish(e);
       if (!r) continue;
       if (strong.includes(e)) out.push(r);
-      else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingCoreNames(e.coreIds.filter((id) => !have.has(id)), r.name) });
+      else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingLabels(e, have) });
       if (out.length >= 6) break;
     }
     if (out.length) return { recipes: out, source: 'library' };

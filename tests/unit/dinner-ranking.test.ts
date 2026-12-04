@@ -19,7 +19,7 @@ describe('dinner is not a thin answer', () => {
     const ctx = buildContext(req(['فراخ'], 'dinner'));
     const m = multiLibrary(ctx, index, false, 8, 6);
     const thin = thinLibrary(ctx, index, false, 3);
-    const close = closestLibrary(ctx, index, false, 3, false);
+    const close = closestLibrary(ctx, index, false, 3);
     const served = [...new Set([...m.strong, ...m.near, ...thin, ...close].map((e) => e.id))];
     expect(served.length).toBeGreaterThanOrEqual(3);
     for (const id of served) {
@@ -32,7 +32,7 @@ describe('dinner is not a thin answer', () => {
     const ctx = buildContext(req(['رز'], 'dinner'));
     const m = multiLibrary(ctx, index, false, 8, 6);
     const thin = thinLibrary(ctx, index, false, 3);
-    const close = closestLibrary(ctx, index, false, 3, false);
+    const close = closestLibrary(ctx, index, false, 3);
     for (const e of [...m.strong, ...m.near, ...thin, ...close]) {
       expect(isBreakfastOnly(e), `${e.id} ${e.name}`).toBe(false);
     }
@@ -56,7 +56,7 @@ describe('dinner is not a thin answer', () => {
 
   it('closest options keep a protein-anchored dish ahead of the salad that only matched the tomato', () => {
     const ctx = buildContext(req(['بصل', 'طماطم', 'لحمة مفرومة'], 'dinner'));
-    const close = closestLibrary(ctx, index, false, 3, false);
+    const close = closestLibrary(ctx, index, false, 3);
     expect(close.length).toBeGreaterThan(0);
     expect((close[0]!.allIds ?? close[0]!.coreIds).includes('minced_beef'), close[0]!.name).toBe(true);
   });

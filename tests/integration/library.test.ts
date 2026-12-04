@@ -93,7 +93,7 @@ describe('library strong match', () => {
 });
 
 describe('library closest-options fallback', () => {
-  const nearEntry: LibraryIndexEntry = { id: 'eg-001', name: 'كشري', coreIds: ['rice', 'lentils', 'fava'], reviewed: true, hasContent: true };
+  const nearEntry: LibraryIndexEntry = { id: 'eg-001', name: 'كشري', coreIds: ['rice', 'lentils', 'fava'], defIds: ['rice', 'lentils'], reviewed: true, hasContent: true };
   const deps = (p: StubProvider) => ({ providers: [p], libraryIndex: [nearEntry], libraryDishes: { 'eg-001': dish('eg-001') } });
 
   it('serves closest dishes instead of 503 when the chain fails', async () => {

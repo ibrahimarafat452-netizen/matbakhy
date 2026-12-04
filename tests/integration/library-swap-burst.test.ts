@@ -28,7 +28,7 @@ describe.each([
     const down = new StubProvider('stub', 'm', [() => { throw new Error('AI down'); }]);
     const deps = { providers: [down], libraryIndex: index, libraryDishes: dishes };
     let cookie = ''; let putsAtEnd = -1; const excluded: string[] = []; const log: string[] = [];
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 120; i++) {
       const before = puts;
       const body = validBody({ ingredients: [{ name: 'فراخ' }], mealType: 'lunch', count: i === 0 ? 3 : 3, excludedRecipeNames: excluded.slice(-120) } as never);
       const res = await handleGenerate(postGenerate(body, { 'x-turnstile-token': 'good', ...(cookie ? { cookie } : {}) }), env, deps);
@@ -46,7 +46,7 @@ describe.each([
     }
     console.log(log.join('\n'));
     expect(log.filter((l) => l.includes(':429:'))).toEqual([]); // no burst limit on any library page
-    expect(log.filter((l) => l.includes(':200:')).length).toBeGreaterThanOrEqual(12);
+    expect(log.filter((l) => l.includes(':200:')).length).toBeGreaterThanOrEqual(6); // zones hide a dish only when a defining ingredient is missing: chicken alone now pages 7 times (46 dishes)
     expect(log.at(-1)).toMatch(/:422:NO_VALID_RECIPES/); // the honest end: not a rate limit and not a 5xx
     expect(putsAtEnd).toBe(0); // every library page wrote nothing to KV; only the final no-library request (AI path) does
   });

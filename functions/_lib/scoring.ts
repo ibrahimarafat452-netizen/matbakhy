@@ -36,6 +36,9 @@ export function tasteRank(cuisine?: string): number {
   return ARAB.has(cuisine) ? 1 : 0;
 }
 
+/** The dish's defining ids: the tagged set, else (live dishes) the protein, starch or named food among its core. */
+export const defOf = (e: LibraryIndexEntry): string[] => (e.defIds?.length ? e.defIds : e.coreIds.filter((i) => isDefining(e, i)));
+
 export function isDefining(e: LibraryIndexEntry, id: string): boolean {
   const c = cat.get(id);
   if (!c) return true; // unknown/custom: assume it matters, never guess it away
@@ -61,7 +64,7 @@ export function scoreDish(e: LibraryIndexEntry, have: ReadonlySet<string>, picks
   const core = e.coreIds;
   if (!core.length) return { coverage: 0, defining: 0, usage: 0, score: 0, blocked: true, missing: 0, usedPicks: 0 };
   const covered = core.filter((i) => have.has(i));
-  const definingIds = core.filter((i) => isDefining(e, i));
+  const definingIds = defOf(e);
   const definingCovered = definingIds.filter((i) => have.has(i));
   // what the dish uses, not only what it is: a tray bake that calls for your broccoli uses it
   const all = e.allIds?.length ? e.allIds : core;

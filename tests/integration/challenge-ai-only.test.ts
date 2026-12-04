@@ -28,14 +28,14 @@ describe('challenge only guards the AI path', () => {
   });
   it('no token + a request that needs the provider: 403 CHALLENGE_REQUIRED, provider never called', async () => {
     const { c, p } = spy();
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner', count: 3 }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(403);
     expect(((await res.json()) as ApiError).error.code).toBe('CHALLENGE_REQUIRED');
     expect(c.n).toBe(0);
   });
   it('misconfig (site key, no secret) still fails closed for the AI path', async () => {
     const { c, p } = spy();
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner' })), prod({ TURNSTILE_SECRET: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner' })), prod({ TURNSTILE_SECRET: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(403);
     expect(c.n).toBe(0);
   });
@@ -51,7 +51,7 @@ describe('challenge only guards the AI path', () => {
     const kv = { get: base.get.bind(base), put: async () => { throw new Error('limit'); }, delete: async () => { throw new Error('limit'); } };
     const { p } = spy();
     vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ success: true }), { status: 200 })); // R6: production always needs TURNSTILE_SECRET; siteverify is stubbed
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ QUOTA_KV: kv as never }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ QUOTA_KV: kv as never }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(503);
     const b = (await res.json()) as ApiError;
     expect(b.error.hint).toContain('٢ الفجر');
@@ -63,7 +63,7 @@ describe('challenge only guards the AI path', () => {
     const { p } = spy();
     const env = prod({ QUOTA_KV: kv as never });
     for (let i = 0; i < 24; i++) {
-      const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner' }), timedOut), env, { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+      const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner' }), timedOut), env, { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
       expect(res.status).toBe(403);
     }
     expect(puts).toBeLessThanOrEqual(2); // 24 rejections x 2 counters = 48 bumps -> at most 1 flush per kind
@@ -90,7 +90,7 @@ describe('challenge only guards the AI path', () => {
 describe('R6/R8 production guards', () => {
   it('production with no TURNSTILE_SECRET and no site key still refuses the AI path (403), provider never called', async () => {
     const { c, p } = spy();
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ TURNSTILE_SECRET: undefined, TURNSTILE_SITEKEY: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ TURNSTILE_SECRET: undefined, TURNSTILE_SITEKEY: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(403);
     expect(c.n).toBe(0);
   });

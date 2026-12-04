@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore } from './library';
+import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore } from './library';
 import { rankDishes } from './scoring';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -216,7 +216,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
         const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
         const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
-        const ordered = [...g.most, ...g.some, ...g.few];
+        const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
         const strongIds = new Set(m.strong.map((e) => e.id));
         const strongDishes = (await Promise.all(ordered.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, ordered.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);
@@ -252,7 +252,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const serveClosest = async (): Promise<Recipe[] | null> => {
     if (env.LIBRARY_ENABLED !== '1' || libraryIndex.length === 0) return null;
     try {
-      let entries = closestLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3, env.LIBRARY_MULTI === '1');
+      let entries = closestLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3);
       // a thin pick (one or two items) still gets a full list: top up with the dishes whose core is one of the picks,
       // because the closest fallback drops anything missing more than two core items
       if (entries.length < 3) {

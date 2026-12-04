@@ -6,7 +6,7 @@
 import { normalizeText, stripArticle } from '../../src/lib/ingredients/normalize';
 import { CATALOG, customId, getById, matchCatalog } from '../../src/lib/ingredients/taxonomy';
 import type { Recipe } from '../../src/lib/recipe-engine/schema';
-import { scoreDish } from './scoring';
+import { defOf, scoreDish } from './scoring';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import { haramHit, haramText } from './enrich';
 import { dishTagsSchema, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
@@ -72,6 +72,53 @@ const usesPick = (e: LibraryIndexEntry, sel: ReadonlySet<string>): boolean =>
 const pickedProteins = (sel: ReadonlySet<string>): string[] => [...sel].filter((id) => getById(id)?.category === 'protein');
 const usesPickedProtein = (e: LibraryIndexEntry, proteins: readonly string[]): boolean =>
   !proteins.length || (e.allIds?.length ? e.allIds : e.coreIds).some((id) => proteins.includes(id));
+/** ZONES (Ibrahim final, via main 2026-12-04). A dish is never hidden for what is merely missing: it is hidden ONLY when one of its
+ *  defining ids (1-3, scripts/defining.json) is absent and nothing the cook has can stand in for it. Everything else shows, in this order:
+ *  ready (0 missing), missing 1-2 (named, with the swap), missing 3+ («محتاجة تسوق», last, fewest missing first). No percentages. */
+export const SWAP_FAMILIES: readonly (readonly string[])[] = [
+  ['beef', 'lamb', 'minced_beef'],
+  ['chicken', 'turkey'],
+  ['fish', 'tilapia', 'mullet', 'seabass', 'mackerel', 'sardines'],
+  ['white_beans', 'red_beans', 'black_beans', 'cowpeas'],
+  ['butter', 'ghee', 'oil'],
+  ['yogurt', 'labneh'],
+  ['white_cheese', 'romi_cheese', 'cheddar_cheese', 'mozzarella_cheese', 'areesh_cheese'],
+];
+const familyOf = (id: string): readonly string[] => SWAP_FAMILIES.find((f) => f.includes(id)) ?? [];
+const nameOfId = (id: string): string => (id.startsWith('custom:') ? id.slice(7) : getById(id)?.nameAr ?? '');
+/** A pick also counts as its family for finding dishes: tilapia is a fish pick, beef a lamb pick (the card then names the swap). */
+export const expandPicks = (keys: string[]): Set<string> => new Set(keys.flatMap((k) => [k, ...familyOf(k)]));
+/** What the cook has that can stand in for a missing id: the dish's own reviewed swap first, else a same-family item. */
+export type Standin = { text: string } | { id: string } | undefined;
+export const standinFor = (e: LibraryIndexEntry, id: string, have: ReadonlySet<string>): Standin => {
+  const nm = normalizeText(nameOfId(id));
+  const own = nm && e.swaps?.find((s) => { const f = normalizeText(s.for); return f === nm || f.split(' ').map(stripArticle)[0] === stripArticle(nm); });
+  if (own) return { text: own.text };
+  const f = familyOf(id).find((x) => x !== id && have.has(x));
+  return f ? { id: f } : undefined;
+};
+/** Core ids the cook lacks, each with its stand-in when there is one. */
+export const missingList = (e: LibraryIndexEntry, have: ReadonlySet<string>): { id: string; standin: Standin }[] =>
+  e.coreIds.filter((id) => !have.has(id)).map((id) => ({ id, standin: standinFor(e, id, have) }));
+/** True when a defining id is absent and nothing stands in for it: the only reason a dish is hidden. */
+export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): boolean =>
+  defOf(e).some((id) => !have.has(id) && !standinFor(e, id, have));
+/** 0 ready, 1 missing 1-2, 2 missing 3+. */
+export const zoneOf = (n: number): 0 | 1 | 2 => (n === 0 ? 0 : n <= 2 ? 1 : 2);
+/** Labels for the card: «فراخ (ممكن لحمة بدلها)». Names already in the dish title are kept (a swapped title food is still missing). */
+export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): string[] =>
+  missingList(e, have).flatMap(({ id, standin }) => {
+    const nm = nameOfId(id);
+    if (!nm) return [];
+    if (!standin) return [nm];
+    return ['text' in standin ? `${nm} (${standin.text})` : `${nm} (ممكن ${nameOfId(standin.id)} بدلها)`];
+  });
+/** Stable zone order for a served list: ready, then 1-2 missing, then 3+ (fewest missing first). With 2+ picks the dish using more picks comes first inside its zone. */
+export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>): T[] {
+  const key = (e: T) => { const m = e.coreIds.filter((id) => !have.has(id)).length; const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length; return { z: zoneOf(m), m, u }; };
+  const ks = new Map(list.map((e) => [e, key(e)]));
+  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.z - y.z || (sel.size >= 2 ? y.u - x.u : 0) || (x.z === 2 ? x.m - y.m : 0); });
+}
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
 
 /** «سفرة» anchors per meal. Breakfast: legumes only (فول، طعمية، بصارة); eggs, fried, sandwich and pastry alone are not a spread. Lunch/dinner/any: the strong families, never a breakfast/snack-only dish. */
@@ -100,13 +147,6 @@ const inTitle = (name: string, id: string): boolean => {
   const t = normalizeText(name);
   return [c.nameAr, ...c.aliases].some((w) => { const n = normalizeText(w); return n.length >= 3 && t.includes(n.startsWith('ال') ? n.slice(2) : n); });
 };
-const primaryMissing = (e: LibraryIndexEntry, id: string): boolean => {
-  const c = CATALOG.find((x) => x.id === id);
-  if (!c) return true; // custom/unknown: never guess it is minor
-  if (c.role === 'pantry' || c.role === 'secondary') return false;
-  return c.category === 'protein' || c.category === 'carbs' || inTitle(e.name, id);
-};
-const minorMissing = (e: LibraryIndexEntry, have: Set<string>): boolean => e.coreIds.filter((id) => !have.has(id)).every((id) => !primaryMissing(e, id));
 
 /** `coverage` is the share of the dish's own core ingredients the cook actually has: the honest measure of
  *  "how much of this dish is already in the kitchen" (main 2026-12-03: rank by it, and never surface a dish
@@ -119,7 +159,7 @@ const coverageOf = (e: LibraryIndexEntry, have: Set<string>): number => {
   return all.length ? all.filter((id) => have.has(id)).length / all.length : 0;
 };
 /** Below this share of the dish the cook has, the dish is not offered as a match at all. */
-export const MIN_COVERAGE = 0.5;
+export const MIN_COVERAGE = 0; // no hidden percentage rule: hidden only by hiddenFor()
 /** Rank: reviewed, then fewest missing, then not recently served, then richer use of the selection (more selected items in the dish),
  *  then classified before unclassified, then index order (stable). */
 function rank(cands: Cand[], ctx: Context): Cand[] {
@@ -201,13 +241,15 @@ export function diversify(ranked: Cand[], limit: number, avoidTypes: Set<string>
 const MIN_POOL = 1;
 const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean): LibraryIndexEntry[] => {
   const excluded = new Set(ctx.excluded.map(exclusionKey));
-  const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   // A sweet is never offered for غدا or عشا, not even when the pool widens to other meals: «دقيق» for lunch used to come
   // back with شباكية. A pick that NAMES the sweet is an explicit ask and is honoured (the cook typed كنافة).
   const sweetOk = ctx.mealType === 'breakfast' || ctx.mealType === 'snack' || ctx.mealType === 'any';
   const typed = ctx.selected.map((s) => normalizeText(s.nameAr ?? ''));
   const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && isSweet(e) && [...sel, ...typed].some((k) => dishNameScore(k, e.name) > 0);
-  const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !excluded.has(exclusionKey(e.name)) && (!isSweet(e) || sweetOk || namedSweet(e)));
+  const have = haveSet(ctx);
+  // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
+  const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!isSweet(e) || sweetOk || namedSweet(e)));
   // a named sweet also overrides the meal tag: كنافة typed at lunch is the cook's ask, not a lunch idea
   const strict = base.filter((e) => mealOk(e, ctx.mealType) || namedSweet(e));
   if (!ctx.mealType || ctx.mealType === 'any') return strict;
@@ -254,13 +296,14 @@ export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
 
 /** Closest-options fallback (owner 2026-12-02: library is the stable core, AI a bonus): dishes missing at most
  *  2 core ingredients, ranked as above, and chosen so the three differ in dish family. */
-export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, minorOnly = false): LibraryIndexEntry[] {
+export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, _legacyMinorOnly?: boolean): LibraryIndexEntry[] {
+  void _legacyMinorOnly; // kept so older callers compile: the hiding rule is now hiddenFor() only
   const have = haveSet(ctx);
-  const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
-    .filter(({ e, missing, used, coverage }) => missing > 0 && missing <= 2 && used > 0 && usesPick(e, sel) && coverage >= MIN_COVERAGE && (!minorOnly || minorMissing(e, have)) && sensibleOutside(e, ctx, sel));
+    .filter(({ e, missing, used }) => missing > 0 && used > 0 && usesPick(e, sel) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel));
   // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
   // comes before one that only lists them as secondary, then the closest (fewest missing) wins (QA round 5).
   const coreHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id)).length;
@@ -273,7 +316,7 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
   // was free to lead again (سيفيتشي came back first for سمك at dinner).
   const starterRank = (e: LibraryIndexEntry): number => Number(byProtein && (e.dishType === 'salad' || e.dishType === 'dip'));
   return diversify(rank(cands, ctx), limit).sort((a, b) =>
-    starterRank(a) - starterRank(b) || (byProtein ? proteinHits(b) - proteinHits(a) : 0) || coreHits(b) - coreHits(a) || proteinHits(b) - proteinHits(a) || missingOf(a) - missingOf(b));
+    zoneOf(missingOf(a)) - zoneOf(missingOf(b)) || starterRank(a) - starterRank(b) || (byProtein ? proteinHits(b) - proteinHits(a) : 0) || coreHits(b) - coreHits(a) || proteinHits(b) - proteinHits(a) || missingOf(a) - missingOf(b));
 }
 
 /** Levenshtein distance capped: true when `a` and `b` are at most `cap` edits apart. */
@@ -346,11 +389,11 @@ export function dishNameLibrary(ctx: Context, index: LibraryIndexEntry[], serveU
  *  match: the caller labels these as suggestions, and nothing is invented. */
 export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3): LibraryIndexEntry[] {
   const have = haveSet(ctx);
-  const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   if (!sel.size || sel.size > 2) return [];
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
-    .filter((e) => e.coreIds.some((id) => sel.has(id)) && (e.allIds ?? e.coreIds).filter((id) => !have.has(id)).length <= 2 && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
+    .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
   if (!cands.length) return [];
   // Same owner rule as every other pool: a protein the cook picked is never answered with a dish that ignores it
@@ -386,16 +429,16 @@ export function dedupeSimilar<T>(items: T[], entry: (t: T) => LibraryIndexEntry,
  *  fewest missing first). Same pool, ranking and meal fit as matchLibrary/closestLibrary. */
 export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, strongLimit = 8, nearLimit = 6, prefs?: PrefFlags): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; dropped: string[] } {
   const have = haveSet(ctx);
-  const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
-    .filter(({ e, missing, used, coverage }) => missing <= 2 && used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && coverage >= MIN_COVERAGE && minorMissing(e, have))
+    .filter(({ e, used }) => used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && !hiddenFor(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType));
   const seed = daySeed();
   // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
   const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
-  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e));
+  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e)).sort((a, b) => (sel.size >= 2 ? b.used - a.used : 0));
   // Near misses: fewest missing first, then the dish that actually uses this cook's picks (scoreDish), so a
   // big pick is never answered with a dish that ignores it just because that dish is long (main 2026-12-03).
   const scoreOf = (e: LibraryIndexEntry) => scoreDish(e, have, sel).score;
@@ -404,8 +447,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const proteinOf = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
   // R10: this final sort overrides the ranked order, so the starter rule has to hold here as well.
   const starterNear = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
+  const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
   let near = rankForDay(cands.filter((c) => c.missing > 0), ctx, seed)
-    .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing);
+    .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing)
+    .sort(byZone); // zones first (stable): missing 1-2, then 3+ «محتاجة تسوق»; the order above holds inside each zone
   let dropped: string[] = [];
   if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
     // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
@@ -502,7 +547,7 @@ export async function loadClosestDishes(env: Env, entries: LibraryIndexEntry[], 
         ...r,
         matchStatus: 'needs_small_addition',
         matchedIngredients: e.coreIds.filter((id) => have.has(id)),
-        optionalAdditions: missingCoreNames(e.coreIds.filter((id) => !have.has(id)), r.name),
+        optionalAdditions: missingLabels(e, have),
       });
     }
   }

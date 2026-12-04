@@ -54,7 +54,7 @@ describe('a failed challenge falls back to the library', () => {
 
   it('a normal round the library cannot answer keeps its 403', async () => {
     const { c, p } = spy();
-    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'فاصوليا' }], mealType: 'dinner', count: 3 }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner', count: 3 }), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(403);
     expect(c.n).toBe(0);
   });

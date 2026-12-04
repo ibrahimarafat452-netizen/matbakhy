@@ -75,17 +75,17 @@ describe('matchLibrary (strong core match)', () => {
 describe('closestLibrary (missing <= 2 cores)', () => {
   it('returns dishes missing 1-2 cores with at least one core present, ranked fewest-missing first', () => {
     const idx = [
-      entry({ id: 'miss2', coreIds: ['rice', 'lentils', 'fava', 'onion'] }),
-      entry({ id: 'miss1', coreIds: ['rice', 'lentils', 'fava'] }),
-      entry({ id: 'miss3', coreIds: ['rice', 'lentils', 'fava', 'onion', 'tomato'] }),
+      entry({ id: 'miss2', coreIds: ['rice', 'lentils', 'fava', 'onion'], defIds: ['rice', 'lentils'] }),
+      entry({ id: 'miss1', coreIds: ['rice', 'lentils', 'fava'], defIds: ['rice', 'lentils'] }),
+      entry({ id: 'miss3', coreIds: ['rice', 'lentils', 'fava', 'onion', 'tomato'], defIds: ['rice', 'lentils'] }),
       entry({ id: 'none', coreIds: ['fava', 'onion'] }),
       entry({ id: 'strong', coreIds: ['rice', 'lentils'] }),
     ];
     const ids = closestLibrary(ctx(['rice', 'lentils']), idx, false).map((e) => e.id);
-    expect(ids).toEqual(['miss1', 'miss2']); // miss3 too far, none shares no core, strong is not "closest"
+    expect(ids).toEqual(['miss1', 'miss2', 'miss3']); // zones: 1 missing, 2 missing, then 3+ missing (last); none shares no pick, strong is not "closest"
   });
   it('limits to 3 and skips index-only entries', () => {
-    const idx = [1, 2, 3, 4].map((i) => entry({ id: `c${i}`, coreIds: ['rice', 'lentils', `x${i}`] }));
+    const idx = [1, 2, 3, 4].map((i) => entry({ id: `c${i}`, coreIds: ['rice', 'lentils', `x${i}`], defIds: ['rice', 'lentils'] }));
     idx[3]!.hasContent = false;
     expect(closestLibrary(ctx(['rice', 'lentils']), idx, false).map((e) => e.id)).toEqual(['c1', 'c2', 'c3']);
   });
@@ -93,7 +93,7 @@ describe('closestLibrary (missing <= 2 cores)', () => {
 
 describe('closest guard: pantry items never count as overlap', () => {
   it('a selected pantry item (lemon) alone matches nothing; a main ingredient does', () => {
-    const idx = [entry({ id: 'a', coreIds: ['fava', 'lemon', 'x1', 'x2'] })];
+    const idx = [entry({ id: 'a', coreIds: ['fava', 'lemon', 'x1', 'x2'], defIds: ['fava'] })];
     const pantryOnly: Context = { ...ctx([]), selected: [{ key: 'lemon', role: 'pantry', nameAr: 'ليمون' }] };
     expect(closestLibrary(pantryOnly, idx, false)).toEqual([]);
     expect(matchLibrary(pantryOnly, idx, false)).toBeUndefined();
