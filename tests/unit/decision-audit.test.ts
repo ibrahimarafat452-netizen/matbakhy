@@ -30,12 +30,12 @@ async function gen(ings: string[], meal?: string) {
 describe('decision audit', () => {
   it('3 zones + essential vs optional', async () => {
     const copy = read('src/ui/components/ux2/copy.ts') + read('src/ui/strings/ar.ts');
-    add('3.1', copy.includes('ناقصك مكوّن أو اتنين') && copy.includes('محتاجة تسوق') && copy.includes('تقدر تطبخها دلوقتي') ? 'PASS' : 'FAIL', 'three labels exist: ready / missing 1-2 / needs shopping', 'src/ui/components/ux2/copy.ts results.ready|missing, ar.ts results.shopping');
+    add('3.1', copy.includes('ناقصك مكوّن أو اتنين') && copy.includes('تقدر تطبخها دلوقتي') ? 'PASS' : 'FAIL', 'labels exist: ready / missing 1-2 (the 3+ «needs shopping» tier was cancelled 2026-12-04; the string stays only for the AI-down closest fallback)', 'src/ui/components/ux2/copy.ts results.ready|missing');
     const pct = /\d+\s?%/.test(read('src/ui/strings/ar.ts') + read('src/ui/components/ux2/copy.ts') + read('src/ui/components/home/homeCopy.ts'));
     add('3.2', pct ? 'FAIL' : 'PASS', 'no percentage shown to the user', 'no "NN%" in ar.ts, ux2/copy.ts, homeCopy.ts');
     let maxMissing = 0;
     for (const f of [['فراخ'], ['لحمة'], ['سمك'], ['بيض'], ['رز'], ['بطاطس'], ['كوسة'], ['باذنجان'], ['فراخ', 'رز'], ['جزر', 'بازلاء']]) for (const r of (await gen(f)).recipes) maxMissing = Math.max(maxMissing, (r.optionalAdditions ?? []).length);
-    add('3.3', maxMissing >= 3 ? 'PASS' : 'FAIL', 'a dish missing 3+ is offered as "needs shopping"', `10 fridges through handleGenerate: largest missing list returned = ${maxMissing}. Zones in functions/_lib/library.ts (zoneOf, multiLibrary): the 3+ zone is fed and ordered last.`);
+    add('3.3', maxMissing <= 2 ? 'PASS' : 'FAIL', 'no dish missing 3+ is served (shopping tier cancelled, owner ruling 2026-12-04: ready -> missing 1-2 -> Sundus)', `10 fridges through handleGenerate (AI stubbed down): largest missing list returned = ${maxMissing}. multiLibrary near is capped at missing 1-2; libraryHasMore no longer counts closest/thin; the early closest shortcut in handler.ts is removed so a no-match fridge goes to the AI.`);
     add('3.4', (MIN_COVERAGE as number) === 0 ? 'PASS' : 'FAIL', 'no hidden 50% rule: hidden ONLY when an essential is missing with no substitute', `MIN_COVERAGE = ${MIN_COVERAGE} in functions/_lib/library.ts. The only hiding rule is hiddenFor(): a defining id (defIds, scripts/defining.json) missing with no swap.`);
     const swapsUsed = /\.swaps|reqIds/.test(read('functions/_lib/library.ts') + read('functions/_lib/handler.ts') + read('src/ui/pages/Stove.tsx'));
     const swapData = INDEX.filter((e: any) => e.swaps || e.reqIds).length + Object.values(DISHES).filter((d: any) => d.swaps).length;

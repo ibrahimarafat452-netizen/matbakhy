@@ -74,7 +74,9 @@ const usesPickedProtein = (e: LibraryIndexEntry, proteins: readonly string[]): b
   !proteins.length || (e.allIds?.length ? e.allIds : e.coreIds).some((id) => proteins.includes(id));
 /** ZONES (Ibrahim final, via main 2026-12-04). A dish is never hidden for what is merely missing: it is hidden ONLY when one of its
  *  defining ids (1-3, scripts/defining.json) is absent and nothing the cook has can stand in for it. Everything else shows, in this order:
- *  ready (0 missing), missing 1-2 (named, with the swap), missing 3+ («محتاجة تسوق», last, fewest missing first). No percentages. */
+ *  ready (0 missing), then missing 1-2 (named, with the swap). That is the whole library list: the 3+ tier was cancelled
+ *  (Ibrahim voice 2026-12-04 3:56-3:58, confirmed by main 3:59 «شلت منطقة ٣+» - past 1-2 the cook gets the Sundus AI offer,
+ *  a shopping list comes back later as its own feature). No percentages. */
 export const SWAP_FAMILIES: readonly (readonly string[])[] = [
   ['beef', 'lamb', 'minced_beef'],
   ['chicken', 'turkey'],
@@ -482,9 +484,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // R10: this final sort overrides the ranked order, so the starter rule has to hold here as well.
   const starterNear = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
   const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
-  let near = rankForDay(cands.filter((c) => c.missing > 0), ctx, seed)
+  // missing 1-2 only: a dish missing 3+ is never served from the library (owner ruling 2026-12-04: «شلت منطقة ٣+»)
+  let near = rankForDay(cands.filter((c) => c.missing > 0 && c.missing <= 2), ctx, seed)
     .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing)
-    .sort(byZone); // zones first (stable): missing 1-2, then 3+ «محتاجة تسوق»; the order above holds inside each zone
+    .sort(byZone); // zones first (stable): 1 missing, then 2; the order above holds inside each zone
   let dropped: string[] = [];
   if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
     // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
@@ -655,11 +658,11 @@ export async function intakeLibrary(kv: KV | undefined, index: LibraryIndexEntry
   return added;
 }
 
-/** Does the library still hold a dish this cook has not seen? Mirrors the serve order exactly (strong/near match, a typed
- *  dish name, the closest fallback, the thin pick) with everything already shown excluded, so the stove can relabel
- *  «غيّرهم» before the press instead of promising a library page it cannot deliver (main 2026-12-04: the label must never
- *  lie). Pure index work: no KV reads, no dish loads. */
-export function libraryHasMore(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, alsoSeen: string[], multi: boolean, prefs?: PrefFlags): boolean {
+/** Does the library still hold a dish this cook has not seen? Mirrors the serve order exactly (ready, missing 1-2, a typed
+ *  dish name) with everything already shown excluded, so the stove can relabel «غيّرهم» before the press instead of
+ *  promising a library page it cannot deliver (main 2026-12-04: the label must never lie). The 3+ closest/thin tier is
+ *  cancelled (owner ruling 2026-12-04), so it no longer counts as «more». Pure index work: no KV reads, no dish loads. */
+export function libraryHasMore(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, alsoSeen: string[], _multi: boolean, prefs?: PrefFlags): boolean {
   if (!index.length) return false;
   const seen = alsoSeen.filter((n) => !!n && !!n.trim());
   const c2: Context = { ...ctx, excluded: [...ctx.excluded, ...seen] };
@@ -667,8 +670,9 @@ export function libraryHasMore(ctx: Context, index: LibraryIndexEntry[], serveUn
     const m = multiLibrary(c2, index, serveUnreviewed, 8, 6, prefs);
     if (m.strong.length || m.near.length) return true;
     if (dishNameLibrary(c2, index, serveUnreviewed, 1).length) return true;
-    if (closestLibrary(c2, index, serveUnreviewed, 1, multi).length) return true;
-    if (thinLibrary(c2, index, serveUnreviewed, 1).length) return true;
+    // closest/thin dishes (3+ missing) no longer count as «more»: past ready and missing 1-2 the next press is a
+    // Sundus generation, not a shopping page (owner ruling 2026-12-04). serveClosest still exists for the
+    // AI-cannot-serve fallback; it is just never the answer to «غيّرهم».
   } catch {
     return true; // an unreadable library never claims «nothing left»
   }

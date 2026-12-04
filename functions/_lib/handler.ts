@@ -211,8 +211,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       const entry = matchLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1');
       if (entry) libraryHit = await loadLibraryDish(env, entry.id, deps.libraryDishes, entry);
       if (env.LIBRARY_MULTI === '1') {
-        // first page: 8 ready + 6 near (unchanged). A «غيّرهم» press (names already shown are excluded) walks the REST of the ordered list: whatever is
-        // still ready first, then missing 1-2, then 3+, so the shopping zone is reached by paging instead of being cut off by the first-page cap.
+        // first page: 8 ready + 6 near (unchanged). A «غيّرهم» press (names already shown are excluded) walks the REST of the ordered list:
+        // whatever is still ready first, then missing 1-2. The 3+ tier is cancelled (owner ruling 2026-12-04): past that, the next press is Sundus.
         const paging = (clean.excludedRecipeNames?.length ?? 0) > 0;
         const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', paging ? 14 : 8, paging ? 14 : 6, clean.preferences);
         if (m.dropped.length) prefsDropped = m.dropped;
@@ -321,15 +321,9 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // «غيّرهم» pages through near/closest dishes once the strong matches are used up. Those serves never call a provider and
   // never keep a reservation (the old path reserved, then refunded: 2 KV writes and the strict AI burst for nothing), so they
   // answer here under the library gate with zero KV writes. Same dishes, same quota result (refunded = unchanged).
-  if (!libraryHit && !invent && !libraryCountsQuota && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') {
-    const closestEarly = await serveClosest();
-    if (closestEarly) {
-      if (!libraryBurstGate(device.id, env, now())) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
-      const body: GenerateResponse = { recipes: closestEarly, metadata: { model: 'library-closest', attempts: 0, requestId, libraryExhausted: libraryDry(closestEarly) }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
-      log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
-      return json(body, 200, headers);
-    }
-  }
+  // No closest-dish shortcut here (owner ruling 2026-12-04: «شلت منطقة ٣+»): when the library has nothing ready or
+  // missing 1-2, the agreed next step is a real generation, not a page of dishes missing 3+. serveClosest remains
+  // below for the two cases where the AI genuinely cannot serve (quota/counters down, chain failure).
   if (!(pureLibrary ? libraryBurstGate(device.id, env, now()) : burstGate(device.id, env, now()))) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
   // Turnstile guards only what costs something: the AI path (main 2026-12-03 9:49). A library answer is a public static asset anyway,
   // and a phone whose challenge widget times out must still get dishes. Called right before reserve(), after the library decision.
@@ -388,16 +382,10 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     return json(body, 200, headers);
   }
 
-  // Library first (design agreed with the owner via main): strong match, then near misses, then the closest fallback.
-  // Only when the library has nothing usable at all does the request go to AI, and then it costs one of the 3/day.
+  // Library first (design agreed with the owner via main): strong match, then missing 1-2. When the library has
+  // nothing usable the request goes to AI and costs one of the 3/day - the 3+ «needs shopping» tier is cancelled
+  // (owner ruling 2026-12-04), so there is no closest-dish exit on the normal path.
   if (!invent && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') {
-    const closest = await serveClosest();
-    if (closest) {
-      await r.refund();
-      const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: 0, requestId, libraryExhausted: libraryDry(closest) }, quota: { ...r.quota } };
-      log('generate', { requestId, outcome: 'ok', provider: 'library-closest', reason: 'no-strong-match', ms: now() - started });
-      return json(body, 200, headers);
-    }
     // nothing in the library: fall through to the chain. The reservation stays counted - this is a real generation.
     log('generate', { requestId, outcome: 'library-empty-ai', ms: now() - started });
   }

@@ -7,9 +7,10 @@
 // (ar-005, gl-001 تبولة - parsley is assumed; eg-118 honey; lt-009 broth; wd-022 curry; eg-575 lemon) and can
 // never be picked directly; they still surface when their other core ingredients are picked, so they are
 // skipped for the def pick but still checked on the full-core pick where possible.
+/* eslint-disable @typescript-eslint/no-explicit-any -- index entries and served dishes read as loose records, test file only */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { multiLibrary, sameDish } from '../../functions/_lib/library';
+import { multiLibrary, sameDish, haveSet, missingList } from '../../functions/_lib/library';
 import { roleOf } from '../../src/lib/ingredients/taxonomy';
 
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
@@ -27,9 +28,12 @@ describe('library self-serve: every serveable dish is reachable from its own pic
       if (!serveable(d)) continue;
       const defs = (d.defIds ?? []).filter((i: string) => roleOf(i) !== 'pantry');
       if (!defs.length) continue; // pantry-only defs: nothing to pick, by design
-      const m = multiLibrary(ctx(defs), index, true, 2000, 2000);
+      const c = ctx(defs);
+      const m = multiLibrary(c, index, true, 2000, 2000);
       const both = [...m.strong, ...m.near];
-      if (!both.some((x: any) => x.id === d.id || sameDish(x, d))) misses.push(`${d.id} ${d.name}`);
+      // not surfacing is correct only when the dish would still miss 3+ even after its own defs are picked:
+      // the shopping tier is cancelled (owner ruling 2026-12-04), so such a dish stays out by design.
+      if (!both.some((x: any) => x.id === d.id || sameDish(x, d)) && missingList(d, haveSet(c)).length < 3) misses.push(`${d.id} ${d.name}`);
     }
     expect(misses).toEqual([]);
   });

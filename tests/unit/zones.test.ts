@@ -32,9 +32,10 @@ describe('zone matrix (fixtures)', () => {
     expect(r.near.map((x) => x.id)).toEqual(['d1']); expect(missingLabels(dish, haveSet(r.c))).toEqual(['قشطة']);
     expect(zoneOf(1)).toBe(1); expect(zoneOf(2)).toBe(1);
   });
-  it('missing 3+: still shown (shopping zone), never hidden by a percentage', () => {
+  it('missing 3+: not served (the shopping tier is cancelled, owner ruling 2026-12-04), but never hidden by a percentage', () => {
     const r = all(['chicken', 'rice'], [dish]);
-    expect(r.near.map((x) => x.id)).toEqual(['d1']); expect(missingLabels(dish, haveSet(r.c)).length).toBe(3); expect(zoneOf(3)).toBe(2);
+    expect(r.strong).toEqual([]); expect(r.near).toEqual([]); // 3+ missing: neither ready nor missing 1-2, so the library stays silent and Sundus is next
+    expect(missingLabels(dish, haveSet(r.c)).length).toBe(3); expect(zoneOf(3)).toBe(2); // the dish is out of the list, not out of the library
   });
   it('hidden ONLY when a defining ingredient is missing with no swap', () => {
     expect(all(['chicken', 'peas', 'carrot'], [dish]).near).toEqual([]); // rice (defining) missing

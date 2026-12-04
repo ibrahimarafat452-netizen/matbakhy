@@ -8,7 +8,7 @@ import { validBody, postGenerate } from '../helpers/stubs';
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
 const dishes: Record<string, unknown> = {};
 for (const f of readdirSync('public/library/dish')) dishes[f.replace('.json', '')] = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8'));
-it('غيّرهم walks the whole list: no repeats, ends with the shopping zone (3+ missing) for chicken+rice', async () => {
+it('غيّرهم walks the list: no repeats, never a 3+-missing dish on a library round (shopping tier cancelled 2026-12-04)', async () => {
   for (const names of [['فراخ', 'رز'], ['بطاطس']]) {
     const shown: string[] = []; const rows: string[] = [];
     for (let round = 1; round <= 8; round++) {
@@ -18,14 +18,22 @@ it('غيّرهم walks the whole list: no repeats, ends with the shopping zone (
       const res = await handleGenerate(postGenerate(body), env, { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
       const b: any = await res.json();
       if (res.status !== 200 || !b.recipes?.length) { rows.push(`r${round}: status ${res.status} ${b.metadata?.model ?? b.error?.code ?? ''} n=${b.recipes?.length ?? 0} dry=${b.metadata?.libraryExhausted}`); break; }
-      rows.push(`r${round}: ` + b.recipes.map((r: any) => (r.optionalAdditions || []).length + ':' + r.name.slice(0, 12)).join(' | ') + ` dry=${b.metadata?.libraryExhausted}`);
+      // a library round (model 'library') serves ready + missing 1-2 only; 'library-closest' is the AI-down fallback
+      // (no providers in this harness), which may still offer 3+ dishes as the degradation the owner approved 12-02.
+      if (b.metadata?.model === 'library') rows.push(`r${round}: ` + b.recipes.map((r: any) => (r.optionalAdditions || []).length + ':' + r.name.slice(0, 12)).join(' | ') + ` dry=${b.metadata?.libraryExhausted}`);
       shown.push(...b.recipes.map((r: any) => r.name));
+      if (b.metadata?.model !== 'library') break; // past the library: fallback or dry end, the library walk is over
     }
-    if (names.length === 2) { expect(new Set(shown).size).toBe(shown.length); expect(rows.some((r) => /\b[3-9]:/.test(r))).toBe(true); expect(rows.length).toBeGreaterThanOrEqual(6); }
+    if (names.length === 2) {
+      expect(new Set(shown).size).toBe(shown.length); // no repeats across the whole walk
+      expect(rows.some((r) => /\b[3-9]:/.test(r))).toBe(false); // no library round ever shows a 3+-missing dish
+      expect(rows.length).toBeGreaterThanOrEqual(2); // chicken+rice fills more than one library page
+      expect(rows.some((r) => /\b[12]:/.test(r))).toBe(true); // and the missing 1-2 zone is really reached
+    }
   }
 });
 
-it('paging order: from the second page on, dishes that use the picked chicken never go back a zone (ready -> missing 1-2 -> 3+)', async () => {
+it('paging order: from the second page on, dishes that use the picked chicken never go back a zone (ready -> missing 1-2)', async () => {
   const shown: string[] = []; const zones: number[] = []; const shownEntries: any[] = [];
   const chickenIds = new Set(['chicken', 'turkey']);
   const byName = new Map<string, any>(index.map((e: any) => [e.name, e]));

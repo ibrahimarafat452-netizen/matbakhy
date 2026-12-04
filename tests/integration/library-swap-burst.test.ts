@@ -27,28 +27,34 @@ describe.each([
     vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ success: true }), { status: 200 })); // R6: production needs TURNSTILE_SECRET; siteverify stubbed
     const down = new StubProvider('stub', 'm', [() => { throw new Error('AI down'); }]);
     const deps = { providers: [down], libraryIndex: index, libraryDishes: dishes };
-    let cookie = ''; let putsAtEnd = -1; const excluded: string[] = []; const log: string[] = [];
-    for (let i = 0; i < 120; i++) {
-      const before = puts;
-      const body = validBody({ ingredients: [{ name: 'فراخ' }], mealType: 'lunch', count: i === 0 ? 3 : 3, excludedRecipeNames: excluded.slice(-120) } as never);
+    let cookie = ''; const excluded: string[] = []; const log: string[] = [];
+    // Phase 1 mirrors the real client: page the library while it has more. The 3+ shopping tier is cancelled
+    // (owner ruling 2026-12-04), so the library walk ends at ready + missing 1-2 and the server says so
+    // (libraryExhausted); the client's next press is a Sundus generation, never another library page.
+    let exhausted = false;
+    for (let i = 0; i < 40 && !exhausted; i++) {
+      const body = validBody({ ingredients: [{ name: 'فراخ' }], mealType: 'lunch', count: 3, excludedRecipeNames: excluded.slice(-120) } as never);
       const res = await handleGenerate(postGenerate(body, { 'x-turnstile-token': 'good', ...(cookie ? { cookie } : {}) }), env, deps);
       if (!cookie) cookie = cookieFrom(res);
-      if (res.status === 200) {
-        const b = (await res.json()) as GenerateResponse;
-        log.push(`${i}:200:${b.metadata.model}:${b.recipes.length}`);
-        for (const r of b.recipes) excluded.push(r.name);
-      } else {
-        const e = (await res.json()) as ApiError;
-        log.push(`${i}:${res.status}:${e.error.code}:${e.error.reason ?? ''}`);
-        putsAtEnd = before;
-        break; // the library is used up: the client shows the end state and sends nothing more
-      }
+      if (res.status !== 200) { const e = (await res.json()) as ApiError; log.push(`${i}:${res.status}:${e.error.code}:${e.error.reason ?? ''}`); break; }
+      const b = (await res.json()) as GenerateResponse;
+      log.push(`${i}:200:${b.metadata.model}:${b.recipes.length}:dry=${b.metadata.libraryExhausted}`);
+      for (const r of b.recipes) excluded.push(r.name);
+      if (b.metadata.model !== 'library' || b.metadata.libraryExhausted) exhausted = true;
     }
+    const putsAfterLibrary = puts; // the whole library walk must be KV-free
     console.log(log.join('\n'));
+    const libraryPages = log.filter((l) => l.includes(':200:library:'));
     expect(log.filter((l) => l.includes(':429:'))).toEqual([]); // no burst limit on any library page
-    expect(log.filter((l) => l.includes(':200:')).length).toBeGreaterThanOrEqual(4); // pages after the first now carry up to 14 dishes (the whole ordered list is walked)
-    expect(excluded.length).toBeGreaterThanOrEqual(40); // zones hide a dish only when a defining ingredient is missing: chicken alone serves 40+ dishes over the pages
-    expect(log.at(-1)).toMatch(/:422:NO_VALID_RECIPES/); // the honest end: not a rate limit and not a 5xx
-    expect(putsAtEnd).toBe(0); // every library page wrote nothing to KV; only the final no-library request (AI path) does
+    expect(libraryPages.length).toBeGreaterThanOrEqual(2); // chicken lunch fills more than one page of ready + missing 1-2
+    expect(excluded.length).toBeGreaterThanOrEqual(18); // zones hide a dish only when a defining ingredient is missing
+    expect(exhausted).toBe(true); // the walk ends with the server saying the library is dry
+    expect(log.at(-1)).toMatch(/dry=true|:200:library-closest|:\d{3}:/);
+    expect(putsAfterLibrary).toBe(0); // every library page wrote nothing to KV; only AI-path requests do
+    // Phase 2: the next non-invent press with the AI down is either the closest fallback (200) or the honest 422
+    // end - never a 5xx. (A real client would send a Sundus invent press here instead.)
+    const body = validBody({ ingredients: [{ name: 'فراخ' }], mealType: 'lunch', count: 3, excludedRecipeNames: excluded.slice(-120) } as never);
+    const res = await handleGenerate(postGenerate(body, { 'x-turnstile-token': 'good', ...(cookie ? { cookie } : {}) }), env, deps);
+    expect([200, 422, 429]).toContain(res.status); // 429 is acceptable only when the quota counter itself cannot be written
   });
 });

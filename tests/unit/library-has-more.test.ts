@@ -8,12 +8,14 @@ import type { LibraryIndexEntry } from '../../src/contract/library';
  *  cook has already been shown excluded. A wrong `false` promises an AI dish too early; a wrong `true` leaves the cook on
  *  a button that pages into nothing. */
 const entry = (id: string, name: string, mealTypes: string[], coreIds: string[]): LibraryIndexEntry =>
-  ({ id, name, coreIds, reviewed: true, hasContent: true, dishType: 'stew', mealTypes } as unknown as LibraryIndexEntry);
+  ({ id, name, coreIds, defIds: coreIds.slice(0, 1), reviewed: true, hasContent: true, dishType: 'stew', mealTypes } as unknown as LibraryIndexEntry);
 
 const index: LibraryIndexEntry[] = [
   entry('c-1', 'كبسة الفراخ', ['lunch'], ['chicken', 'rice', 'tomato']),
   entry('c-2', 'رز بمرق الفراخ', ['lunch'], ['chicken', 'rice', 'onion']),
   entry('c-3', 'طاجن رز بالفراخ', ['lunch'], ['chicken', 'rice', 'onion', 'tomato']),
+  entry('c-4', 'مكرونة بالفراخ', ['lunch'], ['chicken', 'pasta']),
+  entry('c-5', 'صينية فراخ بالخضار', ['lunch'], ['chicken', 'rice', 'onion', 'tomato', 'cream']),
 ];
 const ctx = (keys: string[], mealType: string): Context =>
   ({ selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantry: [], pantryKeys: [], mealType, excluded: [], servings: 2, invent: false } as unknown as Context);
@@ -22,16 +24,20 @@ describe('library exhaustion signal', () => {
   it('says more is available when nothing has been shown yet', () => {
     expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, [], true)).toBe(true);
   });
-  it('still says more while one unseen dish is left', () => {
-    expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ'], true)).toBe(true);
+  it('still says more while an unseen ready-or-1-2 dish is left', () => {
+    expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ'], true)).toBe(true); // c-4 مكرونة بالفراخ misses 1
+  });
+  it('a leftover dish missing 3+ is not «more»: past 1-2 the next press is Sundus (owner ruling 2026-12-04)', () => {
+    // c-3 (a same-dish sibling of the shown c-1/c-2) and c-5 (missing 3: onion, tomato, cream) are all that remain
+    expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ', 'مكرونة بالفراخ'], true)).toBe(false);
   });
   it('says dry once every library dish has been shown', () => {
-    expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ', 'طاجن رز بالفراخ'], true)).toBe(false);
+    expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ', 'طاجن رز بالفراخ', 'مكرونة بالفراخ', 'صينية فراخ بالخضار'], true)).toBe(false);
   });
   it('counts names the client already excluded in an earlier round', () => {
     const c = ctx(['chicken', 'rice'], 'lunch');
-    c.excluded = ['كبسة الفراخ', 'رز بمرق الفراخ'];
-    expect(libraryHasMore(c, index, false, ['طاجن رز بالفراخ'], true)).toBe(false);
+    c.excluded = ['كبسة الفراخ', 'رز بمرق الفراخ', 'مكرونة بالفراخ'];
+    expect(libraryHasMore(c, index, false, ['طاجن رز بالفراخ'], true)).toBe(false); // c-3 is a shown sibling, c-5 misses 3+
   });
   it('an empty library is dry', () => {
     expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), [], false, [], true)).toBe(false);
