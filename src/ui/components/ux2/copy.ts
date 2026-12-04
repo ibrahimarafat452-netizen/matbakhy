@@ -27,6 +27,6 @@ export const U = {
   results: { more: 'كمان أكلات', swap: 'غيّرهم', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكوّن أو اتنين', ready: 'تقدر تطبخها دلوقتي',
     // library -> AI handover (main 2026-12-04, spec from Ibrahim): the button says what the press will do BEFORE it is pressed
     swapAI: 'سندس هتعملها لك أكلة جديدة', libraryEmpty: 'مفيش جديد في المكتبة', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
-    busy: 'لحظة', aiTag: 'جديدة من سندس', allowanceGone: 'خلصت محاولات النهارده، وبعد نص الليل بترجع من الأول' },
+    busy: 'لحظة', widened: 'وسّعنا الفلتر عشان نلاقي أكل', aiTag: 'جديدة من سندس', allowanceGone: 'خلصت محاولات النهارده، وبعد نص الليل بترجع من الأول' },
   cook: { start: 'يلا نطبخ', missing: 'ناقص', prev: 'اللي قبلها', next: 'الخطوة اللي بعدها', done: 'خلّصنا', exit: 'اخرج من الطبخ', exitAria: 'اخرج من الطبخ وارجع للاختيارات', speak: 'اسمع الخطوة', stopSpeak: 'وقّف الصوت', step: (i: number, n: number) => `الخطوة ${i} من ${n}` },
 };

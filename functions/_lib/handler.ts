@@ -141,6 +141,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   if (!parsed.success) return fail('INVALID_REQUEST', 400, { hint: t.api.invalidHint });
   const clean = sanitizeRequest(parsed.data);
   const dishMode = clean.mode === 'dish';
+  /** preferences the library had to widen away from to find dishes (R4); reported back so the screen can say so. */
+  let prefsDropped: string[] = [];
   const invent = clean.mode === 'invent' || dishMode; // both skip the library and ask the provider for exactly one dish
   if (clean.mode === 'invent' && env.INVENT_ENABLED !== '1') return fail('AI_UNAVAILABLE', 503, { hint: t.api.retryHint });
   // Dish-by-name AI (main 2026-12-03 9:25, default OFF): a name that carries a haram term never reaches a provider or the quota.
@@ -209,6 +211,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       if (entry) libraryHit = await loadLibraryDish(env, entry.id, deps.libraryDishes, entry);
       if (env.LIBRARY_MULTI === '1') {
         const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 8, 6, clean.preferences);
+        if (m.dropped.length) prefsDropped = m.dropped;
         // Order the served set the way a cook reads it (main 2026-12-03): dishes that use the most of this pick
         // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
         const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
@@ -323,7 +326,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   }
 
   if (libraryHit) {
-    const body: GenerateResponse = { recipes: [libraryHit, ...libraryMore], metadata: { model: 'library', attempts: 0, requestId, libraryExhausted: libraryDry([libraryHit, ...libraryMore]) }, quota: { ...r.quota } };
+    const body: GenerateResponse = { recipes: [libraryHit, ...libraryMore], metadata: { model: 'library', attempts: 0, requestId, libraryExhausted: libraryDry([libraryHit, ...libraryMore]), ...(prefsDropped.length ? { prefsDropped } : {}) }, quota: { ...r.quota } };
     log('generate', { requestId, outcome: 'ok', provider: 'library', ms: now() - started });
     return json(body, 200, headers);
   }
@@ -398,7 +401,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const quota = { ...r.quota };
   const body: GenerateResponse = {
     recipes: result.recipes,
-    metadata: { model: result.model, attempts: result.attempts, requestId, libraryExhausted: libraryDry(result.recipes) },
+    metadata: { model: result.model, attempts: result.attempts, requestId, libraryExhausted: libraryDry(result.recipes), ...(prefsDropped.length ? { prefsDropped } : {}) },
     quota,
   };
   log('generate', { requestId, outcome: 'ok', provider: result.provider, model: result.model, attempts: result.attempts, kept: result.recipes.length, ms: now() - started });

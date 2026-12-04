@@ -105,7 +105,7 @@ export const generateRequestSchema = z.strictObject({
 });
 export type GenerateRequest = z.infer<typeof generateRequestSchema>;
 
-export interface GenerateResponse { recipes: Recipe[]; metadata: { model: string; attempts: number; requestId: string; /** true when the library has no unseen dish left for this selection: the next «غيّرهم» is a real AI generation (main 2026-12-04) */ libraryExhausted?: boolean }; quota: QuotaInfo }
+export interface GenerateResponse { recipes: Recipe[]; metadata: { model: string; attempts: number; requestId: string; /** true when the library has no unseen dish left for this selection: the next «غيّرهم» is a real AI generation (main 2026-12-04) */ libraryExhausted?: boolean; /** preferences the server had to drop to find enough dishes (R4): the client says so in one line */ prefsDropped?: string[] }; quota: QuotaInfo }
 /** pressure: present (true) only when the global newcomer reserve is active and shared capacity is nearly used; the UI shows the reassurance line to devices that have not used any generation yet. */
 export interface QuotaInfo { limit: number; remaining: number; used: number; resetAt: number; pressure?: boolean }
 export type ErrorCode = (typeof ERROR_CODES)[number];

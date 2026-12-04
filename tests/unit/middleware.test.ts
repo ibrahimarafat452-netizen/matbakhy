@@ -20,6 +20,7 @@ describe('edge middleware (R9)', () => {
     expect(body.error.code).toBe('METHOD_NOT_ALLOWED');
     expect(body.error.requestId).toMatch(/^[0-9a-f]{8}$/);
     expect(body.error.message).toMatch(/[\u0600-\u06FF]/);
+    expect(res.headers.get('strict-transport-security')).toContain('max-age=31536000');
   });
   it('GET and POST pass through, and every response carries HSTS', async () => {
     for (const m of ['GET', 'POST']) {

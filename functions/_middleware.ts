@@ -12,11 +12,13 @@ const ALLOWED = new Set(['GET', 'POST', 'OPTIONS', 'HEAD']);
 export const onRequest = async (ctx: { request: Request; env: Env; next: () => Promise<Response> }): Promise<Response> => {
   const url = new URL(ctx.request.url);
   if (url.pathname.startsWith('/api/') && !ALLOWED.has(ctx.request.method)) {
-    return json(
+    const res = json(
       { error: { code: 'METHOD_NOT_ALLOWED', message: t.api.methodNotAllowed, requestId: newRequestId() } },
       405,
       { allow: 'GET, POST, OPTIONS' },
     );
+    res.headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains');
+    return res;
   }
   const res = await ctx.next();
   const out = new Response(res.body, res);

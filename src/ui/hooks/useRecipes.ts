@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { UX2 } from '../components/world/worldFlag';
-import { isHearty } from '../components/ux2/hearty';
 import { pushRecent, readRecent } from './recentDishes';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { generateOnPhone } from '@/lib/library/localMatch';
@@ -54,13 +53,10 @@ export function useRecipes() {
     inflight = ctl;
     try {
       const res = await generateRecipes(body, ctl.signal);
-      if (UX2 && c.prefs.complete) { // «سفرة»: hearty dishes only, no fallback: an honest empty state instead
-        const keep = res.recipes.filter((r) => isHearty(r, c.mealType));
-        if (!keep.length) return { ok: false, error: 'NO_RECIPES' };
-        res.recipes = keep;
-      }
+      // «سفرة» sends hearty:true and the server's hearty rule is the only one. Filtering again here could empty a page the
+      // cook can actually make and show «مفيش أكل» over real dishes (R4), so the client no longer drops cards.
       cacheRecipes(res.recipes as StoredRecipe[]);
-      set({ quota: res.quota });
+      set({ quota: res.quota, prefsDropped: res.metadata?.prefsDropped ?? [] });
       return { ok: true, recipes: res.recipes, quota: res.quota, model: res.metadata?.model, libraryExhausted: res.metadata?.libraryExhausted };
     } catch (e) {
       const f = toError(e);

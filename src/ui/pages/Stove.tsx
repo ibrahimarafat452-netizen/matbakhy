@@ -171,7 +171,12 @@ export default function Stove() {
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
 
-      {UX2 && sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
+      {UX2 && (st.prefsDropped.length > 0 || sharedMiss) && (
+        <div className="lines">
+          {st.prefsDropped.length > 0 && <div className="filterline" role="note">{U.results.widened}</div>}
+          {sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
+        </div>
+      )}
       {UX2 && sel === null && shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
         <button key={`pot-${r.id}`} type="button" className="pothit" aria-label={r.name} style={{ left: potX(i) - 58, top: potY + 18 }}
           onClick={() => { setSel(ri); setDone(false); setStepIdx(0); }} />
