@@ -118,6 +118,22 @@ const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a
  *  hash of the dish name so neighbours of the same type differ). Shamshon's inventions always get the fantasy card, never a real photo. */
 export const FANTASY_CARD = '/art/dish-types/dish-fantasy.webp';
+/** The three cards of a stove row, each with its own picture. Two dishes of one family share every honest photo they
+ *  have (three lentil-and-rice dishes all matched the single honest rice photo, QA 4), so a repeat falls back to the
+ *  drawn plate of its dish type - the variants already show different dishes, so the row still reads as three dishes. */
+export function stoveCardImages(list: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }[]): string[] {
+  const used = new Set<string>();
+  return list.map((r) => {
+    let src = stoveCardImage(r);
+    if (used.has(src)) {
+      const t = DISH_TYPE_ART.has(r.dishType) ? r.dishType : 'generic';
+      const free = [1, 2, 3].map((n) => `/art/dish-types/dish-type-${t}-${n}.webp`).filter((x) => !used.has(x));
+      src = free[0] ?? src;
+    }
+    used.add(src);
+    return src;
+  });
+}
 export function stoveCardImage(r: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }): string {
   if (r.inventedBy) return FANTASY_CARD;
   const cls = r.id ? ART_CLASS_BY_ID[r.id] : undefined;

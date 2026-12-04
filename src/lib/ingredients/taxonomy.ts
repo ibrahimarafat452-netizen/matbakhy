@@ -35,7 +35,7 @@ export const WEAK_IDS: ReadonlySet<string> = new Set(['tomato', 'onion', 'cucumb
 export const CATALOG: readonly Ingredient[] = [
   // Catalog v6.3 (owner-approved 2026-12-02): 37 main + 37 pantry + 81 typing = 155. Pantry is silently assumed
   // present everywhere; typing entries match text only - no display, no photos. زعتر pending at the owner.
-  V('potato', 'بطاطا', ['بطاطس', 'potato', 'potatoes']),
+  V('potato', 'بطاطس', ['بطاطا', 'potato', 'potatoes']),
   V('tomato', 'طماطم', ['بندورة', 'قوطة', 'قوطه', 'طماطة', 'طماطه', 'tomato', 'tomatoes', 'طماطمية']),
   V('onion', 'بصل', ['onion', 'onions', 'بصلة']),
   e('garlic', 'ثوم', 'vegetables', 'pantry', ['garlic', 'توم']), // owner 2026-12-02 (main 9:25): garlic is taken for granted, like salt and oil

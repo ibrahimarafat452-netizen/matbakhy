@@ -2,7 +2,7 @@ import { UX2, WORLD } from '../components/world/worldFlag';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
-import { stoveCardImage } from '../mock/images';
+import { stoveCardImage, stoveCardImages } from '../mock/images';
 import { STOVE_SCENE } from '../components/stove/stoveFlag';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
@@ -76,6 +76,7 @@ export default function Stove() {
   const busyRef = useRef(false);
   const n = recipes.length;
   const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
+  const rowImgs = stoveCardImages(shownIdx.map((ri) => { const r = recipes[ri]!; return { inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) }; }));
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
   // a short library no longer brings Sundus forward (owner voice 2026-12-04 4:29): the quiet «غيّرهم» shows first, and
   // Sundus appears only after a press that came back with nothing new
@@ -206,7 +207,7 @@ export default function Stove() {
           <div key={r.id} className="dish-pos" style={{ left: clampLeft(potX(i) - 55, 110), top: potY - 10 }}>
             <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
-              <img src={stoveCardImage({ inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) })} alt="" draggable={false} />
+              <img src={rowImgs[i]} alt="" draggable={false} />
               <div className="nm">{r.name}</div>
               {UX2 && st.aiNames.includes(r.name) && <span className="aitag">{U.results.aiTag}</span>}
               {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
@@ -216,7 +217,7 @@ export default function Stove() {
         ); })}
       </div>
 
-      {recipe && sel !== null && <button type="button" className="sheetback" aria-label={S.common.close} onClick={() => setSel(null)} />}
+      {recipe && sel !== null && <button type="button" className="sheetback" aria-label={S.common.closeBackdrop} onClick={() => setSel(null)} />}
       {recipe && (
         <div className="sheet" role="dialog" aria-modal="true" aria-label={recipe.name}>
           <div className="sheettop">

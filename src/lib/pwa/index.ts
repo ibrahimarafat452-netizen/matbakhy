@@ -34,10 +34,16 @@ export function registerSW(): void {
     };
     document.addEventListener('visibilitychange', check);
     window.addEventListener('focus', check);
+    // QA 4: a returning cook could keep running the old build until they tapped «حدّث». A page that has just loaded has
+    // nothing to lose, so a worker that is already waiting takes over at once and the page reloads into the new build
+    // (controllerchange below). A worker that lands mid-session still waits for the tap: a reload there would lose the
+    // ingredients the cook is typing.
     if (reg.waiting) {
-      state = { waiting: reg.waiting };
-      emit();
+      reg.waiting.postMessage('SKIP_WAITING');
+      return;
     }
+    // and look for a new build straight away instead of only after the first minute
+    void reg.update().catch(() => {});
     reg.addEventListener('updatefound', () => {
       const sw = reg.installing;
       if (!sw) return;
