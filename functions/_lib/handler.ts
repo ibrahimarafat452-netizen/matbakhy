@@ -256,13 +256,20 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const serveClosest = async (): Promise<Recipe[] | null> => {
     if (env.LIBRARY_ENABLED !== '1' || libraryIndex.length === 0) return null;
     try {
-      let entries = closestLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3);
-      // a thin pick (one or two items) still gets a full list: top up with the dishes whose core is one of the picks,
-      // because the closest fallback drops anything missing more than two core items
-      if (entries.length < 3) {
-        const seen = new Set(entries.map((e) => e.id));
-        entries = [...entries, ...thinLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3).filter((e) => !seen.has(e.id))].slice(0, 3);
-      }
+      const relaxed = clean.preferences?.hearty ? { ...clean.preferences, hearty: false } : clean.preferences;
+      const gather = (prefs: typeof clean.preferences) => {
+        let entries = closestLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3, undefined, prefs);
+        // a thin pick (one or two items) still gets a full list: top up with the dishes whose core is one of the picks,
+        // because the closest fallback drops anything missing more than two core items
+        if (entries.length < 3) {
+          const seen = new Set(entries.map((e) => e.id));
+          entries = [...entries, ...thinLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 3, prefs).filter((e) => !seen.has(e.id))].slice(0, 3);
+        }
+        return entries;
+      };
+      let entries = gather(clean.preferences);
+      // «سفرة» with nothing hearty to answer: serve the closest anyway and say so (owner-approved 2026-12-05)
+      if (!entries.length && relaxed !== clean.preferences) { entries = gather(relaxed); if (entries.length) prefsDropped = ['hearty']; }
       const dishes = await loadClosestDishes(env, entries, ctx, deps.libraryDishes);
       return dishes.length ? dishes : null;
     } catch { return null; }

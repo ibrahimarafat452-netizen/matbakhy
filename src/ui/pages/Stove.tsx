@@ -186,7 +186,7 @@ export default function Stove() {
 
       {UX2 && (st.prefsDropped.length > 0 || sharedMiss) && (
         <div className="lines">
-          {st.prefsDropped.length > 0 && <div className="filterline" role="note">{U.results.widened}</div>}
+          {st.prefsDropped.map((k) => <div key={k} className="filterline" role="note">{k === 'hearty' ? U.results.noSpread : U.results.widenedFor(k as 'healthy' | 'quick' | 'economy')}</div>)}
           {sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
         </div>
       )}

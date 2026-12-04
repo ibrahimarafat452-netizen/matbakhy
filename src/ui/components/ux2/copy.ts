@@ -27,7 +27,10 @@ export const U = {
   results: { more: 'كمان أكلات', swap: 'غيّرهم', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكوّن أو اتنين', ready: 'تقدر تطبخها دلوقتي',
     // library -> AI handover (main 2026-12-04, spec from Ibrahim): the button says what the press will do BEFORE it is pressed
     libraryEmpty: 'مفيش جديد في المكتبة', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
-    busy: 'لحظة', widened: 'وسّعنا الفلتر عشان نلاقي أكل',
+    busy: 'لحظة',
+    // owner-approved 2026-12-05: a filter that found nothing says so in plain words instead of a vague note
+    widenedFor: (k: 'healthy' | 'quick' | 'economy') => `مفيش أكلة ${k === 'healthy' ? 'صحية' : k === 'quick' ? 'سريعة' : 'اقتصادية'} بالمكونات دي، ده أقرب`,
+    noSpread: 'مفيش سفرة بالمكونات دي، دي أقرب حاجة',
     // the human check could not run, so the library answered: say where the dishes came from, never dress a library dish as invented
     fallback: 'التحقق مكمّلش، دي أكلات من المكتبة',
     // the dish she typed is not in the library: name it, never a cheerful «جرّب دي»
