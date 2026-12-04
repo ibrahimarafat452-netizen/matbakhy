@@ -5,10 +5,11 @@ name: deploy
 # Push to any other branch and pull requests -> full gate -> preview deploy only.
 # Any failing step blocks the deploy. Cloudflare Pages deployments are atomic:
 # users keep the old version until the new one is fully uploaded and promoted.
+# DISABLED ON PUSH (2026-12-04): this workflow deploys with the repo wrangler.toml, which has the PREVIEW KV id and none of the
+# production flags (LIBRARY_*, DISH_AI_ENABLED). A push to main would have replaced production's plain-text env. Production
+# releases go through scripts/release-production.sh (see RELEASES.md). Run this by hand (workflow_dispatch) only for the
+# test gate, never to publish, until the toml and this file are fixed together.
 on:
-  push:
-    branches: ['**']
-  pull_request:
   workflow_dispatch:
 
 permissions:
