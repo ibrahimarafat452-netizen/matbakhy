@@ -225,7 +225,7 @@ export default function Cooking() {
               </div>
             </motion.div>
           ) : done ? (
-            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-1 flex-col items-center justify-center py-4 text-center">
+            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-col items-center justify-center py-4 text-center">
               <motion.div animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }} className="mb-4 flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-golden/70"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-golden/90 text-olive"><svg viewBox="0 0 14 14" width="32" height="32" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span></motion.div>
               <MascotCue moment="cookDone" className="mb-2 shrink-0" />
               <h1 className="display text-[40px] leading-tight">{S.cook.done}</h1>
