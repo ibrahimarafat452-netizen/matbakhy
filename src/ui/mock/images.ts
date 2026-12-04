@@ -58,7 +58,11 @@ const NAME_PHOTOS: [RegExp, string][] = [
   [/شكشوك/, P.shakshuka[0]!], [/كشري|كشرى/, P.koshari[0]!], [/ملوخي/, P.molokhia[0]!], [/شورب[ةه] عدس/, P.lentil[0]!],
   [/محشي|محشى/, P.mahshi[0]!], [/بشاميل/, P.bechamel[0]!], [/أومليت|اومليت|عجة/, P.omelette[0]!], [/أرز بالفراخ|رز بالفراخ|فراخ بالرز|فراخ بالأرز/, P.riceChicken[0]!],
 ];
+/** Stuffed dishes whose stuffing is NOT vegetables (ممبار, stuffed chicken/duck/pigeon, stuffed falafel): the neutral placeholder until they get their own art. */
+export const NEUTRAL_ART_IDS = new Set(['eg-024', 'eg-039', 'eg-040', 'eg-041', 'eg-096']);
 export function recipeImage(r: { name: string; dishType: Recipe['dishType']; id?: string; ingredients?: { name: string }[] }): string {
+  // no honest photo yet: a vegetable-stuffing picture would show a different dish (QA 3 2026-12-04)
+  if (NEUTRAL_ART_IDS.has(r.id ?? '') || /ممبار/.test(r.name)) return PLACEHOLDER_IMAGE;
   const exact = EXACT[r.id ?? ''];
   if (exact) return exact;
   const byName = NAME_PHOTOS.find(([re]) => re.test(r.name));
@@ -102,6 +106,7 @@ const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic
 export const FANTASY_CARD = '/art/dish-types/dish-fantasy.webp';
 export function stoveCardImage(r: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }): string {
   if (r.inventedBy) return FANTASY_CARD;
+  if (NEUTRAL_ART_IDS.has(r.id ?? '') || /ممبار/.test(r.name)) return PLACEHOLDER_IMAGE;
   const cls = r.id ? ART_CLASS_BY_ID[r.id] : undefined;
   if (cls) return `/art/dish-types/dish-type-${cls}-${ART_VARIANT_BY_ID[r.id!] ?? (hashString(r.name) % 3) + 1}.webp`;
   const src = recipeImage({ ...r, dishType: r.dishType as Recipe['dishType'] });

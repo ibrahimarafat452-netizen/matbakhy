@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { closestDishes, searchDishes, type DishEntry } from '@/lib/library/dishSearch';
+import { missingQualifiers } from '@/lib/library/dishSearch';
 import { DISH_AI } from '@/lib/library/dishSearchFlag';
 import { cacheRecipes, type StoredRecipe } from '@/services/storage';
 import { useStore } from '../../app/store';
@@ -22,6 +23,8 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const [index, setIndex] = useState<DishEntry[] | null>(null);
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [aiOut, setAiOut] = useState(false); // the daily AI quota is used up: the button stays off for this visit
+  const [swap, setSwap] = useState<{ id: string; note: string } | null>(null); // a typed ingredient the matched dish does not have
   const box = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let alive = true;
@@ -33,12 +36,18 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const miss = typed && index !== null && hits.length === 0;
   const near = useMemo(() => (miss && index ? closestDishes(index, q, 4) : []), [miss, index, q]);
 
-  const open = async (id: string) => {
+  const open = async (id: string, confirmed = false) => {
     if (busy) return;
     setBusy('open'); setMsg(null);
     const r = await libraryRecipeById(id);
     setBusy(null);
     if (!r) { setMsg(C.openFail); return; }
+    // never swap an ingredient she asked for without saying so: «بشاميل بالجمبري» must not open the meat dish silently
+    if (!confirmed) {
+      const lack = missingQualifiers(q, r.name, (r.ingredients ?? []).map((i: { name: string }) => i.name));
+      if (lack.length) { setSwap({ id, note: C.swapNote(q.trim(), r.name, lack) }); return; }
+    }
+    setSwap(null);
     cacheRecipes([r as unknown as StoredRecipe]);
     st.set({ results: [r] });
     goCook(nav, r, st.servings || r.servings || 4);
@@ -63,7 +72,7 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
       st.set({ results: [r], quota: res.quota });
       goCook(nav, r, st.servings || r.servings || 4);
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'RATE_LIMITED') setMsg(e.reason === 'BURST' ? C.busy : C.quota);
+      if (e instanceof ApiError && e.code === 'RATE_LIMITED') { if (e.reason !== 'BURST') setAiOut(true); setMsg(e.reason === 'BURST' ? C.busy : C.quota); }
       else setMsg(C.fail);
     } finally { setBusy(null); }
   };
@@ -95,9 +104,15 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
           </>}
           {DISH_AI && <div className="mt-2 flex flex-col gap-2">
             <div className="flex items-center gap-3 text-sm text-ink-soft" role="separator"><span className="h-px flex-1 bg-line/60" />{C.orElse}<span className="h-px flex-1 bg-line/60" /></div>
-            <button type="button" disabled={!!busy} onClick={() => void askAi()} className="touch flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 text-base font-bold text-[#3b2a06] disabled:opacity-60">{busy === 'ai' ? C.asking : C.askAi}</button>
+            <button type="button" disabled={!!busy || aiOut} onClick={() => void askAi()} className="touch flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 text-base font-bold text-[#3b2a06] disabled:opacity-60">{busy === 'ai' ? C.asking : C.askAi}</button>
           </div>}
           <button type="button" onClick={toIngredients} className="touch mt-1 flex min-h-12 w-full items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface px-4 text-base font-medium">{C.byIngredients}</button>
+        </div>
+      )}
+      {swap && (
+        <div className="mt-3 rounded-2xl border-2 border-[#B4781F]/70 bg-cream/70 p-3" data-testid="dish-swap-note" role="alert">
+          <p className="text-base font-bold text-ink">{swap.note}</p>
+          <button type="button" disabled={!!busy} onClick={() => void open(swap.id, true)} className={`${rowCls} mt-2`}>{C.swapGo}</button>
         </div>
       )}
       <p role="status" aria-live="polite" className="mt-2 min-h-0 text-sm text-ink-soft">{msg}</p>

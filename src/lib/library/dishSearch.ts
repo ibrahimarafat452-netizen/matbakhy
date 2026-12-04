@@ -140,3 +140,19 @@ export function closestDishes(index: DishEntry[], query: string, limit = 4): Dis
   }).filter((x) => x.score >= 1.5);
   return scored.sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, limit);
 }
+
+/** Ingredients a cook names to say WHICH version of a dish they want. If one is typed and the dish has none of it, the swap must be said out loud. */
+const QUALIFIERS = ['جمبري', 'روبيان', 'لحمه', 'لحم', 'فراخ', 'دجاج', 'جبنه', 'سمك', 'كبده', 'بيض', 'سجق', 'كفته', 'بطاطس', 'باذنجان', 'كوسه', 'سبانخ', 'عدس', 'حمص', 'مشروم', 'تونه', 'مكسرات', 'خضار', 'خضروات', 'بسطرمه', 'ارانب', 'بط', 'حمام', 'كاجو'];
+const SAME: Record<string, string[]> = { لحمه: ['لحم', 'كفته', 'مفرومه', 'ضاني', 'بقري'], لحم: ['لحمه', 'كفته', 'مفرومه', 'ضاني', 'بقري'], فراخ: ['دجاج', 'فرخه'], دجاج: ['فراخ', 'فرخه'], جمبري: ['روبيان'], روبيان: ['جمبري'], خضار: ['خضروات'], خضروات: ['خضار'], جبنه: ['جبن'] };
+/** Qualifier words in the typed text (as typed) that neither the dish's name nor its ingredient names contain. */
+export function missingQualifiers(query: string, dishName: string, ingredientNames: string[]): string[] {
+  const hay = norm(`${dishName} ${ingredientNames.join(' ')}`);
+  const out: string[] = [];
+  for (const tok of query.trim().split(/\s+/)) {
+    const raw = norm(tok); const stripped = raw.replace(/^(و)?(بال|ال|ب|ل)?/, '');
+    const w = QUALIFIERS.includes(raw) ? raw : stripped.length >= 3 && QUALIFIERS.includes(stripped) ? stripped : '';
+    if (!w) continue;
+    if (![w, ...(SAME[w] ?? [])].some((a) => hay.includes(a))) out.push(tok.replace(/^(و)?(بال|ال|ب|ل)?(?=\S{3})/, ''));
+  }
+  return out;
+}

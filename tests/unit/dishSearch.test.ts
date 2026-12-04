@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { searchDishes, closestDishes, type DishEntry } from '@/lib/library/dishSearch';
+import { searchDishes, closestDishes, missingQualifiers, type DishEntry } from '@/lib/library/dishSearch';
 
 const idx = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as DishEntry[];
 const strip = (s: string) => s.replace(/\s*\(.*\)\s*$/, '');
@@ -95,4 +95,12 @@ describe('qualifier tolerance (main 2026-12-04: ممبار محشي بالأرز
     expect(searchDishes(idx, 'ممبار محشي بالأرز', 6).every((x) => !/^(رز|أرز)\b/.test(x.name))).toBe(true);
   });
   it('a dish we do not have still misses', () => expect(searchDishes(idx, 'سوشي بالسلمون المدخن', 6)).toEqual([]));
+});
+
+describe('missingQualifiers: an asked-for ingredient the dish lacks is named, never swapped silently', () => {
+  it('shrimp asked, meat béchamel served', () => expect(missingQualifiers('مكرونة بالبشاميل والجمبري', 'مكرونة بشاميل', ['مكرونة', 'لحمة مفرومة', 'لبن'])).toEqual(['جمبري']));
+  it('nothing missing when the dish has it', () => expect(missingQualifiers('مكرونة بالبشاميل والجمبري', 'مكرونة بشاميل بالجمبري', ['جمبري'])).toEqual([]));
+  it('meat asked and the dish has minced beef: same thing', () => expect(missingQualifiers('بشاميل باللحمة', 'مكرونة بشاميل', ['لحمة مفرومة'])).toEqual([]));
+  it('a plain name has no qualifiers', () => expect(missingQualifiers('كشري', 'كشري', [])).toEqual([]));
+  it('chicken asked, koshary served', () => expect(missingQualifiers('كشري بالفراخ', 'كشري', ['عدس', 'أرز'])).toEqual(['فراخ']));
 });

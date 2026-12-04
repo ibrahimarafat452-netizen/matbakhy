@@ -18,6 +18,7 @@ export const HOME_COPY = {
     none: 'مفيش أكلة بالاسم ده عندنا',
     closest: 'تقصد واحدة من دول؟',
     orElse: 'لو أكلتك مش من دول',
+    swapNote: (typed: string, dish: string, lack: string[]) => `مفيش عندنا «${typed}» بالظبط. الأقرب «${dish}»، من غير ${lack.join(' و')}.`, swapGo: 'افتح الأقرب برضه',
     byIngredients: 'دوّر بالمكونات اللي عندك',
     askAi: 'دوس هنا وسندس هتعملها لك',
     asking: 'سندس بتجهّزها...',
