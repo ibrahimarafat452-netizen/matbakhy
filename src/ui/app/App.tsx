@@ -84,7 +84,8 @@ function CookRoute() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inStore, badId, id]);
   const ready = inStore || (lib?.id === id && lib.ok);
-  const miss = badId || (lib?.id === id && !lib.ok);
+  // a stored recipe (an AI dish, uuid id) always wins over the library-id check: B2, QA 3 2026-12-04
+  const miss = !inStore && (badId || (lib?.id === id && !lib.ok));
   if (miss) return <NotFound />;
   if (!ready) return <div className="min-h-dvh" aria-busy />;
   return <Cooking />;

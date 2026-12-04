@@ -32,16 +32,10 @@ describe('a failed challenge falls back to the library', () => {
     expect(c.n).toBe(0);
   });
 
-  it('a name the library does not have answers with library dishes under an honest substitution flag, not a 403', async () => {
+  it('a name the library does not have is never answered with unrelated dishes (QA 3 B1b): honest 403, no provider call', async () => {
     const { c, p } = spy();
     const res = await handleGenerate(postGenerate(dishBody('باستا ألفريدو'), timedOut), prod(), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
-    expect(res.status).toBe(200);
-    const body = (await res.json()) as GenerateResponse;
-    expect(body.metadata.dishNotInLibrary).toBe(true);
-    expect(body.metadata.challengeFallback).toBe(true);
-    expect(body.metadata.model.startsWith('library')).toBe(true); // a library dish, never dressed as invented
-    expect(body.recipes.length).toBeGreaterThan(0);
-    expect(body.recipes.every((r) => !r.aiPrepared && !r.inventedBy)).toBe(true);
+    expect(res.status).toBe(403);
     expect(c.n).toBe(0);
   });
 

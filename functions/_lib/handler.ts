@@ -290,19 +290,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
           const found = (await Promise.all(named.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
           if (found.length) { dishes = found; model = 'library-dish'; }
         }
-        if (!dishes) {
-          // We do not have the dish she typed. Never a dead end, and never a claim that we do (main 2026-12-04): the
-          // screen says plainly that the name is not in the library and that these are library dishes instead.
-          const serveUnreviewed = env.LIBRARY_SERVE_UNREVIEWED === '1';
-          // Egyptian dishes first: a home cook in Cairo asked for سوشي and gets Egyptian food, not a random world dish
-          const eg = (c?: string) => c === 'مصري' || c === 'egyptian';
-          const pick = index
-            .filter((e) => (e.hasContent === true || e.id.startsWith('live:')) && (serveUnreviewed || e.reviewed))
-            .sort((a, b) => Number(eg(b.cuisine)) - Number(eg(a.cuisine)))
-            .slice(0, 3);
-          const alt = pick.length ? (await Promise.all(pick.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x) : [];
-          if (alt.length) { dishes = alt; model = 'library-closest'; dishNotInLibrary = true; }
-        }
+        // No library dish carries her name: never substitute unrelated dishes for a named dish (QA 3 B1b). Honest failure instead.
       } else {
         dishes = await serveClosest();
       }
@@ -401,7 +389,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const providers = deps.providers ?? buildProviders(env);
   const health = deps.health ?? new ProviderHealth(env.QUOTA_KV, now);
   const chainEvents: Record<string, unknown>[] = [];
-  const chainResult = await runChain(providers, { request: clean, ctx, count: invent ? 1 : clean.count, env, health, now, budgets: deps.budgets, maxAttempts: deps.maxAttempts, onEvent: (e) => chainEvents.push(e) });
+  const chainResult = await runChain(providers, { request: clean, ctx, count: invent ? 1 : clean.count, env, health, now, budgets: deps.budgets ?? (dishMode ? { perProviderMs: 7_000, overallMs: 14_000 } : undefined), maxAttempts: deps.maxAttempts, onEvent: (e) => chainEvents.push(e) });
   // Belt and braces for the mock: even if some path built one, a fabricated dish never reaches a cook outside test/dev.
   const mockLeak = chainResult.ok && chainResult.model === 'mock-fixtures' && env.APP_ENV !== 'test' && env.APP_ENV !== 'dev';
   if (mockLeak) console.error('refusing mock recipes outside test/dev: library only');
@@ -424,7 +412,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
 
   if (!result.ok) {
     await r.refund();
-    const closest = await serveClosest();
+    const closest = dishMode ? null : await serveClosest();
     if (closest) {
       const body: GenerateResponse = { recipes: closest, metadata: { model: 'library-closest', attempts: result.attempts, requestId, libraryExhausted: libraryDry(closest) }, quota: { ...r.quota } };
       log('generate', { requestId, outcome: 'ok', provider: 'library-closest', chainCode: result.code, ms: now() - started });

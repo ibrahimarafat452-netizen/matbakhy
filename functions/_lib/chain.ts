@@ -15,6 +15,7 @@ import { compactQualityCodes, contentMismatchCodes, lightQaCodes, pruneGenericTi
 import { aiOutputSchema, aiJsonSchema, type Context, validateRecipes, reasonsSummary, normalizeAiOutput, type GenerateRequest, type Recipe } from './engine';
 import { ProviderError } from './errors';
 import { buildSystemPrompt, buildUserPrompt } from './prompt';
+import { dishQualityCodes } from './dish-quality';
 import { enrichFilter, enrichOn, haramHit, haramText } from './enrich';
 import type { ProviderHealth } from './state';
 import type { AiInput, AiProvider, Env } from './types';
@@ -182,7 +183,11 @@ export async function runChain(providers: AiProvider[], opts: ChainOptions): Pro
           haramBad.forEach((r, i) => rejected.push({ index: checked.valid.length + i, name: r.name, reasons: [{ code: 'HARAM' }] }));
           emit(opts, { event: 'chain_attempt', provider: answeredBy.name, model: answeredBy.model, attempt: attempts, ms: now() - t0, result: 'rejected', codes: ['HARAM'] });
         }
-        const clean = checked.valid.filter(haramFree);
+        const cleanAll = checked.valid.filter(haramFree);
+        // Dish-by-name quality gate: the named dish's technique must be in the steps, plain ingredient names, a plain description.
+        const clean = opts.request.mode === 'dish'
+          ? cleanAll.filter((r, i) => { const q = dishQualityCodes(r, opts.request.dishName ?? ''); if (q.length) rejected.push({ index: checked.valid.length + 50 + i, name: r.name, reasons: q.map((code) => ({ code })) } as never); return q.length === 0; })
+          : cleanAll;
         // Compact prompt only: extra quality screen. Anything flagged is dropped; if nothing survives this provider failed (BAD_OUTPUT, move on).
         const screenList = (opts.env?.QUALITY_SCREEN ?? '').split(',').map((x) => x.trim()).filter(Boolean);
         const compact = compactOk(answeredBy.name);
