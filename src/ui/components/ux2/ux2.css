@@ -66,7 +66,8 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 @media (prefers-reduced-motion:reduce){.install-pill::after{animation:none;display:none}}
 .install-hint{margin:0;padding:8px 12px;border-radius:14px;border:2px solid #E3B96B;background:#FFF8EC;color:#5b3414;font-size:14px;line-height:1.5}
 /* first-run tour is open: its big skip button owns the top edge, the install pill waits until the tour is gone */
-body:has(.world .skip) .install-wrap{display:none}
+body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .install-wrap{display:none}
+/* a modal (the dish search) owns the top edge: its close button sat under the pill (QA 2 item 6) */
 .potload .steam path{fill:none;stroke:#FFF8EC;stroke-width:3;stroke-linecap:round;opacity:0;animation:potsteam 2.4s ease-in infinite}
 .potload .steam .s2{animation-delay:.8s}.potload .steam .s3{animation-delay:1.6s}
 .potload .lid{transform-origin:80px 66px;animation:potlid 1.2s ease-in-out infinite}

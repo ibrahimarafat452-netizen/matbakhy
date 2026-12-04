@@ -1,7 +1,7 @@
 /* fridge scene v2 - designer spec fridge-v2-spec (2026-12-02), mock fridge2.html (24bfb4007f236447).
    One connected scene: intro+meal -> zoom to open fridge -> ingredient cards -> single sheet.
    Touch-layer rule (dc7fc41 lesson): every transparent overlay is pointer-events:none. */
-.fridge-stage{position:relative;width:100%;height:100dvh;overflow:hidden;background:#f7e9d2}
+.fridge-stage{position:relative;width:100%;height:100dvh;overflow:hidden;overflow:clip;background:#f7e9d2}
 .fridge-stage .artwrap{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
 .fridge-stage.zoom .artwrap{transform:scale(1.65);transform-origin:64% 38%}
 .fridge-stage .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}

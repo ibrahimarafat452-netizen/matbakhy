@@ -12,7 +12,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
   useEffect(() => { const t = setTimeout(onDone, 3000); return () => clearTimeout(t); }, [onDone]);
   return (
     <motion.div role="button" tabIndex={0} aria-label="تخطي" onClick={onDone} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onDone()}
-      className="splash fixed inset-0 z-[100] mx-auto flex max-w-[430px] flex-col items-center justify-center overflow-hidden text-ink" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.35 } }}>
+      className="splash fixed inset-0 z-[100] mx-auto flex max-w-[430px] flex-col items-center justify-center overflow-hidden text-ink" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
       <div className="splash-glow" aria-hidden />
       <div className="splash-arch" aria-hidden />
       <div className="splash-halo" aria-hidden />

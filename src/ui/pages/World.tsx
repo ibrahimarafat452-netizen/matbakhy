@@ -101,7 +101,10 @@ export default function World() {
 
   const hot = (k: keyof typeof HOT, label: string, onClick: () => void, extra = '') => {
     const frac = (UX2 && k === 'tagine' ? HOT_TAGINE_UX2 : HOT[k]) as Frac;
-    const r = rectPx(frac, geom);
+    const r0 = rectPx(frac, geom);
+    // a hotspot never hangs off the screen edge (QA 2 item 7: the fridge box started at x=-27)
+    const cl = Math.max(0, r0.left), cr = Math.min(geom.vw, r0.left + r0.width);
+    const r = { ...r0, left: cl, width: Math.max(0, cr - cl) };
     let style: React.CSSProperties = r;
     if (UX2 && k === 'stove') {
       // the tagine sits inside the old stove box: cut it out so a tap on the pot is never swallowed by the box beneath/above it
