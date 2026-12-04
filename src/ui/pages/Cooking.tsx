@@ -48,7 +48,7 @@ function StepBlock({ text, seconds, uses, cueSlot }: { text: string; seconds?: n
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
         </div>
-        {seconds ? <TimerRing cd={cd} size={window.innerWidth <= 360 ? 96 : 120} stroke={window.innerWidth <= 360 ? 7 : 8} light /> : cueSlot}
+        {seconds ? <TimerRing cd={cd} size={window.innerWidth <= 360 ? 64 : 120} stroke={window.innerWidth <= 360 ? 6 : 8} light /> : cueSlot}
       </div>
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
