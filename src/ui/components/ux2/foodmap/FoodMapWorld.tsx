@@ -55,7 +55,7 @@ export default function FoodMapWorld() {
       </header>
       {/* Sheet state machine (QA round 9): while a sheet is open the map layer is inert, so a tap that misses the
           card (the veil is capped at 430px on a wide viewport) can never open a second sheet underneath. */}
-      <div className="fm-map" ref={box} style={{ height: MAP_PX_H * k + 64 }} inert={sel ? true : undefined}>
+      <div className="fm-map" ref={box} style={{ height: MAP_PX_H * k + 128 }} inert={sel ? true : undefined}>
         <img className="fm-slice" src="/art/map/map-1.webp" alt="" width={MAP_W} height={TOP_H} style={{ top: 0, height: TOP_H * k }} draggable={false}/>
         <img className="fm-slice" src="/art/map/map-2.webp" alt="" width={MAP_W} height={TOT_H - TOP_H} style={{ top: TOP_H * k, height: (TOT_H - TOP_H) * k }} draggable={false}/>
         <svg className="fm-trail" viewBox={`0 0 ${MAP_W} ${MAP_PX_H}`} preserveAspectRatio="none" aria-hidden>

@@ -70,7 +70,7 @@ export default function Stove() {
   const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
   const atEnd = off + 3 >= n;
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
-  const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []).slice(0, 2) : null);
+  const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
   const sharedMiss = missList.length > 0 && missList.every((m) => m && m.join('|') === missList[0]!.join('|')) ? missList[0] : null;
   const swapNext = async () => {
@@ -196,7 +196,7 @@ export default function Stove() {
               <img src={stoveCardImage({ inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) })} alt="" draggable={false} />
               <div className="nm">{r.name}</div>
               {UX2 && st.aiNames.includes(r.name) && <span className="aitag">{U.results.aiTag}</span>}
-              {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{`ناقصك ${(r.optionalAdditions ?? []).slice(0, 2).join(' و')}`}</span>}
+              {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
             </button>
           </div>

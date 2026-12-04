@@ -21,9 +21,9 @@ export function Splash({ onDone }: { onDone: () => void }) {
       <div className="splash-sill" aria-hidden />
       <motion.img src={POSE_SRC.idle} alt="" aria-hidden draggable={false}
         className="splash-girl relative h-[62vh] max-h-[540px] w-auto select-none"
-        initial={reduce ? false : { opacity: 0, y: 18, scale: 0.96 }}
-        animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -6, 0], scale: 1 }}
-        transition={reduce ? { duration: 0.3 } : { opacity: { duration: 0.5 }, y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.6, ease: 'easeOut' } }} />
+        initial={reduce ? false : { opacity: 0, y: 14, scale: 0.985 }}
+        animate={reduce ? { opacity: 1 } : { opacity: 1, y: [0, -3.5, 0], scale: 1 }}
+        transition={reduce ? { duration: 0.3 } : { opacity: { duration: 0.7 }, y: { duration: 5.2, repeat: Infinity, ease: 'easeInOut' }, scale: { duration: 0.9, ease: 'easeOut' } }} />
       <motion.h1 initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.5 }}
         className="splash-name relative mt-6 px-6 text-center text-[44px] font-bold">{S.app.name}</motion.h1>
       <motion.p initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6, duration: 0.4 }}

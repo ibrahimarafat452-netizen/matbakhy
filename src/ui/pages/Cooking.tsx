@@ -189,23 +189,23 @@ export default function Cooking() {
               {/* main 2026-12-04: the list ran to the panel edge and the last row looked cut, with «يلا نطبخ» right under it.
                   It now ends with real room and a fade, so the button never reads as part of the list. */}
               <div className="relative mt-4">
-                <div className="max-h-[42vh] overflow-y-auto rounded-[20px] p-4 pb-8" style={{ background: 'rgba(41,40,32,0.38)' }}>
+                <div className="max-h-[42vh] overflow-y-auto rounded-[20px] p-4 pb-4" style={{ background: 'rgba(41,40,32,0.38)' }}>
                   <h3 className="mb-2 text-base font-bold">{S.detail.ingredients}</h3>
                   {missingAdds.length > 0 && <p className="mb-2 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
                   <ul className="flex flex-col gap-1.5" aria-label={S.detail.ingredients}>
                     {recipe.ingredients.map((ing) => <li key={ing.name} className="text-[15px] leading-relaxed text-cream/90">{ingredientLine(ing, factorC)}</li>)}
                   </ul>
                 </div>
-                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-8 rounded-b-[20px]" style={{ background: 'linear-gradient(to top, rgba(41,40,32,0.95), rgba(41,40,32,0))' }} />
+
               </div>
             </motion.div>
           ) : done ? (
-            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="flex min-h-full flex-1 flex-col items-center justify-center py-6 text-center">
-              <motion.div animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} className="mb-8 flex h-32 w-32 items-center justify-center rounded-full border-2 border-golden/70"><span className="flex h-20 w-20 items-center justify-center rounded-full bg-golden/90 text-olive"><svg viewBox="0 0 14 14" width="40" height="40" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span></motion.div>
-              <MascotCue moment="cookDone" className="mb-2" />
-              <h1 className="display text-[44px]">{S.cook.done}</h1>
-              <p className="mt-3 text-xl text-cream/80">{S.cook.doneText}</p>
-              <div className="mt-10 flex w-full flex-col gap-3">
+            <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-1 flex-col items-center justify-center py-4 text-center">
+              <motion.div animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }} className="mb-4 flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-golden/70"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-golden/90 text-olive"><svg viewBox="0 0 14 14" width="32" height="32" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span></motion.div>
+              <MascotCue moment="cookDone" className="mb-2 shrink-0" />
+              <h1 className="display text-[40px] leading-tight">{S.cook.done}</h1>
+              <p className="mt-2 text-lg text-cream/80">{S.cook.doneText}</p>
+              <div className="mt-6 flex w-full shrink-0 flex-col gap-2.5">
                 {inDaftar || daftarSaved
                   ? <button type="button" onClick={() => nav('/daftar')} className="touch flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden"><Check size={18} aria-hidden />{S.cook.daftarSaved}</button>
                   : (

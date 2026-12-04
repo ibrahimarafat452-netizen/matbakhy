@@ -74,7 +74,7 @@
 .fm-head p{font-size:clamp(9.5px,2.75vw,12px);white-space:nowrap}
 .fm-headtxt{padding:1% 22% 1%}
 @media (max-width:380px){.fm-tn{padding:5px 10px 4px;font-size:13.5px}.fm-tg{font-size:11px}}
-.fm-end{padding-bottom:70px}
+.fm-end{padding-bottom:140px}
 @media (min-resolution:1.5dppx){.fm-num{background-image:url(/art/map/ui/badge@2x.webp),radial-gradient(circle,#f3dfaa 0 58%,transparent 62%)}}
 .fm-num{box-shadow:none;color:#3b1d05;text-shadow:0 1px 0 rgba(255,248,226,.9),0 0 3px rgba(255,248,226,.7)}
 .fm-headtxt{padding:0 25% 0}

@@ -85,76 +85,36 @@ const mealOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolean => {
   return !meal || meal === 'any' || !e.mealTypes || e.mealTypes.includes(meal);
 };
 
-/** True when the dish's own name carries this ingredient's name or an alias (title-as-primary safety net). */
+/** A dish may be offered with something missing only when every missing core item is MINOR.
+ *  Rule (owner, via main): a missing PRIMARY ingredient rules the dish out. Primary = the protein, the starchy base (rice, pasta, bread, flour),
+ *  anything named in the dish's own title, and any custom/unknown id. Minor = everything else the dish lists as core: pantry items, spices,
+ *  dairy and cream, nuts and dried fruit, sauces, and vegetables the title does not name (yogurt in a shawarma, raisins, a missing spice). */
 const inTitle = (name: string, id: string): boolean => {
   const c = CATALOG.find((x) => x.id === id);
   if (!c) return false;
   const t = normalizeText(name);
   return [c.nameAr, ...c.aliases].some((w) => { const n = normalizeText(w); return n.length >= 3 && t.includes(n.startsWith('ال') ? n.slice(2) : n); });
 };
-
-/** Owner rule (Ibrahim, via main 2026-12-04, final): a dish is HIDDEN only when a required ingredient is missing and
- *  it has no substitute. Everything else SHOWS, ranked into three bands:
- *    1 «جاهزة عندك»   nothing required is missing
- *    2 «ناقصك ...»    1 or 2 required items missing, each named with its substitute
- *    3 «محتاجة تسوق»  3 or more required items missing, still shown, sorted last, clearly marked
- *  Never counted as missing: pantry staples, onion/tomato/garlic unless the dish's own name names them, and anything
- *  optional:true. There is no coverage percentage anywhere any more. */
-export const NEVER_MISSING = new Set(['salt', 'oil', 'water', 'sugar', 'flour', 'pepper', 'yeast', 'vinegar', 'broth']);
-export const ASSUMED_AROMATICS = new Set(['onion', 'tomato', 'garlic']);
-const assumedPresent = (e: LibraryIndexEntry, id: string): boolean =>
-  NEVER_MISSING.has(id) || (ASSUMED_AROMATICS.has(id) && !inTitle(e.name, id));
-/** The substitute the reviewer approved for this ingredient, in their own words, or undefined when there is none. */
-const swapTextFor = (e: LibraryIndexEntry, id: string): string | undefined => {
-  if (!e.swaps?.length) return undefined;
-  const names: string[] = [];
-  if (id.startsWith('custom:')) names.push(id.slice(7));
-  else { const c = getById(id); if (c) names.push(c.nameAr, ...c.aliases); }
-  const norm = names.map((n) => { const x = normalizeText(n); return x.startsWith('ال') ? x.slice(2) : x; }).filter((n) => n.length >= 2);
-  if (!norm.length) return undefined;
-  for (const sw of e.swaps) {
-    const f = normalizeText(sw.for); const fn = f.startsWith('ال') ? f.slice(2) : f;
-    if (!fn) continue;
-    if (norm.some((n) => fn.includes(n) || n.includes(fn))) return sw.text;
-  }
-  return undefined;
-};
-export type Cand = { e: LibraryIndexEntry; missing: number; used: number };
-/** Every id the dish requires: its essential (core:true) ids plus its needed (core:false, optional:false) ones when the
- *  index carries them. Optional ids are never here, so they are never counted and never mentioned. */
-const requiredIds = (e: LibraryIndexEntry): string[] => (e.reqIds?.length ? e.reqIds : e.coreIds);
-/** The required ids this cook is really missing: staples and the assumed aromatics are not missing, and neither is
- *  anything optional (optional ids are not in requiredIds at all). */
-export const missingRequired = (e: LibraryIndexEntry, have: Set<string>): string[] =>
-  requiredIds(e).filter((id) => !have.has(id) && !assumedPresent(e, id) && !swapCovers(e, id, have));
-/** True when the reviewer's substitute for a missing ingredient is itself something the cook already has (or a staple):
- *  then he is not really missing anything and the dish is not counted as missing it (owner case 12). */
-const swapCovers = (e: LibraryIndexEntry, id: string, have: Set<string>): boolean => {
-  const text = swapTextFor(e, id);
-  if (!text) return false;
-  const t = normalizeText(text);
-  const names = (cand: string) => { const c = getById(cand); return c ? [c.nameAr, ...c.aliases] : []; };
-  const ids = [...have];
-  return ids.some((cand) => names(cand).some((w) => { const n = normalizeText(w); return n.length >= 3 && t.includes(n.startsWith('ال') ? n.slice(2) : n); }));
-};
-/** Band 1 ready, band 2 one or two missing, band 3 a shopping trip. The only hiding rule is dishHidden. */
-export const dishBand = (e: LibraryIndexEntry, have: Set<string>): 1 | 2 | 3 => {
-  const n = missingRequired(e, have).length;
-  return n === 0 ? 1 : n <= 2 ? 2 : 3;
-};
-/** DEFINING (owner rule, settled 2026-12-04): the protein, the starch base, or anything the dish's own name says.
- *  A defining ingredient that is missing and has no substitute is the only thing that hides a dish - the reviewer's
- *  essential flag is identity and ordering, never a blocker on its own (butter in رز أبيض must not hide it). */
-const isDefining = (e: LibraryIndexEntry, id: string): boolean => {
-  const c = getById(id);
+const primaryMissing = (e: LibraryIndexEntry, id: string): boolean => {
+  const c = CATALOG.find((x) => x.id === id);
   if (!c) return true; // custom/unknown: never guess it is minor
   if (c.role === 'pantry' || c.role === 'secondary') return false;
   return c.category === 'protein' || c.category === 'carbs' || inTitle(e.name, id);
 };
-/** Hiding applies only once the cook has actually selected something: an empty selection hides nothing (owner rule). */
-export const dishHidden = (e: LibraryIndexEntry, have: Set<string>): boolean =>
-  missingRequired(e, have).some((id) => isDefining(e, id) && !swapTextFor(e, id));
+const minorMissing = (e: LibraryIndexEntry, have: Set<string>): boolean => e.coreIds.filter((id) => !have.has(id)).every((id) => !primaryMissing(e, id));
 
+/** `coverage` is the share of the dish's own core ingredients the cook actually has: the honest measure of
+ *  "how much of this dish is already in the kitchen" (main 2026-12-03: rank by it, and never surface a dish
+ *  where most of it is missing). */
+export type Cand = { e: LibraryIndexEntry; missing: number; used: number; coverage: number };
+/** Share of the dish the cook can actually put on the table: its whole ingredient list when the index knows it
+ *  (allIds), else its core. Pantry staples are already in `have`, so a dish is not punished for salt and cumin. */
+const coverageOf = (e: LibraryIndexEntry, have: Set<string>): number => {
+  const all = e.allIds?.length ? e.allIds : e.coreIds;
+  return all.length ? all.filter((id) => have.has(id)).length / all.length : 0;
+};
+/** Below this share of the dish the cook has, the dish is not offered as a match at all. */
+export const MIN_COVERAGE = 0.5;
 /** Rank: reviewed, then fewest missing, then not recently served, then richer use of the selection (more selected items in the dish),
  *  then classified before unclassified, then index order (stable). */
 function rank(cands: Cand[], ctx: Context): Cand[] {
@@ -170,6 +130,7 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
     || Number(!mealOk(a.e, ctx.mealType)) - Number(!mealOk(b.e, ctx.mealType)) // a dish of the meal the cook chose leads
     || starter(a.e) - starter(b.e)
     || a.missing - b.missing
+    || b.coverage - a.coverage
     || Number(recent.has(normalizeText(a.e.name))) - Number(recent.has(normalizeText(b.e.name)))
     || b.used - a.used
     || Number(!a.e.mealTypes) - Number(!b.e.mealTypes)
@@ -280,7 +241,7 @@ export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const proteins = pickedProteins(sel);
   const strong: Cand[] = pool(ctx, index, serveUnreviewed)
     .filter((e) => e.coreIds.every((id) => have.has(id)) && e.coreIds.some((id) => sel.has(id)) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
-    .map((e) => ({ e, missing: 0, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length }));
+    .map((e) => ({ e, missing: 0, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
   // families already shown this round: look up the excluded names in the index
   const shown = new Set(index.filter((e) => ctx.excluded.some((n) => normalizeText(n) === normalizeText(e.name))).map(typeOf));
   return diversify(rank(strong, ctx), 1, shown)[0];
@@ -288,13 +249,13 @@ export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
 
 /** Closest-options fallback (owner 2026-12-02: library is the stable core, AI a bonus): dishes missing at most
  *  2 core ingredients, ranked as above, and chosen so the three differ in dish family. */
-export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, _minorOnly = false): LibraryIndexEntry[] {
+export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, minorOnly = false): LibraryIndexEntry[] {
   const have = haveSet(ctx);
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
-    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length }))
-    .filter(({ e, missing, used }) => missing > 0 && used > 0 && usesPick(e, sel) && !dishHidden(e, have) && sensibleOutside(e, ctx, sel));
+    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
+    .filter(({ e, missing, used, coverage }) => missing > 0 && missing <= 2 && used > 0 && usesPick(e, sel) && coverage >= MIN_COVERAGE && (!minorOnly || minorMissing(e, have)) && sensibleOutside(e, ctx, sel));
   // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
   // comes before one that only lists them as secondary, then the closest (fewest missing) wins (QA round 5).
   const coreHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id)).length;
@@ -385,7 +346,7 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .filter((e) => e.coreIds.some((id) => sel.has(id)) && (e.allIds ?? e.coreIds).filter((id) => !have.has(id)).length <= 2 && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
-    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length }));
+    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
   if (!cands.length) return [];
   // Same owner rule as every other pool: a protein the cook picked is never answered with a dish that ignores it
   // (audit 2026-12-04: a chicken+rice snack led with رز بلبن, which has no chicken in it).
@@ -422,8 +383,8 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const have = haveSet(ctx);
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
-    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length }))
-    .filter(({ e, used }) => used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && !dishHidden(e, have))
+    .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
+    .filter(({ e, missing, used, coverage }) => missing <= 2 && used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && coverage >= MIN_COVERAGE && minorMissing(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType));
   const seed = daySeed();
@@ -520,19 +481,6 @@ export const missingCoreNames = (ids: string[], dishName: string): string[] => {
   return out;
 };
 
-/** The swaps a dish needs named, in the reviewer's own words, one per missing substitutable core item. */
-export const missingSwapNames = (e: LibraryIndexEntry, have: Set<string>): string[] => {
-  const out: string[] = [];
-  for (const id of missingRequired(e, have)) {
-    const name = id.startsWith('custom:') ? id.slice(7) : getById(id)?.nameAr;
-    if (!name) continue;
-    const t = swapTextFor(e, id);
-    const line = t ? `${name} (${t})` : name;
-    if (!out.includes(line)) out.push(line);
-  }
-  return out;
-};
-
 /** Closest dishes carry an honest partial status; the missing core names go into optionalAdditions so the
  *  existing "تحتاج إضافة بسيطة" badge lists them. */
 export async function loadClosestDishes(env: Env, entries: LibraryIndexEntry[], ctx: Context, hook?: Record<string, unknown>): Promise<Recipe[]> {
@@ -545,7 +493,7 @@ export async function loadClosestDishes(env: Env, entries: LibraryIndexEntry[], 
         ...r,
         matchStatus: 'needs_small_addition',
         matchedIngredients: e.coreIds.filter((id) => have.has(id)),
-        optionalAdditions: missingSwapNames(e, have),
+        optionalAdditions: missingCoreNames(e.coreIds.filter((id) => !have.has(id)), r.name),
       });
     }
   }
