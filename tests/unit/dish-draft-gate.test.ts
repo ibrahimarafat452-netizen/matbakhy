@@ -18,7 +18,7 @@ const base = (over: Partial<Recipe> = {}): Recipe => ({
   difficulty: 'easy',
   totalTimeMinutes: 40,
   ...(over as object),
-} as Recipe);
+} as unknown as Recipe);
 
 const none = new Set<string>();
 const codes = (r: Recipe, known: Set<string> = none) => dishDraftCodes({ recipe: r, known });
