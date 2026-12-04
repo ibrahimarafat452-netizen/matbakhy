@@ -3,13 +3,13 @@
   "name": "فراخ بالأرز المعمر",
   "recipe": {
     "name": "فراخ بالأرز المعمر",
-    "description": "فراخ مع أرز معمر في الفرن، أكلة أفراح وجمعات.",
+    "description": "أرز معمر بالفراخ في الفرن، بيستوي في اللبن والمرق وبيطلع كريمي والوش دهبي.",
     "mealType": "lunch",
     "dishType": "rice",
     "servings": 4,
-    "prepTimeMinutes": 20,
-    "cookTimeMinutes": 60,
-    "totalTimeMinutes": 80,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 70,
+    "totalTimeMinutes": 85,
     "difficulty": "medium",
     "ingredients": [
       {
@@ -33,14 +33,14 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
-        "name": "لبن أو مية",
-        "quantity": 0.5,
+        "name": "لبن",
+        "quantity": 3,
         "unit": "cup",
-        "ingredientType": "pantry",
+        "ingredientType": "selected",
         "core": false,
         "optional": false
       },
@@ -51,6 +51,14 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
+      },
+      {
+        "name": "قشطة أو كريمة",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
       },
       {
         "name": "ملح",
@@ -88,27 +96,31 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "اسلق الفراخ في مية وبصلة وملح وعود قرفة لحد ما تستوي، واحتفظ بالمرق."
+        "instruction": "اسلق الفراخ في مية وبصلة وملح وعود قرفة لحد ما تستوي، وارفعها واحتفظ بكوب من المرق."
       },
       {
         "order": 2,
-        "instruction": "اغسل الأرز وحمّره في السمن دقيقتين."
+        "instruction": "حمّر الفراخ المسلوقة في معلقة سمن لحد ما تاخد لون دهبي."
       },
       {
         "order": 3,
-        "instruction": "في طاجن حط الأرز وصب مرق الفراخ بنسبة كوبين ونص ونص كوباية لبن وملح."
+        "instruction": "اغسل الأرز كويس وصفّيه من غير نقع."
       },
       {
         "order": 4,
-        "instruction": "حط الفراخ فوق الأرز وغطّي بالقصدير."
+        "instruction": "في طاجن مدهون بالسمن حط الأرز، وصب عليه 3 أكواب لبن سخن مع كوب المرق والملح والفلفل والبهارات، وقلّب برفق."
       },
       {
         "order": 5,
-        "instruction": "ادخله فرن 180 درجة 30 دقيقة لحد ما الأرز يستوي ويشرب المرق."
+        "instruction": "حط الفراخ فوق الأرز ووزّع معلقة سمن وقشطة على الوش، وغطّي الطاجن بالقصدير."
+      },
+      {
+        "order": 6,
+        "instruction": "ادخله فرن 180 درجة 40 دقيقة، وشيل القصدير في آخر 10 دقايق لحد ما الأرز يشرب اللبن ويستوي والوش يتحمّر. اتأكد إن الفراخ استوت من جوه والعصارة صافية."
       }
     ],
     "tips": [
-      "اغسل الأرز وحمّره في السمن دقيقتين قبل المرق، وغطّي الطاجن بالقصدير كويس عشان الأرز يستوي بالبخار."
+      "ماتنقعش الأرز، لأن المعمر بيستوي ببطء في اللبن والمرق، وغطّي الطاجن أول 30 دقيقة عشان الأرز مايشفش."
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
