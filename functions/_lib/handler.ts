@@ -290,7 +290,12 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
           // We do not have the dish she typed. Never a dead end, and never a claim that we do (main 2026-12-04): the
           // screen says plainly that the name is not in the library and that these are library dishes instead.
           const serveUnreviewed = env.LIBRARY_SERVE_UNREVIEWED === '1';
-          const pick = index.filter((e) => (e.hasContent === true || e.id.startsWith('live:')) && (serveUnreviewed || e.reviewed)).slice(0, 3);
+          // Egyptian dishes first: a home cook in Cairo asked for سوشي and gets Egyptian food, not a random world dish
+          const eg = (c?: string) => c === 'مصري' || c === 'egyptian';
+          const pick = index
+            .filter((e) => (e.hasContent === true || e.id.startsWith('live:')) && (serveUnreviewed || e.reviewed))
+            .sort((a, b) => Number(eg(b.cuisine)) - Number(eg(a.cuisine)))
+            .slice(0, 3);
           const alt = pick.length ? (await Promise.all(pick.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x) : [];
           if (alt.length) { dishes = alt; model = 'library-closest'; dishNotInLibrary = true; }
         }
