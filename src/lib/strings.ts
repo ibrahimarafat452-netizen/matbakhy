@@ -21,6 +21,7 @@ export const t = {
   empty: { title: 'لسه مفيش حاجة هنا', hint: 'أول ما تضيف حاجة هتلاقيها هنا.' },
   error: { title: 'حصلت مشكلة', hint: 'جرّب تاني بعد شوية.' },
   api: {
+    methodNotAllowed: 'الطريقة دي مش مدعومة هنا.',
     errors: {
       INVALID_REQUEST: 'الطلب فيه حاجة مش مظبوطة.',
       RATE_LIMITED: 'وصلت للحد المسموح.',
