@@ -29,6 +29,21 @@ describe('sides fit the dish', () => {
     expect(fitFor(pick('eggs'))!.ids[0]).toBe('tomato_cuke');
     expect(['green_salad', 'tomato_cuke']).toContain(fitFor(pick('rice'))!.ids[0]);
   });
+  it('Ibrahim 12-04: fried never gets tahini and yogurt together; bean-and-meat stews are served like stews; pickles only where they belong', () => {
+    for (const d of lib.filter((x) => x.dishType === 'fried')) { const f = fitFor(d)!.ids; expect(f.includes('tahini_salad') && f.includes('yogurt_salad'), d.id).toBe(false); expect(f, d.id).not.toContain('tahini_salad'); }
+    const f = (id: string) => fitFor(lib.find((x) => x.id === id)!)!.ids;
+    for (const id of ['mt-033', 'eg-105', 'eg-106', 'mt-118', 'lt-003', 'eg-111', 'tb-112']) expect(f(id)[0], id).toBe('white_rice');
+    expect(f('eg-001')).not.toContain('white_rice');
+    for (const d of lib) { const x = fitFor(d); if (x?.ids.includes('pickles')) expect(/ساندوتش|حواوشي|شاورما|كبدة|برجر|هامبرجر|هوت دوج|جيروس|بسطرمة|فول|طعمية|فلافل|سجق/.test(d.name) && !/مخلل/.test(d.name), d.id).toBe(true); }
+  });
+  it('review fixes: pasta-named fish dish gets pasta sides, salted fish no tahini/rice, rice pudding none, stew never yogurt', () => {
+    const f = (id: string) => fitFor(lib.find((x) => x.id === id)!);
+    expect(f('mt-094')!.ids).not.toContain('white_rice');
+    expect(f('eg-561')!.ids).not.toContain('tahini_salad');
+    expect(f('eg-561')!.ids).not.toContain('white_rice');
+    expect(f('hm-029')).toBeNull();
+    for (const d of lib.filter((x) => x.dishType === 'stew')) expect(fitFor(d)!.ids, d.id).not.toContain('yogurt_salad');
+  });
   it('not one fixed set: across the library, many different side sets per type', () => {
     for (const t of ['stew', 'rice', 'grill', 'fish', 'legumes']) {
       const sets = new Set(lib.filter((d) => d.dishType === t).map((d) => ids(d).join(',')));
