@@ -197,7 +197,7 @@ export const CATALOG: readonly Ingredient[] = [
   e('orange_blossom_water', 'ماء زهر', 'extras', 'typing', ['ماء الزهر', 'orange blossom water']),
   e('fresh_coriander', 'كزبرة خضرا', 'extras', 'pantry', ['كزبرة خضراء', 'كزبرة بلدي', 'fresh coriander', 'cilantro', 'كزبرة', 'كزبرة خضرة', 'كزبرة مفرومة']),
   e('dill', 'شبت', 'extras', 'pantry', ['شبت طازج', 'dill']),
-  e('arugula', 'جرجير', 'vegetables', 'secondary', ['جرجير بلدي', 'arugula', 'rocket']),
+  e('arugula', 'جرجير', 'vegetables', 'typing', ['جرجير بلدي', 'arugula', 'rocket']),
   e('cloves', 'قرنفل', 'extras', 'pantry', ['قرنفل صحيح', 'cloves']),
   e('onion_powder', 'بصل بودرة', 'extras', 'pantry', ['بصل بودر', 'onion powder']),
   e('garlic_powder', 'ثوم بودرة', 'extras', 'pantry', ['ثوم بودر', 'garlic powder']),
