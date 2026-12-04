@@ -173,14 +173,15 @@ describe('aliases and roles', () => {
     expect(matchCatalog('معجون طماطم')?.id).toBe('tomato_paste');
   });
   it('typing entries match text only and never display (v4)', () => {
-    for (const id of ['tahini', 'fresh_herbs', 'olive_oil']) {
+    for (const id of ['tahini', 'fresh_herbs']) {
       expect(roleOf(id), id).toBe('typing');
       expect(selectable().some((i) => i.id === id), id).toBe(false);
     }
     expect(matchCatalog('قشطة')?.id).toBe('cream');
     expect(matchCatalog('طحينة')?.id).toBe('tahini');
     // lemon/parsley/tomato paste moved to pantry in v4
-    for (const id of ['lemon', 'parsley', 'tomato_paste']) expect(roleOf(id), id).toBe('pantry');
+    // olive and sesame oil joined the pantry set in v5 (owner rule: oil is assumed; QA 3 2026-12-05 «ناقصك زيت زيتون»)
+    for (const id of ['lemon', 'parsley', 'tomato_paste', 'olive_oil', 'sesame_oil']) expect(roleOf(id), id).toBe('pantry');
   });
   it('pantry defaults exist and are not selectable chips', () => {
     for (const id of [
