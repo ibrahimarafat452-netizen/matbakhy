@@ -10,7 +10,7 @@ export function StoryContent({ id, withExtras, onClose }: { id: string; withExtr
   return (
     <div>
       <p className="text-[14px] font-bold text-ink-soft">{st.city}</p>
-      <ul className="mt-2 space-y-3">{st.lines.map((l) => <li key={l} className="text-[16px] leading-[1.8] text-ink">{l}</li>)}</ul>
+      <ul className="mt-2 space-y-4">{st.lines.map((l) => <li key={l} className="text-[17px] leading-[1.9] text-ink">{l}</li>)}</ul>
       {extras.length > 0 && (
         <section className="mt-5" aria-labelledby="extras-h">
           <h3 id="extras-h" className="text-[16px] font-extrabold text-olive">{M.extrasHead}</h3>
@@ -24,7 +24,7 @@ export function StoryContent({ id, withExtras, onClose }: { id: string; withExtr
           </ul>
         </section>
       )}
-      <button type="button" onClick={onClose} className="touch mt-5 h-12 w-full rounded-full border-[1.5px] border-olive text-[16px] font-bold text-olive">{M.close}</button>
+      <button type="button" onClick={onClose} className="touch mb-2 mt-6 h-12 w-full rounded-full border-[1.5px] border-olive text-[16px] font-bold text-olive">{M.close}</button>
     </div>
   );
 }
@@ -32,5 +32,5 @@ export function StoryContent({ id, withExtras, onClose }: { id: string; withExtr
 /** The same story sheet, opened from a recipe screen. Loaded on tap only. */
 export default function DishStorySheet({ id, onClose }: { id: string; onClose: () => void }) {
   const st = STORY_BY_ID[id];
-  return <Sheet open onClose={onClose} title={st?.dish ?? ''}><StoryContent id={id} onClose={onClose} /></Sheet>;
+  return <Sheet open onClose={onClose} title={st?.dish ?? ''} closeLabel={M.close}><StoryContent id={id} onClose={onClose} /></Sheet>;
 }

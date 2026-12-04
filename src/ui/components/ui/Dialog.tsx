@@ -5,7 +5,7 @@ import { S } from '../../strings/ar';
 
 function Overlay({ open, onClose, children, sheet }: { open: boolean; onClose: () => void; children: ReactNode; sheet?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); ref.current?.querySelector<HTMLElement>('button')?.focus(); return () => window.removeEventListener('keydown', k); }, [open, onClose]);
+  useEffect(() => { if (!open) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); ref.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true }); /* no scroll to the focused button: a long sheet opens at its top (owner 2026-12-05) */ return () => window.removeEventListener('keydown', k); }, [open, onClose]);
   return (
     <AnimatePresence>
       {open && (
@@ -29,14 +29,19 @@ export function ConfirmDialog({ open, title, text, confirmLabel, cancelLabel = S
     </Overlay>
   );
 }
-export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+export function Sheet({ open, onClose, title, children, closeLabel }: { open: boolean; onClose: () => void; title: string; children: ReactNode; closeLabel?: string }) {
   // The panel owns the height: title stays put, the body scrolls inside it, and the close button comes last.
   // Without this the sheet could grow past the viewport and the bottom of a long story was cut off.
   return (
     <Overlay open={open} onClose={onClose} sheet>
       <div className="flex max-h-[calc(100dvh-2rem)] min-h-0 flex-col">
-        <h2 className="section-title mb-4 shrink-0">{title}</h2>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">{children}</div>
+        {closeLabel ? (
+          <div className="mb-3 flex shrink-0 items-start justify-between gap-3">
+            <h2 className="section-title">{title}</h2>
+            <button type="button" onClick={onClose} aria-label={closeLabel} className="touch flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-olive/60 text-[20px] leading-none text-olive">×</button>
+          </div>
+        ) : <h2 className="section-title mb-4 shrink-0">{title}</h2>}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+8px)]">{children}</div>
       </div>
     </Overlay>
   );
