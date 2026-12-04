@@ -55,3 +55,28 @@ describe('closest names on a miss', () => {
     expect(closestDishes(idx, 'سوشي سالمون').map((x) => x.name)).toEqual([]);
   });
 });
+
+/** R10 (auditor 2026-12-04): bare «كبدة» led with «كبدة فراخ». A dish that adds a protein the cook did not type
+ *  waits behind the dishes that add none, so «كبدة» finds the liver dishes and «كبدة فراخ» still shows. */
+describe('a name that adds a protein the cook did not type does not lead', () => {
+  it('«كبدة» leads with the liver dishes, not «كبدة فراخ»', () => {
+    const r = searchDishes(idx, 'كبدة', 6);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r[0]!.name).not.toBe('كبدة فراخ');
+    expect(r[0]!.name).toContain('كبدة');
+  });
+
+  it('the same for the ه spelling', () => {
+    const r = searchDishes(idx, 'كبده', 6);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r[0]!.name).not.toBe('كبدة فراخ');
+  });
+
+  it('«كبدة فراخ» typed in full still finds itself first', () => {
+    expect(searchDishes(idx, 'كبدة فراخ', 6)[0]!.name).toBe('كبدة فراخ');
+  });
+
+  it('a name that adds no protein is not pushed back: «كبدة إسكندراني» still leads with itself', () => {
+    expect(searchDishes(idx, 'كبدة إسكندراني', 6)[0]!.name).toBe('كبدة إسكندراني');
+  });
+});

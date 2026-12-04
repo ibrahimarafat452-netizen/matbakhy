@@ -26,6 +26,9 @@ export const DISH_ALIASES: Record<string, string[]> = {
   'مكرونة بالصلصة': ['معكرونة', 'باستا'],
 };
 
+/** Proteins a dish name can add that the cook did not type: «كبدة» must not lead with «كبدة فراخ». */
+const PROTEIN_WORDS = ['فراخ', 'دجاج', 'لحمة', 'لحم', 'سمك', 'جمبري', 'روبيان', 'بطة', 'حمام', 'كفتة', 'سجق'];
+
 const norm = (s: string) => normalizeText(s).replace(/[()،,.؟?!"'-]/g, ' ').replace(/\s+/g, ' ').trim();
 const words = (s: string) => norm(s).split(' ').filter(Boolean).map((w) => (w.length > 5 && w.startsWith('بال') ? w.slice(3) : w.length > 5 && (w.startsWith('بل') || w.startsWith('با')) ? w.slice(2) : w.length > 3 && w.startsWith('ال') ? w.slice(2) : w));
 
@@ -96,8 +99,14 @@ export function searchDishes(index: DishEntry[], query: string, limit = 6): Dish
   // «كشرى» still find كشري.
   const best = hits.reduce((m, h) => Math.max(m, h.score), 0);
   const kept = best >= 80 ? hits.filter((h) => h.score >= 80) : hits;
+  // R10 (auditor 2026-12-04): «كبدة» led with «كبدة فراخ». A hit whose name adds a protein the cook did not type
+  // waits behind the hits that add none, so bare «كبدة» finds the liver dishes first and «كبدة فراخ» still shows.
+  const addsProtein = (name: string): number => {
+    const nw = words(name);
+    return PROTEIN_WORDS.some((w) => nw.includes(w)) && !PROTEIN_WORDS.some((w) => qw.includes(w)) ? 1 : 0;
+  };
   // shorter names first on ties: «فول» finds plain فول before long variants
-  return kept.sort((a, b) => b.score - a.score || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar')).slice(0, limit);
+  return kept.sort((a, b) => b.score - a.score || addsProtein(a.name) - addsProtein(b.name) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar')).slice(0, limit);
 }
 
 /** On a miss: the closest names by the best per-word edit distance, so the user sees something to tap. */

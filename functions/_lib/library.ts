@@ -120,9 +120,15 @@ export const MIN_COVERAGE = 0.5;
 function rank(cands: Cand[], ctx: Context): Cand[] {
   const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
   const idx = new Map(cands.map((c, n) => [c.e.id, n]));
+  // R10 (auditor 2026-12-04): a cold starter led a fish pick - سيفيتشي came back as the first suggestion for سمك.
+  // When the cook picks a protein, a salad or a dip is never the dish to lead with; it stays in the list, below the
+  // cooked dishes. With no protein in the pick (a salad of vegetables) nothing is demoted.
+  const proteinPicked = pickedProteins(new Set(ctx.selected.map((s) => s.key))).length > 0;
+  const starter = (e: LibraryIndexEntry): number => Number(proteinPicked && (e.dishType === 'salad' || e.dishType === 'dip'));
   return [...cands].sort((a, b) =>
     Number(b.e.reviewed) - Number(a.e.reviewed)
     || Number(!mealOk(a.e, ctx.mealType)) - Number(!mealOk(b.e, ctx.mealType)) // a dish of the meal the cook chose leads
+    || starter(a.e) - starter(b.e)
     || a.missing - b.missing
     || b.coverage - a.coverage
     || Number(recent.has(normalizeText(a.e.name))) - Number(recent.has(normalizeText(b.e.name)))
@@ -258,8 +264,11 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
   // answer with a shrimp dish, never with a rice dish that only matched the carb (QA round 9, dinner protein sweep).
   const proteinHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
   const byProtein = proteins.length > 0;
+  // R10: the same starter rule as rank(), applied here too - this final sort overrides the ranked order, so a salad
+  // was free to lead again (سيفيتشي came back first for سمك at dinner).
+  const starterRank = (e: LibraryIndexEntry): number => Number(byProtein && (e.dishType === 'salad' || e.dishType === 'dip'));
   return diversify(rank(cands, ctx), limit).sort((a, b) =>
-    (byProtein ? proteinHits(b) - proteinHits(a) : 0) || coreHits(b) - coreHits(a) || proteinHits(b) - proteinHits(a) || missingOf(a) - missingOf(b));
+    starterRank(a) - starterRank(b) || (byProtein ? proteinHits(b) - proteinHits(a) : 0) || coreHits(b) - coreHits(a) || proteinHits(b) - proteinHits(a) || missingOf(a) - missingOf(b));
 }
 
 /** Levenshtein distance capped: true when `a` and `b` are at most `cap` edits apart. */
@@ -386,8 +395,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // A protein the cook picked is never answered with a dish that ignores it: the dish using that protein comes first
   // among equally good near misses (QA round 9).
   const proteinOf = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
+  // R10: this final sort overrides the ranked order, so the starter rule has to hold here as well.
+  const starterNear = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
   let near = rankForDay(cands.filter((c) => c.missing > 0), ctx, seed)
-    .sort((a, b) => scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing);
+    .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing);
   let dropped: string[] = [];
   if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
     // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
