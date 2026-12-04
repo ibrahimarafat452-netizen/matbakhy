@@ -50,7 +50,7 @@ export function MascotCue({ moment, className = '', inView = false, floatClass, 
           <motion.button key={moment} type="button" aria-label="قفل" onClick={hide} className="pointer-events-auto absolute inset-0 block select-none bg-transparent p-0 outline-none [-webkit-tap-highlight-color:transparent] focus:outline-none" style={{ transformOrigin: '50% 100%' }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.88 }} animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, transition: { duration: 0.22 } }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-            <img src={MASCOT.src[cfg.pose]} alt="" width={w} height={h} draggable={false} decoding="async" className="block h-full w-full" />
+            <img src={MASCOT.src[cfg.pose]} alt="" width={w} height={h} draggable={false} decoding="async" className={"block h-full w-full" + (reduce ? "" : " m-bob")} />
             {cfg.text && (
               <span role="status" className={`absolute ${cfg.bubble === 'side' || cfg.bubble === 'start' ? '' : 'end-0'} ${cfg.bubble === 'side' ? 'w-[172px]' : 'w-[190px]'} rounded-xl bg-surface px-2.5 py-1.5 text-start text-[13px] font-medium leading-snug text-ink shadow-[0_1px_4px_rgba(41,40,32,0.12)] ${cfg.bubble === 'below' ? 'top-full mt-1' : cfg.bubble === 'side' ? 'end-full top-1/2 me-2.5 -translate-y-1/2' : cfg.bubble === 'start' ? 'start-full top-1/2 ms-2.5 -translate-y-1/2' : 'bottom-full mb-1'}`}>{cfg.text}{(cfg.bubble === 'side' || cfg.bubble === 'start') && <span aria-hidden className={`absolute ${cfg.bubble === 'side' ? '-end-1' : '-start-1'} top-1/2 h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-surface`} />}</span>
             )}
