@@ -44,8 +44,12 @@ function StepBlock({ text, seconds, uses }: { text: string; seconds?: number; us
         <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
         <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
       </div>
-      <p className={`relative font-medium leading-[1.5] ${text.length > 150 ? 'text-[23px]' : text.length > 95 ? 'text-[26px]' : 'text-[30px]'} max-[360px]:text-[22px]`}>{text}</p>
-      {uses && uses.length ? <ul className="relative mt-5 flex flex-wrap gap-2" aria-label="المكونات">{uses.map((u) => <li key={u} className="rounded-full bg-cream/15 px-3 py-1 text-[15px] text-cream/90">{u}</li>)}</ul> : null}
+      {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
+          gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
+      <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: '14px 16px' } : undefined}>
+        <p className={`relative font-medium leading-[1.5] ${text.length > 150 ? 'text-[23px]' : text.length > 95 ? 'text-[26px]' : 'text-[30px]'} max-[360px]:text-[22px]`}>{text}</p>
+        {uses && uses.length ? <ul className="relative mt-4 flex flex-wrap gap-2" aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full px-3 py-1 text-[15px] text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
+      </div>
       {seconds ? <div className="mt-4"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 150 : 200} stroke={window.innerWidth <= 360 ? 8 : 10} light /></div> : null}
     </>
   );
