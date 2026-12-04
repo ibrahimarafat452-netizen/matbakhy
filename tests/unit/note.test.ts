@@ -91,3 +91,17 @@ describe('per-dish rating note (2026-12-04)', () => {
     expect(b.dishId).toBeUndefined(); expect(b.dishName).toBeUndefined();
   });
 });
+
+describe('app suggestion (2026-12-04)', () => {
+  beforeEach(() => resetGateMemory());
+  it('stores a text-only suggestion, rejects an empty one, counts in the same daily cap', async () => {
+    const kv = new FakeKV();
+    const post = (b: object) => onRequestPost({ request: new Request('https://s.test/api/note', { method: 'POST', body: JSON.stringify(b) }), env: mkEnv(kv) });
+    expect((await post({ kind: 'suggestion', text: '' })).status).toBe(400);
+    expect((await post({ text: 'بدون نجوم' })).status).toBe(400);
+    expect((await post({ kind: 'suggestion', text: 'ضيفوا وضع ليلي https://x.test' })).status).toBe(200);
+    const es = [...kv.m.entries()].filter(([k]) => k.startsWith('nt:2') && !k.startsWith('nt:c:')).map(([, v]) => JSON.parse(v));
+    expect(es.length).toBe(1);
+    expect(es[0]).toMatchObject({ kind: 'suggestion' }); expect(es[0].text).not.toContain('http'); expect(es[0].stars).toBeUndefined();
+  });
+});

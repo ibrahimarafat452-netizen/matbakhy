@@ -110,6 +110,7 @@ export const S = {
   scene: { greetMorning: 'صباح الفل!', greetAfternoon: 'عصاريّة حلوة!', greetEvening: 'مساء الفل!', greetNight: 'بالهنا!' },
   settings: {
     title: 'الإعدادات', pantry: 'أساسيات المطبخ', pantryHint: 'حاجات بنفترض إنها موجودة عندك دايمًا.', editStaples: 'عدّل الأساسيات', usual: 'مكوناتي المعتادة', usualHint: 'بنضيفها بضغطة واحدة وقت اختيار المكونات.',
+    suggest: 'اقتراح للتطبيق', suggestHint: 'عندك فكرة أو حاجة تتحسّن؟ اكتبها هنا', suggestPlaceholder: 'اكتب اقتراحك…', suggestSend: 'ابعت الاقتراح', suggestDone: 'وصل اقتراحك، شكرًا من القلب', suggestFail: 'مقدرناش نبعت. جرّب تاني',
     addHint: 'ضيف حاجة', clear: 'امسح بيانات التطبيق', clearTitle: 'تمسح كل بياناتك؟', clearText: 'هيتمسح المفضلة والسجل والاختيارات. ده مش بيرجع.', cleared: 'اتمسح كل حاجة',
     about: `عن ${APP_NAME}`, install: 'ثبّت التطبيق', installText: 'من قايمة المتصفح اختار "إضافة إلى الشاشة الرئيسية" وهتفتحه زي أي تطبيق.',
     version: 'الإصدار', dev: 'حالات الشاشات (للتجربة)', devHint: 'غيّر حالة أي شاشة عشان تشوف التحميل والفاضي والخطأ.',

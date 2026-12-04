@@ -20,8 +20,8 @@ export const onRequestGet = async ({ request, env }: PagesContext<Env>) => {
     try {
       const v = await env.QUOTA_KV.get(name);
       if (!v) continue;
-      const e = JSON.parse(v) as { stars?: number; text?: string; ts?: string; dishId?: string; dishName?: string };
-      rows.push(`<tr><td>${esc(e.ts ?? '')}</td><td>${typeof e.stars === 'number' ? `${e.stars}/5` : ''}</td><td>${esc(e.dishName ?? e.dishId ?? '')}</td><td>${esc(e.text ?? '')}</td></tr>`);
+      const e = JSON.parse(v) as { stars?: number; text?: string; ts?: string; dishId?: string; dishName?: string; kind?: string };
+      rows.push(`<tr><td>${esc(e.ts ?? '')}</td><td>${e.kind === 'suggestion' ? 'اقتراح' : typeof e.stars === 'number' ? `${e.stars}/5` : ''}</td><td>${esc(e.dishName ?? e.dishId ?? '')}</td><td>${esc(e.text ?? '')}</td></tr>`);
     } catch { /* skip a malformed entry */ }
   }
   const html = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ملاحظات مطبخي</title>

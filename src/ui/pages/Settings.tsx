@@ -1,16 +1,41 @@
-import { ChevronRight, Clock, Download, Heart, Info, Trash2, X } from 'lucide-react';
+import { ChevronRight, Clock, Download, Heart, Info, Lightbulb, Trash2, X } from 'lucide-react';
 import { UX2, WORLD } from '../components/world/worldFlag';
 import { Ux2Settings } from '../components/ux2/Ux2Settings';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TopBar } from '../components/layout/TopBar';
 import { ToggleChip } from '../components/ui/Chip';
+import { Button } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Dialog';
 import { useSettings } from '../hooks/useSettings';
 import { useStore, type DevScreen, type ViewState } from '../app/store';
 import { CATALOG } from '../mock/ingredients';
 import { S } from '../strings/ar';
 import { USING_MOCK } from '../mock/flag';
+
+/** App-wide suggestion box (Ibrahim via main 2026-12-04). Text only, 280 chars, POST /api/note {kind:'suggestion'}; nothing stored on the device. */
+function SuggestBox() {
+  const { pushToast } = useStore();
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState(false);
+  const send = async () => {
+    setBusy(true); setErr(false);
+    try {
+      const r = await fetch('/api/note', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'suggestion', text: text.trim() }) });
+      if (!r.ok) throw new Error(String(r.status));
+      setText(''); pushToast(S.settings.suggestDone);
+    } catch { setErr(true); } finally { setBusy(false); }
+  };
+  return (
+    <div className="space-y-2 border-b border-line px-4 py-3">
+      <p className="text-base text-ink-soft">{S.settings.suggestHint}</p>
+      <textarea value={text} maxLength={280} onChange={(e) => setText(e.target.value)} placeholder={S.settings.suggestPlaceholder} aria-label={S.settings.suggest} className="min-h-24 w-full rounded-card border border-line bg-surface p-3 text-base" />
+      {err && <p role="alert" className="text-sm text-danger">{S.settings.suggestFail}</p>}
+      <Button onClick={send} disabled={busy || !text.trim()} className="w-full">{S.settings.suggestSend}</Button>
+    </div>
+  );
+}
 
 function Row({ icon: I, label, to, onClick }: { icon: typeof Info; label: string; to?: string; onClick?: () => void }) {
   const inner = <><I size={20} aria-hidden className="text-olive" /><span className="flex-1 text-base font-medium">{label}</span><ChevronRight size={18} aria-hidden className="text-ink-soft" /></>;
@@ -25,6 +50,7 @@ export default function Settings() {
   const [staples, setStaples] = useState(false);
   const [about, setAbout] = useState(false);
   const [install, setInstall] = useState(false);
+  const [suggest, setSuggest] = useState(false);
   const devShown = USING_MOCK && taps >= 5;
   const screens = Object.keys(S.settings.devScreens) as DevScreen[];
   return (
@@ -44,6 +70,8 @@ export default function Settings() {
         <section className="overflow-hidden rounded-card border border-line bg-surface" aria-label="المزيد">
           <Row icon={Download} label={S.settings.install} onClick={() => setInstall((x) => !x)} />
           {install && <p className="border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft">{S.settings.installText}</p>}
+          <Row icon={Lightbulb} label={S.settings.suggest} onClick={() => setSuggest((x) => !x)} />
+          {suggest && <SuggestBox />}
           <Row icon={Info} label={S.settings.about} onClick={() => setAbout((x) => !x)} />
           {about && <div className="space-y-2 border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft"><p>{USING_MOCK ? S.settings.aboutBodyDemo : S.settings.aboutBody}</p><p className="text-ink">{S.app.credit}</p></div>}
           <Row icon={Trash2} label={S.settings.clear} onClick={() => setClear(true)} />
