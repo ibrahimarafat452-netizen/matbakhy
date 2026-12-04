@@ -42,16 +42,14 @@ describe('turnstile token minting', () => {
   beforeEach(() => { vi.useFakeTimers(); api = installApi(installDom()); });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
-  it('no background mint while /api/health says the dish AI is off; a tap still mints on demand', async () => {
+  it('no mint at all while /api/health says the dish AI is off: no background prefetch and no challenge card on a tap', async () => {
     const m = await load(false);
     m.prefetchTurnstile();
     await flush();
     expect(api.render).not.toHaveBeenCalled();
-    const p = m.getTurnstileToken();
+    expect(await m.getTurnstileToken()).toBeNull();
     await flush();
-    expect(api.render).toHaveBeenCalledTimes(1);
-    api.widgets[0]!.callback('tok-x');
-    expect(await p).toBe('tok-x');
+    expect(api.render).not.toHaveBeenCalled();
   });
 
   it('renders a fresh widget per mint, resolves its token, removes the widget', async () => {

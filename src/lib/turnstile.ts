@@ -218,6 +218,10 @@ function takeReady(): string | null {
 /** Returns a fresh single-use token, or null when Turnstile is not configured or could not be minted. */
 export async function getTurnstileToken(): Promise<string | null> {
   if (!SITE_KEY) return null;
+  // The token guards the AI path only. While the server says the dish AI is off, a tap-time mint would only raise a visible
+  // challenge card over the app for a token nothing uses (owner 2026-12-05: the card sat over the dish story sheet): send
+  // without one, exactly as a phone whose mint failed already does. When dishAI reads true the mint happens as before.
+  if (dishAiOn === false) return null;
   // Never make a real user wait long: use a ready token, else wait for the in-flight/new mint for at most
   // WAIT_BUDGET_MS. The mint keeps running in the background, so the next tap usually finds a token.
   if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
