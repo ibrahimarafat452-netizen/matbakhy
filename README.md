@@ -21,28 +21,39 @@ fallbacks — any subset works, missing providers are skipped). Provider chain, 
 rules, and defaults: `functions/_lib/providers.ts` + `functions/_lib/chain.ts`.
 Smoke-test the real chain: `npm run smoke:ai`.
 
-## Deploy
+## Release (production)
 
-See `docs/DEPLOYMENT.md` (Cloudflare Pages + KV + Turnstile, step by step).
+One command, from a clean committed tree:
+
+```sh
+CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=d6a3743e50da5ad2035ca05fbd449d4e scripts/release-production.sh
+```
+
+It runs the tests and tsc, builds with the production flags, deploys with the production KV id and library/dish flags
+(a temporary copy of `wrangler.toml`, restored afterwards), and checks `/api/health`. Then add a line to `RELEASES.md`.
+The Pages project has NO Git integration: pushing to GitHub does not deploy. Read the traps in `RELEASES.md` first.
+Rollback: `ROLLBACK.md` (dashboard > Pages > matbakhy > Deployments > previous deployment > Rollback). Setup details:
+`docs/DEPLOYMENT.md`. The version shown in Settings is `src/version.ts`.
 
 ## Architecture (map)
 
-- `src/contract/` — the shared API contract (schemas, taxonomy snapshot, storage types,
-  README + CHANGELOG). Single source of truth; `src/lib/recipe-engine/schema.ts` re-exports it.
-- `functions/` — the API (Pages Functions): `api/recipes/generate`, `api/quota`, `api/health`.
-  `_lib/` holds validation, sanitization, prompt building, the provider chain + circuit
-  breaker, quota/rate limiting (device daily, hashed-IP daily, burst, optional global cap),
-  and the mock provider (dev/test only, never presented as real).
-- `src/lib/` — client libs: API client (typed errors, Turnstile flow), strings (all user
-  text, Egyptian Arabic), taxonomy, PWA (SW registration, update banner, install prompt),
-  reportError (thin hook, no vendor).
-- `src/pages/`, `src/components/`, `src/features/` — UI. Design is the owner's.
-- `scripts/` — build-icons (SVG -> PNG icons), build-sw (service worker), smoke-ai, contrast.
-- `tests/unit`, `tests/integration`, `tests/e2e` — vitest + Playwright.
+- `src/contract/` - the shared API contract (schemas, taxonomy snapshot, storage types). Single source of truth;
+  `src/lib/recipe-engine/schema.ts` re-exports it.
+- `functions/` - the API (Pages Functions): `api/recipes/generate`, `api/quota`, `api/health`, `_middleware.ts`.
+  `_lib/` holds `handler.ts` (the request pipeline), `chain.ts` (provider chain, retries, quality gates),
+  `dish-quality.ts` (method and language gates for AI dishes), `library.ts` (library matching and ranking),
+  `prompt.ts`, `providers.ts`, `quota.ts` (device/IP/burst/global limits).
+- `src/lib/` - client libs: API client (typed errors, Turnstile flow), `library/dishSearch.ts` (offline dish-name search),
+  taxonomy, strings, PWA, storage.
+- `src/ui/` - screens (`pages/`), components, Arabic copy (`strings/ar.ts`, `components/*/copy.ts`), app store.
+- `public/library/` - the dish library: one file per dish in `dish/` is the source of truth, `index.json` mirrors it.
+- `scripts/` - build-sw, release-production.sh, live-hash.sh, audits. `ops/scratch/` - old one-off probe and screenshot
+  scripts, kept for history, not part of the build.
+- `tests/unit`, `tests/integration`, `tests/audit`, `tests/e2e` - vitest and Playwright.
 
 ## Hard rules (from the spec)
 
 No accounts, no payments, no nutrition numbers, no health claims, no fake ratings. The AI
 API key is server-side only. Raw AI output is never shown (validated + sanitized first).
 The mock provider is for development and tests only. The app name lives in exactly one
-place: `src/app/config.ts`.
+place: `src/ui/strings/ar.ts` (`app.name`).

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# One-command production release for matbakhy. Run from the repo root on a clean, committed tree:
+#   CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... scripts/release-production.sh
+# Why a script: `wrangler pages deploy` REPLACES the project's plain-text env with wrangler.toml [vars], and the repo
+# toml carries the preview KV id and none of the library/dish flags. This builds with the production flags, deploys with
+# a temporary copy of the toml (production KV id + flags), restores the toml, and checks /api/health.
+# Secrets (GEMINI/GROQ/OPENROUTER/CF_AI/TURNSTILE/DEVICE_SECRET/IP_SALT/VAPID) live in the Pages project and survive
+# deploys. NEVER PATCH the project env with values read back from the API: secrets come back redacted and would be wiped.
+set -euo pipefail
+: "${CLOUDFLARE_API_TOKEN:?set CLOUDFLARE_API_TOKEN}" "${CLOUDFLARE_ACCOUNT_ID:?set CLOUDFLARE_ACCOUNT_ID}"
+PROD_KV=0eab7d0ddb9445c89ef5b01cd60f0d89
+PREVIEW_KV=862793666a31490a84f7cd01bce89962
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "tree has uncommitted changes"; exit 1; }
+SHA=$(git rev-parse --short HEAD)
+npm test --silent
+npx tsc --noEmit
+VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 VITE_DISH_AI=1 \
+  VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGbRmw_4IzQm6qad npx vite build
+trap 'git checkout -- wrangler.toml' EXIT
+sed -i "s/$PREVIEW_KV/$PROD_KV/; /^\[vars\]/a LIBRARY_MULTI = \"1\"\nLIBRARY_ENRICH = \"1\"\nLIBRARY_SERVE_UNREVIEWED = \"1\"\nDISH_AI_ENABLED = \"1\"" wrangler.toml
+npx wrangler pages deploy dist --project-name matbakhy --branch main --commit-hash "$SHA"
+curl -fsS https://matbakhy.pages.dev/api/health; echo
+echo "released $SHA. Add a line to RELEASES.md. Rollback: Cloudflare dashboard > Pages > matbakhy > Deployments > pick the previous one > Rollback."
