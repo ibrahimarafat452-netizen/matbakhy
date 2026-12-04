@@ -49,7 +49,7 @@ const noLeaks = (name, text) => check(`${name}: no key material in response`, !K
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
-      ingredients: [{ name: 'جرجير', role: 'main' }],
+      ingredients: [{ name: 'كيوي', role: 'main' }, { name: 'جوز الهند', role: 'main' }], // not pantry, nothing in the library: the only shape that reaches the challenge (a pantry item alone now answers 422 before it)
       mealType: 'any', servings: 2,
       preferences: { healthy: false, quick: false },
       excludedRecipeNames: [], count: 1,
