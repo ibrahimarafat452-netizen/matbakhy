@@ -4,12 +4,16 @@ import { loadTags } from '@/lib/library/tags';
 import { loadLocalDish, savedDishes } from '@/lib/library/localMatch';
 import { readRecent } from '../../hooks/recentDishes';
 
-type PickEntry = { id: string; name?: string; reviewed?: boolean; hasContent?: boolean; mealTypes?: string[] };
+type PickEntry = { id: string; name?: string; reviewed?: boolean; hasContent?: boolean; mealTypes?: string[]; cuisine?: string };
+/** The surprise must feel like مطبخ سندس: Egyptian dishes only (tag in the index). Foreign dishes stay reachable by search. */
+export const isEgyptianDish = (d: { cuisine?: string }): boolean => d.cuisine === 'مصري' || d.cuisine === 'egyptian';
 
 /** The pool a surprise draws from: dishes with content, fitting the meal when any do, minus dishes shown recently
  *  (only while something else is left, so the pool is never emptied by the recent list). Pure, so it is unit tested. */
 export function surprisePool<T extends PickEntry>(idx: T[], meal: string, recent: string[] = []): T[] {
-  const ok = idx.filter((d) => d.hasContent === true); // the badge is display only (2026-12-04): any dish with a recipe can be the surprise
+  const withContent = idx.filter((d) => d.hasContent === true);
+  const egy = withContent.filter(isEgyptianDish);
+  const ok = egy.length ? egy : withContent; // an index with no Egyptian tags at all keeps the old behaviour. The reviewed badge is display only (2026-12-04): any dish with a recipe can be the surprise
   const fit = ok.filter((d) => !d.mealTypes || d.mealTypes.includes(meal));
   const base = fit.length ? fit : ok;
   const seen = new Set(recent);
