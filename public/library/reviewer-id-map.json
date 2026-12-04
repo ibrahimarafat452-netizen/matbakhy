@@ -1,0 +1,10 @@
+{
+  "_note": "Reviewer dish ids that are variants or cuts of something the catalog already holds. Mapped, never added: a cut must satisfy a pick of the animal, never the other way round (main 2026-12-04).",
+  "herring": "renga",
+  "coarse_salt": "salt",
+  "vermicelli": "pasta",
+  "tomato_sauce": "tomato_paste",
+  "lamb_ribs": "lamb",
+  "lamb_leg": "lamb",
+  "chicken_thighs": "chicken"
+}

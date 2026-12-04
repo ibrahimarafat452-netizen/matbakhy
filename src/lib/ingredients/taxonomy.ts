@@ -56,6 +56,13 @@ export const CATALOG: readonly Ingredient[] = [
   P('tuna', 'تونة', ['تونه', 'tuna']),
   P('eggs', 'بيض', ['بيضة', 'بيضه', 'egg', 'eggs']),
   P('fava', 'فول', ['fava beans', 'foul', 'فول مدمس']),
+  // Catalog additions for the reviewer's dish ids (main 2026-12-04): four things the catalog had no entry for.
+  // The reviewer's cut and variant ids (lamb_ribs, lamb_leg, chicken_thighs, herring, coarse_salt, vermicelli, tomato_sauce) are
+  // MAPPED to the existing ids instead, never added: a cut must satisfy a pick of the animal, never the other way round.
+  V('artichoke', 'خرشوف', ['خرشوفة', 'قنارية', 'artichoke']),
+  V('green_fava', 'فول أخضر', ['فول اخضر', 'فول بلدي أخضر', 'green fava']),
+  P('mokhasi', 'مخاصي', ['مخاصي ضاني', 'mokhasi']),
+  P('turkey', 'ديك رومي', ['ديك رومي', 'تركي', 'دجاج رومي', 'turkey']),
   P('lentils', 'عدس', ['lentils']),
   C('rice', 'رز', ['ارز', 'rice']),
   C('pasta', 'مكرونة', ['باستا', 'مكرونه', 'pasta', 'macaroni', 'مكروني', 'شعرية', 'شعيرية', 'لسان عصفور', 'سباجيتي', 'لازانيا', 'نودلز']),
