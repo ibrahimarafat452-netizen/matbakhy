@@ -26,17 +26,33 @@ function installApi(w: { turnstile?: unknown }): Api {
   w.turnstile = api;
   return api;
 }
-async function load() {
+async function load(dishAI = true) {
   vi.resetModules();
   vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'test-site-key');
-  return await import('@/lib/turnstile');
+  // the background prefetch waits for /api/health to say the dish AI is on (2026-12-05): these tests model the on state unless told otherwise
+  vi.stubGlobal('fetch', vi.fn(async () => ({ json: async () => ({ ok: true, dishAI }) })));
+  const m = await import('@/lib/turnstile');
+  if (dishAI) { m.prefetchTurnstile(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); }
+  return m;
 }
 const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
 
 describe('turnstile token minting', () => {
   let api: Api;
   beforeEach(() => { vi.useFakeTimers(); api = installApi(installDom()); });
-  afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it('no background mint while /api/health says the dish AI is off; a tap still mints on demand', async () => {
+    const m = await load(false);
+    m.prefetchTurnstile();
+    await flush();
+    expect(api.render).not.toHaveBeenCalled();
+    const p = m.getTurnstileToken();
+    await flush();
+    expect(api.render).toHaveBeenCalledTimes(1);
+    api.widgets[0]!.callback('tok-x');
+    expect(await p).toBe('tok-x');
+  });
 
   it('renders a fresh widget per mint, resolves its token, removes the widget', async () => {
     const m = await load();

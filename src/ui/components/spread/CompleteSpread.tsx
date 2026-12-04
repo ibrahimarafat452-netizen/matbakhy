@@ -64,7 +64,8 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
     if (id === dish.id) return;
     const r = await libraryRecipeById(id);
     if (!r) return;
-    st.set({ results: [r] });
+    // never touch st.results here: the stove list (and the pot index kept in the history entry) must still be what it was
+    // when the cook comes back (owner bug 2026-12-05: back from a spread dish showed zero or one frozen pot). goCook caches the dish and the cook route reads it from the cache.
     goCook(nav, r, st.servings || r.servings || 4);
   };
   if (!items.length) return null;

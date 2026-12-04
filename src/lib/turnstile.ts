@@ -188,9 +188,21 @@ function startMint(allowPrompt = false): Promise<string | null> {
   return inflightMint;
 }
 
+// While the server says the dish AI is off, a background token buys nothing (the library answers without one) and a phone
+// that cannot mint only fills its console with warnings: no background mint. Read once from /api/health at runtime; when it
+// reads true the prefetch starts by itself. A tap that needs a token still mints on demand (getTurnstileToken).
+let dishAiOn: boolean | null = null;
+let healthAsked = false;
+function askHealth(): void {
+  if (healthAsked) return;
+  healthAsked = true;
+  void fetch('/api/health').then((r) => r.json()).then((j: { dishAI?: boolean }) => { dishAiOn = j.dishAI === true; if (dishAiOn) prefetchTurnstile(); }).catch(() => { healthAsked = false; dishAiOn = null; });
+}
+
 /** Start a background mint now (page load, or right after a token was used). Safe to call often. */
 export function prefetchTurnstile(): void {
   if (!SITE_KEY || typeof document === 'undefined') return;
+  if (dishAiOn !== true) { askHealth(); return; }
   if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return;
   if (Date.now() < mintBackoffUntil) return; // the last mint failed; wait out the backoff instead of hammering it
   void startMint();
