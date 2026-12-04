@@ -121,6 +121,20 @@ describe('subscribe API', () => {
     expect(await s(6, '6.6.6.6')).toBe(200);
     expect(await s(7, '5.5.5.5')).toBe(429); // global 7 reached
   });
+  it('an account-cap trip leaves a trace with the day and the device count', async () => {
+    const kv = new FakeKV(); const e = await env(kv, { PUSH_SUB_DAILY_CAP: '2' });
+    const seen: string[] = []; const orig = console.error;
+    console.error = (...a: unknown[]) => { seen.push(String(a[0])); };
+    try {
+      const s = async (n: number) => (await subscribe({ request: post('subscribe', { endpoint: `https://fcm.googleapis.com/fcm/send/y${n}` }), env: e })).status;
+      expect([await s(1), await s(2), await s(3)]).toEqual([200, 200, 429]);
+    } finally { console.error = orig; }
+    const line = seen.map((x) => { try { return JSON.parse(x) as Record<string, unknown>; } catch { return null; } }).find((o) => o?.event === 'push_cap_tripped');
+    expect(line).toBeTruthy();
+    expect(String(line!.day)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(line!.devices).toBe(2); // two devices changed a time that day before the cap tripped
+    expect(line!.trips).toBe(1);
+  });
   it('unsubscribe deletes (delete quota), nothing else is written', async () => {
     const kv = new FakeKV(); const e = await env(kv);
     await subscribe({ request: post('subscribe', { endpoint: EP }), env: e });

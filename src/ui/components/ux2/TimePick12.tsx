@@ -10,12 +10,12 @@ export function split12(v: string): { h12: number; m: number; pm: boolean } {
 export function join24(h12: number, m: number, pm: boolean): string {
   return `${pad((h12 % 12) + (pm ? 12 : 0))}:${pad(m)}`;
 }
-const sel = 'touch h-12 rounded-full border-2 border-[#B4781F]/70 bg-surface px-3 text-base';
+const sel = 'touch h-12 rounded-full border-2 border-[#B4781F]/70 bg-surface px-2 text-base';
 export function TimePick12({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
   const { h12, m, pm } = split12(value);
   const mins = MINUTES.includes(m) ? MINUTES : [...MINUTES, m].sort((a, b) => a - b);
   return (
-    <span role="group" aria-label={label} className="inline-flex items-center gap-1.5" dir="rtl">
+    <span role="group" aria-label={label} className="inline-flex flex-wrap items-center gap-1" dir="rtl">
       <select aria-label={`${label}: الساعة`} value={h12} onChange={(e) => onChange(join24(Number(e.target.value), m, pm))} className={sel}>
         {HOURS.map((h) => <option key={h} value={h}>{h}</option>)}
       </select>

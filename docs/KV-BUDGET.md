@@ -12,7 +12,7 @@ Run `node scripts/kv-budget.mjs` for the table. Writes per action are measured b
 | Library serve (no AI) | 0 |
 | Rating note / problem report | 3 (entry, device counter, ip counter) + global flush every 5 units |
 | Usage beacon | 1 until EV_DAILY_WRITE_CAP |
-| Push subscribe (new) | 2 (subscription, ip counter) + global flush; repeat call 0 |
+| Push subscribe (new) | 2 (subscription, device counter) + global flush; repeat call 0 |
 | Push send (cron) | 0 (reads only) |
 | Push unsubscribe | 1 delete (separate delete quota) |
 
@@ -22,7 +22,11 @@ Production runs with LIBRARY_INTAKE off, so an AI generation costs 2.5 KV writes
 ## Gates (functions/_lib/gate.ts)
 Per-IP cap per class (memory, written at count 1 and at the cap) plus a global cap per class per Cairo day
 (read every call, flushed every 5 units). Defaults: feedback FB_DAILY_CAP=60 units (30 entries), FB_IP_CAP=6;
-push PUSH_SUB_DAILY_CAP=40, PUSH_SUB_IP_CAP=3. A recycled isolate can lose a few counts: the 15% reserve covers it.
+push PUSH_SUB_DAILY_CAP=120, PUSH_SUB_IP_CAP=3 (feedback only). Push subscribes count per device id, 30 changes a day
+(PUSH_SUB_DEVICE_CAP), because Egyptian carriers NAT thousands of people behind one address; an identical repeat costs
+nothing and never touches the gate. A recycled isolate can lose a few counts: the 15% reserve covers it. When the push
+account cap trips, the endpoint logs one push_cap_tripped line with the Cairo day, the trip count and how many devices
+changed a time that day.
 
 ## Plan
 Pool 850 (15% kept free). Fixed use: feedback ~100, push subscribe ~90, events up to EV_DAILY_WRITE_CAP, misc ~20.

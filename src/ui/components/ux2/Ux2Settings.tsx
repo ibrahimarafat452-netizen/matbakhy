@@ -97,18 +97,19 @@ export function Ux2Settings() {
           <div className="mt-2 rounded-card border border-line bg-surface p-4">
             <div className="flex flex-col gap-1">
               {meals.map((m) => (
-                <div key={m} className="flex min-h-12 items-center justify-between gap-3">
+                <div key={m} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <span className="text-base font-medium">{U.reminder.meals[m]}</span>
                   <TimePick12 value={rem.times[m]} label={`${U.reminder.timeLabel} — ${U.reminder.meals[m]}`} onChange={(t) => void pickTime(m, t)} />
                 </div>
               ))}
             </div>
+            {note && <p role="status" className="mt-2 px-1 text-sm font-bold leading-relaxed text-ink-soft">{note}</p>}
             <button type="button" onClick={() => void tryCue()}
               className="touch mt-3 flex min-h-12 w-full items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface px-4 text-base font-medium">{U.reminder.try}</button>
             <p className="mt-1 text-center text-sm text-ink-soft">{U.reminder.tryHint}</p>
           </div>
         )}
-        <p className="mt-2 px-1 text-sm leading-relaxed text-ink-soft">{note ?? U.reminder.ios}</p>
+        {note && !rem.enabled ? <p role="status" className="mt-2 px-1 text-sm font-bold leading-relaxed text-ink-soft">{note}</p> : <p className="mt-2 px-1 text-sm leading-relaxed text-ink-soft">{U.reminder.ios}</p>}
         {rem.enabled && <p className="mt-1 px-1 text-sm leading-relaxed text-ink-soft">{U.reminder.rounding}</p>}
       </section>}
       <section aria-labelledby="u-fnt"><h2 id="u-fnt" className="section-title mb-2">{U.settings.font}</h2>

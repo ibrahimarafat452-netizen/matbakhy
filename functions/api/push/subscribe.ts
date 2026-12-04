@@ -6,6 +6,7 @@
 // No device id, no keys, no user data is stored: the push-service URL, the meal mask, the slots and a timestamp.
 import { corsHeaders, json } from '../../_lib/http';
 import { takeBudget, gateClass } from '../../_lib/gate';
+import { dayKey } from '../../_lib/quota';
 import { validEndpoint } from '../../_lib/webpush';
 import { MEALS, MEAL_BIT, bucketOf, subKey, timeKey, wantedSlots, type Meal } from '../../_lib/pushSchedule';
 import type { Env } from '../../_lib/types';
@@ -42,7 +43,13 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
 
   // counted per subscription id, not per IP: one phone changing its own meal times is the only thing that spends it
   const gate = await takeBudget(env, request, gateClass(env, 'ps'), 1, now, id);
-  if (!gate.ok) return json({ error: { code: 'RATE_LIMITED' } }, 429, headers);
+  if (!gate.ok) {
+    // main 2026-12-04: the account-wide cap is what decides how many people the reminder can carry, so every trip
+    // leaves a trace with real demand behind it: the Cairo day, how many devices changed a time that day, and how
+    // many times the cap was hit. A trip is rare, so the two writes it costs are affordable; a normal call writes none.
+    if (gate.reason === 'global') await logCapTrip(env, now, id);
+    return json({ error: { code: 'RATE_LIMITED' } }, 429, headers);
+  }
   // KV write budget gone (free plan: 1,000/day, account-wide): answer a quiet 503 instead of an unhandled 500. The client
   // treats any non-ok as "try again later" and shows nothing; the local reminder keeps working.
   try {
@@ -60,3 +67,22 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
 
 export const onRequestOptions = ({ request, env }: { request: Request; env: Env }) =>
   new Response(null, { status: 204, headers: { ...corsHeaders(env, request), 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } });
+
+/** One line per account-cap trip: the Cairo day, how many devices changed a time that day, and the running trip count. Never throws. */
+async function logCapTrip(env: Env, now: number, id: string): Promise<void> {
+  const kv = env.QUOTA_KV;
+  const day = dayKey(now);
+  let trips = 1;
+  let devices = 0;
+  if (kv) {
+    try {
+      trips = (Number(await kv.get(`wb:trips:ps:${day}`)) || 0) + 1;
+      await kv.put(`wb:trips:ps:${day}`, String(trips), { expirationTtl: 3 * 86400 });
+    } catch { /* the log line still carries the day */ }
+    try {
+      const list = await kv.list?.({ prefix: 'wb:sub:ps:' });
+      devices = (list?.keys ?? []).filter((k) => k.name.endsWith(`:${day}`)).length;
+    } catch { /* a missing device count must not hide the trip */ }
+  }
+  console.error(JSON.stringify({ event: 'push_cap_tripped', day, trips, devices, device: id.slice(0, 8) }));
+}
