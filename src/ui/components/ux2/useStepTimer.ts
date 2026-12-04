@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 /** Cook-mode step timers (QA 2026-12-04): a timer belongs to the step, not to the screen that shows it.
  *  Leaving a step and coming back must show the time still counting - a 35 minute boil must not restart because the
@@ -31,19 +31,24 @@ const fresh = (total: number): TimerState => ({ total, left: total, running: fal
 
 export function useStepTimer(recipeId: string, step: number, total: number, onDone?: () => void) {
   const k = key(recipeId, step);
-  const [st, setSt] = useState<TimerState>(() => { const s = read(k); return s && s.total === total ? s : fresh(total); });
+  // the step is part of the state key: when the step changes the hook adopts that step's own timer while rendering,
+  // so nothing is set from an effect (that pattern cascades a render and the lint rule forbids it).
+  const [cell, setCell] = useState<{ k: string; t: TimerState }>(() => { const s = read(k); return { k, t: s && s.total === total ? s : fresh(total) }; });
   const done = useRef(onDone);
   useEffect(() => { done.current = onDone; });
-  // the step changed: adopt that step's own timer instead of carrying this one over
-  useEffect(() => { const s = read(k); setSt(s && s.total === total ? s : fresh(total)); }, [k, total]);
-  const commit = useCallback((next: TimerState) => { write(k, next); setSt(next); }, [k]);
+  const st = useMemo<TimerState>(() => {
+    if (cell.k === k && cell.t.total === total) return cell.t;
+    const s = read(k);
+    return s && s.total === total ? s : fresh(total);
+  }, [cell, k, total]);
+  const commit = useCallback((next: TimerState) => { write(k, next); setCell({ k, t: next }); }, [k]);
   useEffect(() => {
     if (!st.running) return;
     const id = setInterval(() => {
       const left = leftOf(st);
       const next: TimerState = left > 0 ? { ...st, left } : { ...st, left: 0, running: false, endAt: 0 };
       write(k, next);
-      setSt(next);
+      setCell({ k, t: next });
       if (left <= 0) done.current?.();
     }, 1000);
     return () => clearInterval(id);
