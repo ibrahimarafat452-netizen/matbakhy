@@ -108,6 +108,7 @@ export default function Cooking() {
   const showRating = ratingPending && ratingGo;
   const [daftarSaved, setDaftarSaved] = useState(false);
   const [ingOpen, setIngOpen] = useState(false);
+  const [prevIngOpen, setPrevIngOpen] = useState(false); // the preview's own «المكونات» pill, collapsed by default
   const inDaftar = done && !!recipe?.id && (daftarSaved || readDaftar().some((e) => e.id === recipe.id));
   const st = useStore(); const recorded = useRef<string | null>(null); const [photoState, setPhotoState] = useState<'' | 'saved' | 'fail' | 'art' | 'full'>('');
   const [freedPhotos, setFreedPhotos] = useState(0);
@@ -214,13 +215,39 @@ export default function Cooking() {
               {/* owner 2026-12-04: the ingredient list is gone from the preview - the cook sees it once «يلا نطبخ» opens the
                   flow (the «المكونات» pill and each step's own ingredients). The preview keeps the tip card, right under the
                   servings row, and nothing sits under the nav bar on a short screen. */}
-              {missingAdds.length > 0 && <p className="mt-3 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
               {ownTip(recipe) !== '' && (
                 <div className="mt-4 rounded-card bg-golden-100 p-4" data-testid="cook-tip">
                   <h3 className="mb-1 font-bold text-olive">{S.detail.tips}</h3>
                   <p className="text-base leading-relaxed text-ink">{ownTip(recipe)}</p>
                 </div>
               )}
+              {/* ingredients restored on the preview (owner via main 2026-12-04): collapsed behind the «المكونات» pill, the same
+                  single-column rows as the cook-flow dialog, inside the normal scroll so nothing sits under the sticky bar. */}
+              <button type="button" aria-expanded={prevIngOpen} data-testid="preview-ing-pill" onClick={() => setPrevIngOpen((o) => !o)} className="touch mt-4 flex min-h-12 w-full items-center justify-between rounded-full border border-cream/25 px-4 text-base font-bold text-cream">
+                <span>{S.detail.ingredients}</span><span aria-hidden className="text-golden">{prevIngOpen ? '−' : '+'}</span>
+              </button>
+              {prevIngOpen && (
+                <div data-testid="preview-ing-list">
+                  {([['selected', S.detail.have], ['pantry', S.detail.pantry], ['optional', S.detail.optional]] as const).map(([type, label]) => {
+                    const items = recipe.ingredients.map((ing, k) => ({ ing, k })).filter((x) => x.ing.ingredientType === type);
+                    if (!items.length) return null;
+                    return (
+                      <div key={type} className="mt-3">
+                        <h3 className="mb-2 text-base font-bold text-golden">{label}</h3>
+                        <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">
+                          {items.map(({ ing, k }) => (
+                            <li key={k} className="flex min-h-12 items-center justify-between gap-3 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
+                              <span className="text-base">{ing.name}</span>
+                              <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(ing, factorC)}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+              {missingAdds.length > 0 && <p className="mt-3 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
             </motion.div>
           ) : done ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-col items-center justify-center py-4 text-center">

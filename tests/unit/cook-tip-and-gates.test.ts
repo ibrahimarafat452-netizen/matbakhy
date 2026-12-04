@@ -50,7 +50,7 @@ describe('cook screen tip card', () => {
     expect(cooking).toContain('rounded-card bg-golden-100');
     // owner 2026-12-04: the preview no longer carries the ingredient list, so the card follows the servings control
     expect(cooking.indexOf('cook-tip')).toBeGreaterThan(cooking.indexOf('setServPick(Math.max(1, shownServings - 1))'));
-    expect(cooking).not.toContain('{recipe.ingredients.map((ing) => <li key={ing.name}');
+    expect(cooking).toContain('data-testid="preview-ing-pill"'); // ingredients restored behind a collapsed pill
   });
 });
 
