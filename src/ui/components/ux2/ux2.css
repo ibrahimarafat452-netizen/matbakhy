@@ -131,10 +131,5 @@ body:has(.world .skip) .install-wrap{display:none}
   background:#FFF8EC;border-top:2px solid #E3B96B;box-shadow:0 -8px 24px rgba(90,45,8,.22);
   opacity:0;transform:translateY(100%);pointer-events:none;transition:.35s cubic-bezier(.16,1,.3,1)}
 .ux2 .fridge-stage.zoom.has:not(.sheetup) .fbar{opacity:1;transform:none;pointer-events:auto}
-.ux2 .fridge-stage .fbar-step{display:flex;align-items:center;flex:none}
-.ux2 .fridge-stage .fbar-step button{width:44px;height:44px;border-radius:50%;border:2px solid #B4781F;background:#fffdf7;font-size:24px;font-weight:800;color:#9A5224;cursor:pointer;padding:0}
-.ux2 .fridge-stage .fbar-val{min-width:22px;text-align:center;font-size:22px;font-weight:800;color:#7a3d12}
-.ux2 .fridge-stage .fbar-prefs{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #E3B96B;background:#fffdf7;color:#7a3d12;display:grid;place-items:center;cursor:pointer;padding:0}
-.ux2 .fridge-stage .fbar-prefs.on{background:#E8A33D;border-color:#B4781F}
-.ux2 .fridge-stage .fbar-go{flex:1 1 0;max-width:180px;min-width:120px;height:56px;margin-inline-start:auto;border:0;border-radius:16px;background:#9A5224;color:#FFF8EC;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;padding:0 4px;cursor:pointer;box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
+.ux2 .fridge-stage .fbar-go{flex:1 1 auto;width:100%;max-width:none;min-width:0;height:56px;border:0;border-radius:16px;background:#9A5224;color:#FFF8EC;font:inherit;font-size:18px;font-weight:800;white-space:nowrap;padding:0 12px;cursor:pointer;box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
 .ux2 .fridge-stage.zoom.has .shamsoon,.ux2 .fridge-stage.zoom.has .bubble{opacity:0;pointer-events:none}

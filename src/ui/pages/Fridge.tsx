@@ -59,7 +59,8 @@ export default function Fridge() {
   const [typed, setTyped] = useState('');
   const [addMsg, setAddMsg] = useState('');
   const [sheet, setSheet] = useState(false);
-  const [servings, setServings] = useState(UX2 ? storeServings : 2);
+  // servings is not asked in the fridge any more: the store value rides along untouched until the dish screen
+  const [servings] = useState(UX2 ? storeServings : 2);
   const [prefSet, setPrefSet] = useState<PrefId[]>([]);
   const togglePref = (p: PrefId) => setPrefSet((cur) => (p === 'any' ? [] : !UX2 ? [p] : cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
   const isOn = (p: PrefId) => (p === 'any' ? prefSet.length === 0 : prefSet.includes(p));
@@ -210,16 +211,11 @@ export default function Fridge() {
       </div>
 
       {UX2 ? (
+        // owner ruling 2026-12-04 (via main): one button in the bar. «كمّل» brings the preferences step up by itself -
+        // servings once, the five chips, then «يلا نشوف هنعمل إيه» - because a filter behind an icon is a filter nobody
+        // finds. The bar carries no stepper and no icon any more.
         <div className="fbar" aria-hidden={!open || !picked.length || sheet}>
-          <div className="fbar-step">
-            <button type="button" aria-label={S.fridge.fewer} onClick={() => setServings((v) => Math.max(1, v - 1))}>−</button>
-            <span className="fbar-val" aria-live="polite">{servings}</span>
-            <button type="button" aria-label={S.fridge.more} onClick={() => setServings((v) => Math.min(12, v + 1))}>+</button>
-          </div>
-          <button type="button" className={`fbar-prefs${prefSet.length ? ' on' : ''}`} aria-label={S.fridge.prefQ} onClick={() => setSheet(true)}>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
-          </button>
-          <button type="button" className="fbar-go" onClick={go}>{S.fridge.go}</button>
+          <button type="button" className="fbar-go" onClick={() => setSheet(true)}>{S.fridge.barGo}</button>
         </div>
       ) : (
         <button type="button" className="next" onClick={() => setSheet(true)}>{S.fridge.next}</button>
@@ -238,13 +234,12 @@ export default function Fridge() {
       </div>}
 
       <div className="sheet" role="dialog" aria-label={S.fridge.sheetTitle} aria-hidden={!sheet}>
+        <button type="button" className="sheet-x" aria-label={S.common.close} onClick={() => setSheet(false)}>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
         <h2>{S.fridge.sheetTitle}</h2>
-        <div className="q">{S.fridge.servingsQ}</div>
-        <div className="stepper">
-          <button type="button" aria-label={S.fridge.fewer} onClick={() => setServings((v) => Math.max(1, v - 1))}>−</button>
-          <div className="val"><span>{servings}</span><small>{servings === 1 ? 'فرد' : servings === 2 ? 'فردين' : servings <= 10 ? 'أفراد' : 'فرد'}</small></div>
-          <button type="button" aria-label={S.fridge.more} onClick={() => setServings((v) => Math.min(12, v + 1))}>+</button>
-        </div>
+        {/* owner ruling 2026-12-04 (via main): servings does not appear in the fridge path at all - it is asked where the
+            dish is chosen, before cooking. This step is the five filters and the go button, nothing else. */}
         <div className="q">{S.fridge.prefQ}</div>
         <div className="prefs">
           {PREFS.map((p) => (

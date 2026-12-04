@@ -83,7 +83,7 @@ export const S = {
     openBubble: 'قلّب في التلاجة!', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', catCount: 'صنف',
     picked: 'اختيار حلو!', next: 'كمّل ⬅', sheetTitle: 'آخر حاجة ونبدأ',
     servingsQ: 'هتطبخ لكام فرد؟', servingsUnit: 'أفراد', fewer: 'قلّل', more: 'زوّد',
-    prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه',
+    prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل',
   },
   stove: {
     title: 'البوتاجاز', context: (meal: string, n: number) => `${meal} · ${n} فرد`, back: '↩ التلاجة',
