@@ -14,4 +14,6 @@ export const SP = {
   open: 'افتح الأكلة',
   /** shown instead of a tap on something that is served as it is: bread, pickles, tahini, a cold salad */
   asis: 'تتقدّم زي ما هي',
+  /** a served-as-it-is side that also has a how-to recipe (pickles): the tap opens how to make it */
+  howTo: 'إزاي تتعمل',
 };

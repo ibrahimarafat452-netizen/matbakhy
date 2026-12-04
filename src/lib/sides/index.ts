@@ -1,6 +1,7 @@
 /** «كمّل سفرتك»: sides that go with a dish. Pure data access, no UI. The data (public/library/sides.json) is a static source today;
  *  anything that implements SidesSource (a backend later) serves the same SidesData shape without touching the components. */
-export interface Side { dishId?: string; id: string; name: string; kind: 'carb' | 'salad' | 'protein' | 'pickle' | 'drink' | 'extra'; needs: string[]; servedAsIs?: boolean }
+/** howTo: a library dish that teaches how to make this side (pickles -> eg-573 cucumber pickle). The side stays servedAsIs; the tile also opens the recipe. */
+export interface Side { dishId?: string; howTo?: string; id: string; name: string; kind: 'carb' | 'salad' | 'protein' | 'pickle' | 'drink' | 'extra'; needs: string[]; servedAsIs?: boolean }
 export interface SidesData {
   version: number;
   sides: Side[];
