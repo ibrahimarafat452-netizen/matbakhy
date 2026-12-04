@@ -42,7 +42,10 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
   const ringRef = useRef<HTMLDivElement>(null);
   const art = pickHandArt(text);
   return (
-    <>
+    /* main 2026-12-04: the step text scrolls inside its own bounded box and the pill and ring sit under it, never moving.
+       The ring stays below the step content (owner ruling); bounding the text is what guarantees the sliver at 360. */
+    <div className="flex min-h-0 w-full flex-1 flex-col">
+      <div className="min-h-0 flex-1 overflow-y-auto">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
       <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
@@ -62,17 +65,18 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
       {/* Owner ruling (via main 2026-12-04): the ring belongs below the step content, where he feels it. The scroller
           reaches it, and a small «التايمر تحت» pill above it makes it obvious there is a timer down there. */}
+      </div>
       {seconds ? (
         <>
-          <div className="mt-3 flex justify-center">
+          <div className="mt-2 flex shrink-0 justify-center">
             <button type="button" onClick={() => ringRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="touch inline-flex items-center gap-1 rounded-full border border-cream/30 bg-[rgba(41,40,32,0.55)] px-3 py-1 text-[13px] font-medium text-cream/85">
               {S.cook.timerBelow}<ChevronDown size={14} aria-hidden />
             </button>
           </div>
-          <div ref={ringRef} className="mt-2 flex justify-center pb-1"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : 160} stroke={window.innerWidth <= 360 ? 8 : 9} light /></div>
+          <div ref={ringRef} className="mt-2 flex shrink-0 justify-center pb-1"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : 160} stroke={window.innerWidth <= 360 ? 8 : 9} light /></div>
         </>
       ) : null}
-    </>
+    </div>
   );
 }
 export default function Cooking() {
@@ -235,7 +239,7 @@ export default function Cooking() {
             </motion.div>
           ) : (
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
-              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex touch-pan-y flex-col justify-start pb-4 pt-2">
+              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex min-h-0 flex-1 touch-pan-y flex-col justify-start pb-2 pt-2">
               <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
               <StepBlock key={i} text={scaleStepText(step?.instruction ?? '', factorC)} seconds={timerSeconds} timer={timer} uses={UX2 ? stepIngredients(step?.instruction ?? '', recipe.ingredients, factorC) : undefined} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
             </motion.div>
