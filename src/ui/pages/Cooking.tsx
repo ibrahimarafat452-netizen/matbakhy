@@ -6,7 +6,7 @@ import { useStore } from '../app/store';
 import { recordHistory } from '../../services/storage';
 import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
 import { stoveCardImage } from '../mock/images';
-import { Camera, Check, Heart, Star } from 'lucide-react';
+import { Camera, Check, Heart, Share2, Star } from 'lucide-react';
 import { MascotCue } from '../components/mascot/MascotCue';
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -28,6 +28,8 @@ import { UX2 } from '../components/world/worldFlag';
 import { loadServings, saveServings } from '../components/ux2/servings';
 import { usePrefs, setPrefs } from '../components/ux2/prefs';
 import { U } from '../components/ux2/copy';
+import { shareDishLink } from '../components/ux2/shareDish';
+import { isDishLinkId } from './dishLinkId';
 import { blip, hasArabicVoice, speak, stopSpeech, voicesReady } from '../components/ux2/sound';
 import { scaleStepText } from '@/lib/recipe-engine/scaleQty';
 import { stepIngredients } from '../components/ux2/stepIngredients';
@@ -150,6 +152,17 @@ export default function Cooking() {
   const spoken = step ? scaleStepText(step.instruction, factorC) : '';
   useEffect(() => { if (UX2 && prefs.voice && arVoice && spoken) speak(spoken); else stopSpeech(); }, [spoken, prefs.voice, arVoice]);
   useEffect(() => () => stopSpeech(), []);
+  /** Share this dish: the public /d/<id> page, so whoever gets the link opens the dish itself (src=share marks it a share).
+   *  Native sheet where the phone has one, clipboard where it does not. Only real library ids have a page to point at. */
+  const shareDish = async () => {
+    if (!recipe || !isDishLinkId(recipe.id)) return;
+    const out = await shareDishLink(recipe.id ?? '', recipe.name, window.location.origin, {
+      share: typeof navigator !== 'undefined' && navigator.share ? (d) => navigator.share(d) : undefined,
+      copy: typeof navigator !== 'undefined' && navigator.clipboard ? (t) => navigator.clipboard.writeText(t) : undefined,
+    });
+    if (out === 'copied') st.pushToast(S.common.shareCopied);
+    else if (out === 'failed') st.pushToast(S.toast.genFailed);
+  };
   if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} pose="sad" /></div>;
   if (!step && !done) return null; // done: last step passed, step is undefined but the finish screen must still render
   return (
@@ -163,6 +176,9 @@ export default function Cooking() {
           <IconButton label={S.cook.exit} onClick={() => setExit(true)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
           <h1 className="flex-1 text-[17px] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
           {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
+          {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to
+              the title, native sheet with a copy fallback, and the URL is the public dish page so a friend opens the dish. */}
+          {started && isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className="text-sm text-cream/80" aria-live="polite">{done || !started ? '' : S.cook.step(i + 1, total)}</span>
@@ -180,7 +196,11 @@ export default function Cooking() {
           {!started ? (
             <motion.div key="preview" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }} className="flex min-h-full flex-1 flex-col pb-2">
               <img src={stoveCardImage(recipe)} alt="" aria-hidden draggable={false} className="h-32 w-full rounded-[20px] object-cover" />
-              <h2 className="display mt-4 text-[28px] leading-tight">{recipe.name}</h2>
+              {/* the share control sits with the dish's own title, where a cook looks when she wants to send the dish on */}
+              <div className="mt-4 flex items-center gap-2">
+                <h2 className="display text-[28px] leading-tight">{recipe.name}</h2>
+                {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="shrink-0 text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
+              </div>
               <p className="mt-1 text-base text-cream/80">{S.results.mins(recipe.totalTimeMinutes)} · {S.results.difficulty[recipe.difficulty]}</p>
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{S.results.servings(shownServings)}</span>

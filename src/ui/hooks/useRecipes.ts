@@ -10,7 +10,10 @@ import { S } from '../strings/ar';
 import { t } from '@/lib/strings';
 
 export type GenOutcome = { ok: true; recipes: Recipe[]; model?: string; libraryExhausted?: boolean; challengeFallback?: boolean } | { ok: false; error: GenError | 'ABORTED' };
-const MAX_EXCLUDED = 120; // contract: excludedRecipeNames max 200; the client keeps its slice short enough for the 16KB body
+/** The contract's own cap (excludedRecipeNames max 200). It was 120, and the truncation was a real bug: past 120 shown dishes
+ *  the oldest names stopped being sent, so the library served them again, the client dropped them all as repeats and the stove
+ *  said «خلصت اختياراتك» while the library still had dishes (main 2026-12-04). */
+export const MAX_EXCLUDED = 200;
 
 function toError(e: unknown): { error: GenError | 'ABORTED'; quota?: QuotaInfo } {
   if (e instanceof DOMException && e.name === 'AbortError') return { error: 'ABORTED' };

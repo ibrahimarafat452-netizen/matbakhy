@@ -13,6 +13,7 @@ import { recordHistory } from '../../services/storage';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
+import { swapState } from './swapRow';
 import { useQuota } from '../hooks/useQuota';
 import { Sparkles, Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
@@ -67,13 +68,14 @@ export default function Stove() {
   const busyRef = useRef(false);
   const n = recipes.length;
   const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
-  const atEnd = off + 3 >= n;
+  // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0 });
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
   const sharedMiss = missList.length > 0 && missList.every((m) => m && m.join('|') === missList[0]!.join('|')) ? missList[0] : null;
   const swapNext = async () => {
-    if (busyRef.current || exhausted) return;
+    if (busyRef.current) return;
     const next = off + 3;
     // the pool already covers the next page: no request, no wait
     if (next + 3 <= n) { setOff(next); return; }
@@ -83,11 +85,14 @@ export default function Stove() {
     busyRef.current = true;
     setSwapBusy(true);
     try {
-      const dry = st.libraryDry; // read before the request: it decides what this press costs
+      // read before the request: it decides what this press costs. exhausted counts as dry, because a press that came back
+      // with nothing usable is followed by a Sundus round, not another library page (main 2026-12-04)
+      const dry = st.libraryDry || exhausted;
       const out = await rec.more([], dry ? 3 : 1);
       if (out.ok && out.recipes.length) {
         st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: head });
         setOff(next);
+        setExhausted(false);
       } else if (!out.ok) {
         const end = swapEnd(out.error);
         if (end.kind === 'exhausted') setExhausted(true);
@@ -274,15 +279,13 @@ export default function Stove() {
               button never promises a library page it cannot deliver and never spends a generation the cook did not expect */}
           {swapBusy
             ? <span className="swapcount" role="status" aria-live="polite">{st.libraryDry ? U.results.thinking : U.results.looking}</span>
-            : st.libraryDry && quota.remaining > 0 ? <span className="swapcount">{U.results.libraryEmpty}</span>
-              : st.libraryDry ? <span className="swapcount">{U.results.allowanceGone}</span>
-                : exhausted ? <span className="swapcount">{U.results.exhausted}</span> : null}
-          {st.libraryDry && quota.remaining <= 0
+            : sw.line ? <span className="swapcount">{sw.line === 'libraryEmpty' ? U.results.libraryEmpty : U.results.allowanceGone}</span> : null}
+          {sw.offer === 'disabled'
             ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>
-            : !(exhausted && atEnd) && (
-              <button type="button" className={`swapbtn${st.libraryDry ? ' ai' : ''}`} disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
+            : (
+              <button type="button" className={`swapbtn${sw.offer === 'sundus' ? ' ai' : ''}`} disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
                 {swapBusy ? <><Loader2 className="swapspin" size={18} aria-hidden />{U.results.busy}</>
-                  : st.libraryDry ? <><Sparkles size={18} aria-hidden />{U.results.swapAI}</>
+                  : sw.offer === 'sundus' ? <><Sparkles size={18} aria-hidden />{U.results.swapAI}</>
                     : U.results.swap}
               </button>
             )}

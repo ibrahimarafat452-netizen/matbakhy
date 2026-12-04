@@ -5,7 +5,10 @@
 import type { Env } from '../_lib/types';
 
 /** Dishes that have a dedicated 1200x630 preview card under /og/<id>.jpg. Every other dish uses the one branded card. */
-export const OG_CARDS: ReadonlySet<string> = new Set<string>([]);
+export const OG_CARDS: ReadonlySet<string> = new Set<string>([
+  // the ten launch dishes, each with its own 1200x630 card under public/og/ (art: dish art agent, 2026-12-04)
+  'eg-001', 'eg-057', 'eg-011', 'eg-067', 'eg-045', 'eg-063', 'eg-060', 'eg-014', 'eg-015', 'mt-005',
+]);
 export const OG_FALLBACK = '/og/default.jpg';
 const ID_RE = /^[a-z]{2}-\d{3}$/;
 

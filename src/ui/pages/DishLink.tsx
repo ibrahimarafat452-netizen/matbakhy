@@ -4,15 +4,15 @@ import { cacheRecipes, type StoredRecipe } from '@/services/storage';
 import { saveServings } from '../components/ux2/servings';
 import { libraryRecipeById } from '../components/ux2/pickDish';
 import NotFound from './NotFound';
+import { isDishLinkId } from './dishLinkId';
 
 /** /d/<id>: the link someone pastes into WhatsApp. A clean device has no stored dish, so this loads the library file itself,
  *  keeps it in the local recipe cache and opens the steps screen. An unknown id shows the normal not-found page. Reads one static file. */
-const ID_RE = /^[a-z]{2}-\d{3}$/;
 export default function DishLink() {
   const { id = '' } = useParams();
   const nav = useNavigate();
   const [missing, setMissing] = useState(false);
-  const badId = !ID_RE.test(id);
+  const badId = !isDishLinkId(id);
   useEffect(() => {
     let alive = true;
     if (badId) return;
