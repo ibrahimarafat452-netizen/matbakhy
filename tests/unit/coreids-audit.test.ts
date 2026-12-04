@@ -43,6 +43,10 @@ describe('R3: coreIds cover the core ingredients', () => {
     for (const d of files) {
       for (const i of d.recipe.ingredients as { name: string; core?: boolean }[]) {
         const id = idOf(i.name);
+        // the onion/tomato rule applies to lemon too (owner via main 2026-12-04): assumed present by default, but a
+        // dish whose NAME says ليمون is nothing without it - «ليمون مخلل» blocks on lemons and hides when he has none.
+        const named = /ليمون|لمون/.test(d.name);
+        if (id === 'lemon' && named) { expect(i.core === true, `${d.id} ${i.name}`).toBe(true); continue; }
         if (id === 'lemon' || id === 'sugar') expect(i.core === true, `${d.id} ${i.name}`).toBe(false);
       }
     }

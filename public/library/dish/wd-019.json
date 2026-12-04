@@ -81,7 +81,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -89,7 +89,7 @@
         "quantity": null,
         "unit": null,
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -155,7 +155,8 @@
   "coreIds": [
     "chicken",
     "thyme",
-    "garlic"
+    "garlic",
+    "lemon"
   ],
   "cuisine": "عالمي",
   "dishType": "stew",

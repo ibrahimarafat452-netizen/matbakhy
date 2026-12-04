@@ -25,7 +25,7 @@
         "quantity": 1,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -123,7 +123,8 @@
   "coreIds": [
     "fish",
     "onion",
-    "fresh_coriander"
+    "fresh_coriander",
+    "lemon"
   ],
   "cuisine": "عالمي",
   "dishType": "salad",

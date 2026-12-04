@@ -71,10 +71,12 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
 
   return (
     <section aria-labelledby="dish-h" className="mb-6 rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)]" data-testid="dish-search">
-      <h2 id="dish-h" className="mb-3 text-xl font-black leading-tight text-olive">{C.label}</h2>
-      <div className="relative">
+      <h2 id="dish-h" className="mb-1 text-xl font-black leading-tight text-olive">{C.label}</h2>
+      {/* the sample word is a hint, never text inside the field (owner 2026-12-04): inside, it reads like a value */}
+      <p className="mb-2 text-sm text-ink-soft">{C.placeholder}</p>
+      <div className="relative w-[260px] max-w-full">
         <Search size={20} aria-hidden className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); }} placeholder={C.placeholder} aria-labelledby="dish-h"
+        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); }} aria-labelledby="dish-h"
           className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
         {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>

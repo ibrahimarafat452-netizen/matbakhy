@@ -33,7 +33,7 @@
         "quantity": 3,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -73,7 +73,7 @@
         "quantity": 4,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       }
     ],
@@ -119,7 +119,8 @@
   "coreIds": [
     "fish",
     "garlic",
-    "olive_oil"
+    "olive_oil",
+    "lemon"
   ],
   "cuisine": "عالمي",
   "dishType": "fish",

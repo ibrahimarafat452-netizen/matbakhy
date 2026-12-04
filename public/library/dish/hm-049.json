@@ -4,7 +4,8 @@
   "cuisine": "egyptian",
   "coreIds": [
     "fava",
-    "tahini"
+    "tahini",
+    "lemon"
   ],
   "recipe": {
     "name": "فول بالطحينة والليمون",
@@ -38,7 +39,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {

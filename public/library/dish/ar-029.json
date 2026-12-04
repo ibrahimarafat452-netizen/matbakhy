@@ -121,7 +121,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -137,7 +137,7 @@
         "quantity": 2,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       }
     ],
@@ -184,7 +184,8 @@
     "chicken",
     "olives",
     "preserved_lemon",
-    "onion"
+    "onion",
+    "lemon"
   ],
   "cuisine": "عالمي",
   "dishType": "stew",

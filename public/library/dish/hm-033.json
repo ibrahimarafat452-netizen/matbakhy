@@ -4,7 +4,8 @@
   "cuisine": "egyptian",
   "coreIds": [
     "lettuce",
-    "cucumber"
+    "cucumber",
+    "lemon"
   ],
   "recipe": {
     "name": "سلطة خضرا بالليمون",
@@ -46,7 +47,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {

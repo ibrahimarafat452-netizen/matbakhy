@@ -58,7 +58,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
@@ -107,7 +107,8 @@
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
     "fish",
-    "potato"
+    "potato",
+    "lemon"
   ],
   "cuisine": "فرنسي",
   "sources": [

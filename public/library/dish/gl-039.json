@@ -3,7 +3,8 @@
   "name": "سلطة جزر بالليمون والكمون",
   "cuisine": "egyptian",
   "coreIds": [
-    "carrot"
+    "carrot",
+    "lemon"
   ],
   "recipe": {
     "name": "سلطة جزر بالليمون والكمون",
@@ -29,7 +30,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {

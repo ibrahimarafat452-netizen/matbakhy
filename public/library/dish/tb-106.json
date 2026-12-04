@@ -1,130 +1,131 @@
 {
- "id": "tb-106",
- "name": "شوربة حمص بالليمون والثوم",
- "cuisine": "شامي",
- "coreIds": [
-  "chickpeas",
-  "carrot"
- ],
- "recipe": {
   "id": "tb-106",
   "name": "شوربة حمص بالليمون والثوم",
-  "description": "شوربة حمص دافية بنكهة ليمون وكمون.",
-  "mealType": "dinner",
+  "cuisine": "شامي",
+  "coreIds": [
+    "chickpeas",
+    "carrot",
+    "lemon"
+  ],
+  "recipe": {
+    "id": "tb-106",
+    "name": "شوربة حمص بالليمون والثوم",
+    "description": "شوربة حمص دافية بنكهة ليمون وكمون.",
+    "mealType": "dinner",
+    "dishType": "soup",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 28,
+    "totalTimeMinutes": 38,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "حمص",
+        "quantity": 2,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع البصل والجزر صغير.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الجزر والثوم والكمون دقيقتين.",
+        "durationMinutes": 6
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الحمص المسلوق والمية والملح وسيبها على نار هادية 25 دقيقة.",
+        "durationMinutes": 25
+      },
+      {
+        "order": 4,
+        "instruction": "اهرس شوية من الحمص في الحلة بمغرفة وضيف عصير الليمون وقدّمها.",
+        "durationMinutes": 2
+      }
+    ],
+    "tips": [
+      "اسلق الحمص لحد ما يطرى قبل الشوربة، واهرس شوية منه في الحلة عشان الشوربة تتقل من غير دقيق."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
   "dishType": "soup",
-  "servings": 4,
-  "prepTimeMinutes": 10,
-  "cookTimeMinutes": 28,
-  "totalTimeMinutes": 38,
-  "difficulty": "easy",
-  "ingredients": [
-   {
-    "name": "حمص",
-    "quantity": 2,
-    "unit": "cup",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "بصل",
-    "quantity": 1,
-    "unit": "piece",
-    "ingredientType": "selected",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "جزر",
-    "quantity": 1,
-    "unit": "piece",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "ثوم",
-    "quantity": 4,
-    "unit": "clove",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "كمون",
-    "quantity": 1,
-    "unit": "tsp",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "زيت",
-    "quantity": 2,
-    "unit": "tbsp",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "ملح",
-    "quantity": 1.5,
-    "unit": "tsp",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "ليمون",
-    "quantity": 1,
-    "unit": "piece",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "مية",
-    "quantity": 5,
-    "unit": "cup",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   }
-  ],
-  "steps": [
-   {
-    "order": 1,
-    "instruction": "قطّع البصل والجزر صغير.",
-    "durationMinutes": 5
-   },
-   {
-    "order": 2,
-    "instruction": "حمّر البصل في الزيت 4 دقايق وضيف الجزر والثوم والكمون دقيقتين.",
-    "durationMinutes": 6
-   },
-   {
-    "order": 3,
-    "instruction": "ضيف الحمص المسلوق والمية والملح وسيبها على نار هادية 25 دقيقة.",
-    "durationMinutes": 25
-   },
-   {
-    "order": 4,
-    "instruction": "اهرس شوية من الحمص في الحلة بمغرفة وضيف عصير الليمون وقدّمها.",
-    "durationMinutes": 2
-   }
-  ],
-  "tips": [
-   "اسلق الحمص لحد ما يطرى قبل الشوربة، واهرس شوية منه في الحلة عشان الشوربة تتقل من غير دقيق."
-  ],
-  "optionalAdditions": [],
-  "matchedIngredients": []
- },
- "reviewed": false,
- "source": "pipeline",
- "addedAt": "2026-12-03T12:30:00.000Z",
- "sources": [],
- "dishType": "soup",
- "mealTypes": [
-  "dinner"
- ]
+  "mealTypes": [
+    "dinner"
+  ]
 }

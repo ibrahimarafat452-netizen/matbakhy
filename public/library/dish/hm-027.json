@@ -3,7 +3,8 @@
   "name": "حمص بالكمون والليمون",
   "cuisine": "egyptian",
   "coreIds": [
-    "chickpeas"
+    "chickpeas",
+    "lemon"
   ],
   "recipe": {
     "name": "حمص بالكمون والليمون",
@@ -37,7 +38,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {

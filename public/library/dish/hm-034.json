@@ -3,7 +3,8 @@
   "name": "طحينة بالليمون",
   "cuisine": "egyptian",
   "coreIds": [
-    "tahini"
+    "tahini",
+    "lemon"
   ],
   "recipe": {
     "name": "طحينة بالليمون",
@@ -29,7 +30,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": false,
+        "core": true,
         "optional": false
       },
       {
