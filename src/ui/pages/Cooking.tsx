@@ -16,7 +16,8 @@ import { Button, IconButton } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Dialog';
 import { StateView } from '../components/ui/StateView';
 import { TilePattern } from '../components/ui/TilePattern';
-import { TimerRing, cue, useCountdown } from '../components/ui/TimerRing';
+import { TimerRing, cue } from '../components/ui/TimerRing';
+import { useStepTimer } from '../components/ux2/useStepTimer';
 import { useFavorites } from '../hooks/useFavorites';
 import { useRecipes } from '../hooks/useRecipes';
 import { SearchX } from 'lucide-react';
@@ -36,8 +37,8 @@ import { pickHandArt } from '../components/cook/hands';
 import '../components/cook/cook-fx.css';
 
 /** One step: spot art on a cream tile (steam above it, a saffron glow under it while the step timer runs), the instruction, the timer. The art is decoration and never blocks cooking. */
-function StepBlock({ text, seconds, uses, cueSlot }: { text: string; seconds?: number; uses?: string[]; cueSlot?: React.ReactNode }) {
-  const cd = useCountdown(seconds ?? 0, cue);
+function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seconds?: number; uses?: string[]; cueSlot?: React.ReactNode; timer: ReturnType<typeof useStepTimer> }) {
+  const cd = timer;
   const art = pickHandArt(text);
   return (
     <>
@@ -126,6 +127,10 @@ export default function Cooking() {
     ? (recipe as { optionalAdditions?: string[] }).optionalAdditions ?? []
     : []);
   const step = recipe?.steps[i];
+  // QA 2026-12-04: the timer used to live inside the step block, so leaving the step threw it away. It is held per
+  // step here, above the early returns, so it keeps counting while the cook reads another step.
+  const timerSeconds = step?.timerSeconds ?? (UX2 ? stepSeconds(step?.instruction ?? '') || undefined : undefined);
+  const timer = useStepTimer(recipe?.id ?? '', i, timerSeconds ?? 0, cue);
   const spoken = step ? scaleStepText(step.instruction, factorC) : '';
   useEffect(() => { if (UX2 && prefs.voice && arVoice && spoken) speak(spoken); else stopSpeech(); }, [spoken, prefs.voice, arVoice]);
   useEffect(() => () => stopSpeech(), []);
@@ -219,7 +224,7 @@ export default function Cooking() {
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
               custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex touch-pan-y flex-col justify-start pb-4 pt-2">
               <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
-              <StepBlock key={i} text={scaleStepText(step?.instruction ?? '', factorC)} seconds={step?.timerSeconds ?? (UX2 ? stepSeconds(step?.instruction ?? '') || undefined : undefined)} uses={UX2 ? stepIngredients(step?.instruction ?? '', recipe.ingredients, factorC) : undefined} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
+              <StepBlock key={i} text={scaleStepText(step?.instruction ?? '', factorC)} seconds={timerSeconds} timer={timer} uses={UX2 ? stepIngredients(step?.instruction ?? '', recipe.ingredients, factorC) : undefined} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
             </motion.div>
           )}
         </AnimatePresence>
