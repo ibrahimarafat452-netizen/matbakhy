@@ -237,10 +237,10 @@ export default function Fridge() {
         <button type="button" className="sheet-x" aria-label={S.common.close} onClick={() => setSheet(false)}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
-        <h2>{S.fridge.sheetTitle}</h2>
-        {/* owner ruling 2026-12-04 (via main): servings does not appear in the fridge path at all - it is asked where the
-            dish is chosen, before cooking. This step is the five filters and the go button, nothing else. */}
-        <div className="q">{S.fridge.prefQ}</div>
+        {/* owner ruling 2026-12-04 (via main): no title on this step - it opens straight to the question. Servings does
+            not appear in the fridge path at all (it is asked where the dish is chosen); this step is the five filters
+            and the go button, nothing else. */}
+        <div className="q q-first">{S.fridge.prefQ}</div>
         <div className="prefs">
           {PREFS.map((p) => (
             <button key={p} type="button" className={`pref${isOn(p) ? ' on' : ''}`} aria-pressed={isOn(p)}
