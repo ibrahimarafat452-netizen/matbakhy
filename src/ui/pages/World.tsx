@@ -106,12 +106,8 @@ export default function World() {
     const cl = Math.max(0, r0.left), cr = Math.min(geom.vw, r0.left + r0.width);
     const r = { ...r0, left: cl, width: Math.max(0, cr - cl) };
     let style: React.CSSProperties = r;
-    if (UX2 && k === 'stove') {
-      // the tagine sits inside the old stove box: cut it out so a tap on the pot is never swallowed by the box beneath/above it
-      const t = rectPx(HOT_TAGINE_UX2, geom);
-      const x0 = Math.max(0, t.left - r.left), y0 = Math.max(0, t.top - r.top), x1 = Math.min(r.width, t.left + t.width - r.left), y1 = Math.min(r.height, t.top + t.height - r.top);
-      style = { ...r, clipPath: `path(evenodd, 'M0 0H${r.width}V${r.height}H0Z M${x0} ${y0}H${x1}V${y1}H${x0}Z')` };
-    }
+    // No cut-out any more: the tagine hotspot is gone, and the old clipPath left a hole in the stove's own hit area
+    // (measured 2026-12-05: every sample point inside the stove box fell through to the canvas).
     return (
       <button type="button" key={k} className={`hot ${k}${extra}`} aria-label={label} style={style} onClick={onClick} disabled={busy}>
         <span className="hint" aria-hidden />
