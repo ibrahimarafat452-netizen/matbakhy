@@ -34,6 +34,7 @@ const History = lazy(() => import('../pages/History'));
 const Daftar = lazy(() => import('../pages/Daftar'));
 const Settings = lazy(() => import('../pages/Settings'));
 const Credits = lazy(() => import('../pages/Credits'));
+const DishLink = lazy(() => import('../pages/DishLink'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
 function Page({ children, plain }: { children: React.ReactNode; plain?: boolean }) {
@@ -90,6 +91,7 @@ export function App() {
                 <Route path="/loading" element={<Loading />} />
                 <Route path="/results" element={<Results />} />
                 <Route path="/recipe/:id" element={UX2 ? <RecipeToCook /> : <RecipeDetail />} />
+                <Route path="/d/:id" element={<DishLink />} />
                 <Route path="/cook/:id" element={<Cooking />} />
                 <Route path="/favorites" element={<Favorites />} />
                 <Route path="/history" element={<History />} />
