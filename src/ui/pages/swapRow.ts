@@ -15,5 +15,7 @@ export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLef
   // Owner ruling 2026-12-04 (voice 4:29, replaces the at-once offer): a short library is not a reason to offer Sundus
   // before the cook asks. The quiet «غيّرهم» is there from the first view; Sundus appears only after a press that came
   // back with nothing new. No Sundus button next to the first results, and no endless swap loop.
-  return { line: 'libraryEmpty', offer: 'sundus' };
+  // Ibrahim 2026-12-04: the «مفيش جديد في المكتبة» line is gone - when a press finds nothing new, only the Sundus pill
+  // shows. No line above it.
+  return { line: null, offer: 'sundus' };
 }
