@@ -25,7 +25,7 @@
         "quantity": 3,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -103,8 +103,7 @@
   "coreIds": [
     "semolina",
     "butter",
-    "milk",
-    "sugar"
+    "milk"
   ],
   "cuisine": "عالمي",
   "dishType": "stew",

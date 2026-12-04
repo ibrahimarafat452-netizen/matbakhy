@@ -73,7 +73,7 @@
         "quantity": 3,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -159,8 +159,7 @@
   "coreIds": [
     "chicken",
     "pineapple",
-    "vinegar",
-    "sugar"
+    "vinegar"
   ],
   "cuisine": "عالمي",
   "dishType": "stew",

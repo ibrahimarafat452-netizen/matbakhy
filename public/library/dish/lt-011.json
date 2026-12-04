@@ -17,7 +17,7 @@
         "quantity": 3,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -130,8 +130,7 @@
   ],
   "coreIds": [
     "milk",
-    "eggs",
-    "sugar"
+    "eggs"
   ],
   "cuisine": "عالمي",
   "dishType": "dessert",

@@ -81,7 +81,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -89,7 +89,7 @@
         "quantity": null,
         "unit": null,
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -154,7 +154,6 @@
   ],
   "coreIds": [
     "chicken",
-    "lemon",
     "thyme",
     "garlic"
   ],

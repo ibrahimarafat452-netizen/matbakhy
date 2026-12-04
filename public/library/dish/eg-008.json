@@ -49,7 +49,7 @@
         "quantity": 3,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -111,8 +111,7 @@
   "coreIds": [
     "fava",
     "chickpeas",
-    "onion",
-    "lemon"
+    "onion"
   ],
   "cuisine": "مصري",
   "dishType": "legumes",

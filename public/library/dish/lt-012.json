@@ -49,7 +49,7 @@
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -65,7 +65,7 @@
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -154,8 +154,7 @@
   ],
   "coreIds": [
     "flour",
-    "oil",
-    "sugar"
+    "oil"
   ],
   "cuisine": "عالمي",
   "dishType": "dessert",

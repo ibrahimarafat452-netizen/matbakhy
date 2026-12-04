@@ -33,7 +33,7 @@
         "quantity": 1.5,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       }
     ],
@@ -82,8 +82,7 @@
   ],
   "coreIds": [
     "flour",
-    "ghee",
-    "sugar"
+    "ghee"
   ],
   "cuisine": "مصري",
   "dishType": "dessert",

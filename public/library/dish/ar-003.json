@@ -65,7 +65,7 @@
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -111,7 +111,6 @@
   "coreIds": [
     "eggplant",
     "tahini",
-    "lemon",
     "pepper"
   ],
   "cuisine": "عالمي",

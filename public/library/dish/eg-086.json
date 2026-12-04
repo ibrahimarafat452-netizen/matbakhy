@@ -33,7 +33,7 @@
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -90,8 +90,7 @@
   ],
   "coreIds": [
     "qamar_el_din",
-    "cornstarch",
-    "sugar"
+    "cornstarch"
   ],
   "cuisine": "مصري",
   "dishType": "dessert",

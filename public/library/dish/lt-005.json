@@ -25,7 +25,7 @@
         "quantity": 1,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -122,7 +122,6 @@
   ],
   "coreIds": [
     "fish",
-    "lemon",
     "onion",
     "fresh_coriander"
   ],

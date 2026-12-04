@@ -33,7 +33,7 @@
         "quantity": 6,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -107,8 +107,7 @@
   "coreIds": [
     "wheat",
     "milk",
-    "mixed_nuts",
-    "sugar"
+    "mixed_nuts"
   ],
   "cuisine": "مصري",
   "dishType": "dessert",

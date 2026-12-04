@@ -33,7 +33,7 @@
         "quantity": 0.25,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -131,7 +131,6 @@
   "coreIds": [
     "chickpeas",
     "tahini",
-    "lemon",
     "garlic"
   ],
   "cuisine": "عالمي",

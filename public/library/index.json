@@ -111,7 +111,6 @@
   "coreIds": [
    "couscous",
    "raisins",
-   "sugar",
    "butter"
   ],
   "reviewed": true,
@@ -146,7 +145,6 @@
   "coreIds": [
    "chicken",
    "onion",
-   "lemon",
    "mustard"
   ],
   "reviewed": true,
@@ -317,7 +315,6 @@
   "coreIds": [
    "chickpeas",
    "tahini",
-   "lemon",
    "garlic"
   ],
   "reviewed": true,
@@ -355,7 +352,6 @@
   "coreIds": [
    "eggplant",
    "tahini",
-   "lemon",
    "pepper"
   ],
   "reviewed": true,
@@ -393,8 +389,7 @@
   "coreIds": [
    "parsley",
    "bulgur",
-   "tomato",
-   "lemon"
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -566,8 +561,7 @@
   "coreIds": [
    "fava",
    "tahini",
-   "yogurt",
-   "lemon"
+   "yogurt"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -949,8 +943,7 @@
   "coreIds": [
    "semolina",
    "butter",
-   "milk",
-   "sugar"
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1053,7 +1046,6 @@
   "coreIds": [
    "fava",
    "garlic",
-   "lemon",
    "cumin"
   ],
   "reviewed": true,
@@ -1089,8 +1081,7 @@
   "coreIds": [
    "fava",
    "oil",
-   "garlic",
-   "lemon"
+   "garlic"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1107,8 +1098,7 @@
   "coreIds": [
    "fava",
    "butter",
-   "tahini",
-   "lemon"
+   "tahini"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1143,8 +1133,7 @@
   "coreIds": [
    "fava",
    "chickpeas",
-   "onion",
-   "lemon"
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1160,8 +1149,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "fava",
-   "cumin",
-   "lemon"
+   "cumin"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1408,8 +1396,7 @@
   "name": "شوربة كوارع",
   "cuisine": "مصري",
   "coreIds": [
-   "trotters",
-   "lemon"
+   "trotters"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1495,8 +1482,7 @@
    "liver",
    "cumin",
    "chili",
-   "pepper",
-   "lemon"
+   "pepper"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1646,7 +1632,6 @@
   "coreIds": [
    "chicken",
    "garlic",
-   "lemon",
    "spices"
   ],
   "reviewed": true,
@@ -1764,7 +1749,6 @@
   "coreIds": [
    "liver",
    "onion",
-   "lemon",
    "tomato"
   ],
   "reviewed": true,
@@ -1884,8 +1868,7 @@
   "coreIds": [
    "fish",
    "flour",
-   "cumin",
-   "lemon"
+   "cumin"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1968,7 +1951,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "renga",
-   "lemon",
    "oil"
   ],
   "reviewed": true,
@@ -2270,8 +2252,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "wheat",
-   "milk",
-   "sugar"
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2287,8 +2268,7 @@
   "coreIds": [
    "wheat",
    "milk",
-   "mixed_nuts",
-   "sugar"
+   "mixed_nuts"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2367,7 +2347,6 @@
   "cuisine": "مصري",
   "coreIds": [
    "semolina",
-   "sugar",
    "yogurt"
   ],
   "reviewed": true,
@@ -2431,8 +2410,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "rice",
-   "milk",
-   "sugar"
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2447,8 +2425,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "milk",
-   "cornstarch",
-   "sugar"
+   "cornstarch"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2463,8 +2440,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "qamar_el_din",
-   "cornstarch",
-   "sugar"
+   "cornstarch"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2743,8 +2719,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "pasta",
-   "milk",
-   "sugar"
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3018,8 +2993,7 @@
   "cuisine": "مصري",
   "coreIds": [
    "flour",
-   "ghee",
-   "sugar"
+   "ghee"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4026,7 +4000,8 @@
    "pasta",
    "minced_beef",
    "milk",
-   "flour"
+   "flour",
+   "butter"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -4619,7 +4594,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "fish",
-   "lemon",
    "onion",
    "fresh_coriander"
   ],
@@ -4722,8 +4696,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "milk",
-   "eggs",
-   "sugar"
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4738,8 +4711,7 @@
   "cuisine": "عالمي",
   "coreIds": [
    "flour",
-   "oil",
-   "sugar"
+   "oil"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4755,7 +4727,8 @@
   "coreIds": [
    "beef",
    "onion",
-   "tomato"
+   "tomato",
+   "okra"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -5899,7 +5872,8 @@
    "chicken",
    "carrot",
    "onion",
-   "zucchini"
+   "zucchini",
+   "couscous"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -6160,7 +6134,8 @@
   "coreIds": [
    "chicken",
    "onion",
-   "cream"
+   "cream",
+   "mushroom"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7759,7 +7734,9 @@
    "pasta",
    "chicken",
    "cream",
-   "romi_cheese"
+   "romi_cheese",
+   "mozzarella",
+   "paprika"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7795,7 +7772,9 @@
    "pasta",
    "minced_beef",
    "milk",
-   "mozzarella"
+   "mozzarella",
+   "butter",
+   "flour"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7866,7 +7845,6 @@
    "chicken",
    "pepper",
    "onion",
-   "lemon",
    "bread"
   ],
   "reviewed": true,
@@ -8046,7 +8024,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "chicken",
-   "lemon",
    "thyme",
    "garlic"
   ],
@@ -8189,8 +8166,7 @@
   "coreIds": [
    "chicken",
    "pineapple",
-   "vinegar",
-   "sugar"
+   "vinegar"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8692,7 +8668,6 @@
   "cuisine": "عالمي",
   "coreIds": [
    "fish",
-   "lemon",
    "garlic",
    "olive_oil"
   ],

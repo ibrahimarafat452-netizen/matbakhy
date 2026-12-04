@@ -41,7 +41,7 @@
         "quantity": 4,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -94,8 +94,7 @@
   ],
   "coreIds": [
     "wheat",
-    "milk",
-    "sugar"
+    "milk"
   ],
   "cuisine": "مصري",
   "dishType": "pastry",

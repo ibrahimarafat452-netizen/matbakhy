@@ -52,7 +52,7 @@
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false,
         "note": "للتتبيلة"
       },
@@ -136,8 +136,7 @@
   "coreIds": [
     "fish",
     "flour",
-    "cumin",
-    "lemon"
+    "cumin"
   ],
   "cuisine": "مصري",
   "dishType": "fish",

@@ -33,7 +33,7 @@
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -41,7 +41,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -168,7 +168,6 @@
     "chicken",
     "pepper",
     "onion",
-    "lemon",
     "bread"
   ],
   "cuisine": "عالمي",

@@ -33,7 +33,7 @@
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -114,8 +114,7 @@
   ],
   "coreIds": [
     "rice",
-    "milk",
-    "sugar"
+    "milk"
   ],
   "cuisine": "مصري",
   "dishType": "dessert",

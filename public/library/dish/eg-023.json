@@ -81,7 +81,7 @@
         "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -134,8 +134,7 @@
     "https://www.almasryalyoum.com/news/details/4259019"
   ],
   "coreIds": [
-    "trotters",
-    "lemon"
+    "trotters"
   ],
   "cuisine": "مصري",
   "dishType": "soup",

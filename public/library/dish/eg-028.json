@@ -89,7 +89,7 @@
         "quantity": 3,
         "unit": "tbsp",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
@@ -152,8 +152,7 @@
     "liver",
     "cumin",
     "chili",
-    "pepper",
-    "lemon"
+    "pepper"
   ],
   "cuisine": "مصري",
   "dishType": "stew",
