@@ -131,7 +131,7 @@ describe('subscribe API', () => {
     } finally { console.error = orig; }
     const line = seen.map((x) => { try { return JSON.parse(x) as Record<string, unknown>; } catch { return null; } }).find((o) => o?.event === 'push_cap_tripped');
     expect(line).toBeTruthy();
-    expect(String(line!.day)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(String(line!.day)).toMatch(/^\d{8}$/); // dayKey is the compact Cairo day, 20261204
     expect(line!.devices).toBe(2); // two devices changed a time that day before the cap tripped
     expect(line!.trips).toBe(1);
   });
