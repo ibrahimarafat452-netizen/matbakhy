@@ -70,10 +70,12 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
   if (!items.length) return null;
   if (compact) {
     // Names alone are half the information: say what is actually missing (main 2026-12-03).
-    const missing = items.filter((i) => i.status === 'missing').map((i) => i.side.name);
+    // each name once (QA 3: the same items were printed twice, «A، B — ناقص: A، B»): a missing one carries «(ناقص)», or one note when all of them are missing
+    const miss = items.filter((i) => i.status === 'missing').length;
+    const allMissing = miss === items.length;
     return (
-      <div className="spread-line"><b>{SP.title}:</b> {items.map((i) => i.side.name).join('، ')}
-        {missing.length ? <> — <b>{SP.missingShort}</b> {missing.join('، ')}</> : null}
+      <div className="spread-line"><b>{SP.title}:</b> {items.map((i) => (i.status === 'missing' && !allMissing ? `${i.side.name} (${SP.missingShort.replace(':', '')})` : i.side.name)).join('، ')}
+        {allMissing ? <> — {SP.allMissing}</> : null}
       </div>
     );
   }

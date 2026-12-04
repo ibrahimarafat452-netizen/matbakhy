@@ -7,6 +7,7 @@ export const SP = {
   have: 'عندك',
   missing: 'ناقص عندك',
   missingShort: 'ناقص:',
+  allMissing: 'كلها ناقصة',
   /** a side beside the dish is a suggestion, not something the cook is missing (main 2026-12-03) */
   with: 'معاها',
   optional: 'لو حابب',
