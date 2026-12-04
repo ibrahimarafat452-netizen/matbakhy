@@ -35,7 +35,15 @@ for did in order + new_ids:
     row = {'id': did, 'name': d['name']}
     if d.get('cuisine'): row['cuisine'] = d['cuisine']
     if d.get('servedAsIs'): row['servedAsIs'] = True  # a سفرة item that needs no cooking
+    # owner rule 2026-12-04: only an ingredient the reviewer gave a substitute for may be missing.
+    swaps = []
+    for ing in d.get('recipe', {}).get('ingredients', []):
+        t = (ing.get('substitute') or '').strip()
+        if not t or ing.get('optional'): continue
+        n = (ing.get('name') or '').strip()
+        if n: swaps.append({'for': n, 'text': t})
     row.update({'coreIds': d['coreIds'], 'reviewed': d['reviewed'], 'hasContent': True})
+    if swaps: row['swaps'] = swaps[:8]
     if t: row['dishType'] = t; row['mealTypes'] = m
     out.append(row)
 json.dump(out, open(index_path, 'w'), ensure_ascii=False, separators=(',', ':'))

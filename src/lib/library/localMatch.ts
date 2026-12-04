@@ -6,7 +6,7 @@ import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
-import { closestLibrary, haveSet, missingCoreNames, multiLibrary, thinLibrary } from '../../../functions/_lib/library';
+import { closestLibrary, haveSet, missingSwapNames, multiLibrary, thinLibrary } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { rankDishes } from '../../../functions/_lib/scoring';
 
@@ -87,7 +87,7 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       const r = await loadLocalDish(e);
       if (!r) continue;
       if (strong.includes(e)) out.push(r);
-      else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingCoreNames(e.coreIds.filter((id) => !have.has(id)), r.name) });
+      else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingSwapNames(e, have) });
       if (out.length >= 6) break;
     }
     if (out.length) return { recipes: out, source: 'library' };

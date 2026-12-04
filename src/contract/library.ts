@@ -15,6 +15,13 @@ export const libraryIndexEntrySchema = z.strictObject({
    *  coreIds says what the dish IS; allIds says what it USES, which is what a cook's pick is matched against. */
   allIds: z.array(z.string().min(1).max(60)).max(60).optional(),
   /** false until the reviewer passes the dish (seed core/secondary split is a proposal until then) */
+  /** owner rule 2026-12-04 (via main): a missing ingredient the reviewer gave a substitute for is tolerable and
+   *  is NAMED in the label; a missing core ingredient with no substitute blocks the dish. `for` is the ingredient
+   *  name as the dish writes it, `text` the swap the reviewer approved. Absent = nothing is substitutable. */
+  swaps: z.array(z.strictObject({ for: z.string().min(1).max(80), text: z.string().min(1).max(120) })).max(8).optional(),
+  /** every id the dish REQUIRES: its essential (core:true) ids plus its needed (core:false, optional:false) ids.
+   *  Optional ids are never listed. Absent = coreIds only (the shipped tier carries no needed split yet). */
+  reqIds: z.array(z.string().min(1).max(60)).max(60).optional(),
   reviewed: z.boolean(),
   /** true when a full dish file ships with the static tier (public/library/dish/<id>.json); absent/false = index-only, not serveable */
   hasContent: z.boolean().optional(),
