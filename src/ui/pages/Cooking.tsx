@@ -129,7 +129,7 @@ export default function Cooking() {
     <div className="relative flex h-dvh flex-col overflow-hidden bg-olive text-cream">
       {UX2 && <><img src="/art/scene/scene-stove-2x.webp" alt="" aria-hidden draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" /><div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(rgba(38,18,4,.78), rgba(38,18,4,.7) 55%, rgba(38,18,4,.82))' }} /></>}
       <div className="pointer-events-none absolute inset-y-0 start-0 w-12 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }} aria-hidden><TilePattern id="cook-tile" opacity={0.06} size={64} /></div>
-      {!done && <MascotCue key={i} moment="cookStep" className="absolute end-3 bottom-[92px] z-20" />}
+      {!done && started && <MascotCue key={i} moment="cookStep" className="absolute end-3 bottom-[92px] z-20" />}
       <header className="relative z-10 px-4 pt-3">
         {/* interface review 2026-12-04: the dish name was truncated to «فلفل ش…» between the counter and «المكونات».
             Two rows now: the title owns its line at 17/700, then the step counter and the ingredients pill. */}
@@ -140,7 +140,7 @@ export default function Cooking() {
         </div>
         <div className="mt-2 flex items-center gap-2">
           <span className="text-sm text-cream/80" aria-live="polite">{done || !started ? '' : S.cook.step(i + 1, total)}</span>
-          {UX2 && <button type="button" aria-expanded={ingOpen} onClick={() => { setIngOpen((o) => !o); if (UX2) blip('step'); }} className="touch ms-auto rounded-full border border-cream/40 px-3 text-sm text-cream/80">{S.detail.ingredients}</button>}
+          {UX2 && started && <button type="button" aria-expanded={ingOpen} onClick={() => { setIngOpen((o) => !o); if (UX2) blip('step'); }} className="touch ms-auto rounded-full border border-cream/40 px-3 text-sm text-cream/80">{S.detail.ingredients}</button>}
         </div>
         {started && <div className="mt-3 flex gap-1.5 px-2" role="progressbar" aria-label={S.cook.progress} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
           {Array.from({ length: total }, (_, k) => <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream/20"><motion.span className="block h-full origin-right rounded-full bg-golden" initial={false} animate={{ scaleX: k <= i ? 1 : 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} /></span>)}
@@ -163,7 +163,7 @@ export default function Cooking() {
                   <button type="button" aria-label={S.common.fewer} onClick={() => setServPick(Math.max(1, shownServings - 1))} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
                 </span>
               </div>
-              <div className="mt-4 rounded-[20px] p-4" style={{ background: 'rgba(41,40,32,0.38)' }}>
+              <div className="mt-4 max-h-[42vh] overflow-y-auto rounded-[20px] p-4" style={{ background: 'rgba(41,40,32,0.38)' }}>
                 <h3 className="mb-2 text-base font-bold">{S.detail.ingredients}</h3>
                 {missingAdds.length > 0 && <p className="mb-2 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
                 <ul className="flex flex-col gap-1.5" aria-label={S.detail.ingredients}>
