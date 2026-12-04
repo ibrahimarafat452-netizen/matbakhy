@@ -64,7 +64,7 @@
 .fm-done{position:absolute;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:#3E9B4F;border:2.5px solid #FFF8EC;color:#fff;font-size:13px;font-weight:900;pointer-events:none;box-shadow:0 3px 8px rgba(40,20,5,.4)}
 .fm-labels{position:absolute;width:max-content;max-width:min(86vw,340px);display:flex;flex-direction:column;pointer-events:none}
 .fm-tag{display:flex;flex-direction:column;align-items:stretch;max-width:100%;border-radius:15px;border:2.5px solid #A8571F;background:linear-gradient(#FFF8E6,#F7E1AE);box-shadow:0 5px 12px rgba(40,20,5,.42),inset 0 1px 0 #fff;overflow:hidden}
-.fm-tn{padding:5px 14px 4px;font-size:14px;font-weight:900;line-height:1.35;color:#5a2d0c;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-tn{padding:5px 14px 4px;font-size:14px;font-weight:900;line-height:1.35;color:#5a2d0c;text-align:center;white-space:normal;overflow-wrap:break-word;overflow:visible}
 .fm-tg{display:block;padding:2px 12px 3px;font-style:normal;font-size:11.5px;font-weight:800;line-height:1.3;text-align:center;color:#FFF3D0;background:linear-gradient(#c9782f,#9A5224);white-space:nowrap}
 .fm-sheetplate{position:absolute;z-index:2;top:-40px;inset-inline-end:20px;width:80px;height:80px;border-radius:999px;object-fit:cover;border:4px solid #E3B96B;background:#FFF8EC;box-shadow:0 0 0 3px #FFF8EC,0 8px 18px rgba(40,20,5,.45);pointer-events:none}
 .fm-card{background:linear-gradient(#FFF8EC,#FBEBC8)}

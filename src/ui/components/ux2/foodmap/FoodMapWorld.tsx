@@ -66,10 +66,11 @@ export default function FoodMapWorld() {
           const vw = MAP_W * k; const R = 190 * k; const Bw = Math.round(2 * R); const C = Math.round(PLATE_W * k); const CH = Math.round(PLATE_H * k);
           const left = Math.min(Math.max(d.cx * k - R, 2), Math.max(2, vw - Bw - 2));
           const px = d.cx * k - left; const isNext = nextStop?.id === d.id; const done = cooked.has(d.dishId);
-          const labTop = Math.round(R + 8 * k + 40); const right = d.cx > MAP_W / 2;
+          // main's QA 2026-12-04: the label sat on its plate photo, so it now starts below the plate's bottom edge with a real gap
+          const labTop = Math.round(R + CH / 2 + 12); const right = d.cx > MAP_W / 2;
           const badge = Math.round(0.707 * (PLATE_W / 2 + 34) * k + 15);
           return (
-            <button key={d.id} type="button" className={`fm-dish${isNext ? ' is-next' : ''}${done ? ' is-done' : ''}`} style={{ left, top: Math.round(d.cy * k - R), width: Bw, height: labTop + 72, animationDelay: `${0.05 + i * 0.12}s` }} onClick={(e) => open(d, e.timeStamp)} aria-label={`${d.gov}، ${d.dish}. افتح الحكاية`}>
+            <button key={d.id} type="button" className={`fm-dish${isNext ? ' is-next' : ''}${done ? ' is-done' : ''}`} style={{ left, top: Math.round(d.cy * k - R), width: Bw, height: labTop + 96, animationDelay: `${0.05 + i * 0.12}s` }} onClick={(e) => open(d, e.timeStamp)} aria-label={`${d.gov}، ${d.dish}. افتح الحكاية`}>
               {isNext && <span className="fm-halo" style={{ width: C * 1.5, height: C * 1.5, left: px - C * 0.75, top: R - C * 0.75 }} aria-hidden />}
               <img className="fm-plate" src={`/art/map/dish-${d.id}.webp`} alt="" width={288} height={288} style={{ width: C, height: CH, left: px - C / 2, top: R - CH / 2 }} draggable={false}/>
               {isNext
