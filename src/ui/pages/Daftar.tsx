@@ -59,7 +59,7 @@ export default function Daftar() {
       {WORLD && <div className="plate" style={UX2 ? { bottom: 8 } : { top: 0.955 * IH * g.s - g.oy }}>{S.app.credit}</div>}
 
       {UX2 && (
-        <div className="book-lines" style={{ top, height, columnCount: Math.min(2, Math.max(1, list.slice(cur * per, cur * per + per).length)) }}>
+        <div className="book-lines" style={{ top, height, columnCount: list.slice(cur * per, cur * per + per).length <= 3 ? 1 : 2 }}>
           {list.length === 0 && <div className="bl-empty">{S.daftar.empty}</div>}
           {list.slice(cur * per, cur * per + per).map((e) => (
             <button key={e.id} type="button" className="bl-row" onClick={() => { play('place'); setAgain(''); setView(e); }} aria-label={e.name}>
