@@ -293,7 +293,9 @@ export default function Stove() {
             )}
         </div>
       )}
-      {sel === null && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
+      {/* owner report 2026-12-04: the bubble sat on the swap row's line («مفيش جديد في المكتبة»). When the row carries a
+          line it moves up, so the two never overlap at 360 or 412. */}
+      {sel === null && <div className={`bubble${sw.line ? ' raised' : ''}`}>{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
       {sel === null && <img className="shamsoon" src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
     </div>
   );

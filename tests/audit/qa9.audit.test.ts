@@ -46,10 +46,12 @@ describe('QA9-1 the mock is unreachable outside test/dev', () => {
 });
 
 describe('QA9-2 a dish-name typo answers from the library, never from the chain', () => {
-  it.each(['سمبوسه', 'سمبوسة', 'سمبوسك', 'محشى'])('%s finds reviewed dishes by name', (name) => {
+  // Stale expectation fixed 2026-12-04: the reviewed badge no longer gates serving (library.ts allowed(), owner decision
+  // via main). What must hold is that the hits are real dishes with content on file.
+  it.each(['سمبوسه', 'سمبوسة', 'سمبوسك', 'محشى'])('%s finds dishes with content by name', (name) => {
     const hits = dishNameLibrary(ctx([name]), INDEX, false, 6).map((e) => e.id);
     expect(hits.length).toBeGreaterThan(0);
-    expect(hits.every((id) => INDEX.find((e) => e.id === id)!.reviewed)).toBe(true);
+    expect(hits.every((id) => INDEX.find((e) => e.id === id)!.hasContent === true)).toBe(true);
   });
   it.each(['سمبوسه', 'سمبوسك'])('«%s» is served from the library with no provider call at all', async (name) => {
     const p = new StubProvider('stub', 'm', [() => Promise.reject(new Error('must not be called'))]);
