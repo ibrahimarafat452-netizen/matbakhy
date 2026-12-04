@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- loose env/body fixtures, test file only */
 import { it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { sameDish } from '../../functions/_lib/library';
