@@ -15,7 +15,7 @@ import { ContextBar } from '../components/world/ContextBar';
 import { WORLD } from '../components/world/worldFlag';
 import { markKind, pickKind } from '../components/fageny/fagenyStore';
 import { catalogByName, loadLibrary, type LibDish } from '../components/play/library';
-import { recipeImage } from '../mock/images';
+import { stoveCardImage } from '../mock/images';
 import { S } from '../strings/ar';
 import { useCover } from '../components/daftar/useCover';
 import '../components/fageny/fageny.css';
@@ -123,10 +123,14 @@ export default function Fageny() {
   if (!FAGENY) return null;
   const fantasy = outcome?.kind === 'fantasy';
   const name = outcome ? (outcome.kind === 'fantasy' ? outcome.recipe.name : outcome.dish.name) : '';
+  // same card art as the stove (QA 3 item 4): the curated per-dish overrides apply, a Shamshon invention gets the
+  // fantasy card, and only a dish with an honestly matching photo shows one - the raw recipeImage pool skipped all of that
   const img = outcome
     ? (outcome.kind === 'fantasy'
-      ? recipeImage(outcome.recipe)
-      : outcome.recipe ? recipeImage(outcome.recipe) : recipeImage({ name: outcome.dish.name, dishType: outcome.dish.dishType as Recipe['dishType'], id: outcome.dish.id, ingredients: outcome.dish.mainIngredients.map((n) => ({ name: n })) }))
+      ? stoveCardImage(outcome.recipe)
+      : outcome.recipe
+        ? stoveCardImage(outcome.recipe)
+        : stoveCardImage({ name: outcome.dish.name, dishType: outcome.dish.dishType, id: outcome.dish.id, ingredients: outcome.dish.mainIngredients.map((n) => ({ name: n })) }))
     : '';
   return (
     <div ref={coverRef} className={`fageny-stage${phase === 'anticipate' ? ' anticipate' : ''}${phase === 'reveal' ? ' reveal' : ''}${fantasy ? ' fantasy' : ''}`} role="main" aria-label={S.fageny.title}>

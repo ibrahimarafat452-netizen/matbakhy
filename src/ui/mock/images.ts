@@ -93,6 +93,8 @@ export const ART_VARIANT_BY_ID: Record<string, number> = { 'wd-058': 1, 'wd-059'
 Object.assign(ART_CLASS_BY_ID, { 'eg-548': 'fried' }); // QA 3 item 4: pan-fried chicken in ghee showed the skewer platter (its dishType is grill); the vouched fried-chicken plate fits
 Object.assign(ART_VARIANT_BY_ID, { 'eg-548': 2 });
 Object.assign(ART_CLASS_BY_ID, { 'tb-034': 'bakedtray', 'tb-120': 'ratatouille', 'tb-124': 'freekeh', 'tb-126': 'turnip' });
+Object.assign(ART_CLASS_BY_ID, { 'eg-028': 'fried' }); // QA 3 item 3: كبدة إسكندراني (pan-fried liver) showed the chickpea/potato stew pool photo; the fried plate is the closest drawn class until it gets its own art
+Object.assign(ART_VARIANT_BY_ID, { 'eg-028': 1 });
 export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip', 'fried'];
 const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic','fried','dip','sandwich','salad','eggs','dessert','pasta','legumes','rice','fish']);
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a

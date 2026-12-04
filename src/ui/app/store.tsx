@@ -43,11 +43,23 @@ const bySaved = (a: SavedRecipe, b: SavedRecipe) => b.savedAt - a.savedAt;
 /** Server quota is authoritative; this placeholder only shows until /api/quota answers. */
 const placeholderQuota = (): QuotaInfo => ({ limit: 5, used: 0, remaining: 5, resetAt: 0 });
 
+/** QA 3 (2026-12-04): a reload on /stove or /results used to lose the fridge picks. They ride sessionStorage now -
+    the same tab gets them back after a reload; a genuinely new session starts with a fresh fridge. */
+const SELECTION_KEY = 'loqma.selection';
+const readSessionSelection = (): SelectedIngredient[] => {
+  try {
+    const j = JSON.parse(sessionStorage.getItem(SELECTION_KEY) ?? '[]') as unknown;
+    return Array.isArray(j)
+      ? j.filter((x): x is SelectedIngredient => !!x && typeof x === 'object' && typeof (x as SelectedIngredient).id === 'string' && typeof (x as SelectedIngredient).nameAr === 'string')
+      : [];
+  } catch { return []; }
+};
+
 export const init = (): State => {
   const req = requestStore.load();
   const last = req.selected.map(fromItem);
   return {
-    selection: [], lastSelection: last, mealType: req.mealType, servings: req.servings,
+    selection: readSessionSelection(), lastSelection: last, mealType: req.mealType, servings: req.servings,
     prefs: { healthy: req.healthy, quick: req.quick },
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
@@ -84,6 +96,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     requestStore.save({ ...defaultRequest(), selected: s.lastSelection.map(toItem), mealType: s.mealType, servings: s.servings,
       healthy: s.prefs.healthy, quick: s.prefs.quick });
   }, [s.lastSelection, s.mealType, s.servings, s.prefs]);
+  useEffect(() => { try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify(s.selection)); } catch { /* private mode: memory only */ } }, [s.selection]);
 
   const value = useMemo(() => ({ ...s, set, pushToast, dismissToast }), [s, set, pushToast, dismissToast]);
   return <C.Provider value={value}>{children}</C.Provider>;

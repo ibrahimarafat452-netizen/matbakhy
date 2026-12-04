@@ -65,7 +65,7 @@ function RecipeToCook() {
  *  on direct load of /cook/eg-028, and on reload after a share link). */
 function CookRoute() {
   const { id = '' } = useParams();
-  const { getById } = useRecipes();
+  const { getById, servings } = useRecipes();
   const [lib, setLib] = useState<{ id: string; ok: boolean } | null>(null);
   const inStore = !!getById(id);
   const badId = !isDishLinkId(id);
@@ -76,7 +76,7 @@ function CookRoute() {
       if (!alive) return;
       if (r && r.id) {
         cacheRecipes([{ ...r, matchStatus: 'unknown' } as unknown as StoredRecipe]); // same shape the server stamps
-        saveServings(r.id, r.servings || 4);
+        saveServings(r.id, servings); // the app-flow default, not the dish's own (QA 3 item 5)
       }
       setLib({ id, ok: !!(r && r.id) });
     });
