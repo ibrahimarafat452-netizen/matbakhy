@@ -74,10 +74,12 @@ function RecipeDetailInner() {
   const rec = useRecipes();
   const fav = useFavorites();
   const hist = useHistory();
-  const { pushToast, servings: chosenServings } = useStore();
+  const { pushToast, servings: chosenServings, set: setStore } = useStore();
   const recipe = rec.getById(id);
   const [servings, setServings] = useState(UX2 ? chosenServings : recipe?.servings ?? 2);
-  useEffect(() => { if (UX2 && recipe?.id) saveServings(recipe.id, servings); }, [servings, recipe?.id]);
+  // main 2026-12-05: the number chosen here is the number the whole app shows. It used to live only on this screen (and in
+  // the per-dish cooking copy), so /fageny and /stove kept saying «فردين» after a cook chose 3. One world, one count.
+  useEffect(() => { if (UX2 && recipe?.id) saveServings(recipe.id, servings); if (UX2) setStore({ servings }); }, [servings, recipe?.id, setStore]);
   const quota = useQuota();
   const [busy, setBusy] = useState(false);
   const [checked, setChecked] = useState<Set<number>>(new Set());
