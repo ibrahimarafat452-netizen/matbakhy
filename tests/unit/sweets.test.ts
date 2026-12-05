@@ -3,9 +3,10 @@ import { multiLibrary } from '../../functions/_lib/library';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
-/** Sweets are never offered for غدا or عشا (QA step 3). The rule has to survive the pool widening, otherwise a lunch
- *  pick of «دقيق» comes back with شباكية - which is exactly what happened before ar-038 was classified. A pick that
- *  NAMES the sweet is an explicit ask and is honoured. */
+/** Owner rule 2026-12-05 (via main): a dessert is a name-search dish only. It is offered for no meal at all - not غدا,
+ *  عشا, not «لقمة خفيفة» and not «أي وقت» - and the rule has to survive the pool widening, otherwise a pick of «دقيق»
+ *  comes back with شباكية. A pick that NAMES the sweet (كنافة typed as an ingredient) is still an explicit ask and is
+ *  honoured, because that is the name search by another door. */
 const entry = (id: string, name: string, mealTypes: string[], coreIds: string[], dishType: string): LibraryIndexEntry =>
   ({ id, name, coreIds, reviewed: true, hasContent: true, dishType, mealTypes } as unknown as LibraryIndexEntry);
 
@@ -21,6 +22,7 @@ const got = (picks: Array<[string, string]>, meal: string) => { const r = multiL
 describe('sweets', () => {
   it('never offers a sweet for lunch, even when the pool widens', () => expect(got([['flour', 'دقيق']], 'lunch')).not.toContain('شباكية'));
   it('never offers a sweet for dinner', () => expect(got([['flour', 'دقيق']], 'dinner')).not.toContain('شباكية'));
-  it('offers sweets for a snack', () => expect(got([['flour', 'دقيق']], 'snack')).toContain('كنافة'));
+  it('never offers a sweet for «لقمة خفيفة» either (owner 2026-12-05: the snack route loses them too)', () => expect(got([['flour', 'دقيق']], 'snack')).not.toContain('كنافة'));
+  it('never offers a sweet for «أي وقت»', () => expect(got([['flour', 'دقيق']], 'any')).not.toContain('كنافة'));
   it('honours a pick that names the sweet', () => expect(got([['flour', 'كنافة']], 'lunch')).toContain('كنافة'));
 });

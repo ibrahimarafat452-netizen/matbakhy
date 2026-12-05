@@ -188,7 +188,8 @@ describe('variety, meal fit, memory, pantry (owner 2026-12-02 9:25)', () => {
     expect(closestLibrary(c(['rice', 'pasta', 'eggs'], { mealType: 'dinner' }), idx, false).map((e) => e.id)).not.toContain('s1');
     // a dessert is never served as lunch, even when it uses both picks (a wrong dish is worse than none)
     expect(matchLibrary(c(['flour', 'milk'], { mealType: 'lunch' }), idx, false)).toBeUndefined();
-    expect(matchLibrary(c(['flour', 'milk'], { mealType: 'snack' }), idx, false)?.id).toBe('d1');
+    // owner 2026-12-05: a dessert is a name-search dish only, so «لقمة خفيفة» no longer serves it either
+    expect(matchLibrary(c(['flour', 'milk'], { mealType: 'snack' }), idx, false)?.id).toBeUndefined();
   });
   it('three closest results differ in dish family', () => {
     const near = closestLibrary(c(['rice', 'pasta', 'eggs'], { mealType: 'any' }), idx, false);

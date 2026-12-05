@@ -9,6 +9,7 @@
 // skipped for the def pick but still checked on the full-core pick where possible.
 /* eslint-disable @typescript-eslint/no-explicit-any -- index entries and served dishes read as loose records, test file only */
 import { describe, expect, it } from 'vitest';
+import { isDessertDish } from '../../src/lib/library/dessertRule';
 import { readFileSync } from 'node:fs';
 import { multiLibrary, sameDish, haveSet, missingList } from '../../functions/_lib/library';
 import { roleOf } from '../../src/lib/ingredients/taxonomy';
@@ -26,6 +27,8 @@ describe('library self-serve: every serveable dish is reachable from its own pic
     const misses: string[] = [];
     for (const d of index) {
       if (!serveable(d)) continue;
+      // owner 2026-12-05: a dessert is a name-search dish only, so no meal route may surface it - out of scope here
+      if (isDessertDish(d)) continue;
       const defs = (d.defIds ?? []).filter((i: string) => roleOf(i) !== 'pantry');
       if (!defs.length) continue; // pantry-only defs: nothing to pick, by design
       const c = ctx(defs);
@@ -41,6 +44,8 @@ describe('library self-serve: every serveable dish is reachable from its own pic
     const misses: string[] = [];
     for (const d of index) {
       if (!serveable(d)) continue;
+      // owner 2026-12-05: desserts are a name-search dish only and are never served from a meal route
+      if (isDessertDish(d)) continue;
       const all = (d.coreIds ?? []).filter((i: string) => roleOf(i) !== 'pantry');
       if (!all.length) continue;
       const m = multiLibrary(ctx(all), index, true, 2000, 2000);
