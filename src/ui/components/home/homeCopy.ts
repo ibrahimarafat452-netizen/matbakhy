@@ -16,7 +16,7 @@ export const HOME_COPY = {
     clear: 'امسح',
     close: 'اقفل',
     none: 'مفيش أكلة بالاسم ده عندنا',
-    mealCount: (label: string, n: number) => `${label} · ${n} طبق`,
+    mealCount: (label: string, n: number) => `${label} · ${n} ${n >= 3 && n <= 10 ? 'أطباق' : 'طبق'}`,
     closest: 'تقصد واحدة من دول؟',
     orElse: 'لو أكلتك مش من دول',
     swapNote: (typed: string, dish: string, lack: string[]) => `مفيش عندنا «${typed}» بالظبط. الأقرب «${dish}»، من غير ${lack.join(' و')}.`, swapGo: 'افتح الأقرب برضه',
