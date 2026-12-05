@@ -106,14 +106,14 @@
 
 /* shamsoon - fixed bottom-left on the empty door strip, never over the cards */
 .fridge-stage .shamsoon{position:absolute;left:4px;bottom:44px;width:123px;pointer-events:none;
-  transform-origin:50% 96%;animation:fridge-rock 2.4s ease-in-out infinite;z-index:5}
-@keyframes fridge-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+  transform-origin:50% 96%;animation:fridge-rock 4s ease-in-out infinite;z-index:5}
+@keyframes fridge-rock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3.5deg)}}
 .fridge-stage .bubble{position:absolute;left:8px;bottom:132px;background:#fffdf7;
   border:2.5px solid #B4781F;border-radius:14px;padding:6px 8px;font-size:12.5px;
   font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);
-  width:104px;text-align:center;animation:fridge-bob 3s ease-in-out infinite;z-index:6;
+  width:104px;text-align:center;animation:fridge-bob 3.6s ease-in-out infinite;z-index:6;
   transition:opacity .3s;pointer-events:none}
-@keyframes fridge-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes fridge-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 /* QA 2026-12-05: the welcome bubble sat on Sundus's head (rect [8,626,104,54] against her [-8,622,135,151] at 360: 100%
    overlap). It now stands beside her, clear of the art, the way the kitchen question already did. */
 /* main 2026-12-05: beside the mascot it landed on the meal chips («عشا»/«غداء» under it, unreadable). The stage below the

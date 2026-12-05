@@ -25,9 +25,9 @@
 
 @keyframes m-drift-rev { to { transform: translate3d(32px, -32px, 0); } }
 .m-drift-rev { animation: m-drift-rev 44s linear infinite alternate; }
-@keyframes m-bob-soft { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2.5deg); } }
+@keyframes m-bob-soft { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
 .m-drift { animation: m-drift 30s linear infinite alternate; }
-.m-bob { animation: m-bob-soft 3.4s ease-in-out infinite; }
+.m-bob { animation: m-bob-soft 4.2s ease-in-out infinite; }
 
 @keyframes m-dot-pop { 0% { transform: scale(1); } 45% { transform: scale(1.5); } 100% { transform: scale(1); } }
 .m-dot-pop { animation: m-dot-pop 420ms var(--spring); }
@@ -72,7 +72,7 @@
 .m-plate { opacity: 0; transform: scale(.7) translateY(60px); animation: m-plate-in .9s var(--spring) .9s forwards; }
 .m-spin-slow { animation: m-spin 60s linear infinite; }
 .m-steam { opacity: 0; animation: m-steam 3s ease-out infinite; }
-.m-float { opacity: 0; animation: m-fade-in .6s var(--spring) forwards, m-bob-soft 3.4s ease-in-out infinite; }
+.m-float { opacity: 0; animation: m-fade-in .6s var(--spring) forwards, m-bob-soft 4.2s ease-in-out infinite; }
 .m-card-in { opacity: 0; transform: translateY(46px) scale(.96); animation: m-card-in .6s var(--out) forwards; animation-delay: calc(var(--i, 0) * 140ms); }
 .m-zoom-out { transform: scale(1.12); animation: m-zoom-out 1.2s var(--out) forwards; }
 .m-badge-pop { transform: scale(0); animation: m-pop .5s var(--spring) forwards; animation-delay: calc(var(--i, 0) * 140ms + 500ms); }

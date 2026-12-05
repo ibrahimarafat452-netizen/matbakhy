@@ -9,7 +9,7 @@ export function Mascot({ pose = 'wave', width = 125, className = '' }: { pose?: 
   return (
     <motion.div aria-hidden className={`pointer-events-none ${className}`} style={{ width, height: width * MASCOT.ratio, transformOrigin: '50% 100%' }}
       initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.45, ease: [0.34, 1.56, 0.64, 1] }}>
-      <div className={reduce ? '' : 'm-bob'} style={{ animationDuration: '3.4s' }}>
+      <div className={reduce ? '' : 'm-bob'} style={{ animationDuration: '4.2s' }}>
         <img src={MASCOT.src[pose]} alt="" width={width} height={width * MASCOT.ratio} draggable={false} decoding="async" className="block h-full w-full select-none" />
       </div>
     </motion.div>
