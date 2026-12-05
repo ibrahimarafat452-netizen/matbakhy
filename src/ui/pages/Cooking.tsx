@@ -188,16 +188,17 @@ export default function Cooking() {
               favouritable here too, with the same label and the same store as the sheet's heart. */}
           <button type="button" aria-pressed={fav.isFav(recipe.id)} aria-label={S.favorites.title} onClick={() => fav.toggle(recipe)}
             className={`touch flex h-11 w-11 items-center justify-center rounded-full text-[1.5rem] leading-none ${fav.isFav(recipe.id) ? 'text-golden' : 'text-cream'}`}>{fav.isFav(recipe.id) ? '♥' : '♡'}</button>
-          <h1 className="flex-1 text-[1.0625rem] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
+          {/* owner via main 2026-12-05: no dish name in the cook header; «المكونات» takes its place. */}
+          {UX2 ? <span className="flex-1" aria-hidden /> : <h1 className="flex-1 text-[1.0625rem] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>}
+          {UX2 && started && <button type="button" aria-expanded={ingOpen} onClick={() => { setIngOpen((o) => !o); if (UX2) blip('step'); }} className="touch rounded-full border border-cream/40 px-3 text-sm text-cream/80">{S.detail.ingredients}</button>}
           {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
           {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to
               the title, native sheet with a copy fallback, and the URL is the public dish page so a friend opens the dish. */}
         </div>
-        <div className="mt-2 flex items-center gap-2">
+        <div className="mt-0.5 flex items-center gap-2">
           <span className="text-sm text-cream/80" aria-live="polite">{done || !started ? '' : S.cook.step(i + 1, total)}</span>
-          {UX2 && started && <button type="button" aria-expanded={ingOpen} onClick={() => { setIngOpen((o) => !o); if (UX2) blip('step'); }} className="touch ms-auto rounded-full border border-cream/40 px-3 text-sm text-cream/80">{S.detail.ingredients}</button>}
         </div>
-        {started && <div className="mt-3 flex gap-1.5 px-2" role="progressbar" aria-label={S.cook.progress} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
+        {started && <div className="mt-1.5 flex gap-1.5 px-2" role="progressbar" aria-label={S.cook.progress} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
           {Array.from({ length: total }, (_, k) => <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream/20"><motion.span className="block h-full origin-right rounded-full bg-golden" initial={false} animate={{ scaleX: k <= i ? 1 : 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} /></span>)}
         </div>}
       </header>
