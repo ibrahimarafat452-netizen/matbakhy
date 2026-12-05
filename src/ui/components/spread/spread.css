@@ -25,3 +25,9 @@
 .spread-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;direction:rtl}
 .spread-chip{display:inline-flex;align-items:center;min-height:28px;padding:3px 11px;border-radius:999px;border:1.5px solid #D9A05B;background:#FFF3DA;color:#8A4A15;font-size:13px;font-weight:700;white-space:nowrap}
 .spread-chips-label{align-self:center;font-size:12.5px;font-weight:800;color:#9A5224;margin-inline-end:2px}
+
+/* 2026-12-06 (Ibrahim via main): a missing row is not a link. No underline; a muted name and a small marker instead. */
+.spread li.missing .nm{text-decoration:none;color:#8A6A44}
+.spread li.missing .nm::before{content:'';display:inline-block;width:6px;height:6px;border-radius:999px;background:#C08A3E;margin-inline-end:7px;vertical-align:middle}
+/* the anchor badge was as heavy as the dish name; it is a quiet label now */
+.spread li.main .stg{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#F3E3C8;color:#8A4A15}

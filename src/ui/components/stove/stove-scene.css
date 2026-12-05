@@ -234,3 +234,8 @@
 .stove-stage .sheetbody > *{margin-top:0;margin-bottom:0}
 .stove-stage .sheetbody > * + *{margin-top:12px}
 .stove-stage .sheetfoot{padding-top:22px}
+
+/* 2026-12-06 (Ibrahim via main): the last block used to sit clipped under «يلا نطبخ»; the scrolling body keeps a real gap.
+   The tip box is a note, not a control, so it is lighter than the two tappable cards. */
+.stove-stage .sheetbody{padding-bottom:28px}
+.stove-stage .tipbox{border:1.5px solid #EBD5A9;background:#FFFCF3;box-shadow:none}

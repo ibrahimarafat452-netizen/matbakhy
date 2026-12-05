@@ -406,7 +406,8 @@ export default function Stove() {
                 if (next) requestAnimationFrame(() => spreadBtn.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
                 return next;
               })}>
-              <span>{ingOpen ? 'إخفاء المكونات' : `المكونات (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
+              {/* Ibrahim 2026-12-06 (via main): the count stays visible when the list is open, so the row never loses its size. */}
+              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
               <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${ingOpen ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
             </button>
           )}
