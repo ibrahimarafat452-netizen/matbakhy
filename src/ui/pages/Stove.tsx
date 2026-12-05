@@ -349,8 +349,13 @@ export default function Stove() {
             )}
           {UX2 && <DishStoryButton name={recipe.name} />}
           {UX2 && (
-            <button type="button" ref={spreadBtn} className={`spreadToggle${st.prefs.complete ? ' on' : ''}`} aria-pressed={!!st.prefs.complete}
-              onClick={() => st.set({ prefs: { ...st.prefs, complete: !st.prefs.complete } })}>{S.prefs.complete}</button>
+            <button type="button" ref={spreadBtn} className={`spreadToggle${st.prefs.complete ? ' on' : ''}`} aria-pressed={!!st.prefs.complete} data-testid="sheet-spread-pill"
+              onClick={() => st.set({ prefs: { ...st.prefs, complete: !st.prefs.complete } })}>
+              {/* owner via main 2026-12-05: the sheet pills look tappable - full-width row with a large chevron that flips open,
+                  the same «اعرض/إخفاء» clarity the cook-flow pill got. */}
+              <span>{S.prefs.complete}</span>
+              <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${st.prefs.complete ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
+            </button>
           )}
           {UX2 && <CompleteSpread dish={recipe} compact={!st.prefs.complete} full={!!st.prefs.complete} />}
           {/* Owner 2026-12-05 (via main): «المكونات» behaves exactly like «سفرة كاملة» - the pill sits in the sheet and the
@@ -367,7 +372,10 @@ export default function Stove() {
                 // reads as broken. The scroll stops on the spread pill instead, so both pills stay whole above the list.
                 if (next) requestAnimationFrame(() => spreadBtn.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
                 return next;
-              })}>{S.detail.ingredients}</button>
+              })}>
+              <span>{ingOpen ? 'إخفاء المكونات' : `المكونات (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
+              <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${ingOpen ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
+            </button>
           )}
           {UX2 && ingOpen && (
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
