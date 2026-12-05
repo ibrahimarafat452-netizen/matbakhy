@@ -3,7 +3,18 @@
   "purpose": "Nutrition values for the healthy rule. Every value is per 100 g of the food as the recipe lists it (raw unless the entry says cooked/canned/dry).",
   "source": "USDA FoodData Central (FoodData Central, per 100 g) and standard Egyptian portion weights; each entry carries its USDA description.",
   "salt": "1 g salt = 390 mg sodium (salt is 39% sodium by weight). Sodium limit is 700 mg per serving, salt included.",
-  "units": "piece/cup/tbsp/tsp weights are edible grams unless edible < 1, which drops bones, pits or peel."
+  "units": "piece/cup/tbsp/tsp weights are edible grams unless edible < 1, which drops bones, pits or peel.",
+  "salt_default": {
+   "value": "5.7 g salt (one level teaspoon) per pot when the recipe gives no amount",
+   "sodium": "5.7 g x 390 mg = 2223 mg sodium for the pot, divided by the recipe's servings",
+   "source": "USDA FoodData Central: salt, table, 1 tsp = 5.69 g; sodium 39.3% of salt by weight",
+   "applies_to": "any «ملح», «ملح وفلفل», «ملح حسب الرغبة» line with no quantity"
+  },
+  "processed_meat": {
+   "rule": "any processed meat excludes the dish",
+   "match": "سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|رنجة مملحة|فسيخ|ملوحة",
+   "source": "WHO/IARC classifies processed meat as Group 1 carcinogen"
+  }
  },
  "piece_grams": [
   {

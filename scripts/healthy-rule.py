@@ -24,6 +24,8 @@ from healthy_rule_matcher import has, canon, norm
 
 TABLE = json.load(open(os.path.join(HERE, 'nutrition-table.json'), encoding='utf-8'))
 SALT_NA_PER_G = 390.0
+SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount (nutrition-table.json meta.salt_default)
+PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 FOODS = [(re.compile(f['match']), f) for f in TABLE['foods']]
 PIECES = [(re.compile(p['match']), p) for p in TABLE['piece_grams']]
@@ -110,6 +112,7 @@ def judge(d):
     srv = rec.get('servings') or 0
     if not srv or srv < 1: srv = 4; flags.append('servings مفقود')
     tot = dict(ZERO); grp = dict(veg=0., legume=0., starch=0., lean=0., red=0.)
+    res_proc = []
     core = 0.0
     missing = []
     ings = rec.get('ingredients') or []
@@ -119,10 +122,11 @@ def judge(d):
         if NONFOOD.search(n): continue
         g = grams(it, n)
         if SALTISH.search(n) and not re.search(r'مملح|مخلل', n):
-            if g is None:
-                missing.append(n + ' (ملح بلا كمية)'); continue
+            if g is None: g = SALT_DEFAULT_G; flags.append('ملح بلا كمية: افترضنا ملعقة صغيرة للحلة')
             tot['na'] += g * SALT_NA_PER_G
             continue
+        if PROC_MEAT.search(n):
+            res_proc.append(it.get('name'))
         f = food(n)
         if f is None:
             if g is None: missing.append(n)
@@ -148,6 +152,7 @@ def judge(d):
     def fail(code, txt): res.update(verdict='مش صحي', code=code, reason=txt); return res
     if rec.get('dishType') in ('dessert', 'pastry'): return fail('R6', 'حلويات/معجنات')
     if rec.get('dishType') == 'fried':               return fail('R1', 'طبق مقلي')
+    if res_proc:                                     return fail('R5', 'لحوم مصنعة: ' + ', '.join(res_proc[:2]))
     if FRY_DEEP.search(steps) or FRY_VEG.search(steps) or has(name, 'مقلي|بانيه|فرايد') \
        or any(has(i.get('name') or '', 'مقلي|بانيه') for i in ings):
         return fail('R1', 'قلي أو تحمير في زيت')
