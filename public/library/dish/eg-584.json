@@ -5,7 +5,7 @@
   "id": "eg-584",
   "name": "فول بالسبانخ والليمون",
   "description": "فول مدمس مسلوق مع سبانخ وطماطم وبصل وليمون، بروتين نباتي وألياف عالية.",
-  "mealType": "lunch",
+  "mealType": "breakfast",
   "dishType": "legumes",
   "servings": 4,
   "prepTimeMinutes": 10,
@@ -135,6 +135,7 @@
  "addedAt": "2026-12-05T13:36:16Z",
  "dishType": "legumes",
  "mealTypes": [
-  "lunch"
+  "breakfast",
+  "dinner"
  ]
 }

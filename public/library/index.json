@@ -16,7 +16,7 @@
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
-   "breakfast",
+   "lunch",
    "dinner"
   ]
  },
@@ -1109,7 +1109,8 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
-   "lunch"
+   "breakfast",
+   "snack"
   ]
  },
  {
@@ -2280,6 +2281,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "breakfast",
    "lunch"
   ]
  },
@@ -3833,7 +3835,8 @@
   "hasContent": true,
   "dishType": "soup",
   "mealTypes": [
-   "lunch"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -4453,9 +4456,8 @@
   "hasContent": true,
   "dishType": "fried",
   "mealTypes": [
-   "breakfast",
-   "dinner",
-   "snack"
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -4790,7 +4792,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
-   "breakfast",
+   "lunch",
    "dinner"
   ]
  },
@@ -5121,7 +5123,8 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
-   "lunch"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -5140,7 +5143,8 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
-   "lunch"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -8583,7 +8587,7 @@
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
-   "breakfast",
+   "lunch",
    "dinner"
   ]
  },
@@ -8603,7 +8607,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
-   "breakfast"
+   "lunch"
   ]
  },
  {
@@ -10743,8 +10747,7 @@
   ],
   "dishType": "stuffed",
   "mealTypes": [
-   "lunch",
-   "dinner"
+   "lunch"
   ]
  },
  {
@@ -10773,8 +10776,7 @@
   ],
   "dishType": "grill",
   "mealTypes": [
-   "lunch",
-   "dinner"
+   "lunch"
   ]
  },
  {
@@ -10959,8 +10961,7 @@
   ],
   "dishType": "grill",
   "mealTypes": [
-   "lunch",
-   "dinner"
+   "lunch"
   ]
  },
  {
@@ -10998,8 +10999,7 @@
   ],
   "dishType": "grill",
   "mealTypes": [
-   "lunch",
-   "dinner"
+   "lunch"
   ]
  },
  {
@@ -11230,8 +11230,7 @@
   ],
   "dishType": "stew",
   "mealTypes": [
-   "lunch",
-   "dinner"
+   "lunch"
   ]
  },
  {
@@ -11333,8 +11332,7 @@
   ],
   "dishType": "stew",
   "mealTypes": [
-   "lunch",
-   "dinner"
+   "lunch"
   ]
  },
  {
@@ -13490,7 +13488,8 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
-   "lunch"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -14299,8 +14298,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
-   "lunch",
-   "dinner"
+   "lunch"
   ]
  },
  {

@@ -12,6 +12,7 @@ import type { Context } from '../../src/lib/recipe-engine/validate';
 import { haramHit, haramText } from './enrich';
 import { dishTagsSchema, fitsPrefs, widenByPrefs, PREF_KEYS, type PrefFlags, type PrefKey, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
 import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertRule';
+import { courseRank, iconRank } from '../../src/lib/library/mealFit';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -209,7 +210,8 @@ const coverageOf = (e: LibraryIndexEntry, have: Set<string>): number => {
 };
 /** Below this share of the dish the cook has, the dish is not offered as a match at all. */
 export const MIN_COVERAGE = 0; // no hidden percentage rule: hidden only by hiddenFor()
-/** Rank: reviewed, then fewest missing, then not recently served, then richer use of the selection (more selected items in the dish),
+/** Rank: fame inside the meal (never `reviewed`: that only means a source URL is on file), then fewest missing, then not
+ *  recently served, then richer use of the selection (more selected items in the dish),
  *  then classified before unclassified, then index order (stable). */
 function rank(cands: Cand[], ctx: Context): Cand[] {
   const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
@@ -220,7 +222,7 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
   const proteinPicked = pickedProteins(new Set(ctx.selected.map((s) => s.key))).length > 0;
   const starter = (e: LibraryIndexEntry): number => Number(proteinPicked && (e.dishType === 'salad' || e.dishType === 'dip'));
   return [...cands].sort((a, b) =>
-    Number(b.e.reviewed) - Number(a.e.reviewed)
+    iconRank(b.e.id) - iconRank(a.e.id)
     || Number(!mealOk(a.e, ctx.mealType)) - Number(!mealOk(b.e, ctx.mealType)) // a dish of the meal the cook chose leads
     || starter(a.e) - starter(b.e)
     || a.missing - b.missing
@@ -598,7 +600,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const proteinOf = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
   // R10: this final sort overrides the ranked order, so the starter rule has to hold here as well.
   const starterNear = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
-  const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
+  // owner 2026-12-05, via main: the ladder stays exactly as it is - ready, then one missing, then two - and meal fit is
+  // only the tiebreaker inside each step: the famous dish of this meal first, then the course order, then the coverage
+  // score the screen already showed. A famous dish never jumps a step, and the AI suggestions are untouched.
+  const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || iconRank(b.e.id) - iconRank(a.e.id) || courseRank(ctx.mealType ?? 'any', a.e.dishType) - courseRank(ctx.mealType ?? 'any', b.e.dishType) || b.coverage - a.coverage || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
   // missing 1-2 only: a dish missing 3+ is never served from the library (owner ruling 2026-12-04: «شلت منطقة ٣+»)
   let near = rankForDay(cands.filter((c) => c.missing > 0 && c.missing <= 2), ctx, seed)
     .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing)

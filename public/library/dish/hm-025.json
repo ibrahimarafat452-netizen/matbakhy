@@ -9,7 +9,7 @@
  "recipe": {
   "name": "فاصوليا بيضا بالطماطم",
   "description": "فاصوليا منقوعة بالليل تتسلق 40 دقيقة، وتتقلب في بصل وثوم وطماطم مع شوية من ماية سلقها.",
-  "mealType": "breakfast",
+  "mealType": "lunch",
   "dishType": "legumes",
   "servings": 4,
   "prepTimeMinutes": 2,
@@ -98,7 +98,7 @@
  ],
  "dishType": "legumes",
  "mealTypes": [
-  "breakfast",
+  "lunch",
   "dinner"
  ]
 }

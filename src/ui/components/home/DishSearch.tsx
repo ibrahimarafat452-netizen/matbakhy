@@ -21,12 +21,13 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const nav = useNavigate();
   const st = useStore();
   const [q, setQ] = useState('');
-  // Paging inside the sheet (main 2026-12-05): ten rows a page with «التالي»/«السابق» and «1 من 31», because a meal word
-  // can be 304 dishes and the sheet was showing six.
+  // Paging inside the sheet (main 2026-12-05): eight rows a page with «التالي»/«السابق» and «1 من 31», because a meal word
+  // can be 304 dishes and the sheet was showing six. Eight is Ibrahim's number (owner 2026-12-05): one page he can read
+  // without scrolling, and the pager still says how many pages the meal makes.
   const [page, setPage] = useState(0);
   // One rule decides the page size: start with room for a full screen of rows and drop one until the rendered rows fit the
   // sheet. Two estimators fighting each other was what left a small screen cutting its last row (main 2026-12-05).
-  const perPage = 10; // fixed: ten rows a page on every screen, 390 included (Ibrahim via main 2026-12-05); no fit-to-sheet shrinking
+  const perPage = 8; // fixed: eight rows a page on every screen, 390 included (Ibrahim via main 2026-12-05); no fit-to-sheet shrinking
   // The page size is whatever fits the sheet on this screen (Ibrahim, main 2026-12-05): the sheet takes about 85% of the
   // height and every row of the page is shown whole - no scrollbar inside the list, no row cut in half, and «1 من 56»
   // counts the pages that size actually makes.

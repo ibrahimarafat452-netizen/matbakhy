@@ -4,7 +4,7 @@
   "recipe": {
     "name": "رنجة",
     "description": "رنجة بتتنضف من الراس والقشر وبتتقلي، وبتتقدم بليمون.",
-    "mealType": "lunch",
+    "mealType": "breakfast",
     "dishType": "fish",
     "servings": 3,
     "prepTimeMinutes": 5,
@@ -95,6 +95,7 @@
   "cuisine": "مصري",
   "dishType": "fish",
   "mealTypes": [
+    "breakfast",
     "lunch"
   ]
 }

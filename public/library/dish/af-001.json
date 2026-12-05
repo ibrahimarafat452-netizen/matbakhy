@@ -4,7 +4,7 @@
   "recipe": {
     "name": "طاجن كفتة بالبيض",
     "description": "كفتة لحمة مفرومة بالكزبرة والبقدونس والبهارات، بتترص في صلصة طماطم وبيتغطى عليها بيض على النار.",
-    "mealType": "breakfast",
+    "mealType": "lunch",
     "dishType": "eggs",
     "servings": 4,
     "prepTimeMinutes": 20,
@@ -212,7 +212,7 @@
   "cuisine": "عالمي",
   "dishType": "eggs",
   "mealTypes": [
-    "breakfast",
+    "lunch",
     "dinner"
   ]
 }

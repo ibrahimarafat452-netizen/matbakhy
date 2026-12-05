@@ -137,7 +137,6 @@
   "cuisine": "مصري",
   "dishType": "grill",
   "mealTypes": [
-    "lunch",
-    "dinner"
+    "lunch"
   ]
 }

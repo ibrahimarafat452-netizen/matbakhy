@@ -10,7 +10,7 @@
     "id": "tb-044",
     "name": "طاجن زبادي بالأرز والبيض",
     "description": "رز وبيض مسلوق في صلصة زبادي دافية، وجبة خفيفة بيتي.",
-    "mealType": "breakfast",
+    "mealType": "lunch",
     "dishType": "eggs",
     "servings": 3,
     "prepTimeMinutes": 10,
@@ -108,7 +108,7 @@
   "sources": [],
   "dishType": "eggs",
   "mealTypes": [
-    "breakfast",
+    "lunch",
     "dinner"
   ]
 }

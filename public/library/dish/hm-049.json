@@ -10,7 +10,7 @@
   "recipe": {
     "name": "فول بالطحينة والليمون",
     "description": "فول مدمس سخن تتصب عليه طحينة مخففة بليمون ومية، ويتقلب قبل التقديم.",
-    "mealType": "lunch",
+    "mealType": "breakfast",
     "dishType": "legumes",
     "servings": 2,
     "prepTimeMinutes": 5,
@@ -91,6 +91,7 @@
   ],
   "dishType": "legumes",
   "mealTypes": [
-    "lunch"
+    "breakfast",
+    "dinner"
   ]
 }

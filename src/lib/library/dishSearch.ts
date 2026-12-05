@@ -1,4 +1,5 @@
 import { normalizeText } from '@/lib/ingredients/normalize';
+import { courseRank, iconRank } from './mealFit';
 
 /** Offline dish-name search over the static library index. Pure: no network, no storage, no server cost. */
 export type DishEntry = { id: string; name: string; aliases?: string[]; hasContent?: boolean; reviewed?: boolean; kind?: 'dish' | 'side' | 'both'; mealTypes?: string[]; dishType?: string };
@@ -179,18 +180,8 @@ function rank(index: DishEntry[], query: string): DishHit[] {
 }
 
 /** Owner 2026-12-05 (Ibrahim, via main): inside a meal the cook is looking for dinner, not for mezze - a main dish first,
- *  then a soup, then a starter/salad/dip, and a side last; the shortest name leads inside each group. */
-// Ibrahim's final order per meal (main 2026-12-05). A meal word never shows a drink or a dessert, and each meal has its own
-// course order: فطار leads with what fills you, then the bakery; غدا leads with the main dish, then rice/pasta, then soup,
-// then salad and mezze; عشاء leads with sandwiches and light dishes, then cheese/dairy/egg, then mezze.
-const MEAL_RANK: Record<MealType, Record<string, number>> = {
-  breakfast: { legumes: 0, eggs: 0, fried: 0, pastry: 0, generic: 0, dip: 1, sandwich: 1, salad: 2, side: 3 },
-  lunch: { stew: 0, grill: 0, fish: 0, stuffed: 0, fried: 0, generic: 0, rice: 1, pasta: 1, soup: 2, salad: 3, dip: 3, legumes: 3, sandwich: 3, pastry: 3, side: 4 },
-  dinner: { sandwich: 0, stew: 0, grill: 0, fish: 0, stuffed: 0, rice: 0, fried: 0, pasta: 0, generic: 0, eggs: 1, dip: 1, legumes: 2, salad: 2, soup: 2, side: 3, pastry: 3 },
-  dessert: {},
-  snack: {},
-  pickles: {},
-};
+ *  then a soup, then a starter/salad/dip, and a side last; the shortest name leads inside each group.
+ *  The course table and the fame tiers now live in mealFit.ts, one table for this screen and the suggestions screen. */
 /** Ibrahim's breakfast order in his own words (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, the
  *  bakery after it, so فول مدمس is not row eight behind عصيدة and عيش بلدي. */
 const BREAKFAST_HEAD = ['فول', 'طعمية', 'بيض', 'جبنة', 'فطير'];
@@ -199,26 +190,23 @@ const breakfastHead = (name: string): number => {
   const i = BREAKFAST_HEAD.findIndex((w) => n.startsWith(norm(w)));
   return i === -1 ? BREAKFAST_HEAD.length : i;
 };
-const rankOf = (meal: MealType, e: DishEntry) => MEAL_RANK[meal][e.dishType ?? ''] ?? 1;
+const rankOf = (meal: MealType, e: DishEntry) => courseRank(meal, e.dishType);
 
-/** Ibrahim's own order at the top of a meal's results (main 2026-12-05): the dishes he named come first, in his order, and
- *  the course order takes over after them. غدا: ثريد، حرشة، رنجة، هريس، قلقاس، كوارع، مخاصي. عشاء: مخاصي.
- *  The match is on the FIRST word of the dish name, so «هريسة حلوة» is not «هريس». */
+/** Ibrahim's own order at the top of a meal's results (owner 2026-12-05, via main): the ten dishes he named for غدا come
+ *  first, in his order - كشري، ملوخية، محشي، بامية، مسقعة، فتة، كفتة، رز معمر، سمك، مشويات. They are ids, not words:
+ *  «رز معمر» is two words and «مشويات» is a family, and a word match only ever took the shortest name starting with it.
+ *  عشاء has no list of its own: its top comes from the fame tiers in mealFit.ts, so no heavy dish leads a dinner. */
 const MEAL_HEAD: Partial<Record<MealType, string[]>> = {
-  lunch: ['ثريد', 'حرشة', 'رنجة', 'هريس', 'قلقاس', 'كوارع', 'مخاصي'],
-  dinner: ['مخاصي'],
+  lunch: ['eg-001', 'eg-011', 'eg-015', 'eg-019', 'eg-018', 'eg-021', 'eg-031', 'eg-048', 'eg-051', 'eg-538'],
 };
-/** One slot per named dish, not per variant: «قلقاس» takes his fifth slot and «قلقاس بالسلق» keeps its course place after
- *  the seven he named, so كوارع and مخاصي are not pushed off his order by the variants. */
+/** One slot per named dish, not per variant: the slot list holds one id per dish he named, so the rest of that family
+ *  keeps its course place after them instead of pushing a named dish off his order. */
 function mealHeadSlots(meal: MealType, pool: DishEntry[]): Map<string, number> {
   const out = new Map<string, number>();
   const list = MEAL_HEAD[meal];
   if (!list) return out;
-  for (const [i, w] of list.entries()) {
-    const want = norm(w);
-    const hit = pool.filter((e) => (norm(e.name).split(' ')[0] ?? '') === want).sort((a, b) => a.name.length - b.name.length)[0];
-    if (hit) out.set(hit.id, i);
-  }
+  const present = new Set(pool.map((e) => e.id));
+  for (const [i, id] of list.entries()) if (present.has(id)) out.set(id, i);
   return out;
 }
 
@@ -234,10 +222,11 @@ function searchMeal(index: DishEntry[], query: string, type: MealType, limit: nu
   // course order was never reached (Ibrahim, main 2026-12-05). Only the words typed AFTER the meal word narrow by name.
   if (rest) { for (const h of rank(pool, rest)) keep(h); for (const h of rank(pool, query)) keep(h); }
   const rankFor = (id: string) => { const e = pool.find((x) => x.id === id); return e ? rankOf(type, e) : 1; };
-  const head = [...named.values()].sort((a, b) => b.score - a.score || rankFor(a.id) - rankFor(b.id) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
+  // name match first, then meal fit: the famous dish of this meal before an ordinary one, then the course order
+  const head = [...named.values()].sort((a, b) => b.score - a.score || iconRank(b.id) - iconRank(a.id) || rankFor(a.id) - rankFor(b.id) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
   const headSlot = mealHeadSlots(type, pool);
   const filler = pool.filter((e) => !named.has(e.id))
-    .sort((a, b) => (headSlot.get(a.id) ?? 99) - (headSlot.get(b.id) ?? 99) || rankOf(type, a) - rankOf(type, b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
+    .sort((a, b) => (headSlot.get(a.id) ?? 99) - (headSlot.get(b.id) ?? 99) || iconRank(b.id) - iconRank(a.id) || rankOf(type, a) - rankOf(type, b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
     .map((e) => ({ id: e.id, name: e.name, score: 40, via: 'meal' as const }));
   // breakfast reads in Ibrahim's order - one فول, one طعمية, one egg dish, one cheese, one فطير, then the second of each - so
   // page one is a breakfast and not eight bowls of فول (main 2026-12-05)
@@ -251,7 +240,8 @@ function searchMeal(index: DishEntry[], query: string, type: MealType, limit: nu
       seen.set(h, r + 1);
       key.set(f.id, r * 10 + h);
     }
-    filler.sort((a, b) => (key.get(a.id) ?? 99) - (key.get(b.id) ?? 99));
+    // the signature breakfasts first, then the famous regulars one per family, then the rest
+    filler.sort((a, b) => iconRank(b.id) - iconRank(a.id) || (key.get(a.id) ?? 99) - (key.get(b.id) ?? 99));
   }
   // total: how many dishes this meal word actually has, so the sheet can say «فطار · 115 طبق» instead of six silent rows
   const total = rest ? head.length : pool.length;

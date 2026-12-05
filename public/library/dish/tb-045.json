@@ -10,7 +10,7 @@
     "id": "tb-045",
     "name": "فتة عدس بالعيش والخل والثوم",
     "description": "فتة عدس بالعيش المحمص وصلصة خل وثوم، حادقة وحامضة ومشبعة. من أكلات الفطار الشعبية.",
-    "mealType": "breakfast",
+    "mealType": "lunch",
     "dishType": "legumes",
     "servings": 4,
     "prepTimeMinutes": 15,
@@ -125,6 +125,6 @@
   "sources": [],
   "dishType": "legumes",
   "mealTypes": [
-    "breakfast"
+    "lunch"
   ]
 }

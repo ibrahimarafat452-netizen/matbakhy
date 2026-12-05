@@ -8,7 +8,7 @@
   "recipe": {
     "name": "بيسارة بالفول الناشف",
     "description": "شوربة مغربية سميكة من الفول المجروش، ناعمة وتقيلة من غير كريمة، وطعمها ترابي بالكمون والثوم.",
-    "mealType": "lunch",
+    "mealType": "breakfast",
     "dishType": "soup",
     "servings": 4,
     "prepTimeMinutes": 5,
@@ -89,6 +89,7 @@
   ],
   "dishType": "soup",
   "mealTypes": [
-    "lunch"
+    "breakfast",
+    "dinner"
   ]
 }
