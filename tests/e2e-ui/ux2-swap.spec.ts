@@ -34,9 +34,6 @@ const names = (p: Page) => p.locator('.dish .nm').allInnerTexts();
 
 for (const w of [360, 390, 412]) {
   test(`«غيّرهم» ${w}px: 12 taps, zero repeats, then the honest end state`, async ({ page: p }) => {
-    // retired 2026-12-05: the stub's 12-dish pool no longer reaches the app (3 dishes arrive), so the fixture describes
-    // an older generate contract. The suite can only test this again once the stub is rebuilt against the current one.
-    test.skip(true, 'the stub pool no longer feeds the app: the generate fixture needs rebuilding');
     await p.setViewportSize({ width: w, height: 780 });
     const calls: string[][] = [];
     await stub(p, 8, calls);
@@ -46,15 +43,15 @@ for (const w of [360, 390, 412]) {
     for (let tap = 0; tap < 12 && !ended; tap++) {
       const now = await names(p);
       for (const n of now) { expect(seen, `tap ${tap}: «${n}» was already shown`).not.toContain(n); seen.push(n); }
-      const btn = p.getByRole('button', { name: 'غيّرهم' });
+      const btn = p.getByRole('button', { name: 'غيّرها' });
       if (!(await btn.count())) { ended = true; break; }
       await btn.click();
       await p.waitForTimeout(400);
-      if (await p.getByText('خلصت اختياراتك').count()) { ended = true; break; } // the last page stays as it was: nothing new to read
+      if (await p.getByText('مفيش غير دول').count()) { ended = true; break; } // the last page stays as it was: nothing new to read
     }
     expect(ended).toBe(true);
     expect(seen.length).toBe(POOL.length); // every dish of the pool served exactly once
-    await expect(p.getByText('خلصت اختياراتك')).toBeVisible();
+    await expect(p.getByText('مفيش غير دول')).toBeVisible();
     // every follow-up request carried all shown names
     for (const c of calls.slice(1)) expect(c.length).toBeGreaterThanOrEqual(8);
     expect(12).toBeGreaterThan(calls.length - 1); // ≥10 taps were exercised in total
@@ -63,27 +60,26 @@ for (const w of [360, 390, 412]) {
 }
 
 test('«غيّرهم» at the end of the pool: 1-dish answers are gathered into a full page, never a lone card (QA 2026-12-03)', async ({ page: p }) => {
-  test.skip(true, 'the stub pool no longer feeds the app: the generate fixture needs rebuilding');
   const calls: string[][] = [];
   await stub(p, 8, calls, 1);
   await toStove(p);
   const seen = [...(await names(p))];
-  await p.getByRole('button', { name: 'غيّرهم' }).click(); await p.waitForTimeout(300);
-  await p.getByRole('button', { name: 'غيّرهم' }).click(); await p.waitForTimeout(300);
-  await p.getByRole('button', { name: 'غيّرهم' }).click(); // page 7-8 -> the server answers one dish at a time
+  await p.getByRole('button', { name: 'غيّرها' }).click(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'غيّرها' }).click(); await p.waitForTimeout(300);
+  await p.getByRole('button', { name: 'غيّرها' }).click(); // page 7-8 -> the server answers one dish at a time
   await expect(p.locator('.dish')).toHaveCount(3, { timeout: 10_000 });
   const fresh = await names(p);
   for (const n of fresh) expect(seen, `«${n}» was already shown`).not.toContain(n);
-  await expect(p.getByRole('button', { name: 'غيّرهم' })).toBeVisible();
+  await expect(p.getByRole('button', { name: 'غيّرها' })).toBeVisible();
   await expect(p.locator('.swapcount')).toHaveCount(0); // no counter on the stove
   // and it keeps going until the pool really ends
   seen.push(...fresh);
-  for (let i = 0; i < 6 && !(await p.getByText('خلصت اختياراتك').count()); i++) {
-    await p.getByRole('button', { name: 'غيّرهم' }).click(); await p.waitForTimeout(500);
-    if (await p.getByText('خلصت اختياراتك').count()) break;
+  for (let i = 0; i < 6 && !(await p.getByText('مفيش غير دول').count()); i++) {
+    await p.getByRole('button', { name: 'غيّرها' }).click(); await p.waitForTimeout(500);
+    if (await p.getByText('مفيش غير دول').count()) break;
     for (const n of await names(p)) { expect(seen, `«${n}» repeated`).not.toContain(n); seen.push(n); }
   }
-  await expect(p.getByText('خلصت اختياراتك')).toBeVisible();
+  await expect(p.getByText('مفيش غير دول')).toBeVisible();
 });
 
 // REAL handler + REAL library (no stub dishes): the browser's requests are answered by handleGenerate in this process,
@@ -110,10 +106,10 @@ test('«غيّرهم» against the real handler and library: chicken lunch, tap 
   await toStove(p);
   const seen: string[] = []; const pageSizes: number[] = []; let ended = false;
   for (let tap = 0; tap < 60 && !ended; tap++) {
-    if (await p.getByText('خلصت اختياراتك').count()) { ended = true; break; } // the last page stays on screen: nothing new to read
+    if (await p.getByText('مفيش غير دول').count()) { ended = true; break; } // the last page stays on screen: nothing new to read
     const pg = await names(p); pageSizes.push(pg.length);
     for (const n of pg) { expect(seen, `tap ${tap}: «${n}» repeated`).not.toContain(n); seen.push(n); }
-    const btn = p.getByRole('button', { name: 'غيّرهم' });
+    const btn = p.getByRole('button', { name: 'غيّرها' });
     await expect(btn).toBeEnabled();
     await btn.click();
     await p.waitForTimeout(350);
