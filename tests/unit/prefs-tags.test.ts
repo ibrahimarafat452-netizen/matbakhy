@@ -42,7 +42,9 @@ describe('multiLibrary with real index + tags (same fridge, prefs on vs off)', (
   const ctx = (keys: string[]): Context => ({ selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantryKeys: new Set(), servings: 2, quick: false, excluded: [] });
   const names = (r: { strong: Array<{ name: string }> }) => r.strong.map((e) => e.name);
   it('healthy selection removes non-healthy dishes and changes the list', () => {
-    const c = ctx(['chicken', 'rice', 'potato', 'onion', 'tomato']);
+    // Fridge chosen to hold healthy dishes: the old chicken/rice/potato set has
+    // none in the published 65, so the filter would be asserted against an empty list.
+    const c = ctx(['lentils', 'rice', 'onion', 'tomato', 'garlic']);
     const off = multiLibrary(c, full, true, 20, 0);
     const on = multiLibrary(c, full, true, 20, 0, { healthy: true });
     console.log('OFF', JSON.stringify(names(off)), '\nHEALTHY', JSON.stringify(names(on)), 'dropped', on.dropped);

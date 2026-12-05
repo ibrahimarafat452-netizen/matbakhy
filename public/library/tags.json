@@ -73,7 +73,7 @@
   },
   {
     "id": "af-013",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -103,7 +103,7 @@
   },
   {
     "id": "af-018",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -115,7 +115,7 @@
   },
   {
     "id": "ar-002",
-    "healthy": false,
+    "healthy": true,
     "quick": false,
     "economy": true
   },
@@ -127,7 +127,7 @@
   },
   {
     "id": "ar-004",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -175,25 +175,25 @@
   },
   {
     "id": "ar-012",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "ar-013",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "ar-014",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
   {
     "id": "ar-015",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -259,13 +259,13 @@
   },
   {
     "id": "ar-026",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "ar-027",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -301,13 +301,13 @@
   },
   {
     "id": "ar-033",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "ar-034",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -349,7 +349,7 @@
   },
   {
     "id": "eg-001",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -361,43 +361,43 @@
   },
   {
     "id": "eg-003",
-    "healthy": true,
-    "quick": true,
-    "economy": true
-  },
-  {
-    "id": "eg-004",
-    "healthy": true,
-    "quick": true,
-    "economy": true
-  },
-  {
-    "id": "eg-005",
-    "healthy": true,
-    "quick": true,
-    "economy": true
-  },
-  {
-    "id": "eg-006",
     "healthy": false,
     "quick": true,
     "economy": true
   },
   {
-    "id": "eg-007",
+    "id": "eg-004",
+    "healthy": false,
+    "quick": true,
+    "economy": true
+  },
+  {
+    "id": "eg-005",
+    "healthy": false,
+    "quick": true,
+    "economy": true
+  },
+  {
+    "id": "eg-006",
     "healthy": true,
+    "quick": true,
+    "economy": true
+  },
+  {
+    "id": "eg-007",
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-008",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-009",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -409,7 +409,7 @@
   },
   {
     "id": "eg-011",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -421,7 +421,7 @@
   },
   {
     "id": "eg-013",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -433,7 +433,7 @@
   },
   {
     "id": "eg-015",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -457,13 +457,13 @@
   },
   {
     "id": "eg-019",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "eg-020",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -523,7 +523,7 @@
   },
   {
     "id": "eg-030",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -607,7 +607,7 @@
   },
   {
     "id": "eg-044",
-    "healthy": false,
+    "healthy": true,
     "quick": false,
     "economy": false
   },
@@ -619,7 +619,7 @@
   },
   {
     "id": "eg-046",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -637,7 +637,7 @@
   },
   {
     "id": "eg-049",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -685,7 +685,7 @@
   },
   {
     "id": "eg-057",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -709,13 +709,13 @@
   },
   {
     "id": "eg-061",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-062",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -727,13 +727,13 @@
   },
   {
     "id": "eg-064",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "eg-065",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -745,7 +745,7 @@
   },
   {
     "id": "eg-067",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -757,7 +757,7 @@
   },
   {
     "id": "eg-069",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -967,25 +967,25 @@
   },
   {
     "id": "eg-104",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-105",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "eg-106",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "eg-107",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -997,25 +997,25 @@
   },
   {
     "id": "eg-109",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "eg-110",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "eg-111",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "eg-112",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1045,7 +1045,7 @@
   },
   {
     "id": "eg-117",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1087,13 +1087,13 @@
   },
   {
     "id": "eg-125",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "eg-126",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1105,7 +1105,7 @@
   },
   {
     "id": "eg-128",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -1123,13 +1123,13 @@
   },
   {
     "id": "gl-001",
-    "healthy": false,
+    "healthy": true,
     "quick": true,
     "economy": true
   },
   {
     "id": "gl-002",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1147,7 +1147,7 @@
   },
   {
     "id": "gl-007",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -1171,7 +1171,7 @@
   },
   {
     "id": "gl-015",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1189,7 +1189,7 @@
   },
   {
     "id": "gl-018",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1213,7 +1213,7 @@
   },
   {
     "id": "gl-024",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1237,7 +1237,7 @@
   },
   {
     "id": "gl-028",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1273,7 +1273,7 @@
   },
   {
     "id": "gl-034",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1285,13 +1285,13 @@
   },
   {
     "id": "gl-036",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "gl-037",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1333,7 +1333,7 @@
   },
   {
     "id": "gl-046",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1357,7 +1357,7 @@
   },
   {
     "id": "hm-007",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -1381,7 +1381,7 @@
   },
   {
     "id": "hm-011",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1393,7 +1393,7 @@
   },
   {
     "id": "hm-013",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1417,7 +1417,7 @@
   },
   {
     "id": "hm-018",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1429,7 +1429,7 @@
   },
   {
     "id": "hm-022",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1471,7 +1471,7 @@
   },
   {
     "id": "hm-033",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1501,7 +1501,7 @@
   },
   {
     "id": "hm-042",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -1525,7 +1525,7 @@
   },
   {
     "id": "hm-046",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -1549,13 +1549,13 @@
   },
   {
     "id": "hm-050",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "hm-051",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1591,7 +1591,7 @@
   },
   {
     "id": "hm-058",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1633,7 +1633,7 @@
   },
   {
     "id": "lt-003",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1645,7 +1645,7 @@
   },
   {
     "id": "lt-005",
-    "healthy": false,
+    "healthy": true,
     "quick": true,
     "economy": false
   },
@@ -1657,19 +1657,19 @@
   },
   {
     "id": "lt-007",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "lt-008",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "lt-009",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1693,7 +1693,7 @@
   },
   {
     "id": "mt-001",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1705,7 +1705,7 @@
   },
   {
     "id": "mt-003",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1723,7 +1723,7 @@
   },
   {
     "id": "mt-006",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1741,7 +1741,7 @@
   },
   {
     "id": "mt-009",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1753,19 +1753,19 @@
   },
   {
     "id": "mt-011",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-012",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-013",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1789,7 +1789,7 @@
   },
   {
     "id": "mt-017",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1813,7 +1813,7 @@
   },
   {
     "id": "mt-021",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1831,7 +1831,7 @@
   },
   {
     "id": "mt-027",
-    "healthy": false,
+    "healthy": true,
     "quick": false,
     "economy": false
   },
@@ -1849,19 +1849,19 @@
   },
   {
     "id": "mt-030",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-031",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-032",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1879,13 +1879,13 @@
   },
   {
     "id": "mt-035",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-036",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1897,7 +1897,7 @@
   },
   {
     "id": "mt-038",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1909,7 +1909,7 @@
   },
   {
     "id": "mt-040",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1921,7 +1921,7 @@
   },
   {
     "id": "mt-042",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -1933,7 +1933,7 @@
   },
   {
     "id": "mt-044",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -1945,13 +1945,13 @@
   },
   {
     "id": "mt-046",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
   {
     "id": "mt-047",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -1963,13 +1963,13 @@
   },
   {
     "id": "mt-049",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-050",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -2005,7 +2005,7 @@
   },
   {
     "id": "mt-056",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -2023,7 +2023,7 @@
   },
   {
     "id": "mt-059",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2041,19 +2041,19 @@
   },
   {
     "id": "mt-062",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "mt-063",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-064",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2071,7 +2071,7 @@
   },
   {
     "id": "mt-067",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2095,7 +2095,7 @@
   },
   {
     "id": "mt-071",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2107,13 +2107,13 @@
   },
   {
     "id": "mt-073",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-074",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2125,7 +2125,7 @@
   },
   {
     "id": "mt-076",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2221,7 +2221,7 @@
   },
   {
     "id": "mt-094",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -2233,19 +2233,19 @@
   },
   {
     "id": "mt-096",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-097",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-098",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -2269,19 +2269,19 @@
   },
   {
     "id": "mt-102",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-103",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "mt-104",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2299,7 +2299,7 @@
   },
   {
     "id": "mt-107",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2329,7 +2329,7 @@
   },
   {
     "id": "mt-112",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2341,7 +2341,7 @@
   },
   {
     "id": "mt-114",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2353,7 +2353,7 @@
   },
   {
     "id": "mt-116",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2365,7 +2365,7 @@
   },
   {
     "id": "mt-118",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2383,7 +2383,7 @@
   },
   {
     "id": "tb-003",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2395,43 +2395,43 @@
   },
   {
     "id": "tb-005",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-006",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "tb-007",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-008",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "tb-010",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-011",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-012",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -2443,7 +2443,7 @@
   },
   {
     "id": "tb-014",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -2461,25 +2461,25 @@
   },
   {
     "id": "tb-017",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "tb-018",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "tb-019",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "tb-020",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2497,19 +2497,19 @@
   },
   {
     "id": "tb-024",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
   {
     "id": "tb-025",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-026",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2521,7 +2521,7 @@
   },
   {
     "id": "tb-029",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2539,7 +2539,7 @@
   },
   {
     "id": "tb-032",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2551,7 +2551,7 @@
   },
   {
     "id": "tb-034",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2569,7 +2569,7 @@
   },
   {
     "id": "tb-037",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -2587,7 +2587,7 @@
   },
   {
     "id": "tb-040",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -2599,7 +2599,7 @@
   },
   {
     "id": "tb-043",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -2611,25 +2611,25 @@
   },
   {
     "id": "tb-045",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-101",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-102",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-103",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2641,19 +2641,19 @@
   },
   {
     "id": "tb-105",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
   {
     "id": "tb-106",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-107",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -2665,43 +2665,43 @@
   },
   {
     "id": "tb-109",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-110",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "tb-112",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "tb-113",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-114",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "tb-115",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-116",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2719,49 +2719,49 @@
   },
   {
     "id": "tb-119",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
   {
     "id": "tb-120",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-121",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-122",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-123",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-124",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-125",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "tb-126",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2803,7 +2803,7 @@
   },
   {
     "id": "wd-007",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2827,7 +2827,7 @@
   },
   {
     "id": "wd-011",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2839,7 +2839,7 @@
   },
   {
     "id": "wd-013",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": false
   },
@@ -2887,13 +2887,13 @@
   },
   {
     "id": "wd-021",
-    "healthy": false,
+    "healthy": true,
     "quick": true,
     "economy": false
   },
   {
     "id": "wd-022",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -2911,7 +2911,7 @@
   },
   {
     "id": "wd-025",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -2941,7 +2941,7 @@
   },
   {
     "id": "wd-030",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -3067,7 +3067,7 @@
   },
   {
     "id": "wd-051",
-    "healthy": false,
+    "healthy": true,
     "quick": true,
     "economy": false
   },
@@ -3079,7 +3079,7 @@
   },
   {
     "id": "wd-053",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -3097,7 +3097,7 @@
   },
   {
     "id": "wd-056",
-    "healthy": false,
+    "healthy": true,
     "quick": true,
     "economy": false
   },
@@ -3127,7 +3127,7 @@
   },
   {
     "id": "mt-120",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -3157,7 +3157,7 @@
   },
   {
     "id": "mt-125",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -3187,7 +3187,7 @@
   },
   {
     "id": "eg-535",
-    "healthy": false,
+    "healthy": true,
     "quick": true,
     "economy": false
   },
@@ -3241,13 +3241,13 @@
   },
   {
     "id": "eg-544",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "eg-545",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -3277,7 +3277,7 @@
   },
   {
     "id": "eg-550",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -3379,43 +3379,43 @@
   },
   {
     "id": "eg-569",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "eg-570",
-    "healthy": false,
+    "healthy": true,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-571",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
   {
     "id": "eg-572",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-573",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-574",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
   {
     "id": "eg-576",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": true
   },
@@ -3439,7 +3439,7 @@
   },
   {
     "id": "eg-581",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -3451,7 +3451,7 @@
   },
   {
     "id": "wd-062",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -3469,7 +3469,7 @@
   },
   {
     "id": "wd-065",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },
@@ -3535,7 +3535,7 @@
   },
   {
     "id": "wd-076",
-    "healthy": true,
+    "healthy": false,
     "quick": true,
     "economy": true
   },

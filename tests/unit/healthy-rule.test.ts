@@ -28,10 +28,9 @@ describe('healthy rule (reference implementation)', () => {
     expect(healthy).toEqual([...golden.healthy].sort());
   });
 
-  // Gated: tags.json still carries the old healthy flags. Publishing the new set
-  // is waiting on the owner's approval; this test is switched on with that
-  // publish (same commit that rewrites tags.json from the script output).
-  it.skip('tags.json healthy flags equal the script output', () => {
+  // Published 2026-12-05 with the owner's approval: tags.json now carries exactly
+  // the script's healthy set, so this stays on and guards the two from drifting.
+  it('tags.json healthy flags equal the script output', () => {
     const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
     const fromTags = tags
       .filter((t) => t.healthy)
