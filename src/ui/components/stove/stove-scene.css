@@ -1,7 +1,14 @@
 /* stove scene - designer spec stove-scene-spec (2026-12-02), mock stove.html (2c2e52041564bd71).
    Results = 3 steaming pots + floating dish cards; zoom per pot; recipe sheet; cooking mode in-scene.
    Touch-layer rule (dc7fc41 lesson): every life layer/overlay is pointer-events:none. */
-.stove-stage{position:relative;width:100%;height:100dvh;overflow:hidden;background:#f7e9d2}
+.stove-stage{position:relative;width:100%;height:100dvh;overflow:hidden;
+  /* QA 2026-12-05: opening the ingredients detached the sheet from the bottom - its top edge landed at 7 and its bottom
+     edge at 530 instead of the screen bottom, and the «×» ended up under the top bar. The stage's content is taller than
+     the stage (scrollHeight 1224 on an 844 screen), and overflow:hidden still scrolls when the browser brings a toggled
+     list into view: the whole stage slid up ~314px and took the sheet with it. overflow:clip is not a scroll container
+     at all, so nothing can scroll it and the sheet stays anchored to the bottom edge in both states. hidden stays first
+     as the fallback for engines without clip. */
+  overflow:clip;overflow-clip-margin:0;background:#f7e9d2}
 .stove-stage .artwrap{position:absolute;inset:0;transition:transform .9s cubic-bezier(.5,0,.2,1)}
 .stove-stage.zoom .artwrap{transform:scale(1.75);transform-origin:var(--oz,50% 40%)}
 .stove-stage .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
