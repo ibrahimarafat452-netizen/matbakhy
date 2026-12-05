@@ -1,2 +1,11 @@
+# main 2026-12-05: a missing file under /assets answered 200 with the app shell and cache-control immutable for a year,
+# which bricks that device until its caches are cleared. Nothing under /assets may fall back to the shell: a miss is a 404.
+# Same for the files that only middleware was guarding while the functions are down.
+/assets/* /index.html 404
+/.env /index.html 404
+/package.json /index.html 404
+/*.map /index.html 404
+/*.php /index.html 404
+
 # the removed duplicate dish: any stale link lands on the app, not on a cached file (main 2026-12-04)
 /library/dish/mt-081.json / 301

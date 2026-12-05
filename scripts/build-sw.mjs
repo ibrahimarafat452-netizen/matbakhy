@@ -56,6 +56,19 @@ const PRECACHE = ${JSON.stringify(precache)};
 const SHELL = ${JSON.stringify(shellFiles)};
 const REST = ${JSON.stringify(restFiles)};
 const PENDING = '/__precache-pending';
+// The type each precached file must come back as. Anything else (the HTML shell, an error page) is never stored.
+const expectedType = (p) => /\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifest)$/.test(p);
+const typeMatches = (p, ct) => {
+  if (!ct) return false;
+  const t = ct.toLowerCase();
+  if (/\.js$/.test(p)) return /javascript|ecmascript/.test(t);
+  if (/\.css$/.test(p)) return /text\/css/.test(t);
+  if (/\.json$/.test(p)) return /json/.test(t);
+  if (/\.woff2?$/.test(p)) return /font/.test(t);
+  if (/\.webmanifest$/.test(p)) return /json|manifest/.test(t);
+  return /^image\//.test(t);
+};
+
 let fillStarted = false;
 
 const WARM_DELAY_MS = 2500, WARM_GAP_MS = 60;
@@ -184,7 +197,9 @@ self.addEventListener('fetch', (e) => {
       (hit) =>
         hit ||
         fetch(e.request).then((res) => {
-          if (res.ok && /\\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifest)$/.test(url.pathname)) {
+          // main 2026-12-05: a miss under /assets can answer the app shell with a 200, and storing that under a .js URL
+          // kept the app broken for good. Only store a response whose type matches the file it claims to be.
+          if (res.ok && expectedType(url.pathname) && typeMatches(url.pathname, res.headers.get('content-type'))) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(e.request, copy));
           }
