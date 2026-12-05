@@ -96,7 +96,7 @@
 .stove-stage .sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF8EC;
   border-top:3.5px solid #E3B96B;border-radius:26px 26px 0 0;padding:16px 20px 0;
   box-shadow:0 -14px 40px rgba(90,45,8,.35);transform:translateY(105%);
-  transition:transform .5s cubic-bezier(.16,1,.3,1);max-height:62%;overflow:hidden;z-index:8;
+  transition:transform .5s cubic-bezier(.16,1,.3,1);max-height:80%;overflow:hidden;z-index:8;
   /* owner 2026-12-05 (dish page): the sheet scrolls in its own body and the «يلا نطبخ» button sits in a real footer
      under it. A sticky button over a scrolling column is what covered the «المكونات» chip and cut the last block. */
   display:flex;flex-direction:column}
@@ -219,3 +219,5 @@
 .stove-stage .sheetbody .spreadToggle{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;min-height:56px;margin:10px 0 4px;padding:10px 16px;border-radius:16px;font-size:18px}
 .stove-stage .sheetbody .spreadToggle .sheetChev{flex:0 0 auto;color:#B4781F;transition:transform .18s ease}
 .stove-stage .sheetbody .spreadToggle .sheetChev.on{transform:rotate(180deg)}
+/* main 2026-12-05 (Ibrahim): the open pill is cream/gold like the rest of the sheet, never green; open vs closed shows in the chevron and a lighter fill */
+.stove-stage .sheetbody .spreadToggle.on{background:#FFEFC4;border-color:#B4781F;color:#7A3D12}
