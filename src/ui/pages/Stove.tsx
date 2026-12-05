@@ -52,35 +52,9 @@ const missCopy = (items: string[]): string => `${items.slice(0, 2).join(' و')}$
  *  is measured, not guessed: the box is 3 lines of the base size and the small size only applies when the content is
  *  taller than the box. Re-measured when the web font swaps in and when the phone is turned or resized. */
 function CardName({ text }: { text: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => {
-      // The size is set inline, not by a class: two stylesheets already disagree about this element's font-size and a
-      // class lost that fight once (measured 15.5px on an element that carried the small class). Inline wins cleanly.
-      el.classList.remove('sm');
-      el.style.fontSize = '';
-      const base = parseFloat(getComputedStyle(el).fontSize);
-      for (const step of [2, 3]) {
-        if (el.scrollHeight <= el.clientHeight + 1) break;
-        el.style.fontSize = `${base - step}px`;
-        el.classList.add('sm');
-      }
-    };
-    fit();
-    const t = window.setTimeout(fit, 500);
-    window.addEventListener('resize', fit);
-    document.fonts?.ready.then(fit).catch(() => {});
-    return () => { window.clearTimeout(t); window.removeEventListener('resize', fit); };
-  }, [text]);
-  return <div className="nmwrap"><div className="nm" ref={ref}>{text}</div></div>;
+  return <div className="nmwrap"><div className="nm">{text}</div></div>;
 }
 
-
-/* Owner decision 2026-12-05 (via main): the suggestion card carries the dish name and the «ناقصك» line, nothing else.
-   The «فيه:» line, the widened-meal note and the invented tag are gone from the card: three lines in a 110px box is what
-   pushed text over the border in the first place. */
 export default function Stove() {
   const nav = useNavigate();
   const st = useStore();
@@ -265,6 +239,22 @@ export default function Stove() {
   const clampLeft = (x: number, w: number) => Math.min(Math.max(x, 8), Math.max(8, stageW - w - 8));
   const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}`;
   const showRating = done && ratingEligible && !ratingDismissed;
+  // owner 2026-12-05: the cards sit in their own absolutely positioned slots, so nothing makes them equal by itself.
+  // Measure the tallest card in the row and give every card that height: a level row with no name cut and no fixed number.
+  useLayoutEffect(() => {
+    const fit = () => {
+      const cards = [...document.querySelectorAll<HTMLElement>('.stove-stage .dish')];
+      if (!cards.length) return;
+      cards.forEach((c) => { c.style.minHeight = ''; });
+      const max = Math.max(...cards.map((c) => c.offsetHeight));
+      cards.forEach((c) => { c.style.minHeight = `${max}px`; });
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => window.removeEventListener('resize', fit);
+  }, [shownIdx, sel]);
+
   const status = (r: (typeof recipes)[number]) => r.matchStatus === 'fully_matched' ? S.stove.okAll : S.stove.missOne;
   return (
     <div ref={stageRef} className={cls} role="region" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
