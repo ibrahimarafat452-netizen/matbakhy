@@ -201,6 +201,27 @@ const breakfastHead = (name: string): number => {
 };
 const rankOf = (meal: MealType, e: DishEntry) => MEAL_RANK[meal][e.dishType ?? ''] ?? 1;
 
+/** Ibrahim's own order at the top of a meal's results (main 2026-12-05): the dishes he named come first, in his order, and
+ *  the course order takes over after them. غدا: ثريد، حرشة، رنجة، هريس، قلقاس، كوارع، مخاصي. عشاء: مخاصي.
+ *  The match is on the FIRST word of the dish name, so «هريسة حلوة» is not «هريس». */
+const MEAL_HEAD: Partial<Record<MealType, string[]>> = {
+  lunch: ['ثريد', 'حرشة', 'رنجة', 'هريس', 'قلقاس', 'كوارع', 'مخاصي'],
+  dinner: ['مخاصي'],
+};
+/** One slot per named dish, not per variant: «قلقاس» takes his fifth slot and «قلقاس بالسلق» keeps its course place after
+ *  the seven he named, so كوارع and مخاصي are not pushed off his order by the variants. */
+function mealHeadSlots(meal: MealType, pool: DishEntry[]): Map<string, number> {
+  const out = new Map<string, number>();
+  const list = MEAL_HEAD[meal];
+  if (!list) return out;
+  for (const [i, w] of list.entries()) {
+    const want = norm(w);
+    const hit = pool.filter((e) => (norm(e.name).split(' ')[0] ?? '') === want).sort((a, b) => a.name.length - b.name.length)[0];
+    if (hit) out.set(hit.id, i);
+  }
+  return out;
+}
+
 /** A meal word answers with the meal's dishes: a dish whose NAME carries the typed words comes first, then the rest of
  *  the meal, mains before soups before starters before sides, shortest name first. */
 function searchMeal(index: DishEntry[], query: string, type: MealType, limit: number): { hits: DishHit[]; total: number } {
@@ -214,8 +235,9 @@ function searchMeal(index: DishEntry[], query: string, type: MealType, limit: nu
   if (rest) { for (const h of rank(pool, rest)) keep(h); for (const h of rank(pool, query)) keep(h); }
   const rankFor = (id: string) => { const e = pool.find((x) => x.id === id); return e ? rankOf(type, e) : 1; };
   const head = [...named.values()].sort((a, b) => b.score - a.score || rankFor(a.id) - rankFor(b.id) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
+  const headSlot = mealHeadSlots(type, pool);
   const filler = pool.filter((e) => !named.has(e.id))
-    .sort((a, b) => rankOf(type, a) - rankOf(type, b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
+    .sort((a, b) => (headSlot.get(a.id) ?? 99) - (headSlot.get(b.id) ?? 99) || rankOf(type, a) - rankOf(type, b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
     .map((e) => ({ id: e.id, name: e.name, score: 40, via: 'meal' as const }));
   // breakfast reads in Ibrahim's order - one فول, one طعمية, one egg dish, one cheese, one فطير, then the second of each - so
   // page one is a breakfast and not eight bowls of فول (main 2026-12-05)

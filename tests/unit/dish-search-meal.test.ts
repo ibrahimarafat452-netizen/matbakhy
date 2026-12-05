@@ -67,6 +67,15 @@ describe('a meal word answers with the meal', () => {
     expect(hits.meal?.total).toBe(36); // 36 after mt-109 moved into dinner
   });
 
+  it("lunch leads with Ibrahim's own order, then the course order", () => {
+    // owner via main 2026-12-05: غدا يبدأ بثريد، حرشة، رنجة، هريس، قلقاس، كوارع، مخاصي - وبعدهم ترتيب الأطباق
+    const firsts = searchDishesDetailed(index, 'غدا', 10).hits.map((h) => h.name.split(' ')[0]);
+    expect(firsts.slice(0, 7)).toEqual(['ثريد', 'حرشة', 'رنجة', 'هريس', 'قلقاس', 'كوارع', 'مخاصي']);
+  });
+  it('dinner leads with مخاصي', () => {
+    const firsts = searchDishesDetailed(index, 'عشاء', 5).hits.map((h) => h.name.split(' ')[0]);
+    expect(firsts[0]).toBe('مخاصي');
+  });
   it('«فطور» no longer answers with mushroom dishes (فطر)', () => {
     expect(names('فطور').filter((n) => n.includes('فطر'))).toEqual([]);
   });
