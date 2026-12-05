@@ -71,12 +71,11 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
   if (!items.length) return null;
   if (compact) {
     // Names alone are half the information: say what is actually missing (main 2026-12-03).
-    // each name once (QA 3: the same items were printed twice, «A، B — ناقص: A، B»): a missing one carries «(ناقص)», or one note when all of them are missing
-    const miss = items.filter((i) => i.status === 'missing').length;
-    const allMissing = miss === items.length;
+    // names without brackets (main 2026-12-05, Ibrahim): the line says the spread; a second small line says what the cook still lacks, and only when something is missing
+    const lacking = items.filter((i) => i.status === 'missing').map((i) => i.side.name);
     return (
-      <div className="spread-line"><b>{SP.title}:</b> {items.map((i) => (i.status === 'missing' && !allMissing ? `${i.side.name} (${SP.missingShort.replace(':', '')})` : i.side.name)).join('، ')}
-        {allMissing ? <>، {SP.allMissing}</> : null}
+      <div className="spread-line"><b>{SP.title}:</b> {items.map((i) => i.side.name).join('، ')}
+        {lacking.length > 0 ? <div className="spread-lack" data-testid="spread-lack"><b>ناقصك:</b> {lacking.join('، ')}</div> : null}
       </div>
     );
   }
