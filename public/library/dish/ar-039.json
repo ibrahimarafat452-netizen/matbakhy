@@ -54,8 +54,8 @@
       },
       {
         "name": "معجون تمر (عجوة)",
-        "quantity": 600,
-        "unit": "kg",
+        "quantity": 600.0,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

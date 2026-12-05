@@ -14,8 +14,8 @@
     "ingredients": [
       {
         "name": "رنجة",
-        "quantity": 700,
-        "unit": "kg",
+        "quantity": 700.0,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false
