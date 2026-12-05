@@ -3,9 +3,30 @@ import { readdirSync, readFileSync } from 'node:fs';
 const dir = 'public/library/dish';
 // يستوي / يستووا (plural) / تستوي / تستووا all say the same thing: done
 // استوى/استوت/يتسوّى (with shadda), a probe temperature, a fork-tender cue and «حمّر» all state doneness too
-const CUE = /يستو|تستو|استو|يتسو|تتسو|يتسو|تتسو|يتماسك|تتماسك|العصارة|وردي|رايق|يتفتت|سهل الفرط|طرية|تحمّ|تحمر|٧٥|75|74|مطفي|ملفوف|ذهبي|ذهبية|يحمّر|تتحمّر|تطري|يطرى|تطرى/;
+const CUE = /يستو|تستو|استو|يتسو|تتسو|يتسو|تتسو|يتماسك|تتماسك|العصارة|وردي|رايق|يتفتت|سهل الفرط|طرية|تحمّ|تحمر|٧٥|75|74|مطفي|ملفوف|ذهبي|ذهبية|يحمّر|تتحمّر|تطري|يطرى|تطرى|دهبي|تتشوح|يتغير لونها|بني|مقرمش/;
 // «مفروم» alone matches «بقدونس مفروم» / «بصلة مفرومة», so mince only counts with its meat
 const PROTEIN = ['فراخ', 'دجاج', 'لحمة', 'لحم', 'لحمة مفرومة', 'لحم مفروم', 'كفتة', 'سمك', 'جمبري', 'كبدة', 'سجق', 'بسطرمة'];
+interface Dish { id: string; reviewed?: boolean; recipe: { ingredients: { name: string; optional?: boolean }[]; steps: { instruction: string }[] } }
+// main 2026-12-05: what does NOT need a cue, and what counts as one.
+//  - a protein the cook can leave out («لحمة مفرومة (اختيارية)») is not a promise about the dish
+//  - cured and ready-to-eat meat (بسطرمة, تركي مدخن) is not raw protein; egg used as a sauce stays creamy
+//  - stock and bouillon are not raw protein either
+const OPTIONAL = /اختيار/;
+const CURED = /بسطرمة|مدخن|تركي|فسيخ|ملوحة|سلامي|لانشون|بيكون/;
+const HEAT = /نار|سخّن|سخن|اقلي|اقلى|اطبخ|اشوي|سلق|حمّر|حمر|غليان|فرن|طاجن|قلي/;
+// a long simmer on the step that cooks the protein is its own cue (wd-033: 20 دقيقة on the chicken; lt-003: ساعة ونص)
+const SIMMER = /(نار|حرارة)[^.]{0,120}?(\d{2,3}\s*(دقيقة|دقايق)|ساعة|ساعتين|ساعات|\d\s*ساع)/;
+const needsCue = (d: Dish) => {
+  const names = d.recipe.ingredients
+    .filter((i) => !i.optional && !OPTIONAL.test(i.name) && !/مرق|شوربة|مكعب/.test(i.name) && !CURED.test(i.name))
+    .map((i) => i.name).join(' ');
+  if (!PROTEIN.some((p) => names.includes(p))) return false;
+  return HEAT.test(d.recipe.steps.map((s) => s.instruction).join(' '));
+};
+const hasCue = (d: Dish) => {
+  if (CUE.test(d.recipe.steps.map((s) => s.instruction).join(' '))) return true;
+  return d.recipe.steps.some((s) => PROTEIN.some((p) => s.instruction.includes(p)) && SIMMER.test(s.instruction));
+};
 /** What users actually get: every dish with a recipe is served, whatever its badge says. `reviewed` only records
  *  that an external source URL is on file (owner decision via main, 2026-12-04). */
 describe('reviewed library', () => {
@@ -24,16 +45,16 @@ describe('reviewed library', () => {
   it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
     for (const d of files.filter((x) => x.reviewed === true)) {
       expect(d.recipe.steps.length, d.id).toBeGreaterThanOrEqual(3);
-      // stock/bouillon is not raw protein: «مرق دجاج» or «مكعب مرق فراخ» needs no doneness cue
-      const ings = d.recipe.ingredients.map((i: { name: string }) => i.name).filter((n: string) => !/مرق|شوربة|مكعب/.test(n)).join(' ');
-      if (PROTEIN.some((p) => ings.includes(p))) {
-        const text = d.recipe.steps.map((s: { instruction: string }) => s.instruction).join(' ');
-        // a no-cook cure (ceviche, gravlax) has no doneness to state; the rule is about heat
-        // «التغليف» contains «غلي» and a cure (فسيخ, ملوحة) has no heat to check, so heat is matched by word, not substring
-        const cooked = /نار|سخّن|سخن|اقلي|اقلى|اطبخ|اشوي|سلق|حمّر|حمر|غليان|فرن|طاجن|قلي/.test(text);
-        if (cooked) expect(CUE.test(text), d.id).toBe(true);
-      }
+      if (needsCue(d)) expect(hasCue(d), d.id).toBe(true);
     }
+  });
+  // main 2026-12-05: the rule has to keep biting, so it is proven against a dish that cooks raw protein with heat,
+  // says nothing about doneness and never simmers it.
+  it('the cue rule still catches a dish that cooks raw protein and never says when it is done', () => {
+    const fake: Dish = { id: 'test', reviewed: true, recipe: { ingredients: [{ name: 'شرايح فراخ', optional: false }],
+      steps: [{ instruction: 'اقلي الفراخ في الزيت 5 دقايق.' }, { instruction: 'قدمها مع الأرز.' }, { instruction: 'زينها ببقدونس.' }] } };
+    expect(needsCue(fake)).toBe(true);
+    expect(hasCue(fake)).toBe(false);
   });
   it('every dish carries its recipe id', () => {
     for (const d of files) expect(d.recipe.id, d.id).toBe(d.id);

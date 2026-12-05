@@ -138,3 +138,6 @@
 .fridge-stage.zoom .bubble.kitchen{left:104px;right:auto;bottom:44px;max-width:200px;z-index:9}
 .fridge-stage .morefade{position:absolute;inset-inline:0;bottom:0;height:56px;z-index:2;pointer-events:none;
   background:linear-gradient(to top,rgba(247,233,210,.95),rgba(247,233,210,.55) 45%,rgba(247,233,210,0))}
+/* QA 2026-12-05: at 360 the mascot's right arm reached the left-most meal chip. The chip row keeps a clear gutter
+   at the small width instead of shrinking the mascot. */
+@media (max-width:380px){.fridge-stage .meals{padding:0 10px 0 136px}}

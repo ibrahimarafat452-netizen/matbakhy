@@ -51,7 +51,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       <div className="w-full pb-1">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
-      <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
+      <div className={`flex w-full items-start justify-between gap-2 ${text.length > 150 ? 'mb-2 mt-0' : 'mb-3 mt-1'}`}>
         <div className="relative h-[72px] w-[72px]" aria-hidden>
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
@@ -64,9 +64,9 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       </div>
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
-      <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: '10px 16px' } : undefined}>
-        <p className={`relative font-medium leading-[1.5] ${text.length > 150 ? 'text-[23px]' : text.length > 95 ? 'text-[26px]' : 'text-[30px]'} max-[360px]:text-[22px]`}>{text}</p>
-        {uses && uses.length ? <ul className="relative mt-3 flex flex-wrap gap-2" aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full px-3 py-1 text-[15px] text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
+      <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: text.length > 150 ? '6px 16px' : '10px 16px' } : undefined}>
+        <p className={`relative font-medium ${text.length > 150 ? 'text-[23px] leading-[1.34]' : text.length > 95 ? 'text-[26px] leading-[1.5]' : 'text-[30px] leading-[1.5]'}`}>{text}</p>
+        {uses && uses.length ? <ul className={`relative ${text.length > 150 ? 'mt-2' : 'mt-3'} flex flex-wrap gap-2`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full px-3 py-1 text-[15px] text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
