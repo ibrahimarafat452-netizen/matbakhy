@@ -168,7 +168,9 @@ def judge(d):
         if PROC_MEAT.search(n) and not BREAD_LINE.search(n):   # «خبز برجر» / «عيش هوت دوج» is bread, not a processed meat
             res_proc.append(it.get('name'))
         if WATER.search(n) and g is not None: continue   # water carries no nutrition, whatever spice it was boiled with (eg-041: 2 l of boiling water read as 2 kg of cardamom, 111 g fibre)
-        f = food(n)
+        # a bracketed alternative names a cut or a swap («لحمة ناعمة (فلتو أو موزة)»: موزة is a beef cut, not a banana): match the
+        # words outside the brackets first
+        f = food(norm(re.sub(r'\([^)]*\)', ' ', it.get('name') or ''))) or food(n)
         if BROTH_LINE.search(n) and not PROC_MEAT.search(n):
             # «مرقة لحم / مرق فراخ» is a stock, not the meat it was cooked from: stock nutrition, and it is liquid, not core weight
             f = BROTH_FOOD
