@@ -121,7 +121,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
               {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
             </ul>
           </div>
-          {paged && hits.length > 5 && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-surface to-transparent" />}
+          {paged && hits.length > 5 && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-line/60" />}
         </div>
       )}
       {paged && pages > 1 && (
