@@ -195,7 +195,7 @@ export default function Fridge() {
             const list = tiles.filter((t) => t.category === g.id);
             return (
               <section key={g.id}>
-                <div className="cathead" style={{ ['--cc' as string]: g.color }}><span>{g.name}</span><small>{list.length} {S.fridge.catCount}</small></div>
+                <div className="cathead" style={{ ['--cc' as string]: g.color }}><span>{g.name}</span><small>{S.fridge.catCount(list.length)}</small></div>
                 <div className="ggrid">
                   {list.map((t) => {
                     const on = picked.includes(t.id);
