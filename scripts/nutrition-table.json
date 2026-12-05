@@ -336,6 +336,46 @@
  ],
  "foods": [
   {
+   "match": "بامية|باميه|باميا",
+   "usda": "Okra, raw (FDC 169260)",
+   "kcal": 33,
+   "fat": 0.19,
+   "sat": 0.03,
+   "na": 7,
+   "fib": 3.2,
+   "sug": 1.5
+  },
+  {
+   "match": "قلقاس",
+   "usda": "Taro, raw (FDC 169308)",
+   "kcal": 112,
+   "fat": 0.2,
+   "sat": 0.041,
+   "na": 11,
+   "fib": 4.1,
+   "sug": 0.4
+  },
+  {
+   "match": "كاتشب|كاتشاب",
+   "usda": "Catsup/ketchup (FDC 168556)",
+   "kcal": 100,
+   "fat": 0.12,
+   "sat": 0,
+   "na": 907,
+   "fib": 0.3,
+   "sug": 21.2
+  },
+  {
+   "match": "فول معلب|فول مدمس معلب|فول معلبه|فول بقشر معلب",
+   "usda": "Broadbeans (fava), canned (FDC 173754)",
+   "kcal": 71,
+   "fat": 0.22,
+   "sat": 0.037,
+   "na": 453,
+   "fib": 3.7,
+   "sug": 0
+  },
+  {
    "match": "اسياخ|اعواد اسنان|خيط|قماش|ورق زبده",
    "usda": "Non-food (skewers, string, paper)",
    "kcal": 0,
