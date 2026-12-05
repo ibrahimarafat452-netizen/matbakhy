@@ -14,6 +14,11 @@ describe('the service worker warms the library gently', () => {
     expect(sw).toContain("const FIRST_SCREEN = ['/img/dishes/koshari-1.webp'");
     expect(sw).not.toContain("!f.startsWith('/library/')");
   });
+  it('purges cache entries whose stored type does not match the file on activate', () => {
+    expect(sw).toContain('const purgeBadEntries = async () => {');
+    expect(sw).toContain('await purgeBadEntries();');
+    expect(sw).toContain("if (!typeMatches(p, res.headers.get('content-type'))) { await c.delete(req); purged += 1; }");
+  });
   it('stores "/" even though the host redirects it', () => {
     expect(sw).toContain("fetch('/', { redirect: 'follow', cache: 'reload' })");
     expect(sw).toContain("await c.put('/', root)");

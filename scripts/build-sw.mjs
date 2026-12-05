@@ -144,12 +144,31 @@ self.addEventListener('install', (e) => {
   })());
   // No automatic skipWaiting: the app shows "فيه نسخة جديدة" and tells us when to activate.
 });
+// main 2026-12-05: a device poisoned before the routing fix can still hold the app shell stored under an /assets URL, or any
+// file whose stored type does not match its name. Activation walks this worker's caches once and drops those entries, so a
+// device that was bricked tonight repairs itself on the next visit instead of needing its caches cleared by hand.
+const purgeBadEntries = async () => {
+  let purged = 0;
+  for (const key of await caches.keys()) {
+    if (!key.startsWith('matbakhy-')) continue;
+    const c = await caches.open(key);
+    for (const req of await c.keys()) {
+      const p = new URL(req.url).pathname;
+      if (!expectedType(p) && !/\.json$/.test(p)) continue;
+      const res = await c.match(req);
+      if (!res) continue;
+      if (!typeMatches(p, res.headers.get('content-type'))) { await c.delete(req); purged += 1; }
+    }
+  }
+  if (purged) console.warn('[sw] purged', purged, 'bad cache entries');
+};
 self.addEventListener('activate', (e) => {
   // Claim on activation: without it a first visit stays uncontrolled, so going offline and reloading shows the
   // browser's own error page instead of the cached shell. The page only reloads on controllerchange when it already
   // had a controller (src/lib/pwa), so a first claim does not reload anything.
   e.waitUntil((async () => {
     try { await self.clients.claim(); } catch { /* older browsers: the next visit is controlled anyway */ }
+    try { await purgeBadEntries(); } catch (err) { console.warn('[sw] purge failed', err); }
   })());
   e.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((k) => (k.startsWith('loqma-') || k.startsWith('matbakhy-')) && k !== CACHE).map((k) => caches.delete(k)))),
