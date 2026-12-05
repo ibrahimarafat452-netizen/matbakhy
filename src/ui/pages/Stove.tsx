@@ -7,7 +7,6 @@ import { STOVE_SCENE } from '../components/stove/stoveFlag';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
 import { S } from '../strings/ar';
-import type { Recipe } from '../../contract';
 import { DAFTAR } from '../components/daftar/daftarFlag';
 import { recordCooked } from '../components/daftar/daftarStore';
 import { recordHistory } from '../../services/storage';
@@ -17,7 +16,7 @@ import { swapEnd } from './swapOutcome';
 import { swapState } from './swapRow';
 import { useQuota } from '../hooks/useQuota';
 import { useDishAi } from '../hooks/useDishAi';
-import { aiTagNames, busyCopy } from '../lib/aiTag';
+import { busyCopy } from '../lib/aiTag';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
@@ -44,32 +43,9 @@ const OZ = ['20% 40%', '50% 40%', '79% 40%'] as const;
 const IW = 822, IH = 1233;
 
 
-/** One meta line per card, so the card never overflows: the picks it holds, its own meal when it is a widened dish, and the
- *  «جديدة من سندس» tag for an invented dish (main 2026-12-05: separate lines pushed the tag out of the card). */
-function cardMeta(r: Recipe, st: { selection: { nameAr: string }[]; mealType: string; aiNames: string[] }, aiOn: boolean): string[] {
-  const out: string[] = [];
-  const picks = pickLine(r, st.selection);
-  if (picks) out.push(picks);
-  const other = otherMealNote(r, st.mealType);
-  if (other) out.push(other);
-  if (aiTagNames(st.aiNames, aiOn).includes(r.name)) out.push(U.results.aiTag);
-  return out;
-}
-
-/** Main decision 2026-12-05 (QA): a multi-pick card says which of the cook's picks it holds, so the spread is visible. */
-function pickLine(r: Recipe, selection: { nameAr: string }[]): string {
-  const hits = selection.map((x) => x.nameAr).filter((n) => n && r.ingredients.some((i: { name: string }) => i.name.includes(n) || n.includes(i.name)));
-  const uniq = [...new Set(hits)].slice(0, 3);
-  return uniq.length ? `فيه: ${uniq.join(' و')}` : '';
-}
-/** A dish of another meal (widened in because this meal had nothing for a pick) says so instead of passing as the meal's own. */
-function otherMealNote(r: Recipe, meal: string): string {
-  const mt = (r as { mealType?: string }).mealType;
-  if (!mt || mt === 'any' || !meal || meal === 'any' || mt === meal) return '';
-  const ar: Record<string, string> = { breakfast: 'الفطار', lunch: 'الغدا', dinner: 'العشا', snack: 'اللقمة خفيفة' };
-  return ar[mt] ? `من ${ar[mt]}` : '';
-}
-
+/* Owner decision 2026-12-05 (via main): the suggestion card carries the dish name and the «ناقصك» line, nothing else.
+   The «فيه:» line, the widened-meal note and the invented tag are gone from the card: three lines in a 110px box is what
+   pushed text over the border in the first place. */
 export default function Stove() {
   const nav = useNavigate();
   const st = useStore();
@@ -288,7 +264,6 @@ export default function Stove() {
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <CardArt key={r.id} src={rowImgs[i] ?? ""} />
               <div className="nm">{cardTitle(r)}</div>
-              {UX2 && cardMeta(r, st, aiOn).length > 0 && <span className="meta">{cardMeta(r, st, aiOn).map((m) => <span className="ml" key={m}>{m}</span>)}</span>}
               {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
             </button>
@@ -299,6 +274,10 @@ export default function Stove() {
       {recipe && sel !== null && <button type="button" className="sheetback" aria-label={S.common.closeBackdrop} onClick={() => setSel(null)} />}
       {recipe && (
         <div className="sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={recipe.name}>
+          {/* Owner 2026-12-05: the sheet is a scrolling body with a real footer under it, so the «يلا نطبخ» button is
+              never covered by the «المكونات» chip or by content that grew above it, and the last block is never half
+              hidden behind the button. The footer is a sibling in the flow, not a sticky child over the text. */}
+          <div className="sheetbody">
           <div className="sheettop">
             <h2>{recipe.name}</h2>
             <button type="button" className={`sheetheart${isFav(recipe.id) ? ' on' : ''}`} aria-pressed={isFav(recipe.id)}
@@ -323,19 +302,25 @@ export default function Stove() {
               onClick={() => st.set({ prefs: { ...st.prefs, complete: !st.prefs.complete } })}>{S.prefs.complete}</button>
           )}
           {UX2 && <CompleteSpread dish={recipe} compact={!st.prefs.complete} full={!!st.prefs.complete} />}
-          {UX2 && (
-            <>
-              <button type="button" className={`spreadToggle${ingOpen ? ' on' : ''}`} aria-expanded={ingOpen} onClick={() => setIngOpen((o) => !o)}>{S.detail.ingredients}</button>
-              {ingOpen && (
-                <ul className="ingList" aria-label={S.detail.ingredients}>
-                  {recipe.ingredients.map((ing, k) => (
-                    <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (st.servings || recipe.servings) / (recipe.servings || 1))}</b></li>
-                  ))}
-                </ul>
-              )}
-            </>
+          {UX2 && ingOpen && (
+            <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
+              {recipe.ingredients.map((ing, k) => (
+                <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (st.servings || recipe.servings) / (recipe.servings || 1))}</b></li>
+              ))}
+            </ul>
           )}
-          <button type="button" className="go" onClick={() => { if (UX2) { goCook(nav, recipe, st.servings); return; } setCooking(true); setStepIdx(0); setDone(false); }}>{U.cook.start}</button>
+          </div>
+          <div className="sheetfoot">
+            {/* owner 2026-12-05 (dish page, photo of the live screen): the «المكونات» pill was drawn under the orange CTA and its
+                bottom edge was cut off. It now has its own row in the footer, above the button, so it is always whole - closed
+                or open - and the toggle behaves exactly as before: press to show the list, press again to hide it. */}
+            {UX2 && (
+              <div className="footrow">
+                <button type="button" className={`spreadToggle${ingOpen ? ' on' : ''}`} aria-expanded={ingOpen} aria-controls="dish-ings" onClick={() => setIngOpen((o) => !o)}>{S.detail.ingredients}</button>
+              </div>
+            )}
+            <button type="button" className="go" onClick={() => { if (UX2) { goCook(nav, recipe, st.servings); return; } setCooking(true); setStepIdx(0); setDone(false); }}>{U.cook.start}</button>
+          </div>
         </div>
       )}
 

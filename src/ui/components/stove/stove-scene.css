@@ -48,9 +48,12 @@
 .stove-stage .dish .noimg::after{content:'';position:absolute;left:50%;top:50%;width:34px;height:24px;margin:-12px 0 0 -17px;
   border-radius:0 0 12px 12px;border:3px solid rgba(154,82,36,.55);border-top-width:2px;background:rgba(255,253,247,.55)}
 .stove-stage .dish .nm{font-size:15.5px;font-weight:800;color:#5a3410;margin-top:5px;
-  /* QA 2026-12-05: a long title took three lines and pushed the meta and the note out of the card. Two lines, then a cut. */
+  /* QA 2026-12-05: a long title took three lines and pushed the meta and the note out of the card. Four lines, then a cut. */
   /* clamp only: a max-height in em cut the third line silently instead of showing the ellipsis the clamp draws */
-  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15}
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;
+  /* owner 2026-12-05 (photo of the live screen): a line must never leave its card - a title with no space to break on
+     wraps inside the box instead of running over the border */
+  max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .stove-stage .dish .fant{display:inline-block;margin-top:4px;margin-inline-end:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#5a3410;color:#FFF8EC}
 .stove-stage .dish .st{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;
   padding:3px 9px;border-radius:999px;background:#E9F3E2;color:#4a6b33}
@@ -59,9 +62,15 @@
 
 /* recipe sheet */
 .stove-stage .sheet{position:absolute;left:0;right:0;bottom:0;background:#FFF8EC;
-  border-top:3.5px solid #E3B96B;border-radius:26px 26px 0 0;padding:16px 20px 20px;
+  border-top:3.5px solid #E3B96B;border-radius:26px 26px 0 0;padding:16px 20px 0;
   box-shadow:0 -14px 40px rgba(90,45,8,.35);transform:translateY(105%);
-  transition:transform .5s cubic-bezier(.16,1,.3,1);max-height:62%;overflow-y:auto;z-index:8}
+  transition:transform .5s cubic-bezier(.16,1,.3,1);max-height:62%;overflow:hidden;z-index:8;
+  /* owner 2026-12-05 (dish page): the sheet scrolls in its own body and the «يلا نطبخ» button sits in a real footer
+     under it. A sticky button over a scrolling column is what covered the «المكونات» chip and cut the last block. */
+  display:flex;flex-direction:column}
+.stove-stage .sheetbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:10px}
+.stove-stage .sheetfoot{flex:none;padding:10px 0 16px;background:#FFF8EC;display:flex;flex-direction:column;gap:10px}
+.stove-stage .sheetfoot .footrow{display:flex;justify-content:flex-start;align-items:center;min-height:44px}
 .stove-stage.zoom .sheet{transform:translateY(0)}
 .stove-stage .sheet h2{margin:0;font-size:20px;color:#7a3d12}
 /* main 2026-12-05: one step below the title, so the eye stops at the dish name first and still reads comfortably at 360. */
@@ -133,7 +142,13 @@
 .stove-stage .pothit{position:absolute;width:116px;height:120px;z-index:3;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .tipbox{border:2px solid #E3B96B;border-radius:14px;background:#fffdf7;margin-bottom:12px;padding:11px 14px;font-size:15px;line-height:1.8;color:#5a3410}
 .stove-stage .tipbox b{color:#9A5224}
-.stove-stage .dish .miss{display:block;align-self:stretch;margin-top:auto;padding:2px 4px;border-radius:999px;background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12;font-size:10.5px;font-weight:800;line-height:1.6;white-space:nowrap}
+.stove-stage .dish .miss{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;align-self:stretch;margin-top:auto;
+  max-width:100%;box-sizing:border-box;padding:2px 4px;border-radius:10px;background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12;
+  font-size:10.5px;font-weight:800;line-height:1.45;text-align:center;
+  /* owner 2026-12-05 (photo of the live screen): «ناقصك فاصوليا خضرا وجبنة موتزاريلا» was wider than its card, spilled past both
+     borders and landed on the neighbouring card's own line. The line now wraps inside the card, two lines, then an ellipsis.
+     Never nowrap: a library list of missing items has no length limit. */
+  white-space:normal;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;text-overflow:ellipsis}
 
 /* the ingredient list the cook can open from the dish sheet before starting (UX2) */
 .sheet .ingList { margin: 8px 0 4px; padding: 0; list-style: none; max-height: 42vh; overflow-y: auto; border: 1px solid rgba(120,80,30,.18); border-radius: 14px; background: rgba(255,252,245,.72); }
@@ -142,7 +157,7 @@
 .sheet .ingList b { color: #8a5a12; white-space: nowrap; }
 
 /* QA 3 item 1: with «المكونات» open the sheet scrolls; the cook button stays pinned to its bottom edge so it can never be pushed below the fold */
-.stove-stage .sheet .go{position:sticky;bottom:-8px;margin-top:10px;z-index:3;box-shadow:0 -10px 0 8px #FFF8EC,0 8px 20px -6px rgba(120,60,10,.55)}
+.stove-stage .sheet .go{position:static;bottom:auto;margin-top:0;width:100%;z-index:3;box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
 
 /* QA 2026-12-05: at 360 the «اختار حلتك!» bubble sat on the mascot's head. Lift it on narrow screens. */
 @media (max-width:380px){.stove-stage .bubble{bottom:156px;left:10px}}
