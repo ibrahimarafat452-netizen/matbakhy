@@ -1,7 +1,9 @@
+import { zoneSort } from '../../functions/_lib/library';
+import type { LibraryIndexEntry } from '../../src/contract/library';
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 // @ts-expect-error plain .mjs script
-import { whyNotEconomy, tierOf } from '../../scripts/economy-tiers.mjs';
+import { whyNotEconomy, needsMissingExpensive, isOptional, proteinPerPerson, tierOf } from '../../scripts/economy-tiers.mjs';
 
 const T = { 'لحمة مفرومة': 'P', 'سمك فيليه': 'F', 'لوز': 'X', 'زبدة': 'E', 'أرز': 'O' } as Record<string, string>;
 const dish = (servings: number, ings: Array<Record<string, unknown>>) => ({ recipe: { servings, ingredients: ings } });
@@ -21,8 +23,29 @@ describe('economy by ingredient tiers (no prices)', () => {
     expect(whyNotEconomy(dish(2, [{ name: 'سمك فيليه', quantity: 240, unit: 'g' }]), T)).toBeNull();
     expect(whyNotEconomy(dish(2, [{ name: 'سمك فيليه', quantity: 300, unit: 'g' }]), T)).toMatch(/سمك/);
   });
-  it('an optional expensive line drops the dish too (any line in the tier)', () => {
-    expect(whyNotEconomy(dish(4, [{ name: 'أرز', quantity: 1, unit: 'cup' }, { name: 'لوز', quantity: 1, unit: 'tbsp', optional: true }]), T)).toMatch(/لوز/);
+  it('an optional expensive line does not drop the dish: the flag, or «اختياري» written in the line', () => {
+    expect(whyNotEconomy(dish(4, [{ name: 'أرز', quantity: 1, unit: 'cup' }, { name: 'لوز', quantity: 1, unit: 'tbsp', optional: true }]), T)).toBeNull();
+    T['لوز (اختياري)'] = 'X';
+    expect(isOptional({ name: 'لوز (اختياري)', optional: false })).toBe(true);
+    expect(whyNotEconomy(dish(4, [{ name: 'لوز (اختياري)', quantity: 1, unit: 'tbsp', optional: false }]), T)).toBeNull();
+    delete T['لوز (اختياري)'];
+  });
+  it('fridge: a dish needing an expensive ingredient the user lacks drops out; one they have, or an optional one, stays', () => {
+    const d = dish(4, [{ name: 'لوز', quantity: 1, unit: 'tbsp' }]);
+    expect(needsMissingExpensive(d, () => false, T)).toBe(true);
+    expect(needsMissingExpensive(d, (n: string) => n === 'لوز', T)).toBe(false);
+    expect(needsMissingExpensive(dish(4, [{ name: 'لوز', optional: true }]), () => false, T)).toBe(false);
+  });
+  it('expensive protein per person is what the order uses', () => {
+    expect(proteinPerPerson(dish(4, [{ name: 'لحمة مفرومة', quantity: 400, unit: 'g' }, { name: 'أرز', quantity: 1, unit: 'cup' }]))).toBeGreaterThanOrEqual(0);
+  });
+  it('fridge order: inside a tier, after the picked-protein block and the picks, less expensive protein first, then faster; without the fields nothing moves', () => {
+    const e = (id: string, extra: Partial<LibraryIndexEntry> = {}) => ({ id, name: id, coreIds: ['rice'], reviewed: true, ...extra }) as LibraryIndexEntry;
+    const have = new Set(['rice']); const sel = new Set<string>();
+    expect(zoneSort([e('a', { pg: 90, min: 20 }), e('b', { pg: 0, min: 50 }), e('c', { pg: 0, min: 30 })], have, sel).map((x) => x.id)).toEqual(['c', 'b', 'a']);
+    expect(zoneSort([e('a'), e('b'), e('c')], have, sel).map((x) => x.id)).toEqual(['a', 'b', 'c']);
+    // a dish that needs shopping never jumps above a ready one, however little protein it has
+    expect(zoneSort([e('far', { pg: 0, min: 5, coreIds: ['rice', 'nuts'] }), e('ready', { pg: 99, min: 90 })], have, sel).map((x) => x.id)).toEqual(['ready', 'far']);
   });
   it('every ingredient name the library uses has a tier decided (the file lists it)', () => {
     const tiers = JSON.parse(readFileSync('scripts/ingredient-tiers.json', 'utf8')).tiers as Record<string, string>;

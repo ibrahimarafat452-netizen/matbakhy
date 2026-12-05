@@ -45,7 +45,7 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
   try {
     const res = await env.ASSETS.fetch(new Request('https://assets.library/library/tags.json'));
     const tags = res.ok ? dishTagsSchema.safeParse(await res.json()) : null;
-    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy } : e; }); }
+    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}) } : e; }); }
   } catch { /* untagged */ }
   return merged;
 }
@@ -136,13 +136,13 @@ export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlyS
     const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length;
     // owner 2026-12-05: a picked protein is a priority, never a requirement - its dishes come first, as one block
     const p = Number((e.allIds ?? e.coreIds).some((id) => sel.has(id) && isPickProtein(id)));
-    return { z: zoneOf(m), m, u, p };
+    return { z: zoneOf(m), m, u, p, pg: e.pg ?? 0, min: e.min ?? 0 };
   };
   const ks = new Map(list.map((e) => [e, key(e)]));
   // owner 2026-12-05 (via main): a picked protein is a priority, never a requirement. Its dishes form one block inside each
   // tier (ready, missing one, missing two) and are never interleaved with dishes that ignore it; more real picks first after that.
   // The tiers stay above the protein block: a dish the cook can make now is never pushed below one that needs shopping.
-  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.m - y.m || y.p - x.p || y.u - x.u; });
+  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.m - y.m || y.p - x.p || y.u - x.u || (x.pg - y.pg) || (x.min - y.min); });
 }
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
 

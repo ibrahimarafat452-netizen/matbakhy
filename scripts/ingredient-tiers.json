@@ -1,5 +1,5 @@
 {
-"_note": "P = expensive protein (cap per person), F = fish (own cap), X = expensive non-essential (dish drops out), E = excluded (butter, ghee), O = open. DRAFT from /downloads/ingredient-tiers.csv, owner-confirmed 2026-12-05: liver O, tuna O, peanut butter X, peanuts O, coconut O, honey/yogurt O, chocolate and cacao X; feta still open; a name not listed is O.",
+"_note": "P = expensive protein (cap per person), F = fish (own cap), X = expensive non-essential (dish drops out), E = excluded (butter, ghee), O = open. DRAFT from /downloads/ingredient-tiers.csv, owner-confirmed 2026-12-05: liver O, tuna O, peanut butter X, peanuts O, coconut O, honey/yogurt O, chocolate and cacao X; white cheese (feta/domiati/baramili) O; closed; a name not listed is O.",
 "tiers": {
 "لحمة مفرومة": "P",
 "فرخة مقطعة": "P",
@@ -200,7 +200,7 @@
 "كريم شانتيه": "X",
 "مكسرات مشكلة مجروشة (لوز وجوز وفستق)": "X",
 "مكسرات مجروشة (فستق وجوز وكاجو حسب الرغبة)": "X",
-"جبنة فيتا مهروسة": "X",
+"جبنة فيتا مهروسة": "O",
 "جبنة موزاريلا مبشورة": "X",
 "مكسرات محمصة وزبيب": "X",
 "مكسرات أو جوز هند للتزيين": "X",
@@ -210,7 +210,7 @@
 "زعفران بودر": "X",
 "صنوبر محمّص للتزيين": "X",
 "جبنة رومي مبشورة (للحشو)": "X",
-"جبنة فيتا أو بيضاء": "X",
+"جبنة فيتا أو بيضاء": "O",
 "زعفران أو رشة كركم": "X",
 "جبنة مبشورة (موتزاريلا أو رومي)": "X",
 "قشطة بدل جزء من الحليب (اختياري)": "X",
