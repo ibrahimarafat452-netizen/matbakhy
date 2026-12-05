@@ -2065,7 +2065,7 @@
   },
   {
     "id": "mt-066",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
