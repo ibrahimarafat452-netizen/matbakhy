@@ -27,6 +27,7 @@ SALT_NA_PER_G = 390.0
 SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount (nutrition-table.json meta.salt_default)
 PICKLE = re.compile(r'مخلل|طرشي|طراشي|كبيس|محلول ملح|محلول مالح')
 PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|تيركي|تيركى|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
+BREAD_LINE = re.compile(r'عيش|خبز|رغيف|ارغف|فينو|توست')
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 # A pattern and a name must be written the same way before they are compared: the names are normalised (ة->ه, أ/إ/آ->ا,
 # ى->ي) but the table's patterns were compiled raw, so «بطاطا حلوة» never matched «بطاطا حلوه» and «بطاطا» fell through to
@@ -138,7 +139,7 @@ def judge(d):
             if g is None: g = SALT_DEFAULT_G; flags.append('ملح بلا كمية: افترضنا ملعقة صغيرة للحلة')
             tot['na'] += g * SALT_NA_PER_G
             continue
-        if PROC_MEAT.search(n):
+        if PROC_MEAT.search(n) and not BREAD_LINE.search(n):   # «خبز برجر» / «عيش هوت دوج» is bread, not a processed meat
             res_proc.append(it.get('name'))
         f = food(n)
         if f is None:
