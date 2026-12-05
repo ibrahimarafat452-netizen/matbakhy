@@ -56,7 +56,11 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
         </div>
-        {seconds ? null : cueSlot}
+        {/* main 2026-12-05: the cook-step mascot was hidden whenever the step had a timer (`seconds ? null : cueSlot`),
+            which is why QA saw it on eg-001/wd-001/af-006/tb-026 and not on ar-023/lt-001/mt-004: those three open on a
+            step whose text carries a duration. It lives in the art row opposite the hand art, and the timer pill and
+            ring sit below the scroller, so it can be shown in both cases. */}
+        {cueSlot}
       </div>
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
@@ -209,6 +213,9 @@ export default function Cooking() {
                 <h2 className="display text-[28px] leading-tight">{recipe.name}</h2>
               </div>
               <p className="mt-1 text-base text-cream/80">{S.results.mins(recipe.totalTimeMinutes)} · {S.results.difficulty[recipe.difficulty]}</p>
+              {/* main 2026-12-05: /cook is where a shared /d/<id> link lands, and it was the one dish screen without the
+                  description. Same text, same guard as the detail screen (nothing rendered when there is no description). */}
+              {recipe.description ? <p data-testid="cook-desc" className="mt-2 text-base leading-relaxed text-cream/75">{recipe.description}</p> : null}
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{S.results.servings(shownServings)}</span>
                 <span className="flex items-center gap-1">

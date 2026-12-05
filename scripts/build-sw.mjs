@@ -16,23 +16,38 @@ const walk = (dir) =>
   );
 // First-screen photos (Home hero and the first dish cards, 179 KB in total) are precached so the offline first screen is not empty.
 const FIRST_SCREEN = ['/img/dishes/koshari-1.webp', '/img/dishes/shakshuka-2.webp', '/img/dishes/lentil-soup-1.webp'];
-// Kept out of the precache: decorative art that no screen needs before the cook taps something. They are fetched the first
-// time they are actually shown and then cached by the fetch handler, so the app still works offline for anything seen.
-const LAZY = ['/art/dish-types/', '/art/map/', '/art/pwa/'];
-const files = walk(DIST).filter(
+// Kept out of the precache: anything a screen only fetches when it is actually shown. They are cached by the fetch
+// handler on first view (main 2026-12-05: /art/ and /og/ join the list - a first visit's warm was pulling 83 art files
+// while the visible card art waited).
+const RUNTIME_ONLY = ['/art/', '/og/'];
+const allFiles = walk(DIST).filter(
   (f) =>
     !f.endsWith('.map') &&
     !f.endsWith('sw.js') &&
     !f.endsWith('_headers') &&
     !f.endsWith('_routes.json') &&
-    !f.endsWith('.gitkeep') &&
-    (!f.startsWith('/img/') || FIRST_SCREEN.includes(f)) && !LAZY.some((p) => f.startsWith(p)), // dish/ingredient photos and decorative art: runtime-cached on first view (main 2026-12-05: a first visit downloaded 12 MB of precache and the tab janked for ~90 s on a slow link)
+    !f.endsWith('.gitkeep'),
+);
+// main 2026-12-05: the 595 dish files are NOT precached any more. They sat at the head of the warm queue and competed
+// with the first screen's own images: QA measured the card art at naturalWidth 0 for 15-20 s at 390 and still blank at
+// 35 s at 360 on a fresh install (cleared storage + worker). The fetch handler now caches them on demand, and the idle
+// warm fills a small batch per visit, so the library still becomes offline-usable without ever racing a visible image.
+const dishFiles = allFiles.filter((f) => f.startsWith('/library/dish/'));
+const files = allFiles.filter(
+  (f) =>
+    !f.startsWith('/library/dish/') &&
+    !RUNTIME_ONLY.some((p) => f.startsWith(p)) &&
+    (!f.startsWith('/img/') || FIRST_SCREEN.includes(f)), // dish/ingredient photos: runtime-cached on first view (main 2026-12-05: a first visit downloaded 12 MB of precache and the tab janked for ~90 s on a slow link)
 );
 // The worker's own bytes are part of the version too (main 2026-12-05): sw.js is excluded from `files`, so a change to this
 // generator used to keep the same VERSION and the same cache name, which made a worker-only fix look like nothing shipped.
 const genBytes = readFileSync(new URL(import.meta.url)).toString('base64');
 const version = createHash('sha256')
-  .update(files.map((f) => f + readFileSync(join(DIST, f)).length).join('|') + '|' + genBytes)
+  .update(
+    files.map((f) => f + readFileSync(join(DIST, f)).length).join('|') +
+      '|' + dishFiles.map((f) => f + readFileSync(join(DIST, f)).length).join('|') +
+      '|' + genBytes,
+  )
   .digest('hex')
   .slice(0, 12);
 
@@ -56,9 +71,15 @@ const CACHE = 'matbakhy-' + VERSION;
 const PRECACHE = ${JSON.stringify(precache)};
 const SHELL = ${JSON.stringify(shellFiles)};
 const REST = ${JSON.stringify(restFiles)};
+const DISH = ${JSON.stringify(dishFiles)};
+// the warm queue: the small leftover precache entries first, then the dish files a batch at a time
+const QUEUE = [...REST, ...DISH];
+// main 2026-12-05: a visit fills at most this many queue entries, so a first visit never turns into 595 background
+// fetches. The marker carries the remainder to the next visit.
+const WARM_CAP = 40;
 const PENDING = '/__precache-pending';
 // The type each precached file must come back as. Anything else (the HTML shell, an error page) is never stored.
-const expectedType = (p) => /\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifest)$/.test(p);
+const expectedType = (p) => /\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifest|json)$/.test(p);
 const typeMatches = (p, ct) => {
   if (!ct) return false;
   const t = ct.toLowerCase();
@@ -72,7 +93,7 @@ const typeMatches = (p, ct) => {
 
 let fillStarted = false;
 
-const WARM_DELAY_MS = 2500, WARM_GAP_MS = 60;
+const WARM_DELAY_MS = 4000, WARM_GAP_MS = 150;
 const warmAllowed = () => {
   const n = self.navigator || {};
   const c = n.connection || n.mozConnection || n.webkitConnection;
@@ -97,7 +118,7 @@ const fillOnce = async () => {
     // No marker (or an unreadable one) means we cannot know where we stopped, not that there is nothing to do: take what is
     // already cached out of the full list and carry on. A missing marker can never switch the warm off (main 2026-12-05).
     const have = new Set((await c.keys()).map((r) => new URL(r.url).pathname));
-    missing = REST.filter((p) => !have.has(p));
+    missing = QUEUE.filter((p) => !have.has(p));
   }
   if (!missing.length) { await c.delete(PENDING); return; }
   // main 2026-12-05: warm slowly. A first controlled visit used to pull every queued file back to back (12 MB, ~600
@@ -107,10 +128,20 @@ const fillOnce = async () => {
   // Resume, don't restart (main 2026-12-05): the queue on disk shrinks as files land, so a worker that is shut down mid-warm
   // continues from where it stopped on the next trigger instead of redoing the same head of the list forever.
   const still = missing.slice();
+  // main 2026-12-05: one small batch per visit, fetched at low priority so a visible image always wins the queue, and
+  // paused between files. cache.add() cannot carry a priority, so fetch + put is used instead.
+  const batch = still.slice(0, WARM_CAP);
+  let guard = batch.length * 2;
   try {
-    while (still.length) {
-      const p = still[0];
-      try { await c.add(p); still.shift(); } catch { still.push(still.shift()); }
+    while (batch.length && guard-- > 0) {
+      const p = batch[0];
+      try {
+        const res = await fetch(p, { priority: 'low' });
+        if (!res || !res.ok) throw new Error('warm fetch ' + (res && res.status));
+        await c.put(p, res);
+        batch.shift();
+        const k = still.indexOf(p); if (k >= 0) still.splice(k, 1);
+      } catch { batch.push(batch.shift()); }
       await c.put(PENDING, new Response(JSON.stringify(still)));
       await new Promise((r) => setTimeout(r, WARM_GAP_MS));
     }
@@ -140,7 +171,7 @@ self.addEventListener('install', (e) => {
       } catch (e0) { console.warn('[sw] root fetch failed', e0); }
       // main 2026-12-05: the marker is written even when the shell fails, and a failure is logged, not swallowed: a missing
       // marker used to be able to disable the whole warm, which left a first-time visitor with no offline cache at all.
-      try { await c.put(PENDING, new Response(JSON.stringify(REST))); } catch (e3) { console.warn('[sw] queue marker failed', e3); }
+      try { await c.put(PENDING, new Response(JSON.stringify(QUEUE))); } catch (e3) { console.warn('[sw] queue marker failed', e3); }
     }
   })());
   // No automatic skipWaiting: the app shows "فيه نسخة جديدة" and tells us when to activate.

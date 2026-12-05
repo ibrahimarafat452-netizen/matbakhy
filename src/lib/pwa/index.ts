@@ -25,7 +25,14 @@ export function registerSW(): void {
   });
   // Ask the worker to warm the library once this page is loaded and controlled (main 2026-12-05: the warm needs a
   // lifetime the worker owns, and activation must never be held open for it - that hung reloads).
-  const askWarm = () => { try { navigator.serviceWorker.controller?.postMessage('WARM'); } catch { /* no worker yet */ } };
+  // main 2026-12-05: the warm must never race the visible images. QA measured card art sitting at naturalWidth 0 for
+  // 15-35 s on a fresh install while the worker was pulling its queue, so the ask now waits for an idle moment (or 4 s
+  // at worst) instead of firing 1.5 s after load, when the first screen's images are still in flight.
+  const askWarm = () => {
+    const fire = () => { try { navigator.serviceWorker.controller?.postMessage('WARM'); } catch { /* no worker yet */ } };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
+    if (ric) ric(fire, { timeout: 4000 }); else window.setTimeout(fire, 2000);
+  };
   window.addEventListener('load', () => { setTimeout(askWarm, 1500); }, { once: true });
   navigator.serviceWorker.addEventListener('controllerchange', askWarm);
   void navigator.serviceWorker.register('/sw.js').then((reg) => {
