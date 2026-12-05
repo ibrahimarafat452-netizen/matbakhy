@@ -48,7 +48,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
        on the cut line. 2,450 of the library's 3,284 steps are longer than 34 characters, so that was most of cook mode.
        The step now takes the height it needs and the page scrolls instead; the pill and the ring follow it in flow. */
     <div className="flex w-full flex-col">
-      <div className="w-full pb-3">
+      <div className="w-full pb-1">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
       <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
@@ -75,12 +75,15 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       </div>
       {seconds ? (
         <>
-          <div className="mt-2 flex shrink-0 justify-center">
+          {/* main 2026-12-05: text, then the chip, then the ring, with designer spacing rather than a full line's worth.
+              At 390 a seven-line instruction left the ring sliced by the fixed bottom bar at rest (QA capture), so the
+              gaps are tighter and a long step gets a smaller ring instead of one the bar cuts. */}
+          <div className="mt-1 flex shrink-0 justify-center">
             <button type="button" onClick={() => ringRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="touch inline-flex items-center gap-1 rounded-full border border-cream/30 bg-[rgba(41,40,32,0.55)] px-3 py-1 text-[13px] font-medium text-cream/85">
               {S.cook.timerBelow}<ChevronDown size={14} aria-hidden />
             </button>
           </div>
-          <div ref={ringRef} className="mt-2 flex shrink-0 justify-center pb-1"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : 160} stroke={window.innerWidth <= 360 ? 8 : 9} light /></div>
+          <div ref={ringRef} className="mt-1 flex shrink-0 justify-center pb-1"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : text.length > 120 ? 104 : 160} stroke={window.innerWidth <= 360 ? 8 : text.length > 120 ? 6 : 9} light /></div>
         </>
       ) : null}
     </div>
