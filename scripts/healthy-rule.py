@@ -60,7 +60,7 @@ SALTISH = re.compile(r'(^| )ملح( |$)|ملح وفلفل|ملح حسب|رشه �
 
 FRY_DEEP_EXPLICIT = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت')
 FRY_DEEP = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت|'
-                      r'(اقلي|اقله|نقلي|نقله|يقلي|يقله|تقلي|تقله|هنقلي|تحمير|نحمر|يحمر|تحمر|حمّر|محمر)[^.]{0,25}زيت')
+                      r'(اقلي|اقله|نقلي|نقله|يقلي|يقله|تقلي|تقله|هنقلي|تحمير|نحمر|يحمر|تحمر|حمّر)[^.]{0,25}زيت')  # «الثوم المحمّر فوقه ... الزيت» (a participle) is not a frying step
 # norm() drops the shadda, so «حمّره» arrives as «حمره»: match the verb with its suffix
 FRY_WORD = re.compile(r'حمره|حمرها|حمرهم|حمره|حمري|تحمير|محمر|يتحمر|مقلي|يقلي|اقلي|نقلي|تقلي|يتقلي|قلي')
 FRY_FOOD = re.compile(r'باذنجان|بطاطس|عيش|خبز|رغيف|ارغف')
@@ -209,7 +209,7 @@ def judge(d):
     # A frying-oil line of more than ~100 g (half a cup) is a pan of oil: the dish is fried even when the step says «حمّر»
     pan_oil = [it for it in ings if FRY_OIL_LINE.search(norm(it.get('name') or '')) and (grams(it, norm(it.get('name') or '')) or 0) > 100]
     if pan_oil or deep_hit or browned or has(re.sub('ارز مقلي', 'ارز', norm(name)), 'مقلي|بانيه|فرايد') \
-       or any(has(i.get('name') or '', 'مقلي|بانيه') for i in ings):
+       or any(has(i.get('name') or '', 'مقلي|بانيه') and not GARNISH.search(norm(i.get('name') or '')) for i in ings):
         return fail('R1', 'قلي أو تحمير في زيت' + (' — ' + browned[0][:60] if browned else ''))
     if missing: return fail('data', 'ناقص بيانات: ' + ', '.join(missing[:4]))
     if per['fat'] > 25:    return fail('R2', 'الدهن الكلي %sجم للفرد' % per['fat'])
