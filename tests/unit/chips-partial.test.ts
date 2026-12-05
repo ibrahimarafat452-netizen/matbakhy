@@ -23,13 +23,19 @@ const server = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'ec
 const ALL = { healthy: true, quick: true, economy: true };
 
 describe('multi-chip: nothing is dropped in silence', () => {
-  it('تونة + صحي+سريع+اقتصادي: empty on the server and on the phone, never a dish that fails a chip', () => {
+  it('تونة + صحي+سريع+اقتصادي: the quick+economy tuna salad is served and «healthy» is named as the chip that has nothing', () => {
+    // hm-007 سلطة تونة بالليمون is quick+economy and not healthy (doctors' final file, 2026-12-05), so the two-chip answer is
+    // the tuna salad with «healthy» named - the same rule the liver case follows, and no served dish fails an unnamed chip
     const s = server(['tuna'], ALL);
-    expect([...s.strong, ...s.near]).toEqual([]);
-    expect(s.dropped).toEqual([]);
+    expect(s.dropped).toEqual(['healthy']);
+    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['hm-007']);
     const p = phone(['tuna'], ALL);
-    expect([...p.strong, ...p.near]).toEqual([]);
-    expect(p.dropped).toEqual([]);
+    expect(p.dropped).toEqual(['healthy']);
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-007']);
+    const g = by.get('hm-007')!;
+    expect(g.quick).toBe(true);
+    expect(g.economy).toBe(true);
+    expect(g.healthy).toBe(false);
   });
 
   it('تونة + صحي+سريع: empty on both paths', () => {
@@ -91,12 +97,15 @@ describe('multi-chip through handleGenerate', () => {
   for (const f of readdirSync('public/library/dish')) dishes[f.replace('.json', '')] = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8'));
   const env = (): any => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 's', ALLOWED_ORIGIN: 'https://x', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' });
 
-  it('كبدة + الصلاتة: 422 with no dish at all', async () => {
-    const body: any = validBody({ ingredients: [{ name: 'تونة' }], mealType: 'lunch', count: 3, preferences: ALL });
+  it('كبدة + الصلاتة: 200 with the two liver dishes that fit all three chips, nothing named', async () => {
+    // the doctors' final file made both liver dishes healthy as well as quick+economy, so the three-chip answer is not empty
+    const body: any = validBody({ ingredients: [{ name: 'كبدة' }], mealType: 'lunch', count: 3, preferences: ALL });
     const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
     const b: any = await res.json();
-    expect(res.status).toBe(422);
-    expect(b.recipes ?? []).toEqual([]);
+    expect(res.status).toBe(200);
+    expect((b.recipes ?? []).map((r: any) => r.id).sort()).toEqual(['eg-028', 'eg-029']);
+    expect(b.metadata?.prefsDropped).toBeUndefined();
+    for (const r of b.recipes) { const g = by.get(r.id); if (g) { expect(g.healthy).toBe(true); expect(g.quick).toBe(true); expect(g.economy).toBe(true); } }
   });
 
   it('جمبري+رز+توم + الصلاتة: serves the two-chip dishes and says «economy» is the one that has nothing', async () => {

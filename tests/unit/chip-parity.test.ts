@@ -17,7 +17,7 @@ const ctx = (keys: string[]): Context => ({
   pantryKeys: new Set(), servings: 4, quick: false, excluded: [], mealType: 'lunch',
 } as unknown as Context);
 
-const NAMES: Record<string, string> = { chicken: 'فراخ', potato: 'بطاطس', tomato: 'طماطم', onion: 'بصل', carrot: 'جزر', zucchini: 'كوسة', pepper: 'فلفل' };
+const NAMES: Record<string, string> = { chicken: 'فراخ', potato: 'بطاطس', tomato: 'طماطم', onion: 'بصل', carrot: 'جزر', zucchini: 'كوسة', pepper: 'فلفل', liver: 'كبدة' };
 const SEVEN = ['chicken', 'potato', 'tomato', 'onion', 'carrot', 'zucchini', 'pepper'];
 const CHIPS = ['healthy', 'quick', 'economy'] as const;
 
@@ -47,8 +47,13 @@ describe('phone matcher answers exactly like the server', () => {
     expect(empty).toEqual(serverIds(['trotters'], 'economy'));
   });
 
-  it('economy + a liver fridge is empty on the phone too', () => {
-    expect(phoneIds(['liver'], 'economy')).toEqual([]);
+  it('economy + a liver fridge serves the open-tier liver dishes, same set on both paths', () => {
+    // liver moved to the open tier (owner 2026-12-05), so the fridge is no longer empty; parity is what holds it
+    const phone = phoneIds(['liver'], 'economy').slice().sort();
+    const server = serverIds(['liver'], 'economy').slice().sort();
+    expect(phone.length).toBeGreaterThan(0);
+    expect(phone).toEqual(server);
+    for (const id of phone) expect(by.get(id)?.economy).toBe(true);
   });
 
   it('without a chip the phone still falls back to a closest list when nothing matches', () => {

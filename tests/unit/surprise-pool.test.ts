@@ -78,7 +78,7 @@ describe('the surprise leans lunch (owner via main 2026-12-04)', () => {
     expect(share('breakfast')).toBeLessThan(0.26);
     expect(share('snack')).toBeGreaterThan(0.0);
     expect(share('snack')).toBeLessThan(0.12);
-  });
+  }, 20000); // 10,000 draws over 640 dishes; the default 5s is not enough on a cold worker
   it('never starves: a pool with no lunch dish still serves, and a single dish still serves', () => {
     const noLunch = [pick({ id: 'a', name: 'توست بالجبنة', mealTypes: ['breakfast'] }), pick({ id: 'b', name: 'شوفان', mealTypes: ['breakfast'] })];
     expect(surprisePick(noLunch, seeded(3))).toBeTruthy();
