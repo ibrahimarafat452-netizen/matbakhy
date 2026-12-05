@@ -2,7 +2,7 @@ import { Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ApiError, generateRecipes } from '@/lib/api/client';
-import { closestDishes, searchDishes, type DishEntry } from '@/lib/library/dishSearch';
+import { closestDishes, searchDishesDetailed, type DishEntry } from '@/lib/library/dishSearch';
 import { missingQualifiers } from '@/lib/library/dishSearch';
 import { cacheRecipes, type StoredRecipe } from '@/services/storage';
 import { useStore } from '../../app/store';
@@ -35,7 +35,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     return () => { alive = false; };
   }, []);
   useEffect(() => { if (aiOut && quota.remaining > 0) { setAiOut(false); setMsg((m) => (m === C.quota ? null : m)); } }, [aiOut, quota.remaining]);
-  const hits = useMemo(() => (index ? searchDishes(index, q, 6) : []), [index, q]);
+  // a meal word («عشاء») answers with that meal's dishes, and the count above the list says how many there are
+  const found = useMemo(() => (index ? searchDishesDetailed(index, q, 6) : { hits: [], meal: null }), [index, q]);
+  const hits = found.hits;
+  const meal = found.meal;
   const typed = q.trim().length >= 2;
   const miss = typed && index !== null && hits.length === 0;
   const near = useMemo(() => (miss && index ? closestDishes(index, q, 4) : []), [miss, index, q]);
@@ -98,9 +101,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
           className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
         {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>
-      {hits.length > 0 && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
+      {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
+      {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (
-        <ul className={`${hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
+        <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
           {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
         </ul>
       )}

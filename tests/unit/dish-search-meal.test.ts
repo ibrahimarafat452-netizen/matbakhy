@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { mealDishes, mealTypeOf, searchDishesDetailed, type DishEntry } from '@/lib/library/dishSearch';
+
+/** Owner 2026-12-05 (Ibrahim, via main): «لو المستخدم كتب عشاء في البحث هيظهر إيه» - a meal word answers with that
+ *  meal's dishes. The words that can mean something else stay a name search: «حلو» (بطاطا حلوة) and «لقمة» (لقمة القاضي). */
+const index = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as DishEntry[];
+const names = (q: string) => searchDishesDetailed(index, q, 6).hits.map((h) => h.name);
+const total = (q: string) => searchDishesDetailed(index, q, 6).meal?.total;
+
+describe('a meal word answers with the meal', () => {
+  it('reads every spelling of the five meals and مخللات', () => {
+    for (const w of ['فطار', 'إفطار', 'افطار', 'فطور']) expect(mealTypeOf(w)).toBe('breakfast');
+    for (const w of ['غدا', 'غداء']) expect(mealTypeOf(w)).toBe('lunch');
+    for (const w of ['عشاء', 'عشا']) expect(mealTypeOf(w)).toBe('dinner');
+    for (const w of ['لقمة خفيفة', 'لقمه خفيفه', 'سناك']) expect(mealTypeOf(w)).toBe('snack');
+    for (const w of ['حلويات', 'تحلية']) expect(mealTypeOf(w)).toBe('dessert');
+    expect(mealTypeOf('مخللات')).toBe('pickles');
+  });
+
+  it('leaves the words that can be a dish name alone', () => {
+    expect(mealTypeOf('حلو')).toBeNull();
+    expect(mealTypeOf('لقمة')).toBeNull();
+    expect(mealTypeOf('كشري')).toBeNull();
+    expect(mealTypeOf('بطاطا حلوة')).toBeNull();
+  });
+
+  it('counts the dishes of each meal (the number the sheet prints)', () => {
+    expect(mealDishes(index, 'breakfast').length).toBe(115);
+    expect(mealDishes(index, 'lunch').length).toBe(442);
+    expect(mealDishes(index, 'dinner').length).toBe(304);
+    expect(mealDishes(index, 'snack').length).toBe(56);
+    expect(mealDishes(index, 'dessert').length).toBe(56);
+    expect(mealDishes(index, 'pickles').length).toBe(4);
+  });
+
+  it('«عشاء» answers with dinner dishes and says how many there are', () => {
+    const hits = searchDishesDetailed(index, 'عشاء', 6);
+    expect(hits.hits.length).toBe(6);
+    expect(total('عشاء')).toBe(304);
+    const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
+    for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
+  });
+
+  it('a dish whose NAME carries the word comes before the rest of the meal', () => {
+    expect(names('فطار')[0]).toBe('فطار بسطرمة وجبنة رومي');
+    expect(total('فطار')).toBe(115);
+  });
+
+  it('a meal word plus a word narrows inside the meal', () => {
+    const hits = searchDishesDetailed(index, 'عشاء فراخ', 6);
+    const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
+    expect(hits.hits.length).toBeGreaterThan(0);
+    for (const h of hits.hits) { expect(dinner.has(h.id)).toBe(true); expect(h.name).toContain('فراخ'); }
+    expect(hits.meal?.total).toBe(31);
+  });
+
+  it('«فطور» no longer answers with mushroom dishes (فطر)', () => {
+    expect(names('فطور').filter((n) => n.includes('فطر'))).toEqual([]);
+  });
+
+  it('«حلو» and a plain dish name keep the old name search', () => {
+    expect(names('حلو')).toContain('بطاطا حلوة بالفرن');
+    expect(names('كشري')[0]).toBe('كشري');
+    expect(total('كشري')).toBeUndefined();
+  });
+});

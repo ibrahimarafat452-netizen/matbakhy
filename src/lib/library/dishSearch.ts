@@ -1,8 +1,9 @@
 import { normalizeText } from '@/lib/ingredients/normalize';
 
 /** Offline dish-name search over the static library index. Pure: no network, no storage, no server cost. */
-export type DishEntry = { id: string; name: string; aliases?: string[]; hasContent?: boolean; reviewed?: boolean; kind?: 'dish' | 'side' | 'both' };
-export type DishHit = { id: string; name: string; score: number };
+export type DishEntry = { id: string; name: string; aliases?: string[]; hasContent?: boolean; reviewed?: boolean; kind?: 'dish' | 'side' | 'both'; mealTypes?: string[]; dishType?: string };
+/** via: a name the cook typed, or a dish of the meal they named («عشاء» answers with dinner dishes). */
+export type DishHit = { id: string; name: string; score: number; via?: 'name' | 'meal' };
 
 /** Common spoken names mapped to the name stored in the library. Keys and values are matched after normalization. */
 export const DISH_ALIASES: Record<string, string[]> = {
@@ -56,6 +57,46 @@ export function within(a: string, b: string, max: number): boolean {
 }
 const tol = (w: string, multi = false) => (w.length >= 7 ? 2 : w.length >= 4 || (multi && w.length >= 3) ? 1 : 0);
 
+/** Owner 2026-12-05 (Ibrahim, via main): a meal word in the search box answers with that meal's dishes, not with names
+ *  that happen to contain the word. Only the words that cannot mean anything else are listed: «حلو» stays a name search
+ *  (بطاطا حلوة بالفرن is a savoury dish) and a bare «لقمة» stays a name search (لقمة القاضي is a dessert). */
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack' | 'pickles' | 'dessert';
+const MEAL_RAW: [string, MealType][] = [
+  ['فطار', 'breakfast'], ['إفطار', 'breakfast'], ['افطار', 'breakfast'], ['فطور', 'breakfast'],
+  ['غدا', 'lunch'], ['غداء', 'lunch'],
+  ['عشاء', 'dinner'], ['عشا', 'dinner'],
+  ['سناك', 'snack'],
+  ['حلويات', 'dessert'], ['تحلية', 'dessert'],
+  ['مخللات', 'pickles'],
+];
+/** «لقمة خفيفة» is the only meal name of two words; «لقمة» on its own is a dish. */
+const MEAL_PHRASE_RAW: [string, MealType][] = [['لقمة خفيفة', 'snack'], ['لقمة خفيفه', 'snack']];
+const MEAL_WORDS = new Map<string, MealType>(MEAL_RAW.map(([w, t]) => [norm(w), t]));
+const MEAL_PHRASES = MEAL_PHRASE_RAW.map(([w, t]) => [norm(w), t] as [string, MealType]);
+export const MEAL_LABEL: Record<MealType, string> = { breakfast: 'فطار', lunch: 'غدا', dinner: 'عشاء', snack: 'لقمة خفيفة', pickles: 'مخللات', dessert: 'حلويات' };
+
+/** The meal the typed text names, or null when it is a dish name the cook is looking for. */
+export function mealTypeOf(query: string): MealType | null {
+  const q = norm(query);
+  if (!q) return null;
+  for (const [p, t] of MEAL_PHRASES) if (q === p || q.startsWith(`${p} `)) return t;
+  return MEAL_WORDS.get(q.split(' ')[0]!) ?? null;
+}
+
+/** Everything the cook can be shown under a meal word: the same gate as a dish hit (a side-only record is never a dish). */
+export function mealDishes(index: DishEntry[], type: MealType): DishEntry[] {
+  return index.filter((e) => e.hasContent !== false && e.kind !== 'side' && (type === 'dessert' ? e.dishType === 'dessert' || e.dishType === 'pastry' : (e.mealTypes ?? []).includes(type)));
+}
+
+/** What is left of the query after the meal words: «عشاء فراخ» narrows the dinner list by «فراخ». */
+function mealRest(query: string): string {
+  const q = norm(query);
+  for (const [p] of MEAL_PHRASES) if (q === p) return '';
+  for (const [p] of MEAL_PHRASES) if (q.startsWith(`${p} `)) return q.slice(p.length + 1).trim();
+  const sp = q.indexOf(' ');
+  return sp === -1 ? '' : q.slice(sp + 1).trim();
+}
+
 type Prep = { n: string; nw: string[]; nj: string; raw: string[] };
 const prepCache = new Map<string, Prep>();
 function prep(label: string): Prep {
@@ -96,7 +137,7 @@ function labels(e: DishEntry): string[] {
   return out;
 }
 
-export function searchDishes(index: DishEntry[], query: string, limit = 6): DishHit[] {
+function rank(index: DishEntry[], query: string): DishHit[] {
   const q = norm(query); const qw = words(query);
   if (q.length < 2 || !qw.length) return [];
   const hits: DishHit[] = [];
@@ -132,7 +173,38 @@ export function searchDishes(index: DishEntry[], query: string, limit = 6): Dish
     return PROTEIN_WORDS.some((w) => nw.includes(w)) && !PROTEIN_WORDS.some((w) => qw.includes(w)) ? 1 : 0;
   };
   // shorter names first on ties: «فول» finds plain فول before long variants
-  return kept.sort((a, b) => b.score - a.score || addsProtein(a.name) - addsProtein(b.name) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar')).slice(0, limit);
+  return kept.sort((a, b) => b.score - a.score || addsProtein(a.name) - addsProtein(b.name) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
+}
+
+/** A meal word answers with the meal's dishes: a dish whose NAME carries the typed words comes first, then the rest of
+ *  the meal, shortest name first, so the six rows the sheet shows are the plainest dishes of that meal. */
+function searchMeal(index: DishEntry[], query: string, type: MealType, limit: number): { hits: DishHit[]; total: number } {
+  const pool = mealDishes(index, type);
+  const rest = mealRest(query);
+  const named = new Map<string, DishHit>();
+  const keep = (h: DishHit) => { const seen = named.get(h.id); if (!seen || seen.score < h.score) named.set(h.id, h); };
+  for (const h of rank(pool, query)) keep(h);
+  if (rest) for (const h of rank(pool, rest)) keep(h);
+  const head = [...named.values()].sort((a, b) => b.score - a.score || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
+  const filler = pool.filter((e) => !named.has(e.id))
+    .sort((a, b) => a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
+    .map((e) => ({ id: e.id, name: e.name, score: 40, via: 'meal' as const }));
+  // total: how many dishes this meal word actually has, so the sheet can say «فطار · 115 طبق» instead of six silent rows
+  const total = rest ? head.length : pool.length;
+  return { hits: [...head.map((h) => ({ ...h, via: 'name' as const })), ...filler].slice(0, limit), total };
+}
+
+export function searchDishesDetailed(index: DishEntry[], query: string, limit = 6): { hits: DishHit[]; meal: { type: MealType; label: string; total: number } | null } {
+  const meal = mealTypeOf(query);
+  if (meal) {
+    const { hits, total } = searchMeal(index, query, meal, limit);
+    return { hits, meal: { type: meal, label: MEAL_LABEL[meal], total } };
+  }
+  return { hits: rank(index, query).slice(0, limit), meal: null };
+}
+
+export function searchDishes(index: DishEntry[], query: string, limit = 6): DishHit[] {
+  return searchDishesDetailed(index, query, limit).hits;
 }
 
 /** On a miss: the closest names by the best per-word edit distance, so the user sees something to tap. */
