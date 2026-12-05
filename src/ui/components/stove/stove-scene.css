@@ -30,7 +30,7 @@
 .stove-stage .dish{width:110px;background:rgba(255,253,247,.97);
   /* main 2026-12-05: one height for every card, so a two-line meta or a «ناقصك» note cannot make one card stand taller
      than its neighbours; the note sits on the card's floor (margin-top:auto) and the row keeps one straight top line */
-  height:190px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+  height:184px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
   border:2.5px solid #E3B96B;border-radius:16px;padding:7px 7px 8px;text-align:center;
   box-shadow:0 6px 16px rgba(60,30,8,.3);cursor:pointer;font:inherit;
   transition:border-color .15s;animation:stove-bob2 3.2s ease-in-out infinite}
@@ -117,7 +117,7 @@
 .stove-stage .pothit{position:absolute;width:116px;height:120px;z-index:3;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .tipbox{border:2px solid #E3B96B;border-radius:14px;background:#fffdf7;margin-bottom:12px;padding:11px 14px;font-size:15px;line-height:1.8;color:#5a3410}
 .stove-stage .tipbox b{color:#9A5224}
-.stove-stage .dish .miss{display:block;margin-top:auto;padding:2px 8px;border-radius:999px;background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12;font-size:11.5px;font-weight:800;line-height:1.5}
+.stove-stage .dish .miss{display:block;align-self:stretch;margin-top:auto;padding:2px 8px;border-radius:999px;background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12;font-size:11.5px;font-weight:800;line-height:1.5}
 
 /* the ingredient list the cook can open from the dish sheet before starting (UX2) */
 .sheet .ingList { margin: 8px 0 4px; padding: 0; list-style: none; max-height: 42vh; overflow-y: auto; border: 1px solid rgba(120,80,30,.18); border-radius: 14px; background: rgba(255,252,245,.72); }
