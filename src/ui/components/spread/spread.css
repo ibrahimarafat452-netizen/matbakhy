@@ -4,7 +4,9 @@
 .spread li{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:6px 14px;border-radius:14px;background:#fffdf7;border:2px solid #EBD3A0;font-size:16px;font-weight:700;color:#3a2208}
 .spread li .stg{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#E7F1E4;color:#2F6B43}
 .spread li.missing .stg{background:#F6E8D2;color:#8a5a2e}
-.spread-line{margin:6px 0 10px;font-size:12.5px;line-height:1.5;color:#7a3d12;direction:rtl;text-align:center}
+/* Main 2026-12-05: the compact hint and the ingredients pill below it share one sheet body; the margins are tighter so the
+   two pills and a five-row ingredients list fit the body at 360 with the last row clear of the CTA. */
+.spread-line{margin:2px 0 6px;font-size:12.5px;line-height:1.5;color:#7a3d12;direction:rtl;text-align:center}
 .spread-line b{font-weight:800}
 .spread.full{margin:10px 0 12px;box-shadow:0 3px 10px rgba(90,50,10,.18)}
 .spread.full li{min-height:44px;font-size:15.5px}
