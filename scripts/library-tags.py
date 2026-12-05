@@ -301,9 +301,13 @@ def main(argv):
         rows.append({'id': did, 'healthyCondition': CONDITIONS.get(did, ''), **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}})
         report.append({'id': did, 'name': dish.get('name'), 'dishType': row.get('dishType'),
                        'mealTypes': row.get('mealTypes') or [], **v})
-    with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(rows, f, ensure_ascii=False, indent=0)
-        f.write('\n')
+    # main 2026-12-06: the reviewed list (nutritionist pass) is now the authority, so this script no longer overwrites
+    # tags.json on every build - the rule output above is evidence only. --write regenerates the rule-derived file from
+    # scratch (a fresh baseline); --check validates the committed file instead.
+    if '--write' in argv:
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump(rows, f, ensure_ascii=False, indent=0)
+            f.write('\n')
     h = sum(1 for r in report if r['healthy'])
     e = sum(1 for r in report if r['economy'])
     sys.stderr.write('dishes %d, healthy %d, economy %d, no dish file %d\n' % (len(rows), h, e, len(missing)))
@@ -320,10 +324,25 @@ def main(argv):
             w.writeheader()
             w.writerows(report)
     if '--check' in argv:
-        bad = [r['id'] for r in rows if 'healthyReason' not in r or 'economyReason' not in r or not r['healthyReason'] or not r['economyReason']]
-        if bad or missing:
-            sys.stderr.write('FAIL: %d dishes without a verdict, %d without a dish file\n' % (len(bad), len(missing)))
+        live = json.load(open(OUT, encoding='utf-8'))
+        by_id = {r['id']: r for r in live}
+        bad = []
+        if set(by_id) != set(index):
+            sys.stderr.write('FAIL: tags.json ids differ from the index (%d rows vs %d)\n' % (len(by_id), len(index)))
             return 1
+        for did, r in by_id.items():
+            if not isinstance(r.get('healthy'), bool) or not isinstance(r.get('economy'), bool):
+                bad.append(did + ' (verdict)')
+            elif not r.get('healthyReason') or not r.get('economyReason'):
+                bad.append(did + ' (reason)')
+            elif len(r.get('healthyCondition') or '') > 300:
+                bad.append(did + ' (condition too long)')
+            elif (r.get('healthyCondition') or '').strip() and not r['healthy']:
+                bad.append(did + ' (condition on a dish that is not healthy)')
+        if bad or missing:
+            sys.stderr.write('FAIL: %d rows invalid (%s), %d dishes without a dish file\n' % (len(bad), ', '.join(bad[:5]), len(missing)))
+            return 1
+        sys.stderr.write('checked %d rows: every dish has a verdict, a reason, and a condition only when healthy\n' % len(by_id))
     return 0
 
 if __name__ == '__main__':
