@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 // @ts-expect-error plain .mjs script
-import { whyNotEconomy, needsMissingExpensive, tierOf } from '../../scripts/economy-tiers.mjs';
+import { whyNotEconomy, tierOf } from '../../scripts/economy-tiers.mjs';
 
 const T = { 'لحمة مفرومة': 'P', 'سمك فيليه': 'F', 'لوز': 'X', 'زبدة': 'E', 'أرز': 'O' } as Record<string, string>;
 const dish = (servings: number, ings: Array<Record<string, unknown>>) => ({ recipe: { servings, ingredients: ings } });
@@ -21,13 +21,8 @@ describe('economy by ingredient tiers (no prices)', () => {
     expect(whyNotEconomy(dish(2, [{ name: 'سمك فيليه', quantity: 240, unit: 'g' }]), T)).toBeNull();
     expect(whyNotEconomy(dish(2, [{ name: 'سمك فيليه', quantity: 300, unit: 'g' }]), T)).toMatch(/سمك/);
   });
-  it('an optional expensive line does not drop the dish', () => {
-    expect(whyNotEconomy(dish(4, [{ name: 'أرز', quantity: 1, unit: 'cup' }, { name: 'لوز', quantity: 1, unit: 'tbsp', optional: true }]), T)).toBeNull();
-  });
-  it('fridge: a dish needing an expensive ingredient the user lacks drops out; one they have stays', () => {
-    const d = dish(4, [{ name: 'لوز', quantity: 1, unit: 'tbsp' }]);
-    expect(needsMissingExpensive(d, () => false, T)).toBe(true);
-    expect(needsMissingExpensive(d, (n: string) => n === 'لوز', T)).toBe(false);
+  it('an optional expensive line drops the dish too (any line in the tier)', () => {
+    expect(whyNotEconomy(dish(4, [{ name: 'أرز', quantity: 1, unit: 'cup' }, { name: 'لوز', quantity: 1, unit: 'tbsp', optional: true }]), T)).toMatch(/لوز/);
   });
   it('every ingredient name the library uses has a tier decided (the file lists it)', () => {
     const tiers = JSON.parse(readFileSync('scripts/ingredient-tiers.json', 'utf8')).tiers as Record<string, string>;

@@ -22,19 +22,13 @@ export function whyNotEconomy(dish, tiers = TIERS) {
   let protein = 0; let fish = 0;
   for (const ing of r.ingredients ?? []) {
     const t = tiers[ing.name] ?? 'O';
-    if (t === 'X' && !ing.optional) return `${ing.name} (غالي مش أساسي)`;
+    if (t === 'X') return `${ing.name} (غالي مش أساسي)`;
     if (t === 'P') protein += gramsOf(ing) / serv;
     if (t === 'F') fish += gramsOf(ing) / serv;
   }
   if (protein > PROTEIN_CAP_G) return `بروتين غالي ${Math.round(protein)}جم للفرد`;
   if (fish > FISH_CAP_G) return `سمك ${Math.round(fish)}جم للفرد`;
   return null;
-}
-
-/** fridge filter helper: with «اقتصادي» on, a dish needing an X ingredient the user does not have drops out. `have(name)` says whether they own it. */
-export function needsMissingExpensive(dish, have, tiers = TIERS) {
-  const r = dish.recipe ?? dish;
-  return (r.ingredients ?? []).some((ing) => (tiers[ing.name] ?? 'O') === 'X' && !ing.optional && !have(ing.name));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
