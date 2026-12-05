@@ -9,7 +9,7 @@
   "recipe": {
     "name": "عصيدة دقيق باللبن",
     "description": "دقيق يتذوب في لبن بارد ويتضاف على لبن مغلي بالسكر، ويتقلب 5 دقايق لحد ما يتخن، وقرفة على الوش.",
-    "mealType": "breakfast",
+    "mealType": "snack",
     "dishType": "dessert",
     "servings": 3,
     "prepTimeMinutes": 3,
@@ -86,6 +86,6 @@
   ],
   "dishType": "dessert",
   "mealTypes": [
-    "breakfast"
+    "snack"
   ]
 }

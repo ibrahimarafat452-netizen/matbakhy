@@ -4,7 +4,7 @@
   "recipe": {
     "name": "زبادي بالعسل والمكسرات",
     "description": "زبادي طبيعي يتقلب مع عسل ومكسرات مفرومة ورشة قرفة، ويتقدم على طول أو يبرد في التلاجة.",
-    "mealType": "breakfast",
+    "mealType": "snack",
     "dishType": "dessert",
     "servings": 1,
     "prepTimeMinutes": 0,
@@ -84,7 +84,6 @@
   "servedAsIs": true,
   "dishType": "dessert",
   "mealTypes": [
-    "breakfast",
     "snack"
   ]
 }

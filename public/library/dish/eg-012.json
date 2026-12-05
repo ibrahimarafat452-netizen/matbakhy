@@ -14,8 +14,8 @@
     "ingredients": [
       {
         "name": "أرنب كامل مقطع (حوالي كيلو ونص)",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1.5,
+        "unit": "kg",
         "ingredientType": "selected",
         "core": true,
         "optional": false

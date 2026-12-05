@@ -5,7 +5,7 @@
     "name": "بطاطس محمرة بالكمون",
     "description": "مكعبات بطاطس تتسلق نص سواء، وتتشوح في زبدة ومعجون طماطم وكمون لحد ما تتحمر وتتجانس.",
     "mealType": "lunch",
-    "dishType": "fried",
+    "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 5,
     "cookTimeMinutes": 25,
@@ -118,7 +118,7 @@
     "cumin"
   ],
   "cuisine": "مصري",
-  "dishType": "fried",
+  "dishType": "stew",
   "mealTypes": [
     "lunch",
     "dinner"

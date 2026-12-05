@@ -94,8 +94,8 @@
       },
       {
         "name": "لتر مرقة فراخ سخنة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "l",
         "ingredientType": "pantry",
         "core": true,
         "optional": false

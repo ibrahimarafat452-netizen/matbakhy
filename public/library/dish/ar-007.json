@@ -5,7 +5,7 @@
     "name": "كبة لبنية",
     "description": "كبة لبنية أقراص برغل محشية لحمة مفرومة وبتتسوى في لبن مطبوخ.",
     "mealType": "lunch",
-    "dishType": "fried",
+    "dishType": "stew",
     "servings": 6,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 105,
@@ -151,7 +151,7 @@
     "yogurt"
   ],
   "cuisine": "عالمي",
-  "dishType": "fried",
+  "dishType": "stew",
   "mealTypes": [
     "lunch",
     "dinner"

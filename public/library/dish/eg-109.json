@@ -14,8 +14,8 @@
     "ingredients": [
       {
         "name": "ثلاثة أرباع كوب أرز طويل الحبة منقوع",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.75,
+        "unit": "cup",
         "ingredientType": "selected",
         "core": true,
         "optional": false

@@ -5,7 +5,7 @@
     "name": "جلاش باللحمة المفرومة",
     "description": "جلاش بلحمة مفرومة متبلة بين رقائق مدهونة، بيتخبز على 190 درجة ويطلع مقرمش.",
     "mealType": "lunch",
-    "dishType": "fried",
+    "dishType": "generic",
     "servings": 8,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 60,
@@ -113,7 +113,7 @@
     "minced_beef"
   ],
   "cuisine": "مصري",
-  "dishType": "fried",
+  "dishType": "generic",
   "mealTypes": [
     "lunch",
     "dinner"

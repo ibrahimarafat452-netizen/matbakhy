@@ -4,7 +4,7 @@
   "recipe": {
     "name": "وافل",
     "description": "دقيق ولبن وبيض وزيت يتخفقوا ويتصبوا في ماكينة وافل مدهونة، وتتحمر من الوشين.",
-    "mealType": "breakfast",
+    "mealType": "snack",
     "dishType": "dessert",
     "servings": 4,
     "prepTimeMinutes": 10,
@@ -121,6 +121,6 @@
   "cuisine": "عالمي",
   "dishType": "dessert",
   "mealTypes": [
-    "breakfast"
+    "snack"
   ]
 }

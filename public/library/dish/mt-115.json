@@ -23,8 +23,8 @@
       },
       {
         "name": "بروكلي",
-        "quantity": 1,
-        "unit": "piece",
+        "quantity": 151,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

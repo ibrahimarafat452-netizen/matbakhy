@@ -38,8 +38,8 @@
       },
       {
         "name": "فلفل رومي متقطع صغير",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "selected",
         "core": false,
         "optional": false

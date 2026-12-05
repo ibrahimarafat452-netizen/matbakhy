@@ -19,8 +19,8 @@
     "ingredients": [
       {
         "name": "خس",
-        "quantity": 1,
-        "unit": "piece",
+        "quantity": 120,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

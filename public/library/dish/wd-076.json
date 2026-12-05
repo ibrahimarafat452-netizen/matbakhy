@@ -39,8 +39,8 @@
       },
       {
         "name": "خس",
-        "quantity": 1,
-        "unit": "piece",
+        "quantity": 160,
+        "unit": "g",
         "ingredientType": "selected",
         "core": false,
         "optional": false,

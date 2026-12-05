@@ -182,7 +182,6 @@
   "cuisine": "عالمي",
   "dishType": "dessert",
   "mealTypes": [
-    "snack",
-    "breakfast"
+    "snack"
   ]
 }

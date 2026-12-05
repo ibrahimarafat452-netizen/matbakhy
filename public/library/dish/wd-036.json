@@ -4,7 +4,7 @@
   "recipe": {
     "name": "بان كيك",
     "description": "خليط دقيق ولبن وبيض وزبدة يتخفق ناعم، ويتصب مغارف في طاسة غير لاصقة ويتقلب عند أول فقاعات.",
-    "mealType": "breakfast",
+    "mealType": "snack",
     "dishType": "dessert",
     "servings": 4,
     "prepTimeMinutes": 10,
@@ -121,6 +121,6 @@
   "cuisine": "عالمي",
   "dishType": "dessert",
   "mealTypes": [
-    "breakfast"
+    "snack"
   ]
 }

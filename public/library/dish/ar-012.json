@@ -86,8 +86,8 @@
       },
       {
         "name": "راس ثوم مقشر فصوص",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

@@ -501,7 +501,7 @@
   ],
   "reviewed": true,
   "hasContent": true,
-  "dishType": "fried",
+  "dishType": "stew",
   "mealTypes": [
    "lunch",
    "dinner"
@@ -1129,8 +1129,7 @@
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
-   "snack",
-   "breakfast"
+   "snack"
   ]
  },
  {
@@ -2165,7 +2164,7 @@
   ],
   "reviewed": true,
   "hasContent": true,
-  "dishType": "fried",
+  "dishType": "generic",
   "mealTypes": [
    "lunch",
    "dinner"
@@ -3021,7 +3020,7 @@
   ],
   "reviewed": true,
   "hasContent": true,
-  "dishType": "fried",
+  "dishType": "stew",
   "mealTypes": [
    "lunch",
    "dinner"
@@ -3698,7 +3697,6 @@
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
-   "breakfast",
    "snack"
   ]
  },
@@ -5333,7 +5331,6 @@
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
-   "breakfast",
    "snack"
   ]
  },
@@ -5353,7 +5350,7 @@
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
-   "breakfast"
+   "snack"
   ]
  },
  {
@@ -7633,7 +7630,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "generic",
   "mealTypes": [
    "breakfast"
   ]
@@ -8603,7 +8600,7 @@
   ],
   "reviewed": false,
   "hasContent": true,
-  "dishType": "pastry",
+  "dishType": "legumes",
   "mealTypes": [
    "breakfast"
   ]
@@ -9838,7 +9835,7 @@
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
-   "breakfast"
+   "snack"
   ]
  },
  {
@@ -9859,7 +9856,7 @@
   "hasContent": true,
   "dishType": "dessert",
   "mealTypes": [
-   "breakfast"
+   "snack"
   ]
  },
  {

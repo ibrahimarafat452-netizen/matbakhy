@@ -46,8 +46,8 @@
       },
       {
         "name": "خسة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 160,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

@@ -6,7 +6,7 @@
     "name": "بيتزا فراخ على العيش",
     "description": "رغيف عيش يتفرد بصلصة طماطم ويتوزع عليه فراخ مفتتة وفلفل وطماطم وموتزاريلا، ويخبز 220 تمان دقايق.",
     "mealType": "breakfast",
-    "dishType": "pastry",
+    "dishType": "generic",
     "servings": 4,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 20,
@@ -122,7 +122,7 @@
   "sources": [
     "authored: international home cooking, pending review"
   ],
-  "dishType": "pastry",
+  "dishType": "generic",
   "mealTypes": [
     "breakfast"
   ]

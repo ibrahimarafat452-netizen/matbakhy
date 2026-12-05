@@ -38,8 +38,8 @@
       },
       {
         "name": "راس ثوم كاملة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "pantry",
         "core": true,
         "optional": false

@@ -14,16 +14,16 @@
     "ingredients": [
       {
         "name": "ملعقة صغيرة خميرة فورية",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
       },
       {
         "name": "ملعقة صغيرة سكر",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
