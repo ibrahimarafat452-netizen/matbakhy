@@ -58,6 +58,14 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const miss = typed && index !== null && hits.length === 0;
   const near = useMemo(() => (miss && index ? closestDishes(index, q, 4) : []), [miss, index, q]);
 
+  // A hard guarantee on top of the estimate: if the rows that were rendered do not fit the box, drop one until they do.
+  // Measurement alone left a small screen cutting its last row (main 2026-12-05).
+  useLayoutEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    if (el.scrollHeight > el.clientHeight + 1 && perPage > 3) setPerPage(perPage - 1);
+  }, [perPage, q, hits.length]);
+
   useLayoutEffect(() => {
     const el = listRef.current;
     if (!el) return;
