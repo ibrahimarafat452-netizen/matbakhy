@@ -43,12 +43,12 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
   const ringRef = useRef<HTMLDivElement>(null);
   const art = pickHandArt(text);
   return (
-    /* main 2026-12-04: the step text scrolls inside its own bounded box and the pill and ring sit under it, never moving.
-       The ring stays below the step content (owner ruling); bounding the text is what guarantees the sliver at 360. */
-    <div className="flex min-h-0 w-full flex-1 flex-col">
-      {/* QA 3 (2026-12-04): on a short viewport the timer pill + ring could squeeze this scroller to nothing, so the
-          «التايمر تحت» pill looked glued over the last ingredient chips. The scroller keeps a floor and a bottom pad. */}
-      <div className="min-h-[120px] flex-1 overflow-y-auto pb-3">
+    /* main 2026-12-05: the step text used to live in its own bounded scroller (min-h-[120px] flex-1 overflow-y-auto),
+       so any instruction longer than about two lines was cut mid-line behind the box edge and the «التايمر تحت» pill sat
+       on the cut line. 2,450 of the library's 3,284 steps are longer than 34 characters, so that was most of cook mode.
+       The step now takes the height it needs and the page scrolls instead; the pill and the ring follow it in flow. */
+    <div className="flex w-full flex-col">
+      <div className="w-full pb-3">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
       <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
