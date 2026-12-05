@@ -154,7 +154,10 @@ export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.m
 const MEAL_SPREAD: Record<string, string[]> = {
   breakfast: ['eggs', 'legumes', 'dairy', 'bread', 'pastry', 'dip', 'salad', 'sandwich'],
   lunch: ['stew', 'rice', 'grill', 'stuffed', 'fish', 'pasta', 'legumes'],
-  dinner: ['soup', 'sandwich', 'eggs', 'dip', 'legumes', 'salad', 'generic', 'fish', 'pasta', 'rice', 'stew', 'grill', 'stuffed', 'side', 'pastry'],
+  // dinner keeps the light-but-filling families. Soup is deliberately NOT an anchor: a spread anchor is the dish the meal is
+  // built around, and QA 4 (2026-12-05) was a dinner of عدس+رز+بصل led by soups while nine ready rice and legume dishes waited.
+  // Soup still shows in the list, ranked below the anchors (main 2026-12-06: decided from the family list, not from the test).
+  dinner: ['rice', 'stew', 'grill', 'fish', 'pasta', 'legumes', 'stuffed', 'sandwich', 'eggs', 'dip', 'salad', 'side', 'pastry', 'generic'],
 };
 const spreadFit = (e: LibraryIndexEntry, meal: Context['mealType']): boolean => {
   const list = MEAL_SPREAD[meal ?? 'any'] ?? MEAL_SPREAD.lunch!;
