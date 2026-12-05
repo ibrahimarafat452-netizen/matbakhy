@@ -1134,12 +1134,6 @@
     "economy": true
   },
   {
-    "id": "gl-004",
-    "healthy": true,
-    "quick": true,
-    "economy": true
-  },
-  {
     "id": "gl-005",
     "healthy": false,
     "quick": true,
@@ -2677,12 +2671,6 @@
   },
   {
     "id": "tb-110",
-    "healthy": true,
-    "quick": true,
-    "economy": true
-  },
-  {
-    "id": "tb-111",
     "healthy": true,
     "quick": true,
     "economy": true

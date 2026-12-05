@@ -305,6 +305,7 @@ export default function Stove() {
               aria-label={S.favorites.title} onClick={() => toggleFav(recipe)}>{isFav(recipe.id) ? '♥' : '♡'}</button>
             <button type="button" className="sheetx" aria-label={S.common.close} onClick={() => setSel(null)}>×</button>
           </div>
+          {recipe.description ? <p className="desc">{recipe.description}</p> : null}
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
           {UX2 && dishTip(recipe)
             ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>

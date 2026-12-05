@@ -105,11 +105,6 @@
   "why": "read against steps by hand 2026-12-04 23:10: «سلق» is the verb to boil, mapped to chard; the tip says the peas go in without boiling and the dish has no chard. Step 2 adds them straight to the tomato."
  },
  {
-  "id": "gl-004",
-  "tip": "اعمل بالمعلقة حفر في صلصة الشكشوكة المتسبكة، واكسر فيها البيض وغطي لحد ما بياضه يتماسك.",
-  "why": "read against steps by hand 2026-12-04 23:10: «صلصة» is a sauce, mapped to tomato_paste; the tip means the shakshuka sauce and the dish uses chopped tomato, not paste. Steps 2-4 match the tip."
- },
- {
   "id": "gl-001",
   "tip": "البرغل ينقع في مية ربع ساعة ويتصفّى ويتعصر، من غير سلق، وبعدها يتخلط بالبقدونس والنعناع والطماطم والليمون.",
   "why": "read against steps by hand 2026-12-04 23:10: «سلق» is the verb to boil, mapped to chard; the tip says the bulgur is not boiled and the dish has no chard. Step 1 soaks it 15 minutes and squeezes it, as the tip says."

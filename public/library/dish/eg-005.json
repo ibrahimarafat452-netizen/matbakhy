@@ -3,7 +3,7 @@
   "name": "فول بالزيت الحار",
   "recipe": {
     "name": "فول بالزيت الحار",
-    "description": "فول بالزيت الحار، طبق مصري",
+    "description": "فول مهرس هرس خشن، يتتبل بثوم وليمون وكمون، ويتصب عليه زيت حار سخن على الوش.",
     "mealType": "breakfast",
     "dishType": "legumes",
     "servings": 2,
@@ -21,7 +21,7 @@
         "optional": false
       },
       {
-        "name": "زيت حار (زيت بذرة الكتان)",
+        "name": "زيت حار (زيت متشوح بالشطة)",
         "quantity": 2,
         "unit": "tbsp",
         "ingredientType": "pantry",

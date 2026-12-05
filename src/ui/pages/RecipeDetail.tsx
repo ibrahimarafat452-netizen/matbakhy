@@ -145,7 +145,7 @@ function RecipeDetailInner() {
         <h1 className="display text-[36px]">{recipe.name}</h1>
         {recipe.aiPrepared && <p className="mt-1 text-sm text-ink-soft">{HOME_COPY.dish.prepared}</p>}
         <DishStoryButton name={recipe.name} />
-        <p className="mt-3 text-base leading-relaxed text-ink-soft">{recipe.description}</p>
+        {recipe.description ? <p className="mt-3 text-base leading-relaxed text-ink-soft">{recipe.description}</p> : null}
         <MetaRow recipe={recipe} servings={servings} className="mt-4 text-ink" />
 
         <section className="mt-8" aria-labelledby="sv"><h2 id="sv" className="sr-only">{S.detail.servings}</h2>

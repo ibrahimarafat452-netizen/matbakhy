@@ -9,13 +9,17 @@ export function CardArt({ src }: { src: string }) {
   const [tryNo, setTryNo] = useState(0);
   const [dead, setDead] = useState(false);
   if (at !== src) { setAt(src); setTryNo(0); setDead(false); }
-  if (dead) return <div className="noimg" aria-hidden />;
+  // QA 2026-12-05: all three result cards came up white - the art URL is not ready when the cards mount, so an <img>
+  // with an empty src painted nothing at all and no error fired to reach the retry. No URL means placeholder, now.
+  if (!src || dead) return <div className="noimg" aria-hidden />;
   return (
     <img
       key={`${src}#${tryNo}`}
       src={src}
       alt=""
       draggable={false}
+      loading="eager"
+      decoding="async"
       onError={() => {
         if (tryNo === 0) window.setTimeout(() => setTryNo(1), 250);
         else setDead(true);

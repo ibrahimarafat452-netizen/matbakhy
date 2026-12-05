@@ -179,6 +179,10 @@ export default function Cooking() {
           <IconButton label={S.cook.exit} onClick={() => setExit(true)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
           {/* one share control, right beside close in the top bar (QA 2026-12-04: the one beside the preview title read as a stray glyph on the name) */}
           {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
+          {/* main 2026-12-05: a dish opened from المفضلة or from a /d/<id> link lands on this page, so it has to be
+              favouritable here too, with the same label and the same store as the sheet's heart. */}
+          <button type="button" aria-pressed={fav.isFav(recipe.id)} aria-label={S.favorites.title} onClick={() => fav.toggle(recipe)}
+            className={`touch flex h-11 w-11 items-center justify-center rounded-full text-[24px] leading-none ${fav.isFav(recipe.id) ? 'text-golden' : 'text-cream'}`}>{fav.isFav(recipe.id) ? '♥' : '♡'}</button>
           <h1 className="flex-1 text-[17px] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
           {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
           {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to

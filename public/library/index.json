@@ -3765,27 +3765,6 @@
   ]
  },
  {
-  "id": "gl-004",
-  "name": "شكشوكة بالطماطم والفلفل",
-  "cuisine": "levantine",
-  "coreIds": [
-   "eggs",
-   "tomato",
-   "pepper"
-  ],
-  "defIds": [
-   "eggs",
-   "tomato"
-  ],
-  "reviewed": false,
-  "hasContent": true,
-  "dishType": "eggs",
-  "mealTypes": [
-   "breakfast",
-   "dinner"
-  ]
- },
- {
   "id": "gl-005",
   "name": "فلافل بالحمص",
   "cuisine": "levantine",
@@ -8815,26 +8794,6 @@
   "defIds": [
    "tomato",
    "peas"
-  ],
-  "reviewed": false,
-  "hasContent": true,
-  "dishType": "rice",
-  "mealTypes": [
-   "lunch"
-  ]
- },
- {
-  "id": "tb-111",
-  "name": "رز بالفاصوليا السوداء والفلفل",
-  "cuisine": "لاتيني",
-  "coreIds": [
-   "rice",
-   "black_beans",
-   "pepper"
-  ],
-  "defIds": [
-   "rice",
-   "black_beans"
   ],
   "reviewed": false,
   "hasContent": true,
