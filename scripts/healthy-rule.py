@@ -28,7 +28,14 @@ SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount (n
 PICKLE = re.compile(r'مخلل|طرشي|طراشي|كبيس|محلول ملح|محلول مالح')
 PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|تيركي|تيركى|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
-FOODS = [(re.compile(f['match']), f) for f in TABLE['foods']]
+# A pattern and a name must be written the same way before they are compared: the names are normalised (ة->ه, أ/إ/آ->ا,
+# ى->ي) but the table's patterns were compiled raw, so «بطاطا حلوة» never matched «بطاطا حلوه» and «بطاطا» fell through to
+# the «بط» row - duck, 39.3 g fat per 100 g (nutrition review 2026-12-05).
+def _pat(s):
+    return re.sub(r'[أإآ]', 'ا', s).replace('ة', 'ه').replace('ى', 'ي')
+
+
+FOODS = [(re.compile(_pat(f['match'])), f) for f in TABLE['foods']]
 PIECES = [(re.compile(p['match']), p) for p in TABLE['piece_grams']]
 CUPS = [(re.compile(c['match']), c['grams']) for c in TABLE['cup_grams']]
 TBSP = [(re.compile(t['match']), t['grams']) for t in TABLE['tbsp_grams']]
