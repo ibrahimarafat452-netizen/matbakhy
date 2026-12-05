@@ -70,7 +70,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     const ro = new ResizeObserver(calc);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [hits.length, q, perPage]);
+  }, [hits.length, q, perPage, paged]);
 
   const open = async (id: string, confirmed = false) => {
     if (busy) return;
@@ -120,7 +120,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   };
 
   return (
-    <section aria-labelledby="dish-h" className="mb-6 flex max-h-[85vh] flex-col rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)]" data-testid="dish-search">
+    <section aria-labelledby="dish-h" className={`mb-6 flex flex-col rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)] ${paged ? 'h-[85vh]' : ''}`} data-testid="dish-search">
       <h2 id="dish-h" className="mb-1 text-xl font-black leading-tight text-olive">{C.label}</h2>
       {/* the sample word is a hint, never text inside the field (owner 2026-12-04): inside, it reads like a value */}
       <p className="mb-2 text-sm text-ink-soft">{C.placeholder}</p>
