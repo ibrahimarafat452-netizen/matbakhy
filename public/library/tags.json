@@ -7243,7 +7243,7 @@
 {
 "id": "eg-568",
 "healthy": true,
-"healthyCondition": "",
+"healthyCondition": "الملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: unknown data, fails closed: جرجير مغسول: no weight for unit 'bunch'; ملح: quantity missing))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: unknown data, fails closed: جرجير مغسول: no weight for unit 'bunch'; ملح: quantity missing))",
