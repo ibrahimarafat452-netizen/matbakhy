@@ -15,7 +15,7 @@ describe('the service worker warms the library gently', () => {
     expect(sw).not.toContain("!f.startsWith('/library/')");
   });
   it('starts the warm late, leaves a gap between files, and stands down on Save-Data or 2G', () => {
-    expect(sw).toContain('const WARM_DELAY_MS = 8000, WARM_GAP_MS = 60');
+    expect(sw).toContain('const WARM_DELAY_MS = 2500, WARM_GAP_MS = 60');
     expect(sw).toContain('if (c.saveData) return false');
     expect(sw).toContain('/^(slow-2g|2g)$/.test(c.effectiveType');
     expect(sw).toContain('await new Promise((r) => setTimeout(r, WARM_GAP_MS))');

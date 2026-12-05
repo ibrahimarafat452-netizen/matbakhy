@@ -49,7 +49,7 @@ const REST = ${JSON.stringify(restFiles)};
 const PENDING = '/__precache-pending';
 let fillStarted = false;
 
-const WARM_DELAY_MS = 8000, WARM_GAP_MS = 60;
+const WARM_DELAY_MS = 2500, WARM_GAP_MS = 60;
 const warmAllowed = () => {
   const n = self.navigator || {};
   const c = n.connection || n.mozConnection || n.webkitConnection;
@@ -66,8 +66,8 @@ const fillPending = async () => {
   try { missing = await saved.json(); } catch { return; }
   if (!Array.isArray(missing) || !missing.length) { await c.delete(PENDING); return; }
   // main 2026-12-05: warm slowly. A first controlled visit used to pull every queued file back to back (12 MB, ~600
-  // requests) and starve the page's own requests on a slow link. Now it starts after the page has settled, takes one file
-  // at a time with a gap, and never starts at all when the cook asked to save data or is on a 2G connection.
+  // requests) and starve the page's own requests on a slow link. Now it starts a couple of seconds after the page has
+  // settled, takes one file at a time with a gap, and never starts at all when the cook asked to save data or is on 2G.
   await new Promise((r) => setTimeout(r, WARM_DELAY_MS));
   const still = [];
   for (const p of missing) {
