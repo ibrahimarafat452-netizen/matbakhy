@@ -140,7 +140,10 @@ def judge(d):
         if NONFOOD.search(n): continue
         g = grams(it, n)
         if SALTISH.search(n) and not re.search(r'مملح|مخلل', n):
-            if g is None: g = SALT_DEFAULT_G; flags.append('ملح بلا كمية: افترضنا ملعقة صغيرة للحلة')
+            if g is None:
+                # no amount written: the sodium is unconfirmed, never an invented spoonful (main 2026-12-05)
+                if 'sodium_unconfirmed' not in flags: flags.append('sodium_unconfirmed')
+                continue
             tot['na'] += g * SALT_NA_PER_G
             continue
         if PROC_MEAT.search(n) and not BREAD_LINE.search(n):   # «خبز برجر» / «عيش هوت دوج» is bread, not a processed meat
@@ -206,6 +209,8 @@ def judge(d):
         return fail('R6', 'الخضار والبقول والبروتين %s%% من الوزن' % round(share * 100))
     if grp['starch'] / srv >= 50 and per['fib'] < 4:
         return fail('R7', 'نشويات %sجم وفايبر %sجم' % (round(grp['starch'] / srv), per['fib']))
+    if 'sodium_unconfirmed' in flags:   # unknown is never healthy: a salt line with no amount leaves R4 unconfirmed
+        return fail('data', 'ملح بلا كمية: الصوديوم غير مؤكد')
     res.update(verdict='صحي', code='ok',
                reason='خضار+بقول+بروتين %s%% من الوزن، دهن %sجم، صوديوم %sمج' % (round(share * 100), per['fat'], round(per['na'])))
     return res
