@@ -40,6 +40,9 @@ const Settings = lazy(() => import('../pages/Settings'));
 const Credits = lazy(() => import('../pages/Credits'));
 const DishLink = lazy(() => import('../pages/DishLink'));
 const NotFound = lazy(() => import('../pages/NotFound'));
+/** The address this tab was opened on, read once: a /cook/ link is a dish check, not a scene change, and the miss
+ *  redirect to /not-found must not hand the 3 s splash back to a dish that does not exist (main 2026-12-05). */
+const ENTRY_PATH = typeof window === 'undefined' ? '/' : window.location.pathname;
 
 function Page({ children, plain }: { children: React.ReactNode; plain?: boolean }) {
   const reduce = useReducedMotion();
@@ -147,9 +150,10 @@ export function App() {
       <OfflineBanner />
       <UpdateBanner />
       {!WORLD && <Welcome ready={splashSeen} />}
-      {/* the 3 s splash belongs to a real dish: on a /cook/ address the check runs first and a miss goes straight to the
-          404 card (main 2026-12-05) */}
-      <AnimatePresence>{!splashSeen && !loc.pathname.startsWith('/cook/') && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
+      {/* the 3 s splash belongs to a real dish: on a /cook/ address the dish check runs first and a miss goes straight to
+          the 404 card (main 2026-12-05). Keyed to the address the tab was opened on, because the miss redirects to
+          /not-found and the splash must not come back on top of the card. */}
+      <AnimatePresence>{!splashSeen && !ENTRY_PATH.startsWith('/cook/') && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
     </div>
   );
 }
