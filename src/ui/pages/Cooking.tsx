@@ -63,9 +63,8 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
             ring sit below the scroller, so it can be shown in both cases. */}
         {cueSlot}
       </div>
-      {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
-          gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
-      <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: text.length > 150 ? '6px 16px' : '10px 16px' } : undefined}>
+      {/* owner 2026-12-05 (via main, two screenshots): no dark panel/frame around the step text and its ingredient chips; the chips keep their own darker fill. */}
+      <div className="relative">
         <p className={`relative font-medium ${text.length > 240 ? 'text-[1.28125rem] leading-[1.3]' : text.length > 150 ? 'text-[1.4375rem] leading-[1.34]' : text.length > 95 ? 'text-[1.625rem] leading-[1.5]' : 'text-[1.875rem] leading-[1.5]'}`}>{text}</p>
         {uses && uses.length ? <ul className={`relative ${text.length > 240 ? 'mt-1.5 gap-1.5' : text.length > 150 ? 'mt-2 gap-2' : 'mt-3 gap-2'} flex flex-wrap`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full ${text.length > 240 ? 'px-2 py-0.5 text-[0.8125rem]' : 'px-3 py-1 text-[0.9375rem]'} text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
       </div>
