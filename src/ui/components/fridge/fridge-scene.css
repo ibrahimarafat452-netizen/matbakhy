@@ -114,6 +114,9 @@
   width:104px;text-align:center;animation:fridge-bob 3s ease-in-out infinite;z-index:6;
   transition:opacity .3s;pointer-events:none}
 @keyframes fridge-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* QA 2026-12-05: the welcome bubble sat on Sundus's head (rect [8,626,104,54] against her [-8,622,135,151] at 360: 100%
+   overlap). It now stands beside her, clear of the art, the way the kitchen question already did. */
+.fridge-stage .bubble:not(.kitchen){left:134px;right:auto;bottom:120px;width:auto;max-width:190px}
 .fridge-stage.sheetup .bubble,.fridge-stage.sheetup .shamsoon{opacity:0;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
