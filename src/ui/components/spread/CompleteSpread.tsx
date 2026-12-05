@@ -97,7 +97,9 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
           const status = isSide
             ? (i.role === 'optional' ? SP.optional + '، ' : '') + (i.status === 'have' ? SP.have : SP.with)
             : (i.status === 'have' ? SP.have : SP.missing);
-          const body = <><span className="nm">{i.side.name}</span><span className="stg">{asis ? SP.asis + '، ' + status : status}</span></>;
+          // Ibrahim 2026-12-05 (circled on the screenshot): no «معاها» chip and no «تتقدّم زي ما هي» line on a side row, the name is enough
+          const quiet = isSide && i.status !== 'have';
+          const body = <><span className="nm">{i.side.name}</span>{quiet ? null : <span className="stg">{status}</span>}</>;
           return (
             <li key={i.side.id} className={`${i.status}${asis ? ' asis' : ''}`}>
               {target ? <button type="button" className="open" onClick={() => openDish(target)} aria-label={`${i.side.name} - ${SP.open}`}>{body}</button> : body}
