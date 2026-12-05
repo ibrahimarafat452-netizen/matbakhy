@@ -70,7 +70,7 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "افرد اللبنة على العيش ورشة ملح.",
+        "instruction": "افرد اللبنة على العيش ورشّ عليها رشة ملح.",
         "durationMinutes": 2
       },
       {
