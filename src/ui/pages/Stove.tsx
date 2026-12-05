@@ -1,5 +1,5 @@
 import { UX2, WORLD } from '../components/world/worldFlag';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { stoveCardImage, stoveCardImages } from '../mock/images';
@@ -41,6 +41,41 @@ const POT_FX = [0.274, 0.499, 0.72] as const;
 const POT_FY = 0.354;
 const OZ = ['20% 40%', '50% 40%', '79% 40%'] as const;
 const IW = 822, IH = 1233;
+
+/** The «ناقصك» copy on a card, capped at three items. The card's chip row is three lines tall, so a list longer than
+ *  three items is a copy problem, not a layout one: it ends on «وغيرها» instead of running into an ellipsis. */
+const missCopy = (items: string[]): string => `${items.slice(0, 2).join(' و')}${items.length > 2 ? ' وغيرها' : ''}`;
+
+/** The dish name on a stove card. Its area is exactly three lines tall, so every card in the row is the same height.
+ *  A name that needs four lines drops one type step instead of being cut (owner 2026-12-05: «بيض بالطماطم والجبنة الرومي»
+ *  took four lines, its chip came out truncated with «…», and «فول بالزبدة» left a hole under one short word). The step
+ *  is measured, not guessed: the box is 3 lines of the base size and the small size only applies when the content is
+ *  taller than the box. Re-measured when the web font swaps in and when the phone is turned or resized. */
+function CardName({ text }: { text: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      // The size is set inline, not by a class: two stylesheets already disagree about this element's font-size and a
+      // class lost that fight once (measured 15.5px on an element that carried the small class). Inline wins cleanly.
+      el.classList.remove('sm');
+      el.style.fontSize = '';
+      const base = parseFloat(getComputedStyle(el).fontSize);
+      for (const step of [2, 3]) {
+        if (el.scrollHeight <= el.clientHeight + 1) break;
+        el.style.fontSize = `${base - step}px`;
+        el.classList.add('sm');
+      }
+    };
+    fit();
+    const t = window.setTimeout(fit, 500);
+    window.addEventListener('resize', fit);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => { window.clearTimeout(t); window.removeEventListener('resize', fit); };
+  }, [text]);
+  return <div className="nmwrap"><div className="nm" ref={ref}>{text}</div></div>;
+}
 
 
 /* Owner decision 2026-12-05 (via main): the suggestion card carries the dish name and the «ناقصك» line, nothing else.
@@ -267,9 +302,13 @@ export default function Stove() {
                   chip at the card's floor never reaches - so the heart is visible while scrolling past the stove,
                   not only inside the opened sheet. Decoration: px, never rem, so the phone's text size cannot grow it. */}
               {isFav(r.id) && <><span className="fav" aria-hidden>♥</span><span className="sr-only">{S.favorites.title}</span></>}
-              <div className="nm">{cardTitle(r)}</div>
-              {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
-              {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
+              <CardName text={cardTitle(r)} />
+              {/* owner 2026-12-05: the chip row keeps its height whether or not a card has a chip, so a dish with nothing
+                  missing lines up with one that is missing something. The slot is always there; only its contents vary. */}
+              <div className="meta">
+                {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{missCopy(r.optionalAdditions ?? [])}</span>}
+                {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
+              </div>
             </button>
           </div>
         ); })}

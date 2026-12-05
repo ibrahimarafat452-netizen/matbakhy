@@ -37,7 +37,10 @@
 .stove-stage .dish{position:relative;width:110px;background:rgba(255,253,247,.97);
   /* main 2026-12-05: one height for every card, so a two-line meta or a «ناقصك» note cannot make one card stand taller
      than its neighbours; the note sits on the card's floor (margin-top:auto) and the row keeps one straight top line */
-  min-height:184px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
+  /* owner 2026-12-05: one fixed height for every card in the row. min-height let a four-line name make its card taller
+     than its neighbours, which is what made the row look broken. The name area and the chip row are fixed below, so
+     nothing inside can change this number. */
+  height:198px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
   border:2.5px solid #E3B96B;border-radius:16px;padding:7px 7px 8px;text-align:center;
   box-shadow:0 6px 16px rgba(60,30,8,.3);cursor:pointer;font:inherit;
   transition:border-color .15s;animation:stove-bob2 3.2s ease-in-out infinite}
@@ -54,10 +57,17 @@
   position:relative;overflow:hidden}
 .stove-stage .dish .noimg::after{content:'';position:absolute;left:50%;top:50%;width:34px;height:24px;margin:-12px 0 0 -17px;
   border-radius:0 0 12px 12px;border:3px solid rgba(154,82,36,.55);border-top-width:2px;background:rgba(255,253,247,.55)}
-.stove-stage .dish .nm{font-size:15.5px;font-weight:800;color:#5a3410;margin-top:5px;
+.stove-stage .dish .nmwrap{height:54px;width:100%;margin-top:5px;display:flex;align-items:center;justify-content:center}
+/* main 2026-12-05: a flex child stretches by default, so the one-line name sat on the first line of a 54px box and read
+   as a card with a hole under it. It keeps its own height and the wrap centres it. */
+.stove-stage .dish .nmwrap .nm{align-self:center;flex:0 0 auto}
+.stove-stage .dish .nm{font-size:15.5px;font-weight:800;color:#5a3410;width:100%;
   /* QA 2026-12-05: a long title took three lines and pushed the meta and the note out of the card. Four lines, then a cut. */
   /* clamp only: a max-height in em cut the third line silently instead of showing the ellipsis the clamp draws */
-  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;
+  /* owner 2026-12-05: three lines, and a name that needs four drops one type step (see CardName) instead of being cut.
+     The 1px inline padding is not cosmetic: with overflow:hidden the glyph's own side bearing was clipped, which is why
+     the edges of «زبدة» looked eaten. */
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;padding:0 1px;
   /* owner 2026-12-05 (photo of the live screen): a line must never leave its card - a title with no space to break on
      wraps inside the box instead of running over the border */
   max-width:100%;overflow-wrap:anywhere;word-break:break-word}
@@ -160,13 +170,19 @@
 .stove-stage .pothit{position:absolute;width:116px;height:120px;z-index:3;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .tipbox{border:2px solid #E3B96B;border-radius:14px;background:#fffdf7;margin-bottom:12px;padding:11px 14px;font-size:15px;line-height:1.8;color:#5a3410}
 .stove-stage .tipbox b{color:#9A5224}
-.stove-stage .dish .miss{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;align-self:stretch;margin-top:auto;
+.stove-stage .dish .nm.sm{font-size:13.5px}
+/* owner 2026-12-05: the chip row is always there, empty or not, so a card with no «ناقصك» chip sits on the same floor
+   as one that has it. 38px is two chip lines plus padding and border. */
+/* main 2026-12-05: the chip row is three lines tall on every card, and the chip may use all three - no «…». A chip
+   longer than three lines is a copy problem, solved where the copy is built (three items, then «وغيرها»). */
+.stove-stage .dish .meta{margin-top:auto;height:53px;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stove-stage .dish .miss{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;align-self:stretch;margin-top:0;overflow:hidden;
   max-width:100%;box-sizing:border-box;padding:2px 4px;border-radius:10px;background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12;
   font-size:10.5px;font-weight:800;line-height:1.45;text-align:center;
   /* owner 2026-12-05 (photo of the live screen): «ناقصك فاصوليا خضرا وجبنة موتزاريلا» was wider than its card, spilled past both
      borders and landed on the neighbouring card's own line. The line now wraps inside the card, two lines, then an ellipsis.
      Never nowrap: a library list of missing items has no length limit. */
-  white-space:normal;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;text-overflow:ellipsis}
+  white-space:normal;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;text-overflow:clip}
 
 /* the ingredient list the cook can open from the dish sheet before starting (UX2) */
 .sheet .ingList { margin: 8px 0 4px; padding: 0; list-style: none; max-height: 42vh; overflow-y: auto; border: 1px solid rgba(120,80,30,.18); border-radius: 14px; background: rgba(255,252,245,.72); }
