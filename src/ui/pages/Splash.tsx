@@ -7,12 +7,14 @@ import './splash.css';
 
 /** The first three seconds (Ibrahim 2026-12-04: 3000 ms hold; production holds 3e3): the guide herself, the name, and the kitchen's own colours.
  *  One gentle breath on her, one rise on the words, nothing else moving. */
+/** main 2026-12-05: the splash leaves on a cut, never a fade. A fade showed the splash's own words over the page's words
+ *  (two layers of Arabic text on screen at once), so the exit duration is 0 and the page appears the moment it is gone. */
 export function Splash({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion();
   useEffect(() => { const t = setTimeout(onDone, 3000); return () => clearTimeout(t); }, [onDone]);
   return (
     <motion.div role="button" tabIndex={0} aria-label="تخطي" onClick={onDone} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onDone()}
-      className="splash fixed inset-0 z-[100] mx-auto flex max-w-[430px] flex-col items-center justify-center overflow-hidden text-ink" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+      className="splash fixed inset-0 z-[100] mx-auto flex max-w-[430px] flex-col items-center justify-center overflow-hidden text-ink" initial={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0 } }}>
       <div className="splash-glow" aria-hidden />
       <div className="splash-arch" aria-hidden />
       <div className="splash-halo" aria-hidden />
