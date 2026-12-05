@@ -1,0 +1,29 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { libraryIndexSchema, dishTagsSchema } from '../../src/contract/library';
+import { matchOnPhone } from '../../src/lib/library/localMatch';
+import { expandPicks, haveSet, zoneSort } from '../../functions/_lib/library';
+const idx = libraryIndexSchema.parse(JSON.parse(readFileSync('public/library/index.json', 'utf8')));
+const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
+const by = new Map(tags.map((x) => [x.id, x]));
+const list = idx.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy } : e; });
+const SETS = [['liver'], ['chicken'], ['beef'], ['rice'], ['eggs'], ['potato', 'tomato'], ['lentils', 'rice'], ['chicken', 'rice', 'onion'], ['minced_beef', 'potato'], ['fish'], ['okra', 'beef'], ['pasta', 'tomato'], ['chicken', 'rice', 'peas', 'carrot'], ['eggs', 'cheese']];
+describe('fridge results: every dish has a real pick, tiers then more picks first (client path)', () => {
+  it('zero violations after the sort; counts for the old order are printed', () => {
+    const c = { lists: 0, noPick: 0, oldOrderBad: 0, newOrderBad: 0, dishes: 0, chipBad: 0 };
+    for (const ids of SETS) for (const meal of ['lunch', 'dinner', 'breakfast']) for (const chip of ['any', 'healthy', 'quick', 'economy']) {
+      const req: any = { ingredients: ids.map((id) => ({ name: id, id })), pantryIngredients: [], mealType: meal, servings: 2, preferences: chip === 'any' ? { hearty: true } : { [chip]: true, hearty: true }, excludedRecipeNames: [], count: 3 };
+      const m = matchOnPhone(req, list as any);
+      const have = haveSet(m.ctx); const picks = new Set(m.ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+      const real = expandPicks([...picks]);
+      const old = [...m.strong, ...m.near]; const now = zoneSort(old, have, picks);
+      const key = (e: any) => ({ m: e.coreIds.filter((i: string) => !have.has(i)).length, u: (e.allIds ?? e.coreIds).filter((i: string) => picks.has(i)).length });
+      const bad = (l: any[]) => l.some((e, i) => i > 0 && (() => { const a = key(l[i - 1]), b = key(e); return b.m < a.m || (b.m === a.m && b.u > a.u); })());
+      c.lists++; c.dishes += now.length;
+      if (bad(old)) c.oldOrderBad++; if (bad(now)) c.newOrderBad++;
+      for (const e of now as any[]) { if (!(e.allIds ?? e.coreIds).some((i: string) => real.has(i))) c.noPick++; if (chip !== 'any' && !by.get(e.id)?.[chip as 'healthy']) c.chipBad++; }
+    }
+    console.log('FRIDGE-ORDER', JSON.stringify(c));
+    expect(c.noPick).toBe(0); expect(c.chipBad).toBe(0); expect(c.newOrderBad).toBe(0);
+  });
+});

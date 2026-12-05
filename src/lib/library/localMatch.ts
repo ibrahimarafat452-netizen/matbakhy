@@ -87,7 +87,9 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
     const { strong, near, ctx } = matchOnPhone(req, index);
     const have = haveSet(ctx);
     const out: Recipe[] = [];
-    for (const e of [...strong, ...near]) {
+    const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+    // one list in tier order (ready, missing one, missing two), more of the cook's real picks first inside a tier
+    for (const e of zoneSort([...strong, ...near], have, picks)) {
       const r = await loadLocalDish(e);
       if (!r) continue;
       if (strong.includes(e)) out.push(r);

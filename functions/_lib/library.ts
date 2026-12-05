@@ -130,7 +130,8 @@ export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): 
 export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>): T[] {
   const key = (e: T) => { const m = e.coreIds.filter((id) => !have.has(id)).length; const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length; return { z: zoneOf(m), m, u }; };
   const ks = new Map(list.map((e) => [e, key(e)]));
-  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.z - y.z || (sel.size >= 2 ? y.u - x.u : 0) || (x.z === 2 ? x.m - y.m : 0); });
+  // owner 2026-12-05 (via main): tiers are ready, missing one, missing two; inside a tier the dish using more of the cook's real picks comes first (pantry never counts)
+  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.m - y.m || y.u - x.u; });
 }
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
 
