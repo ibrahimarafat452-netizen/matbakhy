@@ -66,8 +66,8 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
       <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: text.length > 150 ? '6px 16px' : '10px 16px' } : undefined}>
-        <p className={`relative font-medium ${text.length > 240 ? 'text-[20.5px] leading-[1.3]' : text.length > 150 ? 'text-[23px] leading-[1.34]' : text.length > 95 ? 'text-[26px] leading-[1.5]' : 'text-[30px] leading-[1.5]'}`}>{text}</p>
-        {uses && uses.length ? <ul className={`relative ${text.length > 240 ? 'mt-1.5 gap-1.5' : text.length > 150 ? 'mt-2 gap-2' : 'mt-3 gap-2'} flex flex-wrap`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full ${text.length > 240 ? 'px-2 py-0.5 text-[13px]' : 'px-3 py-1 text-[15px]'} text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
+        <p className={`relative font-medium ${text.length > 240 ? 'text-[1.28125rem] leading-[1.3]' : text.length > 150 ? 'text-[1.4375rem] leading-[1.34]' : text.length > 95 ? 'text-[1.625rem] leading-[1.5]' : 'text-[1.875rem] leading-[1.5]'}`}>{text}</p>
+        {uses && uses.length ? <ul className={`relative ${text.length > 240 ? 'mt-1.5 gap-1.5' : text.length > 150 ? 'mt-2 gap-2' : 'mt-3 gap-2'} flex flex-wrap`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full ${text.length > 240 ? 'px-2 py-0.5 text-[0.8125rem]' : 'px-3 py-1 text-[0.9375rem]'} text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
@@ -80,7 +80,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
               At 390 a seven-line instruction left the ring sliced by the fixed bottom bar at rest (QA capture), so the
               gaps are tighter and a long step gets a smaller ring instead of one the bar cuts. */}
           <div className="mt-1 flex shrink-0 justify-center">
-            <button type="button" onClick={() => ringRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="touch inline-flex items-center gap-1 rounded-full border border-cream/30 bg-[rgba(41,40,32,0.55)] px-3 py-1 text-[13px] font-medium text-cream/85">
+            <button type="button" onClick={() => ringRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="touch inline-flex items-center gap-1 rounded-full border border-cream/30 bg-[rgba(41,40,32,0.55)] px-3 py-1 text-[0.8125rem] font-medium text-cream/85">
               {S.cook.timerBelow}<ChevronDown size={14} aria-hidden />
             </button>
           </div>
@@ -190,8 +190,8 @@ export default function Cooking() {
           {/* main 2026-12-05: a dish opened from المفضلة or from a /d/<id> link lands on this page, so it has to be
               favouritable here too, with the same label and the same store as the sheet's heart. */}
           <button type="button" aria-pressed={fav.isFav(recipe.id)} aria-label={S.favorites.title} onClick={() => fav.toggle(recipe)}
-            className={`touch flex h-11 w-11 items-center justify-center rounded-full text-[24px] leading-none ${fav.isFav(recipe.id) ? 'text-golden' : 'text-cream'}`}>{fav.isFav(recipe.id) ? '♥' : '♡'}</button>
-          <h1 className="flex-1 text-[17px] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
+            className={`touch flex h-11 w-11 items-center justify-center rounded-full text-[1.5rem] leading-none ${fav.isFav(recipe.id) ? 'text-golden' : 'text-cream'}`}>{fav.isFav(recipe.id) ? '♥' : '♡'}</button>
+          <h1 className="flex-1 text-[1.0625rem] font-bold leading-tight text-cream">{started ? recipe.name : ''}{recipe.aiPrepared && <span className="ms-2 text-xs font-normal text-cream/60">· {HOME_COPY.dish.prepared}</span>}</h1>
           {UX2 && arVoice && <button type="button" aria-pressed={prefs.voice} onClick={() => setPrefs({ voice: !prefs.voice })} className={`touch rounded-full border px-3 text-sm ${prefs.voice ? 'border-golden bg-golden/20 text-golden' : 'border-cream/40 text-cream/80'}`}>{prefs.voice ? U.cook.stopSpeak : U.cook.speak}</button>}
           {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to
               the title, native sheet with a copy fallback, and the URL is the public dish page so a friend opens the dish. */}
@@ -214,7 +214,7 @@ export default function Cooking() {
               <img src={stoveCardImage(recipe)} alt="" aria-hidden draggable={false} className="h-32 w-full rounded-[20px] object-cover" />
               {/* the share control sits with the dish's own title, where a cook looks when she wants to send the dish on */}
               <div className="mt-4">
-                <h2 className="display text-[28px] leading-tight">{recipe.name}</h2>
+                <h2 className="display text-[1.75rem] leading-tight">{recipe.name}</h2>
               </div>
               <p className="mt-1 text-base text-cream/80">{[timeInfo(recipe), S.results.difficulty[recipe.difficulty]].filter(Boolean).join(' · ')}</p>
               {/* main 2026-12-05: /cook is where a shared /d/<id> link lands, and it was the one dish screen without the
@@ -251,7 +251,7 @@ export default function Cooking() {
                         <h3 className="mb-2 text-base font-bold text-golden">{label}</h3>
                         <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-olive/90">
                           {items.map(({ ing, k }) => (
-                            <li key={k} className="flex min-h-12 items-center justify-between gap-3 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
+                            <li key={k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                               <span className="text-base">{ing.name}</span>
                               <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(ing, factorC)}</span>
                             </li>
@@ -269,7 +269,7 @@ export default function Cooking() {
             <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5 }} className="my-auto flex w-full flex-col items-center justify-center py-4 text-center">
               <motion.div animate={{ scale: [1, 1.04, 1] }} transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }} className="mb-4 flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-2 border-golden/70"><span className="flex h-16 w-16 items-center justify-center rounded-full bg-golden/90 text-goldink"><svg viewBox="0 0 14 14" width="32" height="32" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></span></motion.div>
               <MascotCue moment="cookDone" className="mb-2 shrink-0" />
-              <h1 className="display text-[40px] leading-tight">{S.cook.done}</h1>
+              <h1 className="display text-[2.5rem] leading-tight">{S.cook.done}</h1>
               <p className="mt-2 text-lg text-cream/80">{S.cook.doneText}</p>
               <div className="mt-6 flex w-full shrink-0 flex-col gap-2.5">
                 {inDaftar || daftarSaved
@@ -328,7 +328,7 @@ export default function Cooking() {
                   <h3 className="mb-2 text-base font-bold text-golden">{label}</h3>
                   <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">
                     {items.map(({ ing, k }) => (
-                      <li key={k} className="flex min-h-12 items-center justify-between gap-3 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
+                      <li key={k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                         <span className="text-base">{ing.name}</span>
                         <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(ing, factorC)}</span>
                       </li>
@@ -346,8 +346,8 @@ export default function Cooking() {
         <footer className="relative z-10 flex w-full shrink-0 gap-2 border-t border-cream/10 bg-olive/85 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
           {started ? (
             <>
-              <Button variant="outlineLight" size="lg" className="min-w-0 flex-1 whitespace-nowrap px-2" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
-              <Button variant="golden" size="lg" className="min-w-0 flex-1 whitespace-nowrap px-2" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
+              <Button variant="outlineLight" size="lg" className="min-w-0 flex-1 !px-2 leading-tight" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
+              <Button variant="golden" size="lg" className="min-w-0 flex-1 !px-2 leading-tight" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
             </>
           ) : (
             <Button variant="golden" size="lg" className="w-full" onClick={() => { saveServings(recipe.id ?? '', shownServings); setStarted(true); }}>{U.cook.start}</Button>
