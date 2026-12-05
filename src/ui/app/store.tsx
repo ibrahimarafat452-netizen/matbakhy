@@ -1,6 +1,7 @@
 // App state for the new UI. Components never import this directly: they use the hooks in ../hooks.
 // Persistence goes through the versioned stores in src/services/storage (keys stay `loqma.*`).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { splashSeen } from '../lib/splashFlag';
 import type { MealType, QuotaInfo, Recipe } from '../contract';
 import type { HistoryEntry, SavedRecipe } from '../contract/storage';
 import { CATALOG } from '../mock/ingredients';
@@ -86,7 +87,7 @@ export const init = (): State => {
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
     quota: placeholderQuota(), ...readSessionResults(), resultsModel: null, challengeFallback: false, dishMissed: null, round: 0, genError: null, softError: null,
-    dev: { ingredients: 'normal', results: 'normal', detail: 'normal', favorites: 'normal', history: 'normal' }, toasts: [], splashSeen: false,
+    dev: { ingredients: 'normal', results: 'normal', detail: 'normal', favorites: 'normal', history: 'normal' }, toasts: [], splashSeen: splashSeen(),
   };
 };
 

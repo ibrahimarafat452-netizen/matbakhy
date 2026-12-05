@@ -14,6 +14,10 @@ describe('the service worker warms the library gently', () => {
     expect(sw).toContain("const FIRST_SCREEN = ['/img/dishes/koshari-1.webp'");
     expect(sw).not.toContain("!f.startsWith('/library/')");
   });
+  it('puts the worker generator in the version, so a worker change gets a new cache name', () => {
+    expect(sw).toContain("const genBytes = readFileSync(new URL(import.meta.url)).toString('base64')");
+    expect(sw).toContain("+ '|' + genBytes");
+  });
   it('keeps the warm alive inside waitUntil, never as a floating promise', () => {
     expect(sw).toContain('e.waitUntil(fillPending())');
     expect(sw).not.toContain('void fillPending()');

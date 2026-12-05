@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { markSplashSeen } from '../lib/splashFlag';
 import Home from '../pages/Home';
 import Fridge from '../pages/Fridge';
 import Fageny from '../pages/Fageny';
@@ -144,7 +145,7 @@ export function App() {
       <OfflineBanner />
       <UpdateBanner />
       {!WORLD && <Welcome ready={splashSeen} />}
-      <AnimatePresence>{!splashSeen && <Splash onDone={() => set({ splashSeen: true })} />}</AnimatePresence>
+      <AnimatePresence>{!splashSeen && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
     </div>
   );
 }

@@ -27,8 +27,11 @@ const files = walk(DIST).filter(
     !f.endsWith('.gitkeep') &&
     (!f.startsWith('/img/') || FIRST_SCREEN.includes(f)) && !LAZY.some((p) => f.startsWith(p)), // dish/ingredient photos and decorative art: runtime-cached on first view (main 2026-12-05: a first visit downloaded 12 MB of precache and the tab janked for ~90 s on a slow link)
 );
+// The worker's own bytes are part of the version too (main 2026-12-05): sw.js is excluded from `files`, so a change to this
+// generator used to keep the same VERSION and the same cache name, which made a worker-only fix look like nothing shipped.
+const genBytes = readFileSync(new URL(import.meta.url)).toString('base64');
 const version = createHash('sha256')
-  .update(files.map((f) => f + readFileSync(join(DIST, f)).length).join('|'))
+  .update(files.map((f) => f + readFileSync(join(DIST, f)).length).join('|') + '|' + genBytes)
   .digest('hex')
   .slice(0, 12);
 
