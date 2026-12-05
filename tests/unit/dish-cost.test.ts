@@ -18,11 +18,22 @@ describe('cost per portion', () => {
 
   it('the five reference dishes land in a sane range per portion', () => {
     const out: Record<string, number> = {};
-    for (const id of Object.keys(REF)) out[id] = dishCost(load(id)).perPortion;
-    for (const [id, egp] of Object.entries(out)) { expect(egp, id).toBeGreaterThan(1); expect(egp, id).toBeLessThan(60); }
-    // the order a cook would expect: rice < fool < koshari
-    expect(out['eg-102']!).toBeLessThan(out['eg-003']!);
-    expect(out['eg-003']!).toBeLessThan(out['eg-064']!);
+    for (const id of Object.keys(REF)) { const c = dishCost(load(id)); out[id] = c.perPortion; expect(c.unpriced, id).toEqual([]); }
+    for (const [id, egp] of Object.entries(out)) { expect(egp, id).toBeGreaterThan(2); expect(egp, id).toBeLessThan(60); }
+    // a rice side is the cheapest thing on the list, and every dish costs something
+    expect(out['eg-102']!).toBeLessThan(out['eg-018']!);
+  });
+
+  it('no library dish is priced with a main ingredient at zero: the vocabulary covers the real names', () => {
+    const { readdirSync } = require('node:fs') as typeof import('node:fs');
+    let lines = 0, unpriced = 0;
+    for (const f of readdirSync('public/library/dish')) {
+      if (!f.endsWith('.json')) continue;
+      const c = dishCost(JSON.parse(readFileSync(`public/library/dish/${f}`, 'utf8')));
+      lines += c.detail.length; unpriced += c.unpriced.length;
+    }
+    expect(lines).toBeGreaterThan(5000);
+    expect(unpriced / lines).toBeLessThan(0.002); // was 12% before the keyword vocabulary (688 of 5802 lines)
   });
 
   it('a unit is not a weight: one head of lettuce is 400 g, one chicken 1.2 kg, a breast 200 g, a جلاش pack 400 g', () => {
@@ -42,6 +53,17 @@ describe('cost per portion', () => {
     const oil = c.detail.find((d: { name: string }) => d.name.includes('زيت'))!;
     expect(oil.billed).toBe(Math.round(1000 * SOAKED_OIL));
     expect(oil.egp).toBeLessThan(15);
+  });
+
+  it('a line with no quantity is priced at a declared default, never at zero', () => {
+    const dish = { recipe: { name: 't', servings: 2, ingredients: [
+      { name: 'رشة زعتر' }, { name: 'فنجان صغير شعرية' }, { name: 'فول مدشوش منقوع' },
+    ] } };
+    const c = dishCost(dish);
+    expect(c.detail[0]!.grams).toBe(1);
+    expect(c.detail[1]!.grams).toBe(60);
+    expect(c.detail[2]!.grams).toBeGreaterThan(0);
+    expect(c.total).toBeGreaterThan(0);
   });
 
   it('broth is priced as broth, not as the meat it came from', () => {

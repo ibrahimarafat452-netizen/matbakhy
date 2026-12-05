@@ -26,7 +26,9 @@ const norm = (s) => String(s ?? '')
 /** name -> group, from every spelling and example the price table lists */
 const INDEX = new Map();
 for (const g of P.groups) {
-  for (const w of [g.group, ...(Array.isArray(g.examples) ? g.examples : []), ...(Array.isArray(g.spellings) ? g.spellings : [])]) {
+  // the price file carries only three examples per group, and the library uses 1543 different ingredient names: a group's
+  // keywords are what make «فول مدشوش» and «كزبرة خضرة» cost something instead of zero (owner 2026-12-05)
+  for (const w of [g.group, ...(Array.isArray(g.examples) ? g.examples : []), ...(Array.isArray(g.spellings) ? g.spellings : []), ...(Array.isArray(g.keywords) ? g.keywords : [])]) {
     const n = norm(w);
     if (n && !INDEX.has(n)) INDEX.set(n, g);
   }
@@ -34,16 +36,34 @@ for (const g of P.groups) {
 export function groupFor(name) {
   const n = norm(name);
   if (INDEX.has(n)) return INDEX.get(n);
-  // longest listed spelling that appears inside the line («لحمة مفرومة ناعم» -> «لحمة مفرومة»)
-  let best = null;
+  // a whole word of the line that IS a listed name («خل للدقة» -> خل, «رز منقوع ومصفى» -> رز): two-letter words count only here,
+  // as a word of their own, so «خلطة» can never be read as «خل»
+  const words = new Set(n.split(' '));
+  let word = null;
+  for (const [k, g] of INDEX) if (!k.includes(' ') && words.has(k) && (!word || k.length > word.k.length)) word = { k, g };
+  // otherwise the longest listed spelling that appears inside the line («لحمة مفرومة ناعم» -> «لحمة مفرومة»)
+  let best = word;
   for (const [k, g] of INDEX) if (k.length >= 3 && n.includes(k) && (!best || k.length > best.k.length)) best = { k, g };
   return best?.g;
 }
 
 /** grams for one ingredient line, with the piece weights and the units the library actually uses */
+/** A line with no quantity («رشة زعتر», «فنجان صغير شعرية», «ملح حسب الرغبة») is priced at a declared default weight, never at
+ *  zero: a pinch 1 g, a small cup 60 g, otherwise the group's default (spices 2 g, herbs 30 g) or 50 g. */
+export function defaultGrams(ing, group) {
+  const n = norm(ing.name);
+  if (/رشه|رشة/.test(n)) return 1;
+  if (/فنجان/.test(n)) return 60;
+  if (/كوب/.test(n)) return 200;
+  if (/ملعقه/.test(n)) return 15;
+  if (/عبوه|علبه|كانز/.test(n)) return 400;
+  const g = group?.group ? (P.default_g ?? {})[group.group] : undefined;
+  return typeof g === 'number' ? g : 50;
+}
+
 export function gramsOf(ing) {
   const q = Number(ing.quantity ?? 0);
-  if (!Number.isFinite(q) || q <= 0) return 0;
+  if (!Number.isFinite(q) || q <= 0) return defaultGrams(ing, groupFor(ing.name));
   const unit = String(ing.unit ?? '');
   if (unit === 'piece' || unit === '') {
     const n = norm(ing.name);
@@ -70,7 +90,9 @@ export function dishCost(dish, groups = P.groups) {
     detail.push({ name: l.ing.name, qty: l.ing.quantity, unit: l.ing.unit, grams: Math.round(l.g), billed: Math.round(billable), group: l.group?.group ?? '—', egp: Math.round(cost * 100) / 100 });
   }
   const servings = Number(r.servings ?? 2) || 2;
-  return { name: r.name, id: r.id ?? dish.id, servings, total: Math.round(total * 100) / 100, perPortion: Math.round((total / servings) * 100) / 100, detail };
+  // never silent: every line with no price group is reported, so a missing keyword shows up instead of reading as free
+  const unpriced = lines.filter((l) => !l.group).map((l) => l.ing.name);
+  return { name: r.name, id: r.id ?? dish.id, servings, total: Math.round(total * 100) / 100, perPortion: Math.round((total / servings) * 100) / 100, detail, unpriced };
 }
 
 const load = (id) => JSON.parse(readFileSync(new URL(`../public/library/dish/${id}.json`, import.meta.url), 'utf8'));
