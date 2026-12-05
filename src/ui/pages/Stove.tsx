@@ -166,7 +166,13 @@ export default function Stove() {
       // read before the request: it decides what this press costs. exhausted counts as dry, because a press that came back
       // with nothing usable is followed by a Sundus round, not another library page (main 2026-12-04)
       const dry = st.libraryDry || exhausted;
-      const out = await rec.more([], dry ? 3 : 1);
+      let out = await rec.more([], dry ? 3 : 1);
+      // main 2026-12-05 (Ibrahim): a press that finds nothing in the library tries Sundus in the SAME press, so the cook never
+      // gets an identical screen with no word. Nothing anywhere ends here, on the first press, with the message and a dead button.
+      if (!out.ok && (out.error === 'NO_RECIPES' || out.error === 'UNAVAILABLE') && !dry) {
+        out = await rec.more([], 3);
+        if (!out.ok) { setEnded(true); setExhausted(true); }
+      }
       if (out.ok && out.recipes.length) {
         st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: st.results.length + out.recipes.length }); // the list is ordered from the current page on, so no batch is pinned in place
         setOff(next);

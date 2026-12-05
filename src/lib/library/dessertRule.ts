@@ -16,7 +16,9 @@ export const isDessertType = (dishType?: string | null): boolean => dishType ===
 
 /** Names that are a dessert whatever their tag says. The same list the library matcher already used, so the surprise
  *  and the fridge results cannot disagree about what counts as one. */
-export const DESSERT_WORDS = ['كحك', 'بسبوسة', 'بقلاوة', 'أم علي', 'ام علي', 'غريبة', 'كنافة', 'مهلبية', 'بسبوسه', 'حلوى', 'كيك', 'بسكويت', 'مربى', 'كريم كراميل', 'رز بلبن'];
+export const DESSERT_WORDS = ['كحك', 'بسبوسة', 'بقلاوة', 'أم علي', 'ام علي', 'غريبة', 'كنافة', 'مهلبية', 'بسبوسه', 'حلوى', 'كيك', 'بسكويت', 'مربى', 'كريم كراميل', 'رز بلبن',
+  // main 2026-12-05 (Ibrahim): the sweet crepe family is a dessert too - its tag says pastry, its name says otherwise
+  'كريب حلو', 'كريب باللبن والعسل'];
 
 /** A dessert: its type says so, or its name does. */
 export const isDessertDish = (d: { dishType?: string | null; name?: string }): boolean =>

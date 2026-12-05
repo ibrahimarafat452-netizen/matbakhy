@@ -157,7 +157,7 @@
   },
   {
     "id": "ar-009",
-    "healthy": true,
+    "healthy": false,
     "quick": false,
     "economy": false
   },
@@ -2997,7 +2997,7 @@
     "id": "wd-039",
     "healthy": false,
     "quick": true,
-    "economy": true
+    "economy": false
   },
   {
     "id": "wd-040",
