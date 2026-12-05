@@ -13,6 +13,7 @@ import { haramHit, haramText } from './enrich';
 import { dishTagsSchema, fitsPrefs, widenByPrefs, PREF_KEYS, type PrefFlags, type PrefKey, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
 import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertRule';
 import { courseRank, iconRank } from '../../src/lib/library/mealFit';
+import { economyOk } from '../../src/lib/library/economy';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -46,7 +47,7 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
   try {
     const res = await env.ASSETS.fetch(new Request('https://assets.library/library/tags.json'));
     const tags = res.ok ? dishTagsSchema.safeParse(await res.json()) : null;
-    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}) } : e; }); }
+    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}), ...(t.economyReason !== undefined ? { economyReason: t.economyReason } : {}), ...(t.essG !== undefined ? { essG: t.essG } : {}), ...(t.nonEssG !== undefined ? { nonEssG: t.nonEssG } : {}) } : e; }); }
   } catch { /* untagged */ }
   return merged;
 }
@@ -659,6 +660,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     }
     strong = ordered.concat(strong.filter((c) => !taken.has(c.e)));
   }
+  // main 2026-12-06 (tags wiring note §4): the static tag answers «is this dish cheap on its own». The cook's fridge changes
+  // that - a protein he already owns costs him nothing more - so the expensive grams he has are cancelled here, and an
+  // expensive non-essential (nuts, قشطة, imported cheese) only counts when he does not have it.
+  const economyFor = (e: LibraryIndexEntry): boolean => economyOk(e, have);
   let dropped: string[] = heartyDropped ? ['hearty'] : [];
   // chips on this request, in a fixed order (healthy, quick, economy)
   const chipsOn = PREF_KEYS.filter((k) => prefs?.[k]);
@@ -668,7 +673,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     const strongAll = strong, nearAll = near;
     const keep = (keys: readonly PrefKey[]) => {
       const p: PrefFlags = {}; for (const k of keys) p[k] = true;
-      const w = widenByPrefs([...strongAll, ...nearAll].map((c) => ({ c, healthy: c.e.healthy, quick: c.e.quick, economy: c.e.economy })), p);
+      const w = widenByPrefs([...strongAll, ...nearAll].map((c) => ({ c, healthy: c.e.healthy, quick: c.e.quick, economy: economyFor(c.e) })), p);
       const fit = new Set(w.items.map((x) => x.c));
       return { strong: strongAll.filter((c) => fit.has(c)), near: nearAll.filter((c) => fit.has(c)) };
     };

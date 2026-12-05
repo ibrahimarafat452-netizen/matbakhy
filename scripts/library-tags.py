@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Derive the healthy / economy preference tags for every library dish from the dish data itself.
+
+Usage:
+    python3 scripts/library-tags.py                 # write public/library/tags.json + report
+    python3 scripts/library-tags.py --check         # exit 1 if any dish has no verdict
+    python3 scripts/library-tags.py --report out.csv
+
+Rules (owner-approved 2026-12-05, via main). Every verdict is per SERVING, computed from the dish's
+own ingredient lines and quantities. Anything the table cannot price fails closed: unknown ingredient,
+unknown unit, or a missing quantity means healthy = false with the reason saying so. No threshold is
+ever relaxed to raise the count.
+
+صحي is false when any of these holds:
+  - the steps fry or shallow-fry the dish (قلي / زيت غزير)
+  - fat > 25 g, saturated fat > 10 g, sodium > 700 mg, added sugar > 5 g, calories > 700
+  - starch weight > vegetable weight (a starch dish, not a vegetable dish)
+  - (vegetable + legume + protein) < 50% of the dish's weight
+  - no protein or legume source of at least 20 g per serving (a side is not a meal)
+  - the record is a side (kind = side, or dishType = side)
+  - an ingredient, a unit or a quantity is unknown
+
+اقتصادي is false when any of these holds:
+  - an expensive essential protein (meat, minced, liver, lamb, chicken, fish, shrimp, squid, herring,
+    fesikh, basterma, sausage, duck, pigeon, rabbit) is over 100 g per serving
+  - an expensive non-essential ingredient is present at all: nuts, cream / قشطة, imported cheese
+    (رومي, بارميزان, شيدر, موتزاريلا, cream cheese)
+
+The runtime half (a protein the cook already has must not count against him) is NOT in this file:
+it is described in TAGS-WIRING-NOTE.md and belongs in functions/_lib/library.ts.
+"""
+import json
+import os
+import re
+import sys
+import unicodedata
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DISH_DIR = os.path.join(ROOT, 'public', 'library', 'dish')
+INDEX = os.path.join(ROOT, 'public', 'library', 'index.json')
+NUTRITION = os.path.join(ROOT, 'scripts', 'library-nutrition.json')
+OUT = os.path.join(ROOT, 'public', 'library', 'tags.json')
+
+# ---------------------------------------------------------------- text
+def norm(s):
+    s = unicodedata.normalize('NFKC', s or '')
+    s = re.sub(r'[\u064B-\u0652\u0670\u0640]', '', s)
+    s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')
+    s = re.sub(r'[^\w\s\u0600-\u06FF]', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+# words that describe how an ingredient is cut or served, never what it is
+QUAL = {
+    'مفروم', 'مفرومه', 'مهروس', 'مهروسه', 'مطحون', 'مطحونه', 'مبشور', 'مبشوره', 'مقطع', 'مقطعه',
+    'مكعبات', 'شرايح', 'شرائح', 'خضره', 'ناشف', 'ناشفه', 'مجمد', 'مجمدء', 'مسلوق', 'مسلوقه',
+    'معلب', 'معلبه', 'طازج', 'طازجه', 'صغير', 'صغيره', 'كبير', 'كبيره', 'متوسط', 'متوسطه',
+    'للقلي', 'غزير', 'للتزيين', 'للتقديم', 'اختياري', 'اختياريه', 'حسب', 'الرغبه', 'او', 'و',
+    'الي', 'علي', 'في', 'مع', 'بدون', 'قليل', 'قليله', 'الدسم', 'كامل', 'الملح', 'الطعم',
+    'مغسول', 'منقوع', 'مصفى', 'متصفي', 'مقشر', 'مقشره', 'طويل', 'طويله', 'رفيع', 'رفيعه',
+    'مثلج', 'سخن', 'سخنه', 'بارد', 'بارده', 'دافئ', 'دافيه', 'مغلي', 'مغليه', 'محمص', 'محمصه',
+    'مشوي', 'مشويه', 'مقطع', 'صحيح', 'صحيحه', 'مطحون', 'مجروش', 'مجروشه', 'بودره', 'جاهز',
+    'جاهزه', 'منزوع', 'مخلي', 'مخليه', 'نص', 'نصين', 'قطع', 'قطعا', 'الوان', 'الوانه',
+}
+
+def base_words(name):
+    """The ingredient's own words with the cut/style words removed."""
+    n = norm(name)
+    n = re.sub(r'\([^)]*\)', ' ', n)
+    ws = [w for w in n.split(' ') if w and w not in QUAL and len(w) > 1]
+    return ws
+
+# ---------------------------------------------------------------- table
+def load_table():
+    data = json.load(open(NUTRITION, encoding='utf-8'))
+    foods = []
+    for f in data['foods']:
+        pats = sorted({norm(p) for p in f['pats']}, key=len, reverse=True)
+        foods.append((f, pats))
+    return foods
+
+FOODS = load_table()
+
+def match_food(name):
+    """Longest pattern that appears as whole words inside the ingredient name."""
+    ws = base_words(name)
+    if not ws:
+        return None
+    joined = ' ' + ' '.join(ws) + ' '
+    best = None
+    for food, pats in FOODS:
+        for p in pats:
+            if ' ' + p + ' ' in joined or (' ' + p) == joined[:len(p) + 1]:
+                if best is None or len(p) > best[1]:
+                    best = (food, len(p))
+                break
+    return best[0] if best else None
+
+# ---------------------------------------------------------------- units
+ML = {'tsp': 5.0, 'tbsp': 15.0, 'cup': 240.0, 'ml': 1.0, 'l': 1000.0, 'pinch': 0.3, 'handful': 30.0}
+GRAMS = {'g': 1.0, 'kg': 1000.0, 'gram': 1.0, 'جرام': 1.0, 'كيلو': 1000.0}
+
+def to_grams(food, qty, unit):
+    """(grams, None) or (None, reason)."""
+    if qty is None:
+        return None, 'quantity missing'
+    u = (unit or '').strip().lower()
+    if u in GRAMS:
+        return qty * GRAMS[u], None
+    if u in ML:
+        return qty * ML[u] * float(food.get('dens', 1.0)), None
+    if u in ('piece', 'pieces', 'clove', 'cloves', 'bunch', 'can', 'cans', 'leaf', 'leaves', 'pod', 'stick', 'slice', 'slices', 'pinch', 'handful'):
+        per = food.get(u.rstrip('s')) or food.get(u) or (food.get('piece') if u.rstrip('s') == 'piece' else None)
+        if not per:
+            return None, 'no weight for unit %r' % u
+        return qty * float(per), None
+    if u == '':
+        return None, 'unit missing'
+    return None, 'unknown unit %r' % u
+
+# ---------------------------------------------------------------- nutrition
+PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
+                'sausage', 'tuna_can', 'eggs', 'egg_white', 'offal', 'canned_meat', 'fesikh', 'basterma'}
+ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
+                       'sausage', 'fesikh', 'basterma', 'canned_meat', 'offal'}
+NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella', 'cream_cheese', 'chocolate', 'sesame'}
+LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara'}
+VEG_CATS = {'vegetable'}
+STARCH_CATS = {'starch'}
+SIDE_TYPES = {'side'}
+
+FRY = re.compile(r'^(?:و|ف)?(?:ن|ت|ي|ا|و)?قلي(?:ه|ها|هم|هما|ه)?$')
+# only the oil phrases are matched as substrings; every verb is matched as a whole token, so «تقليب» (stirring)
+# is never read as «تقلي» (frying)
+FRY_PHRASES = ('زيت غزير', 'غزير للقلي', 'زيت للقلي', 'قلي عميق', 'غمر الزيت')
+
+AROMATIC = {'onion', 'garlic'}          # the base a stew starts with, never the thing being fried
+NOT_SOLID = {'fat', 'water', 'sugar'}   # a frying medium or a liquid is not what is being fried
+DEEP_FRY = ('زيت غزير', 'غمر الزيت', 'قلي عميق', 'زيت للقلي', 'زيت غزير للقلي')
+
+def fried(steps, foods_in_dish):
+    """A fry step counts unless everything it touches is an aromatic base (onion, garlic, spice, herb)."""
+    for s in steps:
+        text = norm(s.get('instruction') or '')
+        hit = None
+        for tok in text.split(' '):
+            if FRY.match(tok):
+                hit = tok
+                break
+        if not hit:
+            for p in FRY_PHRASES:
+                if p in text:
+                    hit = p
+                    break
+        if not hit:
+            continue
+        if any(p in text for p in DEEP_FRY):
+            return hit + ' in deep oil'
+        touched = [f for f, _ in foods_in_dish if any(p in text for p in _)]
+        solids = [f for f in touched if f['cat'] not in NOT_SOLID and f['key'] not in AROMATIC]
+        if not solids:
+            return hit                        # only the oil is named: the dish itself goes into it
+        if any(f['cat'] not in ('spice', 'pantry') for f in solids):
+            return hit                        # something solid is fried, not just the onion base
+    return None
+
+def verdict(dish, index_row):
+    r = dish.get('recipe') or {}
+    servings = r.get('servings') or 0
+    lines = r.get('ingredients') or []
+    out = {'healthy': False, 'healthyReason': '', 'economy': False, 'economyReason': '', 'essG': {}, 'nonEssG': {}, 'quick': False, 'min': None, 'pg': 0}
+    if servings <= 0:
+        out['healthyReason'] = 'servings missing'
+        out['economyReason'] = 'servings missing'
+        return out
+    totals = {'kc': 0.0, 'fat': 0.0, 'sat': 0.0, 'na': 0.0, 'fib': 0.0, 'sug': 0.0}
+    weight = {'total': 0.0, 'veg': 0.0, 'legume': 0.0, 'protein': 0.0, 'starch': 0.0}
+    grams_by_key = {}
+    foods_in_dish = []
+    unknown = []
+    for ing in lines:
+        if ing.get('optional') or re.search(r'اختياري|للتزيين|للتقديم', norm(ing.get('name') or '')):
+            continue  # an optional line or a garnish is not part of the dish the cook eats
+        frying_medium = bool(re.search(r'للقلي|غزير|للقلى', norm(ing.get('name') or '')))
+        food = match_food(ing.get('name') or '')
+        if not food:
+            unknown.append('ingredient not in the nutrition table: %s' % (ing.get('name') or ''))
+            continue
+        g, why = to_grams(food, ing.get('quantity'), ing.get('unit'))
+        if g is None:
+            unknown.append('%s: %s' % (ing.get('name'), why))
+            continue
+        g = float(g)
+        if not frying_medium:
+            grams_by_key[food['key']] = grams_by_key.get(food['key'], 0.0) + g
+        foods_in_dish.append((food, [norm(p) for p in food['pats']]))
+        if not frying_medium:
+            for k in totals:
+                totals[k] += float(food[k]) * g / 100.0
+        if food['cat'] != 'water' and not frying_medium:
+            weight['total'] += g
+        cat = food['cat']
+        if cat in VEG_CATS:
+            weight['veg'] += g
+        elif food['key'] in LEGUME_KEYS:
+            weight['legume'] += g
+        elif food['key'] in PROTEIN_KEYS:
+            weight['protein'] += g
+        elif cat in STARCH_CATS:
+            weight['starch'] += g
+    per = {k: v / servings for k, v in totals.items()}
+    wper = {k: v / servings for k, v in weight.items()}
+    # ---- صحي
+    if index_row.get('kind') == 'side' or (r.get('dishType') or '') in SIDE_TYPES:
+        out['healthyReason'] = 'side dish, not a meal'
+    elif unknown:
+        out['healthyReason'] = 'unknown data, fails closed: ' + '; '.join(unknown[:3])
+    else:
+        fry = fried(r.get('steps') or [], foods_in_dish)
+        reasons = []
+        if fry:
+            reasons.append('fried (%s)' % fry)
+        if per['fat'] > 25:
+            reasons.append('fat %.1f g' % per['fat'])
+        if per['sat'] > 10:
+            reasons.append('saturated %.1f g' % per['sat'])
+        if per['na'] > 700:
+            reasons.append('sodium %.0f mg' % per['na'])
+        if per['sug'] > 5:
+            reasons.append('added sugar %.1f g' % per['sug'])
+        if per['kc'] > 700:
+            reasons.append('calories %.0f' % per['kc'])
+        if wper['starch'] > wper['veg']:
+            reasons.append('starch-based (%.0f g starch vs %.0f g vegetable)' % (wper['starch'], wper['veg']))
+        share = (wper['veg'] + wper['legume'] + wper['protein']) / wper['total'] if wper['total'] else 0
+        if share < 0.5:
+            reasons.append('vegetable+legume+protein %.0f%% of weight' % (share * 100))
+        if wper['protein'] + wper['legume'] < 20:
+            reasons.append('no protein or legume source (%.0f g)' % (wper['protein'] + wper['legume']))
+        if reasons:
+            out['healthyReason'] = ', '.join(reasons)
+        else:
+            out['healthy'] = True
+            out['healthyReason'] = 'within all limits: %d kcal, %.1f g fat, %.1f g sat, %.0f mg sodium, %.1f g added sugar per serving' % (
+                per['kc'], per['fat'], per['sat'], per['na'], per['sug'])
+    # ---- اقتصادي
+    out['essG'] = {k: round(g / servings, 1) for k, g in grams_by_key.items() if k in ESSENTIAL_EXPENSIVE}
+    minutes = r.get('totalTimeMinutes')
+    out['min'] = int(minutes) if isinstance(minutes, (int, float)) else None
+    out['quick'] = bool(out['min'] is not None and out['min'] <= 35)  # the shipped rule: quick = total time <= 35 min
+    out['pg'] = int(round(sum(out['essG'].values())))  # grams of expensive protein per person, same meaning as before
+    out['nonEssG'] = {k: round(g / servings, 1) for k, g in grams_by_key.items() if k in NONESSENTIAL_EXPENSIVE}
+    if unknown:
+        out['economyReason'] = 'unknown data, fails closed: ' + '; '.join(unknown[:3])
+    else:
+        ess = sum(g for k, g in grams_by_key.items() if k in ESSENTIAL_EXPENSIVE) / servings
+        non = sorted(k for k in grams_by_key if k in NONESSENTIAL_EXPENSIVE)
+        reasons = []
+        if ess > 100:
+            reasons.append('expensive essential protein %.0f g per serving' % ess)
+        if non:
+            reasons.append('expensive non-essential ingredient: %s' % ', '.join(non))
+        if reasons:
+            out['economyReason'] = ', '.join(reasons)
+        else:
+            out['economy'] = True
+            out['economyReason'] = 'essential protein %.0f g per serving, no nuts/cream/imported cheese' % ess
+    return out
+
+# ---------------------------------------------------------------- main
+def previous_rows():
+    """The tags.json already on disk, so quick/pg/min are carried over instead of being recomputed from a
+    different basis (they drive the fridge tiebreakers, not the chips)."""
+    try:
+        return {t['id']: t for t in json.load(open(OUT, encoding='utf-8'))}
+    except Exception:
+        return {}
+
+def main(argv):
+    prev = previous_rows()
+    with open(NUTRITION, encoding='utf-8') as f:
+        _ = json.load(f)
+    index = {e['id']: e for e in json.load(open(INDEX, encoding='utf-8'))}
+    rows, report = [], []
+    missing = []
+    for did, row in sorted(index.items()):
+        path = os.path.join(DISH_DIR, did + '.json')
+        if not os.path.exists(path):
+            missing.append(did)
+            continue
+        dish = json.load(open(path, encoding='utf-8'))
+        v = verdict(dish, row)
+        old = prev.get(did) or {}
+        for k in ('quick', 'min', 'pg'):
+            if k in old:
+                v[k] = old[k]
+        rows.append({'id': did, **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}})
+        report.append({'id': did, 'name': dish.get('name'), 'dishType': row.get('dishType'),
+                       'mealTypes': row.get('mealTypes') or [], **v})
+    with open(OUT, 'w', encoding='utf-8') as f:
+        json.dump(rows, f, ensure_ascii=False, indent=0)
+        f.write('\n')
+    h = sum(1 for r in report if r['healthy'])
+    e = sum(1 for r in report if r['economy'])
+    sys.stderr.write('dishes %d, healthy %d, economy %d, no dish file %d\n' % (len(rows), h, e, len(missing)))
+    if '--report' in argv:
+        import csv
+        p = argv[argv.index('--report') + 1]
+        with open(p, 'w', newline='', encoding='utf-8-sig') as f:
+            w = csv.DictWriter(f, fieldnames=list(report[0].keys()))
+            w.writeheader()
+            w.writerows(report)
+    if '--check' in argv:
+        bad = [r['id'] for r in rows if 'healthyReason' not in r or 'economyReason' not in r or not r['healthyReason'] or not r['economyReason']]
+        if bad or missing:
+            sys.stderr.write('FAIL: %d dishes without a verdict, %d without a dish file\n' % (len(bad), len(missing)))
+            return 1
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

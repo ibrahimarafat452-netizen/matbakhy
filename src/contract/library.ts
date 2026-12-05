@@ -43,6 +43,11 @@ export const libraryIndexEntrySchema = z.strictObject({
   /** fridge-order tiebreakers from tags.json: grams of expensive protein per person, total minutes. Absent = the order is unchanged. */
   pg: z.number().min(0).max(5000).optional(),
   min: z.number().min(0).max(2000).optional(),
+  /** generated tag detail (tags.json): the reason for each verdict and the expensive-ingredient grams the fridge cancels */
+  healthyReason: z.string().max(300).optional(),
+  economyReason: z.string().max(300).optional(),
+  essG: z.record(z.string(), z.number().min(0)).optional(),
+  nonEssG: z.record(z.string(), z.number().min(0)).optional(),
   /** live-intake dishes are stored in ONE KV batch key per generation (free-tier write budget: 1 write for the whole
    *  batch instead of one per dish). Absent = a static dish or an older per-dish key. */
   batch: z.string().max(40).optional(),
@@ -88,7 +93,17 @@ export const libraryKvKey = (id: string) => `lib:dish:${id}`;
 export const libraryBatchKey = (batch: string) => `lib:batch:${batch}`;
 
 /** Preference tags, one record per dish id (public/library/tags.json). Data only; a backend can serve the same shape. */
-export const dishTagSchema = z.strictObject({ id: z.string().min(1).max(60), healthy: z.boolean(), quick: z.boolean(), economy: z.boolean(), pg: z.number().min(0).max(5000).optional(), min: z.number().min(0).max(2000).optional() });
+export const dishTagSchema = z.strictObject({
+  id: z.string().min(1).max(60),
+  healthy: z.boolean(), quick: z.boolean(), economy: z.boolean(),
+  /** why the verdict is what it is, in the generator's own words (main 2026-12-06: tags are generated, never hand-edited) */
+  healthyReason: z.string().max(300).optional(),
+  economyReason: z.string().max(300).optional(),
+  /** grams per serving of each expensive ingredient, so the fridge can cancel what the cook already owns (see economyOk) */
+  essG: z.record(z.string(), z.number().min(0)).optional(),
+  nonEssG: z.record(z.string(), z.number().min(0)).optional(),
+  pg: z.number().min(0).max(5000).optional(), min: z.number().min(0).max(2000).optional(),
+});
 export const dishTagsSchema = z.array(dishTagSchema).max(5000);
 export type DishTag = z.infer<typeof dishTagSchema>;
 

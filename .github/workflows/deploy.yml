@@ -37,6 +37,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
+      - name: preference tags generated and complete
+        run: python3 scripts/library-tags.py --check
       - run: bash scripts/secret-scan.sh
       - name: e2e (ui)
         run: npm run test:e2e

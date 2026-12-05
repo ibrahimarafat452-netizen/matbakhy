@@ -57,7 +57,10 @@ export function useRecipes() {
     // QA 2026-12-05: with a chip on, a dish that fails it is never allowed into the store, whatever path served it (the stove
     // showed eg-044 طاجن كبدة, quick=false, under «سريعة»). The matcher already filters; this is the screen's own guarantee.
     const onChips = anyChip(c.prefs);
-    const chipsFit = async (recipes: Recipe[]): Promise<Recipe[]> => (onChips ? chipFit(recipes, c.prefs, await loadTags()) : recipes);
+    // main 2026-12-06: the guard judges economy the way the server did - with the fridge known, so a dish whose expensive
+    // protein the cook already owns is not dropped for a cost he is not paying.
+    const haveNow = new Set<string>([...c.selection.map((s) => s.id), ...c.pantry]);
+    const chipsFit = async (recipes: Recipe[]): Promise<Recipe[]> => (onChips ? chipFit(recipes, c.prefs, await loadTags(), haveNow) : recipes);
     inflight?.abort();
     const ctl = new AbortController();
     inflight = ctl;

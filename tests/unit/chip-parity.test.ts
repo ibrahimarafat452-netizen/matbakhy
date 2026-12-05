@@ -10,7 +10,7 @@ import type { Context } from '../../src/lib/recipe-engine/validate';
 const idx = libraryIndexSchema.parse(JSON.parse(readFileSync('public/library/index.json', 'utf8')));
 const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
 const by = new Map(tags.map((x) => [x.id, x]));
-const list = idx.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy } : e; });
+const list = idx.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.essG ? { essG: g.essG } : {}), ...(g.nonEssG ? { nonEssG: g.nonEssG } : {}) } : e; }); // 2026-12-06: the fridge-aware economy needs the per-ingredient grams the generated tags carry
 
 const ctx = (keys: string[]): Context => ({
   selected: keys.map((key) => ({ key, role: 'main', nameAr: key })),

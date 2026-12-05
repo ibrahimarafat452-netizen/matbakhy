@@ -147,7 +147,8 @@ export default function Stove() {
     let live = true;
     if (!chipsOn) { setChipOk(null); return; }
     setChipOk(null);
-    void loadTags().then((tags) => { if (live) setChipOk(new Set(chipFit(st.results, st.prefs, tags).map((r) => r.id))); });
+    const haveNow = new Set<string>([...st.selection.map((s) => s.id), ...st.pantry]);
+    void loadTags().then((tags) => { if (live) setChipOk(new Set(chipFit(st.results, st.prefs, tags, haveNow).map((r) => r.id))); });
     return () => { live = false; };
   }, [st.results, st.prefs, chipsOn]);
   // until the tags are known the list is empty, never unfiltered; when the chips exclude everything the stove says so
