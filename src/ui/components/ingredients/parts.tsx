@@ -21,7 +21,7 @@ export function IngredientTile({ item, selected, onToggle }: { item: Pick<Catalo
         <motion.div animate={{ scale: selected ? 1.06 : 1 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}>
           <div key={pop} className={pop ? 'm-pick m-live' : ''}><IngredientCircle name={item.nameAr} image={item.image} tint={item.tint} size={88} ring={selected} /></div>
         </motion.div>
-        <AnimatePresence>{selected && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: 'spring', stiffness: 520, damping: 16 }} className="absolute -end-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-golden text-olive"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></motion.span>}</AnimatePresence>
+        <AnimatePresence>{selected && <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={{ type: 'spring', stiffness: 520, damping: 16 }} className="absolute -end-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-golden text-goldink"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden className="m-check-draw"><path d="M3 7.5 L6 10 L11 4" stroke="currentColor" strokeWidth="2.2" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></motion.span>}</AnimatePresence>
       </div>
       <span className={`text-base leading-tight ${selected ? 'font-bold text-olive' : 'font-medium'}`}>{item.nameAr}</span>
     </motion.button>
@@ -86,7 +86,7 @@ export function BasketTray({ selection, onRemove, onClear, onDone }: { selection
             {selection.slice(-3).map((s, i) => { const c = CATALOG.find((x) => x.id === s.id); return <IngredientCircle key={s.id} name={s.nameAr} image={c?.image} size={36} className={`border-2 border-olive ${i ? '-ms-3' : ''}`} />; })}
             {n === 0 && <span className="h-10 w-10 rounded-full border-2 border-dashed border-cream/40" />}
           </div>
-          {n > 0 && <span aria-hidden className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-golden px-2 text-base font-bold text-olive"><RollingNumber value={n} /></span>}
+          {n > 0 && <span aria-hidden className="flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full bg-golden px-2 text-base font-bold text-goldink"><RollingNumber value={n} /></span>}
           <span className="min-w-0 truncate text-[15px] font-bold" aria-live="polite">{n ? S.ingredients.basket(n) : S.ingredients.basketEmpty}</span>
           {n > 0 && <ChevronUp size={18} aria-hidden className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />}
         </button>
@@ -118,7 +118,7 @@ export function AddIngredient({ onAdd }: { onAdd: (name: string) => 'added' | 'd
       {hint && (
         <div role="status" className="mt-3 flex flex-wrap items-center gap-2 text-base">
           <span>قصدك</span>
-          <button type="button" className="touch rounded-full bg-golden px-4 font-bold text-olive" onClick={() => finish(hint.name)}>{hint.name}</button>
+          <button type="button" className="touch rounded-full bg-golden px-4 font-bold text-goldink" onClick={() => finish(hint.name)}>{hint.name}</button>
           <span>؟</span>
           <button type="button" className="touch rounded-full border border-line px-4" onClick={() => finish(hint.typed)}>لأ، «{hint.typed}» زي ما كتبتها</button>
         </div>

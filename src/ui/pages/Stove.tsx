@@ -335,7 +335,7 @@ export default function Stove() {
               )}
             </>
           )}
-          <button type="button" className="go" onClick={() => { if (UX2) { goCook(nav, recipe, st.servings); return; } setCooking(true); setStepIdx(0); setDone(false); }}>{S.stove.cook}</button>
+          <button type="button" className="go" onClick={() => { if (UX2) { goCook(nav, recipe, st.servings); return; } setCooking(true); setStepIdx(0); setDone(false); }}>{U.cook.start}</button>
         </div>
       )}
 

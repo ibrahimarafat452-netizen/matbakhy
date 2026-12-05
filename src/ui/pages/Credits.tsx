@@ -26,9 +26,11 @@ export default function Credits() {
         {(list ?? []).map((c) => (
           <li key={c.file} className="flex items-center gap-4 rounded-card border border-line bg-surface p-3">
             <Photo src={`/${c.file}`} className="h-16 w-16 shrink-0 rounded-2xl" />
-            <div className="min-w-0 flex-1 text-[15px] leading-snug">
-              <p className="break-all font-bold" dir="ltr" style={{ textAlign: 'start' }}>{c.author || 'مش معروف'}</p>
-              <p className="text-ink-soft" dir="ltr" style={{ textAlign: 'start' }}>{c.license.replace(/\s*\(.*\)\s*$/, '')}</p>
+            {/* QA 2026-12-05: name, licence and link were on two alignments inside one card (Latin lines start, the
+                Arabic link flush right). One block, flush left, for every card. */}
+            <div className="min-w-0 flex-1 text-[15px] leading-snug" style={{ textAlign: 'left' }}>
+              <p className="break-all font-bold" dir="ltr">{c.author || 'مش معروف'}</p>
+              <p className="text-ink-soft" dir="ltr">{c.license.replace(/\s*\(.*\)\s*$/, '')}</p>
               {/cropped|resized/i.test(c.license) && <p className="text-ink-soft">{S.settings.creditModified}</p>}
               <a href={c.source} target="_blank" rel="noreferrer noopener" className="inline-flex min-h-12 items-center font-medium text-olive underline">{S.settings.creditSource}</a>
             </div>

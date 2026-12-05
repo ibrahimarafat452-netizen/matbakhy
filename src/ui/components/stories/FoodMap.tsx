@@ -50,7 +50,7 @@ export default function FoodMap({ read, onRead, onBack }: { read: string[]; onRe
     <section className="w-full" aria-label={M.title}>
       <header className="relative mb-12 rounded-[26px] px-4 pb-16 pt-5 text-center" style={{ background: 'linear-gradient(180deg,#0B4028 0%,#0F5B3A 44%,#1B6B4A 100%)' }}>
         <button type="button" onClick={onBack} aria-label={M.close} className="touch absolute end-1 top-1 flex h-12 w-12 items-center justify-center rounded-full text-cream"><X size={24} aria-hidden /></button>
-        <span className="inline-block rounded-full border-[1.5px] border-olive bg-golden px-3 py-1 text-[14px] font-extrabold text-olive">{M.kicker}</span>
+        <span className="inline-block rounded-full border-[1.5px] border-olive bg-golden px-3 py-1 text-[14px] font-extrabold text-goldink">{M.kicker}</span>
         <h2 className="display mt-2 text-[clamp(22px,7vw,30px)] leading-tight text-cream">{M.title}</h2>
         <p className="text-[14px] font-semibold text-cream/90">{M.sub}</p>
         <p className="mx-auto mt-3 flex w-fit max-w-full flex-col items-center gap-1 rounded-[22px] border-[1.5px] border-olive bg-surface px-5 py-2 text-[14px] font-bold text-olive">
@@ -75,7 +75,7 @@ export default function FoodMap({ read, onRead, onBack }: { read: string[]; onRe
         {STATIONS.map((s, i) => (
           <span key={s.id} className="pointer-events-none absolute" style={{ left: `${((s.cx + 56) / VW) * 100}%`, top: `${((s.cy - 56) / VH) * 100}%`, width: 'max(26px, 7%)', aspectRatio: '1', transform: 'translate(-50%,-50%)' }}>
             <motion.span initial={reduce ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.25, delay: i * 0.06 }}
-              className={`flex h-full w-full items-center justify-center rounded-full border-[1.6px] text-[14px] font-black ${states[i] === 'visited' ? 'border-cream bg-olive text-cream' : states[i] === 'current' ? 'border-olive bg-golden text-olive' : 'border-olive bg-cream text-olive'}`}>
+              className={`flex h-full w-full items-center justify-center rounded-full border-[1.6px] text-[14px] font-black ${states[i] === 'visited' ? 'border-cream bg-olive text-cream' : states[i] === 'current' ? 'border-olive bg-golden text-goldink' : 'border-olive bg-cream text-olive'}`}>
               {states[i] === 'visited' ? <Check size={16} strokeWidth={3} aria-hidden /> : <span>{i + 1}</span>}
             </motion.span>
           </span>
@@ -97,7 +97,7 @@ export default function FoodMap({ read, onRead, onBack }: { read: string[]; onRe
         )}
       </div>
       <div ref={card} className="relative z-[1] mx-auto mt-4 w-full rounded-[22px] border-2 border-olive bg-surface p-5 text-center shadow-[0_14px_34px_rgba(15,91,58,0.22)]">
-        <span className="inline-block rounded-full border-[1.5px] border-olive bg-golden px-3 py-1 text-[14px] font-extrabold text-olive">{M.cardTag}</span>
+        <span className="inline-block rounded-full border-[1.5px] border-olive bg-golden px-3 py-1 text-[14px] font-extrabold text-goldink">{M.cardTag}</span>
         <p className="mt-2 text-[14px] font-bold text-ink-soft">{st.city} · {M.station(sel + 1)}</p>
         <h3 className="display mt-1 text-[28px] text-olive">{st.dish}</h3>
         {st.card.map((n) => <p key={n} className="mt-2 text-[15px] font-semibold leading-[1.7] text-ink">{story.lines[n]}</p>)}

@@ -16,7 +16,7 @@ export function UpdateBanner() {
         <motion.div key="upd" role="status" initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} transition={{ duration: 0.25 }}
           className="fixed inset-x-3 bottom-24 z-[85] mx-auto flex max-w-[400px] items-center justify-between gap-3 rounded-2xl bg-olive px-4 py-2 text-cream shadow-lg">
           <span className="text-[15px]">{S.update.text}</span>
-          <button type="button" onClick={applyUpdate} className="touch rounded-full bg-golden px-5 text-[15px] font-bold text-olive">{S.update.go}</button>
+          <button type="button" onClick={applyUpdate} className="touch rounded-full bg-golden px-5 text-[15px] font-bold text-goldink">{S.update.go}</button>
         </motion.div>
       )}
     </AnimatePresence>

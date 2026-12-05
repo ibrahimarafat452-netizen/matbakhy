@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 type V = 'olive' | 'golden' | 'outline' | 'outlineLight' | 'ghost' | 'danger' | 'cream';
 const VARIANT: Record<V, string> = {
   olive: 'bg-olive text-cream hover:bg-olive-600 active:bg-olive-700 disabled:bg-disabled disabled:text-white',
-  golden: 'bg-golden text-olive hover:bg-golden-600 active:bg-golden-600',
+  golden: 'bg-golden text-goldink hover:bg-golden-600 active:bg-golden-600',
   cream: 'bg-cream text-olive hover:bg-cream-200',
   outline: 'border-2 border-olive text-olive bg-transparent hover:bg-olive-50 active:bg-olive-100 disabled:border-disabled disabled:text-ink-soft',
   outlineLight: 'border-2 border-cream/60 text-cream bg-transparent hover:bg-cream/10 disabled:border-cream/20 disabled:text-cream/30',

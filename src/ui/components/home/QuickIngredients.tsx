@@ -24,7 +24,7 @@ export function QuickIngredients() {
             <li key={c.id} className={i ? '-ms-2' : ''} style={{ zIndex: on ? 20 : SHOWN - i }}>
               <motion.button type="button" aria-pressed={on} aria-label={c.nameAr} onClick={() => ing.toggle(c.id)} whileTap={{ scale: 0.92 }} className="touch relative block h-12 w-12 rounded-full">
                 <IngredientCircle name={c.nameAr} image={c.image} tint={c.tint} size={48} ring={on} className="border-2 border-surface" />
-                {on && <span className="absolute -end-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-golden text-olive"><Check size={12} aria-hidden /></span>}
+                {on && <span className="absolute -end-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-golden text-goldink"><Check size={12} aria-hidden /></span>}
               </motion.button>
             </li>
           );

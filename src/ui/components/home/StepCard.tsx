@@ -10,7 +10,7 @@ export function StepCard({ n, id, title, guide, extra, cue, className = '', chil
       <MascotCue moment={cue} inView inline className="absolute -top-[52px] end-4 z-10" />
       <header className="mb-4">
         <div className="flex items-center gap-3">
-          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-golden text-lg font-black text-olive">{n}</span>
+          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-golden text-lg font-black text-goldink">{n}</span>
           <h2 id={id} className="min-w-0 flex-1 text-xl font-black leading-tight text-olive">{title}</h2>
           {extra}
         </div>

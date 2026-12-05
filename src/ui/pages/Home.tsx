@@ -70,7 +70,7 @@ export default function Home() {
                   <motion.button type="button" role="radio" aria-checked={on} onClick={() => st.set({ mealType: m })} whileTap={{ scale: 0.97 }} className={`relative block h-[150px] w-[112px] overflow-hidden rounded-[20px] ${on ? 'ring-[3px] ring-golden ring-offset-2 ring-offset-cream' : ''}`}>
                     <Photo src={MEAL_PHOTOS[m]!} className="!absolute inset-0" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-3 pt-8 text-start text-base font-bold text-white">{S.meals[m]}</span>
-                    {on && <span className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-golden text-olive"><Check size={16} aria-hidden /></span>}
+                    {on && <span className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-golden text-goldink"><Check size={16} aria-hidden /></span>}
                   </motion.button>
                 </li>
               );
