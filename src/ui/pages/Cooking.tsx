@@ -346,8 +346,8 @@ export default function Cooking() {
         <footer className="relative z-10 flex w-full shrink-0 gap-2 border-t border-cream/10 bg-olive/85 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 backdrop-blur-sm">
           {started ? (
             <>
-              <Button variant="outlineLight" size="lg" className="min-w-0 flex-1 !px-2 leading-tight" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
-              <Button variant="golden" size="lg" className="min-w-0 flex-1 !px-2 leading-tight" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
+              <Button variant="outlineLight" size="lg" className="min-w-0 flex-1 !h-auto !min-h-14 !px-2 !py-2 leading-tight" disabled={i === 0} onClick={() => go(-1)}><ChevronRight size={20} aria-hidden />{S.cook.prev}</Button>
+              <Button variant="golden" size="lg" className="min-w-0 flex-1 !h-auto !min-h-14 !px-2 !py-2 leading-tight" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
             </>
           ) : (
             <Button variant="golden" size="lg" className="w-full" onClick={() => { saveServings(recipe.id ?? '', shownServings); setStarted(true); }}>{U.cook.start}</Button>
