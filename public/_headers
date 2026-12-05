@@ -15,3 +15,16 @@
 # precache honest (QA round 9).
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# main 2026-12-05: the shell and the worker must never be served from a stale cache. /assets stays immutable (fingerprinted).
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/version.json
+  Cache-Control: no-cache

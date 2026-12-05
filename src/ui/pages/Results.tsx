@@ -22,6 +22,7 @@ import type { Recipe } from '../contract';
 import { goCook } from '../components/ux2/goCook';
 import { STOVE_SCENE } from '../components/stove/stoveFlag';
 import { S } from '../strings/ar';
+import { isColdLoad } from '../lib/coldLoad';
 
 /** Success cue: the mascot and bubble sit in a row right below the first card (never over content); the row opens, then closes when the cue leaves. */
 function SuccessRow() {
@@ -56,6 +57,8 @@ export default function Results() {
   const fav = useFavorites();
   const hist = useHistory();
   const ing = useIngredients();
+  // Old finding 29: nothing picked and nothing found is a cold load, not a bad ingredient list
+  useEffect(() => { if (isColdLoad(ing.selection.length, rec.results.length)) nav('/', { replace: true }); }, [nav, ing.selection.length, rec.results.length]);
   const quota = useQuota();
   const mounted = useRef(true);
   const [aiOn, setAiOn] = useState(false);

@@ -25,6 +25,7 @@ node scripts/build-sw.mjs
 [ -f dist/sw.js ] || { echo 'dist/sw.js missing'; exit 1; }
 trap 'git checkout -- wrangler.toml' EXIT
 sed -i "s/$PREVIEW_KV/$PROD_KV/; /^\[vars\]/a LIBRARY_MULTI = \"1\"\nLIBRARY_ENRICH = \"1\"\nLIBRARY_SERVE_UNREVIEWED = \"1\"\nDISH_AI_ENABLED = \"$DISH_AI\"" wrangler.toml
+printf '{"commit":"%s","built":"%s"}\n' "$SHA" "$(date -u +%FT%TZ)" > dist/version.json
 npx wrangler pages deploy dist --project-name matbakhy --branch main --commit-hash "$SHA"
 curl -fsS https://matbakhy.pages.dev/api/health; echo
 echo "released $SHA. Add a line to RELEASES.md. Rollback: Cloudflare dashboard > Pages > matbakhy > Deployments > pick the previous one > Rollback."

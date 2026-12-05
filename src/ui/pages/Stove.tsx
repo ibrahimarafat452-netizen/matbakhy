@@ -16,6 +16,10 @@ import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
 import { swapState } from './swapRow';
 import { useQuota } from '../hooks/useQuota';
+import { useDishAi } from '../hooks/useDishAi';
+import { aiTagNames, busyCopy } from '../lib/aiTag';
+import { isColdLoad } from '../lib/coldLoad';
+import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
@@ -39,13 +43,13 @@ const IW = 822, IH = 1233;
 
 /** One meta line per card, so the card never overflows: the picks it holds, its own meal when it is a widened dish, and the
  *  «جديدة من سندس» tag for an invented dish (main 2026-12-05: separate lines pushed the tag out of the card). */
-function cardMeta(r: Recipe, st: { selection: { nameAr: string }[]; mealType: string; aiNames: string[] }): string[] {
+function cardMeta(r: Recipe, st: { selection: { nameAr: string }[]; mealType: string; aiNames: string[] }, aiOn: boolean): string[] {
   const out: string[] = [];
   const picks = pickLine(r, st.selection);
   if (picks) out.push(picks);
   const other = otherMealNote(r, st.mealType);
   if (other) out.push(other);
-  if (st.aiNames.includes(r.name)) out.push(U.results.aiTag);
+  if (aiTagNames(st.aiNames, aiOn).includes(r.name)) out.push(U.results.aiTag);
   return out;
 }
 
@@ -66,9 +70,12 @@ function otherMealNote(r: Recipe, meal: string): string {
 export default function Stove() {
   const nav = useNavigate();
   const st = useStore();
-  // UX2: fewest missing ingredients first (full matches, then «ناقصك مكون أو اتنين»); the sort is stable, so equal dishes keep the server order
-  const missing = (r: (typeof st.results)[number]) => (r.matchStatus === 'needs_small_addition' ? r.optionalAdditions?.length ?? 1 : 0);
-  const byMissing = (list: typeof st.results) => list.map((r, i) => ({ r, i })).sort((a, b) => missing(a.r) - missing(b.r) || a.i - b.i).map((x) => x.r);
+  const aiOn = useDishAi();
+  // Old finding 29: a cold load with nothing picked has no dishes to blame, so it goes back to the kitchen
+  useEffect(() => { if (isColdLoad(st.selection.length, st.results.length)) nav('/', { replace: true }); }, [nav, st.selection.length, st.results.length]);
+  // UX2: the server's first answer keeps its order (one dish per pick); a later batch is ordered ready-first
+  const byMissing = readyFirst;
+  const missing = readyRank;
   // UX2: the pot sheet and the cooking mode live in the history entry, so the phone back button steps out of them inside the app
   const ls = useLocation().state as { sel?: number; cooking?: boolean } | null;
   const [selL, setSelL] = useState<number | null>(null);
@@ -113,7 +120,10 @@ export default function Stove() {
   // Dishes already served keep their place (nothing the cook has seen moves), and everything from the current page onward is
   // ordered ready -> missing 1 -> missing 2 across ALL batches, not just inside the batch that arrived (QA 3 2026-12-05: a
   // «غيّرهم» batch restarted at ready dishes).
-  const sorted = UX2 ? [...st.results.slice(0, off), ...byMissing(st.results.slice(off))] : st.results.slice(0, 3);
+  // how many dishes the server's first answer held: those keep the server's spread order (main 2026-12-05)
+  const [spreadEnd, setSpreadEnd] = useState(0);
+  useEffect(() => { if (st.round === 0) setSpreadEnd(st.results.length); }, [st.round, st.results.length]);
+  const sorted = UX2 ? stoveOrder(st.results, off, spreadEnd) : st.results.slice(0, 3);
   const recipes = sorted;
   const [swapBusy, setSwapBusy] = useState(false);
   const [exhausted, setExhausted] = useState(false);
@@ -254,7 +264,7 @@ export default function Stove() {
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <img src={rowImgs[i]} alt="" draggable={false} />
               <div className="nm">{r.name}</div>
-              {UX2 && cardMeta(r, st).length > 0 && <span className="meta">{cardMeta(r, st).join(' · ')}</span>}
+              {UX2 && cardMeta(r, st, aiOn).length > 0 && <span className="meta">{cardMeta(r, st, aiOn).map((m) => <span className="ml" key={m}>{m}</span>)}</span>}
               {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
             </button>
@@ -337,7 +347,7 @@ export default function Stove() {
           {/* library -> AI handover (main 2026-12-04): the line and the label both come from the server's own answer, so the
               button never promises a library page it cannot deliver and never spends a generation the cook did not expect */}
           {swapBusy
-            ? <span className="swapcount" role="status" aria-live="polite">{st.libraryDry ? U.results.thinking : U.results.looking}</span>
+            ? <span className="swapcount" role="status" aria-live="polite">{busyCopy(aiOn, st.libraryDry, U.results)}</span>
             : null}
           {sw.offer === 'disabled'
             ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>

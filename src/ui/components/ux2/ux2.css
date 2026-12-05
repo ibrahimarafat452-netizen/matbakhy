@@ -143,4 +143,6 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
 .ux2 .fridge-stage.zoom.has .shamsoon,.ux2 .fridge-stage.zoom.has .bubble{opacity:0;pointer-events:none}
 
 /* QA 2026-12-05: the card says which picks it holds, and when a dish belongs to another meal. */
-.stove-stage .dish .meta{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#6B5A3E;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* main 2026-12-05: the meta wraps onto short lines (فيه: ... / من الغدا) instead of being cut mid-word; the card is height:auto so it grows */
+.stove-stage .dish .meta{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#6B5A3E;opacity:.9;white-space:normal;overflow-wrap:break-word;line-height:1.35;max-width:100%}
+.stove-stage .dish .meta .ml{display:block}
