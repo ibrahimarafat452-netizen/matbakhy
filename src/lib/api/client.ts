@@ -88,6 +88,10 @@ export async function generateRecipes(req: GenerateRequest, signal?: AbortSignal
     await sleep(800, signal);
     res = await post('/api/recipes/generate', req, signal, await freshToken());
   }
+  // 404/405 from the host means no function is serving this path at all (measured 2026-12-05: POST /api/recipes/generate
+  // answered a bare 405 with an empty body while the Workers incident was on). That is a missing server, not a refusal:
+  // treat it like a dropped connection so the library on the phone answers instead of the error screen.
+  if (res.status === 404 || res.status === 405) throw new ApiError('NETWORK', '', res.status);
   if (!res.ok) throw await parseError(res);
   ev('generate');
   // A 200 that is not JSON means the request never reached our function: the host answered with the app shell (measured
