@@ -218,10 +218,12 @@ function takeReady(): string | null {
 /** Returns a fresh single-use token, or null when Turnstile is not configured or could not be minted. */
 export async function getTurnstileToken(): Promise<string | null> {
   if (!SITE_KEY) return null;
-  // The token guards the AI path only. While the server says the dish AI is off, a tap-time mint would only raise a visible
-  // challenge card over the app for a token nothing uses (owner 2026-12-05: the card sat over the dish story sheet): send
-  // without one, exactly as a phone whose mint failed already does. When dishAI reads true the mint happens as before.
-  if (dishAiOn === false) return null;
+  // main 2026-12-05, launch blocker: the token guards the AI path only, and nothing on the browse path may mount a widget
+  // or reveal a challenge. QA saw the panel on /stove four times out of four, over «اختار حلتك!», because a tap-time mint
+  // ran while /api/health could not be read and dishAiOn was null. Now a token is used only when the server has actually
+  // said the dish AI is on; in every other state (off, unknown, unreachable) the request goes without one and the library
+  // answers. Nothing is minted here, so no container is ever added to the page from a tap.
+  if (dishAiOn !== true) return null;
   // Never make a real user wait long: use a ready token, else wait for the in-flight/new mint for at most
   // WAIT_BUDGET_MS. The mint keeps running in the background, so the next tap usually finds a token.
   if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
@@ -237,7 +239,8 @@ export async function getTurnstileToken(): Promise<string | null> {
     if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
     const left = deadline - Date.now();
     if (left <= 0) break;
-    await Promise.race([startMint(true), new Promise<null>((r) => setTimeout(() => r(null), left))]);
+    // silent only: a mint started from a tap never reveals a challenge (the AI surface, when it exists, asks for one itself)
+    await Promise.race([startMint(false), new Promise<null>((r) => setTimeout(() => r(null), left))]);
   }
   return null;
 }
