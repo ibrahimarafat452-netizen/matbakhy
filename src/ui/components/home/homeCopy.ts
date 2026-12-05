@@ -12,7 +12,7 @@ export const HOME_COPY = {
   tipText: 'اختار المكونات اللي عندك وهنظبط لك الوصفة على قدها', // neutral until image-match lands; then use the spec text
   dish: {
     label: 'اكتب اسم أكلتك',
-    placeholder: 'اكتب اسم الأكلة',
+    placeholder: 'اسم الأكلة',
     clear: 'امسح',
     close: 'اقفل',
     none: 'مفيش أكلة بالاسم ده عندنا',

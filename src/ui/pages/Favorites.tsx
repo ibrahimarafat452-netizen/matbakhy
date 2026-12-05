@@ -19,7 +19,7 @@ export default function Favorites() {
   const list = state === 'empty' ? [] : favorites;
   return (
     <div className={`min-h-dvh pb-[150px]${UX2 ? ' dp' : ''}`}>
-      {WORLD ? <TopBar title={S.favorites.title} onBack={() => nav('/settings')} /> : (
+      {WORLD ? <TopBar title={S.favorites.title} onBack={() => ((window.history.state as { idx?: number } | null)?.idx ?? 0) > 0 ? nav(-1) : nav('/')} /> : (
         <header className="flex h-16 items-center justify-between ps-6 pe-4"><h1 className="text-[28px] font-bold">{S.favorites.title}</h1><GearButton /></header>
       )}
       {state === 'loading' ? (

@@ -4,7 +4,7 @@ import { UX2, WORLD, WORLD_PATHS } from '../world/worldFlag';
 import { S } from '../../strings/ar';
 import './ux2.css';
 
-/** Always-visible settings gear on every kitchen-world screen (owner review: settings were not discoverable). A real 48px target,
+/** Always-visible settings gear on every kitchen-world screen (owner review: settings were not discoverable). A real 44px target (measured 44x44 at 390 and 360),
  *  top corner opposite the back/chips bar. Settings keeps the back path (history), so returning lands on the same screen. */
 export function GearFab() {
   const nav = useNavigate();

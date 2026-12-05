@@ -1,6 +1,6 @@
 /** The dish-card toggle and the fridge chip labels, each in one place (main 2026-12-03: wording stays as it was). */
 export const COMPLETE_LABEL = 'كمّل سفرتك';
-export const SPREAD_WORD = 'سفرة';
+export const SPREAD_WORD = 'سفرة كاملة';
 
 export const SP = {
   title: COMPLETE_LABEL,
