@@ -51,11 +51,14 @@ NONFOOD = re.compile(r'اسياخ|اعواد اسنان|اعواد خشب|خيط
 GARNISH = re.compile(r'للتزيين|للتقديم|لدهان|للدهان|للرش|رشه|اختياري|اختياريه|حسب الرغبه|حسب رغب|حسب العيله|حسب الحاجه')
 SALTISH = re.compile(r'(^| )ملح( |$)|ملح وفلفل|ملح حسب|رشه ملح|ملحه|ملح فلفل|ملح بحذر|ملح صلص|ملح خشن|ملح ناعم')
 
+FRY_DEEP_EXPLICIT = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت')
 FRY_DEEP = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت|'
                       r'(اقلي|اقله|نقلي|نقله|يقلي|يقله|تقلي|تقله|هنقلي|تحمير|نحمر|يحمر|تحمر|حمّر|محمر)[^.]{0,25}زيت')
 # norm() drops the shadda, so «حمّره» arrives as «حمره»: match the verb with its suffix
 FRY_WORD = re.compile(r'حمره|حمرها|حمرهم|حمره|حمري|تحمير|محمر|يتحمر|مقلي|يقلي|اقلي|نقلي|تقلي|يتقلي|قلي')
 FRY_FOOD = re.compile(r'باذنجان|بطاطس|عيش|خبز|رغيف|ارغف')
+# «شوّح / حمّر في معلقة زيت» names the spoon: a sauté, not frying. The oil is still counted in R2 (main 2026-12-05: tb-007, wd-044).
+SPOON = re.compile(r'ملعقه|معلقه|ملعقتين|معلقتين|ملعقتي|معلقتي|ملاعق|معالق')
 FAT_WORD = re.compile(r'زيت|سمن|زبده|زبدة')
 
 # groups for R6 / R5, matched on the ingredient name
@@ -182,8 +185,10 @@ def judge(d):
     for s in (rec.get('steps') or []):
         t = re.sub(r'\([^)]*\)', ' ', norm(s.get('instruction', '')))
         clauses += [c for c in re.split(r'[.،؛]', t) if c.strip()]
-    browned = [c for c in clauses if FRY_WORD.search(c) and FRY_FOOD.search(c) and FAT_WORD.search(c)]
-    if FRY_DEEP.search(steps) or browned or has(name, 'مقلي|بانيه|فرايد') \
+    browned = [c for c in clauses if FRY_WORD.search(c) and FRY_FOOD.search(c) and FAT_WORD.search(c) and not SPOON.search(c)]
+    deep_hit = any(FRY_DEEP.search(c) and not (SPOON.search(c) and not FRY_DEEP_EXPLICIT.search(c)) for c in clauses)
+    # «أرز مقلي» is fried rice, stirred in a spoon of oil, not a fried dish (main 2026-12-05: wd-043)
+    if deep_hit or browned or has(re.sub('ارز مقلي', 'ارز', norm(name)), 'مقلي|بانيه|فرايد') \
        or any(has(i.get('name') or '', 'مقلي|بانيه') for i in ings):
         return fail('R1', 'قلي أو تحمير في زيت' + (' — ' + browned[0][:60] if browned else ''))
     if missing: return fail('data', 'ناقص بيانات: ' + ', '.join(missing[:4]))
