@@ -25,10 +25,14 @@ export const W = {
   error: { generic: 'حصلت مشكلة... جرّب تاني', offline: 'يبدو إن النت فصل... جرّب تاني لما يرجع' },
 } as const;
 
+// main 2026-12-05: the count chips use Arabic-Indic digits like the rest of the app (the /map story, the stove
+// context, the fridge counts), not Latin ones. The duals stay words - «مكونين» / «فردين» - because a numeral plus a
+// plural reads wrong in Egyptian Arabic at 2; from three to ten the plural form, above ten the singular.
+const arCount = (n: number): string => n.toLocaleString('ar-EG');
 /** «{n} مكونات» / «مكون واحد» / «مكونين» (copy §3) */
-export const ingChip = (n: number): string => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : `${n} مكونات`);
-/** «{n} فرد» / «فرد واحد» / «فردين» */
-export const servChip = (n: number): string => (n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : `${n} فرد`);
+export const ingChip = (n: number): string => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : `${arCount(n)} ${n <= 10 ? 'مكونات' : 'مكون'}`);
+/** «{n} أفراد» / «فرد واحد» / «فردين» */
+export const servChip = (n: number): string => (n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : `${arCount(n)} ${n <= 10 ? 'أفراد' : 'فرد'}`);
 /** «{n} أيام ورا بعض!» / «أول يوم في السلسلة!» / «يومين ورا بعض!» */
 
 export type DayPeriod = 'morning' | 'noon' | 'evening' | 'night';
