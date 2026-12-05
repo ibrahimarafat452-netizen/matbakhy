@@ -28,6 +28,7 @@ SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount (n
 PICKLE = re.compile(r'مخلل|طرشي|طراشي|كبيس|محلول ملح|محلول مالح')
 PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|تيركي|تيركى|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
 BREAD_LINE = re.compile(r'عيش|خبز|رغيف|ارغف|فينو|توست')
+SWEET_POTATO = re.compile(r'بطاطا حلو|بطاطس حلو')
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 # A pattern and a name must be written the same way before they are compared: the names are normalised (ة->ه, أ/إ/آ->ا,
 # ى->ي) but the table's patterns were compiled raw, so «بطاطا حلوة» never matched «بطاطا حلوه» and «بطاطا» fell through to
@@ -157,7 +158,8 @@ def judge(d):
         if WATER.search(n) or SPICEY.search(n): continue
         core += g
         pp = g
-        if G_STARCH.search(n):  grp['starch'] += pp
+        if SWEET_POTATO.search(n): grp['veg'] += pp   # a starchy vegetable, not a refined starch (main 2026-12-05: tb-103)
+        elif G_STARCH.search(n):  grp['starch'] += pp
         elif G_LEGUME.search(n): grp['legume'] += pp
         elif G_RED.search(n):    grp['red'] += pp
         elif G_LEAN.search(n):   grp['lean'] += pp
