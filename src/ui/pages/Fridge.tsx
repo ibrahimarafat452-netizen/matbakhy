@@ -233,9 +233,8 @@ export default function Fridge() {
         // owner ruling 2026-12-04 (via main): one button in the bar. «كمّل» brings the preferences step up by itself -
         // servings once, the five chips, then «يلا نشوف هنعمل إيه» - because a filter behind an icon is a filter nobody
         // finds. The bar carries no stepper and no icon any more.
-        <div className="fbar" aria-hidden={!open || sheet}>
-          {/* nothing picked: the bar stays up and says what is missing, instead of vanishing and leaving the cook with no next step */}
-          <button type="button" className="fbar-go" disabled={!picked.length} tabIndex={open && !sheet ? 0 : -1} onClick={() => setSheet(true)}>{picked.length ? S.fridge.barGo : S.fridge.pickOne}</button>
+        <div className="fbar" aria-hidden={!open || !picked.length || sheet}>
+          <button type="button" className="fbar-go" onClick={() => setSheet(true)}>{S.fridge.barGo}</button>
         </div>
       ) : (
         <button type="button" className="next" onClick={() => setSheet(true)}>{S.fridge.next}</button>

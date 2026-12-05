@@ -83,7 +83,7 @@ export const S = {
     openBubble: 'قلّب في التلاجة!', kitchenAsk: 'إيه اللي عندك في المطبخ؟', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', pickedCount: (n: number) => (n === 0 ? 'اختار مكوناتك' : n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n} مكونات` : `${n} مكون`), catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', catCount: (n: number) => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n} مكونات` : `${n} مكون`),
     picked: 'اختيار حلو!', next: 'كمّل ⬅', sheetTitle: 'آخر حاجة ونبدأ',
     servingsQ: 'هتطبخ لكام فرد؟', servingsUnit: 'أفراد', fewer: 'قلّل', more: 'زوّد',
-    prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل', pickOne: 'اختار مكوّن واحد على الأقل',
+    prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل',
   },
   stove: {
     title: 'البوتاجاز', context: (meal: string, n: number) => `${meal} · ${n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : n <= 10 ? `${n} أفراد` : `${n} فرد`}`, back: '↩ التلاجة',
