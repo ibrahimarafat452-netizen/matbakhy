@@ -26,11 +26,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const [page, setPage] = useState(0);
   // One rule decides the page size: start with room for a full screen of rows and drop one until the rendered rows fit the
   // sheet. Two estimators fighting each other was what left a small screen cutting its last row (main 2026-12-05).
-  const [perPage, setPerPage] = useState(12);
+  const perPage = 10; // fixed: ten rows a page on every screen, 390 included (Ibrahim via main 2026-12-05); no fit-to-sheet shrinking
   // The page size is whatever fits the sheet on this screen (Ibrahim, main 2026-12-05): the sheet takes about 85% of the
   // height and every row of the page is shown whole - no scrollbar inside the list, no row cut in half, and «1 من 56»
   // counts the pages that size actually makes.
-  const listRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<DishEntry[] | null>(null);
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -58,28 +57,6 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const typed = q.trim().length >= 2;
   const miss = typed && index !== null && hits.length === 0;
   const near = useMemo(() => (miss && index ? closestDishes(index, q, 4) : []), [miss, index, q]);
-
-  useEffect(() => {
-    const onResize = () => setPerPage(12);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  // A hard guarantee on top of the estimate: if the rows that were rendered do not fit the box, drop one until they do.
-  // Measurement alone left a small screen cutting its last row (main 2026-12-05).
-  useEffect(() => {
-    const el = listRef.current;
-    if (!el) return;
-    let raf = 0;
-    let guard = 0;
-    const check = () => {
-      if (el.scrollHeight > el.clientHeight + 1 && perPage > 3 && guard < 12) { guard += 1; setPerPage((p) => Math.max(3, p - 1)); return; }
-      raf = requestAnimationFrame(check);
-    };
-    raf = requestAnimationFrame(check);
-    return () => cancelAnimationFrame(raf);
-  }, [perPage, q, hits.length]);
-
 
   const open = async (id: string, confirmed = false) => {
     if (busy) return;
@@ -135,9 +112,9 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       <p className="mb-2 text-sm text-ink-soft">{C.placeholder}</p>
       <div className="relative w-[260px] max-w-full">
         <Search size={20} aria-hidden className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); setPage(0); setPerPage(12); }} aria-labelledby="dish-h"
+        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); setPage(0); }} aria-labelledby="dish-h"
           className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
-        {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); setPage(0); setPerPage(12); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
+        {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); setPage(0); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>
       {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
@@ -145,7 +122,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
         <div className="relative flex min-h-0 flex-1 flex-col">
           {/* the page holds exactly the rows that fit the sheet on this screen, so nothing is cut and no scrollbar shows
               (Ibrahim, main 2026-12-05) */}
-          <div key={shown} ref={listRef} className="no-sb min-h-0 flex-1 overflow-hidden" data-testid="dish-rows">
+          <div key={shown} className="no-sb min-h-0 flex-1 overflow-y-auto" data-testid="dish-rows">
             {/* the rows share the box so the page fills the sheet instead of leaving a gap under the last row
                 (Ibrahim, main 2026-12-05) */}
             <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
