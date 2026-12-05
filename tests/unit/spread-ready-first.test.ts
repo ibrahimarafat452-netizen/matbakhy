@@ -80,3 +80,22 @@ describe('sweet pastries and staples (QA 4, 2026-12-05)', () => {
     expect(ui.TAXONOMY.find((i) => i.id === 'olive_oil')!.role).toBe('pantry');
   });
 });
+
+// Main decision 2026-12-05: in a multi-pick every pick gets an answer. Dinner ملوخية+سجق+بامية used to come back as one
+// card (سجق بالصلصة) because the meal gate kept only the dish of one pick; ملوخية and بامية have ready dishes one meal over.
+describe('a multi-pick answers every pick', () => {
+  const uses = (e: { coreIds: string[]; allIds?: string[] }, id: string) => (e.allIds ?? e.coreIds).includes(id);
+  it('brings a ready dish for each pick whose dishes sit one meal over', () => {
+    const c = buildContext(req(['ملوخية', 'سجق', 'بامية']));
+    const r = multiLibrary(c, INDEX, false);
+    const all = [...r.strong, ...r.near];
+    expect(all.some((e) => uses(e, 'molokhia'))).toBe(true);
+    expect(all.some((e) => uses(e, 'okra'))).toBe(true);
+    expect(r.strong.length).toBeGreaterThanOrEqual(2);
+  });
+  it('a pick-named dish still leads for its own pick', () => {
+    const c = buildContext(req(['طماطم', 'خيار'], { mealType: 'lunch' }));
+    const r = multiLibrary(c, INDEX, false);
+    expect([...r.strong, ...r.near][0]?.name ?? '').toContain('طماطم');
+  });
+});

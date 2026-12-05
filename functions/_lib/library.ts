@@ -558,6 +558,27 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     .sort(byZone); // zones first (stable): 1 missing, then 2; the order above holds inside each zone
   strong = narrowToMeal(strong, ctx.mealType);
   near = narrowToMeal(near, ctx.mealType);
+  // Main decision 2026-12-05: every pick gets an answer, one pick at a time. In a multi-pick the meal gate kept only the
+  // dish of one pick (dinner ملوخية+سجق+بامية answered with سجق بالصلصة alone, though ملوخية and بامية each have ready
+  // dishes one meal over). A pick with no dish left steps to the nearest meal, ready first, and a dish whose NAME carries
+  // the pick leads inside its own pick. Nothing is invented: same index, same ready test, same sweet and exclusion rules.
+  {
+    const ids = (e: LibraryIndexEntry) => e.allIds ?? e.coreIds;
+    const covered = new Set<string>();
+    for (const e of [...strong.map((c) => c.e), ...near.map((c) => c.e)]) for (const id of ids(e)) if (sel.has(id)) covered.add(id);
+    const stranded = [...sel].filter((id) => !covered.has(id));
+    if (stranded.length) {
+      const excludedNames = new Set(ctx.excluded.map(exclusionKey));
+      const extraReady = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have)
+        && !excludedNames.has(exclusionKey(e.name)) && (!sweetLike(e) || ids(e).some((id) => stranded.includes(id) && inTitle(e.name, id)))
+        && e.coreIds.every((id) => have.has(id)) && ids(e).some((id) => stranded.includes(id))
+        && !strong.some((x) => x.e.id === e.id) && !near.some((x) => x.e.id === e.id));
+      const named = (e: LibraryIndexEntry) => Number(ids(e).some((id) => stranded.includes(id) && inTitle(e.name, id)));
+      const ordered = extraReady.slice().sort((a, b) => named(b) - named(a) || mealRankOf(a, ctx.mealType) - mealRankOf(b, ctx.mealType));
+      const extras: Cand[] = ordered.map((e) => ({ e, missing: 0, used: ids(e).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
+      if (extras.length) strong = strong.concat(extras);
+    }
+  }
   let dropped: string[] = heartyDropped ? ['hearty'] : [];
   if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
     // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
