@@ -215,8 +215,22 @@ function searchMeal(index: DishEntry[], query: string, type: MealType, limit: nu
   const rankFor = (id: string) => { const e = pool.find((x) => x.id === id); return e ? rankOf(type, e) : 1; };
   const head = [...named.values()].sort((a, b) => b.score - a.score || rankFor(a.id) - rankFor(b.id) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
   const filler = pool.filter((e) => !named.has(e.id))
-    .sort((a, b) => (type === 'breakfast' ? breakfastHead(a.name) - breakfastHead(b.name) : 0) || rankOf(type, a) - rankOf(type, b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
+    .sort((a, b) => rankOf(type, a) - rankOf(type, b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
     .map((e) => ({ id: e.id, name: e.name, score: 40, via: 'meal' as const }));
+  // breakfast reads in Ibrahim's order - one فول, one طعمية, one egg dish, one cheese, one فطير, then the second of each - so
+  // page one is a breakfast and not eight bowls of فول (main 2026-12-05)
+  if (type === 'breakfast') {
+    const seen = new Map<number, number>();
+    const key = new Map<string, number>();
+    for (const f of filler) {
+      const h = breakfastHead(f.name);
+      if (h === BREAKFAST_HEAD.length) { key.set(f.id, 99); continue; }
+      const r = seen.get(h) ?? 0;
+      seen.set(h, r + 1);
+      key.set(f.id, r * 10 + h);
+    }
+    filler.sort((a, b) => (key.get(a.id) ?? 99) - (key.get(b.id) ?? 99));
+  }
   // total: how many dishes this meal word actually has, so the sheet can say «فطار · 115 طبق» instead of six silent rows
   const total = rest ? head.length : pool.length;
   return { hits: [...head.map((h) => ({ ...h, via: 'name' as const })), ...filler].slice(0, limit), total };
