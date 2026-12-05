@@ -163,18 +163,23 @@ Pages keeps every previous deployment. Two options:
 
 Option 2 leaves the repo unchanged; follow it with option 1 so `main` matches what users see.
 
-## Routing hazard: a file at the site root is served ahead of Functions
+## Routing: what a root file changes, and what it does not
 
-2026-12-05, five hours of downtime: `public/404.html` (added in 1c51850 for a nicer 404 page) made
-Cloudflare Pages answer **every** function route with that page and a 404 status. `/api/health`,
-`/api/quota`, `/internal/notes` all returned the static 404 page, while the same functions bundle
-answered 200 JSON on a deployment without the file. Wrangler still reported the functions bundle as
-uploaded and the Pages API still reported `uses_functions: true`, so neither log tells you.
+Measured on 2026-12-05 across all 100 deployments of this project.
 
-Rule: before a new file is added at the site root (404.html, a favicon, robots.txt, anything Cloudflare
-may serve as a static fallback), deploy it to a throwaway preview branch and check
-`GET /api/health` there. If it does not answer JSON, the file is shadowing Functions and must not ship.
+The API has never been served in production. `GET /api/health` has never returned JSON from this
+project: on every deployment it returned either the app shell at 200 (deployments without a root
+`404.html`) or the 404 page at 404 (deployments with one). `wrangler pages deploy` reports
+"Uploading Functions bundle", the Pages API reports the deployment with `uses_functions: true`, and
+`wrangler pages functions build` compiles the bundle with the `api/health` route in it, so neither the
+build log nor the project metadata tells you the Functions are not being invoked. An explicit
+`_routes.json` with `include: ["/*"]` does not change it either.
 
-Proof it was the file and not the redirects or the bundle, from today's build:
-- same bundle, `public/404.html` removed -> `/api/health` 200 JSON
-- same bundle, `404.html` present, older `_redirects` restored -> `/api/health` 404
+What a root `404.html` does change is the static fallback's status: with it, an unmatched path is a
+404 with that page; without it, an unmatched path is the app shell at 200. Keep the 404 page: a
+truthful 404 is a better signal than a 200 that is HTML, and the app's client treats both as "no
+server" (7a985c5, 8c8ca30).
+
+Rule: a new file at the site root changes the fallback for every path that is not a static asset, so
+deploy it to a throwaway preview branch and check `GET /api/health` there before it ships - including
+when Functions are already broken, because the status it returns is the only signal clients get.
