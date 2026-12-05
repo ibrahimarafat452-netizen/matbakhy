@@ -9,6 +9,8 @@ import { useNavigate } from 'react-router-dom';
 import { generateRecipes } from '@/lib/api/client';
 import type { Recipe } from '@/lib/recipe-engine/schema';
 import { goCook } from '../components/ux2/goCook';
+import { U } from '../components/ux2/copy';
+import { Button } from '../components/ui/Button';
 import { cacheRecipes, type StoredRecipe } from '@/services/storage';
 import { useStore } from '../app/store';
 import { FAGENY } from '../components/fageny/fagenyFlag';
@@ -148,7 +150,8 @@ export default function Fageny() {
           <img className="fageny-dish" src={img} alt="" draggable={false} />
           {!(UX2 && !fantasy) && <div><span className="fageny-badge">{fantasy ? S.fageny.badgeFantasy : S.fageny.badgeLibrary}</span></div>}
           <h2 className="fageny-dishname">{name}</h2>
-          <button type="button" className="fageny-btn fageny-btn-p" onClick={cook}>{S.fageny.cook}</button>
+          {/* QA 2026-12-05: the third door to the same cooking screen. Same word and same gold pill as the results sheet and /cook. */}
+          <Button variant="golden" size="lg" className="mb-[7px] w-full" onClick={cook}>{U.cook.start}</Button>
           <button type="button" className="fageny-btn fageny-btn-g" onClick={replay}>{S.fageny.replay}</button>
         </div>
       )}
