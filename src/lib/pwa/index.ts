@@ -63,6 +63,10 @@ export function registerSW(): void {
     }
     // and look for a new build straight away instead of only after the first minute
     void reg.update().then(showIfWaiting).catch(() => {});
+    // main 2026-12-05: the banner must not depend on catching one updatefound event either - a registration that was
+    // already installing when this page asked for an update never fires it here. Reading the registration is local and
+    // cheap, so check it every few seconds; that is the only path that cannot be missed.
+    window.setInterval(showIfWaiting, 3000);
   });
 }
 
