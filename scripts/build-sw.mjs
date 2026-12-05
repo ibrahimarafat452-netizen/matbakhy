@@ -181,7 +181,7 @@ self.addEventListener('activate', (e) => {
   // the page hung). The warm runs from a message the page sends once it is loaded, and from a controlled navigation.
 });
 self.addEventListener('message', (e) => {
-  if (e.data === 'SKIP_WAITING') self.skipWaiting();
+  if (e.data === 'SKIP_WAITING') { self.skipWaiting(); try { e.source && e.source.postMessage('SKIP_ACK'); } catch (x) { /* no client to answer */ } }
   // the page asks for the warm once it is loaded and controlled: a real lifetime for it, without blocking activation
   if (e.data === 'WARM') e.waitUntil(fillPending());
   if (e.data && e.data.type === 'reminder:check') e.waitUntil(maybeShowReminder());

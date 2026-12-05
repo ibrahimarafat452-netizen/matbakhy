@@ -71,7 +71,14 @@ export function registerSW(): void {
 }
 
 export function applyUpdate(): void {
-  state.waiting?.postMessage('SKIP_WAITING');
+  // main 2026-12-05: a tap that throws must never be silent - a redundant ServiceWorker object makes postMessage raise
+  // InvalidStateError and the button then does nothing at all. Retry a few times too: a worker that has just reached
+  // `waiting` can still be finishing its install, and a message sent in that window is dropped.
+  const w = state.waiting;
+  if (!w) return;
+  const send = () => { try { w.postMessage('SKIP_WAITING'); return true; } catch (err) { console.warn('[pwa] SKIP_WAITING failed', err); return false; } };
+  send();
+  for (let i = 1; i <= 4; i += 1) window.setTimeout(send, i * 400);
 }
 
 export function useUpdateAvailable(): boolean {
