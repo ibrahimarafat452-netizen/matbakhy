@@ -20,6 +20,7 @@ import { busyCopy } from '../lib/aiTag';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
+import { HEALTHY_CONDITION } from '../components/recipe/healthyConditions';
 import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { Loader2 } from 'lucide-react';
@@ -303,6 +304,9 @@ export default function Stove() {
                   not only inside the opened sheet. Decoration: px, never rem, so the phone's text size cannot grow it. */}
               {isFav(r.id) && <><span className="fav" aria-hidden>♥</span><span className="sr-only">{S.favorites.title}</span></>}
               <CardName text={cardTitle(r)} />
+              {/* main 2026-12-05 (Ibrahim): with the صحي filter on, a dish that is healthy only with a catch says the catch under its name,
+                  so nobody presses صحي and gets a dish that is not healthy as it stands. Full text, never cut. */}
+              {st.prefs.healthy && HEALTHY_CONDITION[r.id] && <div className="cond" data-testid="card-condition">{HEALTHY_CONDITION[r.id]}</div>}
               {/* owner 2026-12-05: the chip row keeps its height whether or not a card has a chip, so a dish with nothing
                   missing lines up with one that is missing something. The slot is always there; only its contents vary. */}
               <div className="meta">

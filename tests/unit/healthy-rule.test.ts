@@ -1,41 +1,23 @@
 import { describe, it, expect } from 'vitest';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { dishTagsSchema } from '../../src/contract/library';
 import golden from '../../scripts/healthy-golden.json';
+import { HEALTHY_CONDITION } from '../../src/ui/components/recipe/healthyConditions';
 
-// The healthy tag comes from one place: scripts/healthy-rule.py, the reference
-// implementation. This test runs it over public/library/dish/*.json and checks
-// the verdicts still match the checked-in golden set, so neither a rule edit nor
-// a dish-data edit can move the healthy list without someone updating the golden.
-
-type Row = { id: string; verdict: string; reason: string; code: string };
-const rows: Row[] = JSON.parse(
-  execFileSync('python3', ['scripts/healthy-rule.py', '--json'], {
-    encoding: 'utf8',
-    maxBuffer: 64 * 1024 * 1024,
-  }),
-);
-const healthy = rows
-  .filter((r) => r.verdict === 'صحي')
-  .map((r) => r.id)
-  .sort();
-
-describe('healthy rule (reference implementation)', () => {
-  it('gives every dish a verdict and matches the golden healthy set', () => {
-    expect(rows).toHaveLength(golden.total);
-    expect(rows.every((r) => r.verdict === 'صحي' || r.verdict === 'مش صحي')).toBe(true);
-    expect(healthy).toEqual([...golden.healthy].sort());
+// The doctors are the only judge (Ibrahim via main 2026-12-05). The healthy flag and its condition come from ONE file,
+// matbakhy-healthy-final-640-7b1e42c9.json (337 healthy = 145 without a condition + 192 with one), applied once.
+// scripts/healthy-rule.py is evidence for the reviewers now, not the source of the flag.
+describe('healthy flags = the doctors final file', () => {
+  const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
+  const fromTags = tags.filter((t) => t.healthy).map((t) => t.id).sort();
+  it('tags.json healthy flags equal the golden list (337 of 640)', () => {
+    expect(tags).toHaveLength(golden.total);
+    expect(golden.healthy).toHaveLength(337);
+    expect(fromTags).toEqual([...golden.healthy].sort());
   });
-
-  // Published 2026-12-05 with the owner's approval: tags.json now carries exactly
-  // the script's healthy set, so this stays on and guards the two from drifting.
-  it('tags.json healthy flags equal the script output', () => {
-    const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
-    const fromTags = tags
-      .filter((t) => t.healthy)
-      .map((t) => t.id)
-      .sort();
-    expect(fromTags).toEqual(healthy);
+  it('a condition exists only for a healthy dish, 192 of them', () => {
+    const ids = Object.keys(HEALTHY_CONDITION);
+    expect(ids).toHaveLength(192);
+    for (const id of ids) { expect(golden.healthy.includes(id), id).toBe(true); expect(HEALTHY_CONDITION[id]!.length, id).toBeGreaterThan(5); }
   });
 });

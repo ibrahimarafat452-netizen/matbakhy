@@ -30,8 +30,9 @@ afterAll(() => { vi.useRealTimers(); });
 
 describe('meal gate: with no meal picked (أي وقت) no single-meal dish is hidden by its tag (bug 1)', () => {
   it('every dish tagged for exactly one meal is shown for any-time when its own ingredient set is picked and nothing else competes', () => {
+    // desserts are a name-search family (dessertRule.ts, owner 2026-12-05): their meal routes are not this test's subject
     // dishes that share a family with another dish on the same ingredients are covered by the dedupe rule; the meal tag must never be the reason
-    const single = index.filter((e) => e.kind !== 'side' && e.hasContent && (e.mealTypes ?? []).length === 1 && !(e.mealTypes ?? []).includes('pickles' as never));
+    const single = index.filter((e) => e.kind !== 'side' && e.dishType !== 'dessert' && e.hasContent && (e.mealTypes ?? []).length === 1 && !(e.mealTypes ?? []).includes('pickles' as never));
     let hiddenByMeal = 0;
     for (const e of single) {
       const keys = e.coreIds.filter((i) => !['salt', 'water', 'oil', 'sugar'].includes(i));

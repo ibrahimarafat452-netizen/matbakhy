@@ -17,26 +17,26 @@ const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.j
 const by = new Map(tags.map((x) => [x.id, x]));
 const list = idx.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy } : e; });
 const ctx = (keys: string[]): Context => ({ selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantryKeys: new Set(), servings: 4, quick: false, excluded: [], mealType: 'lunch' } as unknown as Context);
-const NAMES: Record<string, string> = { liver: 'كبدة', fish: 'سمك', shrimp: 'جمبري', rice: 'رز', garlic: 'توم' };
+const NAMES: Record<string, string> = { liver: 'كبدة', tuna: 'تونة', fish: 'سمك', shrimp: 'جمبري', rice: 'رز', garlic: 'توم' };
 const phone = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>) => matchOnPhone({ ingredients: picks.map((id) => ({ name: NAMES[id] ?? id, id })), pantryIngredients: [], mealType: 'lunch', servings: 4, preferences: prefs, excludedRecipeNames: [], count: 3 } as any, list as any);
 const server = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>) => multiLibrary(ctx(picks), list as never, true, 8, 6, prefs as never);
 const ALL = { healthy: true, quick: true, economy: true };
 
 describe('multi-chip: nothing is dropped in silence', () => {
-  it('كبدة + صحي+سريع+اقتصادي: empty on the server and on the phone, never a dish that fails a chip', () => {
-    const s = server(['liver'], ALL);
+  it('تونة + صحي+سريع+اقتصادي: empty on the server and on the phone, never a dish that fails a chip', () => {
+    const s = server(['tuna'], ALL);
     expect([...s.strong, ...s.near]).toEqual([]);
     expect(s.dropped).toEqual([]);
-    const p = phone(['liver'], ALL);
+    const p = phone(['tuna'], ALL);
     expect([...p.strong, ...p.near]).toEqual([]);
     expect(p.dropped).toEqual([]);
   });
 
-  it('كبدة + صحي+سريع: empty on both paths', () => {
-    const s = server(['liver'], { healthy: true, quick: true });
+  it('تونة + صحي+سريع: empty on both paths', () => {
+    const s = server(['tuna'], { healthy: true, quick: true });
     expect([...s.strong, ...s.near]).toEqual([]);
     expect(s.dropped).toEqual([]);
-    const p = phone(['liver'], { healthy: true, quick: true });
+    const p = phone(['tuna'], { healthy: true, quick: true });
     expect([...p.strong, ...p.near]).toEqual([]);
   });
 
@@ -92,7 +92,7 @@ describe('multi-chip through handleGenerate', () => {
   const env = (): any => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 's', ALLOWED_ORIGIN: 'https://x', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' });
 
   it('كبدة + الصلاتة: 422 with no dish at all', async () => {
-    const body: any = validBody({ ingredients: [{ name: 'كبدة' }], mealType: 'lunch', count: 3, preferences: ALL });
+    const body: any = validBody({ ingredients: [{ name: 'تونة' }], mealType: 'lunch', count: 3, preferences: ALL });
     const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
     const b: any = await res.json();
     expect(res.status).toBe(422);
