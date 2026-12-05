@@ -1,6 +1,8 @@
 // Post-build service worker generator ("equivalent" of Workbox, zero dependencies, fully auditable).
 // Precaches the app shell + hashed assets, runtime-caches static GETs, NEVER caches /api/*,
 // navigation falls back to the cached shell when offline. Runs after `vite build` (npm run build).
+// 2026-12-05: the precache is the shell and the index only (72 entries). Dish text, art and social images are fetched on
+// first view and filled by a capped idle warm, so a fresh install never races the first screen for the connection.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
