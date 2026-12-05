@@ -21,5 +21,8 @@
 /d/:id / 200
 /d/* / 200
 
+# 2026-12-05: /search was never a route - a stale 200 shell got cached there; send it home instead
+/search / 301
+
 # the removed duplicate dish: any stale link lands on the app, not on a cached file (main 2026-12-04)
 /library/dish/mt-081.json / 301
