@@ -2,8 +2,11 @@
 """Healthy tag - rule v4. Deterministic, per serving, applies to any recipe.
 
 SOURCE OF TRUTH. This file is the independent reviewer's reference implementation,
-copied verbatim. The only changes are the matcher import path (same directory) and
-the __main__ block, which reads the repo's dish JSONs instead of /tmp. Do not tune
+copied verbatim, plus one classifier fix the owner approved on 2026-12-05:
+«مفروم» no longer means red meat (minced onion, garlic, parsley and molokhia were
+counted as beef); «لحمة مفرومة» still matches لحم. Everything else is unchanged.
+The other changes are the matcher import path (same directory) and the __main__
+block, which reads the repo's dish JSONs instead of /tmp. Do not tune
 the rule to raise the count: fix the dish data instead.
 """
 import json, re, glob, sys, os
@@ -38,7 +41,7 @@ def cls(n):
     if has(n,'بيض'): return 'egg'
     if has(n,'فراخ|فرخه|دجاج|صدور|وراك'): return 'poultry'
     if has(n,'سمك|جمبري|بلطي|بوري|سلمون|تونه|ماكريل|سردين|كابوريا|كاليماري'): return 'fish'
-    if has(n,'لحم|كفته|بتلو|ضاني|بقري|ستيك|ريش|كبده|مفروم|عكاوي|كوارع|ممبار'): return 'red'
+    if has(n,'لحم|كفته|بتلو|ضاني|بقري|ستيك|ريش|كبده|عكاوي|كوارع|ممبار'): return 'red'
     if has(n,'عدس|فول|حمص|فاصوليا|لوبيا|بسله|ترمس'): return 'legume'
     if has(n,'ارز|رز|مكرونه|شعريه|عيش|خبز|دقيق|سمولينا|كسكس|بطاطس|نودلز|برغل|فريك|شوفان|تورتيلا|جلاش|بقسماط|نشا'): return 'starch'
     if has(n,'فلفل اسود|فلفل ابيض|شطه|بابريكا|كمون|كركم|قرفه|بهار|زعتر|لورا|حبهان|مستكه|سماق|نعناع|زنجبيل|كاري|فانيليا|بيكنج|صودا'): return 'spice'
