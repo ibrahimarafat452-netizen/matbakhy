@@ -31,8 +31,10 @@
 .fageny-open-icon{display:grid;place-items:center;width:48px;height:48px;padding:0;min-width:48px;min-height:48px;right:20px}
 .fageny-shamsoon{position:absolute;left:8px;bottom:200px;width:118px;pointer-events:none;transform-origin:50% 96%;animation:fageny-rock 2.4s ease-in-out infinite}
 @keyframes fageny-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
-.fageny-hint{position:absolute;left:78px;bottom:276px;background:#fffdf7;border:2.5px solid #B4781F;border-radius:14px;padding:6px 12px;font-size:14.5px;font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);max-width:190px;text-align:center;animation:fageny-bob 3s ease-in-out infinite;pointer-events:none}
+.fageny-hint{position:absolute;left:118px;bottom:276px;background:#fffdf7;border:2.5px solid #B4781F;border-radius:14px;padding:6px 12px;font-size:14.5px;font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(120,60,10,.25);max-width:190px;text-align:center;animation:fageny-bob 3s ease-in-out infinite;pointer-events:none}
 @keyframes fageny-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* QA round 9 (via main 2026-12-05): the bubble sat 40px further left, so Sundus's head covered its left edge and clipped
+   the last letter of «مفاجأة». It moves right, not under her. */
 /* QA 3 #2 (2026-12-04): during reveal the hint sat at bottom:276, right on top of the card's «مرة تانية» button.
    Once the card is up, the bubble moves to the top edge, centered; the bob animation is dropped there because it would
    override the centering transform. */

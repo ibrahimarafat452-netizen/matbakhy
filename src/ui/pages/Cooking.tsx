@@ -181,7 +181,9 @@ export default function Cooking() {
         {/* interface review 2026-12-04: the dish name was truncated to «فلفل ش…» between the counter and «المكونات».
             Two rows now: the title owns its line at 17/700, then the step counter and the ingredients pill. */}
         <div className="flex items-center gap-2">
-          <IconButton label={S.cook.exit} onClick={() => setExit(true)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
+          {/* QA round 9 (via main 2026-12-05): cooking is over on the rating and summary screens and the dish is already in
+              the notebook, so X leaves straight away - «تخرج من الطبخ؟» only makes sense mid-cook. */}
+          <IconButton label={S.cook.exit} onClick={() => (done ? (UX2 ? nav(-1) : nav(`/recipe/${recipe.id}`, { replace: true })) : setExit(true))} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
           {/* one share control, right beside close in the top bar (QA 2026-12-04: the one beside the preview title read as a stray glyph on the name) */}
           {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
           {/* main 2026-12-05: a dish opened from المفضلة or from a /d/<id> link lands on this page, so it has to be

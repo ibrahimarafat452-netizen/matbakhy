@@ -241,7 +241,11 @@ export default function Stove() {
 
   if (!STOVE_SCENE || !st.results.length) return null;
   const potX = (i: number) => POT_FX[i]! * IW * geom.s - geom.ox;
-  const potY = POT_FY * IH * geom.s - geom.oy;
+  // QA round 9 (via main 2026-12-05): the «مفيش سفرة…» / chip strip used to float at top:62 over the cards and covered their
+  // images and titles. When the strip is there the whole pot row moves down by its band, so the strip owns the space above
+  // the cards and nothing of a card sits under it.
+  const stripOn = UX2 && (st.prefsDropped.length > 0 || !!sharedMiss);
+  const potY = POT_FY * IH * geom.s - geom.oy + (stripOn ? 34 : 0);
   // The stage scales by max(vw/IW, vh/IH), so on tall phones the art is wider than the screen and the side pots ride
   // past the edge; the stage clips them. Measured at 360 wide: the third card crosses the right edge above ~855 tall
   // (1px at 860, 13px at 940) and the first card leaves the left edge the same way. Clamp the cards and their tap
