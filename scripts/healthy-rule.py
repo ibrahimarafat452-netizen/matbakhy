@@ -29,6 +29,10 @@ PICKLE = re.compile(r'مخلل|طرشي|طراشي|كبيس|محلول ملح|م
 PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|تيركي|تيركى|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
 BREAD_LINE = re.compile(r'عيش|خبز|رغيف|ارغف|فينو|توست')
 SWEET_POTATO = re.compile(r'بطاطا حلو|بطاطس حلو')
+# Frying oil: a litre in the pan is not a litre on the plate. Main 2026-12-05 asked for an absorption share of 10-15%;
+# the top of that range is used so the number never flatters the dish (eg-095 had 375 g fat per serving).
+FRY_OIL_LINE = re.compile(r'(زيت|دهن|سمن)[^+]*(للقلي|للتقلي|غزير|للتحمير|لتحمير)')
+FRY_OIL_ABSORBED = 0.15
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 # A pattern and a name must be written the same way before they are compared: the names are normalised (ة->ه, أ/إ/آ->ا,
 # ى->ي) but the table's patterns were compiled raw, so «بطاطا حلوة» never matched «بطاطا حلوه» and «بطاطا» fell through to
@@ -157,6 +161,7 @@ def judge(d):
                 g = 0.0
             else:
                 missing.append(n); continue
+        if FRY_OIL_LINE.search(n): g *= FRY_OIL_ABSORBED   # only the absorbed share of frying oil reaches the plate
         for k in tot: tot[k] += g * f[k] / 100.0
         if WATER.search(n) or SPICEY.search(n): continue
         core += g
@@ -193,7 +198,9 @@ def judge(d):
     browned = [c for c in clauses if FRY_WORD.search(c) and FRY_FOOD.search(c) and FAT_WORD.search(c) and not SPOON.search(c)]
     deep_hit = any(FRY_DEEP.search(c) and not (SPOON.search(c) and not FRY_DEEP_EXPLICIT.search(c)) for c in clauses)
     # «أرز مقلي» is fried rice, stirred in a spoon of oil, not a fried dish (main 2026-12-05: wd-043)
-    if deep_hit or browned or has(re.sub('ارز مقلي', 'ارز', norm(name)), 'مقلي|بانيه|فرايد') \
+    # A frying-oil line of more than ~100 g (half a cup) is a pan of oil: the dish is fried even when the step says «حمّر»
+    pan_oil = [it for it in ings if FRY_OIL_LINE.search(norm(it.get('name') or '')) and (grams(it, norm(it.get('name') or '')) or 0) > 100]
+    if pan_oil or deep_hit or browned or has(re.sub('ارز مقلي', 'ارز', norm(name)), 'مقلي|بانيه|فرايد') \
        or any(has(i.get('name') or '', 'مقلي|بانيه') for i in ings):
         return fail('R1', 'قلي أو تحمير في زيت' + (' — ' + browned[0][:60] if browned else ''))
     if missing: return fail('data', 'ناقص بيانات: ' + ', '.join(missing[:4]))
