@@ -1,12 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 import { recipe } from '../helpers/fixtures';
+import { skipIntro } from '../helpers/intro';
 // Dish-by-name search on Home (main 2026-12-03): offline matching, typo, miss screen, AI only on tap.
 const SHOTS = process.env.SHOTS ?? '';
 const shot = async (p: Page, n: string) => { if (SHOTS) await p.screenshot({ path: `${SHOTS}/${n}.png` }); };
 const quota = { limit: 5, used: 1, remaining: 4, resetAt: Date.now() + 3_600_000 };
 async function home(p: Page) {
   await p.setViewportSize({ width: 412, height: 860 });
-  await p.goto('/'); await p.getByText('تخطّي', { exact: true }).click({ timeout: 6000 }).catch(() => {});
+  await p.goto('/'); await skipIntro(p);
   await expect(p.getByTestId('dish-launch')).toBeVisible({ timeout: 15_000 });
   const ly = (await p.getByTestId('dish-launch').boundingBox())!;
   const my = (await p.getByRole('radio', { name: 'غداء' }).boundingBox())!.y;
@@ -77,7 +78,7 @@ test('reminder picker is a 12-hour clock with ص/م', async ({ page, context }) 
   await context.grantPermissions(['notifications']);
   await page.setViewportSize({ width: 412, height: 860 });
   await page.addInitScript(() => localStorage.setItem('matbakhy:reminder:v1', JSON.stringify({ enabled: true, times: { breakfast: '08:00', lunch: '14:00', dinner: '20:00' } })));
-  await page.goto('/'); await page.getByText('تخطّي', { exact: true }).click({ timeout: 6000 }).catch(() => {});
+  await page.goto('/'); await skipIntro(page);
   await page.getByRole('button', { name: 'الإعدادات' }).first().click();
   const hours = page.getByLabel('الوقت — عشا: الساعة');
   await expect(hours).toBeVisible({ timeout: 10_000 });

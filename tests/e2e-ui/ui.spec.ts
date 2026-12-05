@@ -2,10 +2,11 @@ import { expect, test, type Page, type Route } from '@playwright/test';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { appConfig } from '../../src/app/config';
+import { skipIntro } from '../helpers/intro';
 
 // New UI (src/ui) end to end against the real handler + mock provider. Server quota is the truth:
 // we read /api/quota with the page's own cookie jar.
-const home = async (p: Page) => { await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click(); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {}); };
+const home = async (p: Page) => { await p.goto('/'); await skipIntro(p); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {}); };
 const pick = async (p: Page, names: string[]) => { for (const n of names) await p.getByRole('button', { name: n, exact: true }).click(); };
 const serverQuota = async (p: Page) => (await (await p.request.get('/api/quota')).json()) as { limit: number; used: number; remaining: number; resetAt: number };
 const scenario = (p: Page, name: string) => p.route('**/api/recipes/generate', (r: Route) => r.continue({ headers: { ...r.request().headers(), 'x-mock-scenario': name } }));
@@ -67,7 +68,7 @@ test('quota runs 5 to 0 through the UI, then the DEVICE_DAILY state', async ({ p
   }
   // at 0 the quiet link is disabled (no numeric counter anywhere: the pill is gone)
   await expect(p.getByRole('button', { name: ANOTHER }).last()).toBeDisabled();
-  await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click({ timeout: 3000 }).catch(() => {}); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {});
+  await p.goto('/'); await skipIntro(p); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {});
   expect((await serverQuota(p)).remaining).toBe(0);
 });
 
@@ -260,13 +261,13 @@ test('a failed "suggest others" keeps the recipe AND shows a persistent inline m
 });
 
 test('welcome shows once after the splash, then never again', async ({ page: p }) => {
-  await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click();
+  await p.goto('/'); await skipIntro(p);
   const welcome = new RegExp(`أهلاً بيك في ${appConfig.name}!`);
   await expect(p.getByRole('heading', { name: welcome })).toBeVisible();
   await expect(p.getByText('بدون تسجيل، جرّب على طول.')).toBeVisible();
   await p.getByRole('button', { name: 'يلا نبدأ' }).click();
   await expect(p.getByRole('heading', { name: welcome })).toBeHidden();
-  await p.reload(); await p.getByRole('button', { name: 'تخطي' }).click({ timeout: 3000 }).catch(() => {});
+  await p.reload(); await skipIntro(p);
   await expect(p.getByRole('button', { name: 'يلا نبدأ' })).toHaveCount(0);
 });
 

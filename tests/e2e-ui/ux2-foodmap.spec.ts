@@ -1,9 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
+import { skipIntro } from '../helpers/intro';
 // UX2 food map sheet state machine (QA round 9): the sheet is a real modal state, not a layer that lingers.
 //  - open -> close -> reopen within 500ms works every time, and only one sheet ever exists
 //  - a tap that misses the card (the veil is capped at 430px, so on a wide viewport the map is still visible beside it)
 //    never opens a second sheet underneath: the map layer is inert while a sheet is open
-const home = async (p: Page) => { await p.goto('/'); await p.getByRole('button', { name: 'تخطي' }).click(); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {}); };
+const home = async (p: Page) => { await p.goto('/'); await skipIntro(p); await p.getByRole('button', { name: 'يلا نبدأ' }).click({ timeout: 3000 }).catch(() => {}); };
 const toMap = async (p: Page) => { await home(p); await p.goto('/map'); await expect(p.locator('.fm-dish').first()).toBeVisible(); };
 const dish = (p: Page, name: string) => p.getByRole('button', { name: new RegExp(`^[^،]+، ${name}\\.`) });
 const sheet = (p: Page, name: string) => p.getByRole('dialog', { name });

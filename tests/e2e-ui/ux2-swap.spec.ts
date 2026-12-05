@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { memKv } from '../helpers/kv';
 import { StubProvider } from '../helpers/stubs';
+import { skipIntro } from '../helpers/intro';
 // «غيّرهم» (QA 2026-12-03): the stove pages forward only and never re-shows a served dish. Past the last page it asks the
 // server for dishes with every shown name excluded; when none are left it says «خلصت اختياراتك» instead of wrapping.
 const POOL = Array.from({ length: 12 }, (_, i) => `طبق ${'أبجدهوزحطيكلمن'[i]}${i}`);
@@ -22,7 +23,7 @@ async function stub(p: Page, firstBatch: number, calls: string[][], perCall = 4)
   });
 }
 async function toStove(p: Page) {
-  await p.goto('/'); await p.getByRole('button', { name: /^تخطّ?ي/ }).first().click({ timeout: 4000 }).catch(() => {});
+  await p.goto('/'); await skipIntro(p);
   await p.getByRole('radio', { name: 'غداء' }).click();
   await p.getByRole('button', { name: 'فراخ', exact: true }).click({ timeout: 15_000 });
   await p.getByRole('button', { name: /كمّل/ }).click();

@@ -9,6 +9,7 @@ import { onRequestPost as subscribe } from '../../functions/api/push/subscribe';
 import { onRequestPost as unsubscribe } from '../../functions/api/push/unsubscribe';
 import { sendEmptyPush, type VapidJwk } from '../../functions/_lib/webpush';
 import type { Env } from '../../functions/_lib/types';
+import { skipIntro } from '../helpers/intro';
 
 async function vapid(): Promise<VapidJwk> {
   const k = await webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
@@ -36,7 +37,7 @@ async function profile(initScript?: () => void) {
 const remSwitch = (p: Page) => p.getByRole('switch', { name: /نبّهني وقت الأكل/ });
 const openSettingsAndToggle = async (p: Page) => {
   await p.goto('/');
-  await p.getByRole('button', { name: /^تخطّ?ي/ }).first().click({ timeout: 4000 }).catch(() => {});
+  await skipIntro(p);
   await p.getByRole('button', { name: 'الإعدادات' }).first().click();
   const sw = remSwitch(p);
   await sw.scrollIntoViewIfNeeded();
