@@ -5,7 +5,7 @@
  */
 import type { Cue, Meal } from './reminder';
 
-export const TITLES: Record<Meal, string> = { breakfast: 'وقت الفطار', lunch: 'وقت الغدا', dinner: 'وقت العشا' };
+export const TITLES: Record<Meal, string> = { breakfast: 'وقت الفطار', lunch: 'وقت الغداء', dinner: 'وقت العشاء' };
 
 /** Three lines per meal, each a different lever: question, tease, pressure. */
 export const CURIOSITY: Record<Meal, string[]> = {
@@ -15,14 +15,14 @@ export const CURIOSITY: Record<Meal, string[]> = {
     'الفطار لسه في وقته، والمطبخ مستني.',
   ],
   lunch: [
-    'الغدا لسه محتاج قرار. تبدأ بإيه؟',
-    'الغدا النهارده ممكن يطلع أسهل مما انت فاكر.',
-    'الغدا في وقته دلوقتي. دقيقة وتقرر.',
+    'الغداء لسه محتاج قرار. تبدأ بإيه؟',
+    'الغداء النهارده ممكن يطلع أسهل مما انت فاكر.',
+    'الغداء في وقته دلوقتي. دقيقة وتقرر.',
   ],
   dinner: [
     'عشاك النهارده: تسخين حاجة، ولا حاجة تستاهل؟',
-    'في حاجة سريعة ممكن تخلّي العشا أحلى من إمبارح.',
-    'قبل ما اليوم يخلص: العشا لسه في وقته.',
+    'في حاجة سريعة ممكن تخلّي العشاء أحلى من إمبارح.',
+    'قبل ما اليوم يخلص: العشاء لسه في وقته.',
   ],
 };
 

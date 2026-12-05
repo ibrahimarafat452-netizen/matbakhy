@@ -55,7 +55,7 @@ export const t = {
     cta: 'ارجع للرئيسية',
   },
   stepper: { inc: 'زوّد', dec: 'قلّل' },
-  meal: { label: 'نوع الوجبة', breakfast: 'فطار', lunch: 'غدا', dinner: 'عشا', snack: 'لقمة خفيفة', any: 'أي وقت' },
+  meal: { label: 'نوع الوجبة', breakfast: 'فطار', lunch: 'غداء', dinner: 'عشاء', snack: 'لقمة خفيفة', any: 'أي وقت' },
   servings: 'عدد الأفراد',
   prefs: {
     label: 'تفضيلات (اختياري)',

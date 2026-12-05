@@ -18,7 +18,7 @@ export const S = {
     suggest: 'اقترحلي أكلات', needIngredients: 'اختار مكون واحد على الأقل الأول', quotaLeft: (n: number, of: number) => `متبقي لك النهارده ${n} من ${of}`, footerCredit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات',
     plate: (i: number) => `طبق ${i}`,
   },
-  meals: { breakfast: 'فطار', lunch: 'غدا', dinner: 'عشا', snack: 'لقمة خفيفة', pickles: 'مخللات', any: 'أي وقت' },
+  meals: { breakfast: 'فطار', lunch: 'غداء', dinner: 'عشاء', snack: 'لقمة خفيفة', pickles: 'مخللات', any: 'أي وقت' },
   prefs: { healthy: 'صحي', quick: 'سريعة', complete: 'سفرة كاملة' },
   ingredients: {
     title: 'اختار المكونات', search: 'دوّر على مكون', usual: 'مكوناتي المعتادة', restore: 'رجّع آخر اختيار',
