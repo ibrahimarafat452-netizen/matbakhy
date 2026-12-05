@@ -69,19 +69,20 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
     goCook(nav, r, st.servings || r.servings || 4);
   };
   if (!items.length) return null;
-  if (compact) {
-    // Names alone are half the information: say what is actually missing (main 2026-12-03).
-    // names without brackets (main 2026-12-05, Ibrahim): the line says the spread; a second small line says what the cook still lacks, and only when something is missing
-    const lacking = items.filter((i) => i.status === 'missing').map((i) => i.side.name);
-    return (
-      <div className="spread-line"><b>{SP.title}:</b> {items.map((i) => i.side.name).join('، ')}
-        {lacking.length > 0 ? <div className="spread-lack" data-testid="spread-lack"><b>ناقصك:</b> {lacking.join('، ')}</div> : null}
-      </div>
-    );
-  }
+  // Ibrahim 2026-12-06 (via main): the one-line preview under «سفرة كاملة» is gone. The spread is obvious from the row
+  // and the row opens it, so a collapsed spread says nothing at all.
+  if (compact) return null;
+  // Ibrahim 2026-12-06 (via main): what the cook still lacks reads as separate chips, not as a run-on sentence.
+  const lacking = items.filter((i) => i.status === 'missing').map((i) => i.side.name);
   return (
     <section className={`spread${full ? ' full' : ''}`} aria-label={SP.title}>
       <h2>{SP.title}</h2>
+      {lacking.length > 0 && (
+        <div className="spread-chips" data-testid="spread-chips" aria-label="ناقصك">
+          <span className="spread-chips-label">ناقصك</span>
+          {lacking.map((n) => <span key={n} className="spread-chip">{n}</span>)}
+        </div>
+      )}
       <ul>
         {full && dish.name && (() => {
           const target = dish.id ? openable(dish.id) : null;

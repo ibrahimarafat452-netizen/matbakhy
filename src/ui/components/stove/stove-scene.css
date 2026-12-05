@@ -224,3 +224,13 @@
 .stove-stage .sheetbody .spreadToggle .sheetChev.on{transform:rotate(180deg)}
 /* main 2026-12-05 (Ibrahim): the open pill is cream/gold like the rest of the sheet, never green; open vs closed shows in the chevron and a lighter fill */
 .stove-stage .sheetbody .spreadToggle.on{background:#FFEFC4;border-color:#B4781F;color:#7A3D12}
+
+/* 2026-12-06 (Ibrahim via main): the lower half of the dish sheet read as one undifferentiated block.
+   «سفرة كاملة» and «المكونات» now carry the tip box's card weight (light border + soft shadow), every block sits on one
+   vertical rhythm, and the cook bar gets a wider gap so it reads as the end of the sheet. */
+.stove-stage .tipbox{box-shadow:0 2px 8px rgba(120,80,30,.10)}
+.stove-stage .sheetbody .spreadToggle{margin:0;border:2px solid #E3B96B;background:#fffdf7;box-shadow:0 2px 8px rgba(120,80,30,.10)}
+.stove-stage .sheetbody .spreadToggle.on{background:#FFEFC4;border-color:#B4781F}
+.stove-stage .sheetbody > *{margin-top:0;margin-bottom:0}
+.stove-stage .sheetbody > * + *{margin-top:12px}
+.stove-stage .sheetfoot{padding-top:22px}

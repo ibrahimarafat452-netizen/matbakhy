@@ -20,3 +20,8 @@
 .spreadToggle{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:10px 0 4px;padding:8px 18px;border-radius:999px;border:2px solid #D9B56B;background:#FFF8E2;color:#7A3D12;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
 .spreadToggle.on{background:#0F5B3A;border-color:#0A4229;color:#FFF8E2}
 .spread-line .spread-lack{margin-top:2px;font-size:11.5px;color:#9A6B24}
+
+/* 2026-12-06 (Ibrahim via main): the missing items of a spread read as separate chips, never as one run-on sentence. */
+.spread-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px;direction:rtl}
+.spread-chip{display:inline-flex;align-items:center;min-height:28px;padding:3px 11px;border-radius:999px;border:1.5px solid #D9A05B;background:#FFF3DA;color:#8A4A15;font-size:13px;font-weight:700;white-space:nowrap}
+.spread-chips-label{align-self:center;font-size:12.5px;font-weight:800;color:#9A5224;margin-inline-end:2px}
