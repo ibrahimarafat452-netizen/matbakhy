@@ -35,6 +35,11 @@ FRY_OIL_LINE = re.compile(r'(زيت|دهن|سمن)[^+]*(للقلي|للتقلي|
 FRY_OIL_ABSORBED = 0.15
 BROTH_LINE = re.compile(r'(^| )(مرق|مرقه|مرقة|شورب|شوربه|ستوك|استوك)( |$)|مرق (لحم|فراخ|دجاج|خضار|سمك)|مرقه (لحم|فراخ|دجاج|خضار|سمك)')
 BROTH_FOOD = [f for f in TABLE['foods'] if f['match'] == 'مرقه'][0]
+# Chicken sold by weight with the bone in: only ~60% reaches the plate (main 2026-12-05: mt-128, tb-016, tb-017; USDA whole chicken yield ~ 60%)
+BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك')
+BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
+BONE_IN_EDIBLE = 0.6
+def u_of(it): return norm(it.get('unit') or '')
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 # A pattern and a name must be written the same way before they are compared: the names are normalised (ة->ه, أ/إ/آ->ا,
 # ى->ي) but the table's patterns were compiled raw, so «بطاطا حلوة» never matched «بطاطا حلوه» and «بطاطا» fell through to
@@ -170,6 +175,7 @@ def judge(d):
                 g = 0.0
             else:
                 missing.append(n); continue
+        if BONE_IN.search(n) and not BONELESS.search(n) and u_of(it) in ('kg', 'kilo', 'كيلو', 'g'): g *= BONE_IN_EDIBLE   # a kilo of bird is ~60% meat
         if FRY_OIL_LINE.search(n): g *= FRY_OIL_ABSORBED   # only the absorbed share of frying oil reaches the plate
         for k in tot: tot[k] += g * f[k] / 100.0
         if WATER.search(n) or SPICEY.search(n): continue
