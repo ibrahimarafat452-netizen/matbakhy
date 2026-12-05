@@ -188,9 +188,11 @@ function searchMeal(index: DishEntry[], query: string, type: MealType, limit: nu
   const rest = mealRest(query);
   const named = new Map<string, DishHit>();
   const keep = (h: DishHit) => { const seen = named.get(h.id); if (!seen || seen.score < h.score) named.set(h.id, h); };
-  for (const h of rank(pool, query)) keep(h);
-  if (rest) for (const h of rank(pool, rest)) keep(h);
-  const head = [...named.values()].sort((a, b) => b.score - a.score || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
+  // A bare meal word is the meal, never a dish name: running it through the fuzzy name matcher let «عشاء» lead with
+  // عجة/بصارة/طعمية (typo-distance name hits, shortest name first), so بصارة - a soup - sat second on page one and the
+  // course order was never reached (Ibrahim, main 2026-12-05). Only the words typed AFTER the meal word narrow by name.
+  if (rest) { for (const h of rank(pool, rest)) keep(h); for (const h of rank(pool, query)) keep(h); }
+  const head = [...named.values()].sort((a, b) => b.score - a.score || rankOf(a) - rankOf(b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
   const filler = pool.filter((e) => !named.has(e.id))
     .sort((a, b) => rankOf(a) - rankOf(b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
     .map((e) => ({ id: e.id, name: e.name, score: 40, via: 'meal' as const }));

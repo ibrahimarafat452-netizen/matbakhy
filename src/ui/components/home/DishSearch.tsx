@@ -114,14 +114,13 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (
         <div className="relative">
-          {/* the box holds exactly five whole rows (48 + 8 gap each), so the last visible row is never sliced in half, and a
-              light fade says the list goes on (main 2026-12-05) */}
-          <div key={shown} className={paged ? 'max-h-[272px] overflow-y-auto pe-1' : ''} data-testid="dish-rows">
+          {/* no inner scroll box: a row is 52px, not the 48 the fixed height assumed, so it always sliced the last row in
+              half under the pager (main 2026-12-05). The ten rows of the page sit in the sheet and the sheet scrolls. */}
+          <div key={shown} data-testid="dish-rows">
             <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
               {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
             </ul>
           </div>
-          {paged && hits.length > 5 && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-line/60" />}
         </div>
       )}
       {paged && pages > 1 && (
