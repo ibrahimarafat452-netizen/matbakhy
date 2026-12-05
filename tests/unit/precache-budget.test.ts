@@ -14,6 +14,12 @@ describe('the service worker warms the library gently', () => {
     expect(sw).toContain("const FIRST_SCREEN = ['/img/dishes/koshari-1.webp'");
     expect(sw).not.toContain("!f.startsWith('/library/')");
   });
+  it('keeps the warm alive inside waitUntil, never as a floating promise', () => {
+    expect(sw).toContain('e.waitUntil(fillPending())');
+    expect(sw).not.toContain('void fillPending()');
+    // and a first uncontrolled visit warms from activate, since its navigation never reaches the fetch handler
+    expect(sw.match(/e\.waitUntil\(fillPending\(\)\)/g) || []).toHaveLength(2);
+  });
   it('starts the warm late, leaves a gap between files, and stands down on Save-Data or 2G', () => {
     expect(sw).toContain('const WARM_DELAY_MS = 2500, WARM_GAP_MS = 60');
     expect(sw).toContain('if (c.saveData) return false');

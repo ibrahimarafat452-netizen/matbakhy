@@ -102,6 +102,9 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((k) => (k.startsWith('loqma-') || k.startsWith('matbakhy-')) && k !== CACHE).map((k) => caches.delete(k)))),
   );
+  // main 2026-12-05: a first visit is uncontrolled, so its navigation never reaches the fetch handler and the warm would
+  // not start at all. Activation is the one event that always happens, and it is a lifetime the worker can be held in.
+  e.waitUntil(fillPending());
 });
 self.addEventListener('message', (e) => {
   if (e.data === 'SKIP_WAITING') self.skipWaiting();
@@ -119,7 +122,9 @@ self.addEventListener('fetch', (e) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put('/index.html', copy));
           // online visit: finish any precache entries that failed last time (never blocks the response)
-          if (!fillStarted) { fillStarted = true; void fillPending(); }
+          // main 2026-12-05: the warm must live inside waitUntil. As a floating promise the worker could be shut down
+          // during the warm's own start delay, and then a first-time visitor kept only the shell (or nothing) forever.
+          if (!fillStarted) { fillStarted = true; e.waitUntil(fillPending()); }
           return res;
         })
         .catch(async () => {
