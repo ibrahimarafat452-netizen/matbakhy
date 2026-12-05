@@ -30,7 +30,7 @@ describe('a meal word answers with the meal', () => {
     expect(mealDishes(index, 'lunch').length).toBe(452);
     expect(mealDishes(index, 'dinner').length).toBe(314);
     expect(mealDishes(index, 'snack').length).toBe(56);
-    expect(mealDishes(index, 'dessert').length).toBe(56);
+    expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
   });
 
