@@ -1,1 +1,110 @@
-{"id":"eg-613","name":"شوربة طماطم بالريحان","recipe":{"id":"eg-613","name":"شوربة طماطم بالريحان","description":"طماطم مطبوخة بالبصل والريحان، شوربة بسيطة بدهن شبه صفر.","mealType":"dinner","dishType":"soup","servings":6,"prepTimeMinutes":10,"cookTimeMinutes":28,"totalTimeMinutes":38,"difficulty":"easy","ingredients":[{"name":"طماطم","quantity":1000.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":150.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"ثوم","quantity":10.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زيت زيتون","quantity":13.5,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":4.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"فلفل أسود","quantity":1.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ريحان","quantity":15.0,"unit":"g","ingredientType":"selected","core":false,"optional":false}],"steps":[{"order":1,"instruction":"قطّع الطماطم والبصل."},{"order":2,"instruction":"شوّح البصل والثوم في الزيت 3 دقايق، وضيف الطماطم والملح والفلفل وكوب مية."},{"order":3,"instruction":"سيبها تغلي 25 دقيقة، وبعدين اضربها بالهاند بلندر لحد ما تبقى ناعمة."},{"order":4,"instruction":"ضيف الريحان المفروم في الآخر وقدمها سخنة."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["tomato","onion"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"soup","mealTypes":["dinner"]}
+{
+ "id": "eg-613",
+ "name": "شوربة طماطم بالريحان",
+ "recipe": {
+  "id": "eg-613",
+  "name": "شوربة طماطم بالريحان",
+  "description": "طماطم مطبوخة بالبصل والريحان، شوربة بسيطة بدهن شبه صفر.",
+  "mealType": "dinner",
+  "dishType": "soup",
+  "servings": 6,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 28,
+  "totalTimeMinutes": 38,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "طماطم",
+    "quantity": 1000.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 150.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 10.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 13.5,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 1.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ريحان",
+    "quantity": 15.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الطماطم والبصل."
+   },
+   {
+    "order": 2,
+    "instruction": "شوّح البصل والثوم في الزيت 3 دقايق، وضيف الطماطم والملح والفلفل وكوب مية."
+   },
+   {
+    "order": 3,
+    "instruction": "سيبها تغلي 25 دقيقة، وبعدين اضربها بالهاند بلندر لحد ما تبقى ناعمة."
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف الريحان المفروم في الآخر وقدمها سخنة."
+   }
+  ],
+  "tips": [
+   "اضرب الشوربة بالهاند بلندر وهي لسه على نار هادية، وسيب الطماطم تستوي كويس عشان الحموضة تهدى."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "tomato",
+  "onion"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "soup",
+ "mealTypes": [
+  "dinner"
+ ]
+}

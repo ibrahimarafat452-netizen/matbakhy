@@ -1,1 +1,132 @@
-{"id":"eg-590","name":"متبل الكوسة المشوية بالطحينة","recipe":{"id":"eg-590","name":"متبل الكوسة المشوية بالطحينة","description":"كوسة مشوية مضروبة مع زبادي، متبل خفيف بدل الطحينة الدسمة.","mealType":"breakfast","dishType":"dip","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":35,"totalTimeMinutes":45,"difficulty":"medium","ingredients":[{"name":"كوسة","quantity":800.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"طحينة","quantity":30.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زبادي يوناني سادة منزوع الدسم","quantity":60.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"عصير ليمون","quantity":30.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"ثوم","quantity":5.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"ملح","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":1.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"زيت زيتون","quantity":5.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"نعناع","quantity":5.0,"unit":"g","ingredientType":"selected","core":false,"optional":false}],"steps":[{"order":1,"instruction":"سخّن الفرن على 220 درجة، وقطّع الكوسة نصين بالطول."},{"order":2,"instruction":"حط الكوسة على صينية بوشها لتحت واشويها 25 دقيقة لحد ما الوش يتحمّر واللب يبقى طري جدًا."},{"order":3,"instruction":"سيّح اللب بالملعقة وصفّيه في مصفاة 10 دقايق عشان المية تخرج وميبقاش المتبل سايح."},{"order":4,"instruction":"اهرس اللب بالشوكة، وضيف الطحينة والزبادي وعصير الليمون والثوم المدقوق والكمون والملح."},{"order":5,"instruction":"قلّب لحد ما يبقى ناعم، وحط زيت الزيتون والنعناع على الوش، وقدّمه مع خضار طازة أو عيش بلدي."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["zucchini","yogurt"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"dip","mealTypes":["breakfast","dinner","snack"]}
+{
+ "id": "eg-590",
+ "name": "متبل الكوسة المشوية بالطحينة",
+ "recipe": {
+  "id": "eg-590",
+  "name": "متبل الكوسة المشوية بالطحينة",
+  "description": "كوسة مشوية مهروسة مع طحينة وزبادي وثوم، متبل ناعم بطعم دخاني خفيف.",
+  "mealType": "breakfast",
+  "dishType": "dip",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 35,
+  "totalTimeMinutes": 45,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "كوسة",
+    "quantity": 800.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طحينة",
+    "quantity": 30.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زبادي يوناني سادة منزوع الدسم",
+    "quantity": 60.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "عصير ليمون",
+    "quantity": 30.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 5.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 1.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 5.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "نعناع",
+    "quantity": 5.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "سخّن الفرن على 220 درجة، وقطّع الكوسة نصين بالطول."
+   },
+   {
+    "order": 2,
+    "instruction": "حط الكوسة على صينية بوشها لتحت واشويها 25 دقيقة لحد ما الوش يتحمّر واللب يبقى طري جدًا."
+   },
+   {
+    "order": 3,
+    "instruction": "سيّح اللب بالملعقة وصفّيه في مصفاة 10 دقايق عشان المية تخرج وميبقاش المتبل سايح."
+   },
+   {
+    "order": 4,
+    "instruction": "اهرس اللب بالشوكة، وضيف الطحينة والزبادي وعصير الليمون والثوم المدقوق والكمون والملح."
+   },
+   {
+    "order": 5,
+    "instruction": "قلّب لحد ما يبقى ناعم، وحط زيت الزيتون والنعناع على الوش، وقدّمه مع خضار طازة أو عيش بلدي."
+   }
+  ],
+  "tips": [
+   "لازم تصفّي لب الكوسة كويس، لأن الميّة اللي فيه هي اللي بتخلي المتبل سايح."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "zucchini",
+  "yogurt"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "dip",
+ "mealTypes": [
+  "breakfast",
+  "dinner",
+  "snack"
+ ]
+}

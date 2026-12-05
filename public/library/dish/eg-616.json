@@ -1,1 +1,112 @@
-{"id":"eg-616","name":"قرنبيط مهروس بالزبادي","recipe":{"id":"eg-616","name":"قرنبيط مهروس بالزبادي","description":"قرنبيط مسلوق مهروس مع زبادي، بديل خفيف للبطاطس المهروسة.","mealType":"breakfast","dishType":"dip","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":15,"totalTimeMinutes":25,"difficulty":"easy","ingredients":[{"name":"قرنبيط","quantity":800.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"زبادي يوناني سادة منزوع الدسم","quantity":150.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"ثوم","quantity":10.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زيت زيتون","quantity":13.5,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":3.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"فلفل أسود","quantity":1.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بقدونس","quantity":15.0,"unit":"g","ingredientType":"selected","core":false,"optional":false}],"steps":[{"order":1,"instruction":"قطّع القرنبيط زهرات واسلقه في مية 10 دقايق لحد ما يلين."},{"order":2,"instruction":"صفّيه كويس جدًا وسيبه 5 دقايق يبرد ويتصفي."},{"order":3,"instruction":"اهرسه بالشوكة أو في الكبة مع الثوم والزبادي والزيت والملح والفلفل لحد ما يبقى ناعم."},{"order":4,"instruction":"رش البقدونس وقدمه كبديل للبطاطس المهروسة."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["cauliflower","yogurt"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"dip","mealTypes":["breakfast","dinner","snack"]}
+{
+ "id": "eg-616",
+ "name": "قرنبيط مهروس بالزبادي",
+ "recipe": {
+  "id": "eg-616",
+  "name": "قرنبيط مهروس بالزبادي",
+  "description": "قرنبيط مسلوق مهروس مع زبادي، بديل خفيف للبطاطس المهروسة.",
+  "mealType": "breakfast",
+  "dishType": "dip",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "totalTimeMinutes": 25,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "قرنبيط",
+    "quantity": 800.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زبادي يوناني سادة منزوع الدسم",
+    "quantity": 150.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 10.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 13.5,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 3.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 1.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بقدونس",
+    "quantity": 15.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع القرنبيط زهرات واسلقه في مية 10 دقايق لحد ما يلين."
+   },
+   {
+    "order": 2,
+    "instruction": "صفّيه كويس جدًا وسيبه 5 دقايق يبرد ويتصفي."
+   },
+   {
+    "order": 3,
+    "instruction": "اهرسه بالشوكة أو في الكبة مع الثوم والزبادي والزيت والملح والفلفل لحد ما يبقى ناعم."
+   },
+   {
+    "order": 4,
+    "instruction": "رش البقدونس وقدمه كبديل للبطاطس المهروسة."
+   }
+  ],
+  "tips": [
+   "صفّي القرنبيط كويس جدًا قبل الهرس، وإلا هيبقى الهريس مايّع ومش متماسك."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "cauliflower",
+  "yogurt"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "dip",
+ "mealTypes": [
+  "breakfast",
+  "dinner",
+  "snack"
+ ]
+}

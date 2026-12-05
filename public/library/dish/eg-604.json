@@ -1,1 +1,141 @@
-{"id":"eg-604","name":"طاجن عدس بالخضار","recipe":{"id":"eg-604","name":"طاجن عدس بالخضار","description":"عدس بالخضار في طاجن الفرن، بقوليات وخضار من غير لحمة.","mealType":"lunch","dishType":"legumes","servings":6,"prepTimeMinutes":5,"cookTimeMinutes":56,"totalTimeMinutes":61,"difficulty":"medium","ingredients":[{"name":"عدس ناشف","quantity":300.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"طماطم","quantity":400.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":200.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"جزر","quantity":200.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"فلفل رومي","quantity":200.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"ثوم","quantity":15.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زيت زيتون","quantity":20.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":4.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":3.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بابريكا","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false}],"steps":[{"order":1,"instruction":"سخّن الفرن على 190 درجة."},{"order":2,"instruction":"شوّح البصل والثوم في الزيت 3 دقايق في طاجن، وضيف الجزر والفلفل وقلّب 3 دقايق."},{"order":3,"instruction":"ضيف العدس والطماطم والكمون والبابريكا والملح و4 أكواب مية سخنة وقلّب."},{"order":4,"instruction":"غطي الطاجن ودخله الفرن على 190 درجة 40 دقيقة لحد ما العدس يلين والخضار تستوي."},{"order":5,"instruction":"شيل الغطا وسيبه 10 دقايق كمان لو محتاج يتقل، وقدمه سخن."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["lentils","tomato","onion","carrot","pepper"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"legumes","mealTypes":["lunch"]}
+{
+ "id": "eg-604",
+ "name": "طاجن عدس بالخضار",
+ "recipe": {
+  "id": "eg-604",
+  "name": "طاجن عدس بالخضار",
+  "description": "عدس بالخضار في طاجن الفرن، بقوليات وخضار من غير لحمة.",
+  "mealType": "lunch",
+  "dishType": "legumes",
+  "servings": 6,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 56,
+  "totalTimeMinutes": 61,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "عدس ناشف",
+    "quantity": 300.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 400.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 200.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "جزر",
+    "quantity": 200.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل رومي",
+    "quantity": 200.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 15.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 20.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 3.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بابريكا",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "سخّن الفرن على 190 درجة."
+   },
+   {
+    "order": 2,
+    "instruction": "شوّح البصل والثوم في الزيت 3 دقايق في طاجن، وضيف الجزر والفلفل وقلّب 3 دقايق."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف العدس والطماطم والكمون والبابريكا والملح و4 أكواب مية سخنة وقلّب."
+   },
+   {
+    "order": 4,
+    "instruction": "غطي الطاجن ودخله الفرن على 190 درجة 40 دقيقة لحد ما العدس يلين والخضار تستوي."
+   },
+   {
+    "order": 5,
+    "instruction": "شيل الغطا وسيبه 10 دقايق كمان لو محتاج يتقل، وقدمه سخن."
+   }
+  ],
+  "tips": [
+   "اغسل العدس وانقّيه قبل الطبخ، وحط المية سخنة عشان الاستواء في الفرن ماياخدش وقت."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "lentils",
+  "tomato",
+  "onion",
+  "carrot",
+  "pepper"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "legumes",
+ "mealTypes": [
+  "lunch"
+ ]
+}

@@ -1,1 +1,142 @@
-{"id":"eg-594","name":"بيض مخبوز بالكوسة والبابريكا","recipe":{"id":"eg-594","name":"بيض مخبوز بالكوسة والبابريكا","description":"بيض مخبوز في قالب مع كوسة وفلفل رومي ولبن، خضاره أكتر من بيضه ودهنه قليل.","mealType":"breakfast","dishType":"eggs","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":33,"totalTimeMinutes":43,"difficulty":"medium","ingredients":[{"name":"بيض كامل","quantity":250.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"كوسة","quantity":400.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"فلفل رومي","quantity":150.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":100.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"لبن قليل الدسم 1%","quantity":60.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"زيت زيتون","quantity":13.5,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بابريكا","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":3.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"فلفل أسود","quantity":1.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بقدونس","quantity":15.0,"unit":"g","ingredientType":"selected","core":false,"optional":false}],"steps":[{"order":1,"instruction":"سخّن الفرن على 190 درجة وادهن قالب أو صينية بالزيت."},{"order":2,"instruction":"ابشر الكوسة واعصرها من المية كويس، وقطّع الفلفل والبصل صغير."},{"order":3,"instruction":"شوّح البصل والفلفل في الزيت دقيقتين على نار هادية، وضيف الكوسة وقلّب 3 دقايق لحد ما ميتها تنشف."},{"order":4,"instruction":"اخفق البيض مع اللبن والبابريكا والملح والفلفل، وضيف الخضار المطبوخة والبقدونس."},{"order":5,"instruction":"صب الخليط في القالب ودخله الفرن على 190 درجة 20 لـ25 دقيقة لحد ما يتماسك ويتحمّر الوش، وسيبه 5 دقايق يبرد قبل التقطيع."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["eggs","zucchini","pepper","onion","milk"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"eggs","mealTypes":["breakfast","dinner"]}
+{
+ "id": "eg-594",
+ "name": "بيض مخبوز بالكوسة والبابريكا",
+ "recipe": {
+  "id": "eg-594",
+  "name": "بيض مخبوز بالكوسة والبابريكا",
+  "description": "بيض مخبوز في قالب مع كوسة وفلفل رومي ولبن، خضاره أكتر من بيضه ودهنه قليل.",
+  "mealType": "breakfast",
+  "dishType": "eggs",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 33,
+  "totalTimeMinutes": 43,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "بيض كامل",
+    "quantity": 250.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "كوسة",
+    "quantity": 400.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل رومي",
+    "quantity": 150.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 100.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "لبن قليل الدسم 1%",
+    "quantity": 60.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 13.5,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بابريكا",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 3.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 1.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بقدونس",
+    "quantity": 15.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "سخّن الفرن على 190 درجة وادهن قالب أو صينية بالزيت."
+   },
+   {
+    "order": 2,
+    "instruction": "ابشر الكوسة واعصرها من المية كويس، وقطّع الفلفل والبصل صغير."
+   },
+   {
+    "order": 3,
+    "instruction": "شوّح البصل والفلفل في الزيت دقيقتين على نار هادية، وضيف الكوسة وقلّب 3 دقايق لحد ما ميتها تنشف."
+   },
+   {
+    "order": 4,
+    "instruction": "اخفق البيض مع اللبن والبابريكا والملح والفلفل، وضيف الخضار المطبوخة والبقدونس."
+   },
+   {
+    "order": 5,
+    "instruction": "صب الخليط في القالب ودخله الفرن على 190 درجة 20 لـ25 دقيقة لحد ما يتماسك ويتحمّر الوش، وسيبه 5 دقايق يبرد قبل التقطيع."
+   }
+  ],
+  "tips": [
+   "اعصر الكوسة كويس قبل ما تسوّيها، لأن مياها لو نزلت في القالب بتخلي البيض مايتماسكش."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "eggs",
+  "zucchini",
+  "pepper",
+  "onion",
+  "milk"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "eggs",
+ "mealTypes": [
+  "breakfast",
+  "dinner"
+ ]
+}

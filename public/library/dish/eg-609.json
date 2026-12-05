@@ -1,1 +1,128 @@
-{"id":"eg-609","name":"سلطة فاصوليا خضرا بالثوم والليمون","recipe":{"id":"eg-609","name":"سلطة فاصوليا خضرا بالثوم والليمون","description":"فاصوليا خضرا مسلوقة مع طماطم وبصل وثوم وليمون، خضار بسيطة وخفيفة.","mealType":"lunch","dishType":"salad","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":6,"totalTimeMinutes":16,"difficulty":"easy","ingredients":[{"name":"فاصوليا خضرا","quantity":600.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"طماطم","quantity":200.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":80.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"ثوم","quantity":10.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زيت زيتون","quantity":27.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"عصير ليمون","quantity":30.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"ملح","quantity":3.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بقدونس","quantity":20.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"شبت","quantity":10.0,"unit":"g","ingredientType":"selected","core":false,"optional":false}],"steps":[{"order":1,"instruction":"اسلق الفاصوليا في مية مغلية 5 لـ6 دقايق لحد ما تلين وسيبها مقرمشة، وصفّيها بمية باردة."},{"order":2,"instruction":"قطّع الطماطم والبصل، وافرم الثوم والبقدونس والشبت."},{"order":3,"instruction":"اخلط الزيت والليمون والثوم والملح."},{"order":4,"instruction":"قلّب الفاصوليا مع الخضار والصوص وقدمها دافية أو باردة."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["green_beans","tomato","onion"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"salad","mealTypes":["lunch","dinner"]}
+{
+ "id": "eg-609",
+ "name": "سلطة فاصوليا خضرا بالثوم والليمون",
+ "recipe": {
+  "id": "eg-609",
+  "name": "سلطة فاصوليا خضرا بالثوم والليمون",
+  "description": "فاصوليا خضرا مسلوقة مع طماطم وبصل وثوم وليمون، خضار بسيطة وخفيفة.",
+  "mealType": "lunch",
+  "dishType": "salad",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 6,
+  "totalTimeMinutes": 16,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "فاصوليا خضرا",
+    "quantity": 600.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 200.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 80.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 10.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 27.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "عصير ليمون",
+    "quantity": 30.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 3.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بقدونس",
+    "quantity": 20.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "شبت",
+    "quantity": 10.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اسلق الفاصوليا في مية مغلية 5 لـ6 دقايق لحد ما تلين وسيبها مقرمشة، وصفّيها بمية باردة."
+   },
+   {
+    "order": 2,
+    "instruction": "قطّع الطماطم والبصل، وافرم الثوم والبقدونس والشبت."
+   },
+   {
+    "order": 3,
+    "instruction": "اخلط الزيت والليمون والثوم والملح."
+   },
+   {
+    "order": 4,
+    "instruction": "قلّب الفاصوليا مع الخضار والصوص وقدمها دافية أو باردة."
+   }
+  ],
+  "tips": [
+   "اغمس الفاصوليا في مية باردة بعد السلق مباشرة، عشان تحتفظ بلونها الأخضر وتفضل مقرمشة."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "green_beans",
+  "tomato",
+  "onion"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "salad",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

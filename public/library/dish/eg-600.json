@@ -1,1 +1,142 @@
-{"id":"eg-600","name":"سلطة تونة بالفاصوليا البيضا والليمون","recipe":{"id":"eg-600","name":"سلطة تونة بالفاصوليا البيضا والليمون","description":"تونة مصفاة مع فاصوليا بيضا وطماطم وخيار، سلطة بروتين وألياف.","mealType":"lunch","dishType":"salad","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":0,"totalTimeMinutes":10,"difficulty":"medium","ingredients":[{"name":"تونة معلبة في مية (مصفاة)","quantity":300.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"فاصوليا بيضا مسلوقة","quantity":500.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"طماطم","quantity":300.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"خيار بقشره","quantity":200.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":80.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بقدونس","quantity":30.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"عصير ليمون","quantity":45.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زيت زيتون","quantity":27.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false}],"steps":[{"order":1,"instruction":"صفّي التونة من المية وافرمها بالشوكة."},{"order":2,"instruction":"صفّي الفاصوليا البيضا واغسلها."},{"order":3,"instruction":"قطّع الطماطم والخيار والبصل، وافرم البقدونس."},{"order":4,"instruction":"اخلط الليمون وزيت الزيتون والكمون والملح، وصبهم على كل المكونات وقلّب برفق."},{"order":5,"instruction":"قدمها باردة أو بدرجة حرارة الغرفة."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["tuna","white_beans","tomato","cucumber","onion"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"salad","mealTypes":["lunch","dinner"]}
+{
+ "id": "eg-600",
+ "name": "سلطة تونة بالفاصوليا البيضا والليمون",
+ "recipe": {
+  "id": "eg-600",
+  "name": "سلطة تونة بالفاصوليا البيضا والليمون",
+  "description": "تونة مصفاة مع فاصوليا بيضا وطماطم وخيار، سلطة بروتين وألياف.",
+  "mealType": "lunch",
+  "dishType": "salad",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 0,
+  "totalTimeMinutes": 10,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "تونة معلبة في مية (مصفاة)",
+    "quantity": 300.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فاصوليا بيضا مسلوقة",
+    "quantity": 500.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 300.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "خيار بقشره",
+    "quantity": 200.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 80.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بقدونس",
+    "quantity": 30.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "عصير ليمون",
+    "quantity": 45.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 27.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "صفّي التونة من المية وافرمها بالشوكة."
+   },
+   {
+    "order": 2,
+    "instruction": "صفّي الفاصوليا البيضا واغسلها."
+   },
+   {
+    "order": 3,
+    "instruction": "قطّع الطماطم والخيار والبصل، وافرم البقدونس."
+   },
+   {
+    "order": 4,
+    "instruction": "اخلط الليمون وزيت الزيتون والكمون والملح، وصبهم على كل المكونات وقلّب برفق."
+   },
+   {
+    "order": 5,
+    "instruction": "قدمها باردة أو بدرجة حرارة الغرفة."
+   }
+  ],
+  "tips": [
+   "صفّي التونة كويس وافرمها بالشوكة، وضيف الليمون قبل التقديم عشان السلطة ماتميّعش."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "tuna",
+  "white_beans",
+  "tomato",
+  "cucumber",
+  "onion"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "salad",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

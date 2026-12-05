@@ -1,1 +1,140 @@
-{"id":"eg-621","name":"طاجن باذنجان بالحمص والطماطم","recipe":{"id":"eg-621","name":"طاجن باذنجان بالحمص والطماطم","description":"باذنجان وحمص في صلصة طماطم بالفرن، نباتي بدهن محدود.","mealType":"lunch","dishType":"stew","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":40,"totalTimeMinutes":50,"difficulty":"medium","ingredients":[{"name":"باذنجان","quantity":700.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"حمص مسلوق","quantity":300.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"طماطم","quantity":400.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":150.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"ثوم","quantity":10.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زيت زيتون","quantity":20.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":3.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بابريكا","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":4.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بقدونس","quantity":20.0,"unit":"g","ingredientType":"selected","core":false,"optional":false}],"steps":[{"order":1,"instruction":"سخّن الفرن على 210 درجة، وقطّع الباذنجان مكعبات."},{"order":2,"instruction":"قلّبه مع نص الزيت وافرده في صينية ودخله الفرن على 210 درجة 20 دقيقة لحد ما يلين."},{"order":3,"instruction":"شوّح البصل والثوم في باقي الزيت، وضيف الطماطم والكمون والبابريكا والملح وسيبها 5 دقايق."},{"order":4,"instruction":"اخلط الباذنجان والحمص والصلصة في طاجن ودخله الفرن على 210 درجة 15 دقيقة."},{"order":5,"instruction":"رش البقدونس وقدمه سخن."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["eggplant","chickpeas","tomato","onion"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"stew","mealTypes":["lunch"]}
+{
+ "id": "eg-621",
+ "name": "طاجن باذنجان بالحمص والطماطم",
+ "recipe": {
+  "id": "eg-621",
+  "name": "طاجن باذنجان بالحمص والطماطم",
+  "description": "باذنجان وحمص في صلصة طماطم بالفرن، نباتي بدهن محدود.",
+  "mealType": "lunch",
+  "dishType": "stew",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 40,
+  "totalTimeMinutes": 50,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "باذنجان",
+    "quantity": 700.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "حمص مسلوق",
+    "quantity": 300.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 400.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 150.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 10.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 20.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 3.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بابريكا",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بقدونس",
+    "quantity": 20.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "سخّن الفرن على 210 درجة، وقطّع الباذنجان مكعبات."
+   },
+   {
+    "order": 2,
+    "instruction": "قلّبه مع نص الزيت وافرده في صينية ودخله الفرن على 210 درجة 20 دقيقة لحد ما يلين."
+   },
+   {
+    "order": 3,
+    "instruction": "شوّح البصل والثوم في باقي الزيت، وضيف الطماطم والكمون والبابريكا والملح وسيبها 5 دقايق."
+   },
+   {
+    "order": 4,
+    "instruction": "اخلط الباذنجان والحمص والصلصة في طاجن ودخله الفرن على 210 درجة 15 دقيقة."
+   },
+   {
+    "order": 5,
+    "instruction": "رش البقدونس وقدمه سخن."
+   }
+  ],
+  "tips": [
+   "حمّر الباذنجان في الفرن الأول قبل الدمج، كده مش هيشرب زيت زيادة ولا هيبقى عجينة."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "eggplant",
+  "chickpeas",
+  "tomato",
+  "onion"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "stew",
+ "mealTypes": [
+  "lunch"
+ ]
+}

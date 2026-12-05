@@ -1,1 +1,137 @@
-{"id":"eg-587","name":"بلطي مشوي بالليمون والزعتر","recipe":{"id":"eg-587","name":"بلطي مشوي بالليمون والزعتر","description":"فيليه بلطي مشوي بالليمون والزعتر، سمك على الجريل بدهن بسيط.","mealType":"lunch","dishType":"grill","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":30,"totalTimeMinutes":40,"difficulty":"medium","ingredients":[{"name":"فيليه بلطي","quantity":600.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"عصير ليمون","quantity":45.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"ثوم","quantity":10.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زعتر طازج","quantity":5.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بابريكا","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":4.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"فلفل أسود","quantity":1.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"زيت زيتون","quantity":13.5,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"بقدونس","quantity":20.0,"unit":"g","ingredientType":"selected","core":false,"optional":false}],"steps":[{"order":1,"instruction":"سخّن الفرن على 200 درجة وجفّف الفيليه بمنديل ورق كويس، دي أهم خطوة عشان يتحمّر مش يتسلق."},{"order":2,"instruction":"اخلط عصير الليمون والثوم المفروم والزعتر والكمون والبابريكا والملح والفلفل وزيت الزيتون في بولة."},{"order":3,"instruction":"حط الفيليه في الصينية وادهنه بالخليط من الوشين، وسيبه 15 دقيقة يتتبل."},{"order":4,"instruction":"دخل الفرن على 200 درجة 12 لـ15 دقيقة لحد ما يتفتت بالشوكة بسهولة."},{"order":5,"instruction":"رش البقدونس وقدمه مع سلطة خضرا أو خضار مشوية."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["tilapia"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"grill","mealTypes":["lunch"]}
+{
+ "id": "eg-587",
+ "name": "بلطي مشوي بالليمون والزعتر",
+ "recipe": {
+  "id": "eg-587",
+  "name": "بلطي مشوي بالليمون والزعتر",
+  "description": "فيليه بلطي مشوي بالليمون والزعتر، سمك على الجريل بدهن بسيط.",
+  "mealType": "lunch",
+  "dishType": "grill",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 30,
+  "totalTimeMinutes": 40,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "فيليه بلطي",
+    "quantity": 600.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "عصير ليمون",
+    "quantity": 45.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 10.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زعتر طازج",
+    "quantity": 5.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بابريكا",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 1.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 13.5,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بقدونس",
+    "quantity": 20.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "سخّن الفرن على 200 درجة وجفّف الفيليه بمنديل ورق كويس، دي أهم خطوة عشان يتحمّر مش يتسلق."
+   },
+   {
+    "order": 2,
+    "instruction": "اخلط عصير الليمون والثوم المفروم والزعتر والكمون والبابريكا والملح والفلفل وزيت الزيتون في بولة."
+   },
+   {
+    "order": 3,
+    "instruction": "حط الفيليه في الصينية وادهنه بالخليط من الوشين، وسيبه 15 دقيقة يتتبل."
+   },
+   {
+    "order": 4,
+    "instruction": "دخل الفرن على 200 درجة 12 لـ15 دقيقة لحد ما يتفتت بالشوكة بسهولة."
+   },
+   {
+    "order": 5,
+    "instruction": "رش البقدونس وقدمه مع سلطة خضرا أو خضار مشوية."
+   }
+  ],
+  "tips": [
+   "ماتقلبش السمك غير مرة واحدة وبحرص، الفيليه هش وبيتفتت لو اتحرك كتير."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "tilapia"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "grill",
+ "mealTypes": [
+  "lunch"
+ ]
+}

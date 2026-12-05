@@ -1,1 +1,125 @@
-{"id":"mt-041","name":"كبدة بالبصل والفلفل","recipe":{"id":"mt-041","name":"كبدة بالبصل والفلفل","description": "كبدة شرايح متتبلة بكمون وثوم تتشوح دقيقتين على نار عالية، وتتشال ويتحمر بصل وفلفل، وترجع بليمون.","mealType":"lunch","dishType":"stew","servings":4,"prepTimeMinutes":10,"cookTimeMinutes":15,"totalTimeMinutes":25,"difficulty":"easy","ingredients":[{"name":"كبدة مقطعة شرائح","quantity":0.5,"unit":"kg","ingredientType":"selected","core":true,"optional":false},{"name":"بصل شرائح","quantity":2.0,"unit":"piece","ingredientType":"selected","core":true,"optional":false},{"name":"فلفل أخضر","quantity":1.0,"unit":"piece","ingredientType":"selected","core":true,"optional":false},{"name":"زيت","quantity":2.0,"unit":"tbsp","ingredientType":"pantry","core":false,"optional":false},{"name":"ثوم مفروم","quantity":3.0,"unit":"clove","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":1,"unit":"tsp","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":1,"unit":"tsp","ingredientType":"pantry","core":false,"optional":false},{"name":"ليمونة (العصير)","quantity":1,"unit":"piece","ingredientType":"pantry","core":false,"optional":false}],"steps":[{"order":1,"instruction":"قطّع الكبدة شرائح رفيعة وتبّلها بالملح والكمون والثوم المفروم، وسيبها 10 دقايق."},{"order":2,"instruction":"سخّن الزيت على نار عالية في طاسة واسعة. حمّر الكبدة 2 إلى 3 دقايق من كل ناحية من غير ما تزحمها، عشان متسلقش."},{"order":3,"instruction":"شيل الكبدة على طبق، وفي نفس الطاسة حمّر البصل والفلفل 4 دقايق لحد ما يدبلوا."},{"order":4,"instruction":"رجّع الكبدة وقلّبها دقيقتين على نار عالية، وبعدين رش عصير الليمون."},{"order":5,"instruction":"قدمها سخنة مع عيش بلدي. الكبدة لازم تستوي من جوه لكن متطولش، 6 دقايق إجمالاً كفاية."}],"tips":["الكبدة بتنشف لو طولت في الطبخ، 6 دقايق كفاية."],"optionalAdditions":[],"matchedIngredients":[]},"reviewed":false,"source":"pipeline","addedAt":"2026-12-03T10:30:00.000Z","coreIds":["liver","onion","pepper"],"cuisine":"مصري","sources":["authored: Egyptian home cooking, pending review"],"dishType":"stew","mealTypes":["lunch"]}
+{
+ "id": "mt-041",
+ "name": "كبدة بالبصل والفلفل",
+ "recipe": {
+  "id": "mt-041",
+  "name": "كبدة بالبصل والفلفل",
+  "description": "كبدة بالكمون والثوم بتتحمر بسرعة، مع بصل وفلفل ولمسة ليمون في الآخر. أكلة عشا أو فطار سريعة.",
+  "mealType": "lunch",
+  "dishType": "stew",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 15,
+  "totalTimeMinutes": 25,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "كبدة مقطعة شرائح",
+    "quantity": 0.5,
+    "unit": "kg",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل شرائح",
+    "quantity": 2.0,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل أخضر",
+    "quantity": 1.0,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 2.0,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم مفروم",
+    "quantity": 3.0,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ليمونة (العصير)",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الكبدة شرائح رفيعة وتبّلها بالملح والكمون والثوم المفروم، وسيبها 10 دقايق."
+   },
+   {
+    "order": 2,
+    "instruction": "سخّن الزيت على نار عالية في طاسة واسعة. حمّر الكبدة 2 إلى 3 دقايق من كل ناحية من غير ما تزحمها، عشان متسلقش."
+   },
+   {
+    "order": 3,
+    "instruction": "شيل الكبدة على طبق، وفي نفس الطاسة حمّر البصل والفلفل 4 دقايق لحد ما يدبلوا."
+   },
+   {
+    "order": 4,
+    "instruction": "رجّع الكبدة وقلّبها دقيقتين على نار عالية، وبعدين رش عصير الليمون."
+   },
+   {
+    "order": 5,
+    "instruction": "قدمها سخنة مع عيش بلدي. الكبدة لازم تستوي من جوه لكن متطولش، 6 دقايق إجمالاً كفاية."
+   }
+  ],
+  "tips": [
+   "حمّر الكبدة على دفعات في طاسة سخنة، لو زحمتها هتنزل مية وتسلق بدل ما تتحمر."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-03T10:30:00.000Z",
+ "coreIds": [
+  "liver",
+  "onion",
+  "pepper"
+ ],
+ "cuisine": "مصري",
+ "sources": [
+  "authored: Egyptian home cooking, pending review"
+ ],
+ "dishType": "stew",
+ "mealTypes": [
+  "lunch"
+ ]
+}

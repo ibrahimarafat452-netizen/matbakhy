@@ -1,1 +1,137 @@
-{"id":"eg-611","name":"شوربة كرنب بالخضار","recipe":{"id":"eg-611","name":"شوربة كرنب بالخضار","description":"شوربة كرنب بالجزر والكرفس والطماطم، شوربة خضار خفيفة على المعدة.","mealType":"dinner","dishType":"soup","servings":6,"prepTimeMinutes":10,"cookTimeMinutes":33,"totalTimeMinutes":43,"difficulty":"medium","ingredients":[{"name":"كرنب","quantity":500.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"جزر","quantity":200.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":150.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"طماطم","quantity":300.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"كرفس","quantity":100.0,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"ثوم","quantity":10.0,"unit":"g","ingredientType":"selected","core":false,"optional":false},{"name":"زيت زيتون","quantity":13.5,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":4.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":2.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false},{"name":"فلفل أسود","quantity":1.0,"unit":"g","ingredientType":"pantry","core":false,"optional":false}],"steps":[{"order":1,"instruction":"قطّع كل الخضار قطع متوسطة."},{"order":2,"instruction":"شوّح البصل والثوم في الزيت دقيقتين، وضيف الجزر والكرفس وقلّب 3 دقايق."},{"order":3,"instruction":"ضيف الكرنب والطماطم والكمون والملح والفلفل و1.5 لتر مية سخنة."},{"order":4,"instruction":"سيبها تغلي على نار هادية 30 دقيقة لحد ما كل الخضار تلين، وقدمها سخنة."}],"tips":[],"optionalAdditions":[],"matchedIngredients":[]},"cuisine":"مصري","coreIds":["cabbage","carrot","onion","tomato","celery"],"reviewed":false,"source":"pipeline","sources":[],"addedAt":"2026-12-05T13:36:16Z","dishType":"soup","mealTypes":["dinner"]}
+{
+ "id": "eg-611",
+ "name": "شوربة كرنب بالخضار",
+ "recipe": {
+  "id": "eg-611",
+  "name": "شوربة كرنب بالخضار",
+  "description": "شوربة كرنب بالجزر والكرفس والطماطم، شوربة خضار خفيفة على المعدة.",
+  "mealType": "dinner",
+  "dishType": "soup",
+  "servings": 6,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 33,
+  "totalTimeMinutes": 43,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "كرنب",
+    "quantity": 500.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "جزر",
+    "quantity": 200.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 150.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 300.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "كرفس",
+    "quantity": 100.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 10.0,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 13.5,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 2.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 1.0,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع كل الخضار قطع متوسطة."
+   },
+   {
+    "order": 2,
+    "instruction": "شوّح البصل والثوم في الزيت دقيقتين، وضيف الجزر والكرفس وقلّب 3 دقايق."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الكرنب والطماطم والكمون والملح والفلفل و1.5 لتر مية سخنة."
+   },
+   {
+    "order": 4,
+    "instruction": "سيبها تغلي على نار هادية 30 دقيقة لحد ما كل الخضار تلين، وقدمها سخنة."
+   }
+  ],
+  "tips": [
+   "قطّع الخضار قطع متساوية تقريبًا عشان تستوي مع بعض، والكرنب يتحط بعد الجزر والكرفس."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "cuisine": "مصري",
+ "coreIds": [
+  "cabbage",
+  "carrot",
+  "onion",
+  "tomato",
+  "celery"
+ ],
+ "reviewed": false,
+ "source": "pipeline",
+ "sources": [],
+ "addedAt": "2026-12-05T13:36:16Z",
+ "dishType": "soup",
+ "mealTypes": [
+  "dinner"
+ ]
+}
