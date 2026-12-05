@@ -36,7 +36,13 @@ const version = createHash('sha256')
   .slice(0, 12);
 
 // Precached paths, split once here so the worker itself carries plain arrays (no regex in the template).
-const precache = ['/', '/index.html', ...files.filter((f) => f !== '/index.html')];
+// Order matters (main 2026-12-05): if the cook closes the app two seconds in, they must still open offline with a library.
+// Root document, shell, then the library index and the dish text, and only then art and photos.
+const RANK = (f) =>
+  f === '/' ? 0 : f === '/index.html' ? 1 : f.endsWith('.webmanifest') ? 2 : /\.(js|css|woff2?)$/.test(f) ? 3
+  : f === '/library/index.json' ? 4 : f.startsWith('/library/dish/') ? 5 : f.startsWith('/art/') || f.startsWith('/img/') ? 7 : 6;
+const ordered = files.filter((f) => f !== '/index.html').sort((a, b) => RANK(a) - RANK(b));
+const precache = ['/', '/index.html', ...ordered];
 // The shell (HTML, JS, CSS, fonts, manifest) is small and must land together, so one atomic addAll installs it.
 const shellFiles = precache.filter((p) => p === '/' || p === '/index.html' || /\.(js|css|woff2?|webmanifest)$/.test(p));
 // Art and the library are ~7 MB: fetched one by one so one slow or failed file never fails the install, and anything
@@ -61,6 +67,10 @@ const warmAllowed = () => {
   return !/^(slow-2g|2g)$/.test(c.effectiveType || '');
 };
 const fillPending = async () => {
+  // a warm that ends (finished, failed or shut down) must clear the flag, or the next trigger is a silent no-op
+  try { await fillOnce(); } finally { fillStarted = false; }
+};
+const fillOnce = async () => {
   if (!warmAllowed()) return;
   const c = await caches.open(CACHE);
   // the PENDING marker is written by install; a warm that starts from the page's message can arrive a beat before it
@@ -75,13 +85,19 @@ const fillPending = async () => {
   // requests) and starve the page's own requests on a slow link. Now it starts a couple of seconds after the page has
   // settled, takes one file at a time with a gap, and never starts at all when the cook asked to save data or is on 2G.
   await new Promise((r) => setTimeout(r, WARM_DELAY_MS));
-  const still = [];
-  for (const p of missing) {
-    try { await c.add(p); } catch { still.push(p); }
-    await new Promise((r) => setTimeout(r, WARM_GAP_MS));
+  // Resume, don't restart (main 2026-12-05): the queue on disk shrinks as files land, so a worker that is shut down mid-warm
+  // continues from where it stopped on the next trigger instead of redoing the same head of the list forever.
+  const still = missing.slice();
+  try {
+    while (still.length) {
+      const p = still[0];
+      try { await c.add(p); still.shift(); } catch { still.push(still.shift()); }
+      await c.put(PENDING, new Response(JSON.stringify(still)));
+      await new Promise((r) => setTimeout(r, WARM_GAP_MS));
+    }
+  } finally {
+    if (!still.length) await c.delete(PENDING);
   }
-  if (still.length) await c.put(PENDING, new Response(JSON.stringify(still)));
-  else await c.delete(PENDING);
 };
 
 self.addEventListener('install', (e) => {
