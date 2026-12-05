@@ -233,6 +233,9 @@ function searchMeal(index: DishEntry[], query: string, type: MealType, limit: nu
   }
   // total: how many dishes this meal word actually has, so the sheet can say «فطار · 115 طبق» instead of six silent rows
   const total = rest ? head.length : pool.length;
+  // «عشاء فراخ» is the 31 chicken dishes, not the 304 dinners with the chicken ones first: a narrowing word narrows the list
+  // itself, so the pager counts 31 (main/QA 2026-12-05)
+  if (rest) return { hits: head.map((h) => ({ ...h, via: 'name' as const })).slice(0, limit), total };
   return { hits: [...head.map((h) => ({ ...h, via: 'name' as const })), ...filler].slice(0, limit), total };
 }
 

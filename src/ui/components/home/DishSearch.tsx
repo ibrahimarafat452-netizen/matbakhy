@@ -146,8 +146,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
           {/* the page holds exactly the rows that fit the sheet on this screen, so nothing is cut and no scrollbar shows
               (Ibrahim, main 2026-12-05) */}
           <div key={shown} ref={listRef} className="no-sb min-h-0 flex-1 overflow-hidden" data-testid="dish-rows">
-            <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
-              {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
+            {/* the rows share the box so the page fills the sheet instead of leaving a gap under the last row
+                (Ibrahim, main 2026-12-05) */}
+            <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex h-full flex-col gap-2`} aria-label={C.label}>
+              {hits.map((h) => <li key={h.id} className="min-h-0 flex-1"><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
             </ul>
           </div>
         </div>
