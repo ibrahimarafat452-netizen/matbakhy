@@ -33,6 +33,8 @@ SWEET_POTATO = re.compile(r'بطاطا حلو|بطاطس حلو')
 # the top of that range is used so the number never flatters the dish (eg-095 had 375 g fat per serving).
 FRY_OIL_LINE = re.compile(r'(زيت|دهن|سمن)[^+]*(للقلي|للتقلي|غزير|للتحمير|لتحمير)')
 FRY_OIL_ABSORBED = 0.15
+BROTH_LINE = re.compile(r'(^| )(مرق|مرقه|مرقة|شورب|شوربه|ستوك|استوك)( |$)|مرق (لحم|فراخ|دجاج|خضار|سمك)|مرقه (لحم|فراخ|دجاج|خضار|سمك)')
+BROTH_FOOD = [f for f in TABLE['foods'] if f['match'] == 'مرقه'][0]
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 # A pattern and a name must be written the same way before they are compared: the names are normalised (ة->ه, أ/إ/آ->ا,
 # ى->ي) but the table's patterns were compiled raw, so «بطاطا حلوة» never matched «بطاطا حلوه» and «بطاطا» fell through to
@@ -153,6 +155,12 @@ def judge(d):
         if PROC_MEAT.search(n) and not BREAD_LINE.search(n):   # «خبز برجر» / «عيش هوت دوج» is bread, not a processed meat
             res_proc.append(it.get('name'))
         f = food(n)
+        if BROTH_LINE.search(n) and not PROC_MEAT.search(n):
+            # «مرقة لحم / مرق فراخ» is a stock, not the meat it was cooked from: stock nutrition, and it is liquid, not core weight
+            f = BROTH_FOOD
+            if g is not None:
+                for k in tot: tot[k] += g * f[k] / 100.0
+                continue
         if f is None:
             if g is None: missing.append(n)
             continue
