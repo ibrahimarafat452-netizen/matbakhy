@@ -37,3 +37,7 @@ html { scroll-padding-top: 200px; scroll-padding-bottom: 130px; }
 .empty-kitchen__title{margin:0;font-size:20px;font-weight:800;color:#7a3d12}
 .empty-kitchen__text{margin:8px 0 0;max-width:280px;font-size:18px;line-height:1.7;font-weight:700;color:#3f2208}
 .empty-kitchen__hint{margin:14px 0 0;font-size:14px;color:#8a6a45}
+
+/* the search sheet's list: never show a scrollbar (Ibrahim, main 2026-12-05) */
+.no-sb { scrollbar-width: none; -ms-overflow-style: none; }
+.no-sb::-webkit-scrollbar { width: 0; height: 0; display: none; }

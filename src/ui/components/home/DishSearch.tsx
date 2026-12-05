@@ -1,5 +1,5 @@
 import { Search, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { closestDishes, searchDishesDetailed, type DishEntry } from '@/lib/library/dishSearch';
@@ -24,6 +24,12 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   // Paging inside the sheet (main 2026-12-05): ten rows a page with «التالي»/«السابق» and «1 من 31», because a meal word
   // can be 304 dishes and the sheet was showing six.
   const [page, setPage] = useState(0);
+  // The page size is whatever fits the sheet on this screen (Ibrahim, main 2026-12-05): the sheet takes about 85% of the
+  // height and every row of the page is shown whole - no scrollbar inside the list, no row cut in half, and «1 من 56»
+  // counts the pages that size actually makes.
+  const [perPage, setPerPage] = useState(10);
+  const listRef = useRef<HTMLDivElement>(null);
+  const rowRef = useRef<HTMLLIElement>(null);
   const [index, setIndex] = useState<DishEntry[] | null>(null);
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -42,15 +48,29 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   // The whole list is built here and the sheet shows six; «شوف الكل» shows the rest without leaving the sheet.
   const found = useMemo(() => (index ? searchDishesDetailed(index, q, 1000) : { hits: [], meal: null }), [index, q]);
   const all = found.hits;
-  const PAGE = 10;
+  const PAGE = perPage;
   const pages = Math.max(1, Math.ceil(all.length / PAGE));
-  const paged = all.length > 6; // a short list is shown whole; a long one is paged ten at a time
+  const paged = all.length > perPage; // a short list is shown whole; a long one is paged to what fits the sheet
   const shown = Math.min(page, pages - 1);
   const hits = paged ? all.slice(shown * PAGE, shown * PAGE + PAGE) : all;
   const meal = found.meal;
   const typed = q.trim().length >= 2;
   const miss = typed && index !== null && hits.length === 0;
   const near = useMemo(() => (miss && index ? closestDishes(index, q, 4) : []), [miss, index, q]);
+
+  useLayoutEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const calc = () => {
+      const rowH = (rowRef.current?.offsetHeight ?? 52) + 8; // the row plus the gap-2 between rows
+      const n = Math.max(3, Math.floor((el.clientHeight + 8) / rowH));
+      setPerPage((p) => (p === n ? p : n));
+    };
+    calc();
+    const ro = new ResizeObserver(calc);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hits.length, q, perPage]);
 
   const open = async (id: string, confirmed = false) => {
     if (busy) return;
@@ -100,7 +120,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   };
 
   return (
-    <section aria-labelledby="dish-h" className="mb-6 rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)]" data-testid="dish-search">
+    <section aria-labelledby="dish-h" className="mb-6 flex max-h-[85vh] flex-col rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)]" data-testid="dish-search">
       <h2 id="dish-h" className="mb-1 text-xl font-black leading-tight text-olive">{C.label}</h2>
       {/* the sample word is a hint, never text inside the field (owner 2026-12-04): inside, it reads like a value */}
       <p className="mb-2 text-sm text-ink-soft">{C.placeholder}</p>
@@ -113,12 +133,12 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (
-        <div className="relative">
-          {/* no inner scroll box: a row is 52px, not the 48 the fixed height assumed, so it always sliced the last row in
-              half under the pager (main 2026-12-05). The ten rows of the page sit in the sheet and the sheet scrolls. */}
-          <div key={shown} data-testid="dish-rows">
+        <div className="relative flex min-h-0 flex-1 flex-col">
+          {/* the page holds exactly the rows that fit the sheet on this screen, so nothing is cut and no scrollbar shows
+              (Ibrahim, main 2026-12-05) */}
+          <div key={shown} ref={listRef} className="no-sb min-h-0 flex-1 overflow-hidden" data-testid="dish-rows">
             <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
-              {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
+              {hits.map((h, i) => <li key={h.id} ref={i === 0 ? rowRef : undefined}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
             </ul>
           </div>
         </div>
