@@ -18,6 +18,8 @@
 /cook/* / 200
 /recipe/:id / 200
 /recipe/* / 200
+/d/:id / 200
+/d/* / 200
 
 # the removed duplicate dish: any stale link lands on the app, not on a cached file (main 2026-12-04)
 /library/dish/mt-081.json / 301
