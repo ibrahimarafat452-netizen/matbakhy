@@ -27,8 +27,8 @@ describe('a meal word answers with the meal', () => {
 
   it('counts the dishes of each meal (the number the sheet prints)', () => {
     expect(mealDishes(index, 'breakfast').length).toBe(115);
-    expect(mealDishes(index, 'lunch').length).toBe(442);
-    expect(mealDishes(index, 'dinner').length).toBe(304);
+    expect(mealDishes(index, 'lunch').length).toBe(452);
+    expect(mealDishes(index, 'dinner').length).toBe(314);
     expect(mealDishes(index, 'snack').length).toBe(56);
     expect(mealDishes(index, 'dessert').length).toBe(56);
     expect(mealDishes(index, 'pickles').length).toBe(4);
@@ -37,7 +37,7 @@ describe('a meal word answers with the meal', () => {
   it('«عشاء» answers with dinner dishes and says how many there are', () => {
     const hits = searchDishesDetailed(index, 'عشاء', 6);
     expect(hits.hits.length).toBe(6);
-    expect(total('عشاء')).toBe(304);
+    expect(total('عشاء')).toBe(314);
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
   });
@@ -61,7 +61,7 @@ describe('a meal word answers with the meal', () => {
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     expect(hits.hits.length).toBeGreaterThan(0);
     for (const h of hits.hits) { expect(dinner.has(h.id)).toBe(true); expect(h.name).toContain('فراخ'); }
-    expect(hits.meal?.total).toBe(31);
+    expect(hits.meal?.total).toBe(35);
   });
 
   it('«فطور» no longer answers with mushroom dishes (فطر)', () => {

@@ -84,7 +84,7 @@ describe('decision audit', () => {
   });
 
   it('library, intake, desserts, sides', async () => {
-    add('13.1', INDEX.length === 630 && INDEX.filter((e) => e.kind !== 'side').length === 628 ? 'PASS' : 'FAIL', 'library = 630 records (628 dishes + 2 side-only)', `index.json: ${INDEX.length} records, ${INDEX.filter((e) => e.kind === 'side').length} side-only, ${INDEX.filter((e) => e.kind === 'both').length} both`);
+    add('13.1', INDEX.length === 640 && INDEX.filter((e) => e.kind !== 'side').length === 638 ? 'PASS' : 'FAIL', 'library = 640 records (638 dishes + 2 side-only)', `index.json: ${INDEX.length} records, ${INDEX.filter((e) => e.kind === 'side').length} side-only, ${INDEX.filter((e) => e.kind === 'both').length} both`);
     const sw = await gen(['دقيق'], 'lunch');
     add('11.1', !sw.recipes.some((r) => /شباكية|كنافة|بسبوسة|أم علي/.test(r.name)) ? 'PASS' : 'FAIL', 'desserts/drinks never offered as lunch/dinner', `fridge «دقيق» at lunch returns: ${sw.recipes.map((r) => r.name).join(' / ') || 'none'}; tests/unit/sweets.test.ts`);
     const hs = readFileSync('functions/_lib/handler.ts', 'utf8') + readFileSync('functions/_lib/library.ts', 'utf8');

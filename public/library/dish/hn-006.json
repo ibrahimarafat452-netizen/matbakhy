@@ -1,0 +1,121 @@
+{
+ "id": "hn-006",
+ "name": "بامية بالفراخ بدون تحمير",
+ "recipe": {
+  "id": "hn-006",
+  "name": "بامية بالفراخ بدون تحمير",
+  "description": "بامية مطهوة مع فراخ في صلصة طماطم من غير تحمير ولا قلي، بالثوم والكزبرة.",
+  "mealType": "lunch",
+  "dishType": "stew",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 40,
+  "totalTimeMinutes": 50,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "صدور فراخ",
+    "quantity": 500,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بامية",
+    "quantity": 600,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 400,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 150,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 15,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 20,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بهارات",
+    "quantity": 2,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الصدور مكعبات 3 سم. في حلة، حمّر البصل في الزيت 4 دقايق، وضيف الثوم وبعدين الفراخ وقلّب 5 دقايق لحد ما تغيّر لونها."
+   },
+   {
+    "order": 2,
+    "instruction": "ضيف الطماطم المهروسة والبهارات والملح و1 كوب مية، وغطّي على نار هادية 15 دقيقة."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف البامية الكاملة (من غير تقطيع كتير) وسيبها 20 دقيقة على نار هادية من غير تقليب كتير، لحد ما البامية تطرى والفراخ تستوي."
+   },
+   {
+    "order": 4,
+    "instruction": "قدّمها سخنة مع عصرة ليمون."
+   }
+  ],
+  "tips": [],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-05T16:20:00.000Z",
+ "sources": [],
+ "coreIds": [
+  "chicken",
+  "okra",
+  "garlic",
+  "olive_oil",
+  "spices",
+  "salt"
+ ],
+ "cuisine": "مصري",
+ "dishType": "stew",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "id": "hn-002",
+ "name": "شيش طاووق بالزبادي مع خضار مشوية",
+ "recipe": {
+  "id": "hn-002",
+  "name": "شيش طاووق بالزبادي مع خضار مشوية",
+  "description": "شيش طاووق متبل بالزبادي والليمون ومشوي مع فلفل وبصل وكوسة على نفس الصينية.",
+  "mealType": "lunch",
+  "dishType": "grill",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 30,
+  "totalTimeMinutes": 40,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "صدور فراخ",
+    "quantity": 600,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زبادي يوناني قليل الدسم",
+    "quantity": 150,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "عصير ليمون",
+    "quantity": 30,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 10,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 15,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بهارات",
+    "quantity": 3,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 3,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل رومي",
+    "quantity": 300,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 200,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 200,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الصدور مكعبات 3 سم. اخلط الزبادي والليمون والثوم المهروس والبهارات والملح، وقلّب الفراخ فيه وسيبها في التلاجة 30 دقيقة على الأقل (أو طول الليل)."
+   },
+   {
+    "order": 2,
+    "instruction": "قطّع الفلفل والبصل مربعات كبيرة والطماطم أرباع، وقلّبهم بالزيت وقليل ملح."
+   },
+   {
+    "order": 3,
+    "instruction": "رُصّ الفراخ على أسياخ، والخضار على أسياخ تانية أو في صينية."
+   },
+   {
+    "order": 4,
+    "instruction": "اشويها على الشوي أو في الفرن على 220 درجة 15 إلى 18 دقيقة، واقلب مرة في النص، لحد ما تتحمّر والفراخ تستوي جواها خالص (74 درجة)."
+   }
+  ],
+  "tips": [],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-05T16:20:00.000Z",
+ "sources": [],
+ "coreIds": [
+  "chicken",
+  "yogurt",
+  "lemon",
+  "garlic",
+  "olive_oil",
+  "spices",
+  "salt",
+  "pepper"
+ ],
+ "cuisine": "مصري",
+ "dishType": "grill",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

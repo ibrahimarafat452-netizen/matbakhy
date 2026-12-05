@@ -14148,5 +14148,269 @@
   "mealTypes": [
    "lunch"
   ]
+ },
+ {
+  "id": "hn-001",
+  "name": "فراخ مشوية بالفرن بالليمون والزعتر مع بطاطا حلوة وكوسة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "sweet_potato",
+   "zucchini",
+   "olive_oil",
+   "lemon",
+   "garlic",
+   "thyme",
+   "spices",
+   "salt"
+  ],
+  "defIds": [
+   "chicken",
+   "sweet_potato",
+   "zucchini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-002",
+  "name": "شيش طاووق بالزبادي مع خضار مشوية",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "yogurt",
+   "lemon",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt",
+   "pepper"
+  ],
+  "defIds": [
+   "chicken",
+   "yogurt",
+   "lemon"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-003",
+  "name": "مجدرة بالبرغل والعدس",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "bulgur",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "defIds": [
+   "lentils",
+   "bulgur",
+   "olive_oil"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-004",
+  "name": "برغل بالخضار والحمص",
+  "cuisine": "مصري",
+  "coreIds": [
+   "bulgur",
+   "chickpeas",
+   "carrot",
+   "zucchini",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "defIds": [
+   "bulgur",
+   "chickpeas",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-005",
+  "name": "فراخ بالبرغل والخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "bulgur",
+   "carrot",
+   "peas",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "defIds": [
+   "chicken",
+   "bulgur",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-006",
+  "name": "بامية بالفراخ بدون تحمير",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "okra",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "defIds": [
+   "chicken",
+   "okra",
+   "garlic"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-007",
+  "name": "فاصوليا خضراء بالفراخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt",
+   "green_beans"
+  ],
+  "defIds": [
+   "chicken",
+   "garlic",
+   "olive_oil"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-008",
+  "name": "سمك فيليه بالطماطم والفلفل مع برغل",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "pepper",
+   "garlic",
+   "olive_oil",
+   "lemon",
+   "spices",
+   "salt",
+   "bulgur"
+  ],
+  "defIds": [
+   "fish",
+   "pepper",
+   "garlic"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-009",
+  "name": "كفتة سمك بالفرن بالطحينة مع سلطة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fish",
+   "parsley",
+   "garlic",
+   "eggs",
+   "spices",
+   "salt",
+   "tahini",
+   "yogurt",
+   "lemon",
+   "cucumber"
+  ],
+  "defIds": [
+   "fish",
+   "parsley",
+   "garlic"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "hn-010",
+  "name": "كشري صحي بالعدس والحمص",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "chickpeas",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt",
+   "pasta",
+   "rice"
+  ],
+  "defIds": [
+   "lentils",
+   "chickpeas",
+   "garlic"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
  }
 ]

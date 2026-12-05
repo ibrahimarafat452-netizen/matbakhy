@@ -126,7 +126,7 @@ describe('economy by what the cook still has to pay for (measurement)', () => {
       console.log(`LIB cap ${cap}: ${ok.length} dishes`);
     }
     const at100 = new Set([...dishCache.keys()].filter((id) => passes(missing(id, none), 100)));
-    expect(at100.size).toBe(375); // 2026-12-05: 368 before the broth and «بصلات مفرومين» price fixes (مرق priced as meat, onions as romi cheese)
+    expect(at100.size).toBe(378); // 2026-12-05: 368 before the broth and «بصلات مفرومين» price fixes (مرق priced as meat, onions as romi cheese); +3 with the ten healthy mains added later that day
   });
 
   it('20 realistic ingredient sets: economy under the old tag vs under "what is missing"', () => {

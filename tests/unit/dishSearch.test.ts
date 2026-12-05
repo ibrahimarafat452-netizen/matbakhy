@@ -21,7 +21,7 @@ describe('dish search over the real 595-dish index', () => {
     expect(r.map((x) => x.name).join(' ')).toContain('كشري');
   });
 
-  it('has the full index', () => expect(idx.length).toBe(630)); // 597 - 2 duplicate rows, then +35 from the owner's 2026-12-05 batch
+  it('has the full index', () => expect(idx.length).toBe(640)); // 597 - 2 duplicate rows, +35 from the owner's 2026-12-05 batch, +10 healthy mains the same day
   it('exact name finds the dish first', () => {
     for (const e of idx.filter((x) => (x as { kind?: string }).kind !== 'side')) { // REPLAY NOTE: side-only records (kind 'side') are not dishes, so not searchable (Ibrahim 2026-12-04)
       const r = searchDishes(idx, e.name, 6); expect(r.map((x) => x.id), e.name).toContain(e.id); expect(r[0]!.score, e.name).toBe(100); }

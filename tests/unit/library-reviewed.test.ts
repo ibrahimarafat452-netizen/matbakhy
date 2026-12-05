@@ -40,7 +40,7 @@ describe('reviewed library', () => {
     expect(reviewed.length).toBe(319);
     // 2026-12-05: the library is 595 dish files; index.json carries the same 595 ids (591 dish, 2 both, 2 side),
     // so there is no separate pair of side-only records any more.
-    expect(files.length).toBe(630);
+    expect(files.length).toBe(640);
   });
   it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
     for (const d of files.filter((x) => x.reviewed === true)) {

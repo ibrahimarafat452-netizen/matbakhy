@@ -1,0 +1,104 @@
+{
+ "id": "hn-003",
+ "name": "مجدرة بالبرغل والعدس",
+ "recipe": {
+  "id": "hn-003",
+  "name": "مجدرة بالبرغل والعدس",
+  "description": "مجدرة برغل بالعدس المطهو مع البصل والكمون، وجبة نباتية كاملة من غير لحمة.",
+  "mealType": "lunch",
+  "dishType": "legumes",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 35,
+  "totalTimeMinutes": 45,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عدس بني ناشف",
+    "quantity": 200,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "برغل",
+    "quantity": 150,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 400,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 20,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بهارات",
+    "quantity": 3,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اسلق العدس في 3 أضعاف مية على نار متوسطة 15 دقيقة لحد ما يبدأ يطرى (مش يتفتت)."
+   },
+   {
+    "order": 2,
+    "instruction": "قطّع البصل شرايح رفيعة وحمّره في الزيت على نار هادية 20 دقيقة لحد ما يبقى دهبي غامق من غير ما يتحرق."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف نص البصل للعدس مع البرغل والكمون والملح و1.5 كوب مية زيادة، وغطّيه على نار هادية 15 دقيقة."
+   },
+   {
+    "order": 4,
+    "instruction": "طفّي النار وسيبها مغطّاة 10 دقايق. قدّمها والبصل الباقي فوقها، مع سلطة خيار وطماطم."
+   }
+  ],
+  "tips": [],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-05T16:20:00.000Z",
+ "sources": [],
+ "coreIds": [
+  "lentils",
+  "bulgur",
+  "olive_oil",
+  "spices",
+  "salt"
+ ],
+ "cuisine": "مصري",
+ "dishType": "legumes",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

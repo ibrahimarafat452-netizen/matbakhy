@@ -1,0 +1,121 @@
+{
+ "id": "hn-007",
+ "name": "فاصوليا خضراء بالفراخ",
+ "recipe": {
+  "id": "hn-007",
+  "name": "فاصوليا خضراء بالفراخ",
+  "description": "فاصوليا خضراء متشوحة مع قطع فراخ وثوم وطماطم في حلة واحدة خفيفة.",
+  "mealType": "lunch",
+  "dishType": "stew",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 35,
+  "totalTimeMinutes": 45,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "صدور فراخ",
+    "quantity": 500,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فاصوليا خضراء",
+    "quantity": 600,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 300,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 150,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 15,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 20,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بهارات",
+    "quantity": 2,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع طرف الفاصوليا وكسّرها نصين."
+   },
+   {
+    "order": 2,
+    "instruction": "حمّر البصل في الزيت 4 دقايق، وضيف الثوم والفراخ مكعبات 3 سم وقلّب 5 دقايق."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الطماطم والفاصوليا والملح والبهارات و1 كوب مية."
+   },
+   {
+    "order": 4,
+    "instruction": "غطّي على نار هادية 30 دقيقة لحد ما الفاصوليا تطرى والفراخ تستوي، وقلّب مرة في النص."
+   }
+  ],
+  "tips": [],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-05T16:20:00.000Z",
+ "sources": [],
+ "coreIds": [
+  "chicken",
+  "garlic",
+  "olive_oil",
+  "spices",
+  "salt",
+  "green_beans"
+ ],
+ "cuisine": "مصري",
+ "dishType": "stew",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

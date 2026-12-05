@@ -1,0 +1,139 @@
+{
+ "id": "hn-010",
+ "name": "كشري صحي بالعدس والحمص",
+ "recipe": {
+  "id": "hn-010",
+  "name": "كشري صحي بالعدس والحمص",
+  "description": "كشري بعدس وحمص ورز من غير مكرونة مقلية، بصل محمر في الفرن وصلصة خفيفة.",
+  "mealType": "lunch",
+  "dishType": "rice",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 50,
+  "totalTimeMinutes": 60,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عدس بني ناشف",
+    "quantity": 150,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "أرز مصري",
+    "quantity": 100,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "شعرية",
+    "quantity": 20,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "حمص مسلوق",
+    "quantity": 200,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 500,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 15,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 200,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 25,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بهارات",
+    "quantity": 3,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 5,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اسلق العدس 15 دقيقة لحد ما يطرى، وصفّيه. قطّع البصل شرايح وحطها مع 5 جم زيت في الفرن على 200 درجة 25 دقيقة لحد ما تتحمّر (مش مقلي)."
+   },
+   {
+    "order": 2,
+    "instruction": "حمّر الشعرية في ملعقة من الزيت لحد ما تاخد لون، وضيف الأرز المغسول وضعف حجمه مية وملح ونص الكمون، واتركه 15 دقيقة على نار هادية."
+   },
+   {
+    "order": 3,
+    "instruction": "الصلصة: سخّن باقي الزيت وحمّر الثوم، وضيف الطماطم المهروسة والملح وباقي الكمون واتركها 15 دقيقة لحد ما تتسبّك."
+   },
+   {
+    "order": 4,
+    "instruction": "رُصّ الأرز والعدس والحمص في الطبق، وصبّ الصلصة، وحط البصل المشوي فوق."
+   }
+  ],
+  "tips": [],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-05T16:20:00.000Z",
+ "sources": [],
+ "coreIds": [
+  "lentils",
+  "chickpeas",
+  "garlic",
+  "olive_oil",
+  "spices",
+  "salt",
+  "pasta",
+  "rice"
+ ],
+ "cuisine": "مصري",
+ "dishType": "rice",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}

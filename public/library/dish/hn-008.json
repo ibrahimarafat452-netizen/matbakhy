@@ -1,0 +1,139 @@
+{
+ "id": "hn-008",
+ "name": "سمك فيليه بالطماطم والفلفل مع برغل",
+ "recipe": {
+  "id": "hn-008",
+  "name": "سمك فيليه بالطماطم والفلفل مع برغل",
+  "description": "فيليه سمك مطهو في صلصة طماطم وفلفل ومعاه برغل جانبي، من غير قلي.",
+  "mealType": "lunch",
+  "dishType": "fish",
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 30,
+  "totalTimeMinutes": 40,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "فيليه سمك أبيض",
+    "quantity": 700,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 500,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل رومي",
+    "quantity": 200,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 150,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 15,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 25,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "عصير ليمون",
+    "quantity": 30,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بهارات",
+    "quantity": 3,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 4,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "برغل",
+    "quantity": 120,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اتبّل الفيليه بالليمون ونص الملح والكمون وسيبه 10 دقايق."
+   },
+   {
+    "order": 2,
+    "instruction": "في حلة واسعة حمّر البصل والفلفل في الزيت 5 دقايق، وضيف الثوم والطماطم المهروسة وباقي الملح واتركها 10 دقايق لحد ما تتسبّك."
+   },
+   {
+    "order": 3,
+    "instruction": "حط الفيليه في الصلصة وغطّيه، وسيبه على نار هادية 12 إلى 15 دقيقة لحد ما السمك يتفتفت بسهولة بالشوكة."
+   },
+   {
+    "order": 4,
+    "instruction": "سيب البرغل منقوع في مية سخنة 20 دقيقة (برغل ناعم) أو اسلقه 10 دقايق، وقدّمه جنب السمك."
+   }
+  ],
+  "tips": [],
+  "optionalAdditions": [],
+  "matchedIngredients": []
+ },
+ "reviewed": false,
+ "source": "pipeline",
+ "addedAt": "2026-12-05T16:20:00.000Z",
+ "sources": [],
+ "coreIds": [
+  "fish",
+  "pepper",
+  "garlic",
+  "olive_oil",
+  "lemon",
+  "spices",
+  "salt",
+  "bulgur"
+ ],
+ "cuisine": "مصري",
+ "dishType": "fish",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
+}
