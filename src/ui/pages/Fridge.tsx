@@ -36,7 +36,7 @@ const GROUPS: { id: TaxonomyCategory; name: string; color: string }[] = [
 export default function Fridge() {
   const nav = useNavigate();
   const loc = useLocation();
-  const { set, mealType: storeMeal, selection: storeSel, servings: storeServings } = useStore();
+  const { set, mealType: storeMeal, selection: storeSel, servings: storeServings, prefs: storePrefs } = useStore();
   // entered from the kitchen world: the meal is already chosen on the board, so no meal chips; the door opens by itself
   const fromWorld = WORLD && (loc.state as { from?: string } | null)?.from === 'world';
   const tiles = CATALOG.filter((c) => c.image);
@@ -70,7 +70,11 @@ export default function Fridge() {
   const [sheet, setSheet] = useState(false);
   // servings is not asked in the fridge any more: the store value rides along untouched until the dish screen
   const [servings] = useState(UX2 ? storeServings : 2);
-  const [prefSet, setPrefSet] = useState<PrefId[]>([]);
+  // QA 2026-12-05: the chips came back off after a reload while the picks and the meal survived, so «اقتصادي» looked saved and
+  // was not. All three chips start from the request store, exactly like the meal and the picks do.
+  const [prefSet, setPrefSet] = useState<PrefId[]>(() => [
+    ...(storePrefs.healthy ? ['healthy' as const] : []), ...(storePrefs.quick ? ['quick' as const] : []), ...(UX2 && storePrefs.economy ? ['budget' as const] : []),
+  ]);
   const togglePref = (p: PrefId) => setPrefSet((cur) => (p === 'any' ? [] : !UX2 ? [p] : cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
   const isOn = (p: PrefId) => (p === 'any' ? prefSet.length === 0 : prefSet.includes(p));
   const [pose, setPose] = useState<'wave' | 'cheer'>('wave');
