@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 const dir = 'public/library/dish';
 // يستوي / يستووا (plural) / تستوي / تستووا all say the same thing: done
 // استوى/استوت/يتسوّى (with shadda), a probe temperature, a fork-tender cue and «حمّر» all state doneness too
-const CUE = /يستو|تستو|استو|يتسو|تتسو|يتسو|تتسو|يتماسك|تتماسك|العصارة|وردي|رايق|يتفتت|سهل الفرط|طرية|تحمّ|تحمر|٧٥|75|74|مطفي|ملفوف|ذهبي|ذهبية|يحمّر|تتحمّر/;
+const CUE = /يستو|تستو|استو|يتسو|تتسو|يتسو|تتسو|يتماسك|تتماسك|العصارة|وردي|رايق|يتفتت|سهل الفرط|طرية|تحمّ|تحمر|٧٥|75|74|مطفي|ملفوف|ذهبي|ذهبية|يحمّر|تتحمّر|تطري|يطرى|تطرى/;
 // «مفروم» alone matches «بقدونس مفروم» / «بصلة مفرومة», so mince only counts with its meat
 const PROTEIN = ['فراخ', 'دجاج', 'لحمة', 'لحم', 'لحمة مفرومة', 'لحم مفروم', 'كفتة', 'سمك', 'جمبري', 'كبدة', 'سجق', 'بسطرمة'];
 /** What users actually get: every dish with a recipe is served, whatever its badge says. `reviewed` only records
@@ -17,7 +17,9 @@ describe('reviewed library', () => {
     for (const d of files) expect(d.reviewed === true, d.id).toBe(hasHttp(d));
     const reviewed = files.filter((d) => d.reviewed === true);
     expect(reviewed.length).toBe(319);
-    expect(files.length).toBe(597);
+    // 2026-12-05: the library is 595 dish files; index.json carries the same 595 ids (591 dish, 2 both, 2 side),
+    // so there is no separate pair of side-only records any more.
+    expect(files.length).toBe(595);
   });
   it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
     for (const d of files.filter((x) => x.reviewed === true)) {
