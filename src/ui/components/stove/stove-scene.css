@@ -59,7 +59,12 @@
   position:relative;overflow:hidden}
 .stove-stage .dish .noimg::after{content:'';position:absolute;left:50%;top:50%;width:34px;height:24px;margin:-12px 0 0 -17px;
   border-radius:0 0 12px 12px;border:3px solid rgba(154,82,36,.55);border-top-width:2px;background:rgba(255,253,247,.55)}
-.stove-stage .dish .nmwrap{width:100%;margin-top:5px;display:flex;align-items:center;justify-content:center}
+/* owner 2026-12-05 (via main): with the row equalised to its tallest card, a one-line name like «عجة» sat at the top of
+   the card with one big hole under it - the same gap he complained about before. The name block now takes the space under
+   the photo and centres the name in it, while the chip slot stays pinned to the card's floor (margin-top:auto on .meta
+   has nothing left to absorb once this block grows). A card that is tall because of its own name has no spare space, so
+   nothing moves on it. */
+.stove-stage .dish .nmwrap{width:100%;margin-top:5px;flex:1 1 auto;display:flex;align-items:center;justify-content:center}
 /* main 2026-12-05: a flex child stretches by default, so the one-line name sat on the first line of a 54px box and read
    as a card with a hole under it. It keeps its own height and the wrap centres it. */
 .stove-stage .dish .nmwrap .nm{align-self:center;flex:0 0 auto}
