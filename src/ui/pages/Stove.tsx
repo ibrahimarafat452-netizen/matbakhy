@@ -73,6 +73,7 @@ export default function Stove() {
   const setSel = (v: number | null) => (UX2 ? nav('/stove', { state: { from: 'world', sel: v ?? undefined } }) : setSelL(v));
   const setCooking = (v: boolean) => (UX2 ? (v ? nav('/stove', { state: { from: 'world', sel: sel ?? undefined, cooking: true } }) : undefined) : setCookingL(v));
   const [ingOpen, setIngOpen] = useState(false);
+  const ingBtn = useRef<HTMLButtonElement>(null);
   // The dish sheet keeps the keyboard inside itself (reviewer 2026-12-05: Escape closed it, but Tab walked into the page
   // behind it and closing it dropped focus on the body). Same behaviour as the shared dialog.
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -339,6 +340,20 @@ export default function Stove() {
               onClick={() => st.set({ prefs: { ...st.prefs, complete: !st.prefs.complete } })}>{S.prefs.complete}</button>
           )}
           {UX2 && <CompleteSpread dish={recipe} compact={!st.prefs.complete} full={!!st.prefs.complete} />}
+          {/* Owner 2026-12-05 (via main): «المكونات» behaves exactly like «سفرة كاملة» - the pill sits in the sheet and the
+              content it controls opens directly underneath it, in place. It used to live in the footer, so its list opened
+              above it and off the top of the body while the pill stayed put. Same classes and attributes as the spread pill,
+              so the two can never drift. */}
+          {UX2 && (
+            <button type="button" ref={ingBtn} className={`spreadToggle${ingOpen ? ' on' : ''}`} aria-expanded={ingOpen} aria-controls="dish-ings"
+              onClick={() => setIngOpen((o) => {
+                const next = !o;
+                // the pill is the last thing in a scrolling body, so on a long dish it can sit half under the footer; opening it
+                // brings the pill to the top of the body, which puts the list it controls directly under it and on screen
+                if (next) requestAnimationFrame(() => ingBtn.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+                return next;
+              })}>{S.detail.ingredients}</button>
+          )}
           {UX2 && ingOpen && (
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
               {recipe.ingredients.map((ing, k) => (
@@ -348,14 +363,6 @@ export default function Stove() {
           )}
           </div>
           <div className="sheetfoot">
-            {/* owner 2026-12-05 (dish page, photo of the live screen): the «المكونات» pill was drawn under the orange CTA and its
-                bottom edge was cut off. It now has its own row in the footer, above the button, so it is always whole - closed
-                or open - and the toggle behaves exactly as before: press to show the list, press again to hide it. */}
-            {UX2 && (
-              <div className="footrow">
-                <button type="button" className={`spreadToggle${ingOpen ? ' on' : ''}`} aria-expanded={ingOpen} aria-controls="dish-ings" onClick={() => setIngOpen((o) => !o)}>{S.detail.ingredients}</button>
-              </div>
-            )}
             <button type="button" className="go" onClick={() => { if (UX2) { goCook(nav, recipe, st.servings); return; } setCooking(true); setStepIdx(0); setDone(false); }}>{U.cook.start}</button>
           </div>
         </div>
