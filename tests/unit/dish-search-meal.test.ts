@@ -26,10 +26,10 @@ describe('a meal word answers with the meal', () => {
   });
 
   it('counts the dishes of each meal (the number the sheet prints)', () => {
-    expect(mealDishes(index, 'breakfast').length).toBe(115);
-    expect(mealDishes(index, 'lunch').length).toBe(452);
-    expect(mealDishes(index, 'dinner').length).toBe(314);
-    expect(mealDishes(index, 'snack').length).toBe(56);
+    expect(mealDishes(index, 'breakfast').length).toBe(116);
+    expect(mealDishes(index, 'lunch').length).toBe(453);
+    expect(mealDishes(index, 'dinner').length).toBe(316);
+    expect(mealDishes(index, 'snack').length).toBe(57);
     expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
   });
@@ -37,7 +37,7 @@ describe('a meal word answers with the meal', () => {
   it('«عشاء» answers with dinner dishes and says how many there are', () => {
     const hits = searchDishesDetailed(index, 'عشاء', 6);
     expect(hits.hits.length).toBe(6);
-    expect(total('عشاء')).toBe(314);
+    expect(total('عشاء')).toBe(316);
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
   });
@@ -53,7 +53,7 @@ describe('a meal word answers with the meal', () => {
   it('a bare meal word follows the owner order, not a name hit', () => {
     // Ibrahim (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, in turn, and a dessert never shows
     expect(names('فطار').slice(0, 5)).toEqual(['فول شامي', 'طعمية', 'بيض بالسجق', 'جبنة قديمة بالطماطم', 'فطير مشلتت']);
-    expect(total('فطار')).toBe(109);
+    expect(total('فطار')).toBe(116);
   });
 
   it('a meal word plus a word narrows inside the meal', () => {
@@ -72,5 +72,19 @@ describe('a meal word answers with the meal', () => {
     expect(names('حلو')).toContain('بطاطا حلوة بالفرن');
     expect(names('كشري')[0]).toBe('كشري');
     expect(total('كشري')).toBeUndefined();
+  });
+});
+
+describe('every meal sheet prints exactly the number the index tags (main 2026-12-05: فطار said 109, the index tags 116)', () => {
+  const tagged = (m: string) => index.filter((e) => e.hasContent !== false && (e.mealTypes ?? []).includes(m)).length;
+  for (const [word, meal] of [['فطار', 'breakfast'], ['غدا', 'lunch'], ['عشاء', 'dinner'], ['لقمة خفيفة', 'snack'], ['مخللات', 'pickles']] as const) {
+    it(`${word}: sheet total == index count`, () => {
+      expect(total(word)).toBe(tagged(meal));
+      expect(mealDishes(index, meal).length).toBe(tagged(meal));
+    });
+  }
+  it('the seven that were missing from فطار are in it', () => {
+    const ids = new Set(mealDishes(index, 'breakfast').map((e) => e.id));
+    for (const id of ['ar-038', 'eg-129', 'hm-061', 'hm-062', 'wd-036', 'wd-037', 'hm-034']) expect(ids.has(id), id).toBe(true);
   });
 });

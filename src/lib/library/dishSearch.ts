@@ -85,7 +85,9 @@ export function mealTypeOf(query: string): MealType | null {
 
 /** Everything the cook can be shown under a meal word: the same gate as a dish hit (a side-only record is never a dish). */
 export function mealDishes(index: DishEntry[], type: MealType): DishEntry[] {
-  return index.filter((e) => e.hasContent !== false && e.kind !== 'side' && (type === 'dessert' ? e.dishType === 'dessert' || e.dishType === 'pastry' : (e.mealTypes ?? []).includes(type)));
+  // A meal word shows EVERYTHING the index tags with that meal (main 2026-12-05: the sheet said 109 while 116 were tagged
+  // breakfast; pancakes, waffles and tahini are breakfast). No dessert or side/dip exception.
+  return index.filter((e) => e.hasContent !== false && (type === 'dessert' ? e.dishType === 'dessert' || e.dishType === 'pastry' : (e.mealTypes ?? []).includes(type)));
 }
 
 /** What is left of the query after the meal words: «عشاء فراخ» narrows the dinner list by «فراخ». */
@@ -189,7 +191,6 @@ const MEAL_RANK: Record<MealType, Record<string, number>> = {
   snack: {},
   pickles: {},
 };
-const NEVER_IN_A_MEAL = new Set(['dessert']);
 /** Ibrahim's breakfast order in his own words (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, the
  *  bakery after it, so فول مدمس is not row eight behind عصيدة and عيش بلدي. */
 const BREAKFAST_HEAD = ['فول', 'طعمية', 'بيض', 'جبنة', 'فطير'];
@@ -203,8 +204,7 @@ const rankOf = (meal: MealType, e: DishEntry) => MEAL_RANK[meal][e.dishType ?? '
 /** A meal word answers with the meal's dishes: a dish whose NAME carries the typed words comes first, then the rest of
  *  the meal, mains before soups before starters before sides, shortest name first. */
 function searchMeal(index: DishEntry[], query: string, type: MealType, limit: number): { hits: DishHit[]; total: number } {
-  // a meal word never shows a dessert - except the dessert word itself, whose whole answer IS the dessert-typed dishes
-  const pool = mealDishes(index, type).filter((e) => type === 'dessert' || !NEVER_IN_A_MEAL.has(e.dishType ?? ''));
+  const pool = mealDishes(index, type);
   const rest = mealRest(query);
   const named = new Map<string, DishHit>();
   const keep = (h: DishHit) => { const seen = named.get(h.id); if (!seen || seen.score < h.score) named.set(h.id, h); };
