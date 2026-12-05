@@ -4,7 +4,7 @@ import { DishSearch } from './DishSearch';
 import { HOME_COPY } from './homeCopy';
 
 /** World home: a pill above the meal board opens the dish search on its own sheet (room for the keyboard and the results). */
-export function DishSearchLauncher({ top }: { top: number }) {
+export function DishSearchLauncher({ top, onToFridge }: { top: number; onToFridge?: () => void }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -26,7 +26,7 @@ export function DishSearchLauncher({ top }: { top: number }) {
       {open && (
         <div role="dialog" aria-modal="true" aria-label={HOME_COPY.dish.label} className="fixed inset-0 z-50 overflow-y-auto bg-cream/95 p-4 backdrop-blur-sm">
           <button type="button" aria-label={HOME_COPY.dish.close} onClick={() => setOpen(false)} className="touch mb-3 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface text-olive"><X size={22} aria-hidden /></button>
-          <DishSearch autoFocus />
+          <DishSearch autoFocus onToFridge={onToFridge ? () => { setOpen(false); onToFridge(); } : undefined} />
         </div>
       )}
     </>

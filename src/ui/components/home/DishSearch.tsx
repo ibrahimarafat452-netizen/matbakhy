@@ -17,7 +17,7 @@ const rowCls = 'touch flex min-h-12 w-full items-center rounded-2xl border borde
 
 /** «اكتب اسم أكلتك»: finds a library dish by its name, offline (the index is a static asset the service worker keeps).
  *  A miss shows the closest names and the ingredient search; the AI path runs only when the cook taps for it. */
-export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
+export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: boolean; onToFridge?: () => void }) {
   const nav = useNavigate();
   const st = useStore();
   const [q, setQ] = useState('');
@@ -80,7 +80,12 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
       else setMsg(C.fail);
     } finally { setBusy(null); }
   };
-  const toIngredients = () => document.getElementById('have-h')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  // Owner 2026-12-05 (Ibrahim, live): inside the World sheet there is no id=have-h to scroll to, so the button was dead.
+  // When the sheet passes onToFridge the button closes the sheet and goes to the fridge; on Home it scrolls to the step.
+  const toIngredients = () => {
+    if (onToFridge) { onToFridge(); return; }
+    document.getElementById('have-h')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
 
   return (
     <section aria-labelledby="dish-h" className="mb-6 rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)]" data-testid="dish-search">

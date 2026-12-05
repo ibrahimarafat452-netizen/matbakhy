@@ -156,7 +156,7 @@ export default function World() {
         <div className="tagsteam" style={{ left: t.left + t.width * 0.5 - 20, top: t.top - 6 }} aria-hidden><i /><i /><i /></div>
       ); })()}
 
-      {UX2 && DISH_SEARCH && !intro && cam === 'home' && <DishSearchLauncher top={Math.max(52, board.top - 34 - 50)} />}
+      {UX2 && DISH_SEARCH && !intro && cam === 'home' && <DishSearchLauncher top={Math.max(52, board.top - 34 - 50)} onToFridge={() => nav('/fridge', { state: { from: 'world' } })} />}
 
       <Lighting geom={geom} />
 

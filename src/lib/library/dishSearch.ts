@@ -32,7 +32,10 @@ const PROTEIN_WORDS = ['فراخ', 'دجاج', 'لحمة', 'لحم', 'سمك', '
 
 /** Letters Egyptians swap when they type fast or spell by ear (س/ش/ص/ث، ز/ذ، ت/ط، ك/ق): «كسري» means كشري, not كاري. */
 const fold = (s: string) => s.replace(/[شصث]/g, 'س').replace(/ذ/g, 'ز').replace(/ط/g, 'ت').replace(/ق/g, 'ك');
-const norm = (s: string) => normalizeText(s).replace(/[()،,.؟?!"'-]/g, ' ').replace(/\s+/g, ' ').trim();
+// Owner 2026-12-05 (Ibrahim, via main): hamza and taa marbuta are spelled both ways - «عشاء»/«عشا», «غداء»/«غدا»
+// are the same word to a cook, so the search normalizer drops the standalone hamza too (normalizeText already folds
+// أإآ -> ا and ة -> ه).
+const norm = (s: string) => normalizeText(s).replace(/ء/g, '').replace(/[()،,.؟?!"'-]/g, ' ').replace(/\s+/g, ' ').trim();
 const words = (s: string) => norm(s).split(' ').filter(Boolean).map((w) => (w.length > 5 && w.startsWith('بال') ? w.slice(3) : w.length > 5 && (w.startsWith('بل') || w.startsWith('با')) ? w.slice(2) : w.length > 3 && w.startsWith('ال') ? w.slice(2) : w));
 
 /** Levenshtein within a limit (early exit). */
@@ -68,7 +71,11 @@ function scoreOne(q: string, qw: string[], label: string): number {
   if (nj.startsWith(qj)) return 90;
   // every query word is the start of some name word
   if (qw.every((w) => nw.some((x) => x.startsWith(w)))) return 80;
-  if (nj.includes(qj) || n.includes(q)) return 70;
+  // A query that only sits INSIDE a word is not a match: «عشا» used to return «بالأعشاب» (owner 2026-12-05). The
+  // fallback now needs the query at the start of a word, or the whole multi-word query somewhere in the joined name.
+  // ...after the conjunction and article a cook types: «والأعشاب» must still answer «أعشاب» (و/ف + ب + ال).
+  const bare = (w: string) => w.replace(/^(?:و|ف)?(?:ب)?(?:ال)?/, '');
+  if (raw.some((x) => x.startsWith(q) || bare(x).startsWith(q)) || (qw.length > 1 && nj.includes(qj))) return 70;
   // same word with a swapped look-alike letter: ranks above a plain one-letter typo so «كسري» finds كشري and not كاري
   if (fold(qj) === fold(nj)) return 66;
   if (qw.every((w) => nw.some((x) => fold(x).startsWith(fold(w))))) return 65;
