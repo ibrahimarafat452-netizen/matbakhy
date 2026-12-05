@@ -12,4 +12,7 @@ describe('look-alike letters', () => {
   it('a plain typo with no look-alike swap still gets its fuzzy match', () => {
     expect(searchDishes(idx, 'كشرى', 6)[0]!.name).toBe('كشري');
   });
+  it('«أرز أبيض مفلفل» (with the hamza) finds the dish رز أبيض مفلفل', () => {
+    expect(searchDishes(idx, 'أرز أبيض مفلفل', 3)[0]!.id).toBe('eg-536');
+  });
 });
