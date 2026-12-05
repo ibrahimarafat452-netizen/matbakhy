@@ -54,7 +54,11 @@ describe('lettuce and cucumber stand in for each other', () => {
   it('a cucumber-only or lettuce-only fridge does not surface fatoush or the Greek salad (their bread / cheese is defining)', () => {
     for (const k of [['lettuce'], ['cucumber']]) expect(ids(k).filter((i) => ['ar-004', 'gl-002', 'wd-076'].includes(i))).toEqual([]);
   });
-  it('tomato + cucumber keeps hm-032 first', () => {
-    expect(ids(['tomato', 'cucumber'])[0]).toBe('hm-032');
+  // 2026-12-06 (main): a starter must not lead a list, and icon rank no longer puts one there. hm-032 is
+  // «سلطة طماطم وخيار بالزبادي», a salad; tb-032 «محشي طماطم بالرز» is the dish that leads now.
+  it('tomato + cucumber leads with a cooked dish, never the tomato-and-cucumber salad', () => {
+    const first = top(['tomato', 'cucumber'], 'lunch', 1)[0]!;
+    expect(['salad', 'dip']).not.toContain(first.dishType);
+    expect(first.id).toBe('tb-032');
   });
 });
