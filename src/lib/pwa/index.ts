@@ -11,7 +11,9 @@ let reloading = false;
 let lastCheck = 0;
 /** A returning tab re-checks the worker at most once a minute; a quick app switch must not hammer the network. */
 const UPDATE_CHECK_MS = 60_000;
+const FRESH_PAGE_MS = 8000;
 export function registerSW(): void {
+  const registeredAt = Date.now();
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator) || !import.meta.env.PROD) return;
   // A controller change means an update took over - but the FIRST install also fires it when the worker claims the
   // page, and reloading then would loop. Only reload when this page was already controlled.
@@ -39,19 +41,17 @@ export function registerSW(): void {
     };
     document.addEventListener('visibilitychange', check);
     window.addEventListener('focus', check);
-    // QA 4: a returning cook could keep running the old build until they tapped «حدّث». A page that has just loaded has
-    // nothing to lose, so a worker that is already waiting takes over at once and the page reloads into the new build
-    // (controllerchange below). A worker that lands mid-session still waits for the tap: a reload there would lose the
-    // ingredients the cook is typing.
-    // QA 2026-12-05: a new worker that finishes installing a moment after this page loaded used to sit in `waiting` until
-    // every tab was closed, so a returning cook stayed on the old build for as long as they kept using the app. A page
-    // that has just loaded has nothing to lose, so it applies it at once; a worker that lands mid-session still waits for
-    // the «حدّث» tap, because reloading there would drop the ingredients the cook is typing.
+    // QA 2026-12-05: a new worker that installs mid-session must NOT take over on its own - that is what the
+    // «فيه نسخة جديدة» banner and the «حدّث» tap are for. Only a page that has just loaded (nothing to lose, no
+    // ingredients typed yet) hands over at once. Everything else waits for the tap, and applyUpdate() sends the message.
     reg.addEventListener('updatefound', () => {
       const fresh = reg.installing;
       if (!fresh) return;
       fresh.addEventListener('statechange', () => {
-        if (fresh.state === 'installed' && navigator.serviceWorker.controller) { try { fresh.postMessage('SKIP_WAITING'); } catch { /* next load */ } }
+        if (fresh.state !== 'installed' || !navigator.serviceWorker.controller) return;
+        if (Date.now() - registeredAt < FRESH_PAGE_MS) { try { fresh.postMessage('SKIP_WAITING'); } catch { /* next load */ } return; }
+        state = { waiting: fresh };
+        emit();
       });
     });
     if (reg.waiting) {
@@ -60,16 +60,6 @@ export function registerSW(): void {
     }
     // and look for a new build straight away instead of only after the first minute
     void reg.update().catch(() => {});
-    reg.addEventListener('updatefound', () => {
-      const sw = reg.installing;
-      if (!sw) return;
-      sw.addEventListener('statechange', () => {
-        if (sw.state === 'installed' && navigator.serviceWorker.controller) {
-          state = { waiting: sw };
-          emit();
-        }
-      });
-    });
   });
 }
 
