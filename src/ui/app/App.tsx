@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { markSplashSeen } from '../lib/splashFlag';
 import Home from '../pages/Home';
 import Fridge from '../pages/Fridge';
@@ -44,10 +44,12 @@ const DishLink = lazy(() => import('../pages/DishLink'));
 import NotFound from '../pages/NotFound';
 /** The address this tab was opened on, read once: a /cook/ link is a dish check, not a scene change, and the miss
  *  redirect to /not-found must not hand the 3 s splash back to a dish that does not exist (main 2026-12-05). */
-const ENTRY_PATH = typeof window === 'undefined' ? '/' : window.location.pathname;
+// Read when the app mounts, not when the module loads: the prerenderer sets the address it is rendering just before it
+// renders, so a module-level read would still see '/' and bake the splash into dist/404.html.
+const entryPath = (): string => (typeof window === 'undefined' ? (globalThis as { __SSR_ENTRY_PATH__?: string }).__SSR_ENTRY_PATH__ ?? '/' : window.location.pathname);
 /** The routes the app really owns. Anything else is a 404 address: it gets the 404 screen and no splash. */
 const KNOWN_ENTRY = /^\/($|fridge|fageny|stove|daftar|loading|results|recipe\/|cook\/|d\/|favorites|history|settings|credits|ingredients|map)/;
-const ENTRY_UNKNOWN = !KNOWN_ENTRY.test(ENTRY_PATH);
+const isUnknownEntry = (p: string) => !KNOWN_ENTRY.test(p);
 
 function Page({ children, plain }: { children: React.ReactNode; plain?: boolean }) {
   const reduce = useReducedMotion();
@@ -104,6 +106,10 @@ function CookRoute() {
 export function App() {
   const loc = useLocation();
   const { splashSeen, set } = useStore();
+  // the address this tab was opened on: a /cook/ link is a dish check and an unknown address is a 404, so neither gets
+  // the 3 s splash (main 2026-12-05)
+  const entry = useMemo(entryPath, []);
+  const unknownEntry = isUnknownEntry(entry);
   useEffect(() => { initMotion(); }, []);
   useEffect(() => (UX2 ? initSfx() : undefined), []);
   // a targeted scroll (location.state.homeTo) is handled by the page itself; otherwise start at the top
@@ -158,7 +164,7 @@ export function App() {
       {/* the 3 s splash belongs to a real dish: on a /cook/ address the dish check runs first and a miss goes straight to
           the 404 card (main 2026-12-05). Keyed to the address the tab was opened on, because the miss redirects to
           /not-found and the splash must not come back on top of the card. */}
-      <AnimatePresence>{!splashSeen && !ENTRY_UNKNOWN && !ENTRY_PATH.startsWith('/cook/') && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
+      <AnimatePresence>{!splashSeen && !unknownEntry && !entry.startsWith('/cook/') && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
     </div>
   );
 }

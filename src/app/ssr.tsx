@@ -7,6 +7,10 @@ import { App } from '@/ui/app/App';
 import { StoreProvider } from '@/ui/app/store';
 
 export function render(url = '/'): string {
+  // The app reads the address the tab opened on to decide whether the splash belongs (never on a 404 address). In the
+  // browser that is window.location; while prerendering there is no window, so the address being rendered is handed
+  // over here - otherwise dist/404.html would ship the splash on top of the not-found screen.
+  (globalThis as { __SSR_ENTRY_PATH__?: string }).__SSR_ENTRY_PATH__ = url;
   return renderToString(
     <StaticRouter location={url}>
       <StoreProvider>

@@ -13,7 +13,7 @@ describe('the splash never sits over the page as a second layer of text (main 20
     const app = src('src/ui/app/App.tsx');
     // one flag, one mount; and the guard is the address the tab opened on - never the live route, which is what used to
     // put the splash back on top of the 404 card after the /cook/ miss redirect (main 2026-12-05)
-    expect(app).toContain("!splashSeen && !ENTRY_UNKNOWN && !ENTRY_PATH.startsWith('/cook/') && <Splash");
+    expect(app).toContain("!splashSeen && !unknownEntry && !entry.startsWith('/cook/') && <Splash");
     expect(app).not.toMatch(/!splashSeen && !loc\.pathname/);
   });
 });
