@@ -101,6 +101,9 @@
      under it. A sticky button over a scrolling column is what covered the «المكونات» chip and cut the last block. */
   display:flex;flex-direction:column}
 .stove-stage .sheetbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:10px}
+/* Owner 2026-12-05 (via main): a pill half over the scroll edge reads as broken. The scroll that brings the ingredients
+   list into view stops on the spread pill above it, and this margin keeps that pill a few pixels clear of the edge. */
+.stove-stage .sheetbody .spreadToggle{scroll-margin-top:8px}
 .stove-stage .sheetfoot{flex:none;padding:10px 0 16px;background:#FFF8EC;display:flex;flex-direction:column;gap:10px}
 .stove-stage.zoom .sheet{transform:translateY(0)}
 .stove-stage .sheet h2{margin:0;font-size:20px;color:#7a3d12}

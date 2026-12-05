@@ -74,6 +74,7 @@ export default function Stove() {
   const setCooking = (v: boolean) => (UX2 ? (v ? nav('/stove', { state: { from: 'world', sel: sel ?? undefined, cooking: true } }) : undefined) : setCookingL(v));
   const [ingOpen, setIngOpen] = useState(false);
   const ingBtn = useRef<HTMLButtonElement>(null);
+  const spreadBtn = useRef<HTMLButtonElement>(null);
   // The dish sheet keeps the keyboard inside itself (reviewer 2026-12-05: Escape closed it, but Tab walked into the page
   // behind it and closing it dropped focus on the body). Same behaviour as the shared dialog.
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -336,7 +337,7 @@ export default function Stove() {
             )}
           {UX2 && <DishStoryButton name={recipe.name} />}
           {UX2 && (
-            <button type="button" className={`spreadToggle${st.prefs.complete ? ' on' : ''}`} aria-pressed={!!st.prefs.complete}
+            <button type="button" ref={spreadBtn} className={`spreadToggle${st.prefs.complete ? ' on' : ''}`} aria-pressed={!!st.prefs.complete}
               onClick={() => st.set({ prefs: { ...st.prefs, complete: !st.prefs.complete } })}>{S.prefs.complete}</button>
           )}
           {UX2 && <CompleteSpread dish={recipe} compact={!st.prefs.complete} full={!!st.prefs.complete} />}
@@ -350,7 +351,9 @@ export default function Stove() {
                 const next = !o;
                 // the pill is the last thing in a scrolling body, so on a long dish it can sit half under the footer; opening it
                 // brings the pill to the top of the body, which puts the list it controls directly under it and on screen
-                if (next) requestAnimationFrame(() => ingBtn.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+                // scrolling the ingredients pill to the top left the spread pill straddling the scroll edge, and a pill cut in half
+                // reads as broken. The scroll stops on the spread pill instead, so both pills stay whole above the list.
+                if (next) requestAnimationFrame(() => spreadBtn.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
                 return next;
               })}>{S.detail.ingredients}</button>
           )}
