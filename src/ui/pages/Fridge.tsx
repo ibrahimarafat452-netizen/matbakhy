@@ -39,6 +39,10 @@ export default function Fridge() {
   const tiles = CATALOG.filter((c) => c.image);
   const [geom, setGeom] = useState({ s: 1, oy: 0 });
   const stageRef = useRef<HTMLDivElement>(null);
+  // QA 2026-12-05: the ingredient list is 1691px of content in a 565px window with nothing saying it scrolls,
+  // so the grid looked cut off at the edge. The app's own «في مكونات تحت ⬇» pill shows while there is more below.
+  const listRef = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState(false);
   useEffect(() => {
     // cover-mapping against the stage box (the app column caps at 430px): same maths as the stove pots
     const measure = () => {
@@ -132,6 +136,12 @@ export default function Fridge() {
   }, [tiles, picked, meal, servings, prefSet, set, nav]);
 
   if (!OPENING_SCENE) return null;
+  const updateMore = useCallback(() => {
+    const el = listRef.current;
+    if (!el) return;
+    setMore(open && el.scrollTop + el.clientHeight < el.scrollHeight - 24);
+  }, [open]);
+  useEffect(() => { const t = window.setTimeout(updateMore, 260); return () => window.clearTimeout(t); }, [updateMore, cat, picked.length, open]);
   const stageCls = `fridge-stage${open ? ' zoom' : ''}${picked.length ? ' has' : ''}${sheet ? ' sheetup' : ''}`;
   // empty open fridge: Sundus asks what is in the kitchen, in the free strip beside her (never over the cards)
   const kitchenAsk = open && !sheet && picked.length === 0;
@@ -163,7 +173,8 @@ export default function Fridge() {
       </div>
 
       <div className="gridpanel" aria-hidden={!open}>
-        <div className="gscroll" role="group" aria-label={S.fridge.title}>
+        {more && <div className="morehint" aria-hidden>{S.fridge.scrollHint}</div>}
+        <div className="gscroll" role="group" aria-label={S.fridge.title} ref={listRef} onScroll={updateMore}>
           {UX2 && (
             <section className="addbox" aria-label={U.fridge.addTitle}>
               <div className="addtitle">{U.fridge.addTitle}</div>

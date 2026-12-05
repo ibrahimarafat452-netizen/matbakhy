@@ -27,16 +27,22 @@ export default function Favorites() {
       ) : state === 'error' ? <StateView icon={TriangleAlert} tone="tomato" title={S.errors.generic.title} text={S.errors.generic.text} action={S.common.retry} onAction={() => window.location.reload()} />
       : list.length === 0 ? <StateView icon={Heart} title={S.favorites.empty} text={S.favorites.emptyText} action={S.favorites.emptyAction} onAction={() => nav('/')} />
       : (
-        <ul className="grid grid-cols-2 gap-3 px-6 pt-2">
+        <ul className="grid grid-cols-2 gap-2.5 px-4 pt-2">
           {list.map((r, i) => (
             <motion.li key={r.id} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05 }} className={`relative${UX2 ? ' dp-card' : ''}`}>
-              <Link to={`/recipe/${r.id}`} className="block overflow-hidden rounded-card">
-                <div className={`relative aspect-[4/5]`}>
+              <Link to={`/recipe/${r.id}`} className="block overflow-hidden rounded-[9px]">
+                <div className="relative aspect-[4/3]">
                   <Photo src={recipeImage(r)} className="!absolute inset-0" layoutId={`photo-${r.id}`} />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-3 pt-14"><p className="text-lg font-bold leading-snug text-white">{r.name}</p><p className="text-[15px] text-white/85">{S.results.mins(r.totalTimeMinutes)}</p></div>
+                </div>
+                {/* QA 2026-12-05: the name sat on the photo at 18px white over a pale dish - 1.02:1 - and the
+                    clipped overlay pushed «80 دقيقة» past the card edge. The caption is a solid plate in flow
+                    now: #5a3410 on #FFF8EC is 9.6:1, and a long name makes the card taller instead of spilling. */}
+                <div className="bg-[#FFF8EC] px-2.5 py-2">
+                  <p className="text-[17px] font-bold leading-[1.3] text-[#5a3410]">{r.name}</p>
+                  <p className="mt-0.5 text-[13px] font-semibold text-[#7a4a1c]">{S.results.mins(r.totalTimeMinutes)}</p>
                 </div>
               </Link>
-              <div className="absolute end-1 top-1"><FavButton active light onClick={() => toggle(r)} /></div>
+              <div className="absolute end-1.5 top-1.5"><FavButton active light onClick={() => toggle(r)} /></div>
             </motion.li>
           ))}
         </ul>

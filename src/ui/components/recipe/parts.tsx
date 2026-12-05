@@ -13,7 +13,7 @@ export function MatchBadge({ recipe, ingredientNames }: { recipe: Recipe; ingred
   const [open, setOpen] = useState(false);
   if (recipe.matchStatus === 'unknown') return null;
   const extra = (ingredientNames?.length ? ingredientNames : recipe.optionalAdditions).join('، ');
-  const why = full ? S.results.fullWhy : S.results.partialWhy(extra || '—');
+  const why = full ? S.results.fullWhy : S.results.partialWhy(extra || 'حاجات بسيطة');
   return (
     <div className="flex flex-col items-start gap-1">
       <button type="button" aria-expanded={open} onClick={(e) => { e.stopPropagation(); setOpen((o) => !o); }} className="touch -my-2 flex items-center py-2">

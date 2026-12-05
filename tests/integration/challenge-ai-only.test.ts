@@ -46,7 +46,7 @@ describe('challenge only guards the AI path', () => {
     const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لحمة' }, { name: 'بصل' }], mealType: 'dinner', count: 3 }), timedOut), prod({ QUOTA_KV: kv as never }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(200);
   });
-  it('KV write budget gone and nothing in the library: the friendly «بعد ٢ الفجر» hint, not the generic one', async () => {
+  it('KV write budget gone and nothing in the library: the friendly «بعد الساعة 2 بليل» hint, not the generic one', async () => {
     const base = memKv();
     const kv = { get: base.get.bind(base), put: async () => { throw new Error('limit'); }, delete: async () => { throw new Error('limit'); } };
     const { p } = spy();
@@ -54,7 +54,7 @@ describe('challenge only guards the AI path', () => {
     const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'good' }), prod({ QUOTA_KV: kv as never }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
     expect(res.status).toBe(503);
     const b = (await res.json()) as ApiError;
-    expect(b.error.hint).toContain('٢ الفجر');
+    expect(b.error.hint).toContain('2 بليل');
   });
   it('token-rejected requests do not write KV per request (flush once per 25), so junk cannot burn the write budget', async () => {
     const base = memKv();

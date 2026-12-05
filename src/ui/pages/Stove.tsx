@@ -66,7 +66,7 @@ function pickLine(r: Recipe, selection: { nameAr: string }[]): string {
 function otherMealNote(r: Recipe, meal: string): string {
   const mt = (r as { mealType?: string }).mealType;
   if (!mt || mt === 'any' || !meal || meal === 'any' || mt === meal) return '';
-  const ar: Record<string, string> = { breakfast: 'الفطار', lunch: 'الغدا', dinner: 'العشا', snack: 'السناك' };
+  const ar: Record<string, string> = { breakfast: 'الفطار', lunch: 'الغدا', dinner: 'العشا', snack: 'اللقمة خفيفة' };
   return ar[mt] ? `من ${ar[mt]}` : '';
 }
 

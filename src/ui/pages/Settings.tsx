@@ -38,8 +38,10 @@ function SuggestBox() {
   );
 }
 
-function Row({ icon: I, label, to, onClick }: { icon: typeof Info; label: string; to?: string; onClick?: () => void }) {
-  const inner = <><I size={20} aria-hidden className="text-olive" /><span className="flex-1 text-base font-medium">{label}</span><ChevronRight size={18} aria-hidden className="text-ink-soft" /></>;
+function Row({ icon: I, label, to, onClick, expanded }: { icon: typeof Info; label: string; to?: string; onClick?: () => void; expanded?: boolean }) {
+  // QA 2026-12-05: «عن مطبخ سندس» is a disclosure but carried the same forward chevron as a link, so it read as
+  // dead when it opened. A disclosure now shows a chevron that turns down while it is open.
+  const inner = <><I size={20} aria-hidden className="text-olive" /><span className="flex-1 text-base font-medium">{label}</span><ChevronRight size={18} aria-hidden className={`text-ink-soft transition-transform ${expanded ? 'rotate-90' : ''}`} /></>;
   const cls = 'touch flex min-h-14 w-full items-center gap-3 border-b border-line px-4 text-start last:border-0';
   return to ? <Link to={to} className={cls}>{inner}</Link> : <button type="button" onClick={onClick} className={cls}>{inner}</button>;
 }
@@ -69,11 +71,11 @@ export default function Settings() {
           <div className="flex flex-wrap gap-2">{CATALOG.map((c) => <ToggleChip key={c.id} selected={s.usual.includes(c.id)} onClick={() => s.toggleUsual(c.id)}>{c.nameAr}</ToggleChip>)}</div>
         </section>
         <section className="overflow-hidden rounded-card border border-line bg-surface" aria-label="المزيد">
-          <Row icon={Download} label={S.settings.install} onClick={() => setInstall((x) => !x)} />
+          <Row icon={Download} label={S.settings.install} expanded={install} onClick={() => setInstall((x) => !x)} />
           {install && <p className="border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft">{S.settings.installText}</p>}
-          <Row icon={Lightbulb} label={S.settings.suggest} onClick={() => setSuggest((x) => !x)} />
+          <Row icon={Lightbulb} label={S.settings.suggest} expanded={suggest} onClick={() => setSuggest((x) => !x)} />
           {suggest && <SuggestBox />}
-          <Row icon={Info} label={S.settings.about} onClick={() => setAbout((x) => !x)} />
+          <Row icon={Info} label={S.settings.about} expanded={about} onClick={() => setAbout((x) => !x)} />
           {about && <div className="space-y-2 border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft"><p>{USING_MOCK ? S.settings.aboutBodyDemo : S.settings.aboutBody}</p><p className="text-ink">{S.app.credit}</p></div>}
           <Row icon={Trash2} label={S.settings.clear} onClick={() => setClear(true)} />
         </section>

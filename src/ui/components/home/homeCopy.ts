@@ -7,7 +7,7 @@ export const HOME_COPY = {
   guides: { meal: 'اختار الوجبة اللي نفسك فيها', have: 'دوس على المكونات الموجودة عندك', serv: 'حدد العدد اللي هتطبخ ليه', prefs: 'صحي أو سريعة، لو حابب' },
   suggest: 'اقترحلي أكلة',
   quota: (n: number) => `باقي لك ${n}`,
-  needOne: 'اختار مكوّنًا واحدًا على الأقل',
+  needOne: 'اختار مكوّن واحد على الأقل',
   tipLabel: 'نصيحة',
   tipText: 'اختار المكونات اللي عندك وهنظبط لك الوصفة على قدها', // neutral until image-match lands; then use the spec text
   dish: {

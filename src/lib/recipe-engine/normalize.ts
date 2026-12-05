@@ -79,7 +79,7 @@ const DISH_SYNONYMS: [RegExp, (typeof DISH_TYPES)[number]][] = [
 ];
 const MEAL_SYNONYMS: [RegExp, (typeof MEAL_TYPES)[number]][] = [
   [/فطار|breakfast|morning/i, 'breakfast'], [/غدا|غداء|lunch|main/i, 'lunch'], [/عشا|عشاء|dinner|supper/i, 'dinner'],
-  [/سناك|snack|تسالي/i, 'snack'], [/أي وقت|اي وقت|any/i, 'any'],
+  [/لقمة خفيفة|snack|تسالي/i, 'snack'], [/أي وقت|اي وقت|any/i, 'any'],
 ];
 const UNIT_SYNONYMS: [RegExp, (typeof UNITS)[number]][] = [
   [/^(جرام|جم|غرام|grams?|gr)$/i, 'g'], [/^(كيلو|كجم|كيلوجرام|kilograms?)$/i, 'kg'], [/^(مل|ملي|ملليلتر|milliliters?)$/i, 'ml'], [/^(لتر|liters?|litres?)$/i, 'l'],
