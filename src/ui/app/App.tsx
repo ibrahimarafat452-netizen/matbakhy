@@ -39,10 +39,15 @@ const Daftar = lazy(() => import('../pages/Daftar'));
 const Settings = lazy(() => import('../pages/Settings'));
 const Credits = lazy(() => import('../pages/Credits'));
 const DishLink = lazy(() => import('../pages/DishLink'));
-const NotFound = lazy(() => import('../pages/NotFound'));
+// eager, not lazy: an unknown address must show the 404 screen from the HTML that arrives (no blank shell while a
+// chunk loads), and scripts/prerender.mjs bakes this screen into dist/404.html
+import NotFound from '../pages/NotFound';
 /** The address this tab was opened on, read once: a /cook/ link is a dish check, not a scene change, and the miss
  *  redirect to /not-found must not hand the 3 s splash back to a dish that does not exist (main 2026-12-05). */
 const ENTRY_PATH = typeof window === 'undefined' ? '/' : window.location.pathname;
+/** The routes the app really owns. Anything else is a 404 address: it gets the 404 screen and no splash. */
+const KNOWN_ENTRY = /^\/($|fridge|fageny|stove|daftar|loading|results|recipe\/|cook\/|d\/|favorites|history|settings|credits|ingredients|map)/;
+const ENTRY_UNKNOWN = !KNOWN_ENTRY.test(ENTRY_PATH);
 
 function Page({ children, plain }: { children: React.ReactNode; plain?: boolean }) {
   const reduce = useReducedMotion();
@@ -153,7 +158,7 @@ export function App() {
       {/* the 3 s splash belongs to a real dish: on a /cook/ address the dish check runs first and a miss goes straight to
           the 404 card (main 2026-12-05). Keyed to the address the tab was opened on, because the miss redirects to
           /not-found and the splash must not come back on top of the card. */}
-      <AnimatePresence>{!splashSeen && !ENTRY_PATH.startsWith('/cook/') && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
+      <AnimatePresence>{!splashSeen && !ENTRY_UNKNOWN && !ENTRY_PATH.startsWith('/cook/') && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
     </div>
   );
 }

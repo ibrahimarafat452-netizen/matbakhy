@@ -17,3 +17,18 @@ const marker = '<div id="root"></div>';
 if (!page.includes(marker)) throw new Error('root marker not found in dist/index.html');
 writeFileSync(path, page.replace(marker, `<div id="root">${html}</div>`));
 console.log(`prerendered ${html.length} chars into dist/index.html`);
+
+// main 2026-12-05: an unknown address must land on the app's own 404 (the mascot card), not on a bare static
+// page, while Cloudflare Pages keeps answering a genuinely missing path with 404. Pages serves dist/404.html for
+// exactly that, so the file is the same shell with the not-found screen already rendered into it: the browser gets
+// the real screen at 404, and React hydrates the same component. No SPA fallback, so no unknown path is ever
+// answered with 200 and a year-long immutable cache.
+const nf = render('/not-found');
+const nfHit = POISON.find((x) => nf.includes(x));
+if (nfHit) { console.error(`prerender failed: 404 output contains "${nfHit}"\n---\n${nf.slice(0, 800)}`); process.exit(1); }
+const nfPage = page
+  .replace(marker, `<div id="root">${nf}</div>`)
+  .replace(/<title>[^<]*<\/title>/, '<title>الصفحة مش موجودة · مطبخ سندس</title>')
+  .replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
+writeFileSync('dist/404.html', nfPage);
+console.log(`prerendered ${nf.length} chars into dist/404.html`);
