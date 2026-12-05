@@ -584,11 +584,16 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
   const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
   const proteins = pickedProteins(sel);
+  // main 2026-12-06: the block is about the protein the cook NAMED. `sel` also carries the swap family (minced_beef brings
+  // beef and lamb with it), so a block keyed on it counted every beef dish as «his protein» and never separated them - a
+  // كباب مشوي led a minced-beef pick. The named picks are the honest key; the family stays available for the swaps.
+  const namedProteins = pickedProteins(new Set(ctx.selected.map((s) => s.key)));
+  const blockProteins = namedProteins.length ? namedProteins : proteins;
   // Owner 2026-12-05 (via main): any dish carrying a picked protein sits above every dish that does not, on both lists,
   // never interleaved. A picked protein is a priority, never a reason to drop a dish (that filter is gone).
   const proteinBlock = (list: Cand[]): Cand[] => {
-    if (!proteins.length) return list;
-    const has = (c: Cand): number => Number((c.e.allIds ?? c.e.coreIds).some((id) => proteins.includes(id)));
+    if (!blockProteins.length) return list;
+    const has = (c: Cand): number => Number((c.e.allIds ?? c.e.coreIds).some((id) => blockProteins.includes(id)));
     return [...list].sort((a, b) => has(b) - has(a));
   };
   let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e)).sort((a, b) => (sel.size >= 2 ? b.used - a.used : 0));
@@ -709,8 +714,8 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // the protein block is applied last, and again after diversify: diversify spreads dish families, which would otherwise put
   // a beef kفتة below a soup just because the beef family was already represented (owner: never interleaved).
   const proteinBlockE = <T extends LibraryIndexEntry>(list: T[]): T[] => {
-    if (!proteins.length) return list;
-    const has = (e: T): number => Number((e.allIds ?? e.coreIds).some((id) => proteins.includes(id)));
+    if (!blockProteins.length) return list;
+    const has = (e: T): number => Number((e.allIds ?? e.coreIds).some((id) => blockProteins.includes(id)));
     return [...list].sort((a, b) => has(b) - has(a));
   };
   strong = proteinBlock(strong); near = proteinBlock(near);
