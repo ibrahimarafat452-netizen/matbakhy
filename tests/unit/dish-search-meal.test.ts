@@ -26,12 +26,12 @@ describe('a meal word answers with the meal', () => {
   });
 
   it('counts the dishes of each meal (the number the sheet prints)', () => {
-    expect(mealDishes(index, 'breakfast').length).toBe(109); // mt-109 بيتزا فراخ على العيش moved breakfast -> lunch/dinner in Ibrahim's corrections
+    expect(mealDishes(index, 'breakfast').length).toBe(110); // 2026-12-06 meal ordering: ar-037, eg-056, gl-008, hm-049, hm-050, eg-584 joined breakfast, hm-002/hm-025/af-001/tb-044 left it
     const bf = index.filter((e) => e.hasContent !== false && (e.mealTypes ?? []).includes('breakfast') && e.dishType !== 'dessert').length;
     expect(mealDishes(index, 'breakfast').length).toBe(bf); // breakfast tags minus the dessert-typed
     expect(mealDishes(index, 'breakfast').some((e) => e.dishType === 'dessert')).toBe(false);
     expect(mealDishes(index, 'lunch').length).toBe(454);
-    expect(mealDishes(index, 'dinner').length).toBe(317);
+    expect(mealDishes(index, 'dinner').length).toBe(314); // 2026-12-06: the six feast dishes and four breakfast movers left dinner
     expect(mealDishes(index, 'snack').length).toBe(60);
     expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
@@ -40,23 +40,25 @@ describe('a meal word answers with the meal', () => {
   it('«عشاء» answers with dinner dishes and says how many there are', () => {
     const hits = searchDishesDetailed(index, 'عشاء', 6);
     expect(hits.hits.length).toBe(6);
-    expect(total('عشاء')).toBe(317);
+    expect(total('عشاء')).toBe(314);
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
   });
 
-  it('inside a meal a main dish leads, then soup, then starters, then sides', () => {
-    const late = new Set(['soup', 'salad', 'dip', 'side']);
-    for (const q of ['عشاء', 'غدا', 'فطار', 'حلويات']) {
-      const hits = searchDishesDetailed(index, q, 6).hits;
-      for (const h of hits) expect(late.has(index.find((e) => e.id === h.id)?.dishType ?? '')).toBe(false);
-    }
+  it('dinner stays light: soups lead and no heavy main reaches the first six (2026-12-06 meal ordering)', () => {
+    // the dinner course table now puts soup and sandwiches first, and the six feast dishes are lunch-only,
+    // so مخاصي and its family can no longer lead عشاء
+    const hits = searchDishesDetailed(index, 'عشاء', 6).hits;
+    const types = hits.map((h) => index.find((e) => e.id === h.id)?.dishType ?? '');
+    expect(types.slice(0, 2).every((t) => t === 'soup')).toBe(true);
+    for (const t of types) expect(['grill', 'stuffed', 'stew', 'pasta', 'rice']).not.toContain(t);
   });
 
   it('a bare meal word follows the owner order, not a name hit', () => {
-    // Ibrahim (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, in turn, and a dessert never shows
-    expect(names('فطار').slice(0, 5)).toEqual(['فول شامي', 'طعمية', 'بيض بالسجق', 'جبنة قديمة بالطماطم', 'فطير مشلتت']);
-    expect(total('فطار')).toBe(109);
+    // Ibrahim (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, in turn, and a dessert never shows.
+    // 2026-12-06: the fame tiers now pick WHICH dish of each family leads (فول مدمس، بيض بالبسطرمة).
+    expect(names('فطار').slice(0, 5)).toEqual(['فول مدمس', 'طعمية', 'بيض بالبسطرمة', 'جبنة قديمة بالطماطم', 'فطير مشلتت']);
+    expect(total('فطار')).toBe(110);
   });
 
   it('a meal word plus a word narrows inside the meal', () => {
@@ -64,17 +66,21 @@ describe('a meal word answers with the meal', () => {
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     expect(hits.hits.length).toBeGreaterThan(0);
     for (const h of hits.hits) { expect(dinner.has(h.id)).toBe(true); expect(h.name).toContain('فراخ'); }
-    expect(hits.meal?.total).toBe(36); // 36 after mt-109 moved into dinner
+    expect(hits.meal?.total).toBe(35); // 2026-12-06: dinner lost the feast dishes and the breakfast movers
   });
 
   it("lunch leads with Ibrahim's own order, then the course order", () => {
-    // owner via main 2026-12-05: غدا يبدأ بثريد، حرشة، رنجة، هريس، قلقاس، كوارع، مخاصي - وبعدهم ترتيب الأطباق
+    // owner 2026-12-06 (approved through main): غدا يبدأ بكشري، ملوخية، محشي ورق عنب، بامية باللحمة، مسقعة، فتة بالخل والثوم،
+    // كفتة بالطاسة، روز معمر - ids in his order, then the course order
     const firsts = searchDishesDetailed(index, 'غدا', 10).hits.map((h) => h.name.split(' ')[0]);
-    expect(firsts.slice(0, 7)).toEqual(['ثريد', 'حرشة', 'رنجة', 'هريس', 'قلقاس', 'كوارع', 'مخاصي']);
+    expect(firsts.slice(0, 7)).toEqual(['كشري', 'ملوخية', 'محشي', 'بامية', 'مسقعة', 'فتة', 'كفتة']);
   });
-  it('dinner leads with مخاصي', () => {
-    const firsts = searchDishesDetailed(index, 'عشاء', 5).hits.map((h) => h.name.split(' ')[0]);
-    expect(firsts[0]).toBe('مخاصي');
+  it('dinner opens with lentil soup, and مخاصي is no longer a dinner dish at all', () => {
+    // owner 2026-12-06: the six feast dishes are lunch-only, so عشاء leads with شوربة عدس
+    const firsts = searchDishesDetailed(index, 'عشاء', 5).hits.map((h) => h.name);
+    expect(firsts[0]).toBe('شوربة عدس');
+    const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
+    for (const id of ['eg-540', 'eg-541', 'eg-546', 'eg-547', 'eg-553', 'eg-555']) expect(dinner.has(id), id).toBe(false);
   });
   it('«فطور» no longer answers with mushroom dishes (فطر)', () => {
     expect(names('فطور').filter((n) => n.includes('فطر'))).toEqual([]);
