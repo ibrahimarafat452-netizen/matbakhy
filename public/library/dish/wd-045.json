@@ -114,9 +114,26 @@
         "note": "للصوص"
       },
       {
+        "name": "جارام ماسالا",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
         "name": "سكر بني",
         "quantity": 2,
         "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "صويا صوص",
+        "quantity": 1,
+        "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false
@@ -136,24 +153,6 @@
         "ingredientType": "selected",
         "core": false,
         "optional": false
-      },
-      {
-        "name": "سكر بني ومعلقة كبيرة صويا",
-        "quantity": 2,
-        "unit": "tsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "note": "للصوص"
-      },
-      {
-        "name": "أرز أبيض وكوب ونص مية",
-        "quantity": 1.5,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false,
-        "note": "للأرز"
       },
       {
         "name": "ملح",

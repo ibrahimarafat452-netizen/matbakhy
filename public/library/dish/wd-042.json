@@ -29,6 +29,14 @@
         "optional": false
       },
       {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
         "name": "دقيق ذرة",
         "quantity": 1,
         "unit": "cup",
@@ -39,14 +47,6 @@
       {
         "name": "دقيق أبيض",
         "quantity": 0.5,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "دقيق ذرة ونص كوب دقيق أبيض",
-        "quantity": 1,
         "unit": "cup",
         "ingredientType": "selected",
         "core": true,
@@ -103,9 +103,35 @@
         "note": "للصوص"
       },
       {
+        "name": "خل أرز",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
+        "name": "شراب ذرة أو عسل",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للصوص"
+      },
+      {
         "name": "ثوم مفروم",
         "quantity": 1,
         "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زنجبيل",
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
@@ -125,33 +151,6 @@
         "ingredientType": "pantry",
         "core": false,
         "optional": false
-      },
-      {
-        "name": "شراب ذرة أو عسل",
-        "quantity": 2,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false,
-        "note": "للصوص"
-      },
-      {
-        "name": "ثوم مفروم ومعلقة صغيرة زنجبيل",
-        "quantity": 1,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false,
-        "note": "للصوص"
-      },
-      {
-        "name": "مية ومعلقة صغيرة سمسم محمص",
-        "quantity": 0.5,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false,
-        "note": "للصوص"
       }
     ],
     "steps": [

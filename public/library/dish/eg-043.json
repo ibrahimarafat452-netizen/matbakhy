@@ -77,11 +77,19 @@
         "optional": false
       },
       {
-        "name": "كبير مرق لحمة (وكوبين للإضافة في آخر الخطوات)",
+        "name": "مكعب مرق لحمة",
         "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 2,
         "unit": "cup",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {

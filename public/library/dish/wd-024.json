@@ -79,7 +79,7 @@
       {
         "name": "زيت",
         "quantity": 2,
-        "unit": "piece",
+        "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false,

@@ -13,9 +13,9 @@
     "difficulty": "medium",
     "ingredients": [
       {
-        "name": "ترباع كوب سكر (نص للكراميل وربع للخليط)",
-        "quantity": 3,
-        "unit": "piece",
+        "name": "سكر (نص للكراميل وربع للخليط)",
+        "quantity": 0.75,
+        "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

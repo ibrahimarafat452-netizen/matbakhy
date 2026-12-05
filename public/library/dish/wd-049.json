@@ -108,6 +108,15 @@
         "note": "للتتبيل"
       },
       {
+        "name": "عشب ليمون مفروم ناعم",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false,
+        "note": "للتتبيل"
+      },
+      {
         "name": "ثوم مفروم",
         "quantity": 2,
         "unit": "clove",
@@ -122,15 +131,6 @@
         "ingredientType": "selected",
         "core": false,
         "optional": false
-      },
-      {
-        "name": "ثوم مفروم ونص بصلة حمرا صغيرة مفرومة",
-        "quantity": 2,
-        "unit": "clove",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "note": "للتتبيل"
       },
       {
         "name": "زيت سمسم",

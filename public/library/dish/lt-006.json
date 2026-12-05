@@ -95,9 +95,9 @@
         "optional": false
       },
       {
-        "name": "ترباع كوب صلصة طماطم",
-        "quantity": 3,
-        "unit": "piece",
+        "name": "صلصة طماطم",
+        "quantity": 0.75,
+        "unit": "cup",
         "ingredientType": "pantry",
         "core": true,
         "optional": false

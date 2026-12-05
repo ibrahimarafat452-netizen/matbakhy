@@ -109,9 +109,9 @@
         "optional": false
       },
       {
-        "name": "ترباع مية مغلية",
-        "quantity": 3,
-        "unit": "piece",
+        "name": "مية مغلية",
+        "quantity": 0.75,
+        "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
