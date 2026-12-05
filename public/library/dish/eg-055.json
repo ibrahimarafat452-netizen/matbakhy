@@ -7,9 +7,9 @@
     "mealType": "lunch",
     "dishType": "fish",
     "servings": 4,
-    "prepTimeMinutes": 5,
-    "cookTimeMinutes": 30,
-    "totalTimeMinutes": 35,
+    "prepTimeMinutes": 8,
+    "cookTimeMinutes": 15,
+    "totalTimeMinutes": 23,
     "difficulty": "easy",
     "ingredients": [
       {

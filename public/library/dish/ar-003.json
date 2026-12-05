@@ -8,8 +8,8 @@
     "dishType": "dip",
     "servings": 6,
     "prepTimeMinutes": 5,
-    "cookTimeMinutes": 30,
-    "totalTimeMinutes": 35,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 25,
     "difficulty": "easy",
     "ingredients": [
       {

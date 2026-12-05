@@ -18,7 +18,7 @@
     "difficulty": "easy",
     "ingredients": [
       {
-        "name": "حمص",
+        "name": "حمص مسلوق",
         "quantity": 2,
         "unit": "cup",
         "ingredientType": "selected",
@@ -85,7 +85,7 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "اسلق الحمص لو مش مسلوق لحد ما يطرى، وصفّيه."
+        "instruction": "صفّي الحمص المسلوق واغسله."
       },
       {
         "order": 2,

@@ -15,8 +15,8 @@
     "dishType": "rice",
     "servings": 4,
     "prepTimeMinutes": 10,
-    "cookTimeMinutes": 32,
-    "totalTimeMinutes": 42,
+    "cookTimeMinutes": 27,
+    "totalTimeMinutes": 37,
     "difficulty": "easy",
     "ingredients": [
       {

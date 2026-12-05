@@ -13,9 +13,9 @@
     "mealType": "lunch",
     "dishType": "salad",
     "servings": 4,
-    "prepTimeMinutes": 25,
-    "cookTimeMinutes": 2,
-    "totalTimeMinutes": 27,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "totalTimeMinutes": 15,
     "difficulty": "easy",
     "ingredients": [
       {

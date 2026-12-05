@@ -13,8 +13,8 @@
     "dishType": "fish",
     "servings": 3,
     "prepTimeMinutes": 15,
-    "cookTimeMinutes": 30,
-    "totalTimeMinutes": 45,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
     "difficulty": "medium",
     "ingredients": [
       {

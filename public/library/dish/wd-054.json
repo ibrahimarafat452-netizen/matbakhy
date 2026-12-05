@@ -8,8 +8,8 @@
     "dishType": "pasta",
     "servings": 3,
     "prepTimeMinutes": 10,
-    "cookTimeMinutes": 20,
-    "totalTimeMinutes": 30,
+    "cookTimeMinutes": 12,
+    "totalTimeMinutes": 22,
     "difficulty": "easy",
     "ingredients": [
       {

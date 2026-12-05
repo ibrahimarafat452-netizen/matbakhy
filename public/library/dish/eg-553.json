@@ -8,8 +8,8 @@
     "dishType": "stew",
     "servings": 3,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 15,
-    "totalTimeMinutes": 35,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 30,
     "difficulty": "medium",
     "ingredients": [
       {

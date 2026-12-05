@@ -7,9 +7,9 @@
     "mealType": "breakfast",
     "dishType": "eggs",
     "servings": 4,
-    "prepTimeMinutes": 5,
-    "cookTimeMinutes": 30,
-    "totalTimeMinutes": 35,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 7,
+    "totalTimeMinutes": 10,
     "difficulty": "easy",
     "ingredients": [
       {

@@ -7,9 +7,9 @@
     "mealType": "lunch",
     "dishType": "legumes",
     "servings": 4,
-    "prepTimeMinutes": 10,
-    "cookTimeMinutes": 30,
-    "totalTimeMinutes": 40,
+    "prepTimeMinutes": 12,
+    "cookTimeMinutes": 22,
+    "totalTimeMinutes": 34,
     "difficulty": "easy",
     "ingredients": [
       {
