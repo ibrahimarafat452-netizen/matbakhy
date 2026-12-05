@@ -23,7 +23,7 @@ import { useRecipes } from '../hooks/useRecipes';
 import NotFound from './NotFound';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
-import { S } from '../strings/ar';
+import { arNum, S } from '../strings/ar';
 import { UX2 } from '../components/world/worldFlag';
 import { loadServings, saveServings } from '../components/ux2/servings';
 import { usePrefs, setPrefs } from '../components/ux2/prefs';
@@ -304,7 +304,7 @@ export default function Cooking() {
           <header className="flex items-center gap-2 px-4 pt-3">
             <IconButton label={S.common.close} onClick={() => setIngOpen(false)} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
             <h2 className="flex-1 text-lg font-bold text-cream">{S.detail.ingredients}</h2>
-            <span className="text-sm text-cream/70">الكميات على {shownServings}</span>
+            <span className="text-sm text-cream/70">الكميات على {arNum(shownServings)}</span>
           </header>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-3">
             {([['selected', S.detail.have], ['pantry', S.detail.pantry], ['optional', S.detail.optional]] as const).map(([type, label]) => {

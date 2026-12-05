@@ -1,5 +1,8 @@
 // All user-facing text lives here. Egyptian Arabic, short and warm.
 import { appConfig } from '@/app/config';
+
+/** Arabic-Indic digits for counts (main 2026-12-05): «٣ أفراد»، «٣٥ دقيقة». */
+export const arNum = (n: number): string => n.toLocaleString('ar-EG');
 export const APP_NAME: string = appConfig.name;
 export const S = {
   app: { name: APP_NAME, tagline: 'النهارده هتاكل إيه؟', demo: 'عرض تجريبي', credit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات' },
@@ -32,7 +35,9 @@ export const S = {
   results: {
     title: 'اقتراحات النهارده', closestTitle: 'أقرب اختيارات ليك', another: 'اقترح غيرهم', changeIngredients: 'غيّر المكونات', changeServings: 'عدد الأفراد',
     swap: 'بدّلها', matchFull: 'بالمكونات اللي عندك', matchPartial: 'محتاجة إضافة بسيطة', shopping: 'محتاجة تسوق', fullWhy: 'كل المكونات الأساسية موجودة عندك.',
-    partialWhy: (x: string) => `محتاج بس: ${x}.`, servings: (n: number) => (n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : `${n} ${n <= 10 ? 'أفراد' : 'فرد'}`), mins: (n: number) => { if (n < 100) return `${n} دقيقة`; const h = Math.floor(n / 60), r = n % 60; const hs = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h <= 10 ? `${h} ساعات` : `${h} ساعة`; return r === 0 ? hs : r === 30 ? `${hs} ونص` : `${hs} و${r} دقيقة`; },
+    partialWhy: (x: string) => `محتاج بس: ${x}.`, // main 2026-12-05: Arabic-Indic digits here and in mins() too - the cook counter, the dish page and the card time
+    // were the last western digits a cook could see.
+    servings: (n: number) => (n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : `${arNum(n)} ${n <= 10 ? 'أفراد' : 'فرد'}`), mins: (n: number) => { if (n < 100) return `${arNum(n)} دقيقة`; const h = Math.floor(n / 60), r = n % 60; const hs = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h <= 10 ? `${arNum(h)} ساعات` : `${arNum(h)} ساعة`; return r === 0 ? hs : r === 30 ? `${hs} ونص` : `${hs} و${arNum(r)} دقيقة`; },
     difficulty: { easy: 'سهلة', medium: 'متوسطة', hard: 'محتاجة تركيز' }, save: 'ضيفها للمفضلة', saved: 'اتحفظت في المفضلة',
     servingsSheet: 'هتطبخ لكام فرد؟',
   },
@@ -87,7 +92,7 @@ export const S = {
     prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل',
   },
   stove: {
-    title: 'البوتاجاز', context: (meal: string, n: number) => `${meal} · ${n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : n <= 10 ? `${n} أفراد` : `${n} فرد`}`, back: '↩ التلاجة',
+    title: 'البوتاجاز', context: (meal: string, n: number) => `${meal} · ${n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : n <= 10 ? `${arNum(n)} أفراد` : `${arNum(n)} فرد`}`, back: '↩ التلاجة',
     bubblePick: 'اختار حلتك!', bubbleOne: 'دوس على الكارت وابدأ!', okAll: 'كل مكوناتك موجودة', missOne: 'ناقصك مكون واحد',
     summary: (steps: number, full: boolean | null) => full === null ? `${steps} خطوات` : `${steps} خطوات · ${full ? 'كل مكوناتك موجودة' : 'ناقصك مكون واحد'}`,
     showSteps: 'شوف الخطوات', cook: 'يلا نطبخها',
