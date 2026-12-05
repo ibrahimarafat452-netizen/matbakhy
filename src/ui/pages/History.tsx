@@ -13,7 +13,7 @@ import { StateView } from '../components/ui/StateView';
 import { useHistory } from '../hooks/useHistory';
 import { useStore } from '../app/store';
 import { clockTime, dayGroup } from '../lib';
-import { recipeImage } from '../mock/images';
+import { stoveCardImage } from '../mock/images';
 import { S } from '../strings/ar';
 
 export default function History() {
@@ -42,7 +42,9 @@ export default function History() {
                   {items.map((h) => (
                     <motion.li key={h.recipe.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -40 }} className={`flex items-center gap-3 rounded-card border border-line bg-surface p-3${UX2 ? ' dp-row' : ''}`}>
                       <Link to={`/recipe/${h.recipe.id}`} className="flex min-w-0 flex-1 items-center gap-4">
-                        <Photo src={recipeImage(h.recipe)} className="h-16 w-16 shrink-0 rounded-full" />
+                        {/* main 2026-12-05: same resolver as the favourites card and the stove card, so a cooked dish shows its own
+                            drawing instead of the neutral cloche whenever it has one. */}
+                        <Photo src={stoveCardImage(h.recipe)} className="h-16 w-16 shrink-0 rounded-full" />
                         <div className="min-w-0"><p className="line-clamp-2 text-lg font-bold leading-snug">{h.recipe.name}</p><p className="text-[15px] text-ink-soft">{clockTime(h.at)} · {S.results.mins(h.recipe.totalTimeMinutes)}</p></div>
                       </Link>
                       <IconButton label={`${S.common.delete} ${h.recipe.name}`} onClick={() => { remove(h.recipe.id); pushToast(S.history.deleted); }} className="text-ink-soft hover:bg-tomato-100 hover:text-tomato-700"><Trash2 size={20} aria-hidden /></IconButton>

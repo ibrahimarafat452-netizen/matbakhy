@@ -9,7 +9,7 @@ import { Photo } from '../components/ui/Photo';
 import { Skeleton } from '../components/ui/Skeleton';
 import { StateView } from '../components/ui/StateView';
 import { useFavorites } from '../hooks/useFavorites';
-import { recipeImage } from '../mock/images';
+import { stoveCardImage } from '../mock/images';
 import { S } from '../strings/ar';
 
 const ASPECTS = ['aspect-[4/5]', 'aspect-square', 'aspect-[3/4]', 'aspect-[5/6]'];
@@ -32,7 +32,11 @@ export default function Favorites() {
             <motion.li key={r.id} layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.05 }} className={`relative${UX2 ? ' dp-card' : ''}`}>
               <Link to={`/recipe/${r.id}`} className="block overflow-hidden rounded-[9px]">
                 <div className="relative aspect-[4/3]">
-                  <Photo src={recipeImage(r)} className="!absolute inset-0" layoutId={`photo-${r.id}`} />
+                  {/* main 2026-12-05 (Ibrahim: «مفيش كلوش بدل الرسمة»): a saved dish shows the same drawing it shows on the
+                      stove card. recipeImage answers the neutral cloche plate whenever a dish has no class drawing and no
+                      honest photo - 322 of the 595 dishes have no class drawing yet, so the cloche was the common case here.
+                      stoveCardImage keeps every honest photo and replaces only the cloche with the dish type's drawing. */}
+                  <Photo src={stoveCardImage(r)} className="!absolute inset-0" layoutId={`photo-${r.id}`} />
                 </div>
                 {/* QA 2026-12-05: the name sat on the photo at 18px white over a pale dish - 1.02:1 - and the
                     clipped overlay pushed «80 دقيقة» past the card edge. The caption is a solid plate in flow
