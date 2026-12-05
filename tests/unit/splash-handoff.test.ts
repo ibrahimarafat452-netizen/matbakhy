@@ -10,6 +10,10 @@ describe('the splash never sits over the page as a second layer of text (main 20
     expect(splash).not.toMatch(/exit=\{\{[^}]*duration:\s*0?\.\d/);
   });
   it('is mounted once from the store flag, so in-app navigation cannot bring it back', () => {
-    expect(src('src/ui/app/App.tsx')).toContain('!splashSeen && <Splash');
+    const app = src('src/ui/app/App.tsx');
+    // one flag, one mount; and the guard is the address the tab opened on - never the live route, which is what used to
+    // put the splash back on top of the 404 card after the /cook/ miss redirect (main 2026-12-05)
+    expect(app).toContain("!splashSeen && !ENTRY_PATH.startsWith('/cook/') && <Splash");
+    expect(app).not.toMatch(/!splashSeen && !loc\.pathname/);
   });
 });
