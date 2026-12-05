@@ -337,6 +337,7 @@ export default function Stove() {
           <div className="sheetbody">
           {recipe.description ? <p className="desc">{recipe.description}</p> : null}
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
+          {HEALTHY_CONDITION[recipe.id] && <p className="sheetcond" data-testid="sheet-condition">{HEALTHY_CONDITION[recipe.id]}</p>}
           {UX2 && dishTip(recipe)
             ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>
             : UX2 ? null : (
