@@ -1,6 +1,7 @@
 // Post-build service worker generator ("equivalent" of Workbox, zero dependencies, fully auditable).
 // Precaches the app shell + hashed assets, runtime-caches static GETs, NEVER caches /api/*,
 // navigation falls back to the cached shell when offline. Runs after `vite build` (npm run build).
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -61,12 +62,12 @@ const expectedType = (p) => /\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifes
 const typeMatches = (p, ct) => {
   if (!ct) return false;
   const t = ct.toLowerCase();
-  if (/\.js$/.test(p)) return /javascript|ecmascript/.test(t);
-  if (/\.css$/.test(p)) return /text\/css/.test(t);
-  if (/\.json$/.test(p)) return /json/.test(t);
-  if (/\.woff2?$/.test(p)) return /font/.test(t);
-  if (/\.webmanifest$/.test(p)) return /json|manifest/.test(t);
-  return /^image\//.test(t);
+  if (/\\.js$/.test(p)) return /javascript|ecmascript/.test(t);
+  if (/\\.css$/.test(p)) return /text\\/css/.test(t);
+  if (/\\.json$/.test(p)) return /json/.test(t);
+  if (/\\.woff2?$/.test(p)) return /font/.test(t);
+  if (/\\.webmanifest$/.test(p)) return /json|manifest/.test(t);
+  return /^image\\//.test(t);
 };
 
 let fillStarted = false;
@@ -154,7 +155,7 @@ const purgeBadEntries = async () => {
     const c = await caches.open(key);
     for (const req of await c.keys()) {
       const p = new URL(req.url).pathname;
-      if (!expectedType(p) && !/\.json$/.test(p)) continue;
+      if (!expectedType(p) && !/\\.json$/.test(p)) continue;
       const res = await c.match(req);
       if (!res) continue;
       if (!typeMatches(p, res.headers.get('content-type'))) { await c.delete(req); purged += 1; }
@@ -383,4 +384,14 @@ self.addEventListener('notificationclick', (e) => {
 `;
 if (!sw.includes('\\d{1,2}')) throw new Error('sw.js: the reminder time regex lost its escapes');
 writeFileSync(join(DIST, 'sw.js'), sw);
+// main 2026-12-05: a worker that does not parse installs nothing at all, and online that failure is invisible. Parse the
+// file we just wrote and fail the build if it is not valid JavaScript - the escaping inside the template literal above is
+// exactly how a broken worker shipped tonight.
+try {
+  execFileSync(process.execPath, ['--check', join(DIST, 'sw.js')], { stdio: 'pipe' });
+} catch (err) {
+  console.error('sw.js does not parse - refusing to ship a worker that cannot install');
+  console.error(String((err && err.stderr) || err).slice(0, 2000));
+  process.exit(1);
+}
 console.log(`sw.js written: version ${version}, precache ${2 + files.length - 1} entries`);
