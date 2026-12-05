@@ -14,7 +14,8 @@
    "rule": "any processed meat excludes the dish",
    "match": "سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|رنجة مملحة|فسيخ|ملوحة",
    "source": "WHO/IARC classifies processed meat as Group 1 carcinogen"
-  }
+  },
+  "gaps_2026_12_05": "Foods added from USDA FoodData Central because the library names them and the table had no value: خرشوف، رمان، افوكادو، نوري. Spellings the library writes that the table missed: لمونه، فليفلة، نجمة يانسون."
  },
  "piece_grams": [
   {
@@ -217,6 +218,18 @@
    "match": "حبهان|هيل|مستك|قرفه|قرف|عود",
    "grams": 1.0,
    "edible": 1.0
+  },
+  {
+   "match": "خرشوف",
+   "grams": 128,
+   "edible": 1.0,
+   "note": "one globe artichoke — FDC 169205 portion (1 artichoke = 128 g)"
+  },
+  {
+   "match": "افوكادو|أفوكادو",
+   "grams": 150,
+   "edible": 1.0,
+   "note": "one avocado, flesh — FDC 2709223 portion (1 fruit = 150 g)"
   }
  ],
  "cup_grams": [
@@ -352,7 +365,7 @@
    "sug": 0
   },
   {
-   "match": "جوزة الطيب|فلفل اسود|فلفل ابيض|كمون|كركم|قرفه|قرف|بهار|زعتر|لورا|غار|حبهان|هيل|مستك|سماق|كاري|اوريجانو|نعناع ناشف|نعناع مجفف|كزبر ناشف|كزبره ناشفه|شمر|ينسون|حلبه|محلب|بابريكا|شطه بودر|فانيليا|بيكنج|صودا|زنجبيل|روزماري|قرنفل|زعفران|حبه البركه|لومي|لمون مجفف",
+   "match": "جوزة الطيب|فلفل اسود|فلفل ابيض|كمون|كركم|قرفه|قرف|بهار|زعتر|لورا|غار|حبهان|هيل|مستك|سماق|كاري|اوريجانو|نعناع ناشف|نعناع مجفف|كزبر ناشف|كزبره ناشفه|شمر|ينسون|حلبه|محلب|بابريكا|شطه بودر|فانيليا|بيكنج|صودا|زنجبيل|روزماري|قرنفل|زعفران|حبه البركه|لومي|لمون مجفف|نجمه يانسون|نجمة يانسون|نجمات يانسون|يانسون نجمي|مردقوش|اعشاب ايطاليه|أعشاب إيطالية|اوريغانو مجفف",
    "usda": "Spices, ground (negligible at recipe amounts)",
    "kcal": 250,
    "fat": 5.0,
@@ -1102,7 +1115,7 @@
    "sug": 0
   },
   {
-   "match": "مكرون|مكرونه|شعريه|لسان عصفور|نودلز",
+   "match": "مكرون|مكرونه|شعريه|لسان عصفور|نودلز|سباجيتي|سباجيتى|اسباجيتي|معكرونة",
    "usda": "Pasta, dry, unenriched",
    "kcal": 371,
    "fat": 1.5,
@@ -1272,7 +1285,7 @@
    "sug": 0
   },
   {
-   "match": "فلفل رومي|فلفل الوان|فلفل حلو",
+   "match": "فلفل رومي|فلفل الوان|فلفل حلو|فليفله|فليفلة",
    "usda": "Peppers, sweet, red, raw (bell pepper - beats the رومي cheese pattern on length)",
    "kcal": 26,
    "fat": 0.2,
@@ -1492,7 +1505,7 @@
    "sug": 0
   },
   {
-   "match": "ليمون",
+   "match": "ليمون|لمون|لمونه|لمونة",
    "usda": "Lemons, raw, without peel",
    "kcal": 29,
    "fat": 0.3,
@@ -1600,6 +1613,50 @@
    "na": 0,
    "fib": 0,
    "sug": 0
+  },
+  {
+   "match": "خرشوف",
+   "usda": "Artichokes, (globe or french), raw — FDC 169205 (SR Legacy)",
+   "kcal": 47,
+   "fat": 0.15,
+   "sat": 0.036,
+   "na": 94,
+   "fib": 5.4,
+   "sug": 0.99,
+   "prot": 3.27
+  },
+  {
+   "match": "رمان",
+   "usda": "Pomegranates, raw — FDC 169134 (SR Legacy)",
+   "kcal": 83,
+   "fat": 1.17,
+   "sat": 0.12,
+   "na": 3,
+   "fib": 4.0,
+   "sug": 13.7,
+   "prot": 1.67
+  },
+  {
+   "match": "افوكادو|أفوكادو",
+   "usda": "Avocados, raw, California — FDC 171706 (SR Legacy)",
+   "kcal": 167,
+   "fat": 15.4,
+   "sat": 2.13,
+   "na": 8,
+   "fib": 6.8,
+   "sug": 0.3,
+   "prot": 1.96
+  },
+  {
+   "match": "نوري|نورى|اعشاب بحرية",
+   "usda": "Seaweed, dried — FDC 2709988 (FNDDS); nori sheet",
+   "kcal": 298,
+   "fat": 4.01,
+   "sat": 1.356,
+   "na": 575,
+   "fib": 5.6,
+   "sug": 3.04,
+   "prot": 31.84
   }
  ]
 }

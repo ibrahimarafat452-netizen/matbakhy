@@ -26,7 +26,7 @@ TABLE = json.load(open(os.path.join(HERE, 'nutrition-table.json'), encoding='utf
 SALT_NA_PER_G = 390.0
 SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount (nutrition-table.json meta.salt_default)
 PICKLE = re.compile(r'مخلل|طرشي|طراشي|كبيس|محلول ملح|محلول مالح')
-PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
+PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|تيركي|تيركى|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 FOODS = [(re.compile(f['match']), f) for f in TABLE['foods']]
 PIECES = [(re.compile(p['match']), p) for p in TABLE['piece_grams']]
@@ -38,7 +38,8 @@ WATER = re.compile(r'ميه|ماء|مياه|مغلي|شوربه للسلق|شو�
 SPICEY = re.compile(r'غار|روزماري|قرنفل|يانسون|زعفران|حبه البركه|لومي|لمون مجفف|فلفل حار|شطه|فلفل احمر مطحون|فلفل اسود|فلفل ابيض|كمون|كركم|قرفه|قرف|بهار|زعتر|لورا|حبهان|هيل|مستك|سماق|كاري|'
                     r'اوريجانو|نعناع ناشف|نعناع مجفف|كزبر ناشف|كزبره ناشفه|شمر|ينسون|حلبه|محلب|جوزة الطيب|'
                     r'بابريكا|شطه بودر|فانيليا|بيكنج|صودا|زنجبيل')
-NONFOOD = re.compile(r'اسياخ|اعواد اسنان|اعواد خشب|خيط|قماش|ورق زبده|ورق فويل')
+NONFOOD = re.compile(r'اسياخ|اعواد اسنان|اعواد خشب|خيط|قماش|ورق زبده|ورق فويل|'
+                     r'الومنيوم|ألومنيوم|فويل|كيس فرن|اكياس فرن|ورق جرايد|جرايد|ورق تغليف|تغليف شفاف|اكياس|أكياس')
 GARNISH = re.compile(r'للتزيين|للتقديم|لدهان|للدهان|للرش|رشه|اختياري|اختياريه|حسب الرغبه|حسب رغب|حسب العيله|حسب الحاجه')
 SALTISH = re.compile(r'(^| )ملح( |$)|ملح وفلفل|ملح حسب|رشه ملح|ملحه|ملح فلفل|ملح بحذر|ملح صلص|ملح خشن|ملح ناعم')
 
@@ -158,6 +159,11 @@ def judge(d):
     if d.get('id') in JUDGMENT_OUT:
         return fail('judgment', 'مراجعة بالعين: ' + JUDGMENT_OUT[d['id']])
     if res_proc:                                     return fail('R5', 'لحوم مصنعة: ' + ', '.join(res_proc[:2]))
+    # A cured dish (فسيخ، ملوحة، مخلل): its salt is a curing agent, not a seasoning - the recipe's sodium cannot be
+    # computed from its lines, so it is unknown, and unknown is never healthy (2026-12-05: eg-561 فسيخ وملوحة cleared
+    # every threshold the moment its packaging line stopped blocking it).
+    if d.get('curingDays'):
+        return fail('data', 'طبق متسقّي أو مملّح: صوديومه مش قابل للحساب من الوصفة')
     if PICKLE.search(name) or any(PICKLE.search(i.get('name') or '') for i in ings):
         return fail('data', 'مخلل أو محلول ملح: صوديومه مش قابل للحساب من الوصفة')
     # Clause level, so a garnish fried in one clause cannot condemn bread named in the next,
