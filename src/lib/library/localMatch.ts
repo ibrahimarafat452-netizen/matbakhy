@@ -62,7 +62,10 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   const strongIds = new Set(m.strong.map((e) => e.id));
   let strong = ordered.filter((e) => strongIds.has(e.id));
   let near = ordered.filter((e) => !strongIds.has(e.id));
-  if (!strong.length && !near.length) {
+  // A chip is a filter here too (main 2026-12-05): the server answers an empty chip with «مفيش أكلة … بالمكونات دي» and no
+  // dish, so the phone must not rescue the page with a closest-list the server would never serve (economy + seven picks came
+  // back as three economy dishes with no chicken in them, because closestLibrary ranks a picked protein but never requires it).
+  if (!strong.length && !near.length && !chipOn(req)) {
     const seen = new Set<string>();
     near = [...closestLibrary(ctx, index, false, 3, undefined, req.preferences), ...thinLibrary(ctx, index, false, 3, req.preferences)].filter((e) => !seen.has(e.id) && !!seen.add(e.id)).slice(0, 3);
   }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildContext } from '../../src/lib/recipe-engine/validate';
-import { multiLibrary, thinLibrary, closestLibrary } from '../../functions/_lib/library';
+import { haveSet, multiLibrary, thinLibrary, closestLibrary } from '../../functions/_lib/library';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as LibraryIndexEntry[];
@@ -38,7 +38,7 @@ describe('dinner is not a thin answer', () => {
     }
   });
 
-  it('minced beef with onion and tomato at dinner is answered with the beef dish, never with a salad that ignores it', () => {
+  it('minced beef with onion and tomato at dinner leads with the beef dish and keeps every beef dish above the rest', () => {
     const ctx = buildContext(req(['بصل', 'طماطم', 'لحمة مفرومة'], 'dinner'));
     const m = multiLibrary(ctx, index, false, 8, 6);
     const served = [...m.strong, ...m.near];
@@ -47,10 +47,20 @@ describe('dinner is not a thin answer', () => {
     const first = served[0]!;
     const usesBeef = (first.allIds ?? first.coreIds).includes('minced_beef');
     expect(usesBeef, `${first.id} ${first.name}`).toBe(true);
-    // and nothing served may be a dish that ignores the beef entirely
-    for (const e of served) {
-      const ids = e.allIds ?? e.coreIds;
-      expect(ids.includes('minced_beef'), `${e.id} ${e.name}`).toBe(true);
+    // Owner 2026-12-05 (via main): a picked protein is a priority, not a requirement. A dish that ignores the beef is no
+    // longer thrown out, but every dish that uses it comes before every dish that does not - the two never interleave.
+    // The block holds inside a tier: the tier order (ready, then missing one, then missing two) is the owner's own ruling
+    // from 2026-12-04 and stays above it, so a beef dish that needs shopping never jumps a dish the cook can cook now.
+    const beef = (e: LibraryIndexEntry) => (e.allIds ?? e.coreIds).includes('minced_beef');
+    const missing = (e: LibraryIndexEntry) => e.coreIds.filter((id) => !have.has(id)).length;
+    const have = haveSet(ctx);
+    for (const tier of [0, 1, 2]) {
+      const row = served.filter((e) => missing(e) === tier);
+      const firstIgnoring = row.findIndex((e) => !beef(e));
+      if (firstIgnoring >= 0) {
+        const straggler = row.slice(firstIgnoring).find((e) => beef(e));
+        expect(straggler, `beef dish ${straggler?.id} ${straggler?.name} sits below a dish that ignores it in tier ${tier}`).toBeUndefined();
+      }
     }
   });
 

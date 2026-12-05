@@ -17,8 +17,11 @@ describe('fridge results: every dish has a real pick, tiers then more picks firs
       const have = haveSet(m.ctx); const picks = new Set(m.ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
       const real = expandPicks([...picks]);
       const old = [...m.strong, ...m.near]; const now = zoneSort(old, have, picks);
-      const key = (e: any) => ({ m: e.coreIds.filter((i: string) => !have.has(i)).length, u: (e.allIds ?? e.coreIds).filter((i: string) => picks.has(i)).length });
-      const bad = (l: any[]) => l.some((e, i) => i > 0 && (() => { const a = key(l[i - 1]), b = key(e); return b.m < a.m || (b.m === a.m && b.u > a.u); })());
+      // owner 2026-12-05 (via main): a picked protein is a priority inside its tier - its dishes are one block and never
+      // interleave with dishes that ignore it. The counter has to know that key or a correct order reads as a violation.
+      const ANIMAL = new Set(['chicken', 'turkey', 'beef', 'lamb', 'minced_beef', 'lamb_ribs', 'fish', 'tilapia', 'mullet', 'seabass', 'mackerel', 'sardines', 'shrimp', 'tuna', 'salmon', 'sausage', 'basturma', 'liver', 'duck', 'pigeon', 'rabbit', 'trotters', 'mumbar']);
+      const key = (e: any) => ({ m: e.coreIds.filter((i: string) => !have.has(i)).length, u: (e.allIds ?? e.coreIds).filter((i: string) => picks.has(i)).length, p: Number((e.allIds ?? e.coreIds).some((i: string) => picks.has(i) && ANIMAL.has(i))) });
+      const bad = (l: any[]) => l.some((e, i) => i > 0 && (() => { const a = key(l[i - 1]), b = key(e); return b.m < a.m || (b.m === a.m && b.p > a.p) || (b.m === a.m && b.p === a.p && b.u > a.u); })());
       c.lists++; c.dishes += now.length;
       if (bad(old)) c.oldOrderBad++; if (bad(now)) c.newOrderBad++;
       for (const e of now as any[]) { if (!(e.allIds ?? e.coreIds).some((i: string) => real.has(i))) c.noPick++; if (chip !== 'any' && !by.get(e.id)?.[chip as 'healthy']) c.chipBad++; }

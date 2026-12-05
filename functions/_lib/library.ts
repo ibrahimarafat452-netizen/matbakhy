@@ -68,10 +68,13 @@ const PANTRY_IDS = CATALOG.filter((i) => i.role === 'pantry').map((i) => i.id);
 /** Does the dish use anything the cook picked (its whole ingredient list, not only its core)? */
 const usesPick = (e: LibraryIndexEntry, sel: ReadonlySet<string>): boolean =>
   (e.allIds?.length ? e.allIds : e.coreIds).some((id) => sel.has(id));
-/** A protein the cook picked as a main is never answered with a dish that does not use it at all (owner rule):
- *  a dinner of minced beef must not come back as guacamole that only matched the tomato. A dish that uses the
- *  protein anywhere still qualifies; a dish that ignores it is out of the pool for this request. */
-const pickedProteins = (sel: ReadonlySet<string>): string[] => [...sel].filter((id) => getById(id)?.category === 'protein');
+/** Owner 2026-12-05 (via main): the protein a cook picks is a PRIORITY, not a requirement - a dinner of minced beef is
+ *  never answered ONLY with a salad that ignores it, but a salad is no longer thrown out of the list either. The priority
+ *  covers the animal proteins the owner named (chicken, beef, fish, shrimp, liver): a lentil or a bean is catalog-typed
+ *  protein but it is not what «بروتين» means here, and treating it as one pushed lentil soup above a ready rice dish. */
+const LEGUME_PROTEINS = new Set(['lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'fava_beans']);
+const isPickProtein = (id: string): boolean => { const c = getById(id); return !!c && c.category === 'protein' && !LEGUME_PROTEINS.has(id); };
+const pickedProteins = (sel: ReadonlySet<string>): string[] => [...sel].filter(isPickProtein);
 const usesPickedProtein = (e: LibraryIndexEntry, proteins: readonly string[]): boolean =>
   !proteins.length || (e.allIds?.length ? e.allIds : e.coreIds).some((id) => proteins.includes(id));
 /** ZONES (Ibrahim final, via main 2026-12-04). A dish is never hidden for what is merely missing: it is hidden ONLY when one of its
@@ -128,10 +131,18 @@ export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): 
   });
 /** Stable zone order for a served list: ready, then 1-2 missing, then 3+ (fewest missing first). With 2+ picks the dish using more picks comes first inside its zone. */
 export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>): T[] {
-  const key = (e: T) => { const m = e.coreIds.filter((id) => !have.has(id)).length; const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length; return { z: zoneOf(m), m, u }; };
+  const key = (e: T) => {
+    const m = e.coreIds.filter((id) => !have.has(id)).length;
+    const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length;
+    // owner 2026-12-05: a picked protein is a priority, never a requirement - its dishes come first, as one block
+    const p = Number((e.allIds ?? e.coreIds).some((id) => sel.has(id) && isPickProtein(id)));
+    return { z: zoneOf(m), m, u, p };
+  };
   const ks = new Map(list.map((e) => [e, key(e)]));
-  // owner 2026-12-05 (via main): tiers are ready, missing one, missing two; inside a tier the dish using more of the cook's real picks comes first (pantry never counts)
-  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.m - y.m || y.u - x.u; });
+  // owner 2026-12-05 (via main): a picked protein is a priority, never a requirement. Its dishes form one block inside each
+  // tier (ready, missing one, missing two) and are never interleaved with dishes that ignore it; more real picks first after that.
+  // The tiers stay above the protein block: a dish the cook can make now is never pushed below one that needs shopping.
+  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.m - y.m || y.p - x.p || y.u - x.u; });
 }
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
 
@@ -324,9 +335,8 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
     // The same tests the caller applies (it uses a pick, it uses every protein the cook picked, it is not hidden for a
     // defining missing ingredient): judging "this meal already has a hearty dish" on a looser set returned two dishes that
     // the caller then dropped, and the request fell back to the light pool with the «مفيش سفرة» note.
-    const proteins = pickedProteins(sel);
     const fits = (e: LibraryIndexEntry): boolean =>
-      spreadAnchorOk(e, ctx.mealType) && (e.allIds ?? e.coreIds).some((id) => sel.has(id)) && usesPickedProtein(e, proteins) && !hiddenFor(e, have);
+      spreadAnchorOk(e, ctx.mealType) && (e.allIds ?? e.coreIds).some((id) => sel.has(id)) && !hiddenFor(e, have);
     const own = strict.filter(fits);
     if (own.length) return own;
     return widened(base.filter((e) => spreadAnchorOk(e, ctx.mealType)));
@@ -373,11 +383,15 @@ export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // a pantry item alone never makes a match
   const proteins = pickedProteins(sel);
   const strong: Cand[] = pool(ctx, index, serveUnreviewed)
-    .filter((e) => e.coreIds.every((id) => have.has(id)) && e.coreIds.some((id) => sel.has(id)) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
+    .filter((e) => e.coreIds.every((id) => have.has(id)) && e.coreIds.some((id) => sel.has(id)) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: 0, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
   // families already shown this round: look up the excluded names in the index
   const shown = new Set(index.filter((e) => ctx.excluded.some((n) => normalizeText(n) === normalizeText(e.name))).map(typeOf));
-  return diversify(rank(strong, ctx), 1, shown)[0];
+  // Owner 2026-12-05 (via main): a picked protein is a PRIORITY, not a requirement - a dish that ignores it is never
+  // excluded, it just ranks after every dish that uses one.
+  const ranked = rank(strong, ctx);
+  const proteinFirst = [...ranked.filter((c) => usesPickedProtein(c.e, proteins)), ...ranked.filter((c) => !usesPickedProtein(c.e, proteins))];
+  return diversify(proteinFirst, 1, shown)[0];
 }
 
 /** Closest-options fallback (owner 2026-12-02: library is the stable core, AI a bonus): dishes missing at most
@@ -489,7 +503,7 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
   if (!sel.size || sel.size > 2) return [];
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
-    .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
+    .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter((c) => c.missing <= MAX_MISSING) // same cap as every other path (owner: no 3+ tier)
     .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType)) // «سفرة» holds here too
@@ -556,7 +570,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const makeCands = (hearty: boolean): Cand[] => pool(ctx, index, serveUnreviewed, hearty)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
-    .filter(({ e, used }) => used > 0 && usesPick(e, sel) && usesPickedProtein(e, pickedProteins(sel)) && !hiddenFor(e, have))
+    .filter(({ e, used }) => used > 0 && usesPick(e, sel) && !hiddenFor(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     .filter(({ e }) => !hearty || spreadAnchorOk(e, ctx.mealType));
   let cands = makeCands(!!prefs?.hearty);
@@ -567,6 +581,14 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const seed = daySeed();
   // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
   const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
+  const proteins = pickedProteins(sel);
+  // Owner 2026-12-05 (via main): any dish carrying a picked protein sits above every dish that does not, on both lists,
+  // never interleaved. A picked protein is a priority, never a reason to drop a dish (that filter is gone).
+  const proteinBlock = (list: Cand[]): Cand[] => {
+    if (!proteins.length) return list;
+    const has = (c: Cand): number => Number((c.e.allIds ?? c.e.coreIds).some((id) => proteins.includes(id)));
+    return [...list].sort((a, b) => has(b) - has(a));
+  };
   let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e)).sort((a, b) => (sel.size >= 2 ? b.used - a.used : 0));
   // Near misses: fewest missing first, then the dish that actually uses this cook's picks (scoreDish), so a
   // big pick is never answered with a dish that ignores it just because that dish is long (main 2026-12-03).
@@ -595,6 +617,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     if (stranded.length) {
       const excludedNames = new Set(ctx.excluded.map(exclusionKey));
       const extraReady = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have)
+        && (!prefs?.hearty || spreadAnchorOk(e, ctx.mealType))
         && !excludedNames.has(exclusionKey(e.name)) && (!sweetLike(e) || stranded.some((id) => namesSweet(e, [nameOfId(id) ?? ''])))
         && e.coreIds.every((id) => have.has(id)) && ids(e).some((id) => stranded.includes(id))
         && !strong.some((x) => x.e.id === e.id) && !near.some((x) => x.e.id === e.id));
@@ -644,9 +667,17 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // resemble each other are all served in zone order, so a sibling can never return one per page (a «ready» dish after near ones).
   const paged = shownBefore.length > 0;
   const notShown = (c: Cand): boolean => !shownBefore.some((x) => x.id === c.e.id || sameDish(x, c.e));
-  const strongOut = paged ? diversify(strong.filter(notShown), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit);
+  // the protein block is applied last, and again after diversify: diversify spreads dish families, which would otherwise put
+  // a beef kفتة below a soup just because the beef family was already represented (owner: never interleaved).
+  const proteinBlockE = <T extends LibraryIndexEntry>(list: T[]): T[] => {
+    if (!proteins.length) return list;
+    const has = (e: T): number => Number((e.allIds ?? e.coreIds).some((id) => proteins.includes(id)));
+    return [...list].sort((a, b) => has(b) - has(a));
+  };
+  strong = proteinBlock(strong); near = proteinBlock(near);
+  const strongOut = proteinBlockE(paged ? diversify(strong.filter(notShown), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit));
   seen.length = 0; shownBefore.forEach((e) => seen.push(e)); strongOut.forEach((e) => seen.push(e));
-  const nearOut = paged ? near.filter(notShown).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e);
+  const nearOut = proteinBlockE(paged ? near.filter(notShown).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e));
   return { strong: strongOut, near: nearOut, dropped };
 }
 
