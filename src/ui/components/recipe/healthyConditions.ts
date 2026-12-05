@@ -1,4 +1,4 @@
-/** One condition per dish that is healthy only with a catch. Source: matbakhy-healthy-final-640-7b1e42c9.json (the doctors' final verdicts, via main 2026-12-05). Shown on the dish page and under the name on the card when the صحي filter is on. */
+/** One condition per dish that is healthy only with a catch. Source: matbakhy-healthy-final-640-v2-5c8a71de.json (the doctors' final verdicts, via main 2026-12-05). Shown on the dish page, on the stove card when صحي is on (two lines), and in full in the opened sheet. */
 export const HEALTHY_CONDITION: Record<string, string> = {
   'af-001': "استخدم لحمة مفرومة قليلة الدهن.",
   'af-005': "بمكرونة قمح كامل أحسن، وحصة معقولة.",
@@ -57,6 +57,7 @@ export const HEALTHY_CONDITION: Record<string, string> = {
   'eg-127': "قلل المايونيز لمعلقة واحدة.",
   'eg-129': "عسل معلقة صغيرة بس.",
   'eg-542': "قلل الملح للنص.",
+  'eg-566': "طبق جانبي مش وجبة كاملة، والملح رشة بس.",
   'eg-585': "اعملها بصدور فراخ مفرومة عشان تبقى أخف.",
   'eg-607': "كمقبلات أو طبق جانبي، مش وجبة كاملة لوحدها.",
   'gl-018': "قلل الملح للنص.",
