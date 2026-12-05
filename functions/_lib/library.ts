@@ -148,12 +148,22 @@ export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlyS
 }
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
 
-/** «سفرة» anchors per meal. Breakfast: legumes only (فول، طعمية، بصارة); eggs, fried, sandwich and pastry alone are not a spread. Lunch/dinner/any: the strong families, never a breakfast/snack-only dish. */
-const SPREAD_HEARTY = ['stew', 'rice', 'grill', 'stuffed', 'fish', 'pasta', 'legumes'];
-const spreadAnchorOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolean =>
-  meal === 'breakfast'
-    ? e.dishType === 'legumes' && (e.mealTypes ?? []).includes('breakfast')
-    : SPREAD_HEARTY.includes(e.dishType ?? '') && !(e.mealTypes ?? []).every((m) => m === 'snack' || m === 'breakfast');
+/** «سفرة» meal fit: one family list per meal, and a RANKING signal only (main 2026-12-06). Nothing is removed for not being
+ *  a hearty dish - dishes of the meal's own families come first and the rest follow below. Breakfast has its own list, so a
+ *  spread can lead with eggs, an omelette or a shakshuka; lunch keeps the hearty families; dinner keeps the light ones. */
+const MEAL_SPREAD: Record<string, string[]> = {
+  breakfast: ['eggs', 'legumes', 'dairy', 'bread', 'pastry', 'dip', 'salad', 'sandwich'],
+  lunch: ['stew', 'rice', 'grill', 'stuffed', 'fish', 'pasta', 'legumes'],
+  dinner: ['soup', 'sandwich', 'eggs', 'dip', 'legumes', 'salad', 'generic', 'fish', 'pasta', 'rice', 'stew', 'grill', 'stuffed', 'side', 'pastry'],
+};
+const spreadFit = (e: LibraryIndexEntry, meal: Context['mealType']): boolean => {
+  const list = MEAL_SPREAD[meal ?? 'any'] ?? MEAL_SPREAD.lunch!;
+  if (!list.includes(e.dishType ?? '')) return false;
+  if (meal !== 'breakfast' && (e.mealTypes ?? []).length && (e.mealTypes ?? []).every((m) => m === 'snack' || m === 'breakfast')) return false;
+  return true;
+};
+/** the old name, so the call sites that remain read the same thing */
+const spreadAnchorOk = spreadFit;
 
 /** Meal fit: a classified dish must list the requested meal; an unclassified one (no mealTypes) is allowed but ranked last. 'any' = no filter. */
 /** Sweets and desserts. The type test and the word list live in src/lib/library/dessertRule.ts so the fridge, the surprise
@@ -334,7 +344,7 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   // «سفرة» (QA 4 2026-12-05): the strict pool for dinner held only soups, so a hearty request fell out of the pool and
   // came back as soup-with-a-note while nine ready rice and legume dishes sat one press away. A spread is a hearty
   // family, so widening happens INSIDE the hearty families: this meal's hearty dishes first, then the nearest meal's.
-  if (hearty) {
+  if (false && hearty) { // main 2026-12-06: no hearty-only pool any more; meal fit ranks, it never removes
     // The same tests the caller applies (it uses a pick, it uses every protein the cook picked, it is not hidden for a
     // defining missing ingredient): judging "this meal already has a hearty dish" on a looser set returned two dishes that
     // the caller then dropped, and the request fell back to the light pool with the «مفيش سفرة» note.
@@ -415,8 +425,7 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
     // for a missing id, never the reason to serve the dish (QA 3: «لبنة لوحدها» must not come back as an oats bowl).
     .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && e.coreIds.some((id) => literal.has(id)) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
     // «سفرة» holds on the fallback list too (QA 3 2026-12-05: the fallback ignored it and served a light dish for a full spread)
-    .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType))
-    .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05)
+    .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05); «سفرة» only ranks now
   // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
   // comes before one that only lists them as secondary, then the closest (fewest missing) wins (QA round 5).
   const coreHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id)).length;
@@ -509,8 +518,7 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
     .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter((c) => c.missing <= MAX_MISSING) // same cap as every other path (owner: no 3+ tier)
-    .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType)) // «سفرة» holds here too
-    .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05)
+    .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05); «سفرة» only ranks now
   if (!cands.length) return [];
   // Same owner rule as every other pool: a protein the cook picked is never answered with a dish that ignores it
   // (audit 2026-12-04: a chicken+rice snack led with رز بلبن, which has no chicken in it).
@@ -575,12 +583,11 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter(({ e, used }) => used > 0 && usesPick(e, sel) && !hiddenFor(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
-    .filter(({ e }) => !hearty || spreadAnchorOk(e, ctx.mealType));
+    ; // main 2026-12-06: «سفرة» ranks, never filters - a dish outside the meal's families still shows, below
   let cands = makeCands(!!prefs?.hearty);
   // Owner-approved 2026-12-05: «سفرة» holds on every list, but when nothing fits it is dropped out loud (the screen says
   // «مفيش سفرة بالمكونات دي، دي أقرب حاجة») instead of answering with an empty screen.
-  const heartyDropped = cands.length === 0 && !!prefs?.hearty;
-  if (heartyDropped) cands = makeCands(false);
+  // main 2026-12-06: the heartyDropped fallback is gone with the filter that needed it.
   const seed = daySeed();
   // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
   const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
@@ -609,7 +616,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // owner 2026-12-05, via main: the ladder stays exactly as it is - ready, then one missing, then two - and meal fit is
   // only the tiebreaker inside each step: the famous dish of this meal first, then the course order, then the coverage
   // score the screen already showed. A famous dish never jumps a step, and the AI suggestions are untouched.
-  const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || iconRank(b.e.id) - iconRank(a.e.id) || courseRank(ctx.mealType ?? 'any', a.e.dishType) - courseRank(ctx.mealType ?? 'any', b.e.dishType) || b.coverage - a.coverage || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
+  const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || iconRank(b.e.id) - iconRank(a.e.id) || Number(!spreadFit(a.e, ctx.mealType)) - Number(!spreadFit(b.e, ctx.mealType)) || courseRank(ctx.mealType ?? 'any', a.e.dishType) - courseRank(ctx.mealType ?? 'any', b.e.dishType) || b.coverage - a.coverage || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
   // missing 1-2 only: a dish missing 3+ is never served from the library (owner ruling 2026-12-04: «شلت منطقة ٣+»)
   let near = rankForDay(cands.filter((c) => c.missing > 0 && c.missing <= 2), ctx, seed)
     .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing)
@@ -628,7 +635,6 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     if (stranded.length) {
       const excludedNames = new Set(ctx.excluded.map(exclusionKey));
       const extraReady = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have)
-        && (!prefs?.hearty || spreadAnchorOk(e, ctx.mealType))
         && !excludedNames.has(exclusionKey(e.name)) && (!sweetLike(e) || stranded.some((id) => namesSweet(e, [nameOfId(id) ?? ''])))
         && e.coreIds.every((id) => have.has(id)) && ids(e).some((id) => stranded.includes(id))
         && !strong.some((x) => x.e.id === e.id) && !near.some((x) => x.e.id === e.id));
@@ -664,7 +670,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // that - a protein he already owns costs him nothing more - so the expensive grams he has are cancelled here, and an
   // expensive non-essential (nuts, قشطة, imported cheese) only counts when he does not have it.
   const economyFor = (e: LibraryIndexEntry): boolean => economyOk(e, have);
-  let dropped: string[] = heartyDropped ? ['hearty'] : [];
+  let dropped: string[] = [];
   // chips on this request, in a fixed order (healthy, quick, economy)
   const chipsOn = PREF_KEYS.filter((k) => prefs?.[k]);
   if (chipsOn.length) {
@@ -703,7 +709,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
       }
     }
     strong = kept.strong; near = kept.near;
-    dropped = heartyDropped ? ['hearty', ...unavailable] : [...unavailable];
+    dropped = [...unavailable]; // main 2026-12-06: no hearty drop any more, so the line can only name the chips
   }
   // a swap page (names already shown are excluded): the dishes shown before count as held, so a near-duplicate sibling of a shown dish stays
   // suppressed instead of coming back later (it used to return as a «ready» dish after near ones, breaking ready -> 1-2 -> 3+ order)
