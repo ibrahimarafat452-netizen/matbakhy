@@ -121,6 +121,8 @@ export default function Stove() {
   // ordered ready -> missing 1 -> missing 2 across ALL batches, not just inside the batch that arrived (QA 3 2026-12-05: a
   // «غيّرهم» batch restarted at ready dishes).
   // how many dishes the server's first answer held: those keep the server's spread order (main 2026-12-05)
+  const [spreadEnd, setSpreadEnd] = useState(0);
+  useEffect(() => { if (st.round === 0) setSpreadEnd(st.results.length); }, [st.round, st.results.length]);
   // main 2026-12-05: the dish name is the one thing the cook must be able to read, so a long one steps the title size down
   // in half-points until the whole name fits its two lines, with a floor of 15px. Only below the floor does the clamp's
   // ellipsis remain, and that is the one case where a name is cut.
@@ -133,8 +135,6 @@ export default function Stove() {
       }
     });
   }, [st.results, off, spreadEnd]);
-  const [spreadEnd, setSpreadEnd] = useState(0);
-  useEffect(() => { if (st.round === 0) setSpreadEnd(st.results.length); }, [st.round, st.results.length]);
   const sorted = UX2 ? stoveOrder(st.results, off, spreadEnd) : st.results.slice(0, 3);
   const recipes = sorted;
   const [swapBusy, setSwapBusy] = useState(false);
