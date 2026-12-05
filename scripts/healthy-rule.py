@@ -36,7 +36,7 @@ FRY_OIL_ABSORBED = 0.15
 BROTH_LINE = re.compile(r'(^| )(مرق|مرقه|مرقة|شورب|شوربه|ستوك|استوك)( |$)|مرق (لحم|فراخ|دجاج|خضار|سمك)|مرقه (لحم|فراخ|دجاج|خضار|سمك)')
 BROTH_FOOD = [f for f in TABLE['foods'] if f['match'] == 'مرقه'][0]
 # Chicken sold by weight with the bone in: only ~60% reaches the plate (main 2026-12-05: mt-128, tb-016, tb-017; USDA whole chicken yield ~ 60%)
-BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك')
+BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي')
 BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
 BONE_IN_EDIBLE = 0.6
 def u_of(it): return norm(it.get('unit') or '')
@@ -48,13 +48,20 @@ def _pat(s):
     return re.sub(r'[أإآ]', 'ا', s).replace('ة', 'ه').replace('ى', 'ي')
 
 
-FOODS = [(re.compile(_pat(f['match'])), f) for f in TABLE['foods']]
+def _longest_first(pat):
+    # regex alternation takes the first alternative that matches, not the longest: «تون|تونه» matched «تون» (3 letters) and
+    # lost the tie to «زيت» in «تونة مصفّاة من الزيت» (400 g of oil, eg-124). Longest alternative first.
+    if '(' in pat or '[' in pat: return pat
+    return '|'.join(sorted(pat.split('|'), key=len, reverse=True))
+
+
+FOODS = [(re.compile(_longest_first(_pat(f['match']))), f) for f in TABLE['foods']]
 PIECES = [(re.compile(p['match']), p) for p in TABLE['piece_grams']]
 CUPS = [(re.compile(c['match']), c['grams']) for c in TABLE['cup_grams']]
 TBSP = [(re.compile(t['match']), t['grams']) for t in TABLE['tbsp_grams']]
 TSP = [(re.compile(t['match']), t['grams']) for t in TABLE['tsp_grams']]
 
-WATER = re.compile(r'ميه|ماء|مياه|مغلي|شوربه للسلق|شورب للسلق|مرقه للسلق')
+WATER = re.compile(r'ثلج|ميه|ماء|مياه|مغلي|شوربه للسلق|شورب للسلق|مرقه للسلق')
 SPICEY = re.compile(r'غار|روزماري|قرنفل|يانسون|زعفران|حبه البركه|لومي|لمون مجفف|فلفل حار|شطه|فلفل احمر مطحون|فلفل اسود|فلفل ابيض|كمون|كركم|قرفه|قرف|بهار|زعتر|لورا|حبهان|هيل|مستك|سماق|كاري|'
                     r'اوريجانو|نعناع ناشف|نعناع مجفف|كزبر ناشف|كزبره ناشفه|شمر|ينسون|حلبه|محلب|جوزة الطيب|'
                     r'بابريكا|شطه بودر|فانيليا|بيكنج|صودا|زنجبيل')
