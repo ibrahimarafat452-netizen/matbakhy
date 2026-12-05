@@ -44,7 +44,7 @@ export const INGREDIENT_PHOTOS: Record<string, string> = Object.fromEntries(
 
 /** Every class that has drawn art (3 variants each). The map below is typed by this list, so a new class cannot be
  *  mapped without also being added here (art agent 2026-12-04: mombar, stuffed birds, stuffed falafel, potato bakes). */
-export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip', 'fried', 'mombar', 'stuffedchicken', 'stuffedduck', 'stuffedpigeon', 'stuffedfalafel', 'potatothyme', 'potatomozzarella', 'ammonia-biscuit', 'ashura', 'asida', 'baba-ghanoush', 'baghrir', 'balah-el-sham', 'banana-oat-cup', 'bessara', 'burger', 'calamari', 'churros', 'cordon-bleu', 'crispy-chicken', 'date-cookies', 'flan', 'fried-chicken', 'fried-eggplant', 'ghoraiba', 'grilled-pigeon', 'hot-dog', 'kahk', 'kofta-tomato', 'korean-chicken', 'kubba-laban', 'lamb-leg', 'lentil-rice-vermicelli', 'liver-alexandrian', 'liver-tahini', 'maasoub', 'mandi', 'masfouf', 'minced-zucchini', 'muhallabia', 'nachos', 'nuggets', 'paella-chicken', 'pancakes', 'philly-cheesesteak', 'phyllo-meat-pie', 'qamar-al-din', 'qatayef', 'red-beans-rice', 'rice-pudding', 'roast-turkey', 'sambousek-cheese', 'sambousek-meat', 'sawabe-zeinab', 'shabakiya', 'shrimp-garlic', 'shrimp-grilled', 'shrimp-kofta', 'shrimp-rice', 'shrimp-sauce', 'spinach-rice', 'taameya', 'tacos', 'tikka', 'vermicelli-milk', 'waffle', 'yogurt-honey', 'zalabia', 'aish-shamsi', 'artichoke-tomato', 'baked-stuffed-zucchini', 'baladi-bread', 'bastila', 'belila', 'ceviche', 'chicken-liver', 'chicken-rice-soup', 'chickpea-curry', 'chickpeas-cumin', 'chow-mein', 'fatta-meat', 'french-toast', 'ful-chickpeas', 'ful-eggs', 'ful-sausage', 'ful-tomato', 'gazpacho', 'gnocchi-mushroom', 'green-beans-tomato', 'green-fava-sauce', 'grilled-eggplant-salad', 'harees', 'herring-salad', 'jareesh', 'kofta-rice', 'lentil-fatta', 'lentil-spinach-curry', 'liver-rice', 'luqaimat', 'mafe', 'minestrone', 'moussaka-egyptian', 'moussaka-greek', 'old-cheese-tomato', 'pad-thai', 'paella-veg', 'pho', 'pigeon-freekeh', 'ramen', 'spinach-lentil-soup', 'sweet-crepes', 'sweet-potato-lentil-tagine', 'thareed', 'trotter-soup', 'veg-curry', 'veg-lasagna', 'veg-noodles', 'wika', 'yogurt-rice-eggs-tagine', 'yogurt-rice-veg', 'zucchini-bechamel', 'zucchini-eggs', 'zucchini-yogurt', 'molokhia', 'aglio-olio', 'alfredo', 'baked-cheese-bread', 'banh-mi', 'basbousa', 'beet-salad', 'bibimbap', 'bobotie', 'boiled-cumin-potatoes', 'burrito', 'butter-garlic-steak', 'carbonara', 'carrots-toast', 'cauliflower-chicken-bake', 'cauliflower-sausage', 'chakalaka', 'chicken-cream-sauce', 'chicken-curry', 'chicken-legs-potatoes', 'chicken-onion-sauce', 'chicken-pizza-bread', 'chicken-sauce-rice', 'chicken-stir-fry', 'chicken-tray-potatoes', 'doro-wat', 'eggplant-romi-cheese', 'eggplant-tahini', 'empanadas', 'fajita', 'fatta', 'fesikh', 'feteer-meshaltet', 'fish-kofta', 'fish-soup', 'fried-zucchini-yogurt', 'ful-medames', 'harsha', 'hawawshi', 'kofta-eggs-tagine', 'kofta-mozzarella', 'kunafa', 'kunafa-qishta', 'lamb-ribs', 'lasagna', 'liver-onion-peppers', 'manakish-zaatar', 'merguez-eggs', 'msemen', 'musakhan', 'mushroom-cream-pasta', 'okra-trotters', 'om-ali', 'orzo-chicken', 'pastrami-pizza', 'peas-carrot-rice', 'pesto-pasta', 'plain-white-rice', 'quesadilla', 'rakak-qishta', 'roz-moammar', 'sausage-peppers', 'sayadeya', 'sfiha', 'spanish-tortilla', 'spinach-garlic-pasta', 'spinach-stew', 'sweet-feteer', 'sweet-sour-chicken', 'taro-chard', 'trotters-kawari', 'vermicelli-rice', 'white-cheese-mint-pasta', 'whole-grilled-chicken', 'yogurt-cucumber-salad', 'yogurt-garlic-pasta'] as const;
+export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip', 'fried', 'mombar', 'stuffedchicken', 'stuffedduck', 'stuffedpigeon', 'stuffedfalafel', 'potatothyme', 'potatomozzarella', 'ammonia-biscuit', 'ashura', 'asida', 'baba-ghanoush', 'baghrir', 'balah-el-sham', 'banana-oat-cup', 'bessara', 'burger', 'calamari', 'churros', 'cordon-bleu', 'crispy-chicken', 'date-cookies', 'flan', 'fried-chicken', 'fried-eggplant', 'ghoraiba', 'grilled-pigeon', 'hot-dog', 'kahk', 'kofta-tomato', 'korean-chicken', 'kubba-laban', 'lamb-leg', 'lentil-rice-vermicelli', 'liver-alexandrian', 'liver-tahini', 'maasoub', 'mandi', 'masfouf', 'minced-zucchini', 'muhallabia', 'nachos', 'nuggets', 'paella-chicken', 'pancakes', 'philly-cheesesteak', 'phyllo-meat-pie', 'qamar-al-din', 'qatayef', 'red-beans-rice', 'rice-pudding', 'roast-turkey', 'sambousek-cheese', 'sambousek-meat', 'sawabe-zeinab', 'shabakiya', 'shrimp-garlic', 'shrimp-grilled', 'shrimp-kofta', 'shrimp-rice', 'shrimp-sauce', 'spinach-rice', 'taameya', 'tacos', 'tikka', 'vermicelli-milk', 'waffle', 'yogurt-honey', 'zalabia', 'aish-shamsi', 'artichoke-tomato', 'baked-stuffed-zucchini', 'baladi-bread', 'bastila', 'belila', 'ceviche', 'chicken-liver', 'chicken-rice-soup', 'chickpea-curry', 'chickpeas-cumin', 'chow-mein', 'fatta-meat', 'french-toast', 'ful-chickpeas', 'ful-eggs', 'ful-sausage', 'ful-tomato', 'gazpacho', 'gnocchi-mushroom', 'green-beans-tomato', 'green-fava-sauce', 'grilled-eggplant-salad', 'harees', 'herring-salad', 'jareesh', 'kofta-rice', 'lentil-fatta', 'lentil-spinach-curry', 'liver-rice', 'luqaimat', 'mafe', 'minestrone', 'moussaka-egyptian', 'moussaka-greek', 'old-cheese-tomato', 'pad-thai', 'paella-veg', 'pho', 'pigeon-freekeh', 'ramen', 'spinach-lentil-soup', 'sweet-crepes', 'sweet-potato-lentil-tagine', 'thareed', 'trotter-soup', 'veg-curry', 'veg-lasagna', 'veg-noodles', 'wika', 'yogurt-rice-eggs-tagine', 'yogurt-rice-veg', 'zucchini-bechamel', 'zucchini-eggs', 'zucchini-yogurt', 'molokhia', 'aglio-olio', 'alfredo', 'baked-cheese-bread', 'banh-mi', 'basbousa', 'beet-salad', 'bibimbap', 'bobotie', 'boiled-cumin-potatoes', 'burrito', 'butter-garlic-steak', 'carbonara', 'carrots-toast', 'cauliflower-chicken-bake', 'cauliflower-sausage', 'chakalaka', 'chicken-cream-sauce', 'chicken-curry', 'chicken-legs-potatoes', 'chicken-onion-sauce', 'chicken-pizza-bread', 'chicken-sauce-rice', 'chicken-stir-fry', 'chicken-tray-potatoes', 'doro-wat', 'eggplant-romi-cheese', 'eggplant-tahini', 'empanadas', 'fajita', 'fatta', 'fesikh', 'feteer-meshaltet', 'fish-kofta', 'fish-soup', 'fried-zucchini-yogurt', 'ful-medames', 'harsha', 'hawawshi', 'kofta-eggs-tagine', 'kofta-mozzarella', 'kunafa', 'kunafa-qishta', 'lamb-ribs', 'lasagna', 'liver-onion-peppers', 'manakish-zaatar', 'merguez-eggs', 'msemen', 'musakhan', 'mushroom-cream-pasta', 'okra-trotters', 'om-ali', 'orzo-chicken', 'pastrami-pizza', 'peas-carrot-rice', 'pesto-pasta', 'plain-white-rice', 'quesadilla', 'rakak-qishta', 'roz-moammar', 'sausage-peppers', 'sayadeya', 'sfiha', 'spanish-tortilla', 'spinach-garlic-pasta', 'spinach-stew', 'sweet-feteer', 'sweet-sour-chicken', 'taro-chard', 'trotters-kawari', 'vermicelli-rice', 'white-cheese-mint-pasta', 'whole-grilled-chicken', 'yogurt-cucumber-salad', 'yogurt-garlic-pasta', 'zucchini-shakshuka-baked', 'oats-yogurt-apple', 'foul-spinach', 'chicken-kofta-yogurt', 'lemon-herb-chicken-tray', 'grilled-tilapia', 'chickpea-cucumber-salad', 'barley-soup', 'zucchini-mutabbal', 'roasted-cauliflower', 'oatmeal-banana', 'baked-falafel', 'egg-zucchini-muffins', 'chicken-yogurt-curry', 'tuna-white-bean-salad', 'lentil-salad', 'grilled-eggplant-tahini', 'shrimp-tomato-tagine', 'lentil-veg-tagine', 'beet-hummus', 'carrot-yogurt-dip', 'pepper-yogurt-dip', 'cabbage-carrot-salad', 'green-bean-salad', 'bulgur-herb-salad', 'cabbage-soup', 'okra-tomato-soup', 'tomato-basil-soup', 'grilled-mixed-veg', 'roasted-okra', 'cauliflower-mash', 'chickpea-spinach-curry', 'zucchini-chickpea-tagine', 'bulgur-stuffed-zucchini', 'eggplant-chickpea-tagine'] as const;
 export type ArtClass = (typeof ART_CLASSES)[number];
 
 /** Dishes whose type art is a dedicated class (generated art, not a photo of the dish): pizza, sushi, mombar... Keyed by dish id so dishType (library logic) is untouched. */
@@ -53,49 +53,52 @@ export const ART_CLASS_BY_ID: Record<string, ArtClass> = {
   'eg-554': 'fatteh', 'eg-565': 'potatotomato', 'eg-566': 'zucchini', 'eg-572': 'pickles', 'eg-573': 'pickles', 'eg-574': 'pickles', 'eg-575': 'pickles',
 };
 
-/** owner batch 2026-12-05 (35 healthy dishes): provisional class art by dish type until the artist draws each one. */
+/** owner batch 2026-12-05 (35 healthy dishes): provisional class art by dish type until the artist draws each one.
+ *  Art batch 11 (2026-12-06): each of the 35 now has its own drawing (dish-type-<class>-1.webp), so these entries point at
+ *  the real class instead of a fixture. */
 Object.assign(ART_CLASS_BY_ID, {
-  'eg-582': 'zucchini-eggs',
-  'eg-583': 'oats-with-milk',
-  'eg-584': 'veg-curry',
-  'eg-585': 'tikka',
-  'eg-586': 'veg-curry',
-  'eg-587': 'tikka',
-  'eg-588': 'vegetable-side',
-  'eg-589': 'minestrone',
-  'eg-590': 'baba-ghanoush',
-  'eg-591': 'vegetable-side',
-  'eg-592': 'oats-with-milk',
-  'eg-593': 'veg-curry',
-  'eg-594': 'zucchini-eggs',
-  'eg-598': 'veg-curry',
-  'eg-600': 'vegetable-side',
-  'eg-601': 'vegetable-side',
-  'eg-602': 'tikka',
-  'eg-603': 'sayadeya',
-  'eg-604': 'veg-curry',
-  'eg-605': 'baba-ghanoush',
-  'eg-606': 'baba-ghanoush',
-  'eg-607': 'baba-ghanoush',
-  'eg-608': 'vegetable-side',
-  'eg-609': 'vegetable-side',
-  'eg-610': 'vegetable-side',
-  'eg-611': 'minestrone',
-  'eg-612': 'minestrone',
-  'eg-613': 'minestrone',
-  'eg-614': 'tikka',
-  'eg-615': 'tikka',
-  'eg-616': 'baba-ghanoush',
-  'eg-617': 'veg-curry',
-  'eg-618': 'veg-curry',
-  'eg-620': 'baked-stuffed-zucchini',
-  'eg-621': 'veg-curry',
+  'eg-582': 'zucchini-shakshuka-baked',
+  'eg-583': 'oats-yogurt-apple',
+  'eg-584': 'foul-spinach',
+  'eg-585': 'chicken-kofta-yogurt',
+  'eg-586': 'lemon-herb-chicken-tray',
+  'eg-587': 'grilled-tilapia',
+  'eg-588': 'chickpea-cucumber-salad',
+  'eg-589': 'barley-soup',
+  'eg-590': 'zucchini-mutabbal',
+  'eg-591': 'roasted-cauliflower',
+  'eg-592': 'oatmeal-banana',
+  'eg-593': 'baked-falafel',
+  'eg-594': 'egg-zucchini-muffins',
+  'eg-598': 'chicken-yogurt-curry',
+  'eg-600': 'tuna-white-bean-salad',
+  'eg-601': 'lentil-salad',
+  'eg-602': 'grilled-eggplant-tahini',
+  'eg-603': 'shrimp-tomato-tagine',
+  'eg-604': 'lentil-veg-tagine',
+  'eg-605': 'beet-hummus',
+  'eg-606': 'carrot-yogurt-dip',
+  'eg-607': 'pepper-yogurt-dip',
+  'eg-608': 'cabbage-carrot-salad',
+  'eg-609': 'green-bean-salad',
+  'eg-610': 'bulgur-herb-salad',
+  'eg-611': 'cabbage-soup',
+  'eg-612': 'okra-tomato-soup',
+  'eg-613': 'tomato-basil-soup',
+  'eg-614': 'grilled-mixed-veg',
+  'eg-615': 'roasted-okra',
+  'eg-616': 'cauliflower-mash',
+  'eg-617': 'chickpea-spinach-curry',
+  'eg-618': 'zucchini-chickpea-tagine',
+  'eg-620': 'bulgur-stuffed-zucchini',
+  'eg-621': 'eggplant-chickpea-tagine',
 });
 Object.assign(ART_CLASS_BY_ID, { 'gl-020': 'oats-with-milk', 'hm-022': 'vegetable-side', 'tb-001': 'vegetable-side', 'hm-041': 'vegetable-side', 'tb-025': 'vegetable-side', 'tb-042': 'vegetable-side', 'hm-043': 'vegetable-side', 'wd-058': 'potato-side', 'wd-059': 'potato-side', 'hm-046': 'potato-side' });
 /** Variants that show DIFFERENT dishes are pinned per dish id (never by name hash): vegetable-side 1 zucchini, 2 cabbage/cauliflower, 3 peas+carrots; potato-side 1 wedges, 2 mashed, 3 sweet potato. */
 export const ART_VARIANT_BY_ID: Record<string, number> = { 'wd-058': 1, 'wd-059': 2, 'hm-046': 3, 'hm-022': 1, 'tb-001': 1, 'hm-041': 2, 'tb-025': 2, 'tb-042': 2, 'hm-043': 3 };
 
-/** owner batch 2026-12-05: their class art has a single drawn variant, so the hash must not ask for -2/-3. */
+/** owner batch 2026-12-05, and art batch 11 (2026-12-06): their class art has a single drawn variant, so the hash must
+ *  not ask for -2/-3. */
 Object.assign(ART_VARIANT_BY_ID, {
   'eg-582': 1,
   'eg-584': 1,
@@ -123,6 +126,15 @@ Object.assign(ART_VARIANT_BY_ID, {
   'eg-618': 1,
   'eg-620': 1,
   'eg-621': 1,
+  'eg-583': 1,
+  'eg-588': 1,
+  'eg-591': 1,
+  'eg-592': 1,
+  'eg-600': 1,
+  'eg-601': 1,
+  'eg-608': 1,
+  'eg-609': 1,
+  'eg-610': 1,
 });
 Object.assign(ART_CLASS_BY_ID, { 'tb-034': 'bakedtray', 'tb-120': 'ratatouille', 'tb-124': 'freekeh', 'tb-126': 'turnip' });
 // Owner 2026-12-05: hm-002 كبدة بالطحينة showed the tahini bowl with no liver; pinned to the existing liver-strips drawing (no new art).
