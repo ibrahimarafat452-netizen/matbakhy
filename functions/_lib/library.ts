@@ -10,7 +10,7 @@ import type { Recipe } from '../../src/lib/recipe-engine/schema';
 import { defOf, scoreDish } from './scoring';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import { haramHit, haramText } from './enrich';
-import { dishTagsSchema, fitsPrefs, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
+import { dishTagsSchema, fitsPrefs, widenByPrefs, PREF_KEYS, type PrefFlags, type PrefKey, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
 import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertRule';
 import type { Env, KV } from './types';
 
@@ -650,11 +650,45 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     strong = ordered.concat(strong.filter((c) => !taken.has(c.e)));
   }
   let dropped: string[] = heartyDropped ? ['hearty'] : [];
-  if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
-    // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
-    const w = widenByPrefs(strong.concat(near).map((c) => ({ c, healthy: c.e.healthy, quick: c.e.quick, economy: c.e.economy })), prefs);
-    const fit = new Set(w.items.map((x) => x.c));
-    strong = strong.filter((c) => fit.has(c)); near = near.filter((c) => fit.has(c)); dropped = heartyDropped ? ['hearty', ...w.dropped] : w.dropped;
+  // chips on this request, in a fixed order (healthy, quick, economy)
+  const chipsOn = PREF_KEYS.filter((k) => prefs?.[k]);
+  if (chipsOn.length) {
+    // preferences filter the whole candidate pool (strong first) and are never dropped on their own: a dish that fails a
+    // chip the cook pressed is not a candidate at all.
+    const strongAll = strong, nearAll = near;
+    const keep = (keys: readonly PrefKey[]) => {
+      const p: PrefFlags = {}; for (const k of keys) p[k] = true;
+      const w = widenByPrefs([...strongAll, ...nearAll].map((c) => ({ c, healthy: c.e.healthy, quick: c.e.quick, economy: c.e.economy })), p);
+      const fit = new Set(w.items.map((x) => x.c));
+      return { strong: strongAll.filter((c) => fit.has(c)), near: nearAll.filter((c) => fit.has(c)) };
+    };
+    let kept = keep(chipsOn);
+    let unavailable: PrefKey[] = [];
+    // Owner 2026-12-05 (Ibrahim via main, QA): no chip is dropped in silence. When the three chips have no dish in common but
+    // two of them do, the two-chip dishes are served and the screen names the third as unavailable. The largest subset wins
+    // (keeping more of what the cook pressed beats more dishes); inside one size, the subset that answers with the most dishes.
+    // No subset answering at all stays empty: that is the honest empty screen, never a dish that fails a chip.
+    // Only the three-chip case steps down, and only to a PAIR: a two-chip request with no dish in common stays empty (owner
+    // 2026-12-05: «كبدة مع (صحي+سريع) — لازم يرجّعوا فاضي»). A single chip is never dropped to find something to show.
+    if (!kept.strong.length && !kept.near.length && chipsOn.length === 3) {
+      outer: for (let size = 2; size >= 2; size--) {
+        let bestOfSize: { keys: PrefKey[]; strong: Cand[]; near: Cand[]; n: number } | null = null;
+        for (let mask = 1; mask < 1 << chipsOn.length; mask++) {
+          const keys = chipsOn.filter((_, i) => mask & (1 << i));
+          if (keys.length !== size) continue;
+          const k = keep(keys);
+          const n = k.strong.length + k.near.length;
+          if (n && (!bestOfSize || n > bestOfSize.n)) bestOfSize = { keys, strong: k.strong, near: k.near, n };
+        }
+        if (bestOfSize) {
+          kept = { strong: bestOfSize.strong, near: bestOfSize.near };
+          unavailable = chipsOn.filter((k) => !bestOfSize!.keys.includes(k));
+          break outer;
+        }
+      }
+    }
+    strong = kept.strong; near = kept.near;
+    dropped = heartyDropped ? ['hearty', ...unavailable] : [...unavailable];
   }
   // a swap page (names already shown are excluded): the dishes shown before count as held, so a near-duplicate sibling of a shown dish stays
   // suppressed instead of coming back later (it used to return as a «ready» dish after near ones, breaking ready -> 1-2 -> 3+ order)

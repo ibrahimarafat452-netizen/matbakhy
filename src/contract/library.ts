@@ -90,7 +90,8 @@ export const dishTagsSchema = z.array(dishTagSchema).max(5000);
 export type DishTag = z.infer<typeof dishTagSchema>;
 
 export interface PrefFlags { healthy?: boolean; quick?: boolean; economy?: boolean; hearty?: boolean }
-const PREF_KEYS = ['healthy', 'quick', 'economy'] as const;
+export const PREF_KEYS = ['healthy', 'quick', 'economy'] as const;
+export type PrefKey = (typeof PREF_KEYS)[number];
 /** Multi-select semantics: every selected preference must hold (AND). Untagged dishes never satisfy a selected preference. */
 export const fitsPrefs = (e: PrefFlags, prefs: PrefFlags): boolean => PREF_KEYS.every((k) => !prefs[k] || e[k] === true);
 /** A chip is a filter, never a hint (owner 2026-12-05: «ممكن يدوس صحي فالناس واثقه فيطلع له اكل مش صحي»). This used to drop

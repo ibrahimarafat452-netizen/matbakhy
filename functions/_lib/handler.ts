@@ -416,7 +416,9 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   const chipOn = !!(clean.preferences?.healthy || clean.preferences?.quick || clean.preferences?.economy);
   if (chipOn && !invent && env.LIBRARY_ENABLED === '1') {
     await r.refund();
-    const hint = clean.preferences?.economy ? t.api.economyNoneHint : clean.preferences?.quick ? t.api.quickNoneHint : t.api.healthyNoneHint;
+    // one chip names itself; two or three name the combination, so the screen never blames a filter that is not the cause
+    const chipsOn = [clean.preferences?.healthy, clean.preferences?.quick, clean.preferences?.economy].filter(Boolean).length;
+    const hint = chipsOn > 1 ? t.api.chipsNoneHint : clean.preferences?.economy ? t.api.economyNoneHint : clean.preferences?.quick ? t.api.quickNoneHint : t.api.healthyNoneHint;
     log('generate', { requestId, outcome: 'chip-empty', ms: now() - started });
     return fail('NO_VALID_RECIPES', 422, { hint });
   }

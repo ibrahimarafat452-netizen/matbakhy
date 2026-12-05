@@ -29,7 +29,12 @@ export const U = {
     libraryEmpty: 'مفيش غير دول', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
     busy: 'لحظة',
     // owner-approved 2026-12-05: a filter that found nothing says so in plain words instead of a vague note
-    widenedFor: (k: 'healthy' | 'quick' | 'economy') => `مفيش أكلة ${k === 'healthy' ? 'صحية' : k === 'quick' ? 'سريعة' : 'اقتصادية'} بالمكونات دي، ده أقرب`,
+    // owner 2026-12-05 (Ibrahim, via main): when two chips have dishes and the third has none, the third is named out loud -
+    // the dishes below fit the chips that are still on, and the line says which ones. Never a silent drop.
+    chipUnavailable: (missing: 'healthy' | 'quick' | 'economy', kept: Array<'healthy' | 'quick' | 'economy'>) => {
+      const word = (k: 'healthy' | 'quick' | 'economy') => k === 'healthy' ? 'صحية' : k === 'quick' ? 'سريعة' : 'اقتصادية';
+      return kept.length ? `مفيش أكلة ${word(missing)} بالمكونات دي. اللي تحت ${kept.map(word).join(' و')} بس.` : `مفيش أكلة ${word(missing)} بالمكونات دي.`;
+    },
     noSpread: 'مفيش سفرة بالمكونات دي، دي أقرب حاجة',
     // the human check could not run, so the library answered: say where the dishes came from, never dress a library dish as invented
     fallback: 'التحقق مكمّلش، دي أكلات من المكتبة',

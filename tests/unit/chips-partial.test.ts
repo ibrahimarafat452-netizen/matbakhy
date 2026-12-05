@@ -1,0 +1,111 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- loose env/body fixtures, test file only */
+import { describe, it, expect } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { libraryIndexSchema, dishTagsSchema, fitsPrefs } from '../../src/contract/library';
+import { multiLibrary } from '../../functions/_lib/library';
+import { matchOnPhone } from '../../src/lib/library/localMatch';
+import { handleGenerate } from '../../functions/_lib/handler';
+import { memKv } from '../helpers/kv';
+import { validBody, postGenerate } from '../helpers/stubs';
+import type { Context } from '../../src/lib/recipe-engine/validate';
+
+/** Owner 2026-12-05 (Ibrahim, via main; QA reproduced it live: كبدة + صحي+سريع+اقتصادي came back with eg-029/eg-028, quick only).
+ *  No chip is ever dropped in silence. Nothing in common is an empty screen; two chips with dishes and a third with none is
+ *  those two chips' dishes plus a line naming the third. */
+const idx = libraryIndexSchema.parse(JSON.parse(readFileSync('public/library/index.json', 'utf8')));
+const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
+const by = new Map(tags.map((x) => [x.id, x]));
+const list = idx.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy } : e; });
+const ctx = (keys: string[]): Context => ({ selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantryKeys: new Set(), servings: 4, quick: false, excluded: [], mealType: 'lunch' } as unknown as Context);
+const NAMES: Record<string, string> = { liver: 'كبدة', fish: 'سمك', shrimp: 'جمبري', rice: 'رز', garlic: 'توم' };
+const phone = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>) => matchOnPhone({ ingredients: picks.map((id) => ({ name: NAMES[id] ?? id, id })), pantryIngredients: [], mealType: 'lunch', servings: 4, preferences: prefs, excludedRecipeNames: [], count: 3 } as any, list as any);
+const server = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>) => multiLibrary(ctx(picks), list as never, true, 8, 6, prefs as never);
+const ALL = { healthy: true, quick: true, economy: true };
+
+describe('multi-chip: nothing is dropped in silence', () => {
+  it('كبدة + صحي+سريع+اقتصادي: empty on the server and on the phone, never a dish that fails a chip', () => {
+    const s = server(['liver'], ALL);
+    expect([...s.strong, ...s.near]).toEqual([]);
+    expect(s.dropped).toEqual([]);
+    const p = phone(['liver'], ALL);
+    expect([...p.strong, ...p.near]).toEqual([]);
+    expect(p.dropped).toEqual([]);
+  });
+
+  it('كبدة + صحي+سريع: empty on both paths', () => {
+    const s = server(['liver'], { healthy: true, quick: true });
+    expect([...s.strong, ...s.near]).toEqual([]);
+    expect(s.dropped).toEqual([]);
+    const p = phone(['liver'], { healthy: true, quick: true });
+    expect([...p.strong, ...p.near]).toEqual([]);
+  });
+
+  it('a single chip is never dropped: كبدة + سريع answers with quick dishes and drops nothing', () => {
+    const s = server(['liver'], { quick: true });
+    expect(s.dropped).toEqual([]);
+    expect(s.strong.length + s.near.length).toBeGreaterThan(0);
+    for (const e of [...s.strong, ...s.near]) expect(by.get(e.id)?.quick).toBe(true);
+  });
+
+  it('two chips answer, the third is named: جمبري+رز+توم serves healthy+quick dishes and reports economy unavailable', () => {
+    const s = server(['shrimp', 'rice', 'garlic'], ALL);
+    const served = [...s.strong, ...s.near];
+    expect(served.length).toBeGreaterThan(0);
+    expect(s.dropped).toEqual(['economy']);
+    for (const e of served) expect(fitsPrefs({ healthy: e.healthy, quick: e.quick, economy: e.economy }, { healthy: true, quick: true })).toBe(true);
+  });
+
+  it('phone and server answer the same partial page (same ids, same named chip)', () => {
+    const s = server(['shrimp', 'rice', 'garlic'], ALL);
+    const p = phone(['shrimp', 'rice', 'garlic'], ALL);
+    expect([...p.strong, ...p.near].map((e) => e.id).sort()).toEqual([...s.strong, ...s.near].map((e) => e.id).sort());
+    expect(p.dropped).toEqual(s.dropped);
+  });
+
+  it('no served dish ever fails a chip that was not named as unavailable (fifteen fridges x every chip combination)', () => {
+    const SETS = [
+      ['liver'], ['fish'], ['chicken', 'potato', 'tomato', 'onion'], ['rice', 'chicken', 'onion', 'tomato', 'potato'],
+      ['okra', 'beef', 'tomato'], ['lentils', 'rice', 'onion'], ['eggs', 'tomato', 'onion'], ['molokhia', 'garlic', 'onion'],
+      ['pasta', 'tomato', 'onion'], ['potato', 'onion', 'eggs'], ['chicken', 'potato', 'tomato', 'onion', 'carrot', 'zucchini', 'pepper'],
+      ['beef', 'onion', 'rice'], ['zucchini', 'tomato', 'garlic'], ['tuna', 'bread', 'onion'], ['shrimp', 'rice', 'garlic'],
+    ];
+    const COMBOS = [{ healthy: true, quick: true, economy: true }, { healthy: true, quick: true }, { healthy: true, economy: true }, { quick: true, economy: true }, { healthy: true }, { quick: true }, { economy: true }];
+    let bad = 0;
+    for (const picks of SETS) for (const prefs of COMBOS) {
+      const m = server(picks, prefs);
+      for (const e of [...m.strong, ...m.near]) {
+        const g = by.get(e.id)!;
+        for (const k of ['healthy', 'quick', 'economy'] as const) {
+          if (prefs[k] && !m.dropped.includes(k) && g[k] !== true) { bad++; console.log('FAIL', picks.join('+'), JSON.stringify(prefs), e.id, k, 'dropped', m.dropped); }
+        }
+      }
+    }
+    expect(bad).toBe(0);
+  });
+});
+
+describe('multi-chip through handleGenerate', () => {
+  // the handler is given the index with the tag file already merged, the way loadLibraryIndex builds it in production
+  const index = list;
+  const dishes: Record<string, unknown> = {};
+  for (const f of readdirSync('public/library/dish')) dishes[f.replace('.json', '')] = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8'));
+  const env = (): any => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 's', ALLOWED_ORIGIN: 'https://x', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' });
+
+  it('كبدة + الصلاتة: 422 with no dish at all', async () => {
+    const body: any = validBody({ ingredients: [{ name: 'كبدة' }], mealType: 'lunch', count: 3, preferences: ALL });
+    const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
+    const b: any = await res.json();
+    expect(res.status).toBe(422);
+    expect(b.recipes ?? []).toEqual([]);
+  });
+
+  it('جمبري+رز+توم + الصلاتة: serves the two-chip dishes and says «economy» is the one that has nothing', async () => {
+    const body: any = validBody({ ingredients: [{ name: 'جمبري' }, { name: 'رز' }, { name: 'توم' }], mealType: 'lunch', count: 3, preferences: ALL });
+    const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
+    const b: any = await res.json();
+    expect(res.status).toBe(200);
+    expect((b.recipes ?? []).length).toBeGreaterThan(0);
+    expect(b.metadata?.prefsDropped).toEqual(['economy']);
+    for (const r of b.recipes) { const g = by.get(r.id); if (g) { expect(g.healthy).toBe(true); expect(g.quick).toBe(true); } }
+  });
+});

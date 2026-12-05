@@ -284,7 +284,7 @@ export default function Stove() {
 
       {UX2 && (st.prefsDropped.length > 0 || sharedMiss) && (
         <div className="lines">
-          {st.prefsDropped.map((k) => <div key={k} className={`filterline${k === 'hearty' ? ' calm' : ''}`} role="note">{k === 'hearty' ? U.results.noSpread : U.results.widenedFor(k as 'healthy' | 'quick' | 'economy')}</div>)}
+          {st.prefsDropped.map((k) => <div key={k} className={`filterline${k === 'hearty' ? ' calm' : ''}`} role="note">{k === 'hearty' ? U.results.noSpread : U.results.chipUnavailable(k as 'healthy' | 'quick' | 'economy', (['healthy', 'quick', 'economy'] as const).filter((c) => st.prefs[c] && !st.prefsDropped.includes(c)))}</div>)}
           {sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
         </div>
       )}

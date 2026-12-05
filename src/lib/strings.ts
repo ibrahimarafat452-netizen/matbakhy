@@ -42,6 +42,8 @@ export const t = {
     economyNoneHint: 'مفيش أكلة اقتصادية بالمكونات دي. شيل فلتر «اقتصادي» أو غيّر المكونات.',
     quickNoneHint: 'مفيش أكلة سريعة بالمكونات دي. شيل فلتر «سريع» أو غيّر المكونات.',
     healthyNoneHint: 'مفيش أكلة صحية بالمكونات دي. شيل فلتر «صحي» أو غيّر المكونات.',
+    // two or three chips with nothing in common: name the combination, never one chip (QA 2026-12-05)
+    chipsNoneHint: 'مفيش أكلة بالمواصفات دي بالمكونات دي. شيل فلتر أو اتنين، أو غيّر المكونات.',
     retryHint: 'حصلت مشكلة... جرّب تاني',
     /** the counters cannot be written (daily KV write budget gone): the AI path is paused until the budget resets at 02:00 Cairo */
     busyHint: 'سندس مشغولة أوي النهارده، جرّب بعد الساعة 2 بليل',

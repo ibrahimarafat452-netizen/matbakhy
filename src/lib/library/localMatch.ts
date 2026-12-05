@@ -52,9 +52,9 @@ export async function loadLocalDish(e: LibraryIndexEntry): Promise<Recipe | null
 
 
 /** Library dishes for a request, strong matches first, then near ones marked as needing a small addition. Same functions as the server. */
-export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context } {
+export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context; dropped: string[] } {
   const ctx = buildContext(req);
-  if (!ctx.selected.length || ctx.selected.every((s) => s.role === 'pantry')) return { strong: [], near: [], ctx };
+  if (!ctx.selected.length || ctx.selected.every((s) => s.role === 'pantry')) return { strong: [], near: [], ctx, dropped: [] };
   const m = multiLibrary(ctx, index, false, 8, 6, req.preferences);
   const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
@@ -70,7 +70,8 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
     near = [...closestLibrary(ctx, index, false, 3, undefined, req.preferences), ...thinLibrary(ctx, index, false, 3, req.preferences)].filter((e) => !seen.has(e.id) && !!seen.add(e.id)).slice(0, 3);
   }
   strong = strong.slice(0, 8);
-  return { strong, near: near.slice(0, 6), ctx };
+  // a chip the three-way combination had no dish for, so the screen can name it (owner 2026-12-05: never dropped in silence)
+  return { strong, near: near.slice(0, 6), ctx, dropped: m.dropped };
 }
 
 /** Dishes already on the phone, newest first, that fit the meal when possible. */
@@ -84,10 +85,10 @@ export function savedDishes(meal?: string, limit = 3): Recipe[] {
 const chipOn = (req: GenerateRequest): boolean => !!(req.preferences?.healthy || req.preferences?.quick || req.preferences?.economy);
 
 /** The offline answer for a request: phone-side library match, else saved dishes, else null. */
-export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: Recipe[]; source: 'library' | 'saved' } | null> {
+export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: Recipe[]; source: 'library' | 'saved'; prefsDropped?: string[] } | null> {
   try {
     const index = await loadLocalIndex();
-    const { strong, near, ctx } = matchOnPhone(req, index);
+    const { strong, near, ctx, dropped } = matchOnPhone(req, index);
     const have = haveSet(ctx);
     const out: Recipe[] = [];
     const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
@@ -99,7 +100,7 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingLabels(e, have) });
       if (out.length >= 6) break;
     }
-    if (out.length) return { recipes: out, source: 'library' };
+    if (out.length) return { recipes: out, source: 'library', ...(dropped.length ? { prefsDropped: dropped } : {}) };
     // a chip is a filter: with one on, nothing fits is a real answer (an empty list), never a saved dish nobody tagged
     if (chipOn(req)) return { recipes: [], source: 'library' };
   } catch { /* index not cached: fall through to saved dishes */ }
