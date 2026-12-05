@@ -54,8 +54,8 @@
       },
       {
         "name": "عسل أسود وطحينة أو جبنة قديمة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 4,
+        "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false,

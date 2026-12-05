@@ -134,8 +134,8 @@
       },
       {
         "name": "لوز محمص للتزيين",
-        "quantity": null,
-        "unit": null,
+        "quantity": 30,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

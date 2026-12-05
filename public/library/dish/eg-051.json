@@ -98,8 +98,8 @@
       },
       {
         "name": "زيت غزير للقلي",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "l",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

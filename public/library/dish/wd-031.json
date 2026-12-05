@@ -94,8 +94,8 @@
       },
       {
         "name": "زيت نباتي",
-        "quantity": null,
-        "unit": null,
+        "quantity": 3,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

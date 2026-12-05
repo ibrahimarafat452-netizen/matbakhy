@@ -102,8 +102,8 @@
       },
       {
         "name": "زيت نباتي وملح ورشة فلفل أسود",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

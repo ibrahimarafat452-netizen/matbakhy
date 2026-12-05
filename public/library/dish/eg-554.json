@@ -115,8 +115,8 @@
       },
       {
         "name": "صنوبر محمّص للتزيين",
-        "quantity": null,
-        "unit": null,
+        "quantity": 20,
+        "unit": "g",
         "ingredientType": "pantry",
         "core": false,
         "optional": true

@@ -110,8 +110,8 @@
       },
       {
         "name": "لوز ومكسرات محمصة وزبيب",
-        "quantity": null,
-        "unit": null,
+        "quantity": 50,
+        "unit": "g",
         "ingredientType": "selected",
         "core": false,
         "optional": false,

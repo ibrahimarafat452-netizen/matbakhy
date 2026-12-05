@@ -78,8 +78,8 @@
       },
       {
         "name": "رشة زيت زيتون للطاسة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false

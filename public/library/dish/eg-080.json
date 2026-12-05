@@ -70,8 +70,8 @@
       },
       {
         "name": "لوز حبات للتزيين",
-        "quantity": null,
-        "unit": null,
+        "quantity": 40,
+        "unit": "g",
         "ingredientType": "selected",
         "core": false,
         "optional": false

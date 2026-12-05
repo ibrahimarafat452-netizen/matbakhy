@@ -121,8 +121,8 @@
       },
       {
         "name": "ملح وفلفل وجوزة الطيب",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false

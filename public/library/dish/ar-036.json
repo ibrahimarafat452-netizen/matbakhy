@@ -78,8 +78,8 @@
       },
       {
         "name": "زبدة وسكر حبيبات للتقديم",
-        "quantity": null,
-        "unit": null,
+        "quantity": 30,
+        "unit": "g",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

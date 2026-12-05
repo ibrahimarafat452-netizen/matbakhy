@@ -62,8 +62,8 @@
       },
       {
         "name": "مكسرات أو جوز هند للتزيين",
-        "quantity": null,
-        "unit": null,
+        "quantity": 30,
+        "unit": "g",
         "ingredientType": "selected",
         "core": false,
         "optional": false
