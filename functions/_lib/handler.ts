@@ -233,7 +233,9 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
           const covered = new Set(idsOf(list[0]!).filter((id) => picks.has(id)));
           for (const p of [...picks]) {
             if (covered.has(p)) continue;
-            const next = list.find((e) => !used.has(e.id) && readyIds.has(e.id) && idsOf(e).includes(p));
+            // the best ready dish of the pick; when the pick has no ready dish at all, its best near miss still gets a place
+            const readyOne = list.find((e) => !used.has(e.id) && readyIds.has(e.id) && idsOf(e).includes(p));
+            const next = readyOne ?? list.find((e) => !used.has(e.id) && idsOf(e).includes(p));
             if (next) { out.push(next); used.add(next.id); for (const id of idsOf(next)) if (picks.has(id)) covered.add(id); }
           }
           return out.concat(list.filter((e) => !used.has(e.id)));
@@ -242,7 +244,11 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         const strongIds = new Set(m.strong.map((e) => e.id));
         const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);
-        const all = [...strongDishes, ...nearDishes];
+        // the served order is the order the cook reads: a near miss that answers an uncovered pick sits where the spread
+        // put it, not after every ready dish (main 2026-12-05)
+        const byId = new Map([...strongDishes, ...nearDishes].map((r) => [r.id, r] as const));
+        const orderedAll = servedOrder.map((e) => byId.get(e.id)).filter((r): r is Recipe => !!r);
+        const all = !paging && orderedAll.length ? orderedAll : [...strongDishes, ...nearDishes]; // paging keeps the ready-first zone order
         if (all.length) { libraryHit = all[0]!; libraryMore = all.slice(1); } else if (clean.preferences?.hearty) libraryHit = null; // «سفرة»: nothing hearty fits, so no lighter dish sneaks in
       }
       // Nothing matched on ingredients: the cook may have typed a DISH name («سمبوسه», «سمبوسك», «محشى»). Answer with
