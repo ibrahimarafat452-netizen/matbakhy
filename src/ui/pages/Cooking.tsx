@@ -65,8 +65,8 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       {/* owner review 2026-12-04: the step text sat straight on the stove photo and was hard to read, so the step block
           gets a soft dark panel behind it (same type size), and the ingredient chips a darker fill. */}
       <div className="relative" style={UX2 ? { background: 'rgba(41,40,32,0.38)', borderRadius: 20, padding: text.length > 150 ? '6px 16px' : '10px 16px' } : undefined}>
-        <p className={`relative font-medium ${text.length > 150 ? 'text-[23px] leading-[1.34]' : text.length > 95 ? 'text-[26px] leading-[1.5]' : 'text-[30px] leading-[1.5]'}`}>{text}</p>
-        {uses && uses.length ? <ul className={`relative ${text.length > 150 ? 'mt-2' : 'mt-3'} flex flex-wrap gap-2`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full px-3 py-1 text-[15px] text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
+        <p className={`relative font-medium ${text.length > 240 ? 'text-[20.5px] leading-[1.3]' : text.length > 150 ? 'text-[23px] leading-[1.34]' : text.length > 95 ? 'text-[26px] leading-[1.5]' : 'text-[30px] leading-[1.5]'}`}>{text}</p>
+        {uses && uses.length ? <ul className={`relative ${text.length > 240 ? 'mt-1.5 gap-1.5' : text.length > 150 ? 'mt-2 gap-2' : 'mt-3 gap-2'} flex flex-wrap`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full ${text.length > 240 ? 'px-2 py-0.5 text-[13px]' : 'px-3 py-1 text-[15px]'} text-cream/90 ${UX2 ? 'bg-[rgba(41,40,32,0.72)]' : 'bg-cream/15'}`}>{u}</li>)}</ul> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}

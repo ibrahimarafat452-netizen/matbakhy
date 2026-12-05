@@ -1,1 +1,141 @@
-{"id":"tb-016","name":"صينية فراخ بالبطاطس والجبنة البيضاء","cuisine":"مصري","coreIds":["chicken","potato","white_cheese"],"recipe":{"id":"tb-016","name":"صينية فراخ بالبطاطس والجبنة البيضاء","description":"فراخ وبطاطس في صينية، وفوقها جبنة بيضاء مفتتة آخر الشوي.","mealType":"lunch","dishType":"stew","servings":4,"prepTimeMinutes":20,"cookTimeMinutes":55,"totalTimeMinutes":75,"difficulty":"medium","ingredients":[{"name":"فراخ","quantity":1,"unit":"kg","ingredientType":"selected","core":true,"optional":false},{"name":"بطاطس","quantity":800,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"جبنة بيضاء","quantity":150,"unit":"g","ingredientType":"selected","core":true,"optional":false},{"name":"بصل","quantity":2,"unit":"piece","ingredientType":"selected","core":false,"optional":false},{"name":"ثوم","quantity":4,"unit":"clove","ingredientType":"pantry","core":false,"optional":false},{"name":"زيت","quantity":4,"unit":"tbsp","ingredientType":"pantry","core":false,"optional":false},{"name":"ملح","quantity":1.5,"unit":"tsp","ingredientType":"pantry","core":false,"optional":false},{"name":"كمون","quantity":1,"unit":"tsp","ingredientType":"pantry","core":false,"optional":false},{"name":"مية","quantity":1,"unit":"cup","ingredientType":"pantry","core":false,"optional":false}],"steps":[{"order":1,"instruction":"سخّن الفرن 190 درجة. تبّل الفراخ بالملح والكمون والثوم والزيت وسيبها 10 دقايق.","durationMinutes":10},{"order":2,"instruction":"قشّر البطاطس وقطّعها أرباع، وقطّع البصل شرائح.","durationMinutes":8},{"order":3,"instruction":"رص البصل والبطاطس في صينية وحط الفراخ فوقها وصب المية.","durationMinutes":2},{"order":4,"instruction":"غطّي بورق قصدير وادخلها الفرن على 190 درجة لمدة 35 دقيقة.","durationMinutes":35},{"order":5,"instruction":"شيل الغطا وسيبها 15 دقيقة لحد ما الفراخ تحمّر وتستوي تماماً ويبقى العصير اللي يطلع منها رايق مش وردي.","durationMinutes":15},{"order":6,"instruction":"فتّت الجبنة البيضاء فوقها وسيبها 5 دقايق في الفرن على 190 درجة.","durationMinutes":5}],"tips":["اتأكد إن أتخن حتة في الفراخ مستوية من جوه قبل التقديم."],"optionalAdditions":[],"matchedIngredients":[]},"reviewed":false,"source":"pipeline","addedAt":"2026-12-03T12:30:00.000Z","sources":[],"dishType":"stew","mealTypes":["lunch"]}
+{
+  "id": "tb-016",
+  "name": "صينية فراخ بالبطاطس والجبنة البيضاء",
+  "cuisine": "مصري",
+  "coreIds": [
+    "chicken",
+    "potato",
+    "white_cheese"
+  ],
+  "recipe": {
+    "id": "tb-016",
+    "name": "صينية فراخ بالبطاطس والجبنة البيضاء",
+    "description": "فراخ وبطاطس في صينية، وفوقها جبنة بيضاء مفتتة آخر الشوي.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "فراخ",
+        "quantity": 1,
+        "unit": "kg",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بطاطس",
+        "quantity": 800,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جبنة بيضاء",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 2,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 4,
+        "unit": "clove",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن 190 درجة. تبّل الفراخ بالملح والكمون والثوم والزيت وسيبها 10 دقايق.",
+        "durationMinutes": 10
+      },
+      {
+        "order": 2,
+        "instruction": "قشّر البطاطس وقطّعها أرباع، وقطّع البصل شرائح.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 3,
+        "instruction": "رص البصل والبطاطس في صينية وحط الفراخ فوقها وصب المية.",
+        "durationMinutes": 2
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي بورق قصدير وادخلها الفرن على 190 درجة لمدة 35 دقيقة.",
+        "durationMinutes": 35
+      },
+      {
+        "order": 5,
+        "instruction": "شيل الغطا وسيبها 15 دقيقة لحد ما الفراخ تحمّر وتستوي تماماً ويبقى العصير اللي يطلع منها رايق مش وردي، والترمومتر في أتخن حتة يقول 74 درجة لو معاك.",
+        "durationMinutes": 15
+      },
+      {
+        "order": 6,
+        "instruction": "فتّت الجبنة البيضاء فوقها وسيبها 5 دقايق في الفرن على 190 درجة.",
+        "durationMinutes": 5
+      }
+    ],
+    "tips": [
+      "اتأكد إن أتخن حتة في الفراخ مستوية من جوه قبل التقديم."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": false,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
+  "dishType": "stew",
+  "mealTypes": [
+    "lunch"
+  ]
+}
