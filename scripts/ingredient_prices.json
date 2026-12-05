@@ -1,0 +1,854 @@
+{
+ "_read": "2026-12-05 — أسعار السوق المصرية وقت قراءة الجدول. الجدول مش إيداع دائم: يتقرأ تاني وبتتحدّث الأرقام.",
+ "read_at": "2026-12-05",
+ "sources": [
+  "بحث قاعدة «اقتصادي» (تاسك Matbakhy economy rule research) — مجموعات مكوّنات مسحوبة من 595 طبقًا في المكتبة",
+  "أسعار منشورة/مسجّلة وقت القراءة (priced_from=source): بصل 17-20، طماطم 15-20، زيت عباد 104.6 / ذرة 126.6، أرز 31، دقيق 35، فراخ 105، بيض 108، لحمة مفرومة 430، لحمة بقري 450، كبدة 440، سمك 120، جمبري 437، عدس/فول 63، جبنة بيضاء 141، جبنة رومي 400، سمنة 364، بطاطس 28، جزر 13، كوسة 10، باذنجان 12، فاصوليا خضراء 19، قرنبيط 25، ليمون 27، سكر 37، لبن 33، مكرونة 30، فواكه 25، ضاني 500، بتلو/جملي 420",
+  "الباقي تقدير عام (priced_from=general knowledge) ومكتوب في source_note لكل مجموعة"
+ ],
+ "units": {
+  "g": 1,
+  "kg": 1000,
+  "ml": 1,
+  "l": 1000,
+  "tsp": 5,
+  "tbsp": 15,
+  "cup": 200,
+  "clove": 5,
+  "bunch": 30,
+  "pinch": 1,
+  "handful": 30,
+  "can": 400,
+  "piece": 100
+ },
+ "_units_note": "piece افتراضيًا 100جم؛ الأوزان الحقيقية في scripts/dish-cost.mjs (PIECE_WEIGHTS) وبتتغلب على الرقم ده",
+ "piece_weights_g": {
+  "خس": 400,
+  "فرخة": 1200,
+  "فرخ": 1200,
+  "دجاجة": 1200,
+  "صدر فرخة": 200,
+  "صدور فراخ": 200,
+  "عبوة جلاش": 400,
+  "جلاش": 400,
+  "بصلة": 120,
+  "بصل": 120,
+  "طماطم": 120,
+  "طماطمة": 120,
+  "بيضة": 50,
+  "بيض": 50,
+  "ليمون": 60,
+  "ليمونة": 60,
+  "فلفل": 100,
+  "فلفلة": 100,
+  "كوسة": 150,
+  "باذنجان": 250,
+  "باذنجانة": 250,
+  "جزر": 80,
+  "جزرة": 80,
+  "بطاطس": 150,
+  "بطاطا": 150,
+  "راس خس": 400,
+  "رأس خس": 400,
+  "عبوة": 400,
+  "علبة": 400,
+  "كانز": 400,
+  "كوب": 200,
+  "رغيف": 90,
+  "عيش": 90,
+  "توست": 25,
+  "فص": 5,
+  "فص ثوم": 5
+ },
+ "groups": [
+  {
+   "group": "توابل",
+   "egp_per_kg": 120,
+   "priced_from": "general knowledge",
+   "source_note": "كميات صغيرة",
+   "examples": [
+    "ملح",
+    "فلفل أسود",
+    "كمون",
+    "كزبرة ناشفة"
+   ],
+   "spellings": 198
+  },
+  {
+   "group": "بصل",
+   "egp_per_kg": 18,
+   "priced_from": "source",
+   "source_note": "بصل 17-20",
+   "examples": [
+    "بصل",
+    "بصلة",
+    "بصلة مفرومة",
+    "بصلة مفرومة ناعم"
+   ],
+   "spellings": 106
+  },
+  {
+   "group": "ثوم",
+   "egp_per_kg": 70,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "ثوم مفروم",
+    "ثوم",
+    "ثوم مهروس",
+    "ثوم بودرة"
+   ],
+   "spellings": 34
+  },
+  {
+   "group": "زيت",
+   "egp_per_kg": 105,
+   "priced_from": "source",
+   "source_note": "زيت عباد 104.6، ذرة 126.6",
+   "examples": [
+    "زيت",
+    "زيت نباتي",
+    "زيت للقلي",
+    "زيت غزير للقلي"
+   ],
+   "spellings": 19
+  },
+  {
+   "group": "طماطم",
+   "egp_per_kg": 18,
+   "priced_from": "source",
+   "source_note": "طماطم 15-20",
+   "examples": [
+    "طماطم",
+    "صلصة طماطم",
+    "معجون طماطم",
+    "طماطم مفرومة"
+   ],
+   "spellings": 59
+  },
+  {
+   "group": "عيش/عجين",
+   "egp_per_kg": 35,
+   "priced_from": "source",
+   "source_note": "دقيق 30",
+   "examples": [
+    "دقيق",
+    "بابريكا",
+    "عيش",
+    "نشا"
+   ],
+   "spellings": 93
+  },
+  {
+   "group": "ماء",
+   "egp_per_kg": 0,
+   "priced_from": "general knowledge",
+   "source_note": "",
+   "examples": [
+    "مية",
+    "مية دافية",
+    "مية مغلية",
+    "مية سخنة"
+   ],
+   "spellings": 21
+  },
+  {
+   "group": "سبانخ/ورقيات",
+   "egp_per_kg": 15,
+   "priced_from": "general knowledge",
+   "source_note": "خضرة ورقية 10-25",
+   "examples": [
+    "بقدونس مفروم",
+    "بقدونس",
+    "سبانخ",
+    "كزبرة خضرا مفرومة"
+   ],
+   "spellings": 73
+  },
+  {
+   "group": "ليمون",
+   "egp_per_kg": 27,
+   "priced_from": "source",
+   "source_note": "ليمون بلدي 25-30",
+   "examples": [
+    "عصير ليمون",
+    "ليمون",
+    "ليمونة (العصير)",
+    "ليمونة"
+   ],
+   "spellings": 34
+  },
+  {
+   "group": "فلفل رومي/حار",
+   "egp_per_kg": 13,
+   "priced_from": "source",
+   "source_note": "فلفل رومي 11-14",
+   "examples": [
+    "فلفل",
+    "ملح وفلفل",
+    "فلفل حار",
+    "فلفل أخضر شرايح"
+   ],
+   "spellings": 100
+  },
+  {
+   "group": "فراخ",
+   "egp_per_kg": 105,
+   "priced_from": "source",
+   "source_note": "بوابة الأسعار 105.5؛ بانيه 180-220",
+   "examples": [
+    "فرخة مقطعة",
+    "بهارات فراخ",
+    "مرقة فراخ",
+    "أوراك فراخ"
+   ],
+   "spellings": 78
+  },
+  {
+   "group": "أرز",
+   "egp_per_kg": 31,
+   "priced_from": "source",
+   "source_note": "أرز 27-35",
+   "examples": [
+    "أرز",
+    "رز مصري",
+    "رز",
+    "أرز مصري"
+   ],
+   "spellings": 44
+  },
+  {
+   "group": "سمنة",
+   "egp_per_kg": 364,
+   "priced_from": "source",
+   "source_note": "سمن بلدي 364؛ مسلى صناعي 113",
+   "examples": [
+    "زيت أو سمن",
+    "سمنة",
+    "سمن",
+    "سمنة أو زيت"
+   ],
+   "spellings": 16
+  },
+  {
+   "group": "بيض",
+   "egp_per_kg": 108,
+   "priced_from": "source",
+   "source_note": "بيضة 5.38",
+   "examples": [
+    "بيض",
+    "بيضة",
+    "بيضات",
+    "فاصوليا بيضاء مسلوقة"
+   ],
+   "spellings": 29
+  },
+  {
+   "group": "زيت زيتون",
+   "egp_per_kg": 350,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "زيت زيتون",
+    "زيت زيتون أو زبدة",
+    "زيت زيتون بكر",
+    "زيت زيتون (حوالي ربع كوب)"
+   ],
+   "spellings": 12
+  },
+  {
+   "group": "زبده",
+   "egp_per_kg": 178,
+   "priced_from": "source",
+   "source_note": "زبدة بقري 178",
+   "examples": [
+    "زبدة",
+    "سمن أو زبدة",
+    "زبدة سيحة",
+    "زبدة مذابة"
+   ],
+   "spellings": 24
+  },
+  {
+   "group": "بطاطس",
+   "egp_per_kg": 28,
+   "priced_from": "source",
+   "source_note": "بطاطس 27-30",
+   "examples": [
+    "بطاطس",
+    "بطاطا حلوة",
+    "بطاطس شرايح مقلية",
+    "بطاطس متقطعة"
+   ],
+   "spellings": 24
+  },
+  {
+   "group": "لحمة مفرومة",
+   "egp_per_kg": 430,
+   "priced_from": "source",
+   "source_note": "مفروم بلدي 410-450",
+   "examples": [
+    "لحمة مفرومة",
+    "لحمة بقري مفرومة",
+    "لحمة مفرومة (اختيارية)",
+    "لحمة بقري مفرومة (لعجينة الكبة)"
+   ],
+   "spellings": 14
+  },
+  {
+   "group": "جزر",
+   "egp_per_kg": 13,
+   "priced_from": "source",
+   "source_note": "جزر 12-15",
+   "examples": [
+    "جزر",
+    "جزرة",
+    "جزر مبشور",
+    "جزر متقطع"
+   ],
+   "spellings": 21
+  },
+  {
+   "group": "سكر",
+   "egp_per_kg": 37,
+   "priced_from": "source",
+   "source_note": "سكر 36.8",
+   "examples": [
+    "سكر",
+    "سكر بني",
+    "سكر حسب الرغبة",
+    "سكر بودرة"
+   ],
+   "spellings": 12
+  },
+  {
+   "group": "لوبيا/فول/عدس",
+   "egp_per_kg": 63,
+   "priced_from": "source",
+   "source_note": "فول 57-63، عدس 69",
+   "examples": [
+    "عدس",
+    "فول مدمس",
+    "حمص",
+    "حمص مسلوق"
+   ],
+   "spellings": 39
+  },
+  {
+   "group": "خل/صويا/صوصات",
+   "egp_per_kg": 60,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "خل",
+    "صويا صوص",
+    "مايونيز",
+    "خل أبيض"
+   ],
+   "spellings": 23
+  },
+  {
+   "group": "لبن",
+   "egp_per_kg": 33,
+   "priced_from": "source",
+   "source_note": "لبن سائب 33",
+   "examples": [
+    "لبن",
+    "حليب",
+    "لبن زبادي",
+    "لبن دافي"
+   ],
+   "spellings": 17
+  },
+  {
+   "group": "لحمة بقري",
+   "egp_per_kg": 450,
+   "priced_from": "source",
+   "source_note": "كندوز 420-480، بوابة الأسعار 439",
+   "examples": [
+    "لحمة مكعبات",
+    "لحمة",
+    "بهارات لحمة",
+    "مرقة لحمة"
+   ],
+   "spellings": 36
+  },
+  {
+   "group": "مكرونة/نودلز",
+   "egp_per_kg": 30,
+   "priced_from": "source",
+   "source_note": "مكرونة 30",
+   "examples": [
+    "مكرونة",
+    "شعرية",
+    "مكرونة صغيرة",
+    "سباجيتي"
+   ],
+   "spellings": 19
+  },
+  {
+   "group": "سمك",
+   "egp_per_kg": 120,
+   "priced_from": "source",
+   "source_note": "بلطي 103، بوري 160-210، فيليه 201",
+   "examples": [
+    "سمك فيليه",
+    "سمك",
+    "تونة",
+    "تونة معلّبة"
+   ],
+   "spellings": 25
+  },
+  {
+   "group": "مكسرات",
+   "egp_per_kg": 600,
+   "priced_from": "source",
+   "source_note": "لوز 540-640، كاجو 690، بندق 620-1100",
+   "examples": [
+    "صنوبر",
+    "مكسرات للتزيين",
+    "مكسرات مشكلة",
+    "فستق مطحون للتزيين"
+   ],
+   "spellings": 39
+  },
+  {
+   "group": "كوسة",
+   "egp_per_kg": 10,
+   "priced_from": "source",
+   "source_note": "كوسة 7-13",
+   "examples": [
+    "كوسة",
+    "كوسا",
+    "كوسة وسط",
+    "كوسة شرايح طولية"
+   ],
+   "spellings": 14
+  },
+  {
+   "group": "زبادي",
+   "egp_per_kg": 65,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "زبادي",
+    "معجون روبيان (اختياري)",
+    "طماطم مضروبة في الخلاط",
+    "زبادي طبيعي أو زبادي يوناني"
+   ],
+   "spellings": 7
+  },
+  {
+   "group": "جبنه موتزاريلا/شيدر",
+   "egp_per_kg": 200,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "جبنة موتزاريلا مبشورة",
+    "جبنة موتزاريلا",
+    "جبنة شيدر مبشورة",
+    "موتزاريلا مبشورة"
+   ],
+   "spellings": 15
+  },
+  {
+   "group": "باذنجان",
+   "egp_per_kg": 12,
+   "priced_from": "source",
+   "source_note": "باذنجان 10-13",
+   "examples": [
+    "باذنجان",
+    "باذنجانة شرايح طولية",
+    "باذنجان مقشر ومتقطع",
+    "باذنجان كبير مكعبات"
+   ],
+   "spellings": 12
+  },
+  {
+   "group": "عسل",
+   "egp_per_kg": 250,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "عسل",
+    "دبس رمان",
+    "عسل أسود",
+    "عسل للتتبيل"
+   ],
+   "spellings": 12
+  },
+  {
+   "group": "بسلة",
+   "egp_per_kg": 30,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "بسلة",
+    "بازلاء",
+    "بازلاء خضرا",
+    "بسلة خضرا"
+   ],
+   "spellings": 6
+  },
+  {
+   "group": "جبنه رومي",
+   "egp_per_kg": 400,
+   "priced_from": "source",
+   "source_note": "رومي 306-543",
+   "examples": [
+    "جبنة رومي",
+    "جبنة رومي مبشورة",
+    "جبنة بارميزان مبشورة",
+    "بارميزان مبشور"
+   ],
+   "spellings": 9
+  },
+  {
+   "group": "كسكس/برغل/فريك",
+   "egp_per_kg": 45,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "برغل ناعم",
+    "فريك",
+    "كسكس",
+    "هريسة أو شطة"
+   ],
+   "spellings": 18
+  },
+  {
+   "group": "جبنه بيضاء/قريش",
+   "egp_per_kg": 141,
+   "priced_from": "source",
+   "source_note": "جبنة بيضاء 141",
+   "examples": [
+    "جبنة بيضاء",
+    "لبنة",
+    "جبنة قريش",
+    "جبنة بيضاء مفتتة"
+   ],
+   "spellings": 10
+  },
+  {
+   "group": "خيار",
+   "egp_per_kg": 13,
+   "priced_from": "source",
+   "source_note": "خيار 12-15",
+   "examples": [
+    "خيار",
+    "خيارة",
+    "خيار مقطع",
+    "خيار مقطع مكعبات"
+   ],
+   "spellings": 8
+  },
+  {
+   "group": "قشطه/كريمه",
+   "egp_per_kg": 180,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "كريمة طبخ",
+    "قشطة",
+    "كريمة",
+    "قشطة أو كريمة"
+   ],
+   "spellings": 10
+  },
+  {
+   "group": "طحينة",
+   "egp_per_kg": 180,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "طحينة",
+    "طحينة للتقديم",
+    "طحينة سايلة",
+    "طحينة مخففة بمية وليمون"
+   ],
+   "spellings": 5
+  },
+  {
+   "group": "تمر/ياميش",
+   "egp_per_kg": 120,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "زبيب",
+    "زعتر مجفف",
+    "ريحان مجفف",
+    "روزماري مجفف"
+   ],
+   "spellings": 16
+  },
+  {
+   "group": "فاصوليا خضراء",
+   "egp_per_kg": 19,
+   "priced_from": "source",
+   "source_note": "فاصوليا خضراء 18-20",
+   "examples": [
+    "فاصوليا خضرا",
+    "فاصوليا",
+    "براعم فاصوليا",
+    "فاصوليا حمراء"
+   ],
+   "spellings": 11
+  },
+  {
+   "group": "سجق",
+   "egp_per_kg": 300,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "سجق بقري",
+    "عيش هوت دوج",
+    "سجق بقري متقطع دوائر وسط",
+    "بسطرمة بقري أو سجق بقري"
+   ],
+   "spellings": 6
+  },
+  {
+   "group": "كبدة",
+   "egp_per_kg": 440,
+   "priced_from": "source",
+   "source_note": "كبدة بلدي 400-480",
+   "examples": [
+    "كبدة",
+    "كبدة فراخ متنضفة",
+    "كبدة بقري متقطعة شرايح رفيعة",
+    "كبد وقوانص"
+   ],
+   "spellings": 8
+  },
+  {
+   "group": "صلصة/معجون طماطم",
+   "egp_per_kg": 50,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "صلصة",
+    "صلصة بيتزا",
+    "كاتشب",
+    "صلصة حارة"
+   ],
+   "spellings": 12
+  },
+  {
+   "group": "غير غذائي",
+   "egp_per_kg": 0,
+   "priced_from": "general knowledge",
+   "source_note": "أدوات",
+   "examples": [
+    "أعواد بصل أخضر",
+    "أعواد خشب منقوعة في مية نص ساعة",
+    "أسياخ خشب للشوي",
+    "أعواد أسنان خشب"
+   ],
+   "spellings": 12
+  },
+  {
+   "group": "فطر",
+   "egp_per_kg": 80,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "فطر (مشروم) شرايح",
+    "فطر",
+    "مشروم",
+    "فطر متقطع"
+   ],
+   "spellings": 9
+  },
+  {
+   "group": "مخللات/زيتون",
+   "egp_per_kg": 80,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "زيتون أسود شرايح",
+    "خيار مخلل",
+    "زيتون",
+    "خيار مخلل شرايح"
+   ],
+   "spellings": 18
+  },
+  {
+   "group": "بذور/سمسم",
+   "egp_per_kg": 120,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "سمسم محمص",
+    "سمسم محمص للتزيين",
+    "بذور شمر",
+    "بذور كزبرة"
+   ],
+   "spellings": 10
+  },
+  {
+   "group": "بط/حمام/رومي",
+   "egp_per_kg": 180,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام (حمام/بط)",
+   "examples": [
+    "جوزة الطيب",
+    "حمام",
+    "ديك رومي",
+    "جوزة طيب للبشاميل"
+   ],
+   "spellings": 11
+  },
+  {
+   "group": "جمبري/سي فود",
+   "egp_per_kg": 437,
+   "priced_from": "source",
+   "source_note": "جمبري وسط 437",
+   "examples": [
+    "جمبري متنضف",
+    "جمبري منضف",
+    "أصابع كابوريا",
+    "جمبري مغسولة كويس"
+   ],
+   "spellings": 7
+  },
+  {
+   "group": "خضار أخرى",
+   "egp_per_kg": 20,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "بنجر",
+    "أرضي شوكي",
+    "قلقاس متقشر ومقطع مكعبات",
+    "لفت متوسط"
+   ],
+   "spellings": 11
+  },
+  {
+   "group": "قرنبيط/بروكلي",
+   "egp_per_kg": 25,
+   "priced_from": "source",
+   "source_note": "تقدير عام",
+   "examples": [
+    "بروكلي",
+    "قرنبيط",
+    "قرنبيط زهيرات",
+    "بروكلي قطع صغيرة"
+   ],
+   "spellings": 6
+  },
+  {
+   "group": "بسطرمة",
+   "egp_per_kg": 500,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "بسطرمة",
+    "بسطرمة شرائح",
+    "بسطرمة بقري",
+    "بسطرمة متقطعة شرايح"
+   ],
+   "spellings": 5
+  },
+  {
+   "group": "ذرة/كون",
+   "egp_per_kg": 30,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "ذرة حلوة",
+    "ذرة مسلوقة",
+    "دقيق ذرة",
+    "أرغفة تورتيلا ذرة صغيرة شرايح"
+   ],
+   "spellings": 8
+  },
+  {
+   "group": "بامية",
+   "egp_per_kg": 35,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "بامية",
+    "بامية صغيرة",
+    "بامية صغيرة أو وسط"
+   ],
+   "spellings": 3
+  },
+  {
+   "group": "لحمة ضاني",
+   "egp_per_kg": 500,
+   "priced_from": "source",
+   "source_note": "ضاني 450-550",
+   "examples": [
+    "لحمة ضاني أو عجل مكعبات",
+    "لحمة ضاني",
+    "فخذة ضاني",
+    "ريش ضاني"
+   ],
+   "spellings": 8
+  },
+  {
+   "group": "مرق/شوربة",
+   "egp_per_kg": 60,
+   "priced_from": "general knowledge",
+   "source_note": "مرقة أو شوربة جاهزة",
+   "examples": [
+    "شوربة أو مية",
+    "شوربة",
+    "شوربة سخنة",
+    "شوربة جاهزة (فراخ أو لحمة أو بط حسب الموجود)"
+   ],
+   "spellings": 7
+  },
+  {
+   "group": "قطر/شربات",
+   "egp_per_kg": 37,
+   "priced_from": "general knowledge",
+   "source_note": "سكر ومية",
+   "examples": [
+    "قطر بارد",
+    "قطر متوسط القوام",
+    "شربات تقيل بارد",
+    "شربات (قطر)"
+   ],
+   "spellings": 6
+  },
+  {
+   "group": "فواكه",
+   "egp_per_kg": 25,
+   "priced_from": "source",
+   "source_note": "فاكهة موسمية 12-35",
+   "examples": [
+    "موز",
+    "حب رمان",
+    "أفوكادو مقطع مكعبات",
+    "أناناس معلب متقطع ومصفى"
+   ],
+   "spellings": 9
+  },
+  {
+   "group": "كوارع/ممبار",
+   "egp_per_kg": 200,
+   "priced_from": "general knowledge",
+   "source_note": "تقدير عام",
+   "examples": [
+    "كوارع مقسومة من الجزار",
+    "كوارع",
+    "مرق كوارع أو لحمة",
+    "كوارع مسلوقة ومخلية"
+   ],
+   "spellings": 7
+  },
+  {
+   "group": "لحمة بتلو/جملي",
+   "egp_per_kg": 420,
+   "priced_from": "source",
+   "source_note": "بتلو 470-500، جملي 300-370",
+   "examples": [
+    "لحمة ضاني أو بتلو بالعضم قطع كبيرة"
+   ],
+   "spellings": 1
+  }
+ ]
+}

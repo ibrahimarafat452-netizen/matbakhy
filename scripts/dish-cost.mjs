@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+/** Cost per portion for a library dish, from scripts/ingredient_prices.json.
+ *
+ *  Owner 2026-12-05 (Ibrahim, via main): «اقتصادي» is answered by a cost model, not by a hand-written column and never by
+ *  rewriting a frying line in a recipe. Three rules carry it:
+ *   - a unit is not a weight: «خس 1 piece» is one head (400 g), «فرخة 1 piece» is 1.2 kg, «صدر فرخة» 200 g, a جلاش pack 400 g;
+ *   - frying oil is not eaten: a «زيت غزير للقلي 1 لتر» line is billed at the oil the food soaks, 10% of the weight of the
+ *     other ingredients, never the whole litre;
+ *   - broth is priced as broth, not as the meat it was made from (its own group, 60 EGP/kg).
+ *  Usage: node scripts/dish-cost.mjs [dishId...]   (no ids: the five reference dishes + every dish over 60 EGP/portion)
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+
+const P = JSON.parse(readFileSync(new URL('./ingredient_prices.json', import.meta.url), 'utf8'));
+export const PRICES = P;
+const UNITS = { ...P.units };
+const PIECE = P.piece_weights_g ?? {};
+/** oil the food actually takes: 10% of the weight of everything else in the pot (owner: 8-10%) */
+export const SOAKED_OIL = 0.10;
+
+const norm = (s) => String(s ?? '')
+  .replace(/[\u064B-\u0652\u0640]/g, '')       // تشكيل وتطويل
+  .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  .replace(/\([^)]*\)/g, ' ').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+
+/** name -> group, from every spelling and example the price table lists */
+const INDEX = new Map();
+for (const g of P.groups) {
+  for (const w of [g.group, ...(Array.isArray(g.examples) ? g.examples : []), ...(Array.isArray(g.spellings) ? g.spellings : [])]) {
+    const n = norm(w);
+    if (n && !INDEX.has(n)) INDEX.set(n, g);
+  }
+}
+export function groupFor(name) {
+  const n = norm(name);
+  if (INDEX.has(n)) return INDEX.get(n);
+  // longest listed spelling that appears inside the line («لحمة مفرومة ناعم» -> «لحمة مفرومة»)
+  let best = null;
+  for (const [k, g] of INDEX) if (k.length >= 3 && n.includes(k) && (!best || k.length > best.k.length)) best = { k, g };
+  return best?.g;
+}
+
+/** grams for one ingredient line, with the piece weights and the units the library actually uses */
+export function gramsOf(ing) {
+  const q = Number(ing.quantity ?? 0);
+  if (!Number.isFinite(q) || q <= 0) return 0;
+  const unit = String(ing.unit ?? '');
+  if (unit === 'piece' || unit === '') {
+    const n = norm(ing.name);
+    let best = null;
+    for (const [k, w] of Object.entries(PIECE)) if (n.includes(norm(k)) && (!best || norm(k).length > norm(best).length)) best = k;
+    return q * (best ? PIECE[best] : (UNITS.piece ?? 100));
+  }
+  return q * (UNITS[unit] ?? 0);
+}
+
+/** One dish file (the shape public/library/dish/<id>.json holds) -> cost in EGP for the whole pot and per portion. */
+export function dishCost(dish, groups = P.groups) {
+  const r = dish.recipe ?? dish;
+  const lines = (r.ingredients ?? []).map((ing) => ({ ing, g: gramsOf(ing), group: groupFor(ing.name) }));
+  const others = lines.filter((l) => l.group?.group !== 'زيت').reduce((s, l) => s + l.g, 0);
+  let total = 0;
+  const detail = [];
+  for (const l of lines) {
+    const price = (l.group?.egp_per_kg ?? 0) / 1000;
+    // frying oil: only what the food soaks (10% of everything else), never the litre in the recipe
+    const billable = l.group?.group === 'زيت' ? Math.min(l.g, others * SOAKED_OIL) : l.g;
+    const cost = billable * price;
+    total += cost;
+    detail.push({ name: l.ing.name, qty: l.ing.quantity, unit: l.ing.unit, grams: Math.round(l.g), billed: Math.round(billable), group: l.group?.group ?? '—', egp: Math.round(cost * 100) / 100 });
+  }
+  const servings = Number(r.servings ?? 2) || 2;
+  return { name: r.name, id: r.id ?? dish.id, servings, total: Math.round(total * 100) / 100, perPortion: Math.round((total / servings) * 100) / 100, detail };
+}
+
+const load = (id) => JSON.parse(readFileSync(new URL(`../public/library/dish/${id}.json`, import.meta.url), 'utf8'));
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const ids = process.argv.slice(2);
+  if (ids.length) {
+    for (const id of ids) { const c = dishCost(load(id)); console.log(`${c.id} ${c.name}: ${c.perPortion} ج/فرد (${c.total} ج / ${c.servings} أفراد)`); }
+  } else {
+    const REF = ['eg-064', 'eg-003', 'eg-002', 'eg-102', 'eg-018'];
+    console.log('== الأطباق المرجعية');
+    for (const id of REF) { const c = dishCost(load(id)); console.log(`${c.id} ${c.name}: ${c.perPortion} ج/فرد`); }
+    console.log('== كل طبق فوق 60 ج/فرد');
+    for (const f of readdirSync(new URL('../public/library/dish/', import.meta.url))) {
+      if (!f.endsWith('.json')) continue;
+      const c = dishCost(JSON.parse(readFileSync(new URL(`../public/library/dish/${f}`, import.meta.url), 'utf8')));
+      if (c.perPortion > 60) console.log(`${c.id} ${c.name}: ${c.perPortion} ج/فرد`);
+    }
+  }
+}
