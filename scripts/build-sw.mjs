@@ -208,13 +208,18 @@ self.addEventListener('fetch', (e) => {
         .catch(async () => {
           void diag('catch');
           const c = await caches.open(CACHE);
-          void diag('cache-hit:' + !!(await c.match('/index.html', { ignoreVary: true })));
-          return (
+          const hit =
             (await c.match('/index.html', { ignoreVary: true })) ||
             (await c.match('/', { ignoreVary: true })) ||
-            (await caches.match('/index.html', { ignoreVary: true })) ||
-            Response.error()
-          );
+            (await caches.match('/index.html', { ignoreVary: true }));
+          void diag('cache-hit:' + !!hit);
+          if (!hit) return Response.error();
+          // main 2026-12-05: a navigation cannot be answered with a redirected Response - the browser rejects it and the page
+          // dies with net::ERR_FAILED even though the shell was cached (measured: nav, catch and cache-hit:true, then failure).
+          // Every navigation on this host is redirected (the route rewrites), so the stored copy carries redirected=true.
+          // Serve a fresh, unredirected copy of the same bytes.
+          if (hit.redirected) return new Response(await hit.blob(), { status: 200, statusText: 'OK', headers: hit.headers });
+          return hit;
         }),
     );
     return;
