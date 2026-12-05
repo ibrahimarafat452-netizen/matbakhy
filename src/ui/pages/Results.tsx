@@ -18,6 +18,7 @@ import { useHistory } from '../hooks/useHistory';
 import { useIngredients } from '../hooks/useIngredients';
 import { useQuota } from '../hooks/useQuota';
 import { useRecipes } from '../hooks/useRecipes';
+import { useStore } from '../app/store';
 import type { Recipe } from '../contract';
 import { goCook } from '../components/ux2/goCook';
 import { STOVE_SCENE } from '../components/stove/stoveFlag';
@@ -37,7 +38,11 @@ function SuccessRow() {
 
 /** Empty result: the same warm kitchen look as the other screens, Shamsoon waving, one clear thing to do. */
 function EmptyKitchen({ onAction }: { onAction: () => void }) {
-  const e = S.errors.noRecipes;
+  const base = S.errors.noRecipes;
+  const { prefs } = useStore();
+  // a chip is a filter: when it is what emptied the list, say so instead of blaming the ingredients
+  const chip = prefs.economy ? 'اقتصادية' : prefs.quick ? 'سريعة' : prefs.healthy ? 'صحي' : '';
+  const e = chip ? { ...base, title: `مفيش أكلة «${chip}» بالمكونات دي`, text: 'جرّب «أي حاجة» أو غيّر المكونات.' } : base;
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="empty-kitchen" role="status">
       <img src="/art/mascot/girl/sad.webp" alt="" draggable={false} className="empty-kitchen__mascot" />

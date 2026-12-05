@@ -34,3 +34,8 @@ describe('the exclusion list sent with every request', () => {
     expect(MAX_EXCLUDED).toBe(200);
   });
 });
+
+import { it as it2, expect as expect2 } from 'vitest';
+it2('ended: nothing left anywhere reads «مفيش غير دول» and the button stops', () => {
+  expect2(swapState({ libraryDry: true, exhausted: true, quotaLeft: true, ended: true })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
+});

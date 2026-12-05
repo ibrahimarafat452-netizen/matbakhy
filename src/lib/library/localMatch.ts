@@ -78,6 +78,8 @@ export function savedDishes(meal?: string, limit = 3): Recipe[] {
   return ((fit.length ? fit : all) as StoredRecipe[]).slice(-limit).reverse() as Recipe[];
 }
 
+const chipOn = (req: GenerateRequest): boolean => !!(req.preferences?.healthy || req.preferences?.quick || req.preferences?.economy);
+
 /** The offline answer for a request: phone-side library match, else saved dishes, else null. */
 export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: Recipe[]; source: 'library' | 'saved' } | null> {
   try {
@@ -93,7 +95,10 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       if (out.length >= 6) break;
     }
     if (out.length) return { recipes: out, source: 'library' };
+    // a chip is a filter: with one on, nothing fits is a real answer (an empty list), never a saved dish nobody tagged
+    if (chipOn(req)) return { recipes: [], source: 'library' };
   } catch { /* index not cached: fall through to saved dishes */ }
+  if (chipOn(req)) return null;
   const saved = savedDishes(req.mealType);
   return saved.length ? { recipes: saved, source: 'saved' } : null;
 }

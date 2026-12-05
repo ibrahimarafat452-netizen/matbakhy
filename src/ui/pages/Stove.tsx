@@ -138,6 +138,7 @@ export default function Stove() {
   const recipes = sorted;
   const [swapBusy, setSwapBusy] = useState(false);
   const [exhausted, setExhausted] = useState(false);
+  const [ended, setEnded] = useState(false);
   // idempotent taps: state updates are async, so the real in-flight guard is a ref (a second tap during the same frame used to slip through)
   const busyRef = useRef(false);
   const n = recipes.length;
@@ -146,7 +147,7 @@ export default function Stove() {
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
   // a short library no longer brings Sundus forward (owner voice 2026-12-04 4:29): the quiet «غيّرهم» shows first, and
   // Sundus appears only after a press that came back with nothing new
-  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0 });
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended });
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
@@ -170,9 +171,10 @@ export default function Stove() {
         st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: st.results.length + out.recipes.length }); // the list is ordered from the current page on, so no batch is pinned in place
         setOff(next);
         setExhausted(false);
+        setEnded(false);
       } else if (!out.ok) {
         const end = swapEnd(out.error);
-        if (end.kind === 'exhausted') setExhausted(true);
+        if (end.kind === 'exhausted') { if (dry) setEnded(true); setExhausted(true); } // already dry and Sundus gave nothing either: that is all there is
         else if (end.kind === 'toast') st.pushToast(end.text);
       }
     } finally {

@@ -8,7 +8,9 @@ export type SwapState = {
   offer: 'sundus' | 'swap' | 'disabled';
 };
 
-export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean }): SwapState {
+export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean; ended?: boolean }): SwapState {
+  // a press that found nothing in the library AND nothing from Sundus is the end of the road: say so, stop offering (2026-12-05)
+  if (o.ended) return { line: 'libraryEmpty', offer: 'disabled' };
   const noNewInLibrary = o.libraryDry || o.exhausted;
   if (!noNewInLibrary) return { line: null, offer: 'swap' };
   if (!o.quotaLeft) return { line: 'allowanceGone', offer: 'disabled' };

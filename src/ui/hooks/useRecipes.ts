@@ -66,6 +66,7 @@ export function useRecipes() {
       const f = toError(e);
       if (f.error === 'NETWORK' || f.error === 'CHALLENGE') { // no server (or the verification could not mint): serve the library on the phone instead of an error: match on the phone (library index and dish files, else saved dishes)
         const local = await generateOnPhone(body).catch(() => null);
+        if (local && !local.recipes.length && !ctl.signal.aborted) return { ok: false, error: 'NO_RECIPES' }; // the chip filtered everything out: say so, not «مفيش نت»
         if (local && !ctl.signal.aborted) {
           cacheRecipes(local.recipes as StoredRecipe[]);
           return { ok: true, recipes: local.recipes, model: 'library-phone' }; // a phone-side library match is a library dish, never an invented one
