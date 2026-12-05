@@ -57,9 +57,6 @@ const PRECACHE = ${JSON.stringify(precache)};
 const SHELL = ${JSON.stringify(shellFiles)};
 const REST = ${JSON.stringify(restFiles)};
 const PENDING = '/__precache-pending';
-// main 2026-12-05: a navigation that hard-fails offline needs a witness. Every step writes a timestamped entry into a
-// separate cache, so the path the worker took can be read afterwards without a console attached to the worker.
-const diag = async (tag) => { try { const c = await caches.open('matbakhy-diag'); await c.put('/' + tag + ':' + Date.now(), new Response(VERSION)); } catch (err) { /* diagnostics never break the worker */ } };
 // The type each precached file must come back as. Anything else (the HTML shell, an error page) is never stored.
 const expectedType = (p) => /\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifest)$/.test(p);
 const typeMatches = (p, ct) => {
@@ -76,7 +73,6 @@ const typeMatches = (p, ct) => {
 let fillStarted = false;
 
 const WARM_DELAY_MS = 2500, WARM_GAP_MS = 60;
-void diag('boot');
 const warmAllowed = () => {
   const n = self.navigator || {};
   const c = n.connection || n.mozConnection || n.webkitConnection;
@@ -190,7 +186,6 @@ self.addEventListener('message', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.mode === 'navigate') void diag('nav');
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return; // never cache API or quota state
   if (e.request.mode === 'navigate') {
@@ -206,13 +201,11 @@ self.addEventListener('fetch', (e) => {
           return res;
         })
         .catch(async () => {
-          void diag('catch');
           const c = await caches.open(CACHE);
           const hit =
             (await c.match('/index.html', { ignoreVary: true })) ||
             (await c.match('/', { ignoreVary: true })) ||
             (await caches.match('/index.html', { ignoreVary: true }));
-          void diag('cache-hit:' + !!hit);
           if (!hit) return Response.error();
           // main 2026-12-05: a navigation cannot be answered with a redirected Response - the browser rejects it and the page
           // dies with net::ERR_FAILED even though the shell was cached (measured: nav, catch and cache-hit:true, then failure).

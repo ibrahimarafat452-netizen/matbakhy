@@ -21,6 +21,7 @@ import { aiTagNames, busyCopy } from '../lib/aiTag';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
+import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
@@ -90,6 +91,7 @@ export default function Stove() {
   // The dish sheet keeps the keyboard inside itself (reviewer 2026-12-05: Escape closed it, but Tab walked into the page
   // behind it and closing it dropped focus on the body). Same behaviour as the shared dialog.
   const sheetRef = useRef<HTMLDivElement>(null);
+  const { isFav, toggle: toggleFav } = useFavorites();
   useEffect(() => {
     if (sel === null) return;
     const back = document.activeElement as HTMLElement | null;
@@ -299,6 +301,8 @@ export default function Stove() {
         <div className="sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={recipe.name}>
           <div className="sheettop">
             <h2>{recipe.name}</h2>
+            <button type="button" className={`sheetheart${isFav(recipe.id) ? ' on' : ''}`} aria-pressed={isFav(recipe.id)}
+              aria-label={S.favorites.title} onClick={() => toggleFav(recipe)}>{isFav(recipe.id) ? '♥' : '♡'}</button>
             <button type="button" className="sheetx" aria-label={S.common.close} onClick={() => setSel(null)}>×</button>
           </div>
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>

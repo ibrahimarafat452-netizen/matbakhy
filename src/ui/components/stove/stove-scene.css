@@ -139,3 +139,7 @@
 
 /* QA 2026-12-05: at 360 the «اختار حلتك!» bubble sat on the mascot's head. Lift it on narrow screens. */
 @media (max-width:380px){.stove-stage .bubble{bottom:156px;left:10px}}
+
+.stove-stage .sheetheart{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(122,61,18,.45);
+  background:#FFF8EC;color:#9A5224;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stove-stage .sheetheart.on{background:#F7D9C4;border-color:#B4781F;color:#C0392B}
