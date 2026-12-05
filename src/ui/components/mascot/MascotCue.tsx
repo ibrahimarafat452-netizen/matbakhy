@@ -44,7 +44,7 @@ export function MascotCue({ moment, className = '', inView = false, floatClass, 
   useEffect(() => { onShown?.(shown); }, [shown, onShown]);
   const w = cfg.widthSm && typeof window !== 'undefined' && window.innerWidth <= 360 ? cfg.widthSm : cfg.width; const h = w * MASCOT.ratio;
   const box = (
-    <div ref={ref} className={`${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative'} ${cfg.place === 'inline' ? className : ''}`} style={{ width: w, height: h }}>
+    <div ref={ref} data-testid="mascot" data-moment={moment} data-shown={shown ? '1' : '0'} className={`${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative'} ${cfg.place === 'inline' ? className : ''}`} style={{ width: w, height: h }}>
       <AnimatePresence>
         {shown && (
           <motion.button key={moment} type="button" aria-label="اقفل الرسالة" onClick={hide} className="pointer-events-auto absolute inset-0 block select-none bg-transparent p-0 outline-none [-webkit-tap-highlight-color:transparent] focus:outline-none" style={{ transformOrigin: '50% 100%' }}

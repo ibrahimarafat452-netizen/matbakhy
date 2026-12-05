@@ -25,7 +25,7 @@ export const MOMENTS: Record<MascotMomentName, MascotMoment> = {
   waiting: { pose: 'spoon', delayMs: 600, stayMs: 0, once: false, width: 96, place: 'inline', text: 'ثواني بس... بحط التوابل!', bubble: 'side' },
   success: { pose: 'celebrate', delayMs: 500, stayMs: 3500, once: false, width: 120, place: 'floating', text: 'اتفضل! جاهزين', bubble: 'side' },
   error: { pose: 'sad', delayMs: 400, stayMs: 0, once: false, width: 115, place: 'inline' }, // inline above the title (the title already says it); a floating spot at 170px lands on the retry button
-  cookStep: { pose: 'point', delayMs: 500, stayMs: 4000, once: false, width: 132, widthSm: 72, place: 'inline', bubble: 'below' },
+  cookStep: { pose: 'point', delayMs: 500, stayMs: 0, once: false, width: 132, widthSm: 72, place: 'inline', bubble: 'below' }, // main 2026-12-05: it stays until tapped or the step changes; a 4s life made the art row look empty and QA saw no mascot at 390
   tip: { pose: 'wave', delayMs: 1200, stayMs: 4500, once: true, width: 132, place: 'inline', text: 'نصيحة: اختار المكونات اللي عندك وهنظبط لك الوصفة على قدها', bubble: 'side' },
   step1: { pose: 'wave', delayMs: 900, stayMs: 4500, once: true, width: 67, place: 'inline', text: 'اختار الوجبة اللي نفسك فيها', bubble: 'side' },
   step2: { pose: 'point', delayMs: 400, stayMs: 4500, once: true, width: 67, place: 'inline', text: 'دوس على اللي موجود في التلاجة', bubble: 'side' },
