@@ -35,6 +35,9 @@ grep -q "$PROD_KV" wrangler.toml && { echo "REFUSE: production KV id in staging 
 grep -q '^TURNSTILE_SITEKEY' wrangler.toml && { echo "REFUSE: Turnstile sitekey set for staging"; exit 1; }
 
 VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 npm run build # VITE_RATING on per main 8:10; VITE_OPENING_SCENE on for the fridge direction (owner rejected the static scene 7:52, fridge is the designer replacement per main 7:56); VITE_STOVE_SCENE on for the unified-world stove scene (main 8:44)
+# main 2026-12-05: staging reports its own commit, the way production does (release-production.sh writes the same file).
+# Without it staging had no way to say which build it was serving.
+printf '{"commit":"%s","built":"%s","env":"staging"}\n' "$HASH" "$(date -u +%FT%TZ)" > dist/version.json
 npx wrangler pages deploy dist --project-name matbakhy-staging --branch main --commit-hash "$HASH" --commit-message "staging $HASH"
 sleep 8; echo "PREFLIGHT /api/health: $(curl -s https://matbakhy-staging.pages.dev/api/health)"
 echo "STAGING DEPLOYED: $HASH (verify: curl -s https://matbakhy-staging.pages.dev/api/quota)"
