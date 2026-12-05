@@ -22,7 +22,8 @@ test('the app opens offline from the service worker cache', async ({ page: p, co
   const failed: string[] = [];
   p.on('requestfailed', (r) => failed.push(r.url()));
   await p.reload({ waitUntil: 'load' });
-  await expect(p.getByRole('button', { name: 'تخطي' })).toBeVisible({ timeout: 15_000 });
+  // the splash is once per stored session now (QA 2026-12-05), so a reload does not show it: assert the app shell painted
+  await expect(p.locator('#root')).not.toBeEmpty({ timeout: 15_000 });
   // the first screen really painted from cache: no document request hit the network
   const served = await p.evaluate(() => !!navigator.serviceWorker.controller);
   expect(served).toBe(true);

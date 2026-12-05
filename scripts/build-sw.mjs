@@ -63,7 +63,10 @@ const warmAllowed = () => {
 const fillPending = async () => {
   if (!warmAllowed()) return;
   const c = await caches.open(CACHE);
-  const saved = await c.match(PENDING);
+  // the PENDING marker is written by install; a warm that starts from the page's message can arrive a beat before it
+  // exists, so give it one short retry instead of returning and leaving the queue unstarted (reviewer 2026-12-05)
+  let saved = await c.match(PENDING);
+  if (!saved) { await new Promise((r) => setTimeout(r, 600)); saved = await c.match(PENDING); }
   if (!saved) return;
   let missing = [];
   try { missing = await saved.json(); } catch { return; }
@@ -105,12 +108,13 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((k) => (k.startsWith('loqma-') || k.startsWith('matbakhy-')) && k !== CACHE).map((k) => caches.delete(k)))),
   );
-  // main 2026-12-05: a first visit is uncontrolled, so its navigation never reaches the fetch handler and the warm would
-  // not start at all. Activation is the one event that always happens, and it is a lifetime the worker can be held in.
-  e.waitUntil(fillPending());
+  // NOT here: holding activation open for the whole warm made a reload during activation wait for the worker (main 2026-12-05:
+  // the page hung). The warm runs from a message the page sends once it is loaded, and from a controlled navigation.
 });
 self.addEventListener('message', (e) => {
   if (e.data === 'SKIP_WAITING') self.skipWaiting();
+  // the page asks for the warm once it is loaded and controlled: a real lifetime for it, without blocking activation
+  if (e.data === 'WARM') e.waitUntil(fillPending());
   if (e.data && e.data.type === 'reminder:check') e.waitUntil(maybeShowReminder());
   if (e.data && e.data.type === 'reminder:preview') e.waitUntil(previewCue(e.data.cue));
 });

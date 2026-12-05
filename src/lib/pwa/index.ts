@@ -21,6 +21,11 @@ export function registerSW(): void {
     reloading = true;
     location.reload();
   });
+  // Ask the worker to warm the library once this page is loaded and controlled (main 2026-12-05: the warm needs a
+  // lifetime the worker owns, and activation must never be held open for it - that hung reloads).
+  const askWarm = () => { try { navigator.serviceWorker.controller?.postMessage('WARM'); } catch { /* no worker yet */ } };
+  window.addEventListener('load', () => { setTimeout(askWarm, 1500); }, { once: true });
+  navigator.serviceWorker.addEventListener('controllerchange', askWarm);
   void navigator.serviceWorker.register('/sw.js').then((reg) => {
     // (c) main 2026-12-04: check for a new build when the tab comes back into view, so the banner appears sooner
     // instead of only on the next full load. Never auto-activates: the update still waits for the «حدّث» tap.
@@ -38,6 +43,17 @@ export function registerSW(): void {
     // nothing to lose, so a worker that is already waiting takes over at once and the page reloads into the new build
     // (controllerchange below). A worker that lands mid-session still waits for the tap: a reload there would lose the
     // ingredients the cook is typing.
+    // QA 2026-12-05: a new worker that finishes installing a moment after this page loaded used to sit in `waiting` until
+    // every tab was closed, so a returning cook stayed on the old build for as long as they kept using the app. A page
+    // that has just loaded has nothing to lose, so it applies it at once; a worker that lands mid-session still waits for
+    // the «حدّث» tap, because reloading there would drop the ingredients the cook is typing.
+    reg.addEventListener('updatefound', () => {
+      const fresh = reg.installing;
+      if (!fresh) return;
+      fresh.addEventListener('statechange', () => {
+        if (fresh.state === 'installed' && navigator.serviceWorker.controller) { try { fresh.postMessage('SKIP_WAITING'); } catch { /* next load */ } }
+      });
+    });
     if (reg.waiting) {
       reg.waiting.postMessage('SKIP_WAITING');
       return;

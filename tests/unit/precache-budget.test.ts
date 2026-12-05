@@ -21,8 +21,10 @@ describe('the service worker warms the library gently', () => {
   it('keeps the warm alive inside waitUntil, never as a floating promise', () => {
     expect(sw).toContain('e.waitUntil(fillPending())');
     expect(sw).not.toContain('void fillPending()');
-    // and a first uncontrolled visit warms from activate, since its navigation never reaches the fetch handler
+    // the warm starts from the fetch handler and from the page's own WARM message, never from activate (that blocked reloads)
     expect(sw.match(/e\.waitUntil\(fillPending\(\)\)/g) || []).toHaveLength(2);
+    expect(sw).toContain("if (e.data === 'WARM') e.waitUntil(fillPending());");
+    expect(sw).toContain('NOT here: holding activation open');
   });
   it('starts the warm late, leaves a gap between files, and stands down on Save-Data or 2G', () => {
     expect(sw).toContain('const WARM_DELAY_MS = 2500, WARM_GAP_MS = 60');
