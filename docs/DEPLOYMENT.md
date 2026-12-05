@@ -162,3 +162,19 @@ Pages keeps every previous deployment. Two options:
 2. Instant, no CI: Cloudflare dashboard -> Pages -> `matbakhy` -> Deployments -> pick the previous production deployment -> "Rollback to this deployment".
 
 Option 2 leaves the repo unchanged; follow it with option 1 so `main` matches what users see.
+
+## Routing hazard: a file at the site root is served ahead of Functions
+
+2026-12-05, five hours of downtime: `public/404.html` (added in 1c51850 for a nicer 404 page) made
+Cloudflare Pages answer **every** function route with that page and a 404 status. `/api/health`,
+`/api/quota`, `/internal/notes` all returned the static 404 page, while the same functions bundle
+answered 200 JSON on a deployment without the file. Wrangler still reported the functions bundle as
+uploaded and the Pages API still reported `uses_functions: true`, so neither log tells you.
+
+Rule: before a new file is added at the site root (404.html, a favicon, robots.txt, anything Cloudflare
+may serve as a static fallback), deploy it to a throwaway preview branch and check
+`GET /api/health` there. If it does not answer JSON, the file is shadowing Functions and must not ship.
+
+Proof it was the file and not the redirects or the bundle, from today's build:
+- same bundle, `public/404.html` removed -> `/api/health` 200 JSON
+- same bundle, `404.html` present, older `_redirects` restored -> `/api/health` 404
