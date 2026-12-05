@@ -11,6 +11,7 @@ import { defOf, scoreDish } from './scoring';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import { haramHit, haramText } from './enrich';
 import { dishTagsSchema, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
+import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertRule';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -141,15 +142,30 @@ const spreadAnchorOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolea
     : SPREAD_HEARTY.includes(e.dishType ?? '') && !(e.mealTypes ?? []).every((m) => m === 'snack' || m === 'breakfast');
 
 /** Meal fit: a classified dish must list the requested meal; an unclassified one (no mealTypes) is allowed but ranked last. 'any' = no filter. */
-/** Sweets and desserts: never offered as غدا or عشا. A dessert for dinner is a wrong dish even when it uses the pick. */
-const SWEET_WORDS = ['كحك', 'بسبوسة', 'بقلاوة', 'أم علي', 'ام علي', 'غريبة', 'كنافة', 'مهلبية', 'بسبوسه', 'حلوى', 'كيك', 'بسكويت', 'مربى', 'كريم كراميل', 'رز بلبن'];
-const isSweet = (e: LibraryIndexEntry): boolean => e.dishType === 'dessert' || SWEET_WORDS.some((w) => e.name.includes(w));
+/** Sweets and desserts. The type test and the word list live in src/lib/library/dessertRule.ts so the fridge, the surprise
+ *  and the meal routes cannot disagree about what counts as one.
+ *  Owner rule 2026-12-05: a dessert is a name-search dish only, so with DESSERTS_IN_MEALS off it is offered for no meal at
+ *  all. A dessert the cook NAMES (typed كنافة, or a pick its name carries) is still honoured - see namedSweet in pool(). */
+const isSweet = (e: LibraryIndexEntry): boolean => isDessertDish(e);
+/** May a dessert be offered for this meal at all? Owner 2026-12-05: only with the switch on, and then only for فطار,
+ *  «لقمة خفيفة» and «أي وقت», which is what the app did before the rule. */
+const sweetMealAllowed = (meal: Context['mealType']): boolean =>
+  DESSERTS_IN_MEALS && (meal === 'breakfast' || meal === 'snack' || meal === 'any');
+/** The cook NAMED this sweet: a picked word is the dish's own head word (كنافة -> «كنافة بالكريمة»), never a pantry word
+ *  that merely sits inside the name («دقيق» in «عصيدة دقيق باللبن»). Owner 2026-12-05: with DESSERTS_IN_MEALS off this is
+ *  the only way a dessert reaches a meal route - the cook asked for it by name, which is the name search by another door. */
+const namesSweet = (e: LibraryIndexEntry, words: readonly string[]): boolean => {
+  const head = stripArticle(normalizeText(e.name).split(' ')[0] ?? '');
+  const full = normalizeText(e.name);
+  return words.some((k) => { const p = stripArticle(normalizeText(k)); return p.length >= 3 && (head === p || full === p); });
+};
 /** QA 4 2026-12-05: a honey-sweet pastry or a breakfast-only sweet dish is a dessert in everything but its tag - dinner
  *  دقيق+لبن+شوفان came back with كريب باللبن والعسل and فطير بالجبنة والعسل. A savoury honeyed main (تاكوس لحمة بالعسل)
  *  is untouched: only pastry and breakfast/snack dishes take this rule. */
 const SWEET_NOTE = /عسل|سكر|شربات|قطر|كراميل|شوكولات/;
 const sweetLike = (e: LibraryIndexEntry): boolean => isSweet(e) || ((e.dishType === 'pastry' || ((e.mealTypes ?? []).length > 0 && (e.mealTypes ?? []).every((m) => m === 'breakfast' || m === 'snack'))) && SWEET_NOTE.test(e.name));
 const mealOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolean => {
+  if (!DESSERTS_IN_MEALS && isSweet(e)) return false;
   if (isSweet(e) && meal && meal !== 'any' && meal !== 'breakfast' && meal !== 'snack') return false;
   return !meal || meal === 'any' || !e.mealTypes || e.mealTypes.includes(meal);
 };
@@ -220,7 +236,7 @@ export const exclusionKey = (s: string): string => normalizeText(s).replace(/[^\
 /** What may be offered for the requested meal: a sweet never is (unless the cook asked for فطار or سناك), and a dish
  *  outside the meal must at least have one of the picks in its CORE. Fewer sensible dishes beat a full list of junk. */
 const sensibleOutside = (e: LibraryIndexEntry, ctx: Context, sel: ReadonlySet<string>): boolean => {
-  const sweetOk = ctx.mealType === 'breakfast' || ctx.mealType === 'snack' || ctx.mealType === 'any';
+  const sweetOk = sweetMealAllowed(ctx.mealType);
   if (isSweet(e) && !sweetOk) return false;
   return mealOk(e, ctx.mealType) || e.coreIds.some((id) => sel.has(id));
 };
@@ -275,13 +291,12 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   // A sweet is never offered for غدا or عشا, not even when the pool widens to other meals: «دقيق» for lunch used to come
   // back with شباكية. A pick that NAMES the sweet is an explicit ask and is honoured (the cook typed كنافة).
-  const sweetOk = ctx.mealType === 'breakfast' || ctx.mealType === 'snack' || ctx.mealType === 'any';
+  const sweetOk = sweetMealAllowed(ctx.mealType);
   const typed = ctx.selected.map((s) => normalizeText(s.nameAr ?? ''));
   // A pick NAMES the sweet only when it is the dish's own head word (كنافة -> «كنافة بالكريمة»). A pantry word that merely
   // appears inside the name («دقيق» in «عصيدة دقيق باللبن») is not an ask for a dessert: that is how dinner دقيق+لبن+شوفان
   // came back with عصيدة for a main meal (QA 4 2026-12-05).
-  const headOf = (name: string): string => stripArticle(normalizeText(name).split(' ')[0] ?? '');
-  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && sweetLike(e) && [...sel, ...typed].some((k) => { const p = stripArticle(normalizeText(k)); return p.length >= 3 && (headOf(e.name) === p || normalizeText(e.name) === p); });
+  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && sweetLike(e) && namesSweet(e, [...sel, ...typed]);
   const have = haveSet(ctx);
   // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
   const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!sweetLike(e) || sweetOk || namedSweet(e)));
@@ -570,7 +585,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     if (stranded.length) {
       const excludedNames = new Set(ctx.excluded.map(exclusionKey));
       const extraReady = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have)
-        && !excludedNames.has(exclusionKey(e.name)) && (!sweetLike(e) || ids(e).some((id) => stranded.includes(id) && inTitle(e.name, id)))
+        && !excludedNames.has(exclusionKey(e.name)) && (!sweetLike(e) || stranded.some((id) => namesSweet(e, [nameOfId(id) ?? ''])))
         && e.coreIds.every((id) => have.has(id)) && ids(e).some((id) => stranded.includes(id))
         && !strong.some((x) => x.e.id === e.id) && !near.some((x) => x.e.id === e.id));
       const named = (e: LibraryIndexEntry) => Number(ids(e).some((id) => stranded.includes(id) && inTitle(e.name, id)));

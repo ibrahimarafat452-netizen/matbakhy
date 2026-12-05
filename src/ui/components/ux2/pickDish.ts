@@ -2,9 +2,10 @@ import type { Recipe } from '@/lib/recipe-engine/schema';
 import { widenByPrefs, type PrefFlags } from '@/contract/library';
 import { loadTags } from '@/lib/library/tags';
 import { loadLocalDish, savedDishes } from '@/lib/library/localMatch';
+import { allowedOnMealRoute } from '@/lib/library/dessertRule';
 import { readRecent } from '../../hooks/recentDishes';
 
-type PickEntry = { id: string; name?: string; reviewed?: boolean; hasContent?: boolean; mealTypes?: string[]; cuisine?: string };
+type PickEntry = { id: string; name?: string; reviewed?: boolean; hasContent?: boolean; mealTypes?: string[]; cuisine?: string; dishType?: string | null };
 /** Egyptian by its own tag. Origin is never reassigned to move a dish between groups (owner rule 2026-12-04). */
 export const isEgyptianDish = (d: { cuisine?: string }): boolean => d.cuisine === 'مصري' || d.cuisine === 'egyptian';
 
@@ -44,7 +45,9 @@ function weightedBucket<T>(buckets: Record<string, T[]>, weights: Record<string,
 /** The pool a surprise draws from: dishes with content, fitting the meal when any do, minus dishes shown recently
  *  (only while something else is left, so the pool is never emptied by the recent list). Pure, so it is unit tested. */
 export function surprisePool<T extends PickEntry>(idx: T[], meal: string, recent: string[] = []): T[] {
-  const withContent = idx.filter((d) => d.hasContent === true); // the reviewed badge is display only (2026-12-04): any dish with a recipe can be the surprise
+  // the reviewed badge is display only (2026-12-04): any dish with a recipe can be the surprise - except a dessert, which
+  // is a name-search dish only (owner 2026-12-05, one switch in src/lib/library/dessertRule.ts)
+  const withContent = idx.filter((d) => d.hasContent === true && allowedOnMealRoute(d));
   const fit = withContent.filter((d) => !d.mealTypes || d.mealTypes.includes(meal));
   const base = fit.length ? fit : withContent;
   const seen = new Set(recent);

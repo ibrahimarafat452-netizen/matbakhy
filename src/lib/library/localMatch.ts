@@ -8,6 +8,7 @@ import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/co
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
 import { closestLibrary, haveSet, missingLabels, multiLibrary, thinLibrary, zoneSort } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
+import { allowedOnMealRoute } from './dessertRule';
 import { rankDishes } from '../../../functions/_lib/scoring';
 
 let indexCache: Promise<LibraryIndexEntry[]> | null = null;
@@ -71,7 +72,8 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
 
 /** Dishes already on the phone, newest first, that fit the meal when possible. */
 export function savedDishes(meal?: string, limit = 3): Recipe[] {
-  const all = cachedRecipes().filter((r) => Array.isArray(r.steps) && r.steps.length && !haramHit(dishText(r as Recipe)));
+  // A dessert saved on the phone is not a meal answer either (owner 2026-12-05): the fallback keeps the same rule.
+  const all = cachedRecipes().filter((r) => Array.isArray(r.steps) && r.steps.length && !haramHit(dishText(r as Recipe)) && allowedOnMealRoute(r));
   const fit = meal && meal !== 'any' ? all.filter((r) => r.mealType === meal || r.mealType === 'any') : all;
   return ((fit.length ? fit : all) as StoredRecipe[]).slice(-limit).reverse() as Recipe[];
 }
