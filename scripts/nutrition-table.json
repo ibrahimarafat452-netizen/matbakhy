@@ -147,7 +147,7 @@
    "note": "one medium potato"
   },
   {
-   "match": "ليمون",
+   "match": "ليمون|لمون",
    "grams": 58,
    "edible": 1.0,
    "note": "USDA medium lemon"
