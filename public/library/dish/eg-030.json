@@ -85,7 +85,15 @@
         "optional": false
       },
       {
-        "name": "كزبرة ناشفة ونص معلقة كمون",
+        "name": "كزبرة ناشفة",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
         "quantity": 0.5,
         "unit": "tsp",
         "ingredientType": "pantry",

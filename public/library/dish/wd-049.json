@@ -29,13 +29,20 @@
         "optional": false
       },
       {
-        "name": "خل أرز وتلت كوب سكر",
+        "name": "خل أرز",
         "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false,
-        "note": "للمخلل"
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.33,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
       },
       {
         "name": "جزر",
@@ -101,13 +108,20 @@
         "note": "للتتبيل"
       },
       {
-        "name": "عشب ليمون مفروم ناعم",
+        "name": "ثوم مفروم",
         "quantity": 2,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
+        "unit": "clove",
+        "ingredientType": "selected",
         "core": false,
-        "optional": false,
-        "note": "للتتبيل"
+        "optional": false
+      },
+      {
+        "name": "بصلة حمرا صغيرة مفرومة",
+        "quantity": 0.5,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       },
       {
         "name": "ثوم مفروم ونص بصلة حمرا صغيرة مفرومة",

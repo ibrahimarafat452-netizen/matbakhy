@@ -48,13 +48,28 @@
         "note": "للتتبيلة"
       },
       {
-        "name": "ملح وفلفل أسود وربع كوب عصير ليمون",
+        "name": "ملح",
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false,
-        "note": "للتتبيلة"
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
       },
       {
         "name": "دقيق",

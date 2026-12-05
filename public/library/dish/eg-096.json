@@ -46,11 +46,19 @@
         "optional": false
       },
       {
-        "name": "كزبرة خضرا وربع كوب بقدونس",
+        "name": "كزبرة خضرا",
         "quantity": 0.25,
         "unit": "cup",
         "ingredientType": "pantry",
-        "core": true,
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بقدونس",
+        "quantity": 0.25,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
         "optional": false
       },
       {

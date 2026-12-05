@@ -45,11 +45,19 @@
         "optional": false
       },
       {
-        "name": "بقدونس ونص حزمة شبت مفرومين",
+        "name": "بقدونس مفروم",
         "quantity": 1,
         "unit": "bunch",
         "ingredientType": "pantry",
         "core": true,
+        "optional": false
+      },
+      {
+        "name": "شبت مفروم",
+        "quantity": 0.5,
+        "unit": "bunch",
+        "ingredientType": "pantry",
+        "core": false,
         "optional": false
       },
       {

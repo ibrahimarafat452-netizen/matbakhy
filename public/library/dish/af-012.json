@@ -101,7 +101,15 @@
         "optional": false
       },
       {
-        "name": "ملح ومعلقة فلفل أسود",
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",

@@ -21,11 +21,27 @@
         "optional": false
       },
       {
-        "name": "ملح ونص معلقة صغيرة فلفل أسود",
+        "name": "ملح",
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
+        "optional": false
+      },
+      {
+        "name": "دقيق ذرة",
+        "quantity": 1,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "دقيق أبيض",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
         "optional": false
       },
       {
@@ -87,13 +103,28 @@
         "note": "للصوص"
       },
       {
-        "name": "خل أرز",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false,
-        "note": "للصوص"
+        "name": "ثوم مفروم",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 0.5,
+        "unit": "cup",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "سمسم محمص",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
       },
       {
         "name": "شراب ذرة أو عسل",

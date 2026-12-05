@@ -89,13 +89,20 @@
         "note": "للصوص"
       },
       {
-        "name": "كاري بودر ومعلقة صغيرة دقيق",
+        "name": "كاري بودر",
         "quantity": 1,
         "unit": "tbsp",
         "ingredientType": "selected",
         "core": true,
-        "optional": false,
-        "note": "للصوص"
+        "optional": false
+      },
+      {
+        "name": "دقيق",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       },
       {
         "name": "مرق فراخ",
@@ -107,13 +114,28 @@
         "note": "للصوص"
       },
       {
-        "name": "جارام ماسالا",
-        "quantity": 0.5,
+        "name": "سكر بني",
+        "quantity": 2,
         "unit": "tsp",
-        "ingredientType": "pantry",
+        "ingredientType": "selected",
         "core": false,
-        "optional": false,
-        "note": "للصوص"
+        "optional": false
+      },
+      {
+        "name": "أرز أبيض",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "مية",
+        "quantity": 1.5,
+        "unit": "cup",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       },
       {
         "name": "سكر بني ومعلقة كبيرة صويا",

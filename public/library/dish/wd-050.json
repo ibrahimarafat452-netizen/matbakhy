@@ -45,7 +45,15 @@
         "optional": false
       },
       {
-        "name": "كركم ومعلقة بابريكا",
+        "name": "كركم",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
         "quantity": 1,
         "unit": "tsp",
         "ingredientType": "selected",

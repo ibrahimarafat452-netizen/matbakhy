@@ -40,13 +40,20 @@
         "note": "للعجينة"
       },
       {
-        "name": "زيت زيتون ونص صغيرة سكر",
+        "name": "زيت زيتون",
         "quantity": 2,
         "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
-        "optional": false,
-        "note": "للعجينة"
+        "optional": false
+      },
+      {
+        "name": "سكر",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       },
       {
         "name": "زيت نباتي",

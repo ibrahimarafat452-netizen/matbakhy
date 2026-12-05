@@ -61,8 +61,16 @@
         "optional": true
       },
       {
-        "name": "ملح وربع صغيرة فلفل أسود",
+        "name": "ملح",
         "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
         "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,

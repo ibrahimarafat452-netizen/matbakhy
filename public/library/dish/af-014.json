@@ -13,7 +13,7 @@
     "difficulty": "hard",
     "ingredients": [
       {
-        "name": "ونص زيت زيتون",
+        "name": "زيت زيتون",
         "quantity": 7,
         "unit": "tbsp",
         "ingredientType": "selected",
@@ -45,7 +45,7 @@
         "optional": false
       },
       {
-        "name": "مملوءة بهار بربرية أو بديلها",
+        "name": "بهار بربرية أو بديلها",
         "quantity": 2,
         "unit": "tbsp",
         "ingredientType": "pantry",
@@ -120,7 +120,7 @@
       },
       {
         "order": 3,
-        "instruction": "علي النار لمتوسطة وضيف أفخاذ الفراخ وقلبها تتغطى كلها بالخليط مع الملح والفلفل."
+        "instruction": "على نار متوسطة وضيف أفخاذ الفراخ وقلبها تتغطى كلها بالخليط مع الملح والفلفل."
       },
       {
         "order": 4,

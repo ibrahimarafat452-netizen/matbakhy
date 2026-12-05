@@ -39,13 +39,20 @@
         "note": "للتتبيل"
       },
       {
-        "name": "صويا صوص ومعلقة عسل",
+        "name": "صويا صوص",
         "quantity": 2,
         "unit": "tbsp",
         "ingredientType": "selected",
-        "core": true,
-        "optional": false,
-        "note": "للتتبيل"
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عسل",
+        "quantity": 1,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
       },
       {
         "name": "زبدة فول سوداني خشنة",
