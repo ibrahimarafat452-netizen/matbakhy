@@ -80,7 +80,8 @@ export const S = {
   },
   fridge: {
     title: 'التلاجة', introBubble: 'أهلاً! اختار وجبتك الأول', mealTitle: 'النهارده نطبخ إيه؟',
-    openBubble: 'قلّب في التلاجة!', kitchenAsk: 'إيه اللي عندك في المطبخ؟', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', pickedCount: (n: number) => (n === 0 ? 'اختار مكوناتك' : n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n} مكونات` : `${n} مكون`), catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', catCount: (n: number) => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n} مكونات` : `${n} مكون`),
+    openBubble: 'قلّب في التلاجة!', kitchenAsk: 'إيه اللي عندك في المطبخ؟', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', pickedCount: (n: number) => (n === 0 ? 'اختار مكوناتك' : n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n} مكونات` : `${n} مكون`), catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', // main 2026-12-05: Arabic-Indic digits here too, like the world chips (٣ مكونات), same 1 / 2 / 3-10 / 11+ forms
+    catCount: (n: number) => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n.toLocaleString('ar-EG')} مكونات` : `${n.toLocaleString('ar-EG')} مكون`),
     picked: 'اختيار حلو!', next: 'كمّل ⬅', sheetTitle: 'آخر حاجة ونبدأ',
     servingsQ: 'هتطبخ لكام فرد؟', servingsUnit: 'أفراد', fewer: 'قلّل', more: 'زوّد',
     prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل',

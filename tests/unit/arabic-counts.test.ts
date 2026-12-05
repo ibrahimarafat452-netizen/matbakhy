@@ -8,12 +8,12 @@ describe('Arabic counts read the way a cook would say them', () => {
     expect(S.fridge.catCount(2)).toBe('مكونين');
   });
   it('uses مكونات from three to ten', () => {
-    expect(S.fridge.catCount(3)).toBe('3 مكونات');
-    expect(S.fridge.catCount(5)).toBe('5 مكونات');
-    expect(S.fridge.catCount(10)).toBe('10 مكونات');
+    expect(S.fridge.catCount(3)).toBe('٣ مكونات');
+    expect(S.fridge.catCount(5)).toBe('٥ مكونات');
+    expect(S.fridge.catCount(10)).toBe('١٠ مكونات');
   });
   it('goes back to مكون above ten', () => {
-    expect(S.fridge.catCount(11)).toBe('11 مكون');
-    expect(S.fridge.catCount(24)).toBe('24 مكون');
+    expect(S.fridge.catCount(11)).toBe('١١ مكون');
+    expect(S.fridge.catCount(24)).toBe('٢٤ مكون');
   });
 });
