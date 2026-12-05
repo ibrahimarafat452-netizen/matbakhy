@@ -22,8 +22,8 @@
       },
       {
         "name": "صدور فراخ مشوية مقطعة شرايح",
-        "quantity": 2,
-        "unit": "piece",
+        "quantity": 300,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

@@ -121,8 +121,8 @@
       },
       {
         "name": "مخلل",
-        "quantity": 4,
-        "unit": "piece",
+        "quantity": 160,
+        "unit": "g",
         "ingredientType": "selected",
         "core": false,
         "optional": false,

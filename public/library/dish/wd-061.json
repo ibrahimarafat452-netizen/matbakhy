@@ -14,8 +14,8 @@
     "ingredients": [
       {
         "name": "عجينة بيتزا",
-        "quantity": 1,
-        "unit": "piece",
+        "quantity": 480,
+        "unit": "g",
         "ingredientType": "pantry",
         "core": true,
         "optional": false,
