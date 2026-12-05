@@ -1,4 +1,3 @@
-import { WORLD } from '../world/worldFlag';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { applyUpdate, useUpdateAvailable } from '../../../lib/pwa';
@@ -8,7 +7,8 @@ import { S } from '../../strings/ar';
 export function UpdateBanner() {
   const loc = useLocation();
   // never over a game scene or the cooking flow: it would cover sheets/rating; it appears again on the next normal screen
-  const inScene = /^\/(fridge|fageny|stove|daftar|cook|loading)/.test(loc.pathname) || (WORLD && loc.pathname === '/');
+  // main 2026-12-05: home was excluded in world mode, so a returning cook on the home screen never saw the update at all.
+  const inScene = /^\/(fridge|fageny|stove|daftar|cook|loading)/.test(loc.pathname);
   const ready = useUpdateAvailable() && !inScene;
   return (
     <AnimatePresence>
