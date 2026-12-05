@@ -134,7 +134,7 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
 .dv-again{background:linear-gradient(#F0B96C,#B66F32);color:#3A1E0A}.dv-close{background:linear-gradient(#E0A064,#9B5A2C);color:#FFF6E0}.dv-again:disabled{opacity:.6}
 
 /* UX2 fridge: fixed bottom action bar (72 tall, 16px insets, safe-area): servings stepper | prefs chip | primary */
-.ux2 .fridge-stage .fbar{position:fixed;z-index:9;left:0;right:0;bottom:0;height:calc(72px + env(safe-area-inset-bottom,0px));
+.ux2 .fridge-stage .fbar{position:fixed;z-index:9;left:max(0px,calc(50% - 215px));right:max(0px,calc(50% - 215px));bottom:0;height:calc(72px + env(safe-area-inset-bottom,0px));
   padding:8px 16px env(safe-area-inset-bottom,0px);box-sizing:border-box;display:flex;align-items:center;gap:8px;
   background:#FFF8EC;border-top:2px solid #E3B96B;box-shadow:0 -8px 24px rgba(90,45,8,.22);
   opacity:0;transform:translateY(100%);pointer-events:none;transition:.35s cubic-bezier(.16,1,.3,1)}
