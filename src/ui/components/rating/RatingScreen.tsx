@@ -70,6 +70,11 @@ export function RatingScreen({ onClose, dishId, dishName }: { onClose: () => voi
                 </button>
               ))}
             </div>
+            {/* Owner 2026-12-05 (via main): the rating opens by itself on the finish screen, so it must not be a toll gate.
+                «بعدين» closes it onto the celebration and the photo button; the stars stay the first thing he sees. */}
+            {phase === 'ask' && (
+              <button type="button" className="rating-btn rating-btn-g" onClick={onClose}>{S.rating.skip}</button>
+            )}
             {phase === 'high' && (
               <>
                 <p className="rating-thanks">{S.rating.highThanks}</p>

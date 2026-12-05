@@ -3,9 +3,9 @@ import { play } from '../components/ux2/sfx';
 import { stepSeconds, shrinkPhoto } from '../components/ux2/cookTime';
 import { useStore } from '../app/store';
 import { recordHistory } from '../../services/storage';
-import { readDaftar, recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
+import { recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
 import { stoveCardImage } from '../mock/images';
-import { Camera, Check, Heart, Share2, Star } from 'lucide-react';
+import { Camera, Share2 } from 'lucide-react';
 import { MascotCue } from '../components/mascot/MascotCue';
 import { ownTip } from '../components/ux2/dishTip';
 import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -110,14 +110,12 @@ export default function Cooking() {
   const done = i >= total;
   const [ratingDismissed, setRatingDismissed] = useState(false);
   const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04); was once per 7 days
-  // the «بالهنا والشفا» moment comes first; the stars only open when the cook taps «كمّل»
-  const [ratingGo, setRatingGo] = useState(false);
+  // Owner 2026-12-05 (voice note): the stars open by themselves the moment the finish screen is reached - there is no
+  // «كمّل» and no «قيّم الأكلة» button any more, and closing the stars leaves the finish screen with its photo button.
   const ratingPending = done && ratingEligible && !ratingDismissed;
-  const showRating = ratingPending && ratingGo;
-  const [daftarSaved, setDaftarSaved] = useState(false);
+  const showRating = ratingPending;
   const [ingOpen, setIngOpen] = useState(false);
   const [prevIngOpen, setPrevIngOpen] = useState(false); // the preview's own «المكونات» pill, collapsed by default
-  const inDaftar = done && !!recipe?.id && (daftarSaved || readDaftar().some((e) => e.id === recipe.id));
   const st = useStore(); const recorded = useRef<string | null>(null); const [photoState, setPhotoState] = useState<'' | 'saved' | 'fail' | 'art' | 'full'>('');
   const [freedPhotos, setFreedPhotos] = useState(0);
   const pendingPhoto = useRef<string | null>(null);
@@ -272,14 +270,6 @@ export default function Cooking() {
               <h1 className="display text-[2.5rem] leading-tight">{S.cook.done}</h1>
               <p className="mt-2 text-lg text-cream/80">{S.cook.doneText}</p>
               <div className="mt-6 flex w-full shrink-0 flex-col gap-2.5">
-                {inDaftar || daftarSaved
-                  ? <button type="button" onClick={() => nav('/daftar')} className="touch flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden"><Check size={18} aria-hidden />{S.cook.daftarSaved}</button>
-                  : (
-                    <div className="flex gap-3">
-                      <Button variant="outlineLight" size="lg" className="flex-1" onClick={() => { if (!inDaftar && recipe.id) { recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) }); play('save'); setDaftarSaved(true); } }}>{S.cook.daftarSave}</Button>
-                      <Button variant="outlineLight" size="lg" className="px-5" onClick={() => { if (!fav.isFav(recipe.id)) { play('save'); fav.toggle(recipe); } }} disabled={fav.isFav(recipe.id)} aria-label={S.cook.save}><Heart size={20} aria-hidden /></Button>
-                    </div>
-                  )}
                 {UX2 && (
                   <label className="touch inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-golden px-5 text-lg font-bold text-goldink">
                     <Camera size={22} aria-hidden />{photoState === 'saved' ? 'الصورة اتحفظت في أكلاتي' : 'صوّر أكلتك وخلّيها في أكلاتي'}
@@ -296,10 +286,6 @@ export default function Cooking() {
                   </div>
                 )}
                 {photoState === 'fail' && <p className="text-base text-cream/80" role="status">مقدرناش نحفظ الصورة. جرّب تاني.</p>}
-                {ratingPending && (
-                  <button type="button" onClick={() => setRatingGo(true)} className="touch flex h-14 items-center justify-center gap-2 rounded-full border border-golden/40 text-base font-bold text-golden"><Star size={18} aria-hidden />{S.cook.rate}</button>
-                )}
-                <Button variant="outlineLight" size="lg" onClick={() => (ratingPending ? setRatingGo(true) : nav('/'))}>{ratingPending ? S.cook.cont : S.cook.home}</Button>
               </div>
             </motion.div>
           ) : (
