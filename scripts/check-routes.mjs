@@ -10,12 +10,14 @@ let bad = 0;
 const head = async (p) => {
   const r = await fetch(BASE + p, { headers: { 'cache-control': 'no-cache' } });
   const body = await r.text();
-  return { status: r.status, type: (r.headers.get('content-type') || '').split(';')[0], cache: r.headers.get('cache-control') || '', shell: body.slice(0, 200).toLowerCase().includes('<!doctype html') };
+  const low = body.slice(0, 400).toLowerCase();
+  return { status: r.status, type: (r.headers.get('content-type') || '').split(';')[0], cache: r.headers.get('cache-control') || '',
+    shell: low.includes('<!doctype html'), appshell: low.includes('dir="rtl"') && low.includes('/assets/') };
 };
 const fail = (m) => { bad++; console.log('FAIL ' + m); };
 for (const p of ROUTES) {
   const h = await head(p);
-  const ok = h.status === 200 && h.type === 'text/html' && h.shell;
+  const ok = h.status === 200 && h.type === 'text/html' && h.appshell;
   if (!ok) fail(`${p} -> ${h.status} ${h.type} shell=${h.shell}`);
   else console.log(`PASS ${p} -> 200 text/html shell`);
 }
@@ -27,9 +29,10 @@ for (const p of ROUTES) {
 }
 for (const p of GUARDS) {
   const h = await head(p);
-  const ok = h.status === 404 && !h.shell;
-  if (!ok) fail(`${p} -> ${h.status} ${h.type} shell=${h.shell}`);
-  else console.log(`PASS ${p} -> 404 not the shell`);
+  // the requirement is "not the app shell": 404.html is html too, so the status is what matters here
+  const ok = h.status === 404 && h.type === 'text/html' && !h.appshell;
+  if (!ok) fail(`${p} -> ${h.status} ${h.type} appshell=${h.appshell}`);
+  else console.log(`PASS ${p} -> 404 not the app shell`);
 }
 {
   const h = await head('/version.json');

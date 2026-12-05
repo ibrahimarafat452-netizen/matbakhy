@@ -15,7 +15,9 @@
 /ingredients /index.html 200
 /map /index.html 200
 /search /index.html 200
+/cook/:id /index.html 200
 /cook/* /index.html 200
+/recipe/:id /index.html 200
 /recipe/* /index.html 200
 
 # the removed duplicate dish: any stale link lands on the app, not on a cached file (main 2026-12-04)
