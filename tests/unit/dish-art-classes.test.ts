@@ -31,7 +31,7 @@ describe('dish art classes', () => {
     }
   });
   it('pinned variants resolve to the right file (different dishes never share a name-hash variant)', () => {
-    const want: Record<string, string> = { 'wd-058': 'potato-side-1', 'wd-059': 'potato-side-2', 'hm-046': 'potato-side-3', 'hm-022': 'vegetable-side-1', 'tb-001': 'vegetable-side-1', 'hm-041': 'vegetable-side-2', 'tb-025': 'vegetable-side-2', 'tb-042': 'vegetable-side-2', 'hm-043': 'vegetable-side-3' };
+    const want: Record<string, string> = { 'wd-058': 'potato-side-1', 'wd-059': 'potato-side-2', 'hm-046': 'potato-side-3', 'hm-022': 'vegetable-side-1', 'tb-001': 'vegetable-side-1', 'hm-041': 'cabbage-tomato-bowl-1', 'tb-025': 'vegetable-side-2', 'tb-042': 'vegetable-side-2', 'hm-043': 'vegetable-side-3' };
     for (const [id, f] of Object.entries(want)) {
       expect(ART_VARIANT_BY_ID[id], id).toBe(Number(f.slice(-1)));
       expect(stoveCardImage({ id, name: 'x' + id, dishType: 'side' }), id).toBe(`/art/dish-types/dish-type-${f}.webp`);
