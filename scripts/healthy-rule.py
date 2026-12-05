@@ -1,155 +1,177 @@
 # -*- coding: utf-8 -*-
-"""Healthy tag - rule v4. Deterministic, per serving, applies to any recipe.
+"""Healthy rule v5 - the WHO/clinical standard, per serving.
 
-SOURCE OF TRUTH. This file is the independent reviewer's reference implementation,
-copied verbatim, plus one classifier fix the owner approved on 2026-12-05:
-«مفروم» no longer means red meat (minced onion, garlic, parsley and molokhia were
-counted as beef); «لحمة مفرومة» still matches لحم. Everything else is unchanged.
-The other changes are the matcher import path (same directory) and the __main__
-block, which reads the repo's dish JSONs instead of /tmp. Do not tune
-the rule to raise the count: fix the dish data instead.
+A serving is a full meal, so its ceiling is a third of the daily limit.
+
+R1 no deep frying, and no browning eggplant, potato or bread in oil
+R2 all fat counted (cheese, ghee, butter, cream, chicken skin, fatty meat, nuts,
+   olives, oil): total fat <= 25 g and saturated <= 10 g per serving
+R3 added sugar <= 5 g
+R4 sodium <= 700 mg per serving, salt included at 390 mg sodium per gram
+R5 <= 700 kcal and <= 200 g red meat per serving
+R6 the core ingredients (water and spices out) must be at least 50% vegetables,
+   legumes or light protein by weight - not bread, rice or pasta
+R7 starch >= 50 g per serving requires fibre >= 4 g
+
+Numbers come from scripts/nutrition-table.json (USDA FoodData Central per 100 g,
+with sourced piece/cup/spoon weights). An ingredient with no value in that table
+excludes the dish as missing data: unknown is never healthy.
 """
 import json, re, glob, sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 from healthy_rule_matcher import has, canon, norm
-from collections import Counter
 
-DENS = {'g':1.0,'kg':1000.0,'ml':1.0,'l':1000.0,'tbsp':15.0,'tsp':5.0,'cup':240.0,
-        'pinch':1.0,'handful':25.0,'can':400.0,'bunch':30.0,'clove':3.0,'slice':30.0}
-FATD = {'tbsp':14.0,'tsp':4.5,'cup':216.0,'ml':0.92,'l':920.0}
-PIECE = [(r'طماطم|بندوره',120),(r'بصل',100),(r'بيض',50),(r'جزر',80),(r'كوسه',150),(r'باذنجان',250),
- (r'فلفل',100),(r'بطاطس',150),(r'ليمون',60),(r'خيار',100),(r'فرخه|دجاج',1200),
- (r'لحم|كفته|بتلو|ضاني|ستيك',100),(r'سمك',150),(r'ثوم|توم',3),(r'جبن',110),(r'عيش|خبز|رغيف',100)]
-CUPD = [(r'دقيق|سمولينا',120),(r'ارز|رز|برغل|فريك|كسكس|شعريه|مكرونه',180),(r'سكر',200),
-        (r'جبن|موتزاريلا|شيدر|رومي|بارميزان',110)]
+TABLE = json.load(open(os.path.join(HERE, 'nutrition-table.json'), encoding='utf-8'))
+SALT_NA_PER_G = 390.0
+ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
+FOODS = [(re.compile(f['match']), f) for f in TABLE['foods']]
+PIECES = [(re.compile(p['match']), p) for p in TABLE['piece_grams']]
+CUPS = [(re.compile(c['match']), c['grams']) for c in TABLE['cup_grams']]
+TBSP = [(re.compile(t['match']), t['grams']) for t in TABLE['tbsp_grams']]
+TSP = [(re.compile(t['match']), t['grams']) for t in TABLE['tsp_grams']]
 
-def cls(n):
-    if has(n,'فسيخ|ملوحه|رنجه|انشوجه|سردين مملح|بطارخ'): return 'saltfish'
-    if has(n,'سجق|بسطرمه|مرقاز|لانشون|هوت دوج|سوسيس|سلامي|بيرجر|برجر|مورتاديلا|ناجتس'): return 'proc'
-    if has(n,'مخلل|طرشي|طراشي|كبيس'): return 'pickle'
-    if has(n,'مايونيز|بشاميل'): return 'mayo'
-    if has(n,'زيت') and has(n,'زيتون'): return 'oil'
-    if has(n,'زيت|سمن|زبده|مارجرين|قشطه|كريمه'): return 'oil'
-    if has(n,'طحينه|كاجو|جوز|لوز|فستق|بندق|صنوبر|سمسم|بذور|فول سوداني|مكسرات'): return 'nut'
-    if has(n,'زيتون'): return 'olive'
-    if has(n,'قريش|ريكوتا|لبنه'): return 'lean_cheese'
-    if has(n,'جبن|بارميزان|شيدر|موتزاريلا|حلوم|دمياطي|فيتا|ريكفورد'): return 'cheese'
-    if has(n,'سكر|عسل|دبس|قطر|شيره|شوكولاته|نوتيلا|مربي|حلاوه'): return 'sugar'
-    if has(n,'مرق|شوربه|ماجي|مكعبات مرق|مكعب مرق'): return 'broth'
-    if has(n,'حمام|بط|اوز'): return 'fatbird'
-    if has(n,'زبادي|لبن رايب'): return 'dairy'
-    if has(n,'بيض'): return 'egg'
-    if has(n,'فراخ|فرخه|دجاج|صدور|وراك'): return 'poultry'
-    if has(n,'سمك|جمبري|بلطي|بوري|سلمون|تونه|ماكريل|سردين|كابوريا|كاليماري'): return 'fish'
-    if has(n,'لحم|كفته|بتلو|ضاني|بقري|ستيك|ريش|كبده|عكاوي|كوارع|ممبار'): return 'red'
-    if has(n,'عدس|فول|حمص|فاصوليا|لوبيا|بسله|ترمس'): return 'legume'
-    if has(n,'ارز|رز|مكرونه|شعريه|عيش|خبز|دقيق|سمولينا|كسكس|بطاطس|نودلز|برغل|فريك|شوفان|تورتيلا|جلاش|بقسماط|نشا'): return 'starch'
-    if has(n,'فلفل اسود|فلفل ابيض|شطه|بابريكا|كمون|كركم|قرفه|بهار|زعتر|لورا|حبهان|مستكه|سماق|نعناع|زنجبيل|كاري|فانيليا|بيكنج|صودا'): return 'spice'
-    if has(n,'صلصه|معجون|صوص|عصير'): return 'sauce'
-    if has(n,'كوسه|كوسا|باذنجان|جزر|فلفل|سبانخ|باميه|كرنب|ملفوف|فاصوليا خضرا|بسله خضرا|بروكلي|قرنبيط|كرفس|مشروم|خيار|جرجير|سلق|لفت|شلجم|خرشوف|ملوخيه|ورق عنب|خبيزه|رجله|طماطم|بندوره|بصل اخضر|شمندر|بنجر|ذره'): return 'veg'
-    return 'other'
+WATER = re.compile(r'ميه|ماء|مياه|مغلي|شوربه للسلق|شورب للسلق|مرقه للسلق')
+SPICEY = re.compile(r'غار|روزماري|قرنفل|يانسون|زعفران|حبه البركه|لومي|لمون مجفف|فلفل حار|شطه|فلفل احمر مطحون|فلفل اسود|فلفل ابيض|كمون|كركم|قرفه|قرف|بهار|زعتر|لورا|حبهان|هيل|مستك|سماق|كاري|'
+                    r'اوريجانو|نعناع ناشف|نعناع مجفف|كزبر ناشف|كزبره ناشفه|شمر|ينسون|حلبه|محلب|جوزة الطيب|'
+                    r'بابريكا|شطه بودر|فانيليا|بيكنج|صودا|زنجبيل')
+NONFOOD = re.compile(r'اسياخ|اعواد اسنان|اعواد خشب|خيط|قماش|ورق زبده|ورق فويل')
+GARNISH = re.compile(r'للتزيين|للتقديم|لدهان|للدهان|للرش|رشه|اختياري|اختياريه|حسب الرغبه|حسب رغب|حسب العيله|حسب الحاجه')
+SALTISH = re.compile(r'(^| )ملح( |$)|ملح وفلفل|ملح حسب|رشه ملح|ملحه|ملح فلفل|ملح بحذر|ملح صلص|ملح خشن|ملح ناعم')
 
-def grams(it, c):
-    q = it.get('quantity'); u = norm(it.get('unit') or ''); n = norm(it.get('name'))
-    if q in (None,'',0): return None
+FRY_DEEP = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت|'
+                      r'(اقلي|اقله|نقلي|نقله|يقلي|يقله|تقلي|تقله|هنقلي|تحمير|نحمر|يحمر|تحمر|حمّر|محمر)[^.]{0,25}زيت')
+FRY_VEG = re.compile(r'(باذنجان|بطاطس|عيش|خبز|رغيف|ارغف)[^.]{0,25}(يتحمر|يتقلي|تحمير|محمر|مقلي)|'
+                     r'(حمّر|حمّري|تحمر|تحمير|اقلي|يقلي|نقلي|تقلي)[^.]{0,25}(باذنجان|بطاطس|عيش|خبز|رغيف|ارغف)')
+
+# groups for R6 / R5, matched on the ingredient name
+G_VEG = re.compile(r'طماطم|بندوره|بصل|كرات|ثوم|توم|جزر|كوس|باذنجان|فلفل|خيار|ملوخي|سبانخ|بقدونس|كزبر|شبت|'
+                   r'نعناع|جرجير|خس|سلق|خبيزه|رجله|بامي|كرنب|ملفوف|قرنبيط|بروكلي|كرفس|مشروم|فطر|ورق عنب|'
+                   r'لفت|شلجم|بنجر|شمندر|ذره|بسله خضرا|فاصوليا خضرا|كوسه|ليمون|خرشوف')
+G_LEGUME = re.compile(r'عدس|فول|حمص|فاصوليا|لوبيا|بسله|بسل|بازلاء|بازلا|ترمس')
+G_STARCH = re.compile(r'ارز|رز|مكرون|مكرونه|شعريه|لسان عصفور|نودلز|كسكس|برغل|فريك|شوفان|تورتيلا|جلاش|بسطيل|'
+                      r'بقسماط|نشا|دقيق|سمولينا|عيش|خبز|رغيف|ارغف|فينو|توست|بطاطس|بطاطا')
+G_LEAN = re.compile(r'فرخ|فراخ|دجاج|صدور|اوراك|وراك|شيش|بانيه|سمك|بوري|بلطي|سلمون|ماكريل|تون|جمبري|كابوريا|سبيط|'
+                    r'كاليماري|بيض|زبادي|لبن|حليب|قريش|ريكوتا|لبنه|جبن')
+G_RED = re.compile(r'لحم|كفته|بتلو|ضاني|بقري|ستيك|ريش|كبده|كبد|كوارع|ممبار|عكاوي')
+
+
+def food(name):
+    """Longest matching pattern wins, so «فلفل اسود» beats «فلفل» and «بطاطس» beats «بط»."""
+    best = None; best_len = -1
+    for pat, f in FOODS:
+        m = pat.search(name)
+        if m and len(m.group(0)) > best_len:
+            best, best_len = f, len(m.group(0))
+    return best
+
+
+def piece_grams(name):
+    for pat, p in PIECES:
+        if pat.search(name): return p
+    return None
+
+
+def spoon(table, name):
+    for pat, g in table:
+        if pat.search(name): return g
+    return None
+
+
+def grams(it, name):
+    """Edible grams for one ingredient line, or None when it cannot be known."""
+    q = it.get('quantity'); u = norm(it.get('unit') or '')
+    if q in (None, '', 0): return None
     try: q = float(q)
     except Exception: return None
-    if u in ('piece',''):
-        for pat,g in PIECE:
-            if re.search(pat,n): return q*g
-        return q*100.0
-    if u=='clove': return q*3.0
-    if u=='cup':
-        if c in ('oil','nut','olive'): return q*FATD['cup']
-        for pat,g in CUPD:
-            if re.search(pat,n): return q*g
-        return q*240.0
-    if c in ('oil','nut','olive') and u in FATD: return q*FATD[u]
-    return q*DENS.get(u,15.0)
+    if u in ('kg', 'kilo', 'كيلو'): return q * 1000.0
+    if u == 'g': return q
+    if u in ('l', 'liter', 'لتر'): return q * 1000.0
+    if u == 'ml': return q
+    if u == 'clove': return q * 3.0
+    if u == 'can': return q * 400.0
+    if u == 'bunch': return q * 30.0
+    if u == 'handful': return q * 25.0
+    if u == 'pinch': return q * 0.5
+    if u == 'slice': return q * 30.0
+    if u == 'tbsp': return q * (spoon(TBSP, name) or 15.0)
+    if u == 'tsp': return q * (spoon(TSP, name) or 2.5)
+    if u == 'cup': return q * (spoon(CUPS, name) or 240.0)
+    if u in ('piece', ''):
+        p = piece_grams(name)
+        if p: return q * p['grams'] * p.get('edible', 1.0)
+        return None
+    return None
 
-FRY_STRONG = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت|(اقلي|اقله|نقلي|نقله|يقلي|يقله|تقلي|تقله|هنقلي)[^.]{0,15}زيت')
-
-# Owner decision 2026-12-05 (via main), after review: these two are not healthy even
-# though they clear every rule threshold, so they are excluded by id. Nothing else is.
-OWNER_OUT = {'eg-027': 'حواوشي (عيش + لحمة مفرومة، الدهن الحقيقي مش محسوب)',
-             'wd-040': 'شوربة بصل فرنسية (خضار 50 ودهن 7 على الحد)'}
 
 def judge(d):
-    rec = d['recipe']; flags=[]
+    rec = d['recipe']; flags = []
     name = rec.get('name') or d.get('name') or ''
     srv = rec.get('servings') or 0
-    if not srv or srv < 1: srv=4; flags.append('servings مفقود')
-    M = dict(fat=0.,sugar=0.,red=0.,lean=0.,leg=0.,starch=0.,veg=0.,fcheese=0.,lcheese=0.,
-             proc=0.,saltfish=0.,pickle=0.,mayo=0.)
+    if not srv or srv < 1: srv = 4; flags.append('servings مفقود')
+    tot = dict(ZERO); grp = dict(veg=0., legume=0., starch=0., lean=0., red=0.)
+    core = 0.0
+    missing = []
     ings = rec.get('ingredients') or []
-    unknown_fat=False
     if not ings: flags.append('مفيش مكونات')
-    if has(name,'مخلل|طرشي|طراشي|كبيس'): M['pickle']+=999
-    if has(name,'فسيخ|ملوحه|رنجه'):      M['saltfish']+=999
-    if has(name,'سجق|بسطرمه|مرقاز|لانشون|ناجتس|برجر'): M['proc']+=999
-    if has(name,'مايونيز|بشاميل'):       M['mayo']+=999
     for it in ings:
-        n = it.get('name') or ''; c = cls(n); g = grams(it,c)
+        n = norm(it.get('name') or '')
+        if NONFOOD.search(n): continue
+        g = grams(it, n)
+        if SALTISH.search(n) and not re.search(r'مملح|مخلل', n):
+            if g is None:
+                missing.append(n + ' (ملح بلا كمية)'); continue
+            tot['na'] += g * SALT_NA_PER_G
+            continue
+        f = food(n)
+        if f is None:
+            if g is None: missing.append(n)
+            continue
         if g is None:
-            if c in ('oil','nut','olive'):
-                if c=='olive' or has(n,'دهان|للدهان|تزيين|للتزيين|رش|للرش|سطح'):
-                    g=5.0; flags.append('دهن للدهان بلا كمية (افترضنا 5جم): '+n)
-                else:
-                    unknown_fat=True; g=0.0; flags.append('دهن بكمية غير معروفة: '+n)
-            elif c in ('poultry','fish','egg','red','legume','starch','veg','dairy','cheese','lean_cheese','sugar'):
-                flags.append('كمية غير معروفة: '+n); g=0.0
-            else: g=0.0
-        pp = g/srv
-        if   c=='oil':        M['fat']+=pp
-        elif c=='nut':        M['fat']+=pp*0.55
-        elif c=='olive':      M['fat']+=pp*0.15
-        elif c=='lean_cheese':M['lcheese']+=pp
-        elif c=='cheese':     M['fcheese']+=pp
-        elif c=='sugar':      M['sugar']+=pp
-        elif c=='proc':       M['proc']+=pp
-        elif c=='saltfish':   M['saltfish']+=pp
-        elif c=='pickle':     M['pickle']+=pp
-        elif c=='mayo':       M['mayo']+=pp
-        elif c=='red':        M['red']+=pp
-        elif c in ('poultry','fish','egg','dairy'): M['lean']+=pp
-        elif c=='legume':     M['leg']+=pp
-        elif c=='starch':     M['starch']+=pp
-        elif c=='veg':        M['veg']+=pp
-    steps = norm(' '.join(s.get('instruction','') for s in (rec.get('steps') or [])))
-    fried = bool(FRY_STRONG.search(steps)) or has(name,'مقلي|بانيه') or any(has(i.get('name') or '','مقلي|بانيه') for i in ings)
-    M = {k:round(v,1) for k,v in M.items()}
-    res = dict(metrics=M, flags=flags, servings=srv, dishType=rec.get('dishType'))
-    def fail(code,txt): res.update(verdict='مش صحي',code=code,reason=txt); return res
-    if d.get('id') in OWNER_OUT:
-        return fail('owner','استثناء بقرار المالك: '+OWNER_OUT[d.get('id')])
-    if rec.get('dishType') in ('dessert','pastry'): return fail('shape','حلويات/معجنات')
-    if rec.get('dishType')=='fried':                return fail('fry','طبق مقلي')
-    if fried:                        return fail('fry','قلي غزير')
-    if M['proc']>0:                  return fail('proc','لحوم مصنعة')
-    if M['saltfish']>0:              return fail('salt','سمك مملح')
-    if M['pickle']>0:                return fail('pickle','مخلل/طرشي')
-    if M['mayo']>0:                  return fail('mayo','مايونيز/بشاميل')
-    if M['sugar']>5:                 return fail('sugar','سكر %sجم'%M['sugar'])
-    if M['fcheese']>40:              return fail('cheese','جبنة دسمة %sجم'%M['fcheese'])
-    if M['lcheese']>150:             return fail('lcheese','قريش/لبنة %sجم'%M['lcheese'])
-    if M['red']>120:                 return fail('red','لحمة حمرا %sجم'%M['red'])
-    if M['starch']>100:              return fail('starch','نشويات %sجم'%M['starch'])
-    if unknown_fat:                  return fail('data','دهن بكمية غير معروفة')
-    if M['fat']>10:                  return fail('fat','دهن مضاف %sجم'%M['fat'])
-    veg,lean,leg,st,fat = M['veg'],M['lean'],M['leg'],M['starch'],M['fat']
-    routes=[]
-    if veg>=60 or (veg>=50 and fat<=8): routes.append('خضار')
-    if leg>=80: routes.append('بقول')
-    if lean>=100 and (veg>=50 or st<=60): routes.append('بروتين خفيف')
-    if not routes:
-        if lean>=100: why='بروتين %sجم لوحده (خضار %s، نشويات %s)'%(lean,veg,st)
-        else: why='خضار %s، بروتين %s، بقول %s'%(veg,lean,leg)
-        return fail('support','مفيش سند: '+why)
-    res.update(verdict='صحي',code='ok',reason='سند: '+'+'.join(routes),route='+'.join(routes))
+            if WATER.search(n) or SPICEY.search(n) or GARNISH.search(n):
+                g = 0.0
+            else:
+                missing.append(n); continue
+        for k in tot: tot[k] += g * f[k] / 100.0
+        if WATER.search(n) or SPICEY.search(n): continue
+        core += g
+        pp = g
+        if G_STARCH.search(n):  grp['starch'] += pp
+        elif G_LEGUME.search(n): grp['legume'] += pp
+        elif G_RED.search(n):    grp['red'] += pp
+        elif G_LEAN.search(n):   grp['lean'] += pp
+        elif G_VEG.search(n):    grp['veg'] += pp
+    per = {k: round(v / srv, 1) for k, v in tot.items()}
+    steps = norm(' '.join(s.get('instruction', '') for s in (rec.get('steps') or [])))
+    res = dict(metrics=per, core=round(core, 1), grams={k: round(v / srv, 1) for k, v in grp.items()},
+               servings=srv, dishType=rec.get('dishType'), missing=missing, flags=flags)
+    def fail(code, txt): res.update(verdict='مش صحي', code=code, reason=txt); return res
+    if rec.get('dishType') in ('dessert', 'pastry'): return fail('R6', 'حلويات/معجنات')
+    if rec.get('dishType') == 'fried':               return fail('R1', 'طبق مقلي')
+    if FRY_DEEP.search(steps) or FRY_VEG.search(steps) or has(name, 'مقلي|بانيه|فرايد') \
+       or any(has(i.get('name') or '', 'مقلي|بانيه') for i in ings):
+        return fail('R1', 'قلي أو تحمير في زيت')
+    if missing: return fail('data', 'ناقص بيانات: ' + ', '.join(missing[:4]))
+    if per['fat'] > 25:    return fail('R2', 'الدهن الكلي %sجم للفرد' % per['fat'])
+    if per['sat'] > 10:    return fail('R2', 'الدهن المشبع %sجم للفرد' % per['sat'])
+    if per['sug'] > 5:     return fail('R3', 'سكر مضاف %sجم' % per['sug'])
+    if per['na'] > 700:    return fail('R4', 'صوديوم %sمج للفرد' % round(per['na']))
+    if per['kcal'] > 700:  return fail('R5', '%s سعرة للفرد' % round(per['kcal']))
+    if grp['red'] / srv > 200: return fail('R5', 'لحمة حمرا %sجم للفرد' % round(grp['red'] / srv))
+    if not core: return fail('data', 'مفيش وزن صافي')
+    share = (grp['veg'] + grp['legume'] + grp['lean']) / core
+    if share < 0.5:
+        return fail('R6', 'الخضار والبقول والبروتين %s%% من الوزن' % round(share * 100))
+    if grp['starch'] / srv >= 50 and per['fib'] < 4:
+        return fail('R7', 'نشويات %sجم وفايبر %sجم' % (round(grp['starch'] / srv), per['fib']))
+    res.update(verdict='صحي', code='ok',
+               reason='خضار+بقول+بروتين %s%% من الوزن، دهن %sجم، صوديوم %sمج' % (round(share * 100), per['fat'], round(per['na'])))
     return res
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+ROOT = os.path.dirname(HERE)
 DISH_DIR = os.path.join(ROOT, 'public', 'library', 'dish')
+
 
 def run():
     rows = []
@@ -158,16 +180,17 @@ def run():
         row = dict(j); row.update(id=d['id'], name=r.get('name'), cuisine=d.get('cuisine')); rows.append(row)
     return rows
 
-if __name__=='__main__':
+
+if __name__ == '__main__':
     rows = run()
     if '--json' in sys.argv:
-        json.dump(rows, sys.stdout, ensure_ascii=False)
-        sys.stdout.write('\n')
-        sys.exit(0)
-    H=[r for r in rows if r['verdict']=='صحي']
-    print('total',len(rows),'صحي',len(H),'مش صحي',len(rows)-len(H))
+        json.dump(rows, sys.stdout, ensure_ascii=False); sys.stdout.write('\n'); sys.exit(0)
+    from collections import Counter
+    H = [r for r in rows if r['verdict'] == 'صحي']
+    print('total', len(rows), 'صحي', len(H), 'مش صحي', len(rows) - len(H))
     print(Counter(r['code'] for r in rows).most_common())
-    print('flags:',sum(1 for r in rows if r['flags']))
-    print()
-    for r in sorted(H,key=lambda x:(x['dishType'] or '')):
-        print(' %-7s %-9s %-34s %s'%(r['id'],(r['dishType'] or ''),r['name'][:32],r['route']))
+    if '--missing' in sys.argv:
+        miss = Counter()
+        for r in rows:
+            for m in r.get('missing') or []: miss[m] += 1
+        for m, k in miss.most_common(): print(f'  {k:4} {m}')

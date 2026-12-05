@@ -1,0 +1,1584 @@
+{
+ "meta": {
+  "purpose": "Nutrition values for the healthy rule. Every value is per 100 g of the food as the recipe lists it (raw unless the entry says cooked/canned/dry).",
+  "source": "USDA FoodData Central (FoodData Central, per 100 g) and standard Egyptian portion weights; each entry carries its USDA description.",
+  "salt": "1 g salt = 390 mg sodium (salt is 39% sodium by weight). Sodium limit is 700 mg per serving, salt included.",
+  "units": "piece/cup/tbsp/tsp weights are edible grams unless edible < 1, which drops bones, pits or peel."
+ },
+ "piece_grams": [
+  {
+   "match": "موز",
+   "grams": 118,
+   "edible": 0.66,
+   "note": "one banana, peeled"
+  },
+  {
+   "match": "مكعب مرقه|مكعبات مرقه|مكعب مرق|مكعبات مرق",
+   "grams": 10,
+   "edible": 1.0,
+   "note": "one stock cube"
+  },
+  {
+   "match": "^(بط|اوز)( |$)",
+   "grams": 2000,
+   "edible": 0.65,
+   "note": "one duck/goose"
+  },
+  {
+   "match": "راس ثوم|راس توم|روسوم",
+   "grams": 40,
+   "edible": 1.0,
+   "note": "one garlic head"
+  },
+  {
+   "match": "^(بط|اوز|حمام)( |$)",
+   "grams": 300,
+   "edible": 0.65,
+   "note": "one pigeon; duck/goose scaled by the same entry"
+  },
+  {
+   "match": "فرخ|فراخ|دجاج",
+   "grams": 1200,
+   "edible": 0.65,
+   "note": "whole chicken, bones out"
+  },
+  {
+   "match": "صدور|صدر فراخ|فيليه",
+   "grams": 200,
+   "edible": 1.0,
+   "note": "one breast fillet"
+  },
+  {
+   "match": "اوراك|وراك|افخاذ",
+   "grams": 200,
+   "edible": 0.85,
+   "note": "thigh with skin and bone"
+  },
+  {
+   "match": "لحم|كفته|بتلو|ضاني|ستيك|ريش|كبده|كوارع|ممبار",
+   "grams": 100,
+   "edible": 1.0
+  },
+  {
+   "match": "سمك|بوري|بلطي|سلمون|ماكريل",
+   "grams": 150,
+   "edible": 0.9
+  },
+  {
+   "match": "جمبري|كابوريا|سبيط",
+   "grams": 150,
+   "edible": 1.0
+  },
+  {
+   "match": "طماطم|بندوره",
+   "grams": 123,
+   "edible": 1.0,
+   "note": "USDA medium tomato"
+  },
+  {
+   "match": "بصل اخضر",
+   "grams": 15,
+   "edible": 1.0
+  },
+  {
+   "match": "بصل|بصله",
+   "grams": 110,
+   "edible": 1.0,
+   "note": "USDA medium onion"
+  },
+  {
+   "match": "بيض",
+   "grams": 50,
+   "edible": 1.0,
+   "note": "USDA large egg, shell out"
+  },
+  {
+   "match": "جزر",
+   "grams": 61,
+   "edible": 1.0,
+   "note": "USDA medium carrot"
+  },
+  {
+   "match": "كوس",
+   "grams": 196,
+   "edible": 1.0,
+   "note": "USDA medium zucchini"
+  },
+  {
+   "match": "باذنجان",
+   "grams": 250,
+   "edible": 1.0,
+   "note": "one medium eggplant"
+  },
+  {
+   "match": "فلفل حار|شطه خضرا",
+   "grams": 15,
+   "edible": 1.0
+  },
+  {
+   "match": "فلفل",
+   "grams": 119,
+   "edible": 1.0,
+   "note": "USDA medium bell pepper"
+  },
+  {
+   "match": "بطاطس|بطاطا",
+   "grams": 150,
+   "edible": 1.0,
+   "note": "one medium potato"
+  },
+  {
+   "match": "ليمون",
+   "grams": 58,
+   "edible": 1.0,
+   "note": "USDA medium lemon"
+  },
+  {
+   "match": "خيار",
+   "grams": 100,
+   "edible": 1.0
+  },
+  {
+   "match": "ثوم|توم",
+   "grams": 3,
+   "edible": 1.0,
+   "note": "one clove"
+  },
+  {
+   "match": "جبن",
+   "grams": 110,
+   "edible": 1.0
+  },
+  {
+   "match": "عيش|خبز|رغيف|ارغف|فينو|توست",
+   "grams": 100,
+   "edible": 1.0,
+   "note": "one baladi loaf"
+  },
+  {
+   "match": "كرنب|ملفوف",
+   "grams": 900,
+   "edible": 1.0,
+   "note": "one cabbage head"
+  },
+  {
+   "match": "قرنبيط",
+   "grams": 600,
+   "edible": 1.0
+  },
+  {
+   "match": "كرفس",
+   "grams": 40,
+   "edible": 1.0,
+   "note": "one stalk"
+  },
+  {
+   "match": "بنجر|شمندر",
+   "grams": 82,
+   "edible": 1.0
+  },
+  {
+   "match": "لفت|شلجم",
+   "grams": 90,
+   "edible": 1.0
+  },
+  {
+   "match": "بامي",
+   "grams": 100,
+   "edible": 1.0
+  },
+  {
+   "match": "مشروم|فطر",
+   "grams": 18,
+   "edible": 1.0
+  },
+  {
+   "match": "بطاطا حلوة",
+   "grams": 150,
+   "edible": 1.0
+  },
+  {
+   "match": "اوراق لورا|ورق لورا|ورق غار|لورا",
+   "grams": 0.2,
+   "edible": 1.0
+  },
+  {
+   "match": "حبهان|هيل|مستك|قرفه|قرف|عود",
+   "grams": 1.0,
+   "edible": 1.0
+  }
+ ],
+ "cup_grams": [
+  {
+   "match": "ميه|ماء|مياه|مغلي|شورب|مرق|لبن|حليب|زبادي|عصير",
+   "grams": 240
+  },
+  {
+   "match": "زيت|سمن|زبده|قشط|كريم",
+   "grams": 216
+  },
+  {
+   "match": "سكر",
+   "grams": 200
+  },
+  {
+   "match": "دقيق|سمولينا|بقسماط|نشا",
+   "grams": 120
+  },
+  {
+   "match": "ارز|رز|برغل|فريك|كسكس",
+   "grams": 185,
+   "note": "dry"
+  },
+  {
+   "match": "مكرون|شعريه|لسان عصفور|نودلز",
+   "grams": 100,
+   "note": "dry"
+  },
+  {
+   "match": "عدس|فول|حمص|فاصوليا|لوبيا|بسله|بسل|بازلاء|ترمس",
+   "grams": 180
+  },
+  {
+   "match": "جبن|موتزاريلا|شيدر|رومي|بارميزان",
+   "grams": 110
+  },
+  {
+   "match": "مكسرات|جوز|لوز|فستق|بندق|كاجو|صنوبر|سمسم|بذور",
+   "grams": 130
+  },
+  {
+   "match": "بقدونس|كزبر|شبت|نعناع|جرجير|سبانخ|ملوخي|خس|ورق عنب|سلق",
+   "grams": 40
+  },
+  {
+   "match": "طماطم|بندوره|خيار|فلفل|جزر|كوس|باذنجان|بصل|بامي|كرنب|مشروم|فطر|بسله خضرا|فاصوليا خضرا|بازلاء",
+   "grams": 170
+  }
+ ],
+ "tbsp_grams": [
+  {
+   "match": "زيت|سمن|زبده|قشط",
+   "grams": 13.5
+  },
+  {
+   "match": "طحين|طحينه|عسل|دبس|مربي|حلاوه",
+   "grams": 15
+  },
+  {
+   "match": "سكر",
+   "grams": 12.5
+  },
+  {
+   "match": "مكسرات|جوز|لوز|فستق|بندق|كاجو|صنوبر|سمسم|بذور",
+   "grams": 9
+  },
+  {
+   "match": "ملح",
+   "grams": 17.0,
+   "note": "coarse salt spoon"
+  },
+  {
+   "match": "دقيق|سمولينا|نشا|بقسماط",
+   "grams": 8
+  },
+  {
+   "match": ".",
+   "grams": 15
+  }
+ ],
+ "tsp_grams": [
+  {
+   "match": "زيت|سمن|زبده|قشط",
+   "grams": 4.5
+  },
+  {
+   "match": "ملح",
+   "grams": 5.7
+  },
+  {
+   "match": "عسل|دبس|مربي",
+   "grams": 7
+  },
+  {
+   "match": "سكر",
+   "grams": 4.2
+  },
+  {
+   "match": ".",
+   "grams": 2.5
+  }
+ ],
+ "foods": [
+  {
+   "match": "اسياخ|اعواد اسنان|خيط|قماش|ورق زبده",
+   "usda": "Non-food (skewers, string, paper)",
+   "kcal": 0,
+   "fat": 0,
+   "sat": 0,
+   "na": 0,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "ميه|ماء|مياه|مغلي",
+   "usda": "Water, tap",
+   "kcal": 0,
+   "fat": 0,
+   "sat": 0,
+   "na": 0,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "ملح",
+   "usda": "Salt, table (sodium counted separately at 390 mg per gram)",
+   "kcal": 0,
+   "fat": 0,
+   "sat": 0,
+   "na": 0,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "جوزة الطيب|فلفل اسود|فلفل ابيض|كمون|كركم|قرفه|قرف|بهار|زعتر|لورا|غار|حبهان|هيل|مستك|سماق|كاري|اوريجانو|نعناع ناشف|نعناع مجفف|كزبر ناشف|كزبره ناشفه|شمر|ينسون|حلبه|محلب|بابريكا|شطه بودر|فانيليا|بيكنج|صودا|زنجبيل|روزماري|قرنفل|زعفران|حبه البركه|لومي|لمون مجفف",
+   "usda": "Spices, ground (negligible at recipe amounts)",
+   "kcal": 250,
+   "fat": 5.0,
+   "sat": 1.0,
+   "na": 60,
+   "fib": 20.0,
+   "sug": 0
+  },
+  {
+   "match": "فلفل اسود|فلفل ابيض|كمون|كركم|قرفه|قرف|بهار|زعتر|لورا|حبهان|هيل|مستك|سماق|كاري|اوريجانو|نعناع ناشف|نعناع مجفف|كزبر ناشف|كزبره ناشفه|شمر|ينسون|حلبه|محلب|جوزة الطيب|شطه بودر|بابريكا|هريسه فلفل|زنجبيل",
+   "usda": "Spices, ground (negligible at recipe amounts)",
+   "kcal": 250,
+   "fat": 5.0,
+   "sat": 1.0,
+   "na": 60,
+   "fib": 20.0,
+   "sug": 0
+  },
+  {
+   "match": "كريمه طبخ|كريم طبخ|كريمه خفق|كريم شانتي|قشط|قشطه",
+   "usda": "Cream, fluid, heavy whipping / cooking cream",
+   "kcal": 340,
+   "fat": 34.0,
+   "sat": 21.0,
+   "na": 38,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "مرقاز|نقانق",
+   "usda": "Sausage, beef, cured (processed meat)",
+   "kcal": 330,
+   "fat": 27.0,
+   "sat": 10.0,
+   "na": 1100,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "مخلل",
+   "usda": "Pickles, cucumber, sour",
+   "kcal": 11,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 1200,
+   "fib": 1.2,
+   "sug": 0
+  },
+  {
+   "match": "خس|خسه",
+   "usda": "Lettuce, cos or romaine, raw",
+   "kcal": 17,
+   "fat": 0.3,
+   "sat": 0,
+   "na": 8,
+   "fib": 2.1,
+   "sug": 0
+  },
+  {
+   "match": "مرقه",
+   "usda": "Soup, stock, chicken, prepared",
+   "kcal": 8,
+   "fat": 0.2,
+   "sat": 0.1,
+   "na": 350,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "مكعب مرقه|مكعبات مرقه|مكعب مرق",
+   "usda": "Soup, stock, chicken, prepared",
+   "kcal": 8,
+   "fat": 0.2,
+   "sat": 0.1,
+   "na": 350,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "ارنب",
+   "usda": "Rabbit, domesticated, meat only, raw",
+   "kcal": 136,
+   "fat": 5.5,
+   "sat": 1.6,
+   "na": 45,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "فجل",
+   "usda": "Radishes, raw",
+   "kcal": 16,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 39,
+   "fib": 1.6,
+   "sug": 0
+  },
+  {
+   "match": "موز",
+   "usda": "Bananas, raw",
+   "kcal": 89,
+   "fat": 0.3,
+   "sat": 0.1,
+   "na": 1,
+   "fib": 2.6,
+   "sug": 0
+  },
+  {
+   "match": "قرع|يقطين",
+   "usda": "Pumpkin, raw",
+   "kcal": 26,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 1,
+   "fib": 0.5,
+   "sug": 0
+  },
+  {
+   "match": "عجينه بيتزا|عجين|رقاق|ورقات بريك|سبرنج رول",
+   "usda": "Dough, pizza / pastry sheet, raw",
+   "kcal": 290,
+   "fat": 4.0,
+   "sat": 1.0,
+   "na": 500,
+   "fib": 2.0,
+   "sug": 1.0
+  },
+  {
+   "match": "زيت زيتون",
+   "usda": "Oil, olive, salad or cooking",
+   "kcal": 884,
+   "fat": 100,
+   "sat": 13.8,
+   "na": 2,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "زيت|سمن|زبده|مارجرين|شورتننج|قشط|كريم طبخ|كريمه|كريم شانتي",
+   "usda": "Oil, vegetable / butter, ghee (fat 100)",
+   "kcal": 884,
+   "fat": 100,
+   "sat": 30,
+   "na": 2,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "طحين|طحينه",
+   "usda": "Seeds, sesame butter, tahini",
+   "kcal": 595,
+   "fat": 53.8,
+   "sat": 7.5,
+   "na": 115,
+   "fib": 9.3,
+   "sug": 0
+  },
+  {
+   "match": "جوز هند|جوز الهند",
+   "usda": "Nuts, coconut meat, dried",
+   "kcal": 660,
+   "fat": 64.5,
+   "sat": 57.2,
+   "na": 37,
+   "fib": 16.3,
+   "sug": 0
+  },
+  {
+   "match": "فول سوداني|سوداني",
+   "usda": "Peanuts, all types, raw",
+   "kcal": 567,
+   "fat": 49.2,
+   "sat": 6.3,
+   "na": 18,
+   "fib": 8.5,
+   "sug": 0
+  },
+  {
+   "match": "جوز|عين جمل",
+   "usda": "Nuts, walnuts, english",
+   "kcal": 654,
+   "fat": 65.2,
+   "sat": 6.1,
+   "na": 2,
+   "fib": 6.7,
+   "sug": 0
+  },
+  {
+   "match": "لوز",
+   "usda": "Nuts, almonds",
+   "kcal": 579,
+   "fat": 49.9,
+   "sat": 3.8,
+   "na": 1,
+   "fib": 12.5,
+   "sug": 0
+  },
+  {
+   "match": "فستق",
+   "usda": "Nuts, pistachio nuts, raw",
+   "kcal": 560,
+   "fat": 45.3,
+   "sat": 5.6,
+   "na": 1,
+   "fib": 10.6,
+   "sug": 0
+  },
+  {
+   "match": "بندق",
+   "usda": "Nuts, hazelnuts",
+   "kcal": 628,
+   "fat": 60.8,
+   "sat": 4.5,
+   "na": 0,
+   "fib": 9.7,
+   "sug": 0
+  },
+  {
+   "match": "كاجو",
+   "usda": "Nuts, cashew nuts, raw",
+   "kcal": 553,
+   "fat": 43.8,
+   "sat": 7.8,
+   "na": 12,
+   "fib": 3.3,
+   "sug": 0
+  },
+  {
+   "match": "صنوبر",
+   "usda": "Nuts, pine nuts, dried",
+   "kcal": 673,
+   "fat": 68.4,
+   "sat": 4.9,
+   "na": 2,
+   "fib": 3.7,
+   "sug": 0
+  },
+  {
+   "match": "سمسم",
+   "usda": "Seeds, sesame seeds, whole, dried",
+   "kcal": 573,
+   "fat": 49.7,
+   "sat": 7.0,
+   "na": 11,
+   "fib": 11.8,
+   "sug": 0
+  },
+  {
+   "match": "مكسرات|بذور",
+   "usda": "Nuts, mixed",
+   "kcal": 607,
+   "fat": 54.0,
+   "sat": 6.0,
+   "na": 5,
+   "fib": 7.0,
+   "sug": 0
+  },
+  {
+   "match": "زبيب",
+   "usda": "Raisins, seedless",
+   "kcal": 299,
+   "fat": 0.5,
+   "sat": 0.1,
+   "na": 11,
+   "fib": 3.7,
+   "sug": 0
+  },
+  {
+   "match": "قريش|ريكوتا",
+   "usda": "Cheese, cottage, lowfat (Egyptian qareesh, fresh, unsalted)",
+   "kcal": 98,
+   "fat": 1.0,
+   "sat": 0.6,
+   "na": 30,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "لبنه",
+   "usda": "Cheese, labneh (strained yogurt, salted)",
+   "kcal": 160,
+   "fat": 11.0,
+   "sat": 7.0,
+   "na": 500,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "موتزاريلا|موزاريلا",
+   "usda": "Cheese, mozzarella, whole milk",
+   "kcal": 280,
+   "fat": 17.1,
+   "sat": 10.1,
+   "na": 627,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "رومي|بارميزان",
+   "usda": "Cheese, parmesan, hard (Egyptian roumy)",
+   "kcal": 392,
+   "fat": 26.9,
+   "sat": 17.4,
+   "na": 1529,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "شيدر",
+   "usda": "Cheese, cheddar",
+   "kcal": 403,
+   "fat": 33.1,
+   "sat": 21.1,
+   "na": 621,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "فيتا",
+   "usda": "Cheese, feta",
+   "kcal": 264,
+   "fat": 21.3,
+   "sat": 14.9,
+   "na": 917,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "حلوم",
+   "usda": "Cheese, halloumi",
+   "kcal": 330,
+   "fat": 25.0,
+   "sat": 17.0,
+   "na": 1200,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "جبن كريمي|جبنه كريمي|كريمي",
+   "usda": "Cheese, cream",
+   "kcal": 342,
+   "fat": 34.2,
+   "sat": 19.3,
+   "na": 314,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "جبن",
+   "usda": "Cheese, white, brined (Egyptian gibna beida)",
+   "kcal": 260,
+   "fat": 21.0,
+   "sat": 13.0,
+   "na": 1100,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "زبادي|لبن رايب|رائب|تزاتزيكي",
+   "usda": "Yogurt, plain, whole milk",
+   "kcal": 61,
+   "fat": 3.3,
+   "sat": 2.1,
+   "na": 46,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "لبن|حليب",
+   "usda": "Milk, whole, 3.25% milkfat",
+   "kcal": 61,
+   "fat": 3.3,
+   "sat": 2.1,
+   "na": 43,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "(?<!أ)بيض",
+   "usda": "Egg, whole, raw, fresh",
+   "kcal": 143,
+   "fat": 9.5,
+   "sat": 3.1,
+   "na": 142,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "صدور|صدر فراخ|فيليه|مخلي",
+   "usda": "Chicken, broilers, breast, meat only, raw",
+   "kcal": 120,
+   "fat": 2.6,
+   "sat": 0.6,
+   "na": 45,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "كبده فراخ",
+   "usda": "Chicken, liver, raw",
+   "kcal": 119,
+   "fat": 4.8,
+   "sat": 1.6,
+   "na": 71,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "اوراك|وراك|افخاذ",
+   "usda": "Chicken, broilers, thigh, meat and skin, raw",
+   "kcal": 211,
+   "fat": 15.5,
+   "sat": 4.4,
+   "na": 86,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "فرخ|فراخ|دجاج|شيش|بانيه",
+   "usda": "Chicken, broilers, whole, meat and skin, raw",
+   "kcal": 215,
+   "fat": 15.0,
+   "sat": 4.3,
+   "na": 70,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "حمام",
+   "usda": "Pigeon, squab, meat and skin, raw",
+   "kcal": 294,
+   "fat": 22.0,
+   "sat": 6.0,
+   "na": 80,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "بط|اوز",
+   "usda": "Duck, domesticated, meat and skin, raw",
+   "kcal": 404,
+   "fat": 39.3,
+   "sat": 13.0,
+   "na": 63,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "سلمون",
+   "usda": "Fish, salmon, Atlantic, farmed, raw",
+   "kcal": 208,
+   "fat": 13.4,
+   "sat": 3.1,
+   "na": 59,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "ماكريل",
+   "usda": "Fish, mackerel, Atlantic, raw",
+   "kcal": 205,
+   "fat": 13.9,
+   "sat": 3.3,
+   "na": 90,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "سردين",
+   "usda": "Fish, sardine, Atlantic, canned in oil",
+   "kcal": 208,
+   "fat": 11.5,
+   "sat": 1.5,
+   "na": 505,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "تون|تونه",
+   "usda": "Fish, tuna, light, canned in oil, drained",
+   "kcal": 197,
+   "fat": 8.9,
+   "sat": 1.4,
+   "na": 350,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "جمبري|كابوريا|سبيط|كاليماري",
+   "usda": "Crustaceans, shrimp, mixed species, raw",
+   "kcal": 99,
+   "fat": 0.3,
+   "sat": 0.1,
+   "na": 111,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "سمك|بوري|بلطي|دنيس|قاروص",
+   "usda": "Fish, white, mixed species, raw (bouri, bolti)",
+   "kcal": 117,
+   "fat": 4.5,
+   "sat": 1.0,
+   "na": 60,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "رنج|فسيخ|ملوح",
+   "usda": "Fish, herring, salted",
+   "kcal": 217,
+   "fat": 14.0,
+   "sat": 3.0,
+   "na": 1600,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "لحم|كفته|بتلو|ضاني|بقري|ستيك|ريش|كبد",
+   "usda": "Beef, ground, regular, raw (Egyptian lean-trimmed ~10% fat)",
+   "kcal": 214,
+   "fat": 14.0,
+   "sat": 5.5,
+   "na": 66,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "كبده|كبد",
+   "usda": "Beef, liver, raw",
+   "kcal": 135,
+   "fat": 3.6,
+   "sat": 1.2,
+   "na": 69,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "كوارع|ممبار|عكاوي",
+   "usda": "Beef, shank, meat and fat, raw",
+   "kcal": 165,
+   "fat": 10.0,
+   "sat": 3.6,
+   "na": 70,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "لحم|كفته|بتلو|ضاني|بقري|ستيك|ريش|كبد",
+   "usda": "Beef, round, separable lean and fat, raw",
+   "kcal": 200,
+   "fat": 12.0,
+   "sat": 4.5,
+   "na": 60,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "سجق|بسطرم|مرقاز|لانشون|هوت دوج|سوسيس|سلامي|برجر|ناجتس|مورتاديلا",
+   "usda": "Sausage, beef, pork, cured (processed meat)",
+   "kcal": 330,
+   "fat": 27.0,
+   "sat": 10.0,
+   "na": 1100,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "عدس",
+   "usda": "Lentils, mature seeds, cooked, boiled",
+   "kcal": 116,
+   "fat": 0.4,
+   "sat": 0.1,
+   "na": 2,
+   "fib": 7.9,
+   "sug": 0
+  },
+  {
+   "match": "فول",
+   "usda": "Broadbeans (fava beans), mature seeds, cooked",
+   "kcal": 110,
+   "fat": 0.4,
+   "sat": 0.1,
+   "na": 5,
+   "fib": 5.4,
+   "sug": 0
+  },
+  {
+   "match": "حمص",
+   "usda": "Chickpeas, mature seeds, cooked, boiled",
+   "kcal": 164,
+   "fat": 2.6,
+   "sat": 0.3,
+   "na": 7,
+   "fib": 7.6,
+   "sug": 0
+  },
+  {
+   "match": "فاصوليا خضرا|فاصوليا خضراء|فاصوليا بيضا|فاصوليا حمرا|فاصوليا بيضاء|فاصوليا حمراء|فاصوليا سودا|فاصوليا",
+   "usda": "Beans, snap/white/red, cooked, boiled",
+   "kcal": 127,
+   "fat": 0.5,
+   "sat": 0.1,
+   "na": 6,
+   "fib": 6.3,
+   "sug": 0
+  },
+  {
+   "match": "لوبيا",
+   "usda": "Cowpeas, catjang, cooked, boiled",
+   "kcal": 117,
+   "fat": 0.6,
+   "sat": 0.2,
+   "na": 5,
+   "fib": 6.5,
+   "sug": 0
+  },
+  {
+   "match": "بسله|بسل|بازلاء|بازلا",
+   "usda": "Peas, green, cooked, boiled",
+   "kcal": 84,
+   "fat": 0.2,
+   "sat": 0.0,
+   "na": 3,
+   "fib": 5.5,
+   "sug": 0
+  },
+  {
+   "match": "ترمس",
+   "usda": "Lupins, mature seeds, cooked, boiled",
+   "kcal": 119,
+   "fat": 2.9,
+   "sat": 0.3,
+   "na": 4,
+   "fib": 5.0,
+   "sug": 0
+  },
+  {
+   "match": "سكر بني|سكر",
+   "usda": "Sugars, granulated",
+   "kcal": 387,
+   "fat": 0,
+   "sat": 0,
+   "na": 1,
+   "fib": 0,
+   "sug": 100
+  },
+  {
+   "match": "عسل|نحل",
+   "usda": "Honey",
+   "kcal": 304,
+   "fat": 0,
+   "sat": 0,
+   "na": 4,
+   "fib": 0,
+   "sug": 82
+  },
+  {
+   "match": "دبس|قطر|شيره|شربات|شير",
+   "usda": "Molasses / sugar syrup",
+   "kcal": 260,
+   "fat": 0,
+   "sat": 0,
+   "na": 20,
+   "fib": 0,
+   "sug": 65
+  },
+  {
+   "match": "شوكولات|كاكاو",
+   "usda": "Chocolate, dark, 70-85% cacao",
+   "kcal": 598,
+   "fat": 42.6,
+   "sat": 24.5,
+   "na": 20,
+   "fib": 10.9,
+   "sug": 23
+  },
+  {
+   "match": "مربي|مربى",
+   "usda": "Jams and preserves",
+   "kcal": 278,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 32,
+   "fib": 1.1,
+   "sug": 48
+  },
+  {
+   "match": "حلاوه|حلاوة",
+   "usda": "Halva, sesame",
+   "kcal": 516,
+   "fat": 30.0,
+   "sat": 5.0,
+   "na": 80,
+   "fib": 5.0,
+   "sug": 40
+  },
+  {
+   "match": "خمير|خميره",
+   "usda": "Leavening agents, yeast, baker's, active dry",
+   "kcal": 325,
+   "fat": 7.6,
+   "sat": 1.0,
+   "na": 51,
+   "fib": 26.9,
+   "sug": 0
+  },
+  {
+   "match": "مرق|مكعب|ماجي|شورب",
+   "usda": "Soup, stock, chicken, prepared",
+   "kcal": 8,
+   "fat": 0.2,
+   "sat": 0.1,
+   "na": 350,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "عيش بلدي|خبز بلدي|رغيف بلدي|ارغف بلدي|عيش|خبز|رغيف|ارغف|فينو|توست",
+   "usda": "Bread, pita, whole wheat (baladi)",
+   "kcal": 265,
+   "fat": 3.2,
+   "sat": 0.7,
+   "na": 490,
+   "fib": 2.7,
+   "sug": 1.0
+  },
+  {
+   "match": "بقسماط",
+   "usda": "Bread crumbs, dry, grated",
+   "kcal": 395,
+   "fat": 5.3,
+   "sat": 1.2,
+   "na": 732,
+   "fib": 4.5,
+   "sug": 0
+  },
+  {
+   "match": "ارز|رز",
+   "usda": "Rice, white, long-grain, regular, dry",
+   "kcal": 360,
+   "fat": 0.7,
+   "sat": 0.2,
+   "na": 5,
+   "fib": 1.3,
+   "sug": 0
+  },
+  {
+   "match": "مكرون|مكرونه|شعريه|لسان عصفور|نودلز",
+   "usda": "Pasta, dry, unenriched",
+   "kcal": 371,
+   "fat": 1.5,
+   "sat": 0.3,
+   "na": 6,
+   "fib": 3.2,
+   "sug": 0
+  },
+  {
+   "match": "كسكس",
+   "usda": "Couscous, dry",
+   "kcal": 376,
+   "fat": 0.6,
+   "sat": 0.1,
+   "na": 10,
+   "fib": 5.0,
+   "sug": 0
+  },
+  {
+   "match": "برغل",
+   "usda": "Bulgur, dry",
+   "kcal": 342,
+   "fat": 1.3,
+   "sat": 0.2,
+   "na": 17,
+   "fib": 12.5,
+   "sug": 0
+  },
+  {
+   "match": "فريك",
+   "usda": "Wheat, freekeh, dry",
+   "kcal": 350,
+   "fat": 2.0,
+   "sat": 0.4,
+   "na": 5,
+   "fib": 11.0,
+   "sug": 0
+  },
+  {
+   "match": "شوفان",
+   "usda": "Oats",
+   "kcal": 389,
+   "fat": 6.9,
+   "sat": 1.2,
+   "na": 2,
+   "fib": 10.6,
+   "sug": 0
+  },
+  {
+   "match": "دقيق|سمولينا",
+   "usda": "Wheat flour, white, all-purpose",
+   "kcal": 364,
+   "fat": 1.0,
+   "sat": 0.2,
+   "na": 2,
+   "fib": 2.7,
+   "sug": 0
+  },
+  {
+   "match": "نشا",
+   "usda": "Cornstarch",
+   "kcal": 381,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 9,
+   "fib": 0.9,
+   "sug": 0
+  },
+  {
+   "match": "جلاش|بسطيل|تورتيلا",
+   "usda": "Pastry, phyllo dough",
+   "kcal": 299,
+   "fat": 6.0,
+   "sat": 1.4,
+   "na": 483,
+   "fib": 1.9,
+   "sug": 0
+  },
+  {
+   "match": "بطاطا حلوة",
+   "usda": "Sweet potato, cooked, boiled",
+   "kcal": 76,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 27,
+   "fib": 2.5,
+   "sug": 0
+  },
+  {
+   "match": "بطاطس",
+   "usda": "Potatoes, boiled, cooked without skin",
+   "kcal": 87,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 4,
+   "fib": 1.8,
+   "sug": 0
+  },
+  {
+   "match": "طماطم|بندوره|صلصه|صلصة|معجون طماطم|باستا|عصير طماطم",
+   "usda": "Tomatoes, red, ripe, raw / paste",
+   "kcal": 24,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 30,
+   "fib": 1.4,
+   "sug": 0
+  },
+  {
+   "match": "بصل|كرات",
+   "usda": "Onions, raw",
+   "kcal": 40,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 4,
+   "fib": 1.7,
+   "sug": 0
+  },
+  {
+   "match": "ثوم|توم",
+   "usda": "Garlic, raw",
+   "kcal": 149,
+   "fat": 0.5,
+   "sat": 0.1,
+   "na": 17,
+   "fib": 2.1,
+   "sug": 0
+  },
+  {
+   "match": "جزر",
+   "usda": "Carrots, raw",
+   "kcal": 41,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 69,
+   "fib": 2.8,
+   "sug": 0
+  },
+  {
+   "match": "كوس",
+   "usda": "Squash, summer, zucchini, includes skin, raw",
+   "kcal": 17,
+   "fat": 0.3,
+   "sat": 0.1,
+   "na": 8,
+   "fib": 1.0,
+   "sug": 0
+  },
+  {
+   "match": "باذنجان",
+   "usda": "Eggplant, raw",
+   "kcal": 25,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 2,
+   "fib": 3.0,
+   "sug": 0
+  },
+  {
+   "match": "فلفل حار|شطه",
+   "usda": "Peppers, hot chili, red, raw",
+   "kcal": 40,
+   "fat": 0.4,
+   "sat": 0,
+   "na": 9,
+   "fib": 1.5,
+   "sug": 0
+  },
+  {
+   "match": "فلفل",
+   "usda": "Peppers, sweet, red, raw",
+   "kcal": 26,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 4,
+   "fib": 1.7,
+   "sug": 0
+  },
+  {
+   "match": "خيار",
+   "usda": "Cucumber, with peel, raw",
+   "kcal": 15,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 2,
+   "fib": 0.5,
+   "sug": 0
+  },
+  {
+   "match": "ملوخي",
+   "usda": "Jute, potherb, raw (molokhia)",
+   "kcal": 34,
+   "fat": 0.3,
+   "sat": 0,
+   "na": 8,
+   "fib": 2.5,
+   "sug": 0
+  },
+  {
+   "match": "سبانخ",
+   "usda": "Spinach, raw",
+   "kcal": 23,
+   "fat": 0.4,
+   "sat": 0.1,
+   "na": 79,
+   "fib": 2.2,
+   "sug": 0
+  },
+  {
+   "match": "بقدونس",
+   "usda": "Parsley, fresh",
+   "kcal": 36,
+   "fat": 0.8,
+   "sat": 0.1,
+   "na": 56,
+   "fib": 3.3,
+   "sug": 0
+  },
+  {
+   "match": "كزبر خضرا|كزبر",
+   "usda": "Coriander (cilantro) leaves, raw",
+   "kcal": 23,
+   "fat": 0.5,
+   "sat": 0,
+   "na": 46,
+   "fib": 2.8,
+   "sug": 0
+  },
+  {
+   "match": "شبت",
+   "usda": "Dill weed, fresh",
+   "kcal": 43,
+   "fat": 1.1,
+   "sat": 0.1,
+   "na": 61,
+   "fib": 2.1,
+   "sug": 0
+  },
+  {
+   "match": "نعناع",
+   "usda": "Peppermint, fresh",
+   "kcal": 70,
+   "fat": 0.9,
+   "sat": 0.2,
+   "na": 31,
+   "fib": 8.0,
+   "sug": 0
+  },
+  {
+   "match": "جرجير",
+   "usda": "Arugula, raw",
+   "kcal": 25,
+   "fat": 0.7,
+   "sat": 0.1,
+   "na": 27,
+   "fib": 1.6,
+   "sug": 0
+  },
+  {
+   "match": "خس",
+   "usda": "Lettuce, cos or romaine, raw",
+   "kcal": 17,
+   "fat": 0.3,
+   "sat": 0,
+   "na": 8,
+   "fib": 2.1,
+   "sug": 0
+  },
+  {
+   "match": "سلق|خبيزه|رجله",
+   "usda": "Chard / mallow leaves, raw",
+   "kcal": 19,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 213,
+   "fib": 1.6,
+   "sug": 0
+  },
+  {
+   "match": "بامي",
+   "usda": "Okra, raw",
+   "kcal": 33,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 7,
+   "fib": 3.2,
+   "sug": 0
+  },
+  {
+   "match": "كرنب|ملفوف",
+   "usda": "Cabbage, raw",
+   "kcal": 25,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 18,
+   "fib": 2.5,
+   "sug": 0
+  },
+  {
+   "match": "قرنبيط",
+   "usda": "Cauliflower, raw",
+   "kcal": 25,
+   "fat": 0.3,
+   "sat": 0.1,
+   "na": 30,
+   "fib": 2.0,
+   "sug": 0
+  },
+  {
+   "match": "بروكلي",
+   "usda": "Broccoli, raw",
+   "kcal": 34,
+   "fat": 0.4,
+   "sat": 0,
+   "na": 33,
+   "fib": 2.6,
+   "sug": 0
+  },
+  {
+   "match": "كرفس",
+   "usda": "Celery, raw",
+   "kcal": 16,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 80,
+   "fib": 1.6,
+   "sug": 0
+  },
+  {
+   "match": "مشروم|فطر",
+   "usda": "Mushrooms, white, raw",
+   "kcal": 22,
+   "fat": 0.3,
+   "sat": 0,
+   "na": 5,
+   "fib": 1.0,
+   "sug": 0
+  },
+  {
+   "match": "ورق عنب",
+   "usda": "Grape leaves, raw",
+   "kcal": 93,
+   "fat": 2.1,
+   "sat": 0.3,
+   "na": 9,
+   "fib": 4.0,
+   "sug": 0
+  },
+  {
+   "match": "لفت|شلجم",
+   "usda": "Turnips, raw",
+   "kcal": 28,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 67,
+   "fib": 1.8,
+   "sug": 0
+  },
+  {
+   "match": "بنجر|شمندر",
+   "usda": "Beets, raw",
+   "kcal": 43,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 78,
+   "fib": 2.8,
+   "sug": 0
+  },
+  {
+   "match": "ذره",
+   "usda": "Corn, sweet, yellow, raw",
+   "kcal": 86,
+   "fat": 1.4,
+   "sat": 0.2,
+   "na": 15,
+   "fib": 2.7,
+   "sug": 0
+  },
+  {
+   "match": "ليمون",
+   "usda": "Lemons, raw, without peel",
+   "kcal": 29,
+   "fat": 0.3,
+   "sat": 0,
+   "na": 2,
+   "fib": 2.8,
+   "sug": 0
+  },
+  {
+   "match": "خل( |$)",
+   "usda": "Vinegar, distilled",
+   "kcal": 21,
+   "fat": 0,
+   "sat": 0,
+   "na": 2,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "صويا|تيرياكي|سيراتشا|هوت صوص",
+   "usda": "Soy sauce, made from soy and wheat",
+   "kcal": 53,
+   "fat": 0.1,
+   "sat": 0,
+   "na": 5493,
+   "fib": 0.8,
+   "sug": 0
+  },
+  {
+   "match": "صوص سمك",
+   "usda": "Fish sauce",
+   "kcal": 35,
+   "fat": 0,
+   "sat": 0,
+   "na": 7851,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "بستو",
+   "usda": "Pesto sauce",
+   "kcal": 450,
+   "fat": 45.0,
+   "sat": 7.0,
+   "na": 900,
+   "fib": 2.0,
+   "sug": 0
+  },
+  {
+   "match": "صلص حار|شطه|هريسه",
+   "usda": "Pepper sauce / harissa",
+   "kcal": 40,
+   "fat": 1.0,
+   "sat": 0.2,
+   "na": 2000,
+   "fib": 3.0,
+   "sug": 0
+  },
+  {
+   "match": "زيتون",
+   "usda": "Olives, ripe, canned",
+   "kcal": 115,
+   "fat": 10.7,
+   "sat": 1.4,
+   "na": 735,
+   "fib": 3.2,
+   "sug": 0
+  },
+  {
+   "match": "مخلل|طرشي|طراشي|كبيس",
+   "usda": "Pickles, cucumber, sour",
+   "kcal": 11,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 1200,
+   "fib": 1.2,
+   "sug": 0
+  },
+  {
+   "match": "مايونيز",
+   "usda": "Salad dressing, mayonnaise, regular",
+   "kcal": 680,
+   "fat": 75.0,
+   "sat": 12.0,
+   "na": 635,
+   "fib": 0,
+   "sug": 0
+  },
+  {
+   "match": "بشاميل",
+   "usda": "White sauce (bechamel), prepared",
+   "kcal": 130,
+   "fat": 9.0,
+   "sat": 5.5,
+   "na": 300,
+   "fib": 0.3,
+   "sug": 0
+  },
+  {
+   "match": "فانيليا|بيكنج|صودا|بيكنج باودر|بيكنج بودر",
+   "usda": "Leavening / flavouring, negligible",
+   "kcal": 0,
+   "fat": 0,
+   "sat": 0,
+   "na": 0,
+   "fib": 0,
+   "sug": 0
+  }
+ ]
+}
