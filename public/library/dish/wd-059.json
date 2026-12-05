@@ -22,8 +22,8 @@
       },
       {
         "name": "مكعب مرق فراخ",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

@@ -74,8 +74,8 @@
       },
       {
         "name": "ملح",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

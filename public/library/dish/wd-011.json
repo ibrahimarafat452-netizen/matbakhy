@@ -53,9 +53,25 @@
         "optional": false
       },
       {
-        "name": "عصير نص ليمونة وملح وفلفل أسود",
-        "quantity": null,
-        "unit": null,
+        "name": "عصير ليمون",
+        "quantity": 1.5,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.25,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

@@ -70,8 +70,8 @@
       },
       {
         "name": "رغيف خبز قمح محمص ومتقطع",
-        "quantity": null,
-        "unit": null,
+        "quantity": 60,
+        "unit": "g",
         "ingredientType": "selected",
         "core": false,
         "optional": false

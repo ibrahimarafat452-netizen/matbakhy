@@ -14,8 +14,8 @@
     "ingredients": [
       {
         "name": "عبوة مكرونة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 400,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

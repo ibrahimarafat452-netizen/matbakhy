@@ -69,9 +69,17 @@
         "optional": false
       },
       {
-        "name": "ملح وفلفل حار حسب الرغبة",
-        "quantity": null,
-        "unit": null,
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "شطة",
+        "quantity": 1,
+        "unit": "pinch",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

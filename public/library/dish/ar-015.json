@@ -61,9 +61,27 @@
         "optional": false
       },
       {
-        "name": "بقدونس ونعناع وطماطم مفرومة وزيت زيتون",
-        "quantity": null,
-        "unit": null,
+        "name": "طماطم",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتزيين"
+      },
+      {
+        "name": "بقدونس ونعناع",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للتزيين"
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 1,
+        "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false,

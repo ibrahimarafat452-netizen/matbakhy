@@ -49,8 +49,8 @@
       },
       {
         "name": "شطة مجروشة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false,
@@ -66,16 +66,16 @@
       },
       {
         "name": "ملح",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
       },
       {
         "name": "فلفل أسود",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true

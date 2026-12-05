@@ -48,8 +48,8 @@
       },
       {
         "name": "صلصة بيتزا",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
         "optional": false,
@@ -75,8 +75,8 @@
       },
       {
         "name": "سميد (لبطانة الصينية)",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true

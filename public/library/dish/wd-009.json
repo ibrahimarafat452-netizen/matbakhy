@@ -101,17 +101,33 @@
         "optional": false
       },
       {
-        "name": "فلفل أحمر وأخضر وبصلة متقطعين",
-        "quantity": null,
-        "unit": null,
+        "name": "فلفل أحمر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل أخضر",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصلة",
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "selected",
         "core": true,
         "optional": false
       },
       {
         "name": "أرغفة تورتيلا أو عيش شامي للتقديم",
-        "quantity": null,
-        "unit": null,
+        "quantity": 3,
+        "unit": "piece",
         "ingredientType": "selected",
         "core": true,
         "optional": false

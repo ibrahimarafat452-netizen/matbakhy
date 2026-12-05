@@ -69,9 +69,17 @@
         "optional": false
       },
       {
-        "name": "فلفل حار وفلفل رومي حلقات",
-        "quantity": null,
-        "unit": null,
+        "name": "فلفل رومي",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل حار",
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "selected",
         "core": false,
         "optional": false

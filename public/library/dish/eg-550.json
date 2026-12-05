@@ -97,32 +97,32 @@
       },
       {
         "name": "كمون",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
       },
       {
         "name": "فلفل أسود",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
       },
       {
         "name": "ملح",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
       },
       {
         "name": "مية مغلية",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1.5,
+        "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
         "optional": false,

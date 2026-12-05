@@ -14,8 +14,8 @@
     "ingredients": [
       {
         "name": "لفة جلاش (رقائق)",
-        "quantity": null,
-        "unit": null,
+        "quantity": 500,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false

@@ -31,8 +31,8 @@
       },
       {
         "name": "ثوم مفروم",
-        "quantity": null,
-        "unit": null,
+        "quantity": 3,
+        "unit": "clove",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
@@ -72,24 +72,24 @@
       },
       {
         "name": "روزماري",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
       },
       {
         "name": "كمون مطحون",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
       },
       {
         "name": "شطة ناعمة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
@@ -105,8 +105,8 @@
       },
       {
         "name": "ملح",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.75,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

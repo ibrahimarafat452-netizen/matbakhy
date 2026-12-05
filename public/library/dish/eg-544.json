@@ -30,8 +30,8 @@
       },
       {
         "name": "عصير ليمون للسلق",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": true,
         "optional": false,
@@ -55,24 +55,24 @@
       },
       {
         "name": "بقدونس للتزيين",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
       },
       {
         "name": "ملح",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
       },
       {
         "name": "فلفل أسود",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true

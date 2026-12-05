@@ -66,8 +66,8 @@
       },
       {
         "name": "شوربة لحمة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
         "optional": false,

@@ -74,16 +74,16 @@
       },
       {
         "name": "فلفل أسود",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.25,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
       },
       {
         "name": "ملح",
-        "quantity": null,
-        "unit": null,
+        "quantity": 0.5,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false

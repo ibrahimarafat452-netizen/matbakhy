@@ -61,9 +61,36 @@
         "optional": false
       },
       {
-        "name": "كاكاو وسكر وقشطة ولبن بنسب متساوية",
-        "quantity": null,
-        "unit": null,
+        "name": "كاكاو",
+        "quantity": 2,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "سكر",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "قشطة",
+        "quantity": 4,
+        "unit": "tbsp",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false,
+        "note": "للحشو"
+      },
+      {
+        "name": "لبن",
+        "quantity": 0.5,
+        "unit": "cup",
         "ingredientType": "selected",
         "core": false,
         "optional": false,
@@ -71,8 +98,8 @@
       },
       {
         "name": "مكسرات للتزيين",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false
