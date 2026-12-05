@@ -1,7 +1,7 @@
 // On-phone matching (N4). When the server cannot be reached, the same matching code the server uses runs here
 // against the cached library index and dish files, so a cook still ends on a dish. Order of fallbacks:
 //   1. library match on the phone (index + dish files, served from the service worker cache when offline)
-//   2. dishes already saved on the phone (recipe cache, favorites, history)
+//   2. dishes already saved on the phone (recipe cache, favorites, history) - only when the index itself cannot be read
 import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
@@ -74,17 +74,19 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   return { strong, near: near.slice(0, 6), ctx, dropped: m.dropped };
 }
 
-/** Dishes already on the phone, newest first, that fit the meal when possible. */
-export function savedDishes(meal?: string, limit = 3): Recipe[] {
+/** Dishes already on the phone, newest first, that fit the meal when possible. `exclude` is the names already shown:
+ *  the same exclusion the matcher applies, so «غيّرها» can never be handed a card it already has (main 2026-12-06). */
+export function savedDishes(meal?: string, limit = 3, exclude: readonly string[] = []): Recipe[] {
   // A dessert saved on the phone is not a meal answer either (owner 2026-12-05): the fallback keeps the same rule.
-  const all = cachedRecipes().filter((r) => Array.isArray(r.steps) && r.steps.length && !haramHit(dishText(r as Recipe)) && allowedOnMealRoute(r));
+  const skip = new Set(exclude.map((n) => (n ?? '').trim()));
+  const all = cachedRecipes().filter((r) => Array.isArray(r.steps) && r.steps.length && !skip.has((r.name ?? '').trim()) && !haramHit(dishText(r as Recipe)) && allowedOnMealRoute(r));
   const fit = meal && meal !== 'any' ? all.filter((r) => r.mealType === meal || r.mealType === 'any') : all;
   return ((fit.length ? fit : all) as StoredRecipe[]).slice(-limit).reverse() as Recipe[];
 }
 
 const chipOn = (req: GenerateRequest): boolean => !!(req.preferences?.healthy || req.preferences?.quick || req.preferences?.economy);
 
-/** The offline answer for a request: phone-side library match, else saved dishes, else null. */
+/** The offline answer for a request: phone-side library match; saved dishes only when the index cannot be read; else null. */
 export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: Recipe[]; source: 'library' | 'saved'; prefsDropped?: string[] } | null> {
   try {
     const index = await loadLocalIndex();
@@ -101,10 +103,17 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       if (out.length >= 6) break;
     }
     if (out.length) return { recipes: out, source: 'library', ...(dropped.length ? { prefsDropped: dropped } : {}) };
-    // a chip is a filter: with one on, nothing fits is a real answer (an empty list), never a saved dish nobody tagged
-    if (chipOn(req)) return { recipes: [], source: 'library' };
-  } catch { /* index not cached: fall through to saved dishes */ }
+    // A chip is a filter: with one on, nothing fits is a real answer (an empty list), never a saved dish nobody tagged.
+    // main 2026-12-06 (Ibrahim via main, QA): and it is the answer with no chip on too. The index was read and it holds
+    // nothing for these picks, so the screen says «مفيش أكلة بالمكونات دي». A dish saved on the phone from an earlier
+    // session ignores the picks entirely - dinner عيش alone came back as شوربة طماطم بالريحان, a dish with neither bread
+    // nor milk - and «غيّرها» then served the rest of that unrelated cache. Saved dishes stay the last resort below, for
+    // the case this catch covers: the index itself cannot be read.
+    return { recipes: [], source: 'library' };
+  } catch { /* index not cached: saved dishes are all we have */ }
   if (chipOn(req)) return null;
-  const saved = savedDishes(req.mealType);
+  // the exclusion list is honoured here too: with every saved dish already shown, «غيّرها» gets nothing rather than the
+  // same card again (main 2026-12-06: no inert press, the screen says the choices are used up)
+  const saved = savedDishes(req.mealType, 3, req.excludedRecipeNames ?? []);
   return saved.length ? { recipes: saved, source: 'saved' } : null;
 }
