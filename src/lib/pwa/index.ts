@@ -37,7 +37,7 @@ export function registerSW(): void {
       const now = Date.now();
       if (now - lastCheck < UPDATE_CHECK_MS) return;
       lastCheck = now;
-      void reg.update().catch(() => {});
+      void reg.update().then(showIfWaiting).catch(() => {});
     };
     document.addEventListener('visibilitychange', check);
     window.addEventListener('focus', check);
@@ -54,12 +54,15 @@ export function registerSW(): void {
         emit();
       });
     });
+    // The banner must not depend on catching one statechange event: whatever path produced a waiting worker, the
+    // registration itself is the source of truth, so re-read it after every update check too.
+    const showIfWaiting = () => { if (reg.waiting && !state.waiting) { state = { waiting: reg.waiting }; emit(); } };
     if (reg.waiting) {
       reg.waiting.postMessage('SKIP_WAITING');
       return;
     }
     // and look for a new build straight away instead of only after the first minute
-    void reg.update().catch(() => {});
+    void reg.update().then(showIfWaiting).catch(() => {});
   });
 }
 

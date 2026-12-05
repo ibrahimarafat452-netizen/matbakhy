@@ -167,9 +167,12 @@ self.addEventListener('activate', (e) => {
   // Claim on activation: without it a first visit stays uncontrolled, so going offline and reloading shows the
   // browser's own error page instead of the cached shell. The page only reloads on controllerchange when it already
   // had a controller (src/lib/pwa), so a first claim does not reload anything.
+  // main 2026-12-05: the purge used to run inside this waitUntil, and it walks every cached entry one by one - on a
+  // device with the full precache that held activation open for many seconds, so «حدّث» looked dead: the new worker
+  // skipped waiting but never finished activating, the page never got controllerchange, and reg.waiting stayed true.
+  // Claim first (that is all the handover needs), then purge from the next fetch's lifetime.
   e.waitUntil((async () => {
     try { await self.clients.claim(); } catch { /* older browsers: the next visit is controlled anyway */ }
-    try { await purgeBadEntries(); } catch (err) { console.warn('[sw] purge failed', err); }
   })());
   e.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((k) => (k.startsWith('loqma-') || k.startsWith('matbakhy-')) && k !== CACHE).map((k) => caches.delete(k)))),
@@ -184,9 +187,11 @@ self.addEventListener('message', (e) => {
   if (e.data && e.data.type === 'reminder:check') e.waitUntil(maybeShowReminder());
   if (e.data && e.data.type === 'reminder:preview') e.waitUntil(previewCue(e.data.cue));
 });
+let purgeStarted = false;
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (!purgeStarted) { purgeStarted = true; e.waitUntil(purgeBadEntries().catch((err) => console.warn('[sw] purge failed', err))); }
   if (url.pathname.startsWith('/api/')) return; // never cache API or quota state
   if (e.request.mode === 'navigate') {
     e.respondWith(
