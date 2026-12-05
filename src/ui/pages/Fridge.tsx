@@ -52,7 +52,9 @@ export default function Fridge() {
     return () => window.removeEventListener('resize', measure);
   }, []);
   const [open, setOpen] = useState(false);
-  const [meal, setMeal] = useState<MealType>(fromWorld ? storeMeal : 'any');
+  // Reviewer 2026-12-05: the meal chip jumped back to «أي وقت» on every load while the picks survived. It now starts
+  // from the meal the request store kept beside them (the world map still overrides it on arrival).
+  const [meal, setMeal] = useState<MealType>(storeMeal);
   // UX2: coming back to edit keeps the picks (the store holds them until the meal is finished)
   const [picked, setPicked] = useState<string[]>(() => (UX2 ? storeSel.map((x) => x.id).filter((id) => CATALOG.some((c) => c.id === id && c.image) || getCustom().some((c) => c.id === id)) : []));
   const custom = useCustom();
