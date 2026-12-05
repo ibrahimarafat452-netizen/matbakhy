@@ -1,11 +1,22 @@
-# main 2026-12-05: a missing file under /assets answered 200 with the app shell and cache-control immutable for a year,
-# which bricks that device until its caches are cleared. Nothing under /assets may fall back to the shell: a miss is a 404.
-# Same for the files that only middleware was guarding while the functions are down.
-/assets/* /index.html 404
-/.env /index.html 404
-/package.json /index.html 404
-/*.map /index.html 404
-/*.php /index.html 404
+# main 2026-12-05: the app's real routes are rewritten explicitly, so everything else - a missing file under /assets, /.env,
+# package.json, a .map - falls through to 404.html with a 404 and no immutable header. Before this, Cloudflare Pages answered
+# every unknown path with the shell at 200, and /assets/* carried cache-control immutable for a year: one stale chunk
+# reference bricked that device until its caches were cleared.
+/fridge /index.html 200
+/fageny /index.html 200
+/stove /index.html 200
+/daftar /index.html 200
+/loading /index.html 200
+/results /index.html 200
+/favorites /index.html 200
+/history /index.html 200
+/settings /index.html 200
+/credits /index.html 200
+/ingredients /index.html 200
+/map /index.html 200
+/search /index.html 200
+/cook/* /index.html 200
+/recipe/* /index.html 200
 
 # the removed duplicate dish: any stale link lands on the app, not on a cached file (main 2026-12-04)
 /library/dish/mt-081.json / 301
