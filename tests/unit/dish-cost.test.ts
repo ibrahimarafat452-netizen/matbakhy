@@ -12,7 +12,7 @@ describe('cost per portion', () => {
   it('the price table carries its read date and its sources', () => {
     expect(PRICES.read_at).toBe('2026-12-05');
     expect(PRICES.sources.length).toBeGreaterThan(1);
-    expect(PRICES.groups.length).toBe(61);
+    expect(PRICES.groups.length).toBe(64);
     for (const g of PRICES.groups) expect(typeof g.egp_per_kg).toBe('number');
   });
 
