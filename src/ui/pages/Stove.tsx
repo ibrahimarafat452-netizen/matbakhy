@@ -23,6 +23,9 @@ import { CardArt } from '../components/stove/CardArt';
 import { HEALTHY_CONDITION } from '../components/recipe/healthyConditions';
 import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
+import { anyChip, chipFit } from '@/lib/library/chipFit';
+import { loadTags } from '@/lib/library/tags';
+import { t } from '@/lib/strings';
 import { Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
@@ -135,7 +138,23 @@ export default function Stove() {
       }
     });
   }, [st.results, off, spreadEnd]);
-  const sorted = UX2 ? stoveOrder(st.results, off, spreadEnd) : st.results.slice(0, 3);
+  // main 2026-12-05: a filter that leaks is worse than no filter. The chips are enforced where a page enters the store
+  // (useRecipes), but a page restored from sessionStorage - or served before the chip went on - never passed through it.
+  // QA caught exactly that on staging: «كاري دجاج» wd-021, economy=false, on the stove with «اقتصادية» on.
+  const chipsOn = anyChip(st.prefs);
+  const [chipOk, setChipOk] = useState<Set<string> | null>(null);
+  useEffect(() => {
+    let live = true;
+    if (!chipsOn) { setChipOk(null); return; }
+    setChipOk(null);
+    void loadTags().then((tags) => { if (live) setChipOk(new Set(chipFit(st.results, st.prefs, tags).map((r) => r.id))); });
+    return () => { live = false; };
+  }, [st.results, st.prefs, chipsOn]);
+  // until the tags are known the list is empty, never unfiltered; when the chips exclude everything the stove says so
+  // in the filter's own words and offers the way back, instead of a blank stage (main 2026-12-05).
+  const allowed = !chipsOn ? st.results : chipOk ? st.results.filter((r) => chipOk.has(r.id)) : [];
+  const chipsEmpty = chipsOn && !!chipOk && chipOk.size === 0;
+  const sorted = UX2 ? stoveOrder(allowed, off, spreadEnd) : allowed.slice(0, 3);
   const recipes = sorted;
   const [swapBusy, setSwapBusy] = useState(false);
   const [exhausted, setExhausted] = useState(false);
@@ -291,6 +310,12 @@ export default function Stove() {
         <div className="lines">
           {st.prefsDropped.map((k) => <div key={k} className={`filterline${k === 'hearty' ? ' calm' : ''}`} role="note">{k === 'hearty' ? U.results.noSpread : U.results.chipUnavailable(k as 'healthy' | 'quick' | 'economy', (['healthy', 'quick', 'economy'] as const).filter((c) => st.prefs[c] && !st.prefsDropped.includes(c)))}</div>)}
           {sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
+        </div>
+      )}
+      {chipsEmpty && (
+        <div className="lines" role="note">
+          {/* the filter's own words, in full (the strip's line clamps to one row), and the topbar's «↩ التلاجة» is the way back */}
+          <div className="missline" style={{ whiteSpace: 'normal' }}>{st.prefs.economy && !st.prefs.healthy && !st.prefs.quick ? t.api.economyNoneHint : t.api.chipsNoneHint}</div>
         </div>
       )}
       {UX2 && sel === null && shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
