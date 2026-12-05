@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const sw = readFileSync(new URL('../../scripts/build-sw.mjs', import.meta.url), 'utf8');
+
+/** (a) main 2026-12-05: a first controlled visit pulled ~12 MB / ~600 requests back to back and the tab janked. The precache
+ *  keeps what a screen needs before the cook taps anything, and the warm runs late, slow, and never on Save-Data or 2G. */
+describe('the service worker warms the library gently', () => {
+  it('keeps decorative art out of the precache', () => {
+    expect(sw).toContain("const LAZY = ['/art/dish-types/', '/art/map/', '/art/pwa/']");
+    expect(sw).toContain('!LAZY.some((p) => f.startsWith(p))');
+  });
+  it('still precaches the shell and the library data', () => {
+    expect(sw).toContain("const FIRST_SCREEN = ['/img/dishes/koshari-1.webp'");
+    expect(sw).not.toContain("!f.startsWith('/library/')");
+  });
+  it('starts the warm late, leaves a gap between files, and stands down on Save-Data or 2G', () => {
+    expect(sw).toContain('const WARM_DELAY_MS = 8000, WARM_GAP_MS = 60');
+    expect(sw).toContain('if (c.saveData) return false');
+    expect(sw).toContain('/^(slow-2g|2g)$/.test(c.effectiveType');
+    expect(sw).toContain('await new Promise((r) => setTimeout(r, WARM_GAP_MS))');
+  });
+});

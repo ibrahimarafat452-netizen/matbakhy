@@ -15,6 +15,9 @@ const walk = (dir) =>
   );
 // First-screen photos (Home hero and the first dish cards, 179 KB in total) are precached so the offline first screen is not empty.
 const FIRST_SCREEN = ['/img/dishes/koshari-1.webp', '/img/dishes/shakshuka-2.webp', '/img/dishes/lentil-soup-1.webp'];
+// Kept out of the precache: decorative art that no screen needs before the cook taps something. They are fetched the first
+// time they are actually shown and then cached by the fetch handler, so the app still works offline for anything seen.
+const LAZY = ['/art/dish-types/', '/art/map/', '/art/pwa/'];
 const files = walk(DIST).filter(
   (f) =>
     !f.endsWith('.map') &&
@@ -22,7 +25,7 @@ const files = walk(DIST).filter(
     !f.endsWith('_headers') &&
     !f.endsWith('_routes.json') &&
     !f.endsWith('.gitkeep') &&
-    (!f.startsWith('/img/') || FIRST_SCREEN.includes(f)) && !f.startsWith('/art/pwa/'), // dish/ingredient photos: runtime-cached on first view, not precached (keeps install small)
+    (!f.startsWith('/img/') || FIRST_SCREEN.includes(f)) && !LAZY.some((p) => f.startsWith(p)), // dish/ingredient photos and decorative art: runtime-cached on first view (main 2026-12-05: a first visit downloaded 12 MB of precache and the tab janked for ~90 s on a slow link)
 );
 const version = createHash('sha256')
   .update(files.map((f) => f + readFileSync(join(DIST, f)).length).join('|'))
@@ -46,16 +49,30 @@ const REST = ${JSON.stringify(restFiles)};
 const PENDING = '/__precache-pending';
 let fillStarted = false;
 
+const WARM_DELAY_MS = 8000, WARM_GAP_MS = 60;
+const warmAllowed = () => {
+  const n = self.navigator || {};
+  const c = n.connection || n.mozConnection || n.webkitConnection;
+  if (!c) return true;
+  if (c.saveData) return false;
+  return !/^(slow-2g|2g)$/.test(c.effectiveType || '');
+};
 const fillPending = async () => {
+  if (!warmAllowed()) return;
   const c = await caches.open(CACHE);
   const saved = await c.match(PENDING);
   if (!saved) return;
   let missing = [];
   try { missing = await saved.json(); } catch { return; }
   if (!Array.isArray(missing) || !missing.length) { await c.delete(PENDING); return; }
+  // main 2026-12-05: warm slowly. A first controlled visit used to pull every queued file back to back (12 MB, ~600
+  // requests) and starve the page's own requests on a slow link. Now it starts after the page has settled, takes one file
+  // at a time with a gap, and never starts at all when the cook asked to save data or is on a 2G connection.
+  await new Promise((r) => setTimeout(r, WARM_DELAY_MS));
   const still = [];
   for (const p of missing) {
     try { await c.add(p); } catch { still.push(p); }
+    await new Promise((r) => setTimeout(r, WARM_GAP_MS));
   }
   if (still.length) await c.put(PENDING, new Response(JSON.stringify(still)));
   else await c.delete(PENDING);
