@@ -87,7 +87,9 @@ function CookRoute() {
   const ready = inStore || (lib?.id === id && lib.ok);
   // a stored recipe (an AI dish, uuid id) always wins over the library-id check: B2, QA 3 2026-12-04
   const miss = !inStore && (badId || (lib?.id === id && !lib.ok));
-  if (miss) return <NotFound />;
+  // main 2026-12-05: a dish that does not exist must land on the SAME screen as any unknown address, in the same shell
+  // (the cream paper card), not in the cook chrome. The catch-all route renders exactly that, so a miss goes there.
+  if (miss) return <Navigate to="/not-found" replace />;
   if (!ready) return <div className="min-h-dvh" aria-busy />;
   return <Cooking />;
 }
@@ -145,7 +147,9 @@ export function App() {
       <OfflineBanner />
       <UpdateBanner />
       {!WORLD && <Welcome ready={splashSeen} />}
-      <AnimatePresence>{!splashSeen && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
+      {/* the 3 s splash belongs to a real dish: on a /cook/ address the check runs first and a miss goes straight to the
+          404 card (main 2026-12-05) */}
+      <AnimatePresence>{!splashSeen && !loc.pathname.startsWith('/cook/') && <Splash onDone={() => { markSplashSeen(); set({ splashSeen: true }); }} />}</AnimatePresence>
     </div>
   );
 }
