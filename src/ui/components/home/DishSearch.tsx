@@ -33,6 +33,8 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const [index, setIndex] = useState<DishEntry[] | null>(null);
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  // the AI quota is spent: one line under the search box, gone on the next successful request (main 2026-12-05)
+  const [quotaNote, setQuotaNote] = useState(false);
   const [aiOut, setAiOut] = useState(false);
   const quota = useQuota(); // the store re-asks the server after its resetAt, so a new day brings the button back
   const aiOn = useDishAi(); // the server owns the gate (DISH_AI_ENABLED), read once per session // the daily AI quota is used up: the button stays off for this visit
@@ -64,6 +66,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     const r = await libraryRecipeById(id);
     setBusy(null);
     if (!r) { setMsg(C.openFail); return; }
+    setQuotaNote(false);
     // never swap an ingredient she asked for without saying so: «بشاميل بالجمبري» must not open the meat dish silently
     if (!confirmed) {
       const lack = missingQualifiers(q, r.name, (r.ingredients ?? []).map((i: { name: string }) => i.name));
@@ -82,6 +85,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       const r = res.recipes[0];
       if (!r || !r.id) { setMsg(C.fail); return; }
       // the check could not run, so this is the reviewed library dish of that name, served as itself (main 2026-12-04)
+      setQuotaNote(false);
       if (res.metadata?.dishNotInLibrary) {
         // she asked for a dish we do not have: show library dishes under a line that says so, with her word in it
         cacheRecipes(res.recipes as StoredRecipe[]);
@@ -94,7 +98,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       st.set({ results: [r], quota: res.quota });
       goCook(nav, r, st.servings || r.servings || 4);
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'RATE_LIMITED') { if (e.reason !== 'BURST') setAiOut(true); setMsg(e.reason === 'BURST' ? C.busy : C.quota); }
+      if (e instanceof ApiError && e.code === 'RATE_LIMITED') {
+        if (e.reason === 'BURST') setMsg(C.busy);
+        else { setAiOut(true); setQuotaNote(true); setMsg(null); }
+      }
       else setMsg(C.fail);
     } finally { setBusy(null); }
   };
@@ -116,6 +123,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
           className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
         {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); setPage(0); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>
+      {quotaNote && <p role="status" className="mt-2 text-sm font-bold leading-relaxed text-ink-soft" data-testid="dish-quota-note">{C.quotaInline}</p>}
       {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (

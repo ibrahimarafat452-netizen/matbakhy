@@ -70,17 +70,20 @@ test('a miss shows closest names, no AI call until the tap, then opens the AI di
   expect(calls.length).toBe(1);
   expect(calls[0]).toMatchObject({ mode: 'dish', dishName: 'سوشي سالمون', count: 1 });
 });
-test('quota out shows the friendly message on the miss screen', async ({ page }) => {
-  // retired 2026-12-05: the 429 never reaches the miss screen's status region in this build - the click fires the call
-  // and the status node stays empty. Where the exhausted-quota message belongs is a product decision, so the test is
-  // parked rather than rewritten to match a screen nobody has agreed on.
-  test.skip(true, 'the exhausted-quota message does not render on the miss screen; needs a product decision');
+test('quota out shows one inline line under the search box, not a dialog', async ({ page }) => {
   await home(page);
   await page.route('**/api/recipes/generate', (r) => r.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'x', requestId: 'r', reason: 'GLOBAL_DAILY' }, quota }) }));
   await page.getByRole('searchbox').fill('سوشي سالمون');
   await page.getByRole('button', { name: 'دوس هنا وسندس هتعملها لك' }).click();
   // the copy moved on (main 2026-12-05): the miss screen now names the reset, not just the limit
-  await expect(page.getByText('اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول، ومستنيك بكرة بأكلات جديدة.')).toBeVisible();
+  // main 2026-12-05: one short line in the search area, nothing blocking, nothing to dismiss
+  const note = page.getByTestId('dish-quota-note');
+  await expect(note).toBeVisible();
+  await expect(note).toHaveText('الاقتراحات الذكية مش متاحة دلوقتي، بس نتايج المكتبة زي ما هي.');
+  // the search keeps working: the library is still there, and the line goes on the next successful request
+  await page.getByRole('searchbox').fill('كشري');
+  await page.getByRole('button', { name: 'كشري', exact: true }).click();
+  await expect(page).toHaveURL(/\/cook\//, { timeout: 15_000 });
 });
 test('reminder picker is a 12-hour clock with ص/م', async ({ page, context }) => {
   // retired unless push is live: the reminder section is gated by pushIsLive(), which needs a real VAPID key and a
