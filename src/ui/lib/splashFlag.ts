@@ -1,6 +1,8 @@
 /** QA 2026-12-05: the opening splash must be once per stored session, not once per page load. The store kept the flag in
  *  memory only, so every reload showed the full ~2.9 s splash again for a cook who had already seen it. */
-export const SPLASH_KEY = 'matbakhy:splash:v1';
+/** Owner 2026-12-05: the 3 s splash shows on EVERY open of the app (page load), not once per browser. Nothing is stored when it ends.
+ *  The only way past it is this key, which no screen ever writes: test harnesses set it so they do not wait three seconds. */
+export const SPLASH_KEY = 'matbakhy:splash:skip:v1';
 
 type Store = { getItem(k: string): string | null; setItem(k: string, v: string): void };
 
@@ -10,6 +12,5 @@ export function splashSeen(storage: Store | null = safe()): boolean {
   try { return storage?.getItem(SPLASH_KEY) === '1'; } catch { return false; }
 }
 
-export function markSplashSeen(storage: Store | null = safe()): void {
-  try { storage?.setItem(SPLASH_KEY, '1'); } catch { /* private mode: the splash simply shows again next load */ }
-}
+/** Ends the splash for this page load only (the store flag); nothing is written to storage. */
+export function markSplashSeen(_storage: Store | null = safe()): void { /* intentionally stores nothing */ }
