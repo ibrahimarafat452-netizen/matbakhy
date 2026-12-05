@@ -229,3 +229,10 @@ export const HEALTHY_CONDITION: Record<string, string> = {
   'wd-076': "قلل الجبنة والملح",
   'wd-077': "قلل زيت الزيتون لملعقتين.",
 };
+
+/** The sentence to show for a dish: the data's own (tags.json healthyCondition) first, this legacy map second, so nothing
+ *  goes blank while the reviewed list moves into the data (main 2026-12-06: data wins, fallback keeps today's sentences). */
+export const conditionFor = (id: string | undefined, fromData?: string | null): string | undefined => {
+  if (fromData && fromData.trim()) return fromData;
+  return id ? HEALTHY_CONDITION[id] : undefined;
+};

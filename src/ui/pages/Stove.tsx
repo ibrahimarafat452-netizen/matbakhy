@@ -20,7 +20,7 @@ import { busyCopy } from '../lib/aiTag';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
-import { HEALTHY_CONDITION } from '../components/recipe/healthyConditions';
+import { conditionFor } from '../components/recipe/healthyConditions';
 import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
@@ -339,7 +339,7 @@ export default function Stove() {
               {UX2 && r.totalTimeMinutes ? <div className="time" data-testid="card-time">{S.results.mins(r.totalTimeMinutes)}</div> : null}
               {/* main 2026-12-05 (Ibrahim): with the صحي filter on, a dish that is healthy only with a catch says the catch under its name,
                   so nobody presses صحي and gets a dish that is not healthy as it stands. Full text, never cut. */}
-              {st.prefs.healthy && HEALTHY_CONDITION[r.id] && <div className="cond" data-testid="card-condition">{HEALTHY_CONDITION[r.id]}</div>}
+              {st.prefs.healthy && conditionFor(r.id, r.healthyCondition) ? <div className="cond" data-testid="card-condition">{conditionFor(r.id, r.healthyCondition)}</div> : null}
               {/* owner 2026-12-05: the chip row keeps its height whether or not a card has a chip, so a dish with nothing
                   missing lines up with one that is missing something. The slot is always there; only its contents vary. */}
               <div className="meta">
@@ -370,7 +370,7 @@ export default function Stove() {
           <div className="sheetbody">
           {recipe.description ? <p className="desc">{recipe.description}</p> : null}
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
-          {HEALTHY_CONDITION[recipe.id] && <p className="sheetcond" data-testid="sheet-condition">{HEALTHY_CONDITION[recipe.id]}</p>}
+          {conditionFor(recipe.id, recipe.healthyCondition) ? <p className="sheetcond" data-testid="sheet-condition">{conditionFor(recipe.id, recipe.healthyCondition)}</p> : null}
           {UX2 && dishTip(recipe)
             ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>
             : UX2 ? null : (

@@ -40,7 +40,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DISH_DIR = os.path.join(ROOT, 'public', 'library', 'dish')
 INDEX = os.path.join(ROOT, 'public', 'library', 'index.json')
 NUTRITION = os.path.join(ROOT, 'scripts', 'library-nutrition.json')
+COND_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'library-conditions.json')
 OUT = os.path.join(ROOT, 'public', 'library', 'tags.json')
+# the "healthy with a catch" sentences, migrated out of the UI map (src/ui/components/recipe/healthyConditions.ts) so the
+# data carries them. Any entry whose id is not in the library stays in the UI map as legacy and is reported below.
+CONDITIONS = json.load(open(COND_PATH, encoding='utf-8')) if os.path.exists(COND_PATH) else {}
 
 # ---------------------------------------------------------------- text
 def norm(s):
@@ -294,7 +298,7 @@ def main(argv):
         for k in ('quick', 'min', 'pg'):
             if k in old:
                 v[k] = old[k]
-        rows.append({'id': did, **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}})
+        rows.append({'id': did, 'healthyCondition': CONDITIONS.get(did, ''), **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}})
         report.append({'id': did, 'name': dish.get('name'), 'dishType': row.get('dishType'),
                        'mealTypes': row.get('mealTypes') or [], **v})
     with open(OUT, 'w', encoding='utf-8') as f:
@@ -303,6 +307,11 @@ def main(argv):
     h = sum(1 for r in report if r['healthy'])
     e = sum(1 for r in report if r['economy'])
     sys.stderr.write('dishes %d, healthy %d, economy %d, no dish file %d\n' % (len(rows), h, e, len(missing)))
+    carried = set(r['id'] for r in rows if r.get('healthyCondition'))
+    legacy = sorted(set(CONDITIONS) - carried)
+    sys.stderr.write('conditions %d carried, %d legacy (map entries with no dish in the library)\n' % (len(carried), len(legacy)))
+    if legacy:
+        sys.stderr.write('legacy: ' + ' '.join(legacy) + '\n')
     if '--report' in argv:
         import csv
         p = argv[argv.index('--report') + 1]

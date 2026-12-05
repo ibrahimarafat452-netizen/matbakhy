@@ -61,6 +61,9 @@ export const aiRecipeSchema = z.strictObject({
    *  Owner 6:00 AM: no source display in the app (no source line, no single-source card); sources stay
    *  internal metadata on the stored dish record. */
   meatOptional: z.boolean().optional(),
+  /** the "healthy with a catch" sentence, carried by tags.json and merged onto the dish (main 2026-12-06). Absent = the
+   *  dish has no condition; the UI falls back to the legacy map for ids the data does not carry yet. */
+  healthyCondition: z.string().max(300).optional(),
   /** «فاجئني» invent mode (owner 2026-12-02): a shamshon invention carries its badge everywhere it is served. Internal tag; UI renders «من خيال شمشون». */
   inventedBy: z.literal('shamshon').optional(),
   /** dish-by-name search miss (DISH_AI): the cook asked for this dish by name and AI prepared it on tap. Internal tag; UI renders «جهّزناها بالذكاء الاصطناعي». */

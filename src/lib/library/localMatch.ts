@@ -24,7 +24,7 @@ export function loadLocalIndex(): Promise<LibraryIndexEntry[]> {
       try {
         const t = await fetch('/library/tags.json');
         const tags = t.ok ? dishTagsSchema.safeParse(await t.json()) : null;
-        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e; }); }
+        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.healthyCondition ? { healthyCondition: g.healthyCondition } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e; }); }
       } catch { /* untagged */ }
       return list;
     })().catch((e) => { indexCache = null; throw e; });

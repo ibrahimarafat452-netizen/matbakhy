@@ -1,6 +1,7 @@
 [
 {
 "id": "af-001",
+"healthyCondition": "استخدم لحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 31.1 g, saturated 10.1 g, sodium 775 mg",
 "economy": false,
@@ -15,6 +16,7 @@
 },
 {
 "id": "af-002",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), fat 40.5 g, saturated 13.7 g, calories 801, starch-based (125 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -27,6 +29,7 @@
 },
 {
 "id": "af-003",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: لترين مية: quantity missing",
 "economy": false,
@@ -41,6 +44,7 @@
 },
 {
 "id": "af-004",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: كبار (كابرز)",
 "economy": false,
@@ -53,6 +57,7 @@
 },
 {
 "id": "af-005",
+"healthyCondition": "بمكرونة قمح كامل أحسن، وحصة معقولة.",
 "healthy": true,
 "healthyReason": "within all limits: 298 kcal, 10.4 g fat, 1.9 g sat, 461 mg sodium, 0.2 g added sugar per serving",
 "economy": true,
@@ -67,6 +72,7 @@
 },
 {
 "id": "af-006",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقة غار",
 "economy": false,
@@ -79,6 +85,7 @@
 },
 {
 "id": "af-007",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: فواكه مجففة مشكلة (مشمش وتين); سكر حسب الرغبة: quantity missing",
 "economy": false,
@@ -91,6 +98,7 @@
 },
 {
 "id": "af-008",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقة غار",
 "economy": false,
@@ -105,6 +113,7 @@
 },
 {
 "id": "af-009",
+"healthyCondition": "اطبخ الفراخ من غير جلد وقلل الزيت.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مكعبات مرقة: no weight for unit 'piece'",
 "economy": false,
@@ -119,6 +128,7 @@
 },
 {
 "id": "af-010",
+"healthyCondition": "قلل الزيت والسمن. غير مناسب لمن عنده حساسية مكسرات.",
 "healthy": true,
 "healthyReason": "within all limits: 444 kcal, 24.6 g fat, 3.5 g sat, 681 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -135,6 +145,7 @@
 },
 {
 "id": "af-011",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: أسياخ خشبية",
 "economy": false,
@@ -151,6 +162,7 @@
 },
 {
 "id": "af-012",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 38.6 g, sodium 1619 mg, calories 714, vegetable+legume+protein 39% of weight",
 "economy": false,
@@ -167,6 +179,7 @@
 },
 {
 "id": "af-013",
+"healthyCondition": "قلل الملح، الوصفة مكتوب فيها ملح كتير.",
 "healthy": false,
 "healthyReason": "sodium 1039 mg, vegetable+legume+protein 36% of weight",
 "economy": true,
@@ -179,6 +192,7 @@
 },
 {
 "id": "af-014",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: بهار بربرية أو بديلها",
 "economy": false,
@@ -193,6 +207,7 @@
 },
 {
 "id": "af-015",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ثوم مهروسة بشوية ملح: no weight for unit 'clove'",
 "economy": false,
@@ -207,6 +222,7 @@
 },
 {
 "id": "af-016",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقات غار",
 "economy": false,
@@ -221,6 +237,7 @@
 },
 {
 "id": "af-017",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: بهار حلو",
 "economy": false,
@@ -235,6 +252,7 @@
 },
 {
 "id": "af-018",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 303 kcal, 11.5 g fat, 1.6 g sat, 631 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -247,6 +265,7 @@
 },
 {
 "id": "ar-001",
+"healthyCondition": "كمقبلات مش وجبة: حصة صغيرة (معلقتين تلاتة) مع خضار.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مية ساقعة حسب الحاجة: quantity missing",
 "economy": false,
@@ -259,6 +278,7 @@
 },
 {
 "id": "ar-002",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -271,6 +291,7 @@
 },
 {
 "id": "ar-003",
+"healthyCondition": "كمقبلات أو طبق جانبي، مش وجبة كاملة لوحدها.",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -283,6 +304,7 @@
 },
 {
 "id": "ar-004",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: فجل: quantity missing",
 "economy": false,
@@ -295,6 +317,7 @@
 },
 {
 "id": "ar-005",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -307,6 +330,7 @@
 },
 {
 "id": "ar-006",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (قلي), fat 39.6 g, saturated 14.4 g, sodium 1357 mg, calories 1492, starch-based (250 g starch vs 102 g vegetable)",
 "economy": false,
@@ -323,6 +347,7 @@
 },
 {
 "id": "ar-007",
+"healthyCondition": "قلل زيت تقلية الحشو واستخدم زبادي قليل الدسم.",
 "healthy": false,
 "healthyReason": "fried (قلي), fat 34.3 g, saturated 11.6 g, sodium 967 mg, calories 797, starch-based (83 g starch vs 18 g vegetable), vegetable+legume+protein 22% of weight",
 "economy": false,
@@ -339,6 +364,7 @@
 },
 {
 "id": "ar-008",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقة غار; مية حسب الحاجة: quantity missing",
 "economy": false,
@@ -355,6 +381,7 @@
 },
 {
 "id": "ar-009",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقات لورا",
 "economy": false,
@@ -369,6 +396,7 @@
 },
 {
 "id": "ar-010",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (قلي), fat 117.4 g, saturated 21.6 g, sodium 1041 mg, calories 2706",
 "economy": false,
@@ -385,6 +413,7 @@
 },
 {
 "id": "ar-011",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: كريمة طبخ: no weight for unit 'can'",
 "economy": false,
@@ -399,6 +428,7 @@
 },
 {
 "id": "ar-012",
+"healthyCondition": "قلل الزيت",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: بطاطس وطماطم شرايح لقاع الحلة: quantity missing; راس ثوم مقشر فصوص: no weight for unit 'piece'",
 "economy": false,
@@ -411,6 +441,7 @@
 },
 {
 "id": "ar-013",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مية حسب الحاجة: quantity missing",
 "economy": false,
@@ -425,6 +456,7 @@
 },
 {
 "id": "ar-014",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: فلفل أحمر مطحون حسب الرغبة: quantity missing",
 "economy": false,
@@ -439,6 +471,7 @@
 },
 {
 "id": "ar-015",
+"healthyCondition": "قلل الزيت",
 "healthy": false,
 "healthyReason": "sodium 820 mg",
 "economy": true,
@@ -451,6 +484,7 @@
 },
 {
 "id": "ar-016",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), sodium 1095 mg",
 "economy": true,
@@ -463,6 +497,7 @@
 },
 {
 "id": "ar-017",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 39.4 g, calories 843, starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -477,6 +512,7 @@
 },
 {
 "id": "ar-018",
+"healthyCondition": "قلل الملح شوية، ولحمة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "sodium 929 mg",
 "economy": true,
@@ -491,6 +527,7 @@
 },
 {
 "id": "ar-019",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: طماطم مقطعة مكعبات: no weight for unit 'can'",
 "economy": false,
@@ -505,6 +542,7 @@
 },
 {
 "id": "ar-020",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 37.4 g, saturated 15.2 g, calories 701, starch-based (102 g starch vs 85 g vegetable)",
 "economy": false,
@@ -521,6 +559,7 @@
 },
 {
 "id": "ar-021",
+"healthyCondition": "اطبخ الفراخ من غير جلد وقلل السمنة على الأرز.",
 "healthy": false,
 "healthyReason": "sodium 710 mg, starch-based (51 g starch vs 18 g vegetable), vegetable+legume+protein 47% of weight",
 "economy": false,
@@ -535,6 +574,7 @@
 },
 {
 "id": "ar-022",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 12.3 g, sodium 1872 mg, calories 727, starch-based (170 g starch vs 150 g vegetable)",
 "economy": false,
@@ -549,6 +589,7 @@
 },
 {
 "id": "ar-023",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقة غار",
 "economy": false,
@@ -563,6 +604,7 @@
 },
 {
 "id": "ar-024",
+"healthyCondition": "من غير جلد، وقلل السمنة.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: زبادي: no weight for unit 'can'; مكعب مرقة فراخ: quantity missing",
 "economy": false,
@@ -577,6 +619,7 @@
 },
 {
 "id": "ar-025",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مية حسب الحاجة: quantity missing",
 "economy": false,
@@ -591,6 +634,7 @@
 },
 {
 "id": "ar-026",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقة غار",
 "economy": false,
@@ -605,6 +649,7 @@
 },
 {
 "id": "ar-027",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 31.8 g, sodium 810 mg",
 "economy": false,
@@ -619,6 +664,7 @@
 },
 {
 "id": "ar-028",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: رشة زعفران بودرة: quantity missing; ingredient not in the nutrition table: برقوق منزوع النواة ومنقوع",
 "economy": false,
@@ -633,6 +679,7 @@
 },
 {
 "id": "ar-029",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 580 kcal, 12.1 g fat, 3.3 g sat, 540 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -647,6 +694,7 @@
 },
 {
 "id": "ar-030",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 664 kcal, 16.4 g fat, 2.3 g sat, 635 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -659,6 +707,7 @@
 },
 {
 "id": "ar-031",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 98.5 g, saturated 22.1 g, sodium 1927 mg, added sugar 33.3 g, calories 1821",
 "economy": false,
@@ -675,6 +724,7 @@
 },
 {
 "id": "ar-032",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 121 kcal, 4.2 g fat, 0.6 g sat, 309 mg sodium, 0.1 g added sugar per serving",
 "economy": true,
@@ -687,6 +737,7 @@
 },
 {
 "id": "ar-033",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شطة حسب الرغبة: quantity missing",
 "economy": false,
@@ -699,6 +750,7 @@
 },
 {
 "id": "ar-034",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: كروية وكزبرة مطحونتين",
 "economy": false,
@@ -713,6 +765,7 @@
 },
 {
 "id": "ar-035",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: هريسة حسب الرغبة",
 "economy": false,
@@ -725,6 +778,7 @@
 },
 {
 "id": "ar-036",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (154 g starch vs 0 g vegetable), vegetable+legume+protein 9% of weight, no protein or legume source (17 g)",
 "economy": true,
@@ -737,6 +791,7 @@
 },
 {
 "id": "ar-037",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 28.1 g, saturated 17.0 g, added sugar 9.6 g, calories 725, starch-based (120 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -749,6 +804,7 @@
 },
 {
 "id": "ar-038",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), added sugar 36.5 g, calories 719, starch-based (128 g starch vs 0 g vegetable), vegetable+legume+protein 3% of weight, no protein or legume source (6 g)",
 "economy": true,
@@ -761,6 +817,7 @@
 },
 {
 "id": "ar-039",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 69.8 g, saturated 41.9 g, added sugar 34.0 g, calories 1940, starch-based (250 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -773,6 +830,7 @@
 },
 {
 "id": "ar-040",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: قشطة: no weight for unit 'can'; ingredient not in the nutrition table: رشة حبة البركة",
 "economy": false,
@@ -787,6 +845,7 @@
 },
 {
 "id": "eg-001",
+"healthyCondition": "قلل زيت تحمير البصل أو قرمّش البصل في الفرن.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شطة: quantity missing",
 "economy": false,
@@ -799,6 +858,7 @@
 },
 {
 "id": "eg-002",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي)",
 "economy": true,
@@ -811,6 +871,7 @@
 },
 {
 "id": "eg-003",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 784 mg",
 "economy": true,
@@ -823,6 +884,7 @@
 },
 {
 "id": "eg-004",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: فلفل أخضر وأحمر وأصفر مكعبات صغيرة: quantity missing",
 "economy": false,
@@ -835,6 +897,7 @@
 },
 {
 "id": "eg-005",
+"healthyCondition": "قلل الملح وقلل الزيت الحار.",
 "healthy": false,
 "healthyReason": "sodium 1174 mg",
 "economy": true,
@@ -847,6 +910,7 @@
 },
 {
 "id": "eg-006",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: كمون وملح: quantity missing",
 "economy": false,
@@ -859,6 +923,7 @@
 },
 {
 "id": "eg-007",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: كزبرة خضرة مفرومة: quantity missing",
 "economy": false,
@@ -871,6 +936,7 @@
 },
 {
 "id": "eg-008",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 800 mg",
 "economy": true,
@@ -883,6 +949,7 @@
 },
 {
 "id": "eg-009",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1179 mg",
 "economy": true,
@@ -895,6 +962,7 @@
 },
 {
 "id": "eg-010",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (قلي)",
 "economy": true,
@@ -907,6 +975,7 @@
 },
 {
 "id": "eg-011",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 835 mg",
 "economy": false,
@@ -921,6 +990,7 @@
 },
 {
 "id": "eg-012",
+"healthyCondition": "الأرقام محسوبة بالعضم؛ اختر قطع قليلة الدهن وقلل السمنة.",
 "healthy": false,
 "healthyReason": "saturated 10.7 g, sodium 782 mg, calories 830",
 "economy": false,
@@ -935,6 +1005,7 @@
 },
 {
 "id": "eg-013",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1256 mg, vegetable+legume+protein 45% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -947,6 +1018,7 @@
 },
 {
 "id": "eg-014",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شوربة للسلق: quantity missing",
 "economy": false,
@@ -959,6 +1031,7 @@
 },
 {
 "id": "eg-015",
+"healthyCondition": "حصة معقولة (٦-٨ ورقات)، هي نشويات بزيت.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ورق عنب (أو طازه مسلوق): no weight for unit 'can'; بقدونس وكزبرة مفرومين: quantity missing",
 "economy": false,
@@ -971,6 +1044,7 @@
 },
 {
 "id": "eg-016",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: صلصة طماطم صغيرة: no weight for unit 'can'",
 "economy": false,
@@ -983,6 +1057,7 @@
 },
 {
 "id": "eg-017",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1073 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -995,6 +1070,7 @@
 },
 {
 "id": "eg-018",
+"healthyCondition": "الخضار يتشوح في الفرن زي ما هو مكتوب، متتقليش.",
 "healthy": false,
 "healthyReason": "fried (اقليها), no protein or legume source (0 g)",
 "economy": true,
@@ -1007,6 +1083,7 @@
 },
 {
 "id": "eg-019",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شوربة أو مية: quantity missing",
 "economy": false,
@@ -1021,6 +1098,7 @@
 },
 {
 "id": "eg-020",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: صلصة طماطم: no weight for unit 'can'",
 "economy": false,
@@ -1033,6 +1111,7 @@
 },
 {
 "id": "eg-021",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 31.2 g, saturated 13.4 g, starch-based (98 g starch vs 8 g vegetable)",
 "economy": false,
@@ -1047,6 +1126,7 @@
 },
 {
 "id": "eg-022",
+"healthyCondition": "قلل الملح، وخليها من وقت للتاني.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: دقيق وملح خشن وليمون وخل للتنضيف: quantity missing; راس ثوم كاملة: no weight for unit 'piece'; ingredient not in the nutrition table: ورقات لورا",
 "economy": false,
@@ -1061,6 +1141,7 @@
 },
 {
 "id": "eg-023",
+"healthyCondition": "قدمها مع سلطة أو خضار عشان تكمل الوجبة.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: راس ثوم: no weight for unit 'piece'",
 "economy": false,
@@ -1075,6 +1156,7 @@
 },
 {
 "id": "eg-024",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (واقليه)",
 "economy": false,
@@ -1089,6 +1171,7 @@
 },
 {
 "id": "eg-025",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 37.5 g, saturated 16.8 g, starch-based (42 g starch vs 18 g vegetable)",
 "economy": false,
@@ -1103,6 +1186,7 @@
 },
 {
 "id": "eg-026",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: رقاق ناشف: no weight for unit 'piece'",
 "economy": false,
@@ -1118,6 +1202,7 @@
 },
 {
 "id": "eg-027",
+"healthyCondition": "قلل الملح في الحشو.",
 "healthy": true,
 "healthyReason": "within all limits: 539 kcal, 20.8 g fat, 8.8 g sat, 514 mg sodium, 1.0 g added sugar per serving",
 "economy": true,
@@ -1132,6 +1217,7 @@
 },
 {
 "id": "eg-028",
+"healthyCondition": "قلل الملح.",
 "healthy": true,
 "healthyReason": "within all limits: 327 kcal, 21.0 g fat, 4.5 g sat, 691 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -1146,6 +1232,7 @@
 },
 {
 "id": "eg-029",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1266 mg",
 "economy": false,
@@ -1160,6 +1247,7 @@
 },
 {
 "id": "eg-030",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 38.6 g, saturated 12.2 g, sodium 1718 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -1172,6 +1260,7 @@
 },
 {
 "id": "eg-031",
+"healthyCondition": "قلل الملح بكتير.",
 "healthy": false,
 "healthyReason": "sodium 1482 mg",
 "economy": false,
@@ -1188,6 +1277,7 @@
 },
 {
 "id": "eg-032",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: صلصة طماطم: no weight for unit 'can'",
 "economy": false,
@@ -1202,6 +1292,7 @@
 },
 {
 "id": "eg-033",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقليها), sodium 810 mg, added sugar 10.3 g",
 "economy": true,
@@ -1214,6 +1305,7 @@
 },
 {
 "id": "eg-034",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (61 g starch vs 19 g vegetable)",
 "economy": false,
@@ -1228,6 +1320,7 @@
 },
 {
 "id": "eg-035",
+"healthyCondition": "في الفرن، صدور فراخ، ثوم بالزبادي بدل المايونيز",
 "healthy": false,
 "healthyReason": "fat 26.7 g, sodium 1632 mg",
 "economy": false,
@@ -1242,6 +1335,7 @@
 },
 {
 "id": "eg-036",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 35.7 g, saturated 12.2 g, sodium 916 mg",
 "economy": false,
@@ -1256,6 +1350,7 @@
 },
 {
 "id": "eg-037",
+"healthyCondition": "من غير جلد، أو اشيل الجلد قبل الأكل.",
 "healthy": false,
 "healthyReason": "sodium 861 mg",
 "economy": false,
@@ -1270,6 +1365,7 @@
 },
 {
 "id": "eg-038",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (واقلي), fat 34.0 g, saturated 13.2 g, sodium 3040 mg, added sugar 30.0 g, calories 1076, starch-based (137 g starch vs 22 g vegetable)",
 "economy": false,
@@ -1284,6 +1380,7 @@
 },
 {
 "id": "eg-039",
+"healthyCondition": "قلل الملح في الحشوة.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: أعواد أسنان خشب",
 "economy": false,
@@ -1298,6 +1395,7 @@
 },
 {
 "id": "eg-040",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 99.0 g, saturated 35.6 g, calories 1368",
 "economy": false,
@@ -1314,6 +1412,7 @@
 },
 {
 "id": "eg-041",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 40.4 g, saturated 14.5 g, sodium 2006 mg, calories 1186",
 "economy": false,
@@ -1328,6 +1427,7 @@
 },
 {
 "id": "eg-042",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 63.4 g, saturated 26.9 g, sodium 881 mg, calories 1052",
 "economy": false,
@@ -1342,6 +1442,7 @@
 },
 {
 "id": "eg-043",
+"healthyCondition": "لحمة قليلة الدهن، قلل السمن",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مكعب مرق لحمة: no weight for unit 'piece'",
 "economy": false,
@@ -1356,6 +1457,7 @@
 },
 {
 "id": "eg-044",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شطة حمرا حسب الرغبة: quantity missing",
 "economy": false,
@@ -1370,6 +1472,7 @@
 },
 {
 "id": "eg-045",
+"healthyCondition": "بمكرونة كاملة أحسن.",
 "healthy": false,
 "healthyReason": "fat 31.2 g, saturated 16.8 g, vegetable+legume+protein 39% of weight",
 "economy": false,
@@ -1387,6 +1490,7 @@
 },
 {
 "id": "eg-046",
+"healthyCondition": "حصة أصغر من المكرونة، وزوّد الخضار.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: رشة زعتر أو ريحان: quantity missing",
 "economy": false,
@@ -1399,6 +1503,7 @@
 },
 {
 "id": "eg-047",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: جبنة مبشورة (النوع مش محدد)",
 "economy": false,
@@ -1415,6 +1520,7 @@
 },
 {
 "id": "eg-048",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (68 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -1429,6 +1535,7 @@
 },
 {
 "id": "eg-049",
+"healthyCondition": "يتسوى كويس جدًا. غير المستوي كويس بيسبب هرش وتهيج.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: سلق متقطع: no weight for unit 'bunch'",
 "economy": false,
@@ -1441,6 +1548,7 @@
 },
 {
 "id": "eg-050",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 28.2 g, saturated 14.0 g, starch-based (62 g starch vs 31 g vegetable)",
 "economy": true,
@@ -1455,6 +1563,7 @@
 },
 {
 "id": "eg-051",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (واقلي), sodium 1317 mg, starch-based (76 g starch vs 32 g vegetable)",
 "economy": false,
@@ -1469,6 +1578,7 @@
 },
 {
 "id": "eg-052",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: رشة كزبرة ناشفة: quantity missing",
 "economy": false,
@@ -1481,6 +1591,7 @@
 },
 {
 "id": "eg-053",
+"healthyCondition": "قلل الملح. ولو عايز تخفف أكتر، اعمل السمك في الفرن بدل القلي.",
 "healthy": false,
 "healthyReason": "starch-based (68 g starch vs 44 g vegetable), vegetable+legume+protein 37% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -1493,6 +1604,7 @@
 },
 {
 "id": "eg-054",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 913 mg, vegetable+legume+protein 45% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -1505,6 +1617,7 @@
 },
 {
 "id": "eg-055",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 727 mg",
 "economy": false,
@@ -1519,6 +1632,7 @@
 },
 {
 "id": "eg-056",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقليه)",
 "economy": false,
@@ -1533,6 +1647,7 @@
 },
 {
 "id": "eg-057",
+"healthyCondition": "قلل الملح، ولو تقدر قلل الزيت شوية.",
 "healthy": false,
 "healthyReason": "fat 26.5 g, sodium 1359 mg",
 "economy": true,
@@ -1545,6 +1660,7 @@
 },
 {
 "id": "eg-058",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1237 mg",
 "economy": true,
@@ -1559,6 +1675,7 @@
 },
 {
 "id": "eg-059",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 67.1 g, saturated 17.8 g, sodium 3548 mg, calories 747, vegetable+legume+protein 39% of weight",
 "economy": true,
@@ -1571,6 +1688,7 @@
 },
 {
 "id": "eg-060",
+"healthyCondition": "خليها بزيت زيتون بدل السمنة وقلل الملح.",
 "healthy": true,
 "healthyReason": "within all limits: 210 kcal, 15.0 g fat, 7.0 g sat, 700 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -1583,6 +1701,7 @@
 },
 {
 "id": "eg-061",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1244 mg",
 "economy": true,
@@ -1595,6 +1714,7 @@
 },
 {
 "id": "eg-062",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 882 mg",
 "economy": true,
@@ -1607,6 +1727,7 @@
 },
 {
 "id": "eg-063",
+"healthyCondition": "قلل الملح.",
 "healthy": true,
 "healthyReason": "within all limits: 260 kcal, 21.2 g fat, 4.3 g sat, 694 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -1619,6 +1740,7 @@
 },
 {
 "id": "eg-064",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 350 kcal, 15.4 g fat, 4.6 g sat, 285 mg sodium, 2.3 g added sugar per serving",
 "economy": true,
@@ -1631,6 +1753,7 @@
 },
 {
 "id": "eg-065",
+"healthyCondition": "البصل المحمّر بزيت قليل أو في الفرن.",
 "healthy": true,
 "healthyReason": "within all limits: 271 kcal, 8.3 g fat, 4.8 g sat, 607 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -1643,6 +1766,7 @@
 },
 {
 "id": "eg-066",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 701 mg, starch-based (128 g starch vs 59 g vegetable)",
 "economy": true,
@@ -1657,6 +1781,7 @@
 },
 {
 "id": "eg-067",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1639 mg, vegetable+legume+protein 31% of weight",
 "economy": true,
@@ -1669,6 +1794,7 @@
 },
 {
 "id": "eg-068",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 122 kcal, 5.7 g fat, 0.8 g sat, 443 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -1681,6 +1807,7 @@
 },
 {
 "id": "eg-069",
+"healthyCondition": "بشوربة قليلة الملح أو مية بدل الشوربة الجاهزة ومكعب المرقة، وقلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1495 mg, starch-based (26 g starch vs 18 g vegetable), vegetable+legume+protein 4% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -1693,6 +1820,7 @@
 },
 {
 "id": "eg-070",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 223 kcal, 6.3 g fat, 2.6 g sat, 89 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -1707,6 +1835,7 @@
 },
 {
 "id": "eg-071",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 266 kcal, 11.7 g fat, 6.0 g sat, 649 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -1721,6 +1850,7 @@
 },
 {
 "id": "eg-072",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: كشك مطحون",
 "economy": false,
@@ -1733,6 +1863,7 @@
 },
 {
 "id": "eg-073",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 8.7 g, starch-based (51 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -1745,6 +1876,7 @@
 },
 {
 "id": "eg-074",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: قمح بليلة",
 "economy": false,
@@ -1757,6 +1889,7 @@
 },
 {
 "id": "eg-075",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: قمح; ingredient not in the nutrition table: مستكة",
 "economy": false,
@@ -1769,6 +1902,7 @@
 },
 {
 "id": "eg-076",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: رقائق جلاش (أو رقاق جاف أو كرواسون): no weight for unit 'piece'",
 "economy": false,
@@ -1784,6 +1918,7 @@
 },
 {
 "id": "eg-077",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: قشطة: no weight for unit 'can'",
 "economy": false,
@@ -1798,6 +1933,7 @@
 },
 {
 "id": "eg-078",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: كنافة مجمدة; مكسرات مجروشة: quantity missing",
 "economy": false,
@@ -1810,6 +1946,7 @@
 },
 {
 "id": "eg-079",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: كنافة شعر",
 "economy": false,
@@ -1822,6 +1959,7 @@
 },
 {
 "id": "eg-080",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 30.0 g, saturated 18.5 g, added sugar 71.4 g, calories 921, starch-based (96 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -1836,6 +1974,7 @@
 },
 {
 "id": "eg-081",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (زيت غزير in deep oil), added sugar 47.3 g, starch-based (37 g starch vs 0 g vegetable), vegetable+legume+protein 14% of weight, no protein or legume source (17 g)",
 "economy": true,
@@ -1848,6 +1987,7 @@
 },
 {
 "id": "eg-082",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقليها in deep oil), added sugar 69.4 g, starch-based (72 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -1860,6 +2000,7 @@
 },
 {
 "id": "eg-083",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقليها), added sugar 29.2 g, starch-based (32 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -1874,6 +2015,7 @@
 },
 {
 "id": "eg-084",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 17.0 g, starch-based (36 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -1888,6 +2030,7 @@
 },
 {
 "id": "eg-085",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 17.0 g, starch-based (13 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -1900,6 +2043,7 @@
 },
 {
 "id": "eg-086",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: قمر الدين",
 "economy": false,
@@ -1912,6 +2056,7 @@
 },
 {
 "id": "eg-087",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (واقليها), added sugar 93.9 g, starch-based (70 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -1924,6 +2069,7 @@
 },
 {
 "id": "eg-088",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: لفة جلاش: quantity missing; شربات (قطر): quantity missing",
 "economy": false,
@@ -1938,6 +2084,7 @@
 },
 {
 "id": "eg-089",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: عبوة عجينة جلاش: no weight for unit 'piece'; عصرة ليمون: quantity missing",
 "economy": false,
@@ -1952,6 +2099,7 @@
 },
 {
 "id": "eg-090",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ينسون مطحون; قطر متوسط القوام: quantity missing",
 "economy": false,
@@ -1964,6 +2112,7 @@
 },
 {
 "id": "eg-091",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 33.6 g, saturated 20.4 g, calories 754, starch-based (125 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -1978,6 +2127,7 @@
 },
 {
 "id": "eg-092",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ردة للتغطية والتشكيل",
 "economy": false,
@@ -1990,6 +2140,7 @@
 },
 {
 "id": "eg-093",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -2002,6 +2153,7 @@
 },
 {
 "id": "eg-094",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -2014,6 +2166,7 @@
 },
 {
 "id": "eg-095",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي in deep oil), sodium 1178 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -2026,6 +2179,7 @@
 },
 {
 "id": "eg-096",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: كمون وكزبرة ناشفة وملح للحشو: quantity missing",
 "economy": false,
@@ -2038,6 +2192,7 @@
 },
 {
 "id": "eg-097",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: عبوة عجينة سمبوسة جاهزة: quantity missing; ingredient not in the nutrition table: جبنة موزاريلا مبشورة",
 "economy": false,
@@ -2052,6 +2207,7 @@
 },
 {
 "id": "eg-098",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقليها in deep oil), starch-based (44 g starch vs 18 g vegetable)",
 "economy": true,
@@ -2066,6 +2222,7 @@
 },
 {
 "id": "eg-099",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: قطعة جبنة قديمة: no weight for unit 'piece'",
 "economy": false,
@@ -2078,6 +2235,7 @@
 },
 {
 "id": "eg-100",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مكسرات محمصة وزبيب: quantity missing",
 "economy": false,
@@ -2092,6 +2250,7 @@
 },
 {
 "id": "eg-101",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: كبد وقوانص",
 "economy": false,
@@ -2104,6 +2263,7 @@
 },
 {
 "id": "eg-102",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: فنجان صغير شعرية: quantity missing; مية: quantity missing",
 "economy": false,
@@ -2116,6 +2276,7 @@
 },
 {
 "id": "eg-103",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: رشة قرفة حسب الرغبة: quantity missing",
 "economy": false,
@@ -2128,6 +2289,7 @@
 },
 {
 "id": "eg-104",
+"healthyCondition": "حمّر البصل بمعلقتين زيت بس بدل القلي الغزير، وقدمها مع سلطة.",
 "healthy": false,
 "healthyReason": "fried (واقلي in deep oil), sodium 780 mg, starch-based (102 g starch vs 37 g vegetable)",
 "economy": true,
@@ -2140,6 +2302,7 @@
 },
 {
 "id": "eg-105",
+"healthyCondition": "قلل اللحمة للنص (75 جم للحصة).",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: طماطم مفرومة: no weight for unit 'can'; معجون طماطم: no weight for unit 'can'",
 "economy": false,
@@ -2154,6 +2317,7 @@
 },
 {
 "id": "eg-106",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 751 mg",
 "economy": true,
@@ -2168,6 +2332,7 @@
 },
 {
 "id": "eg-107",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: رشة ليمون: quantity missing",
 "economy": false,
@@ -2180,6 +2345,7 @@
 },
 {
 "id": "eg-108",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 903 mg",
 "economy": true,
@@ -2194,6 +2360,7 @@
 },
 {
 "id": "eg-109",
+"healthyCondition": "قلل الزيت لـ1/4 كوب.",
 "healthy": false,
 "healthyReason": "fat 29.1 g, no protein or legume source (0 g)",
 "economy": true,
@@ -2206,6 +2373,7 @@
 },
 {
 "id": "eg-110",
+"healthyCondition": "يتسوى كويس جدًا. السلق فيه أوكسالات، يقلل منه من عنده حصوات كلى.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: سلق (الورق بس): no weight for unit 'bunch'",
 "economy": false,
@@ -2218,6 +2386,7 @@
 },
 {
 "id": "eg-111",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: قرن فلفل أخضر حار حسب الرغبة: quantity missing",
 "economy": false,
@@ -2230,6 +2399,7 @@
 },
 {
 "id": "eg-112",
+"healthyCondition": "من غير ملح زيادة، المرقة فيها كفاية.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملوخية ورق متقطفة ومغسولة: no weight for unit 'bunch'; ingredient not in the nutrition table: رشة كربوناتو",
 "economy": false,
@@ -2242,6 +2412,7 @@
 },
 {
 "id": "eg-113",
+"healthyCondition": "قلل السمن، فراخ من غير جلد",
 "healthy": false,
 "healthyReason": "sodium 1001 mg",
 "economy": false,
@@ -2257,6 +2428,7 @@
 },
 {
 "id": "eg-114",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 10.2 g, sodium 785 mg, calories 729",
 "economy": false,
@@ -2271,6 +2443,7 @@
 },
 {
 "id": "eg-115",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 27.6 g, saturated 14.7 g",
 "economy": true,
@@ -2285,6 +2458,7 @@
 },
 {
 "id": "eg-116",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (57 g starch vs 28 g vegetable)",
 "economy": true,
@@ -2297,6 +2471,7 @@
 },
 {
 "id": "eg-117",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 30.1 g, saturated 11.5 g, sodium 1394 mg",
 "economy": false,
@@ -2311,6 +2486,7 @@
 },
 {
 "id": "eg-118",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 42.3 g, saturated 19.3 g, sodium 1127 mg, added sugar 37.1 g, calories 1103, starch-based (153 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -2323,6 +2499,7 @@
 },
 {
 "id": "eg-119",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 79.1 g, saturated 47.8 g, calories 1187, starch-based (129 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -2337,6 +2514,7 @@
 },
 {
 "id": "eg-120",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 41.0 g, saturated 25.0 g, added sugar 51.0 g, calories 935, starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -2349,6 +2527,7 @@
 },
 {
 "id": "eg-121",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 28.2 g, saturated 16.6 g, added sugar 20.4 g, calories 712, starch-based (101 g starch vs 0 g vegetable), vegetable+legume+protein 8% of weight, no protein or legume source (15 g)",
 "economy": true,
@@ -2361,6 +2540,7 @@
 },
 {
 "id": "eg-122",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: بهارات لحمة: quantity missing",
 "economy": false,
@@ -2375,6 +2555,7 @@
 },
 {
 "id": "eg-124",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 937 mg, starch-based (167 g starch vs 37 g vegetable), vegetable+legume+protein 30% of weight",
 "economy": true,
@@ -2387,6 +2568,7 @@
 },
 {
 "id": "eg-125",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 48.5 g, saturated 16.5 g, sodium 780 mg, calories 783",
 "economy": false,
@@ -2401,6 +2583,7 @@
 },
 {
 "id": "eg-126",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: هوت صوص",
 "economy": false,
@@ -2415,6 +2598,7 @@
 },
 {
 "id": "eg-127",
+"healthyCondition": "قلل المايونيز لمعلقة واحدة.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: زبادي: no weight for unit 'can'; ingredient not in the nutrition table: لمونة",
 "economy": false,
@@ -2427,6 +2611,7 @@
 },
 {
 "id": "eg-128",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 69.8 g, saturated 23.5 g, sodium 2838 mg, calories 862, vegetable+legume+protein 37% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -2439,6 +2624,7 @@
 },
 {
 "id": "eg-129",
+"healthyCondition": "عسل معلقة صغيرة بس.",
 "healthy": false,
 "healthyReason": "added sugar 17.5 g, vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -2453,6 +2639,7 @@
 },
 {
 "id": "eg-130",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شرايح جبنة شيدر: no weight for unit 'piece'; شرايح جبنة رومي: no weight for unit 'piece'",
 "economy": false,
@@ -2467,6 +2654,7 @@
 },
 {
 "id": "eg-534",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 11.6 g, sodium 2671 mg, starch-based (90 g starch vs 0 g vegetable), vegetable+legume+protein 28% of weight",
 "economy": false,
@@ -2483,6 +2671,7 @@
 },
 {
 "id": "eg-535",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 318 kcal, 15.4 g fat, 2.9 g sat, 112 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -2497,6 +2686,7 @@
 },
 {
 "id": "eg-536",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2511,6 +2701,7 @@
 },
 {
 "id": "eg-537",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: أسياخ أو أعواد خشب",
 "economy": false,
@@ -2525,6 +2716,7 @@
 },
 {
 "id": "eg-538",
+"healthyCondition": "لحمة قليلة الدهن، من غير حرق",
 "healthy": false,
 "healthyReason": "fat 37.7 g, saturated 15.0 g, sodium 767 mg",
 "economy": false,
@@ -2539,6 +2731,7 @@
 },
 {
 "id": "eg-539",
+"healthyCondition": "من غير جلد، قلل السمن",
 "healthy": false,
 "healthyReason": "calories 794, starch-based (100 g starch vs 95 g vegetable)",
 "economy": false,
@@ -2553,6 +2746,7 @@
 },
 {
 "id": "eg-540",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2567,6 +2761,7 @@
 },
 {
 "id": "eg-541",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2581,6 +2776,7 @@
 },
 {
 "id": "eg-542",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: زيت زيتون للدهان: quantity missing",
 "economy": false,
@@ -2593,6 +2789,7 @@
 },
 {
 "id": "eg-543",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -2605,6 +2802,7 @@
 },
 {
 "id": "eg-544",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 794 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -2617,6 +2815,7 @@
 },
 {
 "id": "eg-545",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 194 kcal, 4.4 g fat, 2.1 g sat, 481 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -2629,6 +2828,7 @@
 },
 {
 "id": "eg-546",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2641,6 +2841,7 @@
 },
 {
 "id": "eg-547",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing; ingredient not in the nutrition table: ورق ألومنيوم أو كيس فرن",
 "economy": false,
@@ -2653,6 +2854,7 @@
 },
 {
 "id": "eg-548",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2667,6 +2869,7 @@
 },
 {
 "id": "eg-549",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2681,6 +2884,7 @@
 },
 {
 "id": "eg-550",
+"healthyCondition": "لحمة قليلة الدهن، قلل السمن",
 "healthy": true,
 "healthyReason": "within all limits: 484 kcal, 23.3 g fat, 10.0 g sat, 685 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -2695,6 +2899,7 @@
 },
 {
 "id": "eg-551",
+"healthyCondition": "شيل الدهن الظاهر، قلل السمن",
 "healthy": false,
 "healthyReason": "fat 26.4 g, sodium 717 mg",
 "economy": false,
@@ -2709,6 +2914,7 @@
 },
 {
 "id": "eg-553",
+"healthyCondition": "لحمة قليلة الدهن، قلل السمن. التصنيف مبدئي لحد مراجعة المكونات.",
 "healthy": false,
 "healthyReason": "fat 29.4 g, sodium 736 mg",
 "economy": false,
@@ -2723,6 +2929,7 @@
 },
 {
 "id": "eg-554",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2737,6 +2944,7 @@
 },
 {
 "id": "eg-555",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2751,6 +2959,7 @@
 },
 {
 "id": "eg-556",
+"healthyCondition": "من غير جلد",
 "healthy": false,
 "healthyReason": "fat 33.5 g, saturated 14.2 g, sodium 2248 mg, calories 1042, starch-based (51 g starch vs 34 g vegetable), vegetable+legume+protein 5% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -2765,6 +2974,7 @@
 },
 {
 "id": "eg-557",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (قلي), fat 87.9 g, saturated 13.4 g, sodium 2205 mg, calories 1137",
 "economy": false,
@@ -2781,6 +2991,7 @@
 },
 {
 "id": "eg-558",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 726 mg, added sugar 13.1 g",
 "economy": false,
@@ -2795,6 +3006,7 @@
 },
 {
 "id": "eg-559",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (51 g starch vs 8 g vegetable)",
 "economy": false,
@@ -2809,6 +3021,7 @@
 },
 {
 "id": "eg-560",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: بصل مقطع (ينقع ساعتين في ملح وخل): no weight for unit 'piece'; ملح: quantity missing",
 "economy": false,
@@ -2823,6 +3036,7 @@
 },
 {
 "id": "eg-561",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح خشن: quantity missing; ingredient not in the nutrition table: ورق جرايد وورق تغليف شفاف وفويل وأكياس; ingredient not in the nutrition table: قماش للف السمك",
 "economy": false,
@@ -2835,6 +3049,7 @@
 },
 {
 "id": "eg-562",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2847,6 +3062,7 @@
 },
 {
 "id": "eg-563",
+"healthyCondition": "قلل السمن، زوّد الخضار",
 "healthy": false,
 "healthyReason": "sodium 891 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -2859,6 +3075,7 @@
 },
 {
 "id": "eg-565",
+"healthyCondition": "في الفرن، قلل الزيت",
 "healthy": false,
 "healthyReason": "sodium 744 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -2871,6 +3088,7 @@
 },
 {
 "id": "eg-566",
+"healthyCondition": "طبق جانبي مش وجبة كاملة، والملح رشة بس.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -2883,6 +3101,7 @@
 },
 {
 "id": "eg-567",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (قلي), fat 32.5 g, no protein or legume source (0 g)",
 "economy": true,
@@ -2895,6 +3114,7 @@
 },
 {
 "id": "eg-568",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: جرجير مغسول: no weight for unit 'bunch'; ملح: quantity missing",
 "economy": false,
@@ -2907,6 +3127,7 @@
 },
 {
 "id": "eg-569",
+"healthyCondition": "قلل الزيت",
 "healthy": false,
 "healthyReason": "added sugar 9.6 g, no protein or legume source (0 g)",
 "economy": true,
@@ -2919,6 +3140,7 @@
 },
 {
 "id": "eg-570",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -2931,6 +3153,7 @@
 },
 {
 "id": "eg-571",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 5.1 g, no protein or legume source (0 g)",
 "economy": true,
@@ -2943,6 +3166,7 @@
 },
 {
 "id": "eg-572",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 7175 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -2955,6 +3179,7 @@
 },
 {
 "id": "eg-573",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 2329 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -2967,6 +3192,7 @@
 },
 {
 "id": "eg-574",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح خشن (3.5 لـ4 معالق هرمية لكل لتر مية): quantity missing; مية مغلية ومبردة: quantity missing",
 "economy": false,
@@ -2979,6 +3205,7 @@
 },
 {
 "id": "eg-575",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مية مغلية: quantity missing",
 "economy": false,
@@ -2991,6 +3218,7 @@
 },
 {
 "id": "eg-576",
+"healthyCondition": "في الفرن، قلل الزيت، عجينة قمح كامل",
 "healthy": false,
 "healthyReason": "fat 25.8 g, sodium 945 mg, calories 1040, no protein or legume source (0 g)",
 "economy": true,
@@ -3003,6 +3231,7 @@
 },
 {
 "id": "eg-577",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: عجينة بف باستري جاهزة: no weight for unit 'piece'",
 "economy": false,
@@ -3018,6 +3247,7 @@
 },
 {
 "id": "eg-579",
+"healthyCondition": "مرق من غير دهن، قلل الملح",
 "healthy": false,
 "healthyReason": "starch-based (33 g starch vs 18 g vegetable)",
 "economy": true,
@@ -3032,6 +3262,7 @@
 },
 {
 "id": "eg-580",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -3048,6 +3279,7 @@
 },
 {
 "id": "eg-581",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -3062,6 +3294,7 @@
 },
 {
 "id": "eg-582",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 174 kcal, 8.9 g fat, 2.1 g sat, 382 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3074,6 +3307,7 @@
 },
 {
 "id": "eg-583",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (20 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -3086,6 +3320,7 @@
 },
 {
 "id": "eg-584",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 238 kcal, 5.1 g fat, 0.7 g sat, 362 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3098,6 +3333,7 @@
 },
 {
 "id": "eg-585",
+"healthyCondition": "اعملها بصدور فراخ مفرومة عشان تبقى أخف.",
 "healthy": true,
 "healthyReason": "within all limits: 261 kcal, 6.3 g fat, 2.3 g sat, 413 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -3112,6 +3348,7 @@
 },
 {
 "id": "eg-586",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 379 kcal, 12.8 g fat, 2.5 g sat, 544 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -3126,6 +3363,7 @@
 },
 {
 "id": "eg-587",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 239 kcal, 11.1 g fat, 2.3 g sat, 482 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -3140,6 +3378,7 @@
 },
 {
 "id": "eg-588",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 293 kcal, 10.3 g fat, 1.3 g sat, 308 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3152,6 +3391,7 @@
 },
 {
 "id": "eg-589",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3164,6 +3404,7 @@
 },
 {
 "id": "eg-590",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3176,6 +3417,7 @@
 },
 {
 "id": "eg-591",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -3188,6 +3430,7 @@
 },
 {
 "id": "eg-592",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (30 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -3202,6 +3445,7 @@
 },
 {
 "id": "eg-593",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 167 kcal, 6.4 g fat, 0.9 g sat, 306 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -3216,6 +3460,7 @@
 },
 {
 "id": "eg-594",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 168 kcal, 10.3 g fat, 2.8 g sat, 398 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3228,6 +3473,7 @@
 },
 {
 "id": "eg-598",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 346 kcal, 10.8 g fat, 3.0 g sat, 531 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -3242,6 +3488,7 @@
 },
 {
 "id": "eg-600",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 341 kcal, 8.5 g fat, 1.2 g sat, 432 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3254,6 +3501,7 @@
 },
 {
 "id": "eg-601",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 154 kcal, 7.3 g fat, 1.0 g sat, 303 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3266,6 +3514,7 @@
 },
 {
 "id": "eg-602",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3278,6 +3527,7 @@
 },
 {
 "id": "eg-603",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 185 kcal, 5.8 g fat, 0.8 g sat, 296 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3292,6 +3542,7 @@
 },
 {
 "id": "eg-604",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 140 kcal, 3.9 g fat, 0.5 g sat, 289 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3304,6 +3555,7 @@
 },
 {
 "id": "eg-605",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 275 kcal, 10.6 g fat, 1.4 g sat, 349 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3316,6 +3568,7 @@
 },
 {
 "id": "eg-606",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "vegetable+legume+protein 42% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -3328,6 +3581,7 @@
 },
 {
 "id": "eg-607",
+"healthyCondition": "كمقبلات أو طبق جانبي، مش وجبة كاملة لوحدها.",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": false,
@@ -3342,6 +3596,7 @@
 },
 {
 "id": "eg-608",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3354,6 +3609,7 @@
 },
 {
 "id": "eg-609",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3366,6 +3622,7 @@
 },
 {
 "id": "eg-610",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3378,6 +3635,7 @@
 },
 {
 "id": "eg-611",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3390,6 +3648,7 @@
 },
 {
 "id": "eg-612",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3402,6 +3661,7 @@
 },
 {
 "id": "eg-613",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3414,6 +3674,7 @@
 },
 {
 "id": "eg-614",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3426,6 +3687,7 @@
 },
 {
 "id": "eg-615",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3438,6 +3700,7 @@
 },
 {
 "id": "eg-616",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3450,6 +3713,7 @@
 },
 {
 "id": "eg-617",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 310 kcal, 9.0 g fat, 1.2 g sat, 482 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3462,6 +3726,7 @@
 },
 {
 "id": "eg-618",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 238 kcal, 7.8 g fat, 1.1 g sat, 417 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3474,6 +3739,7 @@
 },
 {
 "id": "eg-620",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3486,6 +3752,7 @@
 },
 {
 "id": "eg-621",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 252 kcal, 7.7 g fat, 0.9 g sat, 407 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3498,6 +3765,7 @@
 },
 {
 "id": "gl-001",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3510,6 +3778,7 @@
 },
 {
 "id": "gl-002",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 708 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -3522,6 +3791,7 @@
 },
 {
 "id": "gl-005",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 251 kcal, 12.5 g fat, 1.7 g sat, 593 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3534,6 +3804,7 @@
 },
 {
 "id": "gl-006",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 282 kcal, 14.3 g fat, 2.0 g sat, 586 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3546,6 +3817,7 @@
 },
 {
 "id": "gl-007",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3558,6 +3830,7 @@
 },
 {
 "id": "gl-008",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 182 kcal, 11.0 g fat, 1.5 g sat, 586 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3570,6 +3843,7 @@
 },
 {
 "id": "gl-013",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 25.5 g, saturated 14.2 g, sodium 893 mg, starch-based (90 g starch vs 30 g vegetable), vegetable+legume+protein 15% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -3584,6 +3858,7 @@
 },
 {
 "id": "gl-014",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 247 kcal, 7.6 g fat, 1.1 g sat, 588 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3596,6 +3871,7 @@
 },
 {
 "id": "gl-015",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "vegetable+legume+protein 24% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -3608,6 +3884,7 @@
 },
 {
 "id": "gl-016",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 144 kcal, 7.3 g fat, 1.0 g sat, 586 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3620,6 +3897,7 @@
 },
 {
 "id": "gl-017",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1088 mg, starch-based (204 g starch vs 63 g vegetable), vegetable+legume+protein 30% of weight",
 "economy": true,
@@ -3632,6 +3910,7 @@
 },
 {
 "id": "gl-018",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 856 mg",
 "economy": true,
@@ -3644,6 +3923,7 @@
 },
 {
 "id": "gl-020",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 8.7 g, starch-based (51 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -3656,6 +3936,7 @@
 },
 {
 "id": "gl-022",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -3668,6 +3949,7 @@
 },
 {
 "id": "gl-023",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 8.7 g, starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 10% of weight",
 "economy": true,
@@ -3680,6 +3962,7 @@
 },
 {
 "id": "gl-024",
+"healthyCondition": "تونة في مياه، مكرونة قمح كامل",
 "healthy": false,
 "healthyReason": "sodium 938 mg",
 "economy": true,
@@ -3692,6 +3975,7 @@
 },
 {
 "id": "gl-025",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.4 g, saturated 13.5 g, sodium 1702 mg, starch-based (45 g starch vs 0 g vegetable), vegetable+legume+protein 49% of weight",
 "economy": false,
@@ -3708,6 +3992,7 @@
 },
 {
 "id": "gl-026",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), sodium 1366 mg, starch-based (90 g starch vs 60 g vegetable), vegetable+legume+protein 46% of weight",
 "economy": true,
@@ -3720,6 +4005,7 @@
 },
 {
 "id": "gl-027",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 10.6 g, sodium 1404 mg, starch-based (90 g starch vs 60 g vegetable), vegetable+legume+protein 26% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -3734,6 +4020,7 @@
 },
 {
 "id": "gl-028",
+"healthyCondition": "من غير ملح زيادة.",
 "healthy": false,
 "healthyReason": "sodium 911 mg, vegetable+legume+protein 44% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -3746,6 +4033,7 @@
 },
 {
 "id": "gl-029",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 951 mg, starch-based (90 g starch vs 0 g vegetable), vegetable+legume+protein 39% of weight",
 "economy": true,
@@ -3758,6 +4046,7 @@
 },
 {
 "id": "gl-030",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 994 mg",
 "economy": false,
@@ -3772,6 +4061,7 @@
 },
 {
 "id": "gl-031",
+"healthyCondition": "قلل الزيت لمعلقتين بس.",
 "healthy": false,
 "healthyReason": "fat 28.0 g",
 "economy": true,
@@ -3784,6 +4074,7 @@
 },
 {
 "id": "gl-032",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 767 mg",
 "economy": true,
@@ -3796,6 +4087,7 @@
 },
 {
 "id": "gl-033",
+"healthyCondition": "وجبة من وقت للتاني مش كل يوم، وقدمها مع سلطة وعيش بلدي.",
 "healthy": false,
 "healthyReason": "starch-based (76 g starch vs 28 g vegetable)",
 "economy": true,
@@ -3810,6 +4102,7 @@
 },
 {
 "id": "gl-034",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (76 g starch vs 35 g vegetable), vegetable+legume+protein 28% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -3822,6 +4115,7 @@
 },
 {
 "id": "gl-035",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1086 mg, starch-based (83 g starch vs 10 g vegetable), vegetable+legume+protein 7% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -3834,6 +4128,7 @@
 },
 {
 "id": "gl-036",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 860 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -3846,6 +4141,7 @@
 },
 {
 "id": "gl-037",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 793 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -3858,6 +4154,7 @@
 },
 {
 "id": "gl-038",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 272 kcal, 10.1 g fat, 1.4 g sat, 394 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -3870,6 +4167,7 @@
 },
 {
 "id": "gl-039",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3882,6 +4180,7 @@
 },
 {
 "id": "gl-040",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -3894,6 +4193,7 @@
 },
 {
 "id": "gl-043",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 25.5 g, starch-based (56 g starch vs 0 g vegetable), vegetable+legume+protein 10% of weight, no protein or legume source (12 g)",
 "economy": true,
@@ -3906,6 +4206,7 @@
 },
 {
 "id": "gl-044",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 11.6 g, starch-based (68 g starch vs 0 g vegetable), vegetable+legume+protein 7% of weight, no protein or legume source (17 g)",
 "economy": true,
@@ -3918,6 +4219,7 @@
 },
 {
 "id": "gl-045",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": false,
@@ -3932,6 +4234,7 @@
 },
 {
 "id": "gl-046",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 857 mg",
 "economy": true,
@@ -3944,6 +4247,7 @@
 },
 {
 "id": "hm-002",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 359 kcal, 24.3 g fat, 5.0 g sat, 512 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -3958,6 +4262,7 @@
 },
 {
 "id": "hm-003",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 41.4 g, saturated 13.1 g, sodium 1623 mg, vegetable+legume+protein 48% of weight",
 "economy": true,
@@ -3970,6 +4275,7 @@
 },
 {
 "id": "hm-004",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 34.9 g, sodium 1542 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -3982,6 +4288,7 @@
 },
 {
 "id": "hm-007",
+"healthyCondition": "تونة في مياه، قلل المايونيز",
 "healthy": false,
 "healthyReason": "sodium 812 mg",
 "economy": true,
@@ -3994,6 +4301,7 @@
 },
 {
 "id": "hm-008",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1142 mg, starch-based (90 g starch vs 0 g vegetable), vegetable+legume+protein 37% of weight",
 "economy": true,
@@ -4006,6 +4314,7 @@
 },
 {
 "id": "hm-009",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 25.1 g, saturated 12.8 g, sodium 1765 mg, starch-based (135 g starch vs 0 g vegetable), vegetable+legume+protein 20% of weight",
 "economy": true,
@@ -4018,6 +4327,7 @@
 },
 {
 "id": "hm-010",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 952 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -4030,6 +4340,7 @@
 },
 {
 "id": "hm-011",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 10.7 g, sodium 1262 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -4042,6 +4353,7 @@
 },
 {
 "id": "hm-012",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 13.0 g, sodium 895 mg, starch-based (60 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -4056,6 +4368,7 @@
 },
 {
 "id": "hm-013",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 987 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -4068,6 +4381,7 @@
 },
 {
 "id": "hm-014",
+"healthyCondition": "استخدم لحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 25.9 g",
 "economy": true,
@@ -4082,6 +4396,7 @@
 },
 {
 "id": "hm-015",
+"healthyCondition": "قدمها مع سلطة خضار كبيرة.",
 "healthy": false,
 "healthyReason": "starch-based (76 g starch vs 28 g vegetable)",
 "economy": true,
@@ -4096,6 +4411,7 @@
 },
 {
 "id": "hm-017",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 40.9 g, sodium 913 mg, starch-based (13 g starch vs 0 g vegetable)",
 "economy": false,
@@ -4110,6 +4426,7 @@
 },
 {
 "id": "hm-018",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "fat 25.8 g, sodium 924 mg",
 "economy": false,
@@ -4124,6 +4441,7 @@
 },
 {
 "id": "hm-019",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 11.0 g, sodium 811 mg, starch-based (110 g starch vs 22 g vegetable), vegetable+legume+protein 24% of weight",
 "economy": true,
@@ -4138,6 +4456,7 @@
 },
 {
 "id": "hm-022",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -4150,6 +4469,7 @@
 },
 {
 "id": "hm-024",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -4162,6 +4482,7 @@
 },
 {
 "id": "hm-025",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 221 kcal, 11.0 g fat, 1.5 g sat, 589 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4174,6 +4495,7 @@
 },
 {
 "id": "hm-026",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 282 kcal, 14.3 g fat, 2.0 g sat, 586 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4186,6 +4508,7 @@
 },
 {
 "id": "hm-027",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 317 kcal, 12.9 g fat, 1.7 g sat, 398 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4198,6 +4521,7 @@
 },
 {
 "id": "hm-029",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 12.8 g, starch-based (26 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4210,6 +4534,7 @@
 },
 {
 "id": "hm-032",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -4222,6 +4547,7 @@
 },
 {
 "id": "hm-033",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": false,
@@ -4234,6 +4560,7 @@
 },
 {
 "id": "hm-034",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -4246,6 +4573,7 @@
 },
 {
 "id": "hm-037",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1090 mg",
 "economy": true,
@@ -4258,6 +4586,7 @@
 },
 {
 "id": "hm-039",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 265 kcal, 21.3 g fat, 4.3 g sat, 697 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4270,6 +4599,7 @@
 },
 {
 "id": "hm-041",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -4282,6 +4612,7 @@
 },
 {
 "id": "hm-042",
+"healthyCondition": "من غير ملح زيادة، المرقة فيها كفاية.",
 "healthy": false,
 "healthyReason": "sodium 1060 mg, vegetable+legume+protein 42% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4294,6 +4625,7 @@
 },
 {
 "id": "hm-043",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -4306,6 +4638,7 @@
 },
 {
 "id": "hm-044",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -4318,6 +4651,7 @@
 },
 {
 "id": "hm-045",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: سلق: no weight for unit 'bunch'",
 "economy": false,
@@ -4330,6 +4664,7 @@
 },
 {
 "id": "hm-046",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -4342,6 +4677,7 @@
 },
 {
 "id": "hm-047",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 788 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -4354,6 +4690,7 @@
 },
 {
 "id": "hm-048",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 254 kcal, 13.6 g fat, 1.9 g sat, 598 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4368,6 +4705,7 @@
 },
 {
 "id": "hm-049",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 379 kcal, 16.3 g fat, 2.2 g sat, 609 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4380,6 +4718,7 @@
 },
 {
 "id": "hm-050",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 754 mg",
 "economy": true,
@@ -4392,6 +4731,7 @@
 },
 {
 "id": "hm-051",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 865 mg, starch-based (45 g starch vs 2 g vegetable), vegetable+legume+protein 47% of weight",
 "economy": true,
@@ -4404,6 +4744,7 @@
 },
 {
 "id": "hm-052",
+"healthyCondition": "عسل معلقة صغيرة بس.",
 "healthy": false,
 "healthyReason": "added sugar 17.5 g, vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4416,6 +4757,7 @@
 },
 {
 "id": "hm-053",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "vegetable+legume+protein 38% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4428,6 +4770,7 @@
 },
 {
 "id": "hm-054",
+"healthyCondition": "نص ملعقة ملح أو أقل.",
 "healthy": false,
 "healthyReason": "sodium 1305 mg",
 "economy": true,
@@ -4440,6 +4783,7 @@
 },
 {
 "id": "hm-055",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 11.2 g, sodium 989 mg",
 "economy": false,
@@ -4454,6 +4798,7 @@
 },
 {
 "id": "hm-057",
+"healthyCondition": "قلل الملح للنص، الزبادي والثوم بيدّوا طعم كفاية.",
 "healthy": false,
 "healthyReason": "sodium 818 mg, starch-based (83 g starch vs 3 g vegetable), vegetable+legume+protein 2% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4466,6 +4811,7 @@
 },
 {
 "id": "hm-058",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "starch-based (76 g starch vs 60 g vegetable), vegetable+legume+protein 42% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4478,6 +4824,7 @@
 },
 {
 "id": "hm-059",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 828 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -4490,6 +4837,7 @@
 },
 {
 "id": "hm-060",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 780 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -4502,6 +4850,7 @@
 },
 {
 "id": "hm-061",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 6.4 g, starch-based (51 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4514,6 +4863,7 @@
 },
 {
 "id": "hm-062",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 12.8 g, starch-based (13 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -4526,6 +4876,7 @@
 },
 {
 "id": "hn-001",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 422 kcal, 10.9 g fat, 2.3 g sat, 478 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4540,6 +4891,7 @@
 },
 {
 "id": "hn-002",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 359 kcal, 10.8 g fat, 2.8 g sat, 427 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4554,6 +4906,7 @@
 },
 {
 "id": "hn-003",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 272 kcal, 5.8 g fat, 0.8 g sat, 399 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4566,6 +4919,7 @@
 },
 {
 "id": "hn-004",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 401 kcal, 8.2 g fat, 1.1 g sat, 447 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4578,6 +4932,7 @@
 },
 {
 "id": "hn-005",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 498 kcal, 10.5 g fat, 2.1 g sat, 527 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4592,6 +4947,7 @@
 },
 {
 "id": "hn-006",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 339 kcal, 10.1 g fat, 2.0 g sat, 498 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4606,6 +4962,7 @@
 },
 {
 "id": "hn-007",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 332 kcal, 10.0 g fat, 2.0 g sat, 495 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4620,6 +4977,7 @@
 },
 {
 "id": "hn-008",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 445 kcal, 15.9 g fat, 3.0 g sat, 508 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4634,6 +4992,7 @@
 },
 {
 "id": "hn-009",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 330 kcal, 15.2 g fat, 3.5 g sat, 434 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4648,6 +5007,7 @@
 },
 {
 "id": "hn-010",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 269 kcal, 8.2 g fat, 1.1 g sat, 499 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -4660,6 +5020,7 @@
 },
 {
 "id": "lt-001",
+"healthyCondition": "قلل السمن، فراخ من غير جلد",
 "healthy": false,
 "healthyReason": "sodium 961 mg",
 "economy": false,
@@ -4674,6 +5035,7 @@
 },
 {
 "id": "lt-002",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), fat 33.4 g, saturated 10.5 g, sodium 1427 mg",
 "economy": false,
@@ -4688,6 +5050,7 @@
 },
 {
 "id": "lt-003",
+"healthyCondition": "خلي البسطرمة ربع الكمية للنكهة بس، أو شيلها خالص.",
 "healthy": false,
 "healthyReason": "fat 31.2 g, saturated 10.3 g, sodium 701 mg",
 "economy": false,
@@ -4702,6 +5065,7 @@
 },
 {
 "id": "lt-004",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 50.7 g, saturated 24.2 g, sodium 752 mg, calories 880, starch-based (83 g starch vs 37 g vegetable)",
 "economy": true,
@@ -4716,6 +5080,7 @@
 },
 {
 "id": "lt-005",
+"healthyCondition": "السمك فيه نيّ، اعمله بسمك متجمد من قبل ومن مصدر موثوق، ومش للحامل ولا لضعيف المناعة.",
 "healthy": true,
 "healthyReason": "within all limits: 209 kcal, 7.5 g fat, 1.8 g sat, 673 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -4730,6 +5095,7 @@
 },
 {
 "id": "lt-006",
+"healthyCondition": "قلل الزيت، في الفرن أو شوي بدل القلي",
 "healthy": false,
 "healthyReason": "sodium 922 mg",
 "economy": false,
@@ -4744,6 +5110,7 @@
 },
 {
 "id": "lt-007",
+"healthyCondition": "قلل الملح، الكمون والأوريجانو بيعوّضوا.",
 "healthy": false,
 "healthyReason": "sodium 879 mg, starch-based (88 g starch vs 64 g vegetable)",
 "economy": true,
@@ -4756,6 +5123,7 @@
 },
 {
 "id": "lt-008",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -4768,6 +5136,7 @@
 },
 {
 "id": "lt-009",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 70.3 g, saturated 22.4 g, sodium 2752 mg, calories 2619",
 "economy": false,
@@ -4784,6 +5153,7 @@
 },
 {
 "id": "lt-010",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 965 mg, added sugar 5.8 g, starch-based (102 g starch vs 75 g vegetable)",
 "economy": false,
@@ -4798,6 +5168,7 @@
 },
 {
 "id": "lt-011",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: مية مغلية للحمام المائي: quantity missing",
 "economy": false,
@@ -4810,6 +5181,7 @@
 },
 {
 "id": "lt-012",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), added sugar 38.6 g, starch-based (52 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -4824,6 +5196,7 @@
 },
 {
 "id": "mt-001",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.8 g, saturated 12.2 g",
 "economy": false,
@@ -4838,6 +5211,7 @@
 },
 {
 "id": "mt-002",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "fried (اقلي), fat 26.6 g, saturated 12.2 g",
 "economy": false,
@@ -4852,6 +5226,7 @@
 },
 {
 "id": "mt-003",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.8 g, saturated 12.2 g",
 "economy": false,
@@ -4866,6 +5241,7 @@
 },
 {
 "id": "mt-004",
+"healthyCondition": "اشيل جلد الفراخ قبل الأكل.",
 "healthy": false,
 "healthyReason": "sodium 815 mg",
 "economy": false,
@@ -4880,6 +5256,7 @@
 },
 {
 "id": "mt-005",
+"healthyCondition": "اشيل جلد الفراخ قبل الأكل.",
 "healthy": false,
 "healthyReason": "saturated 11.2 g, sodium 883 mg, calories 818, starch-based (102 g starch vs 28 g vegetable)",
 "economy": false,
@@ -4894,6 +5271,7 @@
 },
 {
 "id": "mt-006",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 29.3 g, saturated 10.7 g, sodium 1040 mg, calories 1110",
 "economy": false,
@@ -4908,6 +5286,7 @@
 },
 {
 "id": "mt-007",
+"healthyCondition": "اشيل الجلد قبل الأكل، ومعاه السمنة اللي تحته.",
 "healthy": false,
 "healthyReason": "sodium 806 mg",
 "economy": false,
@@ -4922,6 +5301,7 @@
 },
 {
 "id": "mt-008",
+"healthyCondition": "اشيل جلد الفراخ وقلل الزيت.",
 "healthy": false,
 "healthyReason": "sodium 814 mg",
 "economy": false,
@@ -4936,6 +5316,7 @@
 },
 {
 "id": "mt-009",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 819 mg",
 "economy": false,
@@ -4950,6 +5331,7 @@
 },
 {
 "id": "mt-010",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 29.4 g, saturated 10.7 g, sodium 1103 mg, calories 1089",
 "economy": false,
@@ -4964,6 +5346,7 @@
 },
 {
 "id": "mt-011",
+"healthyCondition": "اعمله بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 27.4 g, saturated 12.5 g",
 "economy": false,
@@ -4978,6 +5361,7 @@
 },
 {
 "id": "mt-012",
+"healthyCondition": "اعمله بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 27.2 g, saturated 12.2 g",
 "economy": false,
@@ -4992,6 +5376,7 @@
 },
 {
 "id": "mt-013",
+"healthyCondition": "اعمله بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 27.1 g, saturated 12.2 g",
 "economy": false,
@@ -5006,6 +5391,7 @@
 },
 {
 "id": "mt-014",
+"healthyCondition": "استخدم لحمة مفرومة قليلة الدهن، وقدمها مع خضار أو سلطة.",
 "healthy": false,
 "healthyReason": "fat 26.7 g, saturated 12.2 g",
 "economy": false,
@@ -5020,6 +5406,7 @@
 },
 {
 "id": "mt-015",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.4 g, saturated 12.2 g",
 "economy": false,
@@ -5034,6 +5421,7 @@
 },
 {
 "id": "mt-016",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 29.2 g, saturated 12.8 g, sodium 1115 mg, starch-based (90 g starch vs 29 g vegetable)",
 "economy": false,
@@ -5048,6 +5436,7 @@
 },
 {
 "id": "mt-017",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 25.8 g",
 "economy": false,
@@ -5062,6 +5451,7 @@
 },
 {
 "id": "mt-018",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "saturated 10.2 g, sodium 895 mg, starch-based (96 g starch vs 6 g vegetable)",
 "economy": false,
@@ -5076,6 +5466,7 @@
 },
 {
 "id": "mt-019",
+"healthyCondition": "اعمله بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 32.2 g, saturated 10.8 g, starch-based (102 g starch vs 28 g vegetable)",
 "economy": false,
@@ -5092,6 +5483,7 @@
 },
 {
 "id": "mt-020",
+"healthyCondition": "قلل الطحينة لربع كوب.",
 "healthy": false,
 "healthyReason": "fat 35.5 g, sodium 770 mg",
 "economy": false,
@@ -5106,6 +5498,7 @@
 },
 {
 "id": "mt-021",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 736 mg",
 "economy": false,
@@ -5120,6 +5513,7 @@
 },
 {
 "id": "mt-022",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 737 mg, starch-based (102 g starch vs 88 g vegetable)",
 "economy": false,
@@ -5134,6 +5528,7 @@
 },
 {
 "id": "mt-026",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 714 mg, vegetable+legume+protein 17% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -5146,6 +5541,7 @@
 },
 {
 "id": "mt-027",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 254 kcal, 13.9 g fat, 6.2 g sat, 661 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -5160,6 +5556,7 @@
 },
 {
 "id": "mt-028",
+"healthyCondition": "قدمها مع سلطة خضرا، واعمل الصلصة البيضاء بلبن قليل الدسم.",
 "healthy": false,
 "healthyReason": "fat 30.5 g, saturated 10.9 g, sodium 1106 mg, calories 1331",
 "economy": false,
@@ -5174,6 +5571,7 @@
 },
 {
 "id": "mt-029",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 38.5 g, saturated 19.2 g, sodium 1086 mg, calories 755, starch-based (125 g starch vs 88 g vegetable), vegetable+legume+protein 45% of weight",
 "economy": false,
@@ -5188,6 +5586,7 @@
 },
 {
 "id": "mt-030",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "fried (تقليه), sodium 831 mg",
 "economy": false,
@@ -5202,6 +5601,7 @@
 },
 {
 "id": "mt-031",
+"healthyCondition": "استخدم لحمة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.7 g, saturated 12.2 g",
 "economy": false,
@@ -5216,6 +5616,7 @@
 },
 {
 "id": "mt-032",
+"healthyCondition": "استخدم لحمة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 27.3 g, saturated 12.4 g, sodium 871 mg",
 "economy": false,
@@ -5230,6 +5631,7 @@
 },
 {
 "id": "mt-033",
+"healthyCondition": "اللحمة قليلة الدهن وكمية أقل، والفاصوليا هي الأساس.",
 "healthy": false,
 "healthyReason": "fat 26.7 g, saturated 12.2 g",
 "economy": false,
@@ -5244,6 +5646,7 @@
 },
 {
 "id": "mt-034",
+"healthyCondition": "اللحمة تبقى قليلة الدهن وبكمية أقل، والبسلة والجزر هما الأساس.",
 "healthy": false,
 "healthyReason": "fat 26.8 g, saturated 12.3 g",
 "economy": false,
@@ -5258,6 +5661,7 @@
 },
 {
 "id": "mt-035",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.6 g, saturated 12.2 g",
 "economy": false,
@@ -5272,6 +5676,7 @@
 },
 {
 "id": "mt-036",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن وحمّر الباذنجان بزيت أقل.",
 "healthy": false,
 "healthyReason": "fat 26.9 g, saturated 12.2 g",
 "economy": false,
@@ -5286,6 +5691,7 @@
 },
 {
 "id": "mt-037",
+"healthyCondition": "لحمة قليلة الدهن وكمية أقل، وزوّد الكوسة.",
 "healthy": false,
 "healthyReason": "fat 26.8 g, saturated 12.3 g",
 "economy": false,
@@ -5300,6 +5706,7 @@
 },
 {
 "id": "mt-038",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 824 mg",
 "economy": false,
@@ -5314,6 +5721,7 @@
 },
 {
 "id": "mt-039",
+"healthyCondition": "اعمله بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.5 g, saturated 12.2 g",
 "economy": false,
@@ -5328,6 +5736,7 @@
 },
 {
 "id": "mt-040",
+"healthyCondition": "اعمله بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.8 g, saturated 12.2 g, sodium 717 mg",
 "economy": false,
@@ -5342,6 +5751,7 @@
 },
 {
 "id": "mt-041",
+"healthyCondition": "وجبة من وقت للتاني مش كل يوم، وقدمها مع سلطة وعيش بلدي.",
 "healthy": true,
 "healthyReason": "within all limits: 271 kcal, 14.0 g fat, 3.5 g sat, 686 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -5356,6 +5766,7 @@
 },
 {
 "id": "mt-042",
+"healthyCondition": "وجبة من وقت للتاني مش كل يوم، وقدمها مع سلطة وعيش بلدي.",
 "healthy": true,
 "healthyReason": "within all limits: 253 kcal, 14.0 g fat, 3.5 g sat, 686 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -5370,6 +5781,7 @@
 },
 {
 "id": "mt-043",
+"healthyCondition": "صفي التونة كويس وماتزودش ملح خالص.",
 "healthy": false,
 "healthyReason": "sodium 815 mg",
 "economy": true,
@@ -5382,6 +5794,7 @@
 },
 {
 "id": "mt-044",
+"healthyCondition": "صفي التونة وماتزودش ملح، ومعلقة زيت واحدة تكفي.",
 "healthy": true,
 "healthyReason": "within all limits: 126 kcal, 7.4 g fat, 1.0 g sat, 697 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -5394,6 +5807,7 @@
 },
 {
 "id": "mt-045",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 41.8 g, saturated 13.4 g, sodium 1761 mg, vegetable+legume+protein 33% of weight",
 "economy": true,
@@ -5406,6 +5820,7 @@
 },
 {
 "id": "mt-046",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 38.4 g, saturated 12.2 g, sodium 1712 mg, vegetable+legume+protein 48% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -5418,6 +5833,7 @@
 },
 {
 "id": "mt-047",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 38.7 g, saturated 12.2 g, sodium 1749 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -5430,6 +5846,7 @@
 },
 {
 "id": "mt-048",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.0 g",
 "economy": false,
@@ -5444,6 +5861,7 @@
 },
 {
 "id": "mt-049",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.6 g",
 "economy": false,
@@ -5458,6 +5876,7 @@
 },
 {
 "id": "mt-050",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن وقدمها مع خضار.",
 "healthy": false,
 "healthyReason": "fat 25.8 g",
 "economy": false,
@@ -5472,6 +5891,7 @@
 },
 {
 "id": "mt-051",
+"healthyCondition": "قدمها مع سلطة خضرا أو عيش بلدي صحي.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: زبادي: no weight for unit 'can'",
 "economy": false,
@@ -5486,6 +5906,7 @@
 },
 {
 "id": "mt-052",
+"healthyCondition": "اشيل جلد الورق قبل الأكل.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: زبادي: no weight for unit 'can'",
 "economy": false,
@@ -5500,6 +5921,7 @@
 },
 {
 "id": "mt-053",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 56.2 g, saturated 16.9 g, sodium 1747 mg, calories 2209",
 "economy": false,
@@ -5514,6 +5936,7 @@
 },
 {
 "id": "mt-054",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 857 mg, starch-based (45 g starch vs 30 g vegetable)",
 "economy": true,
@@ -5526,6 +5949,7 @@
 },
 {
 "id": "mt-055",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1529 mg",
 "economy": true,
@@ -5540,6 +5964,7 @@
 },
 {
 "id": "mt-056",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 913 mg, vegetable+legume+protein 40% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -5552,6 +5977,7 @@
 },
 {
 "id": "mt-057",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1253 mg, starch-based (45 g starch vs 30 g vegetable), vegetable+legume+protein 22% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -5564,6 +5990,7 @@
 },
 {
 "id": "mt-058",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 862 mg, starch-based (45 g starch vs 35 g vegetable)",
 "economy": true,
@@ -5576,6 +6003,7 @@
 },
 {
 "id": "mt-059",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -5588,6 +6016,7 @@
 },
 {
 "id": "mt-060",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 738 mg",
 "economy": false,
@@ -5602,6 +6031,7 @@
 },
 {
 "id": "mt-061",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.6 g, starch-based (125 g starch vs 121 g vegetable)",
 "economy": false,
@@ -5616,6 +6046,7 @@
 },
 {
 "id": "mt-062",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1091 mg",
 "economy": true,
@@ -5628,6 +6059,7 @@
 },
 {
 "id": "mt-063",
+"healthyCondition": "استخدم لحمة قليلة الدهن وكمية أقل.",
 "healthy": false,
 "healthyReason": "fat 26.2 g",
 "economy": false,
@@ -5642,6 +6074,7 @@
 },
 {
 "id": "mt-064",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1042 mg, calories 1056",
 "economy": false,
@@ -5656,6 +6089,7 @@
 },
 {
 "id": "mt-065",
+"healthyCondition": "وجبة من وقت للتاني مش كل يوم، وقدمها مع سلطة.",
 "healthy": true,
 "healthyReason": "within all limits: 299 kcal, 14.0 g fat, 3.5 g sat, 689 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -5670,6 +6104,7 @@
 },
 {
 "id": "mt-066",
+"healthyCondition": "اشيل جلد الفراخ وخلي حصة الأرز معقولة.",
 "healthy": false,
 "healthyReason": "sodium 813 mg, calories 804, starch-based (153 g starch vs 149 g vegetable)",
 "economy": false,
@@ -5684,6 +6119,7 @@
 },
 {
 "id": "mt-067",
+"healthyCondition": "حمّر الباذنجان بزيت أقل (أو في الفرن).",
 "healthy": false,
 "healthyReason": "fat 26.4 g",
 "economy": false,
@@ -5698,6 +6134,7 @@
 },
 {
 "id": "mt-068",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 41.5 g, sodium 1251 mg, calories 1038",
 "economy": false,
@@ -5712,6 +6149,7 @@
 },
 {
 "id": "mt-069",
+"healthyCondition": "قلل الملح والبهارات المملّحة.",
 "healthy": false,
 "healthyReason": "fat 43.4 g, saturated 11.2 g, sodium 1706 mg, calories 1831, starch-based (90 g starch vs 61 g vegetable)",
 "economy": false,
@@ -5726,6 +6164,7 @@
 },
 {
 "id": "mt-070",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 41.4 g, saturated 10.6 g, sodium 724 mg",
 "economy": false,
@@ -5740,6 +6179,7 @@
 },
 {
 "id": "mt-071",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 40.5 g, saturated 10.6 g, sodium 1264 mg, calories 1595",
 "economy": false,
@@ -5754,6 +6194,7 @@
 },
 {
 "id": "mt-072",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: برقوق",
 "economy": false,
@@ -5768,6 +6209,7 @@
 },
 {
 "id": "mt-073",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 846 mg, calories 991",
 "economy": false,
@@ -5782,6 +6224,7 @@
 },
 {
 "id": "mt-074",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 248 kcal, 14.8 g fat, 4.0 g sat, 624 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -5796,6 +6239,7 @@
 },
 {
 "id": "mt-075",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 851 mg, calories 745",
 "economy": false,
@@ -5810,6 +6254,7 @@
 },
 {
 "id": "mt-076",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 814 mg, calories 743",
 "economy": false,
@@ -5824,6 +6269,7 @@
 },
 {
 "id": "mt-077",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 882 mg",
 "economy": false,
@@ -5838,6 +6284,7 @@
 },
 {
 "id": "mt-078",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 28.7 g, sodium 1116 mg, starch-based (90 g starch vs 58 g vegetable)",
 "economy": false,
@@ -5852,6 +6299,7 @@
 },
 {
 "id": "mt-079",
+"healthyCondition": "لحمة قليلة الدهن وكمية أقل، وقدمها مع خضار وبقول.",
 "healthy": false,
 "healthyReason": "fat 26.0 g",
 "economy": false,
@@ -5866,6 +6314,7 @@
 },
 {
 "id": "mt-080",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 29.1 g, sodium 1044 mg, calories 1233",
 "economy": false,
@@ -5880,6 +6329,7 @@
 },
 {
 "id": "mt-082",
+"healthyCondition": "ماتزودش ملح خالص، الصويا صوص فيها ملح كفاية.",
 "healthy": false,
 "healthyReason": "fat 28.7 g, sodium 1515 mg, calories 1088",
 "economy": false,
@@ -5894,6 +6344,7 @@
 },
 {
 "id": "mt-083",
+"healthyCondition": "قلل الصويا صوص وماتزودش ملح.",
 "healthy": false,
 "healthyReason": "sodium 1329 mg, calories 832, starch-based (153 g starch vs 51 g vegetable)",
 "economy": false,
@@ -5908,6 +6359,7 @@
 },
 {
 "id": "mt-084",
+"healthyCondition": "اشيل الجلد.",
 "healthy": false,
 "healthyReason": "sodium 829 mg",
 "economy": false,
@@ -5922,6 +6374,7 @@
 },
 {
 "id": "mt-085",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 778 mg",
 "economy": false,
@@ -5936,6 +6389,7 @@
 },
 {
 "id": "mt-086",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 743 mg",
 "economy": false,
@@ -5950,6 +6404,7 @@
 },
 {
 "id": "mt-088",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.7 g",
 "economy": false,
@@ -5964,6 +6419,7 @@
 },
 {
 "id": "mt-089",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 48.6 g, saturated 22.0 g, sodium 1385 mg, calories 828, vegetable+legume+protein 50% of weight",
 "economy": false,
@@ -5980,6 +6436,7 @@
 },
 {
 "id": "mt-090",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 46.4 g, saturated 17.8 g, sodium 1263 mg, calories 1637",
 "economy": false,
@@ -5996,6 +6453,7 @@
 },
 {
 "id": "mt-091",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: زبادي: no weight for unit 'can'",
 "economy": false,
@@ -6010,6 +6468,7 @@
 },
 {
 "id": "mt-092",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 815 mg",
 "economy": false,
@@ -6024,6 +6483,7 @@
 },
 {
 "id": "mt-093",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "fat 37.8 g, saturated 16.0 g, sodium 1067 mg, calories 1244, starch-based (62 g starch vs 4 g vegetable)",
 "economy": false,
@@ -6040,6 +6500,7 @@
 },
 {
 "id": "mt-094",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 730 mg",
 "economy": false,
@@ -6054,6 +6515,7 @@
 },
 {
 "id": "mt-095",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 727 mg",
 "economy": false,
@@ -6068,6 +6530,7 @@
 },
 {
 "id": "mt-096",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 811 mg, calories 740",
 "economy": false,
@@ -6082,6 +6545,7 @@
 },
 {
 "id": "mt-097",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "fat 50.4 g, saturated 13.0 g, sodium 1480 mg, calories 2161",
 "economy": false,
@@ -6096,6 +6560,7 @@
 },
 {
 "id": "mt-098",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1042 mg, calories 1023",
 "economy": false,
@@ -6110,6 +6575,7 @@
 },
 {
 "id": "mt-099",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 28.6 g, sodium 1115 mg, starch-based (90 g starch vs 58 g vegetable)",
 "economy": false,
@@ -6124,6 +6590,7 @@
 },
 {
 "id": "mt-100",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 26.4 g",
 "economy": false,
@@ -6138,6 +6605,7 @@
 },
 {
 "id": "mt-101",
+"healthyCondition": "اعملها بلحمة مفرومة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "fat 32.5 g, saturated 12.4 g, sodium 862 mg",
 "economy": false,
@@ -6154,6 +6622,7 @@
 },
 {
 "id": "mt-102",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.1 g, sodium 706 mg",
 "economy": false,
@@ -6168,6 +6637,7 @@
 },
 {
 "id": "mt-103",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 25.9 g, sodium 706 mg",
 "economy": false,
@@ -6182,6 +6652,7 @@
 },
 {
 "id": "mt-104",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.1 g",
 "economy": false,
@@ -6196,6 +6667,7 @@
 },
 {
 "id": "mt-105",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "fat 50.6 g, saturated 13.1 g, sodium 1484 mg, calories 2207, starch-based (102 g starch vs 48 g vegetable)",
 "economy": false,
@@ -6210,6 +6682,7 @@
 },
 {
 "id": "mt-106",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 36.6 g, saturated 15.1 g, sodium 1415 mg, calories 1253, starch-based (62 g starch vs 0 g vegetable)",
 "economy": false,
@@ -6226,6 +6699,7 @@
 },
 {
 "id": "mt-107",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 739 mg",
 "economy": false,
@@ -6240,6 +6714,7 @@
 },
 {
 "id": "mt-108",
+"healthyCondition": "صفي التونة كويس وماتزودش ملح.",
 "healthy": false,
 "healthyReason": "sodium 821 mg, starch-based (102 g starch vs 48 g vegetable), vegetable+legume+protein 49% of weight",
 "economy": true,
@@ -6252,6 +6727,7 @@
 },
 {
 "id": "mt-109",
+"healthyCondition": "ماتزودش ملح خالص، العيش والجبنة فيهم ملح كفاية.",
 "healthy": false,
 "healthyReason": "sodium 1429 mg, calories 850, starch-based (90 g starch vs 64 g vegetable)",
 "economy": false,
@@ -6268,6 +6744,7 @@
 },
 {
 "id": "mt-110",
+"healthyCondition": "قلل الملح.",
 "healthy": false,
 "healthyReason": "sodium 1126 mg, starch-based (90 g starch vs 64 g vegetable)",
 "economy": false,
@@ -6282,6 +6759,7 @@
 },
 {
 "id": "mt-111",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقليها)",
 "economy": false,
@@ -6296,6 +6774,7 @@
 },
 {
 "id": "mt-112",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 28.9 g, sodium 1044 mg, calories 1114",
 "economy": false,
@@ -6310,6 +6789,7 @@
 },
 {
 "id": "mt-113",
+"healthyCondition": "استبدل الكريمة بزبادي أو لبن قليل الدسم",
 "healthy": false,
 "healthyReason": "fat 35.6 g, saturated 14.8 g, sodium 1050 mg, calories 1138",
 "economy": false,
@@ -6326,6 +6806,7 @@
 },
 {
 "id": "mt-114",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "fat 50.6 g, saturated 13.0 g, sodium 1512 mg, calories 2137",
 "economy": false,
@@ -6340,6 +6821,7 @@
 },
 {
 "id": "mt-115",
+"healthyCondition": "قلل الزيت، لحمة قليلة الدهن",
 "healthy": false,
 "healthyReason": "sodium 917 mg",
 "economy": true,
@@ -6354,6 +6836,7 @@
 },
 {
 "id": "mt-116",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 38.7 g, saturated 12.3 g, sodium 1712 mg, starch-based (102 g starch vs 94 g vegetable), vegetable+legume+protein 28% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -6366,6 +6849,7 @@
 },
 {
 "id": "mt-117",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقليه), sodium 736 mg",
 "economy": false,
@@ -6380,6 +6864,7 @@
 },
 {
 "id": "mt-118",
+"healthyCondition": "اشيل جلد الفراخ.",
 "healthy": false,
 "healthyReason": "sodium 816 mg",
 "economy": false,
@@ -6394,6 +6879,7 @@
 },
 {
 "id": "mt-119",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1351 mg, starch-based (102 g starch vs 28 g vegetable)",
 "economy": false,
@@ -6408,6 +6894,7 @@
 },
 {
 "id": "mt-120",
+"healthyCondition": "قلل الملح، معلقة واحدة تكفي.",
 "healthy": false,
 "healthyReason": "sodium 990 mg",
 "economy": false,
@@ -6422,6 +6909,7 @@
 },
 {
 "id": "mt-121",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 59.2 g, saturated 19.7 g, sodium 2189 mg, calories 2520, starch-based (102 g starch vs 59 g vegetable)",
 "economy": false,
@@ -6436,6 +6924,7 @@
 },
 {
 "id": "mt-122",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1395 mg, calories 748, starch-based (102 g starch vs 44 g vegetable)",
 "economy": false,
@@ -6450,6 +6939,7 @@
 },
 {
 "id": "mt-123",
+"healthyCondition": "قلل الملح، معلقة واحدة تكفي.",
 "healthy": false,
 "healthyReason": "sodium 1258 mg, starch-based (102 g starch vs 31 g vegetable)",
 "economy": false,
@@ -6464,6 +6954,7 @@
 },
 {
 "id": "mt-124",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1342 mg",
 "economy": false,
@@ -6478,6 +6969,7 @@
 },
 {
 "id": "mt-125",
+"healthyCondition": "قلل الملح، معلقة واحدة تكفي.",
 "healthy": false,
 "healthyReason": "sodium 1244 mg, starch-based (102 g starch vs 88 g vegetable)",
 "economy": true,
@@ -6492,6 +6984,7 @@
 },
 {
 "id": "mt-126",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 51.5 g, saturated 17.2 g, sodium 2082 mg, calories 2187, starch-based (76 g starch vs 31 g vegetable)",
 "economy": false,
@@ -6506,6 +6999,7 @@
 },
 {
 "id": "mt-127",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 29.7 g, sodium 1392 mg, calories 874, starch-based (102 g starch vs 28 g vegetable)",
 "economy": false,
@@ -6522,6 +7016,7 @@
 },
 {
 "id": "mt-128",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1363 mg, calories 755",
 "economy": false,
@@ -6536,6 +7031,7 @@
 },
 {
 "id": "tb-001",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -6548,6 +7044,7 @@
 },
 {
 "id": "tb-002",
+"healthyCondition": "قلل الزيت لملعقة واحدة.",
 "healthy": false,
 "healthyReason": "sodium 744 mg",
 "economy": true,
@@ -6560,6 +7057,7 @@
 },
 {
 "id": "tb-003",
+"healthyCondition": "استخدم لحمة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "sodium 777 mg",
 "economy": true,
@@ -6574,6 +7072,7 @@
 },
 {
 "id": "tb-004",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 40.2 g, sodium 829 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -6586,6 +7085,7 @@
 },
 {
 "id": "tb-005",
+"healthyCondition": "قلل الزيت لـ3 معلقة كبيرة بدل نص كوب.",
 "healthy": false,
 "healthyReason": "fat 28.2 g, no protein or legume source (0 g)",
 "economy": true,
@@ -6598,6 +7098,7 @@
 },
 {
 "id": "tb-006",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.3 g, sodium 1043 mg, no protein or legume source (0 g)",
 "economy": false,
@@ -6612,6 +7113,7 @@
 },
 {
 "id": "tb-007",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -6624,6 +7126,7 @@
 },
 {
 "id": "tb-008",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 1023 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -6636,6 +7139,7 @@
 },
 {
 "id": "tb-010",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 898 mg",
 "economy": true,
@@ -6648,6 +7152,7 @@
 },
 {
 "id": "tb-011",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 936 mg",
 "economy": true,
@@ -6660,6 +7165,7 @@
 },
 {
 "id": "tb-012",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -6672,6 +7178,7 @@
 },
 {
 "id": "tb-013",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -6684,6 +7191,7 @@
 },
 {
 "id": "tb-014",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 766 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -6696,6 +7204,7 @@
 },
 {
 "id": "tb-015",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 893 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -6708,6 +7217,7 @@
 },
 {
 "id": "tb-016",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 30.6 g, sodium 1410 mg, calories 813",
 "economy": false,
@@ -6722,6 +7232,7 @@
 },
 {
 "id": "tb-017",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1079 mg, calories 737",
 "economy": false,
@@ -6736,6 +7247,7 @@
 },
 {
 "id": "tb-018",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 938 mg",
 "economy": true,
@@ -6748,6 +7260,7 @@
 },
 {
 "id": "tb-019",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 797 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -6760,6 +7273,7 @@
 },
 {
 "id": "tb-020",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "fat 26.1 g, sodium 965 mg",
 "economy": true,
@@ -6774,6 +7288,7 @@
 },
 {
 "id": "tb-021",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1137 mg",
 "economy": true,
@@ -6786,6 +7301,7 @@
 },
 {
 "id": "tb-022",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 25.0 g, saturated 11.4 g, sodium 2287 mg, vegetable+legume+protein 40% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -6798,6 +7314,7 @@
 },
 {
 "id": "tb-024",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 34.6 g, saturated 10.3 g, sodium 1297 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -6810,6 +7327,7 @@
 },
 {
 "id": "tb-025",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -6822,6 +7340,7 @@
 },
 {
 "id": "tb-026",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 966 mg",
 "economy": true,
@@ -6836,6 +7355,7 @@
 },
 {
 "id": "tb-027",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -6848,6 +7368,7 @@
 },
 {
 "id": "tb-029",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 877 mg",
 "economy": true,
@@ -6860,6 +7381,7 @@
 },
 {
 "id": "tb-030",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 283 kcal, 13.1 g fat, 1.8 g sat, 595 mg sodium, 0.3 g added sugar per serving",
 "economy": true,
@@ -6872,6 +7394,7 @@
 },
 {
 "id": "tb-031",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 66.4 g, saturated 14.2 g, sodium 970 mg, calories 851, no protein or legume source (12 g)",
 "economy": false,
@@ -6886,6 +7409,7 @@
 },
 {
 "id": "tb-032",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 894 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -6898,6 +7422,7 @@
 },
 {
 "id": "tb-033",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 952 mg",
 "economy": true,
@@ -6912,6 +7437,7 @@
 },
 {
 "id": "tb-034",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -6924,6 +7450,7 @@
 },
 {
 "id": "tb-035",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "saturated 11.8 g, sodium 1611 mg, starch-based (60 g starch vs 5 g vegetable), vegetable+legume+protein 26% of weight",
 "economy": true,
@@ -6936,6 +7463,7 @@
 },
 {
 "id": "tb-036",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "vegetable+legume+protein 30% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -6948,6 +7476,7 @@
 },
 {
 "id": "tb-037",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1490 mg",
 "economy": true,
@@ -6962,6 +7491,7 @@
 },
 {
 "id": "tb-038",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 28.9 g, saturated 14.4 g, sodium 2541 mg",
 "economy": false,
@@ -6978,6 +7508,7 @@
 },
 {
 "id": "tb-039",
+"healthyCondition": "وجبة من وقت للتاني، قدمها مع سلطة وعيش بلدي، وقلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 913 mg",
 "economy": false,
@@ -6992,6 +7523,7 @@
 },
 {
 "id": "tb-040",
+"healthyCondition": "وجبة من وقت للتاني مع سلطة، وقلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 920 mg",
 "economy": false,
@@ -7006,6 +7538,7 @@
 },
 {
 "id": "tb-042",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -7018,6 +7551,7 @@
 },
 {
 "id": "tb-043",
+"healthyCondition": "قلل الملح أو استغنى عنه.",
 "healthy": false,
 "healthyReason": "sodium 757 mg, vegetable+legume+protein 24% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -7030,6 +7564,7 @@
 },
 {
 "id": "tb-044",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 885 mg, starch-based (68 g starch vs 3 g vegetable), vegetable+legume+protein 26% of weight",
 "economy": true,
@@ -7042,6 +7577,7 @@
 },
 {
 "id": "tb-045",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 1096 mg, starch-based (45 g starch vs 34 g vegetable)",
 "economy": true,
@@ -7054,6 +7590,7 @@
 },
 {
 "id": "tb-101",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 909 mg",
 "economy": true,
@@ -7066,6 +7603,7 @@
 },
 {
 "id": "tb-102",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 878 mg",
 "economy": true,
@@ -7078,6 +7616,7 @@
 },
 {
 "id": "tb-103",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -7090,6 +7629,7 @@
 },
 {
 "id": "tb-104",
+"healthyCondition": "استخدم لبن قليل الدسم.",
 "healthy": false,
 "healthyReason": "vegetable+legume+protein 49% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -7102,6 +7642,7 @@
 },
 {
 "id": "tb-105",
+"healthyCondition": "قلل الشيدر للنص.",
 "healthy": false,
 "healthyReason": "sodium 789 mg, no protein or legume source (0 g)",
 "economy": false,
@@ -7116,6 +7657,7 @@
 },
 {
 "id": "tb-106",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 894 mg",
 "economy": true,
@@ -7128,6 +7670,7 @@
 },
 {
 "id": "tb-107",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 31.1 g, sodium 1325 mg",
 "economy": true,
@@ -7140,6 +7683,7 @@
 },
 {
 "id": "tb-108",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 259 kcal, 11.1 g fat, 1.6 g sat, 592 mg sodium, 0.1 g added sugar per serving",
 "economy": true,
@@ -7152,6 +7696,7 @@
 },
 {
 "id": "tb-109",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 885 mg",
 "economy": true,
@@ -7164,6 +7709,7 @@
 },
 {
 "id": "tb-110",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 893 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -7176,6 +7722,7 @@
 },
 {
 "id": "tb-112",
+"healthyCondition": "استخدم لحمة قليلة الدهن.",
 "healthy": false,
 "healthyReason": "sodium 766 mg",
 "economy": true,
@@ -7190,6 +7737,7 @@
 },
 {
 "id": "tb-113",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 891 mg",
 "economy": true,
@@ -7202,6 +7750,7 @@
 },
 {
 "id": "tb-114",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 938 mg",
 "economy": true,
@@ -7214,6 +7763,7 @@
 },
 {
 "id": "tb-115",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 971 mg",
 "economy": true,
@@ -7226,6 +7776,7 @@
 },
 {
 "id": "tb-116",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -7238,6 +7789,7 @@
 },
 {
 "id": "tb-117",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -7250,6 +7802,7 @@
 },
 {
 "id": "tb-118",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 260 kcal, 11.1 g fat, 1.6 g sat, 590 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
@@ -7262,6 +7815,7 @@
 },
 {
 "id": "tb-119",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 951 mg, no protein or legume source (0 g)",
 "economy": false,
@@ -7276,6 +7830,7 @@
 },
 {
 "id": "tb-120",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -7288,6 +7843,7 @@
 },
 {
 "id": "tb-121",
+"healthyCondition": "انقع الجبنة البيضاء في مية قبل الحشو، أو استخدم قليلة الملح.",
 "healthy": false,
 "healthyReason": "sodium 714 mg, no protein or legume source (12 g)",
 "economy": true,
@@ -7300,6 +7856,7 @@
 },
 {
 "id": "tb-122",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 706 mg",
 "economy": true,
@@ -7312,6 +7869,7 @@
 },
 {
 "id": "tb-123",
+"healthyCondition": "ملح قليل جدًا (ربع الكمية) لأن السلق فيه صوديوم طبيعي.",
 "healthy": false,
 "healthyReason": "sodium 1083 mg, no protein or legume source (0 g)",
 "economy": true,
@@ -7324,6 +7882,7 @@
 },
 {
 "id": "tb-124",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -7336,6 +7895,7 @@
 },
 {
 "id": "tb-125",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "sodium 928 mg",
 "economy": true,
@@ -7348,6 +7908,7 @@
 },
 {
 "id": "tb-126",
+"healthyCondition": "قلل الملح للنص.",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": true,
@@ -7360,6 +7921,7 @@
 },
 {
 "id": "wd-001",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.0 g, saturated 11.5 g, sodium 834 mg, starch-based (125 g starch vs 88 g vegetable)",
 "economy": false,
@@ -7374,6 +7936,7 @@
 },
 {
 "id": "wd-002",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: قرن فلفل أحمر حار متقطع: quantity missing",
 "economy": false,
@@ -7388,6 +7951,7 @@
 },
 {
 "id": "wd-003",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 69.2 g, saturated 40.8 g, sodium 1473 mg, calories 1129, starch-based (106 g starch vs 66 g vegetable), vegetable+legume+protein 27% of weight",
 "economy": false,
@@ -7406,6 +7970,7 @@
 },
 {
 "id": "wd-004",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 56.5 g, saturated 24.9 g, sodium 4244 mg, calories 977, starch-based (167 g starch vs 0 g vegetable), vegetable+legume+protein 36% of weight",
 "economy": false,
@@ -7422,6 +7987,7 @@
 },
 {
 "id": "wd-005",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: باكو أوراق لازانيا (مسلوقة نص سلقة): quantity missing",
 "economy": false,
@@ -7439,6 +8005,7 @@
 },
 {
 "id": "wd-006",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ريحان طازج: no weight for unit 'bunch'",
 "economy": false,
@@ -7453,6 +8020,7 @@
 },
 {
 "id": "wd-007",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (وقلي), fat 37.4 g, saturated 17.8 g, sodium 2745 mg, starch-based (102 g starch vs 87 g vegetable), vegetable+legume+protein 13% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -7467,6 +8035,7 @@
 },
 {
 "id": "wd-008",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 39.6 g, saturated 16.7 g, sodium 1250 mg, calories 1025",
 "economy": false,
@@ -7481,6 +8050,7 @@
 },
 {
 "id": "wd-009",
+"healthyCondition": "فراخ مشوية، صوص خفيف",
 "healthy": true,
 "healthyReason": "within all limits: 427 kcal, 15.7 g fat, 3.0 g sat, 136 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -7495,6 +8065,7 @@
 },
 {
 "id": "wd-010",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -7509,6 +8080,7 @@
 },
 {
 "id": "wd-011",
+"healthyCondition": "قلل الجبنة والصوص، قلل الأرز",
 "healthy": false,
 "healthyReason": "fat 39.8 g, saturated 13.5 g, sodium 1248 mg, calories 1454, starch-based (111 g starch vs 83 g vegetable)",
 "economy": false,
@@ -7525,6 +8097,7 @@
 },
 {
 "id": "wd-012",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 37.9 g, saturated 17.8 g, sodium 2204 mg, vegetable+legume+protein 39% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -7539,6 +8112,7 @@
 },
 {
 "id": "wd-013",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 43.2 g, saturated 23.8 g, sodium 960 mg, calories 705, vegetable+legume+protein 24% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -7553,6 +8127,7 @@
 },
 {
 "id": "wd-014",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: فاصوليا حمرا: no weight for unit 'can'",
 "economy": false,
@@ -7567,6 +8142,7 @@
 },
 {
 "id": "wd-015",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 47.9 g, saturated 17.4 g, sodium 1911 mg, calories 932",
 "economy": false,
@@ -7582,6 +8158,7 @@
 },
 {
 "id": "wd-016",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شرايح جبنة شيدر: no weight for unit 'piece'",
 "economy": false,
@@ -7596,6 +8173,7 @@
 },
 {
 "id": "wd-017",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), sodium 920 mg, added sugar 15.0 g, calories 910, starch-based (121 g starch vs 1 g vegetable)",
 "economy": false,
@@ -7610,6 +8188,7 @@
 },
 {
 "id": "wd-018",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شرايح جبنة موتزاريلا: no weight for unit 'piece'",
 "economy": false,
@@ -7625,6 +8204,7 @@
 },
 {
 "id": "wd-019",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 43.4 g, saturated 12.0 g, sodium 1231 mg, calories 2006",
 "economy": false,
@@ -7639,6 +8219,7 @@
 },
 {
 "id": "wd-020",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 457 kcal, 9.4 g fat, 2.1 g sat, 626 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -7653,6 +8234,7 @@
 },
 {
 "id": "wd-021",
+"healthyCondition": "بدّل الكريمة بزبادي يوناني عشان يبقى أخف.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: طماطم مفرومة: no weight for unit 'can'",
 "economy": false,
@@ -7669,6 +8251,7 @@
 },
 {
 "id": "wd-022",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: بطاطسية مكعبات: quantity missing",
 "economy": false,
@@ -7681,6 +8264,7 @@
 },
 {
 "id": "wd-023",
+"healthyCondition": "بدّل الكريمة بزبادي يوناني عشان يبقى أخف.",
 "healthy": false,
 "healthyReason": "fat 36.6 g, saturated 20.0 g, sodium 786 mg, calories 708",
 "economy": false,
@@ -7697,6 +8281,7 @@
 },
 {
 "id": "wd-024",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: زبدة وبصلة مكعبات: no weight for unit 'piece'",
 "economy": false,
@@ -7713,6 +8298,7 @@
 },
 {
 "id": "wd-025",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1787 mg, added sugar 8.5 g, no protein or legume source (0 g)",
 "economy": true,
@@ -7725,6 +8311,7 @@
 },
 {
 "id": "wd-026",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 2496 mg",
 "economy": true,
@@ -7739,6 +8326,7 @@
 },
 {
 "id": "wd-027",
+"healthyCondition": "قلل السكر البني للنص.",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: أناناس معلب متقطع ومصفى: no weight for unit 'can'",
 "economy": false,
@@ -7753,6 +8341,7 @@
 },
 {
 "id": "wd-028",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (واقلي), fat 61.9 g, saturated 31.4 g, sodium 1055 mg, calories 786",
 "economy": false,
@@ -7769,6 +8358,7 @@
 },
 {
 "id": "wd-029",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.0 g, saturated 10.5 g, sodium 1070 mg",
 "economy": false,
@@ -7783,6 +8373,7 @@
 },
 {
 "id": "wd-030",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), fat 49.7 g, saturated 18.8 g, sodium 1107 mg, calories 803",
 "economy": false,
@@ -7799,6 +8390,7 @@
 },
 {
 "id": "wd-031",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: روزماري; خبز بيتا وتزاتزيكي وسبانخ وطماطم وبصل أحمر: quantity missing",
 "economy": false,
@@ -7813,6 +8405,7 @@
 },
 {
 "id": "wd-032",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 45.9 g, sodium 2373 mg, added sugar 12.8 g, calories 1060",
 "economy": false,
@@ -7829,6 +8422,7 @@
 },
 {
 "id": "wd-033",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شرايح فراخ: quantity missing; بصل أخضر: no weight for unit 'bunch'; سباجيتي: no weight for unit 'bunch'",
 "economy": false,
@@ -7841,6 +8435,7 @@
 },
 {
 "id": "wd-034",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 26.7 g, sodium 2721 mg",
 "economy": true,
@@ -7853,6 +8448,7 @@
 },
 {
 "id": "wd-035",
+"healthyCondition": "اعملها ببيضتين بدل تلاتة.",
 "healthy": false,
 "healthyReason": "fat 27.3 g, saturated 12.5 g",
 "economy": true,
@@ -7865,6 +8461,7 @@
 },
 {
 "id": "wd-036",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 27.7 g, saturated 16.1 g, added sugar 6.4 g, starch-based (76 g starch vs 0 g vegetable), vegetable+legume+protein 11% of weight",
 "economy": true,
@@ -7877,6 +8474,7 @@
 },
 {
 "id": "wd-037",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 32.6 g, starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 12% of weight",
 "economy": true,
@@ -7889,6 +8487,7 @@
 },
 {
 "id": "wd-038",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 1006 mg, added sugar 8.2 g, starch-based (180 g starch vs 0 g vegetable), vegetable+legume+protein 24% of weight",
 "economy": true,
@@ -7901,6 +8500,7 @@
 },
 {
 "id": "wd-039",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "added sugar 15.9 g, starch-based (25 g starch vs 0 g vegetable), vegetable+legume+protein 12% of weight",
 "economy": false,
@@ -7915,6 +8515,7 @@
 },
 {
 "id": "wd-040",
+"healthyCondition": "قلل الجبنة، قلل الملح",
 "healthy": false,
 "healthyReason": "sodium 1031 mg, vegetable+legume+protein 47% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -7929,6 +8530,7 @@
 },
 {
 "id": "wd-041",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: أسياخ خشب للشوي",
 "economy": false,
@@ -7943,6 +8545,7 @@
 },
 {
 "id": "wd-042",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (واقلي), sodium 1263 mg, calories 744, starch-based (83 g starch vs 22 g vegetable)",
 "economy": false,
@@ -7959,6 +8562,7 @@
 },
 {
 "id": "wd-043",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 2484 mg",
 "economy": true,
@@ -7971,6 +8575,7 @@
 },
 {
 "id": "wd-044",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), fat 27.2 g, sodium 1676 mg, added sugar 8.7 g",
 "economy": false,
@@ -7985,6 +8590,7 @@
 },
 {
 "id": "wd-045",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: ورقة غار",
 "economy": false,
@@ -7999,6 +8605,7 @@
 },
 {
 "id": "wd-046",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fried (اقلي), sodium 2256 mg, calories 755, starch-based (272 g starch vs 163 g vegetable)",
 "economy": true,
@@ -8013,6 +8620,7 @@
 },
 {
 "id": "wd-047",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: أعواد خشب منقوعة في مية نص ساعة: quantity missing",
 "economy": false,
@@ -8030,6 +8638,7 @@
 },
 {
 "id": "wd-048",
+"healthyCondition": "قلل صوص السمك من 8 لـ6 معلقة صغيرة.",
 "healthy": true,
 "healthyReason": "within all limits: 471 kcal, 8.4 g fat, 2.2 g sat, 187 mg sodium, 1.4 g added sugar per serving",
 "economy": false,
@@ -8045,6 +8654,7 @@
 },
 {
 "id": "wd-049",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: خيار منزوع البذور أصابع رفيعة: quantity missing; كزبرة ونعناع: quantity missing",
 "economy": false,
@@ -8060,6 +8670,7 @@
 },
 {
 "id": "wd-050",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: أرضي شوكي: no weight for unit 'can'",
 "economy": false,
@@ -8072,6 +8683,7 @@
 },
 {
 "id": "wd-051",
+"healthyCondition": "قلل الزيت للنص، وقدمه مع خضار أو عيش كامل مش لوحده.",
 "healthy": false,
 "healthyReason": "fried (اقلي)",
 "economy": true,
@@ -8086,6 +8698,7 @@
 },
 {
 "id": "wd-052",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 90.2 g, saturated 13.9 g, sodium 994 mg, calories 1015",
 "economy": true,
@@ -8098,6 +8711,7 @@
 },
 {
 "id": "wd-053",
+"healthyCondition": "قلل الملح شوية.",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -8110,6 +8724,7 @@
 },
 {
 "id": "wd-054",
+"healthyCondition": "قلل الزيت، زوّد الخضار",
 "healthy": false,
 "healthyReason": "sodium 1049 mg, starch-based (133 g starch vs 70 g vegetable), vegetable+legume+protein 31% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -8124,6 +8739,7 @@
 },
 {
 "id": "wd-055",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 40.6 g, saturated 16.1 g, sodium 2450 mg, calories 889, vegetable+legume+protein 41% of weight",
 "economy": false,
@@ -8140,6 +8756,7 @@
 },
 {
 "id": "wd-056",
+"healthyCondition": "",
 "healthy": true,
 "healthyReason": "within all limits: 226 kcal, 8.5 g fat, 2.0 g sat, 393 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -8154,6 +8771,7 @@
 },
 {
 "id": "wd-057",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 25.4 g, saturated 11.2 g, sodium 910 mg, vegetable+legume+protein 33% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -8166,6 +8784,7 @@
 },
 {
 "id": "wd-058",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": false,
@@ -8178,6 +8797,7 @@
 },
 {
 "id": "wd-059",
+"healthyCondition": "قلل الزبدة، استبدل جزء بلبن أو زبادي",
 "healthy": false,
 "healthyReason": "side dish, not a meal",
 "economy": false,
@@ -8192,6 +8812,7 @@
 },
 {
 "id": "wd-060",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: جبنة موتزاريلا مبشورة: quantity missing",
 "economy": false,
@@ -8204,6 +8825,7 @@
 },
 {
 "id": "wd-061",
+"healthyCondition": "عجينة رقيقة، قلل الجبنة",
 "healthy": false,
 "healthyReason": "fat 41.3 g, saturated 18.4 g, sodium 1246 mg, calories 881, no protein or legume source (0 g)",
 "economy": false,
@@ -8218,6 +8840,7 @@
 },
 {
 "id": "wd-062",
+"healthyCondition": "عجينة رقيقة، قلل الجبنة",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: عجينة بيتزا: no weight for unit 'piece'",
 "economy": false,
@@ -8233,6 +8856,7 @@
 },
 {
 "id": "wd-063",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -8247,6 +8871,7 @@
 },
 {
 "id": "wd-064",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 59.9 g, saturated 33.7 g, sodium 968 mg, added sugar 6.3 g, calories 882, vegetable+legume+protein 45% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -8262,6 +8887,7 @@
 },
 {
 "id": "wd-065",
+"healthyCondition": "قلل الزيت",
 "healthy": false,
 "healthyReason": "no protein or legume source (0 g)",
 "economy": true,
@@ -8274,6 +8900,7 @@
 },
 {
 "id": "wd-066",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 71.3 g, saturated 42.0 g, sodium 1654 mg, calories 1053, starch-based (121 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
@@ -8289,6 +8916,7 @@
 },
 {
 "id": "wd-067",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -8303,6 +8931,7 @@
 },
 {
 "id": "wd-068",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 44.3 g, saturated 17.6 g, sodium 1828 mg, vegetable+legume+protein 45% of weight",
 "economy": false,
@@ -8319,6 +8948,7 @@
 },
 {
 "id": "wd-069",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -8331,6 +8961,7 @@
 },
 {
 "id": "wd-070",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: شرايح ستيك لحم: no weight for unit 'piece'",
 "economy": false,
@@ -8343,6 +8974,7 @@
 },
 {
 "id": "wd-071",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 63.1 g, saturated 20.8 g, sodium 1583 mg, added sugar 22.5 g, calories 2626, starch-based (141 g starch vs 1 g vegetable)",
 "economy": false,
@@ -8357,6 +8989,7 @@
 },
 {
 "id": "wd-072",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: تيركي مدخن; جبنة شيدر شرايح: no weight for unit 'piece'; ingredient not in the nutrition table: جبن كريمي",
 "economy": false,
@@ -8369,6 +9002,7 @@
 },
 {
 "id": "wd-073",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "fat 49.6 g, saturated 17.0 g, sodium 1475 mg, calories 913, starch-based (90 g starch vs 31 g vegetable)",
 "economy": false,
@@ -8385,6 +9019,7 @@
 },
 {
 "id": "wd-074",
+"healthyCondition": "دجاج مشوي، قلل الصوص والكروتون",
 "healthy": false,
 "healthyReason": "fat 26.5 g",
 "economy": false,
@@ -8401,6 +9036,7 @@
 },
 {
 "id": "wd-075",
+"healthyCondition": "قلل السكر للنص.",
 "healthy": false,
 "healthyReason": "added sugar 10.1 g, no protein or legume source (0 g)",
 "economy": true,
@@ -8413,6 +9049,7 @@
 },
 {
 "id": "wd-076",
+"healthyCondition": "قلل الجبنة والملح",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ملح: quantity missing",
 "economy": false,
@@ -8425,6 +9062,7 @@
 },
 {
 "id": "wd-077",
+"healthyCondition": "قلل زيت الزيتون لملعقتين.",
 "healthy": true,
 "healthyReason": "within all limits: 336 kcal, 19.4 g fat, 3.6 g sat, 693 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
@@ -8439,6 +9077,7 @@
 },
 {
 "id": "wd-078",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "sodium 3739 mg, added sugar 13.1 g, starch-based (217 g starch vs 50 g vegetable), vegetable+legume+protein 12% of weight, no protein or legume source (0 g)",
 "economy": true,
@@ -8451,6 +9090,7 @@
 },
 {
 "id": "wd-079",
+"healthyCondition": "",
 "healthy": false,
 "healthyReason": "unknown data, fails closed: ingredient not in the nutrition table: فليفلة خضراء مقطعة; مكرونة مسلوقة ومصفّاة: no weight for unit 'piece'",
 "economy": false,

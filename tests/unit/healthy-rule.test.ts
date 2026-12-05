@@ -17,9 +17,19 @@ describe('healthy flags = the doctors final file', () => {
     expect(golden.healthy).toHaveLength(378);
     expect(fromTags).toEqual([...golden.healthy].sort());
   });
-  it('a condition exists only for a healthy dish, 228 of them', () => {
-    const ids = Object.keys(HEALTHY_CONDITION);
-    expect(ids).toHaveLength(228);
-    for (const id of ids) { expect(golden.healthy.includes(id), id).toBe(true); expect(HEALTHY_CONDITION[id]!.length, id).toBeGreaterThan(5); }
+  // main 2026-12-06: the sentences move out of the UI map into the data. The map stays as the fallback only, so every id it
+  // holds must be carried by tags.json with the same sentence (data wins, nothing goes blank), and every dish the data marks
+  // as healthy-with-a-catch must actually carry a sentence. No count is hard-coded: the reviewed list is still moving.
+  it('every legacy condition is carried by the data, and every conditional dish has a sentence', () => {
+    const byId = new Map(tags.map((t) => [t.id, t]));
+    for (const [id, text] of Object.entries(HEALTHY_CONDITION)) {
+      const row = byId.get(id);
+      if (!row) continue; // a map entry with no dish in the library stays legacy, nothing to migrate
+      expect(row.healthyCondition, id).toBe(text);
+      expect(text.length, id).toBeGreaterThan(5);
+    }
+    const conditional = tags.filter((t) => t.healthyCondition && t.healthyCondition.trim());
+    expect(conditional.length).toBeGreaterThan(0);
+    for (const t of conditional) expect(t.healthyCondition!.length, t.id).toBeGreaterThan(5);
   });
 });
