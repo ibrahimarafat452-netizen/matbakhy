@@ -195,10 +195,7 @@ export default function Cooking() {
           {/* the share link (main 2026-12-04): production had sharing and the UX2 cook screen lost it. Small control next to
               the title, native sheet with a copy fallback, and the URL is the public dish page so a friend opens the dish. */}
         </div>
-        <div className="mt-0.5 flex items-center gap-2">
-          <span className="text-sm text-cream/80" aria-live="polite">{done || !started ? '' : S.cook.step(i + 1, total)}</span>
-        </div>
-        {started && <div className="mt-1.5 flex gap-1.5 px-2" role="progressbar" aria-label={S.cook.progress} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
+        {started && <div className="mt-0 flex gap-1.5 px-2" role="progressbar" aria-label={S.cook.progress} aria-valuemin={0} aria-valuemax={total} aria-valuenow={Math.min(i + 1, total)}>
           {Array.from({ length: total }, (_, k) => <span key={k} className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream/20"><motion.span className="block h-full origin-right rounded-full bg-golden" initial={false} animate={{ scaleX: k <= i ? 1 : 0 }} transition={{ duration: 0.3, ease: 'easeOut' }} /></span>)}
         </div>}
       </header>
