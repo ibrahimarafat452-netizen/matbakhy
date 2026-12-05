@@ -1,4 +1,5 @@
 import { HOME_COPY } from '../components/home/homeCopy';
+import { HEALTHY_CONDITION } from '../components/recipe/healthyConditions';
 import { play } from '../components/ux2/sfx';
 import { stepSeconds, shrinkPhoto } from '../components/ux2/cookTime';
 import { useStore } from '../app/store';
@@ -215,6 +216,7 @@ export default function Cooking() {
               {/* main 2026-12-05: /cook is where a shared /d/<id> link lands, and it was the one dish screen without the
                   description. Same text, same guard as the detail screen (nothing rendered when there is no description). */}
               {recipe.description ? <p data-testid="cook-desc" className="mt-2 text-base leading-relaxed text-cream/75">{recipe.description}</p> : null}
+              {recipe.id && HEALTHY_CONDITION[recipe.id] ? <p data-testid="healthy-condition" className="mt-2 text-[15px] font-bold leading-relaxed text-cream">{HEALTHY_CONDITION[recipe.id]}</p> : null}
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{S.results.servings(shownServings)}</span>
                 <span className="flex items-center gap-1">

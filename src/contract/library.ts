@@ -40,6 +40,9 @@ export const libraryIndexEntrySchema = z.strictObject({
   healthy: z.boolean().optional(),
   quick: z.boolean().optional(),
   economy: z.boolean().optional(),
+  /** fridge-order tiebreakers from tags.json: grams of expensive protein per person, total minutes. Absent = the order is unchanged. */
+  pg: z.number().min(0).max(5000).optional(),
+  min: z.number().min(0).max(2000).optional(),
   /** live-intake dishes are stored in ONE KV batch key per generation (free-tier write budget: 1 write for the whole
    *  batch instead of one per dish). Absent = a static dish or an older per-dish key. */
   batch: z.string().max(40).optional(),
@@ -85,7 +88,7 @@ export const libraryKvKey = (id: string) => `lib:dish:${id}`;
 export const libraryBatchKey = (batch: string) => `lib:batch:${batch}`;
 
 /** Preference tags, one record per dish id (public/library/tags.json). Data only; a backend can serve the same shape. */
-export const dishTagSchema = z.strictObject({ id: z.string().min(1).max(60), healthy: z.boolean(), quick: z.boolean(), economy: z.boolean() });
+export const dishTagSchema = z.strictObject({ id: z.string().min(1).max(60), healthy: z.boolean(), quick: z.boolean(), economy: z.boolean(), pg: z.number().min(0).max(5000).optional(), min: z.number().min(0).max(2000).optional() });
 export const dishTagsSchema = z.array(dishTagSchema).max(5000);
 export type DishTag = z.infer<typeof dishTagSchema>;
 
