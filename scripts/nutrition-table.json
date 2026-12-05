@@ -78,8 +78,9 @@
   },
   {
    "match": "جمبري|كابوريا|سبيط",
-   "grams": 150,
-   "edible": 1.0
+   "grams": 30,
+   "edible": 1.0,
+   "note": "one medium shrimp ~30 g (was 150 g: 20 shrimp for 6 servings read as 500 g a portion)"
   },
   {
    "match": "طماطم|بندوره",
