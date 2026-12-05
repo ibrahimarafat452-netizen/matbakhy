@@ -3,7 +3,7 @@
 // Run: node scripts/check-routes.mjs [base]
 const BASE = process.argv[2] || 'https://matbakhy.pages.dev';
 const ROUTES = ['/', '/fridge', '/fageny', '/stove', '/daftar', '/loading', '/results', '/favorites', '/history', '/settings',
-  '/credits', '/ingredients', '/map', '/search', '/cook/eg-001', '/recipe/eg-001', '/cook/mt-062'];
+  '/credits', '/ingredients', '/map', '/cook/eg-001', '/recipe/eg-001', '/cook/mt-062'];
 const ASSET = `/assets/nope-${Date.now().toString(36)}.js`;
 const GUARDS = ['/.env', '/package.json'];
 let bad = 0;

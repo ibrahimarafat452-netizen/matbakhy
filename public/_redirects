@@ -14,7 +14,6 @@
 /credits / 200
 /ingredients / 200
 /map / 200
-/search / 200
 /cook/:id / 200
 /cook/* / 200
 /recipe/:id / 200
