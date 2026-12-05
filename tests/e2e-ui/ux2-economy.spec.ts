@@ -1,28 +1,45 @@
 import { expect, test, type Page } from '@playwright/test';
 import { recipe } from '../helpers/fixtures';
 
-/** Stage 7 (main 2026-12-05): the economy chip end to end on the phone UI. The API is mocked so the test measures the
- *  client path that matters: with «اقتصادية» on, a dish that is not economy must never reach the stove, and a dish that
- *  is economy must be served. eg-029 (كبدة فراخ) is economy in tags.json; af-001 is not. */
+/** Stage 7 (main 2026-12-05): the economy chip end to end on the phone UI, with POST /api/recipes/generate mocked.
+ *  The mock answers the exact path the app calls and behaves like the function does (it honours `preferences.economy`),
+ *  so the test measures the real client path: what the phone sends, what it renders, and the screen's own chip guard.
+ *  eg-029 (كبدة فراخ) is economy in tags.json; af-001 is not. */
 const quota = { limit: 5, used: 1, remaining: 4, resetAt: Date.now() + 3_600_000 };
 const eco = { ...recipe({ name: 'كبدة فراخ', description: 'كبدة فراخ متبلة على الطريقة الإسكندراني.' }), id: 'eg-029', totalTimeMinutes: 35 };
 const rich = { ...recipe({ name: 'مافيه', description: 'يخنة فراخ بزبدة الفول السوداني والطماطم.' }), id: 'af-001', totalTimeMinutes: 75 };
 
-async function toStove(p: Page, prefs: string[], dishes: unknown[]) {
+type Seen = { economy?: boolean; bodies: Array<{ preferences?: { economy?: boolean } }> };
+
+async function toStove(p: Page, prefs: string[], dishes: unknown[], opts: { ignoreFilter?: boolean } = {}): Promise<Seen> {
+  const seen: Seen = { bodies: [] };
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.route('**/api/recipes/generate', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ recipes: dishes, metadata: { model: 'library', attempts: 0, requestId: 'r' }, quota }) }));
+  await p.route('**/api/recipes/generate', (r) => {
+    const body = (r.request().postDataJSON() ?? {}) as { preferences?: { economy?: boolean } };
+    seen.bodies.push(body);
+    const ecoOn = body.preferences?.economy === true;
+    seen.economy = ecoOn;
+    // like the function: economy on = only economy dishes are served. `ignoreFilter` deliberately serves both, to prove the
+    // screen's own chip guard drops the one that fails the chip whatever the server did.
+    const served = ecoOn && !opts.ignoreFilter ? dishes.filter((d) => (d as { id: string }).id === 'eg-029') : dishes;
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ recipes: served, metadata: { model: 'library', attempts: 0, requestId: 'r' }, quota }) });
+  });
   await p.goto('/fridge');
-  await p.getByText('تخطّي', { exact: true }).click({ timeout: 6000 }).catch(() => {});
-  await p.getByRole('button', { name: 'غدا' }).click();
+  // meal first: picking one opens the fridge grid
+  await p.getByRole('radio', { name: 'غداء' }).click();
   for (const ing of ['فراخ', 'بصل', 'طماطم']) await p.getByRole('button', { name: ing, exact: true }).first().click();
+  // «كمّل» in the bar opens the preferences step; the chips live inside it (aria-hidden until it is up)
+  await p.getByRole('button', { name: 'كمّل', exact: true }).click();
   for (const label of prefs) await p.getByRole('button', { name: label, exact: true }).click();
-  await p.getByRole('button', { name: 'كمّل', exact: true }).click().catch(async () => { await p.getByRole('button', { name: 'يلا نشوف هنعمل إيه' }).click(); });
+  await p.getByRole('button', { name: 'يلا نشوف هنعمل إيه', exact: true }).click();
   await p.waitForURL(/\/stove/, { timeout: 20_000 });
   await expect(p.locator('.stove-stage .dish').first()).toBeVisible({ timeout: 15_000 });
+  return seen;
 }
 
-test('economy on: only the economy dish reaches the stove, and the time is on the card', async ({ page }) => {
-  await toStove(page, ['اقتصادية'], [rich, eco]);
+test('economy on: the phone sends economy, only the economy dish reaches the stove, and the time is on the card', async ({ page }) => {
+  const seen = await toStove(page, ['اقتصادية'], [rich, eco]);
+  expect(seen.economy).toBe(true);
   const names = await page.locator('.stove-stage .dish .nm').allTextContents();
   expect(names.join(' ')).toContain('كبدة');
   expect(names.join(' ')).not.toContain('مافيه');
@@ -33,8 +50,16 @@ test('economy on: only the economy dish reaches the stove, and the time is on th
 });
 
 test('no chip: both dishes are served, so the filter is what removed one', async ({ page }) => {
-  await toStove(page, [], [rich, eco]);
+  const seen = await toStove(page, [], [rich, eco]);
+  expect(seen.economy).toBeFalsy();
   const names = await page.locator('.stove-stage .dish .nm').allTextContents();
   expect(names.join(' ')).toContain('كبدة');
   expect(names.join(' ')).toContain('مافيه');
+});
+
+test('server ignores the chip: the screen still drops the dish that fails it', async ({ page }) => {
+  await toStove(page, ['اقتصادية'], [rich, eco], { ignoreFilter: true });
+  const names = await page.locator('.stove-stage .dish .nm').allTextContents();
+  expect(names.join(' ')).toContain('كبدة');
+  expect(names.join(' ')).not.toContain('مافيه');
 });
