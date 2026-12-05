@@ -63,16 +63,16 @@
       },
       {
         "name": "زيتون أسود مخلي",
-        "quantity": null,
-        "unit": null,
+        "quantity": 50,
+        "unit": "g",
         "ingredientType": "pantry",
         "core": false,
         "optional": true
       },
       {
         "name": "زبدة",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false,
@@ -80,8 +80,8 @@
       },
       {
         "name": "زيت",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false,

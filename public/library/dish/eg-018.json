@@ -62,8 +62,8 @@
       },
       {
         "name": "زيت زيتون",
-        "quantity": null,
-        "unit": null,
+        "quantity": 3,
+        "unit": "tbsp",
         "ingredientType": "selected",
         "core": false,
         "optional": false

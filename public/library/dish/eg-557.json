@@ -30,8 +30,8 @@
       },
       {
         "name": "صنوبر",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": true,
         "optional": false,

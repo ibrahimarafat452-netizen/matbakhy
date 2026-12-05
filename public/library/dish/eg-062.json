@@ -22,16 +22,16 @@
       },
       {
         "name": "زيت",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1.5,
+        "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
       },
       {
         "name": "فول مدمس بشوية من ميته",
-        "quantity": null,
-        "unit": null,
+        "quantity": 2,
+        "unit": "cup",
         "ingredientType": "selected",
         "core": true,
         "optional": false
