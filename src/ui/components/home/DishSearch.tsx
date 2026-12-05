@@ -113,10 +113,15 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (
-        <div key={shown} className={paged ? 'max-h-[52vh] overflow-y-auto pe-1' : ''} data-testid="dish-rows">
-          <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
-            {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
-          </ul>
+        <div className="relative">
+          {/* the box holds exactly five whole rows (48 + 8 gap each), so the last visible row is never sliced in half, and a
+              light fade says the list goes on (main 2026-12-05) */}
+          <div key={shown} className={paged ? 'max-h-[272px] overflow-y-auto pe-1' : ''} data-testid="dish-rows">
+            <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
+              {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
+            </ul>
+          </div>
+          {paged && hits.length > 5 && <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-surface to-transparent" />}
         </div>
       )}
       {paged && pages > 1 && (
