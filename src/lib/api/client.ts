@@ -90,7 +90,15 @@ export async function generateRecipes(req: GenerateRequest, signal?: AbortSignal
   }
   if (!res.ok) throw await parseError(res);
   ev('generate');
-  return (await res.json()) as GenerateResponse;
+  // A 200 that is not JSON means the request never reached our function: the host answered with the app shell (measured
+  // 2026-12-05 during the Workers incident: /api/recipes/generate answered 200 text/html). That is "no server", not a
+  // broken answer - it must fall back to the library on the phone like a dropped connection does, instead of the error
+  // screen. Without this a user with no API at all saw «حاجة غلط حصلت» over an empty results page.
+  try {
+    return (await res.json()) as GenerateResponse;
+  } catch {
+    throw new ApiError('NETWORK', '', 0);
+  }
 }
 
 export async function getQuota(signal?: AbortSignal): Promise<QuotaInfo> {
@@ -102,5 +110,9 @@ export async function getQuota(signal?: AbortSignal): Promise<QuotaInfo> {
     throw new ApiError('NETWORK', '', 0);
   }
   if (!res.ok) throw await parseError(res);
-  return (await res.json()) as QuotaInfo;
+  try {
+    return (await res.json()) as QuotaInfo;
+  } catch {
+    throw new ApiError('NETWORK', '', 0);
+  }
 }
