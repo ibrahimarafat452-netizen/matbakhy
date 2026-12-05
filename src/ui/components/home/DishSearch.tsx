@@ -129,7 +129,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   };
 
   return (
-    <section aria-labelledby="dish-h" className={`mb-6 flex flex-col rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)] ${paged ? 'h-[85vh]' : ''}`} data-testid="dish-search">
+    <section aria-labelledby="dish-h" className={`mb-6 flex flex-col rounded-[20px] border border-line/40 bg-surface p-5 shadow-[0_2px_10px_rgba(60,40,10,0.06)] ${paged ? 'max-h-[85vh]' : ''}`} data-testid="dish-search">
       <h2 id="dish-h" className="mb-1 text-xl font-black leading-tight text-olive">{C.label}</h2>
       {/* the sample word is a hint, never text inside the field (owner 2026-12-04): inside, it reads like a value */}
       <p className="mb-2 text-sm text-ink-soft">{C.placeholder}</p>
@@ -148,8 +148,8 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
           <div key={shown} ref={listRef} className="no-sb min-h-0 flex-1 overflow-hidden" data-testid="dish-rows">
             {/* the rows share the box so the page fills the sheet instead of leaving a gap under the last row
                 (Ibrahim, main 2026-12-05) */}
-            <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex h-full flex-col gap-2`} aria-label={C.label}>
-              {hits.map((h) => <li key={h.id} className="min-h-0 flex-1"><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
+            <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
+              {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
             </ul>
           </div>
         </div>
