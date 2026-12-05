@@ -54,18 +54,13 @@ test('food map sheet: the map layer is inert while a sheet is open, so a plate t
 
 for (const w of [360, 390, 412]) {
   test(`food map sheet ${w}px: a double tap on a plate (2nd tap within 400ms) keeps the sheet open`, async ({ page: p }) => {
-    // retired 2026-12-05: a tap on a plate does open the sheet by hand (dialog present, «الإسكندرية — كبدة إسكندراني»),
-    // but the spec's synthetic click on the first .fm-plate never raises it, so the plate markup/geometry moved under it.
-    // Rewriting needs the current map, not a one-line selector.
-    test.skip(true, 'the plate markup moved: the spec needs rewriting against the current map');
     await p.setViewportSize({ width: w, height: 780 });
     await toMap(p);
     await p.waitForTimeout(2500); // let the plates finish their entrance animation so the measured box is final
-    // the tap target is the plate itself; .fm-dish is the label beside it and tapping the label opens nothing
-    const d = p.locator('.fm-plate').first();
-    await d.scrollIntoViewIfNeeded();
-    const b = (await d.boundingBox())!;
-    await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    // the tap target is the plate BUTTON (its accessible name carries the dish and the governorate); .fm-plate is the
+    // picture inside it and .fm-dish is the label beside it, and neither of those is what the map listens on
+    const d = dish(p, 'كشري');
+    await d.click();
     await expect(p.getByRole('dialog')).toHaveCount(1);
     // a point the sheet card does not cover: there the 2nd tap of a double tap lands on the veil the 1st one raised
     const spot = await p.evaluate(() => {
