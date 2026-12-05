@@ -271,7 +271,7 @@ export default function Cooking() {
               <p className="mt-2 text-lg text-cream/80">{S.cook.doneText}</p>
               <div className="mt-6 flex w-full shrink-0 flex-col gap-2.5">
                 {UX2 && (
-                  <label className="touch inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-golden px-5 text-lg font-bold text-goldink">
+                  <label className="touch inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-golden px-5 py-2.5 text-lg font-bold leading-tight text-goldink">
                     <Camera size={22} aria-hidden />{photoState === 'saved' ? 'الصورة اتحفظت في أكلاتي' : 'صوّر أكلتك وخلّيها في أكلاتي'}
                     <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (!f || !recipe.id) return; shrinkPhoto(f).then((d) => { pendingPhoto.current = d; const r = setPhoto(recipe.id!, d); setPhotoState(r === 'ok' ? 'saved' : r === 'full' ? 'full' : 'fail'); if (r === 'ok') play('save'); }).catch(() => setPhotoState(/^image\//.test(f.type) || /\.(heic|heif|avif|webp|png|jpe?g)$/i.test(f.name) ? 'art' : 'fail')); e.target.value = ''; }} />
                   </label>
