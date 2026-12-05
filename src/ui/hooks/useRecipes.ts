@@ -3,6 +3,8 @@ import { UX2 } from '../components/world/worldFlag';
 import { pushRecent, readRecent } from './recentDishes';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { generateOnPhone } from '@/lib/library/localMatch';
+import { anyChip, chipFit } from '@/lib/library/chipFit';
+import { loadTags } from '@/lib/library/tags';
 import { cacheRecipes, cachedRecipe, type StoredRecipe } from '@/services/storage';
 import { useStore, type GenError, type SelectedIngredient } from '../app/store';
 import type { GenerateRequest, QuotaInfo, Recipe } from '../contract';
@@ -52,6 +54,10 @@ export function useRecipes() {
       preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 ? { hearty: true } : {}) },
       excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count,
     };
+    // QA 2026-12-05: with a chip on, a dish that fails it is never allowed into the store, whatever path served it (the stove
+    // showed eg-044 طاجن كبدة, quick=false, under «سريعة»). The matcher already filters; this is the screen's own guarantee.
+    const onChips = anyChip(c.prefs);
+    const chipsFit = async (recipes: Recipe[]): Promise<Recipe[]> => (onChips ? chipFit(recipes, c.prefs, await loadTags()) : recipes);
     inflight?.abort();
     const ctl = new AbortController();
     inflight = ctl;
@@ -59,17 +65,23 @@ export function useRecipes() {
       const res = await generateRecipes(body, ctl.signal);
       // «سفرة» sends hearty:true and the server's hearty rule is the only one. Filtering again here could empty a page the
       // cook can actually make and show «مفيش أكل» over real dishes (R4), so the client no longer drops cards.
-      cacheRecipes(res.recipes as StoredRecipe[]);
+      const served = await chipsFit(res.recipes as Recipe[]);
+      if (!served.length && onChips) { set({ quota: res.quota, prefsDropped: res.metadata?.prefsDropped ?? [] }); return { ok: false, error: 'NO_RECIPES', quota: res.quota }; }
+      cacheRecipes(served as StoredRecipe[]);
       set({ quota: res.quota, prefsDropped: res.metadata?.prefsDropped ?? [] });
-      return { ok: true, recipes: res.recipes, quota: res.quota, model: res.metadata?.model, libraryExhausted: res.metadata?.libraryExhausted, challengeFallback: res.metadata?.challengeFallback === true };
+      return { ok: true, recipes: served, quota: res.quota, model: res.metadata?.model, libraryExhausted: res.metadata?.libraryExhausted, challengeFallback: res.metadata?.challengeFallback === true };
     } catch (e) {
       const f = toError(e);
       if (f.error === 'NETWORK' || f.error === 'CHALLENGE') { // no server (or the verification could not mint): serve the library on the phone instead of an error: match on the phone (library index and dish files, else saved dishes)
         const local = await generateOnPhone(body).catch(() => null);
         if (local && !local.recipes.length && !ctl.signal.aborted) return { ok: false, error: 'NO_RECIPES' }; // the chip filtered everything out: say so, not «مفيش نت»
         if (local && !ctl.signal.aborted) {
-          cacheRecipes(local.recipes as StoredRecipe[]);
-          return { ok: true, recipes: local.recipes, model: 'library-phone' }; // a phone-side library match is a library dish, never an invented one
+          const servedLocal = await chipsFit(local.recipes as Recipe[]);
+          if (!servedLocal.length && onChips) return { ok: false, error: 'NO_RECIPES' };
+          cacheRecipes(servedLocal as StoredRecipe[]);
+          // the phone names a chip it had no dish for exactly like the server does (owner 2026-12-05: never dropped in silence)
+          set({ prefsDropped: local.prefsDropped ?? [] });
+          return { ok: true, recipes: servedLocal, model: 'library-phone' }; // a phone-side library match is a library dish, never an invented one
         }
       }
       if (f.quota) set({ quota: f.quota });
@@ -97,7 +109,9 @@ export function useRecipes() {
     else if (out.error !== 'ABORTED' && !quiet) {
       // a failed "another" keeps the recipes already on screen
       if (!fresh && c.results.length) { const msg = out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed; set({ softError: msg }); pushToast(msg); }
-      else set({ genError: out.error, resultsModel: null });
+      // QA 2026-12-05: a fresh request that finds nothing (a chip with no dish) left the PREVIOUS session's dishes on the stove,
+      // so the screen showed كبدة under «سريعة» while the honest answer was an empty one. A fresh answer clears the old page.
+      else set({ genError: out.error, resultsModel: null, ...(fresh ? { results: [], resultsHead: 0, shownNames: [], prefsDropped: [], aiNames: [], libraryDry: false, round: 0 } : {}) });
     }
     return out;
   }, [run, set, pushToast]);

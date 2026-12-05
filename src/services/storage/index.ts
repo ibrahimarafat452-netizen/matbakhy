@@ -19,6 +19,9 @@ export const requestSchema = z.object({
   servings: z.number().int().min(1).max(12),
   healthy: z.boolean(),
   quick: z.boolean(),
+  // QA 2026-12-05: «اقتصادي» was never saved, so a reloaded page sent a request with no economy key at all and the chip
+  // silently did nothing. All three chips persist and restore together.
+  economy: z.boolean().default(false),
 });
 export type RequestState = z.infer<typeof requestSchema>;
 export const defaultRequest = (): RequestState => ({
@@ -27,6 +30,7 @@ export const defaultRequest = (): RequestState => ({
   servings: 2,
   healthy: false,
   quick: false,
+  economy: false,
 });
 
 export const requestStore = createStore({

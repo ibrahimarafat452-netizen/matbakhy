@@ -84,7 +84,7 @@ export const init = (): State => {
   const last = req.selected.map(fromItem);
   return {
     selection: readSessionSelection(), lastSelection: last, mealType: req.mealType, servings: req.servings,
-    prefs: { healthy: req.healthy, quick: req.quick },
+    prefs: { healthy: req.healthy, quick: req.quick, economy: req.economy },
     favorites: Object.values(favoritesStore.load()).sort(bySaved), history: historyStore.load(),
     pantry: pantryStore.load().map(pantryToName).filter((n): n is string => !!n), usual: usualStore.load().map((u) => u.id),
     quota: placeholderQuota(), ...readSessionResults(), resultsModel: null, challengeFallback: false, dishMissed: null, round: 0, genError: null, softError: null,
@@ -128,7 +128,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => { usualStore.save(s.usual.flatMap((id) => { const c = CATALOG.find((x) => x.id === id); return c ? [toItem({ id, nameAr: c.nameAr })] : []; })); }, [s.usual]);
   useEffect(() => {
     requestStore.save({ ...defaultRequest(), selected: s.lastSelection.map(toItem), mealType: s.mealType, servings: s.servings,
-      healthy: s.prefs.healthy, quick: s.prefs.quick });
+      healthy: s.prefs.healthy, quick: s.prefs.quick, economy: !!s.prefs.economy });
   }, [s.lastSelection, s.mealType, s.servings, s.prefs]);
   useEffect(() => { try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify(s.selection)); } catch { /* private mode: memory only */ } }, [s.selection]);
   useEffect(() => {
