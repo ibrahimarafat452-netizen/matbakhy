@@ -106,8 +106,17 @@ export default function Stove() {
       else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
     };
     window.addEventListener('keydown', k);
+    // QA 2026-12-05: the sheet was a dialog in name only - focus stayed on BODY when it opened, and the six buttons behind
+    // it were still tabbable. Move focus in, and take the rest of the stage out of the tab order while it is open (the
+    // backdrop stays live so a tap outside still closes it).
+    sheetRef.current?.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+    const sheet = sheetRef.current;
+    const parent = sheet?.parentElement;
+    const behind = parent ? Array.from(parent.children).filter((el) => el !== sheet && !el.classList.contains('sheetback')) : [];
+    behind.forEach((el) => el.setAttribute('inert', ''));
     return () => {
       window.removeEventListener('keydown', k);
+      behind.forEach((el) => el.removeAttribute('inert'));
       if (back && document.contains(back)) back.focus({ preventScroll: true });
     };
   }, [sel]);

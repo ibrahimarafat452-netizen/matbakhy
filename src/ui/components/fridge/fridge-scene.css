@@ -116,7 +116,9 @@
 @keyframes fridge-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 /* QA 2026-12-05: the welcome bubble sat on Sundus's head (rect [8,626,104,54] against her [-8,622,135,151] at 360: 100%
    overlap). It now stands beside her, clear of the art, the way the kitchen question already did. */
-.fridge-stage .bubble:not(.kitchen){left:142px;right:auto;bottom:120px;width:auto;max-width:190px}
+/* main 2026-12-05: beside the mascot it landed on the meal chips («عشا»/«غداء» under it, unreadable). The stage below the
+   header is all controls, so the welcome line is a band under the header, above everything it used to cover. */
+.fridge-stage .bubble:not(.kitchen){left:12px;right:12px;bottom:auto;top:72px;width:auto;max-width:none;text-align:center}
 .fridge-stage.sheetup .bubble,.fridge-stage.sheetup .shamsoon{opacity:0;pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
