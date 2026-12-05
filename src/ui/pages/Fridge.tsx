@@ -17,7 +17,9 @@ import '../components/fridge/fridge-scene.css';
  *  wide single-column ingredient cards (image + name + check circle) -> one bottom sheet (servings + prefs with
  *  defaults) -> results. No bottom nav, no basket bubble; picks show in a top counter. Behind VITE_OPENING_SCENE.
  *  Touch-layer lesson from dc7fc41: every transparent overlay over the scene is pointer-events:none. */
-const MEALS: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack', 'any'];
+/** Owner ruling 2026-12-05: three meals only - the same three the kitchen board offers. «لقمة خفيفة» and «أي وقت»
+ *  are gone from both entry paths. */
+const MEALS: MealType[] = ['breakfast', 'lunch', 'dinner'];
 type PrefId = 'any' | 'healthy' | 'quick' | 'budget';
 /** Owner ruling 2026-12-05: four chips. «سفرة كاملة» left this row - a spread is the default for every meal now
  *  (useRecipes always asks for hearty), and the spread panel in the dish sheet keeps its own pill. */
@@ -59,7 +61,7 @@ export default function Fridge() {
   const [open, setOpen] = useState(false);
   // Reviewer 2026-12-05: the meal chip jumped back to «أي وقت» on every load while the picks survived. It now starts
   // from the meal the request store kept beside them (the world map still overrides it on arrival).
-  const [meal, setMeal] = useState<MealType>(storeMeal);
+  const [meal, setMeal] = useState<MealType>(MEALS.includes(storeMeal) ? storeMeal : 'lunch');
   // UX2: coming back to edit keeps the picks (the store holds them until the meal is finished)
   const [picked, setPicked] = useState<string[]>(() => (UX2 ? storeSel.map((x) => x.id).filter((id) => CATALOG.some((c) => c.id === id && c.image) || getCustom().some((c) => c.id === id)) : []));
   const custom = useCustom();
