@@ -93,16 +93,10 @@ export interface PrefFlags { healthy?: boolean; quick?: boolean; economy?: boole
 const PREF_KEYS = ['healthy', 'quick', 'economy'] as const;
 /** Multi-select semantics: every selected preference must hold (AND). Untagged dishes never satisfy a selected preference. */
 export const fitsPrefs = (e: PrefFlags, prefs: PrefFlags): boolean => PREF_KEYS.every((k) => !prefs[k] || e[k] === true);
-/** Gradual widening: when fewer than `min` dishes fit every selected preference, drop preferences one at a time
- *  (economy first, then quick, healthy last) until enough fit. Returns the kept dishes and the preferences that were dropped. */
-export function widenByPrefs<T extends PrefFlags>(items: T[], prefs: PrefFlags, min = 3): { items: T[]; dropped: Array<(typeof PREF_KEYS)[number]> } {
-  const cur: PrefFlags = { ...prefs };
-  const dropped: Array<(typeof PREF_KEYS)[number]> = [];
-  let kept = items.filter((e) => fitsPrefs(e, cur));
-  for (const k of ['economy', 'quick', 'healthy'] as const) {
-    if (kept.length >= min || !cur[k]) continue;
-    cur[k] = false; dropped.push(k);
-    kept = items.filter((e) => fitsPrefs(e, cur));
-  }
-  return { items: kept, dropped };
+/** A chip is a filter, never a hint (owner 2026-12-05: «ممكن يدوس صحي فالناس واثقه فيطلع له اكل مش صحي»). This used to drop
+ *  preferences one at a time when fewer than `min` dishes fit, which put dishes that fail the chip's own rule on screen under it
+ *  (live: quick/economy dropped for most ingredient sets, healthy for dinner). It now keeps only dishes that fit every selected
+ *  chip and never widens; fewer dishes, or none, is the honest answer. `min` is kept only so callers need no change. */
+export function widenByPrefs<T extends PrefFlags>(items: T[], prefs: PrefFlags, _min = 3): { items: T[]; dropped: Array<(typeof PREF_KEYS)[number]> } {
+  return { items: items.filter((e) => fitsPrefs(e, prefs)), dropped: [] };
 }

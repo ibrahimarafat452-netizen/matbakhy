@@ -22,12 +22,13 @@ describe('preference tags', () => {
     expect(hq.length).toBeLessThan(tags.length);
     expect(tags.filter((t) => fitsPrefs(t, { healthy: true })).length).toBeGreaterThanOrEqual(hq.length);
   });
-  it('widens gradually: economy drops first, then quick, healthy last', () => {
+  it('never widens: a chip is a filter, dishes that fail it are dropped even when fewer than three fit', () => {
     const items = [{ healthy: true, quick: true, economy: false }, { healthy: true, quick: false, economy: false }, { healthy: true, quick: false, economy: false }, { healthy: false, quick: true, economy: true }];
     const w = widenByPrefs(items, { healthy: true, quick: true, economy: true }, 3);
-    expect(w.dropped).toEqual(['economy', 'quick']);
-    expect(w.items).toHaveLength(3);
-    expect(widenByPrefs(items, { healthy: true }, 3).dropped).toEqual([]);
+    expect(w.dropped).toEqual([]);
+    expect(w.items).toHaveLength(0);
+    expect(widenByPrefs(items, { quick: true }, 3).items).toHaveLength(2);
+    expect(widenByPrefs(items, {}, 3).items).toHaveLength(4);
   });
 });
 

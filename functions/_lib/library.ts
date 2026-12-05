@@ -10,7 +10,7 @@ import type { Recipe } from '../../src/lib/recipe-engine/schema';
 import { defOf, scoreDish } from './scoring';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import { haramHit, haramText } from './enrich';
-import { dishTagsSchema, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
+import { dishTagsSchema, fitsPrefs, widenByPrefs, type PrefFlags, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
 import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertRule';
 import type { Env, KV } from './types';
 
@@ -394,7 +394,8 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
     // «سفرة» holds on the fallback list too (QA 3 2026-12-05: the fallback ignored it and served a light dish for a full spread)
-    .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType));
+    .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType))
+    .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05)
   // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
   // comes before one that only lists them as secondary, then the closest (fewest missing) wins (QA round 5).
   const coreHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id)).length;
@@ -487,7 +488,8 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
     .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && usesPickedProtein(e, proteins) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter((c) => c.missing <= MAX_MISSING) // same cap as every other path (owner: no 3+ tier)
-    .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType)); // «سفرة» holds here too
+    .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType)) // «سفرة» holds here too
+    .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05)
   if (!cands.length) return [];
   // Same owner rule as every other pool: a protein the cook picked is never answered with a dish that ignores it
   // (audit 2026-12-04: a chicken+rice snack led with رز بلبن, which has no chicken in it).

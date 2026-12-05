@@ -64,7 +64,7 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   let near = ordered.filter((e) => !strongIds.has(e.id));
   if (!strong.length && !near.length) {
     const seen = new Set<string>();
-    near = [...closestLibrary(ctx, index, false, 3), ...thinLibrary(ctx, index, false, 3)].filter((e) => !seen.has(e.id) && !!seen.add(e.id)).slice(0, 3);
+    near = [...closestLibrary(ctx, index, false, 3, undefined, req.preferences), ...thinLibrary(ctx, index, false, 3, req.preferences)].filter((e) => !seen.has(e.id) && !!seen.add(e.id)).slice(0, 3);
   }
   strong = strong.slice(0, 8);
   return { strong, near: near.slice(0, 6), ctx };

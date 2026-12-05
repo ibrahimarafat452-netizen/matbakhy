@@ -115,6 +115,7 @@ Object.assign(ART_CLASS_BY_ID, { 'tb-034': 'bakedtray', 'tb-120': 'ratatouille',
 // Owner 2026-12-05: hm-002 كبدة بالطحينة showed the tahini bowl with no liver; pinned to the existing liver-strips drawing (no new art).
 // Owner 2026-12-05: the 300 dishes that had no art of their own get their own drawings, one dish at a time (never the family).
 Object.assign(ART_CLASS_BY_ID, { 'eg-011': 'molokhia' });
+Object.assign(ART_VARIANT_BY_ID, { 'eg-011': 1 });
 Object.assign(ART_CLASS_BY_ID, { 'eg-028': 'fried' });
 // Seven dishes that had no picture of their own (docs/NEW-ART.md): their own drawn class, from the art agent's sheet 6.
 Object.assign(ART_CLASS_BY_ID, { 'eg-024': 'mombar', 'eg-039': 'stuffedchicken', 'eg-040': 'stuffedduck', 'eg-041': 'stuffedpigeon', 'eg-096': 'stuffedfalafel', 'gl-022': 'potatothyme', 'gl-045': 'potatomozzarella' }); // QA 3 item 3: كبدة إسكندراني (pan-fried liver) showed the chickpea/potato stew pool photo; the fried plate is the closest drawn class until it gets its own art
