@@ -61,7 +61,7 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "افتح العيش وحط الجبنة والفلفل.",
+        "instruction": "افتح العيش وحط الجبنة والفلفل والملح.",
         "durationMinutes": 3
       },
       {

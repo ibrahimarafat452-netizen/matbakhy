@@ -37,8 +37,8 @@
         "optional": false
       },
       {
-        "name": "وتلات ترباع لبن",
-        "quantity": 1,
+        "name": "لبن",
+        "quantity": 0.75,
         "unit": "cup",
         "ingredientType": "selected",
         "core": true,

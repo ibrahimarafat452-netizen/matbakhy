@@ -8,8 +8,8 @@
     "dishType": "rice",
     "servings": 2,
     "prepTimeMinutes": 10,
-    "cookTimeMinutes": 20,
-    "totalTimeMinutes": 30,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
     "difficulty": "easy",
     "ingredients": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "order": 2,
-        "instruction": "ضيف الفلفل الأحمر والبروكلي والبازلاء والصويا والفلفل الأسود وقلب 10 دقايق لحد ما الخضار يدبل."
+        "instruction": "ضيف الفلفل الأحمر والبروكلي والبازلاء والصويا والفلفل الأسود والملح وقلب 10 دقايق لحد ما الخضار يدبل."
       },
       {
         "order": 3,

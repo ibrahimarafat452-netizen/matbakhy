@@ -13,8 +13,8 @@
     "dishType": "legumes",
     "servings": 4,
     "prepTimeMinutes": 10,
-    "cookTimeMinutes": 20,
-    "totalTimeMinutes": 30,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
     "difficulty": "easy",
     "ingredients": [
       {

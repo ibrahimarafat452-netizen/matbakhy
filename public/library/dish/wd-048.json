@@ -8,8 +8,8 @@
     "dishType": "soup",
     "servings": 6,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 40,
-    "totalTimeMinutes": 60,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 65,
     "difficulty": "medium",
     "ingredients": [
       {

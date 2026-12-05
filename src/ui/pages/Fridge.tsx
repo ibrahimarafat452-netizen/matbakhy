@@ -173,7 +173,7 @@ export default function Fridge() {
       </div>
 
       <div className="gridpanel" aria-hidden={!open}>
-        {more && <div className="morehint" aria-hidden>{S.fridge.scrollHint}</div>}
+        {more && <div className="morefade" aria-hidden />}
         <div className="gscroll" role="group" aria-label={S.fridge.title} ref={listRef} onScroll={updateMore}>
           {UX2 && (
             <section className="addbox" aria-label={U.fridge.addTitle}>

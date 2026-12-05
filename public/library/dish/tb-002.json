@@ -14,8 +14,8 @@
     "dishType": "eggs",
     "servings": 2,
     "prepTimeMinutes": 10,
-    "cookTimeMinutes": 8,
-    "totalTimeMinutes": 18,
+    "cookTimeMinutes": 13,
+    "totalTimeMinutes": 23,
     "difficulty": "easy",
     "ingredients": [
       {

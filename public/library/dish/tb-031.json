@@ -14,8 +14,8 @@
     "dishType": "fried",
     "servings": 4,
     "prepTimeMinutes": 25,
-    "cookTimeMinutes": 15,
-    "totalTimeMinutes": 40,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 50,
     "difficulty": "medium",
     "ingredients": [
       {

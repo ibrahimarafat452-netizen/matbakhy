@@ -14,8 +14,8 @@
     "dishType": "pastry",
     "servings": 4,
     "prepTimeMinutes": 15,
-    "cookTimeMinutes": 20,
-    "totalTimeMinutes": 35,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
     "difficulty": "medium",
     "ingredients": [
       {

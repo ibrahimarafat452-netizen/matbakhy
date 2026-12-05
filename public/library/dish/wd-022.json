@@ -8,8 +8,8 @@
     "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 15,
-    "cookTimeMinutes": 25,
-    "totalTimeMinutes": 40,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 45,
     "difficulty": "medium",
     "ingredients": [
       {
@@ -176,7 +176,7 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "سخن الزيت في حلة على نار متوسطة وشوح البصل دقايق لحد ما يدبل وياخد لون دهبي."
+        "instruction": "سخن الزيت في حلة على نار متوسطة وشوح البصل 5 دقايق لحد ما يدبل وياخد لون دهبي."
       },
       {
         "order": 2,
@@ -196,7 +196,7 @@
       },
       {
         "order": 6,
-        "instruction": "رجعه للحلة وصب المية وضيف البطاطس والجزر والكوسة والبسلة."
+        "instruction": "رجعه للحلة وصب المية والملح وضيف البطاطس والجزر والكوسة والبسلة."
       },
       {
         "order": 7,

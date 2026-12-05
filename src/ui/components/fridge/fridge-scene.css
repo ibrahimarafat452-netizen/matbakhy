@@ -136,6 +136,5 @@
 
 /* empty open fridge: the kitchen question sits beside Sundus, in the strip under the faded cards */
 .fridge-stage.zoom .bubble.kitchen{left:104px;right:auto;bottom:44px;max-width:200px;z-index:9}
-.fridge-stage .morehint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);z-index:3;pointer-events:none;
-  background:rgba(255,253,247,.97);border:2px solid #E3B96B;border-radius:999px;padding:4px 12px;
-  font-size:12px;font-weight:800;color:#5a3410;box-shadow:0 2px 8px rgba(90,60,20,.22)}
+.fridge-stage .morefade{position:absolute;inset-inline:0;bottom:0;height:56px;z-index:2;pointer-events:none;
+  background:linear-gradient(to top,rgba(247,233,210,.95),rgba(247,233,210,.55) 45%,rgba(247,233,210,0))}
