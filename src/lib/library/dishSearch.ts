@@ -195,7 +195,8 @@ const rankOf = (meal: MealType, e: DishEntry) => MEAL_RANK[meal][e.dishType ?? '
 /** A meal word answers with the meal's dishes: a dish whose NAME carries the typed words comes first, then the rest of
  *  the meal, mains before soups before starters before sides, shortest name first. */
 function searchMeal(index: DishEntry[], query: string, type: MealType, limit: number): { hits: DishHit[]; total: number } {
-  const pool = mealDishes(index, type).filter((e) => !NEVER_IN_A_MEAL.has(e.dishType ?? ''));
+  // a meal word never shows a dessert - except the dessert word itself, whose whole answer IS the dessert-typed dishes
+  const pool = mealDishes(index, type).filter((e) => type === 'dessert' || !NEVER_IN_A_MEAL.has(e.dishType ?? ''));
   const rest = mealRest(query);
   const named = new Map<string, DishHit>();
   const keep = (h: DishHit) => { const seen = named.get(h.id); if (!seen || seen.score < h.score) named.set(h.id, h); };
