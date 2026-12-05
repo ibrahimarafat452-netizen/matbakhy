@@ -60,10 +60,17 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
 
   // A hard guarantee on top of the estimate: if the rows that were rendered do not fit the box, drop one until they do.
   // Measurement alone left a small screen cutting its last row (main 2026-12-05).
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = listRef.current;
     if (!el) return;
-    if (el.scrollHeight > el.clientHeight + 1 && perPage > 3) setPerPage(perPage - 1);
+    let raf = 0;
+    let guard = 0;
+    const check = () => {
+      if (el.scrollHeight > el.clientHeight + 1 && perPage > 3 && guard < 12) { guard += 1; setPerPage((p) => Math.max(3, p - 1)); return; }
+      raf = requestAnimationFrame(check);
+    };
+    raf = requestAnimationFrame(check);
+    return () => cancelAnimationFrame(raf);
   }, [perPage, q, hits.length]);
 
   useLayoutEffect(() => {
