@@ -27,7 +27,6 @@ import { recipeImage } from '../mock/images';
 import { MascotCue } from '../components/mascot/MascotCue';
 import { PotHero } from '../components/recipe/PotHero';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
-import { HEALTHY_CONDITION } from '../components/recipe/healthyConditions';
 import { catalogByName } from '../components/play/catalog';
 import { IngredientCircle } from '../components/ui/IngredientCircle';
 import { useQuota } from '../hooks/useQuota';
@@ -148,7 +147,6 @@ function RecipeDetailInner() {
         <DishStoryButton name={recipe.name} />
         {recipe.description ? <p className="mt-3 text-base leading-relaxed text-ink-soft">{recipe.description}</p> : null}
         <MetaRow recipe={recipe} servings={servings} className="mt-4 text-ink" />
-        {recipe.id && HEALTHY_CONDITION[recipe.id] ? <p data-testid="healthy-condition" className="mt-3 rounded-card border border-line bg-surface px-4 py-3 text-[15px] font-bold leading-relaxed text-olive">{HEALTHY_CONDITION[recipe.id]}</p> : null}
 
         <section className="mt-8" aria-labelledby="sv"><h2 id="sv" className="sr-only">{S.detail.servings}</h2>
           <div className="flex items-center justify-between rounded-card border border-line bg-surface p-4">
