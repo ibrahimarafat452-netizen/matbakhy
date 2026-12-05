@@ -21,8 +21,9 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const nav = useNavigate();
   const st = useStore();
   const [q, setQ] = useState('');
-  // «شوف الكل»: the sheet shows six, and this opens the rest of the list inside the same sheet (main 2026-12-05)
-  const [showAll, setShowAll] = useState(false);
+  // Paging inside the sheet (main 2026-12-05): ten rows a page with «التالي»/«السابق» and «1 من 31», because a meal word
+  // can be 304 dishes and the sheet was showing six.
+  const [page, setPage] = useState(0);
   const [index, setIndex] = useState<DishEntry[] | null>(null);
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -41,7 +42,11 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   // The whole list is built here and the sheet shows six; «شوف الكل» shows the rest without leaving the sheet.
   const found = useMemo(() => (index ? searchDishesDetailed(index, q, 1000) : { hits: [], meal: null }), [index, q]);
   const all = found.hits;
-  const hits = showAll ? all : all.slice(0, 6);
+  const PAGE = 10;
+  const pages = Math.max(1, Math.ceil(all.length / PAGE));
+  const paged = all.length > 6; // a short list is shown whole; a long one is paged ten at a time
+  const shown = Math.min(page, pages - 1);
+  const hits = paged ? all.slice(shown * PAGE, shown * PAGE + PAGE) : all;
   const meal = found.meal;
   const typed = q.trim().length >= 2;
   const miss = typed && index !== null && hits.length === 0;
@@ -101,23 +106,25 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       <p className="mb-2 text-sm text-ink-soft">{C.placeholder}</p>
       <div className="relative w-[260px] max-w-full">
         <Search size={20} aria-hidden className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); setShowAll(false); }} aria-labelledby="dish-h"
+        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); setPage(0); }} aria-labelledby="dish-h"
           className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
-        {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); setShowAll(false); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
+        {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); setPage(0); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>
       {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (
-        <div className={showAll ? 'max-h-[52vh] overflow-y-auto pe-1' : ''} data-testid="dish-rows">
+        <div key={shown} className={paged ? 'max-h-[52vh] overflow-y-auto pe-1' : ''} data-testid="dish-rows">
           <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
             {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
           </ul>
         </div>
       )}
-      {!showAll && all.length > 6 && (
-        <button type="button" onClick={() => setShowAll(true)} className="touch mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-dashed border-[#B4781F]/60 bg-transparent px-4 text-sm font-bold text-olive" data-testid="dish-show-all">
-          {C.showAll(all.length)}
-        </button>
+      {paged && pages > 1 && (
+        <div className="mt-2 flex items-center justify-between gap-2" data-testid="dish-pager">
+          <button type="button" disabled={shown === 0} onClick={() => setPage(shown - 1)} className="touch flex min-h-11 min-w-20 items-center justify-center rounded-2xl border border-line/60 px-3 text-sm font-bold text-olive disabled:opacity-40" data-testid="dish-prev">{C.prev}</button>
+          <span className="text-sm font-bold text-ink-soft" data-testid="dish-page">{C.pageOf(shown + 1, pages)}</span>
+          <button type="button" disabled={shown >= pages - 1} onClick={() => setPage(shown + 1)} className="touch flex min-h-11 min-w-20 items-center justify-center rounded-2xl border border-line/60 px-3 text-sm font-bold text-olive disabled:opacity-40" data-testid="dish-next">{C.next}</button>
+        </div>
       )}
       {miss && (
         <div className="mt-3 flex flex-col gap-2" data-testid="dish-miss">
