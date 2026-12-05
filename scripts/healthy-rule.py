@@ -218,7 +218,13 @@ def judge(d):
     for s in (rec.get('steps') or []):
         t = re.sub(r'\([^)]*\)', ' ', norm(s.get('instruction', '')))
         clauses += [c for c in re.split(r'[.،؛]', t) if c.strip()]
-    browned = [c for c in clauses if FRY_WORD.search(c) and FRY_FOOD.search(c) and FAT_WORD.search(c) and not SPOON.search(c)]
+    fat_g = 0.0
+    for i in ings:
+        ni = norm(i.get('name') or '')
+        if FAT_WORD.search(ni) and not SALTISH.search(ni) and not FRY_OIL_LINE.search(ni): fat_g += grams(i, ni) or 0.0
+    # main 2026-12-05: a dish with at most 3 tablespoons of oil in all and 3+ servings browns in a sauté, not a fry
+    sauteed = srv >= 3 and fat_g <= 3 * 13.5
+    browned = [c for c in clauses if FRY_WORD.search(c) and FRY_FOOD.search(c) and FAT_WORD.search(c) and not SPOON.search(c) and not sauteed]
     deep_hit = any(FRY_DEEP.search(c) and not (SPOON.search(c) and not FRY_DEEP_EXPLICIT.search(c)) for c in clauses)
     # «أرز مقلي» is fried rice, stirred in a spoon of oil, not a fried dish (main 2026-12-05: wd-043)
     # A frying-oil line of more than ~100 g (half a cup) is a pan of oil: the dish is fried even when the step says «حمّر»
