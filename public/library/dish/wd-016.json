@@ -14,7 +14,7 @@
     "ingredients": [
       {
         "name": "لحمة مفرومة",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "kg",
         "ingredientType": "selected",
         "core": true,
@@ -22,7 +22,7 @@
       },
       {
         "name": "بقسماط مطحون",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "selected",
         "core": false,
@@ -93,7 +93,7 @@
         "optional": false
       },
       {
-        "name": "خس",
+        "name": "ورق خس",
         "quantity": 3,
         "unit": "piece",
         "ingredientType": "selected",

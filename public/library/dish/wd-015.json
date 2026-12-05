@@ -14,7 +14,7 @@
     "ingredients": [
       {
         "name": "لحمة مفرومة",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "kg",
         "ingredientType": "selected",
         "core": true,
@@ -22,7 +22,7 @@
       },
       {
         "name": "برغل ناعم",
-        "quantity": 2,
+        "quantity": 1,
         "unit": "cup",
         "ingredientType": "selected",
         "core": true,
@@ -101,8 +101,8 @@
         "optional": false
       },
       {
-        "name": "خس طازج",
-        "quantity": 1,
+        "name": "ورق خس",
+        "quantity": 3,
         "unit": "piece",
         "ingredientType": "selected",
         "core": false,
