@@ -23,7 +23,7 @@
  {
   "id": "af-002",
   "name": "مسمن (فطير مغربي)",
-  "cuisine": "عالمي",
+  "cuisine": "مغربي",
   "coreIds": [
    "flour",
    "semolina",
@@ -44,7 +44,7 @@
  {
   "id": "af-003",
   "name": "شوربة فريك جزائرية",
-  "cuisine": "عالمي",
+  "cuisine": "جزائري",
   "coreIds": [
    "freekeh",
    "beef",
@@ -63,7 +63,7 @@
  {
   "id": "af-004",
   "name": "بريك تونسي",
-  "cuisine": "عالمي",
+  "cuisine": "تونسي",
   "coreIds": [
    "samosa_dough",
    "eggs",
@@ -84,7 +84,7 @@
  {
   "id": "af-005",
   "name": "مكرونة تونسية حارة بالدجاج",
-  "cuisine": "عالمي",
+  "cuisine": "تونسي",
   "coreIds": [
    "pasta",
    "chicken",
@@ -201,7 +201,7 @@
  {
   "id": "af-011",
   "name": "سويا (أسياخ اللحم النيجيرية)",
-  "cuisine": "عالمي",
+  "cuisine": "نيجيري",
   "coreIds": [
    "beef",
    "peanuts"
@@ -219,7 +219,7 @@
  {
   "id": "af-012",
   "name": "شوربة الفول السوداني الغانية",
-  "cuisine": "عالمي",
+  "cuisine": "غاني",
   "coreIds": [
    "peanuts",
    "chicken"
@@ -237,7 +237,7 @@
  {
   "id": "af-013",
   "name": "ميسير وات (عدس إثيوبي)",
-  "cuisine": "عالمي",
+  "cuisine": "إثيوبي",
   "coreIds": [
    "lentils",
    "garlic",
@@ -256,7 +256,7 @@
  {
   "id": "af-014",
   "name": "دورو وات (دجاج إثيوبي)",
-  "cuisine": "عالمي",
+  "cuisine": "إثيوبي",
   "coreIds": [
    "chicken",
    "onion",
@@ -275,7 +275,7 @@
  {
   "id": "af-015",
   "name": "بيلاو شرق أفريقي",
-  "cuisine": "عالمي",
+  "cuisine": "شرق أفريقي",
   "coreIds": [
    "rice",
    "beef",
@@ -316,7 +316,7 @@
  {
   "id": "af-017",
   "name": "دجاج بيري بيري",
-  "cuisine": "عالمي",
+  "cuisine": "جنوب أفريقي",
   "coreIds": [
    "chicken",
    "chili",
@@ -337,7 +337,7 @@
  {
   "id": "af-018",
   "name": "تشاكالاكا",
-  "cuisine": "عالمي",
+  "cuisine": "جنوب أفريقي",
   "coreIds": [
    "pepper",
    "tomato",
@@ -510,7 +510,7 @@
  {
   "id": "ar-008",
   "name": "منسف أردني",
-  "cuisine": "عالمي",
+  "cuisine": "أردني",
   "coreIds": [
    "beef",
    "rice",
@@ -551,7 +551,7 @@
  {
   "id": "ar-010",
   "name": "مسخن فلسطيني",
-  "cuisine": "عالمي",
+  "cuisine": "فلسطيني",
   "coreIds": [
    "chicken",
    "sumac",
@@ -730,7 +730,7 @@
  {
   "id": "ar-019",
   "name": "كبسة دجاج",
-  "cuisine": "عالمي",
+  "cuisine": "سعودي",
   "coreIds": [
    "rice",
    "chicken",
@@ -769,7 +769,7 @@
  {
   "id": "ar-021",
   "name": "مندي دجاج",
-  "cuisine": "عالمي",
+  "cuisine": "يمني",
   "coreIds": [
    "chicken",
    "rice",
@@ -789,7 +789,7 @@
  {
   "id": "ar-022",
   "name": "برياني دجاج",
-  "cuisine": "عالمي",
+  "cuisine": "هندي",
   "coreIds": [
    "chicken",
    "rice",
@@ -809,7 +809,7 @@
  {
   "id": "ar-023",
   "name": "ماجبوس لحمة",
-  "cuisine": "عالمي",
+  "cuisine": "سعودي",
   "coreIds": [
    "lamb",
    "rice",
@@ -848,7 +848,7 @@
  {
   "id": "ar-025",
   "name": "هريس",
-  "cuisine": "عالمي",
+  "cuisine": "خليجي",
   "coreIds": [
    "wheat",
    "beef",
@@ -950,7 +950,7 @@
  {
   "id": "ar-030",
   "name": "كسكس بالخضار",
-  "cuisine": "عالمي",
+  "cuisine": "مغربي",
   "coreIds": [
    "couscous",
    "zucchini",
@@ -970,7 +970,7 @@
  {
   "id": "ar-031",
   "name": "بسطيلة",
-  "cuisine": "عالمي",
+  "cuisine": "مغربي",
   "coreIds": [
    "chicken",
    "phyllo",
@@ -991,7 +991,7 @@
  {
   "id": "ar-032",
   "name": "حريرة",
-  "cuisine": "عالمي",
+  "cuisine": "مغربي",
   "coreIds": [
    "lentils",
    "chickpeas",
@@ -3726,7 +3726,7 @@
  {
   "id": "gl-001",
   "name": "تبولة بالبرغل",
-  "cuisine": "lebanese",
+  "cuisine": "لبناني",
   "coreIds": [
    "parsley",
    "bulgur",
@@ -3746,7 +3746,7 @@
  {
   "id": "gl-002",
   "name": "فتوش بالعيش المحمّص",
-  "cuisine": "lebanese",
+  "cuisine": "لبناني",
   "coreIds": [
    "lettuce",
    "cucumber",
@@ -3767,7 +3767,7 @@
  {
   "id": "gl-005",
   "name": "فلافل بالحمص",
-  "cuisine": "levantine",
+  "cuisine": "شامي",
   "coreIds": [
    "chickpeas"
   ],
@@ -3785,7 +3785,7 @@
  {
   "id": "gl-006",
   "name": "مجدرة بالعدس والبصل المحمّر",
-  "cuisine": "levantine",
+  "cuisine": "شامي",
   "coreIds": [
    "lentils",
    "rice",
@@ -3805,7 +3805,7 @@
  {
   "id": "gl-007",
   "name": "شوربة خضار بالجزر والبطاطس",
-  "cuisine": "levantine",
+  "cuisine": "شامي",
   "coreIds": [
    "carrot",
    "potato"
@@ -3824,7 +3824,7 @@
  {
   "id": "gl-008",
   "name": "بيسارة بالفول الناشف",
-  "cuisine": "moroccan",
+  "cuisine": "مغربي",
   "coreIds": [
    "fava"
   ],
@@ -3841,7 +3841,7 @@
  {
   "id": "gl-013",
   "name": "كيساديا بالجبنة",
-  "cuisine": "mexican",
+  "cuisine": "مكسيكي",
   "coreIds": [
    "fino",
    "mozzarella"
@@ -3861,7 +3861,7 @@
  {
   "id": "gl-014",
   "name": "فاصوليا حمرا بالأرز",
-  "cuisine": "mexican",
+  "cuisine": "مكسيكي",
   "coreIds": [
    "red_beans",
    "rice"
@@ -3880,7 +3880,7 @@
  {
   "id": "gl-015",
   "name": "جواكامولي بالطماطم",
-  "cuisine": "mexican",
+  "cuisine": "مكسيكي",
   "coreIds": [
    "tomato"
   ],
@@ -3899,7 +3899,7 @@
  {
   "id": "gl-016",
   "name": "دال عدس بالكاري",
-  "cuisine": "indian",
+  "cuisine": "هندي",
   "coreIds": [
    "lentils"
   ],
@@ -3916,7 +3916,7 @@
  {
   "id": "gl-017",
   "name": "أرز بالخضار على الطريقة الآسيوية",
-  "cuisine": "indian",
+  "cuisine": "آسيوي",
   "coreIds": [
    "rice",
    "eggs",
@@ -3936,7 +3936,7 @@
  {
   "id": "gl-018",
   "name": "شكشوكة الفاصوليا البيضا",
-  "cuisine": "indian",
+  "cuisine": "مصري",
   "coreIds": [
    "white_beans",
    "eggs"
@@ -3956,7 +3956,7 @@
  {
   "id": "gl-020",
   "name": "شوفان باللبن والعسل",
-  "cuisine": "western",
+  "cuisine": "عالمي",
   "coreIds": [
    "oats",
    "milk"
@@ -3975,7 +3975,7 @@
  {
   "id": "gl-022",
   "name": "بطاطس بالفرن بالزعتر",
-  "cuisine": "western",
+  "cuisine": "عالمي",
   "coreIds": [
    "potato"
   ],
@@ -3992,7 +3992,7 @@
  {
   "id": "gl-023",
   "name": "كوب كيك بالموز والشوفان",
-  "cuisine": "western",
+  "cuisine": "عالمي",
   "coreIds": [
    "banana",
    "oats",
@@ -4012,7 +4012,7 @@
  {
   "id": "gl-024",
   "name": "مكرونة بصلصة التونة والفلفل",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "pasta",
    "tuna",
@@ -4033,7 +4033,7 @@
  {
   "id": "gl-025",
   "name": "فطار بسطرمة وجبنة رومي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "basturma",
    "romi_cheese",
@@ -4056,7 +4056,7 @@
  {
   "id": "gl-026",
   "name": "ساندوتش بيض وجبنة بيضاء",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "bread",
    "eggs",
@@ -4078,7 +4078,7 @@
  {
   "id": "gl-027",
   "name": "ساندوتش جبنة رومي ومخلل",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "bread",
    "romi_cheese",
@@ -4099,7 +4099,7 @@
  {
   "id": "gl-028",
   "name": "ساندوتش لبنة بالخيار",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "bread",
    "labneh",
@@ -4121,7 +4121,7 @@
  {
   "id": "gl-029",
   "name": "ساندوتش تونة بالخيار المخلل",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "bread",
    "tuna",
@@ -4142,7 +4142,7 @@
  {
   "id": "gl-030",
   "name": "بيض بالطماطم والجبنة الرومي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggs",
    "tomato",
@@ -4163,7 +4163,7 @@
  {
   "id": "gl-031",
   "name": "بيض بالبطاطس المحمّرة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggs",
    "potato"
@@ -4183,7 +4183,7 @@
  {
   "id": "gl-032",
   "name": "بيض بالسبانخ",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggs",
    "spinach"
@@ -4203,7 +4203,7 @@
  {
   "id": "gl-033",
   "name": "أرز بالكبدة والبصل",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "rice",
    "liver",
@@ -4224,7 +4224,7 @@
  {
   "id": "gl-034",
   "name": "أرز بالجزر والزبيب",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "rice",
    "carrot"
@@ -4243,7 +4243,7 @@
  {
   "id": "gl-035",
   "name": "مكرونة بالجبنة البيضاء والنعناع",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "pasta",
    "white_cheese"
@@ -4263,7 +4263,7 @@
  {
   "id": "gl-036",
   "name": "مكرونة بالسبانخ والثوم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "pasta",
    "spinach"
@@ -4283,7 +4283,7 @@
  {
   "id": "gl-037",
   "name": "مكرونة بالكوسة والطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "pasta",
    "zucchini",
@@ -4305,7 +4305,7 @@
  {
   "id": "gl-038",
   "name": "سلطة فاصوليا بيضا بالخيار",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "white_beans",
    "cucumber"
@@ -4324,7 +4324,7 @@
  {
   "id": "gl-039",
   "name": "سلطة جزر بالليمون والكمون",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "carrot",
    "lemon"
@@ -4343,7 +4343,7 @@
  {
   "id": "gl-040",
   "name": "سلطة كرنب بالزبادي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "cabbage",
    "carrot",
@@ -4363,7 +4363,7 @@
  {
   "id": "gl-043",
   "name": "كيكة الزبادي بالسميد",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "yogurt",
    "semolina",
@@ -4384,7 +4384,7 @@
  {
   "id": "gl-044",
   "name": "كريب باللبن والعسل",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "flour",
    "milk",
@@ -4403,7 +4403,7 @@
  {
   "id": "gl-045",
   "name": "بطاطس بالجبنة الموتزاريلا",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "potato",
    "mozzarella"
@@ -4422,7 +4422,7 @@
  {
   "id": "gl-046",
   "name": "بسلة بالبيض والطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "peas",
    "eggs",
@@ -4444,7 +4444,7 @@
  {
   "id": "hm-002",
   "name": "كبدة بالطحينة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "liver",
    "tahini"
@@ -4465,7 +4465,7 @@
  {
   "id": "hm-003",
   "name": "سجق بالبيض",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "sujuk",
    "eggs"
@@ -4485,7 +4485,7 @@
  {
   "id": "hm-004",
   "name": "سجق بالبطاطس",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "sujuk",
    "potato"
@@ -4504,7 +4504,7 @@
  {
   "id": "hm-007",
   "name": "سلطة تونة بالليمون",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "tuna",
    "cucumber",
@@ -4525,7 +4525,7 @@
  {
   "id": "hm-008",
   "name": "عيش بالبيض",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "bread",
    "eggs"
@@ -4545,7 +4545,7 @@
  {
   "id": "hm-009",
   "name": "عيش مقلي بالبيض والجبنة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "bread",
    "eggs",
@@ -4566,7 +4566,7 @@
  {
   "id": "hm-010",
   "name": "جبنة قريش بالطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "areesh_cheese",
    "tomato"
@@ -4587,7 +4587,7 @@
  {
   "id": "hm-011",
   "name": "جبنة بيضاء بالطماطم والزيت الحار",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "white_cheese",
    "tomato"
@@ -4608,7 +4608,7 @@
  {
   "id": "hm-012",
   "name": "عيش بالجبنة في الفرن",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "bread",
    "romi_cheese"
@@ -4626,7 +4626,7 @@
  {
   "id": "hm-013",
   "name": "جزر بالعيش المحمّص",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "carrot",
    "bread"
@@ -4645,7 +4645,7 @@
  {
   "id": "hm-014",
   "name": "كفتة مفرومة بالكوسة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
    "zucchini"
@@ -4664,7 +4664,7 @@
  {
   "id": "hm-015",
   "name": "لحمة مفرومة بالأرز",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
    "rice"
@@ -4683,7 +4683,7 @@
  {
   "id": "hm-017",
   "name": "سمك مقلي بالطحينة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "fish"
   ],
@@ -4700,7 +4700,7 @@
  {
   "id": "hm-018",
   "name": "سمك مشوي في الفرن بالطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "fish",
    "tomato"
@@ -4719,7 +4719,7 @@
  {
   "id": "hm-019",
   "name": "مكرونة بالبشاميل البيتي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "pasta",
    "minced_beef",
@@ -4742,7 +4742,7 @@
  {
   "id": "hm-022",
   "name": "كوسة بالطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "zucchini",
    "tomato"
@@ -4762,7 +4762,7 @@
  {
   "id": "hm-024",
   "name": "بامية بالطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "okra",
    "tomato"
@@ -4781,7 +4781,7 @@
  {
   "id": "hm-025",
   "name": "فاصوليا بيضا بالطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "white_beans",
    "tomato"
@@ -4801,7 +4801,7 @@
  {
   "id": "hm-026",
   "name": "عدس بالأرز والبصل",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "lentils",
    "rice",
@@ -4822,7 +4822,7 @@
  {
   "id": "hm-027",
   "name": "حمص بالكمون والليمون",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "chickpeas"
   ],
@@ -4842,7 +4842,7 @@
  {
   "id": "hm-029",
   "name": "أرز باللبن",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "rice",
    "milk"
@@ -4861,7 +4861,7 @@
  {
   "id": "hm-032",
   "name": "سلطة طماطم وخيار بالزبادي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "tomato",
    "cucumber",
@@ -4882,7 +4882,7 @@
  {
   "id": "hm-033",
   "name": "سلطة خضرا بالليمون",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "lettuce",
    "cucumber"
@@ -4902,7 +4902,7 @@
  {
   "id": "hm-034",
   "name": "طحينة بالليمون",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "tahini"
   ],
@@ -4922,7 +4922,7 @@
  {
   "id": "hm-037",
   "name": "طاجن بيض بالطماطم والجبنة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggs",
    "tomato",
@@ -4943,7 +4943,7 @@
  {
   "id": "hm-039",
   "name": "طماطم بالبيض",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggs",
    "tomato"
@@ -4963,7 +4963,7 @@
  {
   "id": "hm-041",
   "name": "كرنب بالطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "cabbage",
    "tomato"
@@ -4983,7 +4983,7 @@
  {
   "id": "hm-042",
   "name": "ملوخية بالثوم والكزبرة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "molokhia"
   ],
@@ -5000,7 +5000,7 @@
  {
   "id": "hm-043",
   "name": "بسلة بالجزر",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "peas",
    "carrot"
@@ -5020,7 +5020,7 @@
  {
   "id": "hm-044",
   "name": "فاصوليا خضرا بالطماطم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "green_beans",
    "tomato"
@@ -5039,7 +5039,7 @@
  {
   "id": "hm-045",
   "name": "قلقاس بالسلق والكزبرة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "taro",
    "chard"
@@ -5058,7 +5058,7 @@
  {
   "id": "hm-046",
   "name": "بطاطا حلوة بالفرن",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "sweet_potato"
   ],
@@ -5076,7 +5076,7 @@
  {
   "id": "hm-047",
   "name": "بطاطس مسلوقة بالكمون",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "potato"
   ],
@@ -5093,7 +5093,7 @@
  {
   "id": "hm-048",
   "name": "طعمية بالبقدونس والكزبرة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "fava"
   ],
@@ -5111,7 +5111,7 @@
  {
   "id": "hm-049",
   "name": "فول بالطحينة والليمون",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "fava",
    "tahini",
@@ -5131,7 +5131,7 @@
  {
   "id": "hm-050",
   "name": "فول بالسجق",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "fava",
    "sujuk"
@@ -5150,7 +5150,7 @@
  {
   "id": "hm-051",
   "name": "فتة فول بالزبادي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "fava",
    "bread",
@@ -5170,7 +5170,7 @@
  {
   "id": "hm-052",
   "name": "جبنة قريش بالعسل",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "areesh_cheese"
   ],
@@ -5188,7 +5188,7 @@
  {
   "id": "hm-053",
   "name": "لبنة بالخيار والنعناع",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "labneh",
    "cucumber"
@@ -5209,7 +5209,7 @@
  {
   "id": "hm-054",
   "name": "بيض مسلوق بالكمون والملح",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggs"
   ],
@@ -5227,7 +5227,7 @@
  {
   "id": "hm-055",
   "name": "أومليت بالجبنة الرومي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggs",
    "romi_cheese"
@@ -5247,7 +5247,7 @@
  {
   "id": "hm-057",
   "name": "مكرونة بالزبادي والثوم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "pasta",
    "yogurt"
@@ -5267,7 +5267,7 @@
  {
   "id": "hm-058",
   "name": "رز بالبسلة",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "rice",
    "peas"
@@ -5285,7 +5285,7 @@
  {
   "id": "hm-059",
   "name": "كوسة مقلية بالزبادي",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "zucchini",
    "yogurt"
@@ -5305,7 +5305,7 @@
  {
   "id": "hm-060",
   "name": "باذنجان مقلي بالخل والثوم",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "eggplant"
   ],
@@ -5323,7 +5323,7 @@
  {
   "id": "hm-061",
   "name": "لقيمات مقلية بالسكر",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "flour",
    "milk"
@@ -5342,7 +5342,7 @@
  {
   "id": "hm-062",
   "name": "عصيدة دقيق باللبن",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
    "flour",
    "milk"
@@ -5361,7 +5361,7 @@
  {
   "id": "lt-001",
   "name": "أرز كون بويو (أرز أصفر بالفراخ)",
-  "cuisine": "عالمي",
+  "cuisine": "لاتيني",
   "coreIds": [
    "chicken",
    "rice",
@@ -5382,7 +5382,7 @@
  {
   "id": "lt-002",
   "name": "لومو سالتادو (لحمة مقلوبة بالبطاطس)",
-  "cuisine": "عالمي",
+  "cuisine": "لاتيني",
   "coreIds": [
    "beef",
    "potato",
@@ -5402,7 +5402,7 @@
  {
   "id": "lt-003",
   "name": "فيجوادا (فاصوليا سودا باللحمة)",
-  "cuisine": "عالمي",
+  "cuisine": "لاتيني",
   "coreIds": [
    "black_beans",
    "beef",
@@ -5422,7 +5422,7 @@
  {
   "id": "lt-004",
   "name": "إمباناداس اللحم الأرجنتينية",
-  "cuisine": "عالمي",
+  "cuisine": "أرجنتيني",
   "coreIds": [
    "flour",
    "minced_beef",
@@ -5443,7 +5443,7 @@
  {
   "id": "lt-005",
   "name": "سيفيتشي (سمك متبل بالليمون)",
-  "cuisine": "عالمي",
+  "cuisine": "لاتيني",
   "coreIds": [
    "fish"
   ],
@@ -5461,7 +5461,7 @@
  {
   "id": "lt-006",
   "name": "بيكاديو كوبي (لحمة مفرومة بالبطاطس)",
-  "cuisine": "عالمي",
+  "cuisine": "لاتيني",
   "coreIds": [
    "minced_beef",
    "potato"
@@ -5480,7 +5480,7 @@
  {
   "id": "lt-007",
   "name": "موروز إي كريستيانوس (أرز بالفاصوليا السودا)",
-  "cuisine": "عالمي",
+  "cuisine": "لاتيني",
   "coreIds": [
    "black_beans",
    "rice",
@@ -5500,7 +5500,7 @@
  {
   "id": "lt-008",
   "name": "أرز مكسيكي بالطماطم",
-  "cuisine": "عالمي",
+  "cuisine": "مكسيكي",
   "coreIds": [
    "rice",
    "tomato",
@@ -5520,7 +5520,7 @@
  {
   "id": "lt-009",
   "name": "شوربة التورتيلا المكسيكية",
-  "cuisine": "عالمي",
+  "cuisine": "مكسيكي",
   "coreIds": [
    "chicken",
    "tomato",
@@ -9095,7 +9095,7 @@
  {
   "id": "wd-001",
   "name": "سباجيتي بولونيز",
-  "cuisine": "عالمي",
+  "cuisine": "إيطالي",
   "coreIds": [
    "pasta",
    "minced_beef"
@@ -9136,7 +9136,7 @@
  {
   "id": "wd-003",
   "name": "ألفريدو بالدجاج",
-  "cuisine": "عالمي",
+  "cuisine": "إيطالي",
   "coreIds": [
    "pasta",
    "chicken",
@@ -9159,7 +9159,7 @@
  {
   "id": "wd-004",
   "name": "كاربونارا",
-  "cuisine": "عالمي",
+  "cuisine": "إيطالي",
   "coreIds": [
    "pasta",
    "eggs",
@@ -9181,7 +9181,7 @@
  {
   "id": "wd-005",
   "name": "لازانيا باللحمة",
-  "cuisine": "عالمي",
+  "cuisine": "إيطالي",
   "coreIds": [
    "pasta",
    "minced_beef",
@@ -9205,7 +9205,7 @@
  {
   "id": "wd-006",
   "name": "بيتزا مارجريتا",
-  "cuisine": "عالمي",
+  "cuisine": "إيطالي",
   "coreIds": [
    "flour",
    "tomato_paste",
@@ -9333,7 +9333,7 @@
  {
   "id": "wd-012",
   "name": "كيساديا جبنة",
-  "cuisine": "عالمي",
+  "cuisine": "مكسيكي",
   "coreIds": [
    "bread",
    "mozzarella",
@@ -9581,7 +9581,7 @@
  {
   "id": "wd-024",
   "name": "تيكا ماسالا",
-  "cuisine": "عالمي",
+  "cuisine": "هندي",
   "coreIds": [
    "chicken",
    "spices",
@@ -9682,7 +9682,7 @@
  {
   "id": "wd-029",
   "name": "جولاش مجري",
-  "cuisine": "عالمي",
+  "cuisine": "مجري",
   "coreIds": [
    "beef",
    "paprika",
@@ -9701,7 +9701,7 @@
  {
   "id": "wd-030",
   "name": "موزاكا",
-  "cuisine": "عالمي",
+  "cuisine": "يوناني",
   "coreIds": [
    "eggplant",
    "zucchini",
@@ -9724,7 +9724,7 @@
  {
   "id": "wd-031",
   "name": "جيروس لحم",
-  "cuisine": "عالمي",
+  "cuisine": "يوناني",
   "coreIds": [
    "minced_beef",
    "bread"
@@ -9744,7 +9744,7 @@
  {
   "id": "wd-032",
   "name": "باد تاي",
-  "cuisine": "عالمي",
+  "cuisine": "تايلندي",
   "coreIds": [
    "pasta",
    "peanuts",
@@ -9765,7 +9765,7 @@
  {
   "id": "wd-033",
   "name": "رامن دجاج",
-  "cuisine": "عالمي",
+  "cuisine": "ياباني",
   "coreIds": [
    "chicken",
    "pasta",
@@ -9971,7 +9971,7 @@
  {
   "id": "wd-043",
   "name": "أرز مقلي كوري بالكيمتشي",
-  "cuisine": "عالمي",
+  "cuisine": "كوري",
   "coreIds": [
    "rice",
    "custom:kimchi",
@@ -9991,7 +9991,7 @@
  {
   "id": "wd-044",
   "name": "بيبيمباب كوري",
-  "cuisine": "عالمي",
+  "cuisine": "كوري",
   "coreIds": [
    "rice",
    "minced_beef",
@@ -10117,7 +10117,7 @@
  {
   "id": "wd-050",
   "name": "باييا خضار",
-  "cuisine": "عالمي",
+  "cuisine": "إسباني",
   "coreIds": [
    "rice",
    "peas",
@@ -10218,7 +10218,7 @@
  {
   "id": "wd-055",
   "name": "بيتزا بالبسطرمة",
-  "cuisine": "عالمي",
+  "cuisine": "إيطالي",
   "coreIds": [
    "flour",
    "basturma",
@@ -12437,7 +12437,7 @@
  {
   "id": "wd-061",
   "name": "بيتزا خضار",
-  "cuisine": "عالمي",
+  "cuisine": "إيطالي",
   "coreIds": [
    "custom:pizza_dough",
    "mozzarella"

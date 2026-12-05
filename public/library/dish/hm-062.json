@@ -1,7 +1,7 @@
 {
   "id": "hm-062",
   "name": "عصيدة دقيق باللبن",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
     "flour",
     "milk"

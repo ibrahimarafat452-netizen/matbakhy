@@ -1,7 +1,7 @@
 {
   "id": "hm-008",
   "name": "عيش بالبيض",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
     "bread",
     "eggs"

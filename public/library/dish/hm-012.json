@@ -1,7 +1,7 @@
 {
   "id": "hm-012",
   "name": "عيش بالجبنة في الفرن",
-  "cuisine": "egyptian",
+  "cuisine": "مصري",
   "coreIds": [
     "bread",
     "romi_cheese"
