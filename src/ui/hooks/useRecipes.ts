@@ -82,7 +82,9 @@ export function useRecipes() {
     const c = ref.current;
     if (c.selection.length) set({ lastSelection: c.selection });
     set({ softError: null });
-    let out = await run(1, fresh ? [] : c.shownNames); // contract v1.2: one recipe per request
+    // Main decision 2026-12-05: ask for three, not one. The stove has three pots and one request filled one of them, so a
+    // multi-pick dinner (بامية+كبد+سجق+ملوخية) came back as a single card while the library held four ready dishes.
+    let out = await run(3, fresh ? [] : c.shownNames);
     if (!fresh && out.ok) { // never re-show a served dish, whatever the server sent back
       const seen = new Set(c.shownNames.map((n) => n.trim()));
       const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));

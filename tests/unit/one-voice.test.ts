@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { S } from '../../src/ui/strings/ar';
 import { HOME_COPY } from '../../src/ui/components/home/homeCopy';
+import { t as SERVER_STRINGS } from '../../src/lib/strings';
+import { U as UX2_COPY } from '../../src/ui/components/ux2/copy';
 import { dayKey, resetAtSec } from '../../functions/_lib/quota';
 
 // QA 1 + 2 (2026-12-05): one word for closing, one sentence for a spent quota, everywhere.
@@ -8,8 +10,13 @@ describe('one voice', () => {
   it('the backdrop and the close button say the same word', () => {
     expect(S.common.closeBackdrop).toBe(S.common.close);
   });
-  it('the AI quota line says when it comes back, and never «جرّب بكرة» on its own', () => {
-    expect(HOME_COPY.dish.quota).toContain('نص الليل');
+  it('every spent-quota line is the same sentence', () => {
+    const canon = 'اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول، ومستنيك بكرة بأكلات جديدة.';
+    expect(HOME_COPY.dish.quota).toBe(canon);
+    expect(S.errors.quota.text).toBe(canon);
+    expect(S.errors.quotaText()).toBe(canon);
+    expect(SERVER_STRINGS.api.quotaHint).toBe(canon);
+    expect(UX2_COPY.results.allowanceGone).toBe(canon);
     expect(HOME_COPY.dish.quota).not.toContain('خلّصت محاولات');
   });
 });
