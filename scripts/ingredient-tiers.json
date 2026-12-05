@@ -2,6 +2,10 @@
 "_note": "P = expensive protein (cap per person), F = fish (own cap), X = expensive non-essential (dish drops out), E = excluded (butter, ghee), O = open. DRAFT from /downloads/ingredient-tiers.csv, owner-confirmed 2026-12-05: liver O, tuna O, peanut butter X, peanuts O, coconut O, honey/yogurt O, chocolate and cacao X; white cheese (feta/domiati/baramili) O; closed; a name not listed is O.",
 "tiers": {
 "لحمة مفرومة": "P",
+"أرز بالشعرية": "O",
+"بقدونس ونعناع": "O",
+"شوربة خضار": "O",
+"كاكاو": "X",
 "فرخة مقطعة": "P",
 "سجق بقري": "P",
 "صدور فراخ": "P",
