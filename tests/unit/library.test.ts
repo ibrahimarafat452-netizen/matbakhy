@@ -57,13 +57,14 @@ describe('matchLibrary (strong core match)', () => {
     const both = [entry({ id: 'live:كشري بلدي', name: 'كشري بلدي', reviewed: false, hasContent: undefined }), entry({ id: 'r1' })];
     expect(matchLibrary(ctx(['rice', 'lentils']), both, false)?.id).toBe('r1');
   });
-  // the badge ranks a dish but does not gate it, except on the live intake tier (owner decision via main, 2026-12-04)
-  it('prefers a reviewed dish, still serves an unreviewed static dish, and keeps the live intake gate closed', () => {
+  // 2026-12-06 meal ordering: iconRank replaced the reviewed flag as the quality key, so the badge no longer ranks a dish.
+  // It still does not gate one, except on the live intake tier (owner decision via main, 2026-12-04).
+  it('ranks by icon rank, not the reviewed flag, still serves an unreviewed static dish, and keeps the live intake gate closed', () => {
     const idx = [
-      entry({ id: 'u1', name: 'أ', reviewed: false }),
-      entry({ id: 'r1', name: 'ب', reviewed: true }),
+      entry({ id: 'zz-999', name: 'أ', reviewed: true }), // reviewed, but filler: iconRank 0
+      entry({ id: 'eg-001', name: 'ب', reviewed: false }), // فول مدمس: tier 3, and no source URL on file
     ];
-    expect(matchLibrary(ctx(['rice', 'lentils']), idx, true)?.id).toBe('r1');
+    expect(matchLibrary(ctx(['rice', 'lentils']), idx, true)?.id).toBe('eg-001');
     expect(matchLibrary(ctx(['rice', 'lentils']), [entry({ id: 'u1', reviewed: false })], false)?.id).toBe('u1');
     expect(matchLibrary(ctx(['rice', 'lentils']), [entry({ id: 'live:u1', reviewed: false })], false)).toBeUndefined();
   });
