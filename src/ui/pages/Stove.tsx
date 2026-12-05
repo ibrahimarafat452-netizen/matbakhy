@@ -37,6 +37,18 @@ const OZ = ['20% 40%', '50% 40%', '79% 40%'] as const;
 const IW = 822, IH = 1233;
 
 
+/** One meta line per card, so the card never overflows: the picks it holds, its own meal when it is a widened dish, and the
+ *  «جديدة من سندس» tag for an invented dish (main 2026-12-05: separate lines pushed the tag out of the card). */
+function cardMeta(r: Recipe, st: { selection: { nameAr: string }[]; mealType: string; aiNames: string[] }): string[] {
+  const out: string[] = [];
+  const picks = pickLine(r, st.selection);
+  if (picks) out.push(picks);
+  const other = otherMealNote(r, st.mealType);
+  if (other) out.push(other);
+  if (st.aiNames.includes(r.name)) out.push(U.results.aiTag);
+  return out;
+}
+
 /** Main decision 2026-12-05 (QA): a multi-pick card says which of the cook's picks it holds, so the spread is visible. */
 function pickLine(r: Recipe, selection: { nameAr: string }[]): string {
   const hits = selection.map((x) => x.nameAr).filter((n) => n && r.ingredients.some((i: { name: string }) => i.name.includes(n) || n.includes(i.name)));
@@ -242,9 +254,7 @@ export default function Stove() {
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <img src={rowImgs[i]} alt="" draggable={false} />
               <div className="nm">{r.name}</div>
-              {UX2 && pickLine(r, st.selection) && <span className="uses">{pickLine(r, st.selection)}</span>}
-              {UX2 && otherMealNote(r, st.mealType) && <span className="othermeal">{otherMealNote(r, st.mealType)}</span>}
-              {UX2 && st.aiNames.includes(r.name) && <span className="aitag">{U.results.aiTag}</span>}
+              {UX2 && cardMeta(r, st).length > 0 && <span className="meta">{cardMeta(r, st).join(' · ')}</span>}
               {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
             </button>

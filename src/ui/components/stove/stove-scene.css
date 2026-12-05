@@ -124,3 +124,6 @@
 
 /* QA 3 item 1: with «المكونات» open the sheet scrolls; the cook button stays pinned to its bottom edge so it can never be pushed below the fold */
 .stove-stage .sheet .go{position:sticky;bottom:-8px;margin-top:10px;z-index:3;box-shadow:0 -10px 0 8px #FFF8EC,0 8px 20px -6px rgba(120,60,10,.55)}
+
+/* QA 2026-12-05: at 360 the «اختار حلتك!» bubble sat on the mascot's head. Lift it on narrow screens. */
+@media (max-width:380px){.stove-stage .bubble{bottom:156px;left:10px}}

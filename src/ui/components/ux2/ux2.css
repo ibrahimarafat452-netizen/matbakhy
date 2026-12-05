@@ -143,5 +143,4 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
 .ux2 .fridge-stage.zoom.has .shamsoon,.ux2 .fridge-stage.zoom.has .bubble{opacity:0;pointer-events:none}
 
 /* QA 2026-12-05: the card says which picks it holds, and when a dish belongs to another meal. */
-.stove-stage .dish .uses{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#6B5A3E;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stove-stage .dish .othermeal{display:block;margin-top:1px;font-size:10px;font-weight:600;color:#8A6A3A;opacity:.85}
+.stove-stage .dish .meta{display:block;margin-top:2px;font-size:10px;font-weight:700;color:#6B5A3E;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

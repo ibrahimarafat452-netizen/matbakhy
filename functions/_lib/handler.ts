@@ -221,9 +221,27 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
         const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
         const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
+        // Main decision 2026-12-05 (QA): one dish per pick wins over a second dish of the same pick. The first dish stays
+        // first; for every pick it does not already answer, the best READY dish of that pick moves up. Ready only, so a near
+        // miss never displaces a dish the cook can cook now, and the zone order above still decides which dish is best.
+        const spreadReady = (list: typeof ordered): typeof ordered => {
+          if (picks.size < 2 || list.length < 2) return list;
+          const idsOf = (e: (typeof ordered)[number]) => e.allIds ?? e.coreIds;
+          const readyIds = new Set(m.strong.map((e) => e.id));
+          const out: typeof ordered = [list[0]!];
+          const used = new Set<string>([list[0]!.id]);
+          const covered = new Set(idsOf(list[0]!).filter((id) => picks.has(id)));
+          for (const p of [...picks]) {
+            if (covered.has(p)) continue;
+            const next = list.find((e) => !used.has(e.id) && readyIds.has(e.id) && idsOf(e).includes(p));
+            if (next) { out.push(next); used.add(next.id); for (const id of idsOf(next)) if (picks.has(id)) covered.add(id); }
+          }
+          return out.concat(list.filter((e) => !used.has(e.id)));
+        };
+        const servedOrder = spreadReady(ordered);
         const strongIds = new Set(m.strong.map((e) => e.id));
-        const strongDishes = (await Promise.all(ordered.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
-        const nearDishes = await loadClosestDishes(env, ordered.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);
+        const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
+        const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);
         const all = [...strongDishes, ...nearDishes];
         if (all.length) { libraryHit = all[0]!; libraryMore = all.slice(1); } else if (clean.preferences?.hearty) libraryHit = null; // «سفرة»: nothing hearty fits, so no lighter dish sneaks in
       }
