@@ -162,8 +162,12 @@ const namesSweet = (e: LibraryIndexEntry, words: readonly string[]): boolean => 
 /** QA 4 2026-12-05: a honey-sweet pastry or a breakfast-only sweet dish is a dessert in everything but its tag - dinner
  *  دقيق+لبن+شوفان came back with كريب باللبن والعسل and فطير بالجبنة والعسل. A savoury honeyed main (تاكوس لحمة بالعسل)
  *  is untouched: only pastry and breakfast/snack dishes take this rule. */
-const SWEET_NOTE = /عسل|سكر|شربات|قطر|كراميل|شوكولات/;
-const sweetLike = (e: LibraryIndexEntry): boolean => isSweet(e) || ((e.dishType === 'pastry' || ((e.mealTypes ?? []).length > 0 && (e.mealTypes ?? []).every((m) => m === 'breakfast' || m === 'snack'))) && SWEET_NOTE.test(e.name));
+/* owner 2026-12-05, via main: the meal routes ask the same question the dessert family asks. There used to be a second
+   opinion here - a name regex (/عسل|سكر|شربات|قطر|كراميل|شوكولات/) that made any pastry or breakfast/snack dish with a
+   sweet word in its name a dessert. It dropped four honey breakfasts from every meal route (جبنة قريش بالعسل,
+   فطير بالجبنة والعسل, كريب باللبن والعسل, شوفان باللبن والعسل) - none of them in the owner's dessert family, and two of
+   which could then never be reached from their own ingredients. One rule now: isDessertDish. */
+const sweetLike = (e: LibraryIndexEntry): boolean => isDessertDish(e);
 const mealOk = (e: LibraryIndexEntry, meal: Context['mealType']): boolean => {
   if (!DESSERTS_IN_MEALS && isSweet(e)) return false;
   if (isSweet(e) && meal && meal !== 'any' && meal !== 'breakfast' && meal !== 'snack') return false;
