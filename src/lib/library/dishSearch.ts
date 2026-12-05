@@ -29,6 +29,8 @@ export const DISH_ALIASES: Record<string, string[]> = {
 /** Proteins a dish name can add that the cook did not type: «كبدة» must not lead with «كبدة فراخ». */
 const PROTEIN_WORDS = ['فراخ', 'دجاج', 'لحمة', 'لحم', 'سمك', 'جمبري', 'روبيان', 'بطة', 'حمام', 'كفتة', 'سجق'];
 
+/** Letters Egyptians swap when they type fast or spell by ear (س/ش/ص/ث، ز/ذ، ت/ط، ك/ق): «كسري» means كشري, not كاري. */
+const fold = (s: string) => s.replace(/[شصث]/g, 'س').replace(/ذ/g, 'ز').replace(/ط/g, 'ت').replace(/ق/g, 'ك');
 const norm = (s: string) => normalizeText(s).replace(/[()،,.؟?!"'-]/g, ' ').replace(/\s+/g, ' ').trim();
 const words = (s: string) => norm(s).split(' ').filter(Boolean).map((w) => (w.length > 5 && w.startsWith('بال') ? w.slice(3) : w.length > 5 && (w.startsWith('بل') || w.startsWith('با')) ? w.slice(2) : w.length > 3 && w.startsWith('ال') ? w.slice(2) : w));
 
@@ -66,6 +68,9 @@ function scoreOne(q: string, qw: string[], label: string): number {
   // every query word is the start of some name word
   if (qw.every((w) => nw.some((x) => x.startsWith(w)))) return 80;
   if (nj.includes(qj) || n.includes(q)) return 70;
+  // same word with a swapped look-alike letter: ranks above a plain one-letter typo so «كسري» finds كشري and not كاري
+  if (fold(qj) === fold(nj)) return 66;
+  if (qw.every((w) => nw.some((x) => fold(x).startsWith(fold(w))))) return 65;
   // typo tolerant: each query word is within edits of a name word (or its prefix)
   const qraw = norm(q).split(' ');
   const ok = qw.every((w, qi) => nw.some((x) => x === w || within(w, x, tol(w, qw.join('').length >= 6)) || (w.length >= 5 && within(w, x.slice(0, w.length), 1))) || raw.some((x) => qraw[qi] !== undefined && qraw[qi]!.length >= 4 && within(qraw[qi]!, x, 1)));
@@ -111,7 +116,7 @@ export function searchDishes(index: DishEntry[], query: string, limit = 6): Dish
     }
   }
   const best = hits.reduce((m, h) => Math.max(m, h.score), 0);
-  const kept = best >= 80 ? hits.filter((h) => h.score >= 80) : hits;
+  const kept = best >= 80 ? hits.filter((h) => h.score >= 80) : best >= 65 ? hits.filter((h) => h.score >= 65) : hits;
   // R10 (auditor 2026-12-04): «كبدة» led with «كبدة فراخ». A hit whose name adds a protein the cook did not type
   // waits behind the hits that add none, so bare «كبدة» finds the liver dishes first and «كبدة فراخ» still shows.
   const addsProtein = (name: string): number => {
