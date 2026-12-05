@@ -4640,7 +4640,7 @@
  },
  {
   "id": "hm-014",
-  "name": "كفتة مفرومة بالكوسة",
+  "name": "لحمة مفرومة بالكوسة",
   "cuisine": "مصري",
   "coreIds": [
    "minced_beef",
@@ -6921,7 +6921,7 @@
  },
  {
   "id": "mt-072",
-  "name": "طاجين لحم بالبصل والبرقوق",
+  "name": "طاجن لحم بالبصل والبرقوق",
   "cuisine": "مغربي",
   "coreIds": [
    "beef",
@@ -7632,7 +7632,8 @@
   "hasContent": true,
   "dishType": "generic",
   "mealTypes": [
-   "breakfast"
+   "lunch",
+   "dinner"
   ]
  },
  {
