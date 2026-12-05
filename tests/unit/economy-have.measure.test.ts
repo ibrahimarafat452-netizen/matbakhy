@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { multiLibrary } from '../../functions/_lib/library';
+import { haveSet, multiLibrary } from '../../functions/_lib/library';
 import { buildContext, resolveName } from '@/lib/recipe-engine/validate';
 import { libraryIndexSchema } from '@/contract/library';
 import { getById } from '@/lib/ingredients/taxonomy';
@@ -92,7 +92,7 @@ function haveOf(picks: string[]): Set<string> {
     preferences: { healthy: false, quick: false }, excludedRecipeNames: [] as string[], count: 3 as const,
   };
   const ctx = buildContext(req as never);
-  return new Set(ctx.selected.map((s) => s.key));
+  return haveSet(ctx); // the cook's picks plus the pantry the app already assumes (garlic, oil, salt, spices)
 }
 
 const SETS: string[][] = [
@@ -176,6 +176,39 @@ describe('economy by what the cook still has to pay for (measurement)', () => {
       }
     }
     expect(sumShown).toBeGreaterThan(0);
+  });
+
+  it('economy = cheap missing AND few missing: limits 2/3/4/5', () => {
+    // Owner 2026-12-05 (via main): the chip needs a second condition - how many things are missing at all. Missing count is
+    // the one the screen already shows (the dish's core ingredients the cook does not have). Price-group coverage, cap 100.
+    const rows: { id: string; name: string; set: number; miss: string[]; cheap: boolean }[] = [];
+    for (const [n, picks] of SETS.entries()) {
+      const shown = shownFor(picks); const haveG = groupsOf(picks); const have = haveOf(picks);
+      for (const id of shown) {
+        const e = index.find((x) => x.id === id)!;
+        const miss = (e.coreIds ?? []).filter((c) => !have.has(c));
+        rows.push({ id, name: dishCache.get(id)?.name ?? e.name, set: n, miss, cheap: passes(missingByGroup(id, haveG), 100) });
+      }
+    }
+    const cheap = rows.filter((r) => r.cheap);
+    console.log(`base: shown ${rows.length} | cheap-missing ${cheap.length}`);
+    for (const lim of [0, 1, 2, 3, 4, 5]) {
+      const keep = cheap.filter((r) => r.miss.length <= lim);
+      const perScreen = new Map<number, number>();
+      for (const r of keep) perScreen.set(r.set, (perScreen.get(r.set) ?? 0) + 1);
+      const avg = (keep.length / 20).toFixed(1);
+      console.log(`LIMIT ${lim}: economy ${keep.length} of ${rows.length} | distinct ${new Set(keep.map((r) => r.id)).size} | avg per screen ${avg} | screens with 0: ${[...Array(20).keys()].filter((i) => !perScreen.get(i)).length}`);
+    }
+    const dropped = cheap.filter((r) => r.miss.length > 1).sort((a, b) => b.miss.length - a.miss.length);
+    console.log(`dropped at <=1: ${dropped.length}`);
+    const seen = new Set<string>();
+    for (const r of dropped) {
+      if (seen.has(r.id)) continue;
+      seen.add(r.id);
+      if (seen.size > 10) break;
+      console.log(`  ${r.id} ${r.name}: ناقص ${r.miss.length} — ${r.miss.map((c) => getById(c)?.nameAr ?? c).join('، ')}`);
+    }
+    expect(cheap.length).toBeGreaterThan(0);
   });
 
   it('caps 60/70/80/100 across the same 20 sets', () => {
