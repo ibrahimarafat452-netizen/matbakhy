@@ -69,6 +69,11 @@ def grams(it, c):
 
 FRY_STRONG = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت|(اقلي|اقله|نقلي|نقله|يقلي|يقله|تقلي|تقله|هنقلي)[^.]{0,15}زيت')
 
+# Owner decision 2026-12-05 (via main), after review: these two are not healthy even
+# though they clear every rule threshold, so they are excluded by id. Nothing else is.
+OWNER_OUT = {'eg-027': 'حواوشي (عيش + لحمة مفرومة، الدهن الحقيقي مش محسوب)',
+             'wd-040': 'شوربة بصل فرنسية (خضار 50 ودهن 7 على الحد)'}
+
 def judge(d):
     rec = d['recipe']; flags=[]
     name = rec.get('name') or d.get('name') or ''
@@ -115,6 +120,8 @@ def judge(d):
     M = {k:round(v,1) for k,v in M.items()}
     res = dict(metrics=M, flags=flags, servings=srv, dishType=rec.get('dishType'))
     def fail(code,txt): res.update(verdict='مش صحي',code=code,reason=txt); return res
+    if d.get('id') in OWNER_OUT:
+        return fail('owner','استثناء بقرار المالك: '+OWNER_OUT[d.get('id')])
     if rec.get('dishType') in ('dessert','pastry'): return fail('shape','حلويات/معجنات')
     if rec.get('dishType')=='fried':                return fail('fry','طبق مقلي')
     if fried:                        return fail('fry','قلي غزير')
