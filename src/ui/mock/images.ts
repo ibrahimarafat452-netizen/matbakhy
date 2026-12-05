@@ -150,6 +150,11 @@ Object.assign(ART_VARIANT_BY_ID, { 'eg-022': 1, 'eg-117': 1, 'eg-113': 1, 'mt-11
  *  recipeImage, so the drawing wins. Every id pinned to variant 1. */
 Object.assign(ART_CLASS_BY_ID, { 'eg-536': 'plain-white-rice', 'eg-102': 'vermicelli-rice', 'eg-562': 'peas-carrot-rice', 'hm-058': 'peas-carrot-rice', 'eg-048': 'roz-moammar', 'hm-047': 'boiled-cumin-potatoes' });
 Object.assign(ART_VARIANT_BY_ID, { 'eg-536': 1, 'eg-102': 1, 'eg-562': 1, 'hm-058': 1, 'eg-048': 1, 'hm-047': 1 });
+
+/** Tier-A art, batch 10 (owner-approved 2026-12-05, the last drop): 2 drawings for tb-006 صينية باذنجان بالجبنة
+ *  الرومي and af-018 تشاكالاكا, both of which were showing a meat-and-potato stew. Every id pinned to variant 1. */
+Object.assign(ART_CLASS_BY_ID, { 'tb-006': 'eggplant-romi-cheese', 'af-018': 'chakalaka' });
+Object.assign(ART_VARIANT_BY_ID, { 'tb-006': 1, 'af-018': 1 });
 /** Drawn type-art variant pinned per dish id, where the name hash happened to draw the wrong protein or form
  *  (e.g. فراخ مشوية on the red-meat skewer plate, فول مدمس on the chickpea bowl). Only the drawn plate of the dish TYPE
  *  moves: a dish with an honest photo returns from recipeImage() before this line, and a dish with its own class drawing
