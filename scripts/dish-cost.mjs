@@ -33,17 +33,31 @@ for (const g of P.groups) {
     if (n && !INDEX.has(n)) INDEX.set(n, g);
   }
 }
+/** a listed name that starts a word of the line - a match in the MIDDLE of a word is not a match: «بصلات مفرومين» was
+ *  read as جبنة رومي because «رومي» sits inside «مفرومين» (owner 2026-12-05). */
+const startsWord = (n, k) => {
+  for (let i = n.indexOf(k); i !== -1; i = n.indexOf(k, i + 1)) if (i === 0 || n[i - 1] === ' ') return true;
+  return false;
+};
+
 export function groupFor(name) {
   const n = norm(name);
   if (INDEX.has(n)) return INDEX.get(n);
+  const toks = n.split(' ');
+  // broth is priced as broth, not as the meat it was made from: «مرقة فراخ» is not chicken and «مكعب مرق لحمة» is not beef.
+  // The table has its own مرق/شوربة group, but the longest-substring match handed these lines to لحمة/فراخ (owner 2026-12-05)
+  if (toks.some((t) => t === 'مرق' || t === 'مرقه' || t === 'شوربه') || (toks.includes('مرق') && toks.some((t) => t === 'مكعب' || t === 'مكعبات'))) {
+    const broth = P.groups.find((g) => g.group === 'مرق/شوربة');
+    if (broth) return broth;
+  }
   // a whole word of the line that IS a listed name («خل للدقة» -> خل, «رز منقوع ومصفى» -> رز): two-letter words count only here,
   // as a word of their own, so «خلطة» can never be read as «خل»
-  const words = new Set(n.split(' '));
+  const words = new Set(toks);
   let word = null;
   for (const [k, g] of INDEX) if (!k.includes(' ') && words.has(k) && (!word || k.length > word.k.length)) word = { k, g };
-  // otherwise the longest listed spelling that appears inside the line («لحمة مفرومة ناعم» -> «لحمة مفرومة»)
+  // otherwise the longest listed spelling that starts a word of the line («لحمة مفرومة ناعم» -> «لحمة مفرومة»)
   let best = word;
-  for (const [k, g] of INDEX) if (k.length >= 3 && n.includes(k) && (!best || k.length > best.k.length)) best = { k, g };
+  for (const [k, g] of INDEX) if (k.length >= 3 && (!best || k.length > best.k.length) && startsWord(n, k)) best = { k, g };
   return best?.g;
 }
 
