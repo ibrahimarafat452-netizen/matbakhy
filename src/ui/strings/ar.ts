@@ -5,7 +5,7 @@ export const S = {
   app: { name: APP_NAME, tagline: 'النهارده هتاكل إيه؟', demo: 'عرض تجريبي', credit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات' },
   nav: { home: 'الرئيسية', favorites: 'المفضلة', history: 'آخر وصفات', settings: 'الإعدادات', back: 'رجوع' },
   common: {
-    ok: 'تمام', fewer: 'قلّل عدد الأفراد', more: 'زوّد عدد الأفراد', cancel: 'إلغاء', delete: 'مسح', clearAll: 'مسح الكل', undo: 'تراجع', close: 'قفل', closeBackdrop: 'اقفل الشاشة', retry: 'جرّب تاني', edit: 'تعديل',
+    ok: 'تمام', fewer: 'قلّل عدد الأفراد', more: 'زوّد عدد الأفراد', cancel: 'إلغاء', delete: 'مسح', clearAll: 'مسح الكل', undo: 'تراجع', close: 'قفل', closeBackdrop: 'قفل', retry: 'جرّب تاني', edit: 'تعديل',
     minutes: 'دقيقة', persons: 'أشخاص', person: 'شخص', share: 'شاركها', shareCopied: 'اتنسخ اللينك', yes: 'أيوه', no: 'لأ',
     loadingImg: 'الصورة مش راضية تفتح',
   },

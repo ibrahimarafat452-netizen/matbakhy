@@ -109,6 +109,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { const ctl = new AbortController(); getQuota(ctl.signal).then((quota) => setS((x) => ({ ...x, quota }))).catch(() => { /* keep placeholder; the server still enforces */ }); return () => ctl.abort(); }, []);
 
+  // QA 3 (2026-12-05): the counter resets at midnight Cairo (the server's dayKey/resetAt are Africa/Cairo). A tab left
+  // open across midnight kept the spent quota in the store and kept telling the cook to come back tomorrow. Re-ask the
+  // server when its own resetAt passes; the fresh answer re-arms this for the next midnight.
+  useEffect(() => {
+    if (!s.quota.resetAt) return;
+    const ms = Math.max(0, s.quota.resetAt * 1000 - Date.now() + 1500);
+    const t = setTimeout(() => { getQuota().then((quota) => setS((x) => ({ ...x, quota }))).catch(() => { /* the server still enforces */ }); }, ms);
+    return () => clearTimeout(t);
+  }, [s.quota.resetAt]);
+
   // persist each slice through the versioned stores
   useEffect(() => { favoritesStore.save(Object.fromEntries(s.favorites.map((f) => [f.id, f]))); }, [s.favorites]);
   useEffect(() => { historyStore.save(s.history); }, [s.history]);

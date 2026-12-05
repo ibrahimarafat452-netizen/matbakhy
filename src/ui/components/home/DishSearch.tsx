@@ -8,6 +8,7 @@ import { cacheRecipes, type StoredRecipe } from '@/services/storage';
 import { useStore } from '../../app/store';
 import { goCook } from '../ux2/goCook';
 import { useDishAi } from '../../hooks/useDishAi';
+import { useQuota } from '../../hooks/useQuota';
 import { libraryRecipeById } from '../ux2/pickDish';
 import { HOME_COPY } from './homeCopy';
 
@@ -24,6 +25,7 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [aiOut, setAiOut] = useState(false);
+  const quota = useQuota(); // the store re-asks the server after its resetAt, so a new day brings the button back
   const aiOn = useDishAi(); // the server owns the gate (DISH_AI_ENABLED), read once per session // the daily AI quota is used up: the button stays off for this visit
   const [swap, setSwap] = useState<{ id: string; note: string } | null>(null); // a typed ingredient the matched dish does not have
   const box = useRef<HTMLInputElement>(null);
@@ -32,6 +34,7 @@ export function DishSearch({ autoFocus = false }: { autoFocus?: boolean }) {
     void fetch('/library/index.json').then((r) => r.json()).then((j) => { if (alive) setIndex(j as DishEntry[]); }).catch(() => { if (alive) setIndex([]); });
     return () => { alive = false; };
   }, []);
+  useEffect(() => { if (aiOut && quota.remaining > 0) { setAiOut(false); setMsg((m) => (m === C.quota ? null : m)); } }, [aiOut, quota.remaining]);
   const hits = useMemo(() => (index ? searchDishes(index, q, 6) : []), [index, q]);
   const typed = q.trim().length >= 2;
   const miss = typed && index !== null && hits.length === 0;
