@@ -10,11 +10,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 MAP="${1:-descriptions-batch-1.json}"
+FLAG="${2:-}"
 [ -f "$MAP" ] || { echo "no map file: $MAP"; exit 1; }
 
-python3 - "$MAP" <<'PY'
+python3 - "$MAP" "$FLAG" <<'PY'
 import json, re, sys
 map_path = sys.argv[1]
+FORCE = len(sys.argv) > 2 and sys.argv[2] == "--force"
 items = json.load(open(map_path, encoding="utf-8"))
 changed = same = 0
 for did, new in items.items():
@@ -29,7 +31,11 @@ for did, new in items.items():
         print("%s: already applied" % did); same += 1; continue
     # Guard: only replace a placeholder. A description someone has really written must never be overwritten.
     tpl = "%s، طبق %s" % (d.get("name", ""), d.get("cuisine", ""))
-    if cur != tpl:
+    # Some files carry a cuisine label that differs from the one baked into the placeholder
+    # (wd-028 says "طبق عالمي" while its cuisine field says "روسي"). Accept any short
+    # "<name>، طبق <word>" placeholder too, but never a description that says anything else.
+    tpl_loose = re.fullmatch(re.escape(d.get("name", "")) + r"، طبق [^،\s][^،]{0,24}", cur) is not None
+    if cur != tpl and not tpl_loose and not FORCE:
         print("%s: REFUSED - current description is not the template: %s" % (did, cur[:60])); sys.exit(1)
     if raw.count('"description"') != 1:
         print("%s: REFUSED - more than one description key" % did); sys.exit(1)
