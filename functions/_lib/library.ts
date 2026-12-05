@@ -668,6 +668,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
       if (!added) break;
     }
     strong = ordered.concat(strong.filter((c) => !taken.has(c.e)));
+    // main 2026-12-06: the per-pick spread reorders the list (one best dish per pick first), so the meal's own families have
+    // to be re-asserted here as a stable block - otherwise a soup that happens to be the only dish for one pick leads a
+    // dinner spread again. Inside each block the per-pick order is kept.
+    strong = [...strong].sort((a, b) => Number(!spreadFit(a.e, ctx.mealType)) - Number(!spreadFit(b.e, ctx.mealType)));
   }
   // main 2026-12-06 (tags wiring note §4): the static tag answers «is this dish cheap on its own». The cook's fridge changes
   // that - a protein he already owns costs him nothing more - so the expensive grams he has are cancelled here, and an
