@@ -50,9 +50,10 @@ describe('a meal word answers with the meal', () => {
     }
   });
 
-  it('a dish whose NAME carries the word comes before the rest of the meal', () => {
-    expect(names('فطار')[0]).toBe('فطار بسطرمة وجبنة رومي');
-    expect(total('فطار')).toBe(115);
+  it('a bare meal word follows the owner order, not a name hit', () => {
+    // Ibrahim (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, in turn, and a dessert never shows
+    expect(names('فطار').slice(0, 5)).toEqual(['فول شامي', 'طعمية', 'بيض بالسجق', 'جبنة قديمة بالطماطم', 'فطير مشلتت']);
+    expect(total('فطار')).toBe(109);
   });
 
   it('a meal word plus a word narrows inside the meal', () => {
