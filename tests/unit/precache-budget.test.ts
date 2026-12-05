@@ -14,6 +14,11 @@ describe('the service worker warms the library gently', () => {
     expect(sw).toContain("const FIRST_SCREEN = ['/img/dishes/koshari-1.webp'");
     expect(sw).not.toContain("!f.startsWith('/library/')");
   });
+  it('a missing marker cannot switch the warm off, and the marker is written in a finally', () => {
+    expect(sw).toContain('missing = REST.filter((p) => !have.has(p))');
+    expect(sw).toContain('} finally {');
+    expect(sw).toContain("console.warn('[sw] queue marker failed'");
+  });
   it('puts the worker generator in the version, so a worker change gets a new cache name', () => {
     expect(sw).toContain("const genBytes = readFileSync(new URL(import.meta.url)).toString('base64')");
     expect(sw).toContain("+ '|' + genBytes");

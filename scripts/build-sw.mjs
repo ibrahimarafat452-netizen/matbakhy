@@ -77,10 +77,15 @@ const fillOnce = async () => {
   // exists, so give it one short retry instead of returning and leaving the queue unstarted (reviewer 2026-12-05)
   let saved = await c.match(PENDING);
   if (!saved) { await new Promise((r) => setTimeout(r, 600)); saved = await c.match(PENDING); }
-  if (!saved) return;
   let missing = [];
-  try { missing = await saved.json(); } catch { return; }
-  if (!Array.isArray(missing) || !missing.length) { await c.delete(PENDING); return; }
+  if (saved) { try { missing = await saved.json(); } catch { missing = []; } }
+  if (!Array.isArray(missing) || !missing.length) {
+    // No marker (or an unreadable one) means we cannot know where we stopped, not that there is nothing to do: take what is
+    // already cached out of the full list and carry on. A missing marker can never switch the warm off (main 2026-12-05).
+    const have = new Set((await c.keys()).map((r) => new URL(r.url).pathname));
+    missing = REST.filter((p) => !have.has(p));
+  }
+  if (!missing.length) { await c.delete(PENDING); return; }
   // main 2026-12-05: warm slowly. A first controlled visit used to pull every queued file back to back (12 MB, ~600
   // requests) and starve the page's own requests on a slow link. Now it starts a couple of seconds after the page has
   // settled, takes one file at a time with a gap, and never starts at all when the cook asked to save data or is on 2G.
@@ -107,10 +112,14 @@ self.addEventListener('install', (e) => {
     const c = await caches.open(CACHE);
     try {
       await c.addAll(SHELL);
-    } catch {
-      for (const p of SHELL) { try { await c.add(p); } catch { /* the app still works online */ } }
+    } catch (err) {
+      console.warn('[sw] shell precache failed, falling back file by file', err);
+      for (const p of SHELL) { try { await c.add(p); } catch (e2) { console.warn('[sw] shell file failed', p, e2); } }
+    } finally {
+      // main 2026-12-05: the marker is written even when the shell fails, and a failure is logged, not swallowed: a missing
+      // marker used to be able to disable the whole warm, which left a first-time visitor with no offline cache at all.
+      try { await c.put(PENDING, new Response(JSON.stringify(REST))); } catch (e3) { console.warn('[sw] queue marker failed', e3); }
     }
-    await c.put(PENDING, new Response(JSON.stringify(REST)));
   })());
   // No automatic skipWaiting: the app shows "فيه نسخة جديدة" and tells us when to activate.
 });
