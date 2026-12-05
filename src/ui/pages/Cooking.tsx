@@ -221,8 +221,8 @@ export default function Cooking() {
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{S.results.servings(shownServings)}</span>
                 <span className="flex items-center gap-1">
-                  <button type="button" aria-label={S.common.more} onClick={() => setServPick(Math.min(12, shownServings + 1))} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">+</button>
-                  <button type="button" aria-label={S.common.fewer} onClick={() => setServPick(Math.max(1, shownServings - 1))} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
+                  <button type="button" aria-label={S.common.more} onClick={() => { const x = Math.min(12, shownServings + 1); setServPick(x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">+</button>
+                  <button type="button" aria-label={S.common.fewer} onClick={() => { const x = Math.max(1, shownServings - 1); setServPick(x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
                 </span>
               </div>
               {/* owner 2026-12-04: the ingredient list is gone from the preview - the cook sees it once «يلا نطبخ» opens the
@@ -337,7 +337,7 @@ export default function Cooking() {
               <Button variant="golden" size="lg" className="min-w-0 flex-1 !h-auto !min-h-14 !px-2 !py-2 leading-tight" onClick={() => go(1)}>{i === total - 1 ? S.cook.finishCta : S.cook.next}<ChevronLeft size={20} aria-hidden /></Button>
             </>
           ) : (
-            <Button variant="golden" size="lg" className="w-full" onClick={() => { saveServings(recipe.id ?? '', shownServings); setStarted(true); }}>{U.cook.start}</Button>
+            <Button variant="golden" size="lg" className="w-full" onClick={() => { saveServings(recipe.id ?? '', shownServings); st.set({ servings: shownServings }); setStarted(true); }}>{U.cook.start}</Button>
           )}
         </footer>
       )}
