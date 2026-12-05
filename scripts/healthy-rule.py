@@ -71,7 +71,7 @@ FAT_WORD = re.compile(r'زيت|سمن|زبده|زبدة')
 # groups for R6 / R5, matched on the ingredient name
 G_VEG = re.compile(r'طماطم|بندوره|بصل|كرات|ثوم|توم|جزر|كوس|باذنجان|فلفل|خيار|ملوخي|سبانخ|بقدونس|كزبر|شبت|'
                    r'نعناع|جرجير|خس|سلق|خبيزه|رجله|بامي|كرنب|ملفوف|قرنبيط|بروكلي|كرفس|مشروم|فطر|ورق عنب|'
-                   r'لفت|شلجم|بنجر|شمندر|ذره|بسله خضرا|فاصوليا خضرا|كوسه|ليمون|خرشوف')
+                   r'لفت|شلجم|بنجر|شمندر|ذره|بسله خضرا|فاصوليا خضرا|كوسه|ليمون|خرشوف|افوكادو')
 G_LEGUME = re.compile(r'عدس|فول|حمص|فاصوليا|لوبيا|بسله|بسل|بازلاء|بازلا|ترمس')
 G_STARCH = re.compile(r'ارز|رز|مكرون|مكرونه|شعريه|لسان عصفور|نودلز|كسكس|برغل|فريك|شوفان|تورتيلا|جلاش|بسطيل|'
                       r'بقسماط|نشا|دقيق|سمولينا|عيش|خبز|رغيف|ارغف|فينو|توست|بطاطس|بطاطا')
@@ -138,6 +138,7 @@ def judge(d):
     tot = dict(ZERO); grp = dict(veg=0., legume=0., starch=0., lean=0., red=0.)
     res_proc = []
     core = 0.0
+    r7_starch = 0.0   # starch the R7 fibre check still counts (soup potato is veg for R6 only)
     missing = []
     ings = rec.get('ingredients') or []
     if not ings: flags.append('مفيش مكونات')
@@ -175,6 +176,7 @@ def judge(d):
         core += g
         pp = g
         if SWEET_POTATO.search(n): grp['veg'] += pp   # a starchy vegetable, not a refined starch (main 2026-12-05: tb-103)
+        elif rec.get('dishType') == 'soup' and re.search(r'بطاطس', n): grp['veg'] += pp; r7_starch += pp   # the potato of a vegetable soup is its vegetable (main 2026-12-05: gl-007)
         elif G_STARCH.search(n):  grp['starch'] += pp
         elif G_LEGUME.search(n): grp['legume'] += pp
         elif G_RED.search(n):    grp['red'] += pp
@@ -222,8 +224,8 @@ def judge(d):
     share = (grp['veg'] + grp['legume'] + grp['lean']) / core
     if share < 0.5:
         return fail('R6', 'الخضار والبقول والبروتين %s%% من الوزن' % round(share * 100))
-    if grp['starch'] / srv >= 50 and per['fib'] < 4:
-        return fail('R7', 'نشويات %sجم وفايبر %sجم' % (round(grp['starch'] / srv), per['fib']))
+    if (grp['starch'] + r7_starch) / srv >= 50 and per['fib'] < 4:
+        return fail('R7', 'نشويات %sجم وفايبر %sجم' % (round((grp['starch'] + r7_starch) / srv), per['fib']))
     if 'sodium_unconfirmed' in flags:   # unknown is never healthy: a salt line with no amount leaves R4 unconfirmed
         return fail('data', 'ملح بلا كمية: الصوديوم غير مؤكد')
     res.update(verdict='صحي', code='ok',
