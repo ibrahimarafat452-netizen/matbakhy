@@ -20,6 +20,7 @@ import { useDishAi } from '../hooks/useDishAi';
 import { aiTagNames, busyCopy } from '../lib/aiTag';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
+import { CardArt } from '../components/stove/CardArt';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
@@ -274,7 +275,7 @@ export default function Stove() {
           <div key={r.id} className="dish-pos" style={{ left: clampLeft(potX(i) - 55, 110), top: potY - 10 }}>
             <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
-              <img src={rowImgs[i]} alt="" draggable={false} />
+              <CardArt key={r.id} src={rowImgs[i] ?? ""} />
               <div className="nm">{cardTitle(r)}</div>
               {UX2 && cardMeta(r, st, aiOn).length > 0 && <span className="meta">{cardMeta(r, st, aiOn).map((m) => <span className="ml" key={m}>{m}</span>)}</span>}
               {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}

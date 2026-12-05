@@ -14,6 +14,10 @@ describe('the service worker warms the library gently', () => {
     expect(sw).toContain("const FIRST_SCREEN = ['/img/dishes/koshari-1.webp'");
     expect(sw).not.toContain("!f.startsWith('/library/')");
   });
+  it('stores "/" even though the host redirects it', () => {
+    expect(sw).toContain("fetch('/', { redirect: 'follow', cache: 'reload' })");
+    expect(sw).toContain("await c.put('/', root)");
+  });
   it('a missing marker cannot switch the warm off, and the marker is written in a finally', () => {
     expect(sw).toContain('missing = REST.filter((p) => !have.has(p))');
     expect(sw).toContain('} finally {');

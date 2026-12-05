@@ -116,6 +116,14 @@ self.addEventListener('install', (e) => {
       console.warn('[sw] shell precache failed, falling back file by file', err);
       for (const p of SHELL) { try { await c.add(p); } catch (e2) { console.warn('[sw] shell file failed', p, e2); } }
     } finally {
+      // main 2026-12-05: "/" answers with a redirect on the host, and cache.add rejects a redirected response, so the
+      // root never landed even though it is the first shell entry. Fetch it with redirect follow and store it under "/".
+      // Unconditional, so a bare-origin offline open has a shell whatever the shell addAll did.
+      try {
+        const root = await fetch('/', { redirect: 'follow', cache: 'reload' });
+        if (root && root.ok) await c.put('/', root);
+        else console.warn('[sw] root fetch not ok', root && root.status);
+      } catch (e0) { console.warn('[sw] root fetch failed', e0); }
       // main 2026-12-05: the marker is written even when the shell fails, and a failure is logged, not swallowed: a missing
       // marker used to be able to disable the whole warm, which left a first-time visitor with no offline cache at all.
       try { await c.put(PENDING, new Response(JSON.stringify(REST))); } catch (e3) { console.warn('[sw] queue marker failed', e3); }

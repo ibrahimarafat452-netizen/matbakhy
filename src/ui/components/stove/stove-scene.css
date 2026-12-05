@@ -39,6 +39,12 @@
 @keyframes stove-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .stove-stage .dish:active{transform:scale(.94)}
 .stove-stage .dish img{width:123px;height:64px;object-fit:cover;border-radius:10px;pointer-events:none}
+/* main 2026-12-05: the quiet panel that replaces a photo which failed twice - never an empty cream box */
+.stove-stage .dish .noimg{width:123px;height:64px;border-radius:10px;pointer-events:none;
+  background:linear-gradient(160deg,#F6E7CC,#EBD3AE);box-shadow:inset 0 0 0 2px rgba(180,120,31,.25);
+  position:relative}
+.stove-stage .dish .noimg::after{content:'';position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;
+  border-radius:50%;border:3px solid rgba(154,82,36,.45);background:rgba(255,253,247,.65)}
 .stove-stage .dish .nm{font-size:15.5px;font-weight:800;color:#5a3410;margin-top:5px;
   /* QA 2026-12-05: a long title took three lines and pushed the meta and the note out of the card. Two lines, then a cut. */
   /* clamp only: a max-height in em cut the third line silently instead of showing the ellipsis the clamp draws */

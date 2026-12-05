@@ -6,6 +6,9 @@ export const SHORT_NAMES: Record<string, string> = {
   'mt-075': 'فراخ بالليمون والخردل',
   'mt-079': 'لحمة مفرومة حارة بالطماطم',
   'tb-112': 'تشيلي بالفاصوليا واللحمة',
+  'lt-007': 'أرز بالفاصوليا السودا',
+  'mt-062': 'شكشوكة بيض بالسجق',
+  'tb-102': 'شوربة عدس بالكركم',
 };
 
 /** The card's title: the short display name when one exists, otherwise the dish's own name. */
