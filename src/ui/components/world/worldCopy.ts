@@ -2,10 +2,10 @@
  *  Latin digits, «اقتراح النهارده», no numeric points. Scene-level copy stays in S (fridge/stove/fageny/daftar/rating). */
 export const W = {
   intro: {
-    bubble1: 'أهلًا! أنا سندس، وده مطبخ سندس',
+    bubble1: 'أهلاً! أنا سندس، وده مطبخ سندس',
     bubble2: 'كل يوم بنحل سؤال واحد: هناكل إيه النهارده؟',
     bubble3: 'بتختار وجبتك، وبتحدد اللي في تلاجتك، وأنا بطلعلك أكلة تعملها على طول',
-    skip: 'تخطّي',
+    skip: 'تخطي',
     point: 'اختار وجبتك من اللوحة',
   },
   greet: {
@@ -20,7 +20,7 @@ export const W = {
   cheer: { pick: 'اختيار حلو!', result: 'يا سلام، دي تطلع أكلة!', stamp: 'اتسجلت في أكلاتي!', done: 'بالهنا والشفا!' },
   stir: ['نقلّب كده على مهلك...', 'الريحة وصلت لحد عندي!', 'شوية كمان وتخلص'],
   suggest: { title: (dish: string) => `اقتراح النهارده: ${dish}` },
-  daftar: { badgeNew: 'جديدة!', badgeWeek: 'أكلة الأسبوع', empty: 'لسه فاضي... أول أكلة هتتسجل هنا!' },
+  daftar: { badgeNew: 'جديدة!', badgeWeek: 'أكلة الأسبوع', empty: 'لسه فاضي… يلا نطبخ حاجة!' },
   empty: { results: 'مفيش أكلة بالمكونات دي... جرّب تضيف صنف', hint: 'البروتين والنشويات بيفتحوا أكلات كتير' },
   error: { generic: 'حصلت مشكلة... جرّب تاني', offline: 'يبدو إن النت فصل... جرّب تاني لما يرجع' },
 } as const;

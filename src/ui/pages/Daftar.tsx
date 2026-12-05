@@ -75,7 +75,7 @@ export default function Daftar() {
             <b>{view.name}</b>
             {again === 'miss' && <span className="dv-miss" role="status">مقدرناش نفتح الوصفة دلوقتي.</span>}
             <button type="button" className="dv-again" disabled={again === 'busy'} onClick={() => void cookAgain(view)}>جرّب تاني</button>
-            <button type="button" className="dv-close" onClick={() => setView(null)}>قفل</button>
+            <button type="button" className="dv-close" onClick={() => setView(null)}>اقفل</button>
           </div>
         </div>
       )}

@@ -27,7 +27,7 @@ export function MascotBubble({ text, className = '' }: { text: string; className
         <motion.div role="status" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.18 } }}
           transition={{ delay: 0.9, duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }} className={`absolute flex items-center rounded-2xl bg-surface text-ink shadow-md ${className}`}>
           <button type="button" onClick={() => setOpen(false)} className="px-3 py-2 text-[13px] font-medium leading-snug">{text}</button>
-          <button type="button" aria-label="قفل" onClick={() => setOpen(false)} className="touch -ms-2 flex h-12 w-10 shrink-0 items-center justify-center text-ink-soft"><X size={14} aria-hidden /></button>
+          <button type="button" aria-label="اقفل" onClick={() => setOpen(false)} className="touch -ms-2 flex h-12 w-10 shrink-0 items-center justify-center text-ink-soft"><X size={14} aria-hidden /></button>
         </motion.div>
       )}
     </AnimatePresence>

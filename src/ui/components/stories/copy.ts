@@ -7,7 +7,7 @@ export const M = {
   progress: (n: number) => `وصلت للمحطة ${n} من 6`, hello: 'يلا نبحر!',
   stationState: { visited: 'زرتها', current: 'المحطة الحالية', upcoming: 'لسه جاية' },
   station: (i: number) => `المحطة ${i} من 6`, cardTag: 'طبق المحطة',
-  read: 'اقرا الحكاية', find: 'دوّر على الأكلة', backToMap: 'ارجع للمحطة على الخريطة', close: 'قفل',
+  read: 'اقرا الحكاية', find: 'دوّر على الأكلة', backToMap: 'ارجع للمحطة على الخريطة', close: 'اقفل',
   extrasHead: 'أكلات تانية من المحافظة', extrasLabel: 'أكلات تانية من المحافظة، اسحب لتشوف الباقي', dishStory: 'حكاية الأكلة', findTitle: (d: string) => `دوّر على ${d}`, loading: 'بنفتح المكتبة...', empty: 'مفيش أكلة بالاسم ده في المكتبة دلوقتي.', common: (s: string) => `مكونات شائعة: ${s}`,
   credit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات', mapLabel: 'خريطة من البحر لأسوان: ست محطات أكل',
 } as const;
