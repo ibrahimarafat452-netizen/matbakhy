@@ -23,27 +23,27 @@ const server = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'ec
 const ALL = { healthy: true, quick: true, economy: true };
 
 describe('multi-chip: nothing is dropped in silence', () => {
-  it('تونة + صحي+سريع+اقتصادي: the quick+economy tuna salad is served and «healthy» is named as the chip that has nothing', () => {
-    // hm-007 سلطة تونة بالليمون is quick+economy and not healthy (doctors' final file, 2026-12-05), so the two-chip answer is
-    // the tuna salad with «healthy» named - the same rule the liver case follows, and no served dish fails an unnamed chip
+  it('تونة + صحي+سريع+اقتصادي: the tuna salad fits all three chips, so nothing is named', () => {
+    // hm-007 سلطة تونة بالليمون is healthy (Ibrahim's condition «تونة في مياه، قلل المايونيز»), quick and economy after his
+    // 41 verdicts (2026-12-05), so the three-chip answer is the tuna salad itself and no chip is named
     const s = server(['tuna'], ALL);
-    expect(s.dropped).toEqual(['healthy']);
+    expect(s.dropped).toEqual([]);
     expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['hm-007']);
     const p = phone(['tuna'], ALL);
-    expect(p.dropped).toEqual(['healthy']);
+    expect(p.dropped).toEqual([]);
     expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-007']);
     const g = by.get('hm-007')!;
+    expect(g.healthy).toBe(true);
     expect(g.quick).toBe(true);
     expect(g.economy).toBe(true);
-    expect(g.healthy).toBe(false);
   });
 
-  it('تونة + صحي+سريع: empty on both paths', () => {
+  it('تونة + صحي+سريع: the tuna salad on both paths, nothing named', () => {
     const s = server(['tuna'], { healthy: true, quick: true });
-    expect([...s.strong, ...s.near]).toEqual([]);
+    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['hm-007']);
     expect(s.dropped).toEqual([]);
     const p = phone(['tuna'], { healthy: true, quick: true });
-    expect([...p.strong, ...p.near]).toEqual([]);
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-007']);
   });
 
   it('a single chip is never dropped: كبدة + سريع answers with quick dishes and drops nothing', () => {
