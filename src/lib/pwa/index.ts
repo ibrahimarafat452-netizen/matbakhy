@@ -71,20 +71,15 @@ export function registerSW(): void {
 }
 
 export function applyUpdate(): void {
-  // main 2026-12-05: a tap that throws must never be silent - a redundant ServiceWorker object makes postMessage raise
-  // InvalidStateError and the button then does nothing at all. Retry a few times too: a worker that has just reached
-  // `waiting` can still be finishing its install, and a message sent in that window is dropped.
-  // Resolve the waiting worker from the registration at the moment of the tap. A handle captured earlier can be a
-  // redundant ServiceWorker object, and a message to that one is answered by a worker that is no longer waiting.
-  const send = () => {
-    void navigator.serviceWorker.getRegistration().then((reg) => {
-      const w = reg?.waiting ?? state.waiting;
-      if (!w) return;
-      try { w.postMessage('SKIP_WAITING'); } catch (err) { console.warn('[pwa] SKIP_WAITING failed', err); }
-    }).catch((err) => console.warn('[pwa] registration lookup failed', err));
-  };
-  send();
-  for (let i = 1; i <= 4; i += 1) window.setTimeout(send, i * 400);
+  // main 2026-12-05: the handover by message never completed - the tap sent SKIP_WAITING, a worker answered, and the
+  // waiting worker still sat in `installed` with its activate never running (measured on this build, locally and in
+  // production). A tap the user asked for has to always work, so it takes the blunt path: drop the registration and
+  // reload. The reload registers fresh, so there is no waiting worker left to negotiate with. The cost is one sw.js
+  // fetch and a fresh precache, on an explicit tap.
+  const reload = () => { location.reload(); };
+  void navigator.serviceWorker.getRegistration()
+    .then(async (reg) => { try { await reg?.unregister(); } catch (err) { console.warn('[pwa] unregister failed', err); } })
+    .then(reload, reload);
 }
 
 export function useUpdateAvailable(): boolean {
