@@ -90,16 +90,11 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
           return <li className="main">{target ? <button type="button" className="open" onClick={() => openDish(target)} aria-label={`${dish.name} - ${SP.open}`}>{body}</button> : body}</li>;
         })()}
         {items.map((i) => {
-          const target = openable(i.side.id);
+          // a cooked side that is a real library dish (opens) opens that dish's steps; the others stay plain names
+          const target = openable(!i.side.servedAsIs && i.side.opens ? i.side.opens : i.side.id);
           const asis = served(i.side.id, i.side.servedAsIs);
-          // a side is a suggestion («معاها»), never «ناقص عندك»: the dish is complete without it (main 2026-12-03)
-          const isSide = 'role' in i;
-          const status = isSide
-            ? (i.role === 'optional' ? SP.optional + '، ' : '') + (i.status === 'have' ? SP.have : SP.with)
-            : (i.status === 'have' ? SP.have : SP.missing);
-          // Ibrahim 2026-12-05 (circled on the screenshot): no «معاها» chip and no «تتقدّم زي ما هي» line on a side row, the name is enough
-          const quiet = isSide && i.status !== 'have';
-          const body = <><span className="nm">{i.side.name}</span>{quiet ? null : <span className="stg">{status}</span>}</>;
+          // Ibrahim 2026-12-05 (via main): no «عندك» / «ناقص عندك» / «معاها» / «تتقدّم زي ما هي» beside any row, names only
+          const body = <span className="nm">{i.side.name}</span>;
           return (
             <li key={i.side.id} className={`${i.status}${asis ? ' asis' : ''}`}>
               {target ? <button type="button" className="open" onClick={() => openDish(target)} aria-label={`${i.side.name} - ${SP.open}`}>{body}</button> : body}
