@@ -25,6 +25,7 @@ from healthy_rule_matcher import has, canon, norm
 TABLE = json.load(open(os.path.join(HERE, 'nutrition-table.json'), encoding='utf-8'))
 SALT_NA_PER_G = 390.0
 SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount (nutrition-table.json meta.salt_default)
+PICKLE = re.compile(r'مخلل|طرشي|طراشي|كبيس|محلول ملح|محلول مالح')
 PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
 ZERO = dict(kcal=0., fat=0., sat=0., na=0., fib=0., sug=0.)
 FOODS = [(re.compile(f['match']), f) for f in TABLE['foods']]
@@ -43,8 +44,10 @@ SALTISH = re.compile(r'(^| )ملح( |$)|ملح وفلفل|ملح حسب|رشه �
 
 FRY_DEEP = re.compile(r'زيت غزير|زيت للقلي|زيت يغمر|غمر في زيت|في زيت غزير|فرايدر|غمره في زيت|'
                       r'(اقلي|اقله|نقلي|نقله|يقلي|يقله|تقلي|تقله|هنقلي|تحمير|نحمر|يحمر|تحمر|حمّر|محمر)[^.]{0,25}زيت')
-FRY_VEG = re.compile(r'(باذنجان|بطاطس|عيش|خبز|رغيف|ارغف)[^.]{0,25}(يتحمر|يتقلي|تحمير|محمر|مقلي)|'
-                     r'(حمّر|حمّري|تحمر|تحمير|اقلي|يقلي|نقلي|تقلي)[^.]{0,25}(باذنجان|بطاطس|عيش|خبز|رغيف|ارغف)')
+# norm() drops the shadda, so «حمّره» arrives as «حمره»: match the verb with its suffix
+FRY_WORD = re.compile(r'حمره|حمرها|حمرهم|حمره|حمري|تحمير|محمر|يتحمر|مقلي|يقلي|اقلي|نقلي|تقلي|يتقلي|قلي')
+FRY_FOOD = re.compile(r'باذنجان|بطاطس|عيش|خبز|رغيف|ارغف')
+FAT_WORD = re.compile(r'زيت|سمن|زبده|زبدة')
 
 # groups for R6 / R5, matched on the ingredient name
 G_VEG = re.compile(r'طماطم|بندوره|بصل|كرات|ثوم|توم|جزر|كوس|باذنجان|فلفل|خيار|ملوخي|سبانخ|بقدونس|كزبر|شبت|'
@@ -152,10 +155,21 @@ def judge(d):
     def fail(code, txt): res.update(verdict='مش صحي', code=code, reason=txt); return res
     if rec.get('dishType') in ('dessert', 'pastry'): return fail('R6', 'حلويات/معجنات')
     if rec.get('dishType') == 'fried':               return fail('R1', 'طبق مقلي')
+    if d.get('id') in JUDGMENT_OUT:
+        return fail('judgment', 'مراجعة بالعين: ' + JUDGMENT_OUT[d['id']])
     if res_proc:                                     return fail('R5', 'لحوم مصنعة: ' + ', '.join(res_proc[:2]))
-    if FRY_DEEP.search(steps) or FRY_VEG.search(steps) or has(name, 'مقلي|بانيه|فرايد') \
+    if PICKLE.search(name) or any(PICKLE.search(i.get('name') or '') for i in ings):
+        return fail('data', 'مخلل أو محلول ملح: صوديومه مش قابل للحساب من الوصفة')
+    # Clause level, so a garnish fried in one clause cannot condemn bread named in the next,
+    # and with bracketed alternatives removed: «(أو اقليها)» is not the method the recipe uses.
+    clauses = []
+    for s in (rec.get('steps') or []):
+        t = re.sub(r'\([^)]*\)', ' ', norm(s.get('instruction', '')))
+        clauses += [c for c in re.split(r'[.،؛]', t) if c.strip()]
+    browned = [c for c in clauses if FRY_WORD.search(c) and FRY_FOOD.search(c) and FAT_WORD.search(c)]
+    if FRY_DEEP.search(steps) or browned or has(name, 'مقلي|بانيه|فرايد') \
        or any(has(i.get('name') or '', 'مقلي|بانيه') for i in ings):
-        return fail('R1', 'قلي أو تحمير في زيت')
+        return fail('R1', 'قلي أو تحمير في زيت' + (' — ' + browned[0][:60] if browned else ''))
     if missing: return fail('data', 'ناقص بيانات: ' + ', '.join(missing[:4]))
     if per['fat'] > 25:    return fail('R2', 'الدهن الكلي %sجم للفرد' % per['fat'])
     if per['sat'] > 10:    return fail('R2', 'الدهن المشبع %sجم للفرد' % per['sat'])
@@ -173,6 +187,16 @@ def judge(d):
                reason='خضار+بقول+بروتين %s%% من الوزن، دهن %sجم، صوديوم %sمج' % (round(share * 100), per['fat'], round(per['na'])))
     return res
 
+
+# The owner's eye review of 2026-12-05, after the rule produced its set. These
+# four clear every threshold but are not a healthy meal in a nutritionist's
+# reading; the reason is written here so the list is auditable, not hidden.
+JUDGMENT_OUT = {
+    'eg-046': 'مكرونة بالصلصة: 500جم مكرونة على 4 أفراد وصلصة طماطم بس — مفيش بروتين ولا خضار',
+    'eg-066': 'كشري بالجمبري: رز + مكرونة + شعرية، تلات نشويات في طبق',
+    'tb-036': 'رز باللبن والخضار: رز ولبن، الخضار رمزية',
+    'eg-579': 'شوربة شعرية: شعرية مقلية في زبدة ومرق، مفيش خضار ولا بروتين',
+}
 
 ROOT = os.path.dirname(HERE)
 DISH_DIR = os.path.join(ROOT, 'public', 'library', 'dish')
