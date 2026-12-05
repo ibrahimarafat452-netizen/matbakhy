@@ -7,6 +7,7 @@ import { STOVE_SCENE } from '../components/stove/stoveFlag';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
 import { S } from '../strings/ar';
+import type { Recipe } from '../../contract';
 import { DAFTAR } from '../components/daftar/daftarFlag';
 import { recordCooked } from '../components/daftar/daftarStore';
 import { recordHistory } from '../../services/storage';
@@ -34,6 +35,21 @@ const POT_FX = [0.274, 0.499, 0.72] as const;
 const POT_FY = 0.354;
 const OZ = ['20% 40%', '50% 40%', '79% 40%'] as const;
 const IW = 822, IH = 1233;
+
+
+/** Main decision 2026-12-05 (QA): a multi-pick card says which of the cook's picks it holds, so the spread is visible. */
+function pickLine(r: Recipe, selection: { nameAr: string }[]): string {
+  const hits = selection.map((x) => x.nameAr).filter((n) => n && r.ingredients.some((i: { name: string }) => i.name.includes(n) || n.includes(i.name)));
+  const uniq = [...new Set(hits)].slice(0, 3);
+  return uniq.length ? `فيه: ${uniq.join(' و')}` : '';
+}
+/** A dish of another meal (widened in because this meal had nothing for a pick) says so instead of passing as the meal's own. */
+function otherMealNote(r: Recipe, meal: string): string {
+  const mt = (r as { mealType?: string }).mealType;
+  if (!mt || mt === 'any' || !meal || meal === 'any' || mt === meal) return '';
+  const ar: Record<string, string> = { breakfast: 'الفطار', lunch: 'الغدا', dinner: 'العشا', snack: 'السناك' };
+  return ar[mt] ? `من ${ar[mt]}` : '';
+}
 
 export default function Stove() {
   const nav = useNavigate();
@@ -226,6 +242,8 @@ export default function Stove() {
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <img src={rowImgs[i]} alt="" draggable={false} />
               <div className="nm">{r.name}</div>
+              {UX2 && pickLine(r, st.selection) && <span className="uses">{pickLine(r, st.selection)}</span>}
+              {UX2 && otherMealNote(r, st.mealType) && <span className="othermeal">{otherMealNote(r, st.mealType)}</span>}
               {UX2 && st.aiNames.includes(r.name) && <span className="aitag">{U.results.aiTag}</span>}
               {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}

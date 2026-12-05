@@ -579,6 +579,28 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
       if (extras.length) strong = strong.concat(extras);
     }
   }
+  // Main decision 2026-12-05 (QA): a multi-pick is spread across the picks, not filled from one of them. One best dish per
+  // pick first - ready, dinner-tagged before widened, a dish whose name carries the pick first - then the leftovers. Three
+  // pots of okra while سجق (dinner-tagged, ready) waited was the failure this fixes.
+  if (sel.size >= 2 && strong.length > 1) {
+    const idsOf = (e: LibraryIndexEntry) => e.allIds ?? e.coreIds;
+    const mealOkNow = (e: LibraryIndexEntry) => mealOk(e, ctx.mealType);
+    const pickOrder = [...sel];
+    const bestFor = (id: string, taken: Set<LibraryIndexEntry>): Cand | undefined => strong
+      .filter((c) => !taken.has(c.e) && idsOf(c.e).some((x) => x === id))
+      .sort((a, b) => Number(mealOkNow(b.e)) - Number(mealOkNow(a.e)) || Number(idsOf(b.e).some((x) => x === id && inTitle(b.e.name, id))) - Number(idsOf(a.e).some((x) => x === id && inTitle(a.e.name, id))))[0];
+    const taken = new Set<LibraryIndexEntry>();
+    const ordered: Cand[] = [];
+    for (let guard = 0; guard < strong.length; guard++) {
+      let added = false;
+      for (const id of pickOrder) {
+        const next = bestFor(id, taken);
+        if (next) { ordered.push(next); taken.add(next.e); added = true; }
+      }
+      if (!added) break;
+    }
+    strong = ordered.concat(strong.filter((c) => !taken.has(c.e)));
+  }
   let dropped: string[] = heartyDropped ? ['hearty'] : [];
   if (prefs && (prefs.healthy || prefs.quick || prefs.economy)) {
     // preferences filter the whole candidate pool (strong first); too few fits widen the filter step by step, never invent matches
