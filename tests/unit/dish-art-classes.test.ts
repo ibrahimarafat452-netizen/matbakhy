@@ -3,8 +3,22 @@ import { describe, expect, it } from 'vitest';
 import { ART_CLASS_BY_ID, ART_CLASSES, ART_VARIANT_BY_ID, PLACEHOLDER_IMAGE, stoveCardImage } from '@/ui/mock/images';
 // New dish-art classes (Ibrahim 2026-12-04, "wrong picture" fix): generated art per class, 3 variants each, never a lookalike class.
 describe('dish art classes', () => {
-  it('every class has its 3 files', () => {
-    for (const c of ART_CLASSES) for (const n of [1, 2, 3]) expect(existsSync(`public/art/dish-types/dish-type-${c}-${n}.webp`), `${c}-${n}`).toBe(true);
+  // 2026-12-05 art landing: the 61 new classes ship one drawing each (variant 1), and every dish id that uses them is
+  // pinned to 1, so the name hash can never ask for a -2 or -3 that does not exist. The rule that matters is that every
+  // URL the resolver can produce is a real file; a class still used by an unpinned id keeps its three variants.
+  it('every class has the file its dishes resolve to, and every pin points at a real file', () => {
+    for (const c of ART_CLASSES) {
+      expect(existsSync(`public/art/dish-types/dish-type-${c}-1.webp`), `${c}-1`).toBe(true);
+      const ids = Object.entries(ART_CLASS_BY_ID).filter(([, v]) => v === c).map(([k]) => k);
+      if (ids.some((id) => ART_VARIANT_BY_ID[id] === undefined)) {
+        for (const n of [2, 3]) expect(existsSync(`public/art/dish-types/dish-type-${c}-${n}.webp`), `${c}-${n}`).toBe(true);
+      }
+    }
+    for (const [id, v] of Object.entries(ART_VARIANT_BY_ID)) {
+      const cls = ART_CLASS_BY_ID[id];
+      if (!cls) continue;
+      expect(existsSync(`public/art/dish-types/dish-type-${cls}-${v}.webp`), `${id} pin ${v}`).toBe(true);
+    }
   });
   it('every mapped dish id exists and its card uses its class, never the generic fallback', () => {
     const idx = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as { id: string; name: string; dishType: string }[];
