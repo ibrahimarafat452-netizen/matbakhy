@@ -41,7 +41,8 @@
 .stove-stage .dish img{width:123px;height:64px;object-fit:cover;border-radius:10px;pointer-events:none}
 .stove-stage .dish .nm{font-size:15.5px;font-weight:800;color:#5a3410;margin-top:5px;
   /* QA 2026-12-05: a long title took three lines and pushed the meta and the note out of the card. Two lines, then a cut. */
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;max-height:3.45em}
+  /* clamp only: a max-height in em cut the third line silently instead of showing the ellipsis the clamp draws */
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15}
 .stove-stage .dish .fant{display:inline-block;margin-top:4px;margin-inline-end:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#5a3410;color:#FFF8EC}
 .stove-stage .dish .st{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;
   padding:3px 9px;border-radius:999px;background:#E9F3E2;color:#4a6b33}
