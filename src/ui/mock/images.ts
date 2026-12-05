@@ -113,6 +113,24 @@ Object.assign(ART_CLASS_BY_ID, { 'eg-028': 'fried' });
 // Seven dishes that had no picture of their own (docs/NEW-ART.md): their own drawn class, from the art agent's sheet 6.
 Object.assign(ART_CLASS_BY_ID, { 'eg-024': 'mombar', 'eg-039': 'stuffedchicken', 'eg-040': 'stuffedduck', 'eg-041': 'stuffedpigeon', 'eg-096': 'stuffedfalafel', 'gl-022': 'potatothyme', 'gl-045': 'potatomozzarella' }); // QA 3 item 3: كبدة إسكندراني (pan-fried liver) showed the chickpea/potato stew pool photo; the fried plate is the closest drawn class until it gets its own art
 Object.assign(ART_VARIANT_BY_ID, { 'eg-028': 1 });
+/** Drawn type-art variant pinned per dish id, where the name hash happened to draw the wrong protein or form
+ *  (e.g. فراخ مشوية on the red-meat skewer plate, فول مدمس on the chickpea bowl). Only the drawn plate of the dish TYPE
+ *  moves: a dish with an honest photo returns from recipeImage() before this line, and a dish with its own class drawing
+ *  returns from ART_CLASS_BY_ID before it, so neither can be reached here. */
+export const TYPE_ART_VARIANT_BY_ID: Record<string, number> = {
+  'af-009': 1, 'af-011': 1, 'af-013': 2, 'af-014': 1, 'ar-009': 3, 'ar-015': 1,
+  'ar-020': 2, 'ar-022': 3, 'ar-030': 1, 'ar-032': 1, 'ar-035': 1, 'eg-003': 1,
+  'eg-009': 1, 'eg-010': 1, 'eg-029': 1, 'eg-031': 1, 'eg-032': 2, 'eg-035': 3,
+  'eg-037': 2, 'eg-101': 2, 'eg-105': 1, 'eg-108': 2, 'eg-113': 1, 'eg-126': 2,
+  'gl-016': 2, 'hm-025': 1, 'mt-004': 1, 'mt-008': 1, 'mt-009': 1, 'mt-010': 1,
+  'mt-028': 1, 'mt-038': 1, 'mt-046': 2, 'mt-053': 1, 'mt-055': 1, 'mt-068': 1,
+  'mt-069': 3, 'mt-073': 3, 'mt-075': 1, 'mt-077': 1, 'mt-082': 1, 'mt-083': 3,
+  'mt-084': 1, 'mt-090': 1, 'mt-092': 1, 'mt-097': 1, 'mt-108': 1, 'mt-113': 1,
+  'mt-114': 1, 'tb-012': 2, 'tb-104': 2, 'tb-105': 2, 'tb-109': 1, 'wd-019': 1,
+  'wd-020': 2, 'wd-021': 1, 'wd-027': 1, 'wd-034': 1, 'wd-041': 2, 'wd-047': 2,
+  'mt-119': 3, 'mt-122': 1, 'mt-123': 3, 'mt-124': 3, 'mt-125': 3, 'mt-126': 3,
+  'eg-547': 1, 'eg-549': 2, 'eg-556': 2, 'eg-576': 3, 'eg-580': 2, 'wd-070': 1,
+};
 
 const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic','fried','dip','sandwich','salad','eggs','dessert','pasta','legumes','rice','fish']);
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a
@@ -128,7 +146,8 @@ export function stoveCardImages(list: { name: string; dishType: string; id?: str
     if (used.has(src)) {
       const t = DISH_TYPE_ART.has(r.dishType) ? r.dishType : 'generic';
       const free = [1, 2, 3].map((n) => `/art/dish-types/dish-type-${t}-${n}.webp`).filter((x) => !used.has(x));
-      src = free[0] ?? src;
+      const pinned = r.id ? `/art/dish-types/dish-type-${t}-${TYPE_ART_VARIANT_BY_ID[r.id] ?? 0}.webp` : '';
+      src = free.includes(pinned) ? pinned : (free[0] ?? src);
     }
     used.add(src);
     return src;
@@ -142,5 +161,6 @@ export function stoveCardImage(r: { name: string; dishType: string; id?: string;
   const src = recipeImage({ ...r, dishType: r.dishType as Recipe['dishType'] });
   if (!isPlaceholder(src)) return src;
   const t = DISH_TYPE_ART.has(r.dishType) ? r.dishType : 'generic';
-  return `/art/dish-types/dish-type-${t}-${(hashString(r.name) % 3) + 1}.webp`;
+  const pinned = r.id ? TYPE_ART_VARIANT_BY_ID[r.id] : undefined;
+  return `/art/dish-types/dish-type-${t}-${pinned ?? (hashString(r.name) % 3) + 1}.webp`;
 }
