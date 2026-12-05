@@ -21,6 +21,8 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const nav = useNavigate();
   const st = useStore();
   const [q, setQ] = useState('');
+  // «شوف الكل»: the sheet shows six, and this opens the rest of the list inside the same sheet (main 2026-12-05)
+  const [showAll, setShowAll] = useState(false);
   const [index, setIndex] = useState<DishEntry[] | null>(null);
   const [busy, setBusy] = useState<'open' | 'ai' | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
@@ -35,9 +37,11 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     return () => { alive = false; };
   }, []);
   useEffect(() => { if (aiOut && quota.remaining > 0) { setAiOut(false); setMsg((m) => (m === C.quota ? null : m)); } }, [aiOut, quota.remaining]);
-  // a meal word («عشاء») answers with that meal's dishes, and the count above the list says how many there are
-  const found = useMemo(() => (index ? searchDishesDetailed(index, q, 6) : { hits: [], meal: null }), [index, q]);
-  const hits = found.hits;
+  // a meal word («عشاء») answers with that meal's dishes, and the count above the list says how many there are.
+  // The whole list is built here and the sheet shows six; «شوف الكل» shows the rest without leaving the sheet.
+  const found = useMemo(() => (index ? searchDishesDetailed(index, q, 1000) : { hits: [], meal: null }), [index, q]);
+  const all = found.hits;
+  const hits = showAll ? all : all.slice(0, 6);
   const meal = found.meal;
   const typed = q.trim().length >= 2;
   const miss = typed && index !== null && hits.length === 0;
@@ -97,16 +101,23 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       <p className="mb-2 text-sm text-ink-soft">{C.placeholder}</p>
       <div className="relative w-[260px] max-w-full">
         <Search size={20} aria-hidden className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); }} aria-labelledby="dish-h"
+        <input ref={box} autoFocus={autoFocus} type="text" role="searchbox" enterKeyHint="search" autoComplete="off" value={q} onChange={(e) => { setQ(e.target.value); setMsg(null); setShowAll(false); }} aria-labelledby="dish-h"
           className="h-12 w-full rounded-full border-2 border-[#B4781F]/70 bg-cream/60 ps-12 pe-12 text-base text-ink outline-none focus:border-olive" />
-        {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
+        {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); setShowAll(false); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>
       {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (
-        <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
-          {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
-        </ul>
+        <div className={showAll ? 'max-h-[52vh] overflow-y-auto pe-1' : ''} data-testid="dish-rows">
+          <ul className={`${!meal && hits.every((h) => h.score < 70) ? 'mt-2' : 'mt-3'} flex flex-col gap-2`} aria-label={C.label}>
+            {hits.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}
+          </ul>
+        </div>
+      )}
+      {!showAll && all.length > 6 && (
+        <button type="button" onClick={() => setShowAll(true)} className="touch mt-2 flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-dashed border-[#B4781F]/60 bg-transparent px-4 text-sm font-bold text-olive" data-testid="dish-show-all">
+          {C.showAll(all.length)}
+        </button>
       )}
       {miss && (
         <div className="mt-3 flex flex-col gap-2" data-testid="dish-miss">
