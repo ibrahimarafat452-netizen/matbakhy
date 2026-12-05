@@ -1,63 +1,13 @@
 // Local, license-checked photos (see LICENSES.md). Swap this file to change photography.
 import type { Recipe } from '../contract';
-import { matchCatalog } from '../../lib/ingredients/taxonomy';
 
-const dish = (n: string, count: number) => Array.from({ length: count }, (_, i) => `/img/dishes/${n}-${i + 1}.webp`);
-export const DISH_PHOTOS = {
-  shakshuka: dish('shakshuka', 3), koshari: dish('koshari', 3), molokhia: dish('molokhia', 2), lentil: dish('lentil-soup', 3),
-  mahshi: dish('mahshi', 3), bechamel: dish('bechamel-pasta', 3), omelette: dish('omelette', 3), riceChicken: dish('rice-chicken', 3),
-};
-const P = DISH_PHOTOS;
-/** dishType -> >= 3 local images (contract v1.1), picked by a stable hash of the recipe name */
-const pool = (t: string) => [1, 2, 3].map((i) => `/img/pool/${t}-${i}.webp`);
-export const DISH_TYPE_POOL: Record<Recipe['dishType'], string[]> = Object.fromEntries(
-  ['stew', 'grill', 'stuffed', 'pastry', 'soup', 'generic', 'fried', 'dip', 'sandwich', 'salad', 'eggs', 'dessert', 'pasta', 'legumes', 'rice', 'fish'].map((t) => [t, pool(t)]),
-) as Record<Recipe['dishType'], string[]>;
-// 'side' (side dishes) has no pool art of its own yet: it borrows the generic pool so no image path is broken
-DISH_TYPE_POOL.side = DISH_TYPE_POOL.generic;
 export function hashString(s: string): number { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-/**
- * Honest photo matching. Each pool photo shows one specific thing (checked by eye), so it may only illustrate a
- * recipe that really contains that thing. A pool photo is shown when the recipe's catalog ingredient ids satisfy the
- * photo's tag: `all` ids must be present, at least one of `any`, none of `not`. Otherwise (no honest match) the
- * neutral illustrated placeholder is used. Photos nobody can vouch for (salad-3, generic-1/3, pastry-1/2, dip-1)
- * are never used. Mismatch seen in review: a boiled-beef stew photo on a baked chicken-and-potato dish.
- */
-interface Tag { all?: string[]; any?: string[]; not?: string[] }
-const MEAT = ['beef', 'minced_beef', 'chicken', 'fish', 'tuna'];
-export const PHOTO_TAGS: Record<string, Tag> = {
-  'stew-1': { any: ['beef', 'minced_beef'] }, 'stew-2': { any: ['beef', 'minced_beef'] }, 'stew-3': { any: ['beef', 'minced_beef'] },
-  'grill-1': { any: ['beef', 'minced_beef'] }, 'grill-2': { any: ['beef', 'minced_beef'] }, 'grill-3': { any: ['beef', 'minced_beef'] },
-  'rice-1': { all: ['rice'], not: MEAT }, 'rice-2': { all: ['rice'], any: ['beef', 'minced_beef'] }, 'rice-3': { all: ['rice', 'chicken'] },
-  'fried-1': { all: ['chicken'] }, 'fried-2': { all: ['chicken'] }, 'fried-3': { all: ['chicken'] },
-  'generic-2': { all: ['molokhia'] },
-  'stuffed-1': { all: ['eggplant'] }, 'stuffed-2': { all: ['tomato'] }, 'stuffed-3': { all: ['tomato'] },
-  'legumes-1': { any: ['lentils', 'chickpeas', 'fava'] }, 'legumes-2': { all: ['fava'] }, 'legumes-3': { any: ['fava', 'lentils'] },
-  'pastry-3': { any: ['beef', 'minced_beef'] },
-  'eggs-1': { all: ['eggs', 'tomato'] }, 'eggs-2': { all: ['eggs', 'tomato'] }, 'eggs-3': { all: ['eggs'] },
-  'pasta-1': { all: ['pasta'], any: ['beef', 'minced_beef'] }, 'pasta-2': { all: ['pasta'], any: ['beef', 'minced_beef'] }, 'pasta-3': { all: ['pasta'], any: ['beef', 'minced_beef'] },
-  'fish-1': { all: ['fish'] }, 'fish-2': { all: ['fish'] }, 'fish-3': { all: ['fish'] },
-  'soup-1': { all: ['lentils'] }, 'soup-2': { all: ['lentils', 'carrot'] }, 'soup-3': { all: ['carrot'] },
-  'salad-1': { all: ['cucumber'] }, 'salad-2': { all: ['tomato'] },
-  'sandwich-1': { any: ['fava', 'chickpeas'] }, 'sandwich-2': { any: ['chicken', 'beef', 'minced_beef'] }, 'sandwich-3': { any: ['white_cheese', 'romi_cheese', 'mozzarella'] },
-  'dip-2': { all: ['eggplant'] }, 'dip-3': { any: ['chickpeas', 'tahini'] },
-  'dessert-1': { all: ['flour'] }, 'dessert-2': { all: ['flour'] }, 'dessert-3': { all: ['flour'] },
-};
 /** Neutral illustrated placeholder (inline SVG, no external file, nothing to credit). */
 export const PLACEHOLDER_IMAGE = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9c9"/><stop offset="1" stop-color="#f0d3a2"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e3"/><stop offset="1" stop-color="#e9cf9f"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><ellipse cx="200" cy="232" rx="150" ry="24" fill="#c28a4a" opacity=".28"/><ellipse cx="200" cy="222" rx="142" ry="22" fill="#f7ead0" stroke="#c28a4a" stroke-width="5"/><ellipse cx="200" cy="218" rx="108" ry="14" fill="none" stroke="#e1c590" stroke-width="3"/><path d="M92 214c0-70 48-112 108-112s108 42 108 112z" fill="url(#d)" stroke="#c28a4a" stroke-width="6" stroke-linejoin="round"/><path d="M122 196c6-34 28-58 56-66" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/><circle cx="200" cy="90" r="13" fill="#d9a24e" stroke="#c28a4a" stroke-width="5"/><path d="M160 70c-8-14 8-18 0-32M200 62c-8-14 8-18 0-32M240 70c-8-14 8-18 0-32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>',
 );
 export const isPlaceholder = (src: string): boolean => src === PLACEHOLDER_IMAGE;
-export function photoMatches(file: string, ids: ReadonlySet<string>): boolean {
-  const tag = PHOTO_TAGS[file];
-  if (!tag) return false;
-  return (tag.all ?? []).every((i) => ids.has(i)) && (!tag.any || tag.any.some((i) => ids.has(i))) && !(tag.not ?? []).some((i) => ids.has(i));
-}
 /** A dish that really IS one of the photographed dishes (by its Arabic name) gets that dish's own photo. Never a lookalike. */
-const NAME_PHOTOS: [RegExp, string][] = [
-  [/شكشوك/, P.shakshuka[0]!], [/كشري|كشرى/, P.koshari[0]!], [/ملوخي/, P.molokhia[0]!], [/شورب[ةه] عدس/, P.lentil[0]!],
-  [/محشي|محشى/, P.mahshi[0]!], [/بشاميل/, P.bechamel[0]!], [/أومليت|اومليت|عجة/, P.omelette[0]!], [/أرز بالفراخ|رز بالفراخ|فراخ بالرز|فراخ بالأرز/, P.riceChicken[0]!],
-];
 /** Stuffed dishes whose stuffing is NOT vegetables (ممبار, stuffed chicken/duck/pigeon, stuffed falafel): the neutral placeholder until they get their own art. */
 /** Dishes with no honest photo. They show their own class drawing when they have one (see ART_CLASS_BY_ID), else the neutral plate. */
 export const NEUTRAL_ART_IDS = new Set(['eg-024', 'eg-039', 'eg-040', 'eg-041', 'eg-096', 'gl-022', 'gl-045']);
@@ -75,32 +25,26 @@ export function recipeImage(r: { name: string; dishType: Recipe['dishType']; id?
   // photo. Without it the card and the dish page would show different pictures for the same dish.
   const drawn = r.id ? ART_CLASS_BY_ID[r.id] : undefined;
   if (drawn) return classArt(r.id!, r.name);
-  const exact = EXACT[r.id ?? ''];
-  if (exact) return exact;
-  const byName = NAME_PHOTOS.find(([re]) => re.test(r.name));
-  if (byName) return byName[1];
-  const ids = new Set((r.ingredients ?? []).map((i) => matchCatalog(i.name)?.id).filter((x): x is string => !!x));
-  const ok = [1, 2, 3].filter((n) => photoMatches(`${r.dishType}-${n}`, ids));
-  if (!ok.length) return PLACEHOLDER_IMAGE;
-  return `/img/pool/${r.dishType}-${ok[hashString(r.name) % ok.length]!}.webp`;
+  // Drawings only (owner 2026-12-05, via main: the photographs are gone). A dish whose drawing has not landed yet shows the
+  // neutral plate. The photo resolvers above stay for the demo/mock dishes that still carry their own photo.
+  return PLACEHOLDER_IMAGE;
 }
-const EXACT: Record<string, string> = {
-  'mock-shakshuka': P.shakshuka[0]!, 'mock-koshari': P.koshari[0]!, 'mock-molokhia': P.molokhia[0]!, 'mock-rice-chicken': P.riceChicken[0]!,
-  'mock-lentil': P.lentil[0]!, 'mock-mahshi': P.mahshi[0]!, 'mock-bechamel': P.bechamel[0]!, 'mock-omelette': P.omelette[0]!,
-};
 /** Meal tiles on Home */
-export const MEAL_PHOTOS: Record<string, string> = { breakfast: P.shakshuka[1]!, lunch: P.riceChicken[0]!, dinner: P.lentil[0]!, snack: P.omelette[0]!, any: P.koshari[1]! };
+// Home meal tiles are drawings, not photos (owner 2026-12-05: one illustrated set). The four dishes with no drawing of their own
+// yet borrow the closest existing one and get theirs after the art pass (شكشوكة, شوربة عدس, أومليت, كشري).
+export const MEAL_PHOTOS: Record<string, string> = { breakfast: '/art/dish-types/dish-type-merguez-eggs-1.webp', lunch: '/art/dish-types/dish-type-mandi-1.webp', dinner: '/art/dish-types/dish-type-spinach-lentil-soup-1.webp', snack: '/art/dish-types/dish-type-eggs-1.webp', any: '/art/dish-types/dish-type-lentil-rice-vermicelli-1.webp' };
 /** Ingredient id (taxonomy) -> cut-out style photo. Missing ids render the tinted-initial fallback. */
 /** Designer-drawn ingredient art (ing37 pack, 192x192, hashes verified); ids outside the pack keep the older cut-out photo. */
 const DRAWN_ING = new Set(['areesh_cheese','basturma','beef','bread','broccoli','cabbage','carrot','cauliflower','chicken','chickpeas','cream','cucumber','eggplant','eggs','fava','fino','fish','flour','garlic','green_beans','lentils','liver','milk','minced_beef','molokhia','mozzarella','oats','onion','pasta','peas','pepper','potato','rice','romi_cheese','spinach','sujuk','tomato','tuna','white_cheese','yogurt','zucchini','okra','shrimp','labneh','white_beans']);
-const ing = (n: string) => (DRAWN_ING.has(n) ? `/art/ing/ing-${n}.webp` : `/img/ing/${n}.webp`);
+// no cut-out photographs any more (owner 2026-12-05): an ingredient with no drawn art renders the tinted initial instead
+const ing = (n: string) => (DRAWN_ING.has(n) ? `/art/ing/ing-${n}.webp` : '');
 export const INGREDIENT_PHOTOS: Record<string, string> = Object.fromEntries(
   ['potato','tomato','onion','garlic','zucchini','carrot','cucumber','pepper','eggplant','peas','green_beans','spinach','molokhia','cabbage','chicken','beef','minced_beef','fish','tuna','eggs','fava','white_beans','lentils','rice','pasta','bread','flour','milk','white_cheese','romi_cheese','mozzarella','yogurt','areesh_cheese','liver','sujuk','basturma','broccoli','cauliflower','chickpeas','oats','okra','shrimp','white_beans'].map((k) => [k, ing(k)]),
 );
 
 /** Every class that has drawn art (3 variants each). The map below is typed by this list, so a new class cannot be
  *  mapped without also being added here (art agent 2026-12-04: mombar, stuffed birds, stuffed falafel, potato bakes). */
-export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip', 'fried', 'mombar', 'stuffedchicken', 'stuffedduck', 'stuffedpigeon', 'stuffedfalafel', 'potatothyme', 'potatomozzarella', 'ammonia-biscuit', 'ashura', 'asida', 'baba-ghanoush', 'baghrir', 'balah-el-sham', 'banana-oat-cup', 'bessara', 'burger', 'calamari', 'churros', 'cordon-bleu', 'crispy-chicken', 'date-cookies', 'flan', 'fried-chicken', 'fried-eggplant', 'ghoraiba', 'grilled-pigeon', 'hot-dog', 'kahk', 'kofta-tomato', 'korean-chicken', 'kubba-laban', 'lamb-leg', 'lentil-rice-vermicelli', 'liver-alexandrian', 'liver-tahini', 'maasoub', 'mandi', 'masfouf', 'minced-zucchini', 'muhallabia', 'nachos', 'nuggets', 'paella-chicken', 'pancakes', 'philly-cheesesteak', 'phyllo-meat-pie', 'qamar-al-din', 'qatayef', 'red-beans-rice', 'rice-pudding', 'roast-turkey', 'sambousek-cheese', 'sambousek-meat', 'sawabe-zeinab', 'shabakiya', 'shrimp-garlic', 'shrimp-grilled', 'shrimp-kofta', 'shrimp-rice', 'shrimp-sauce', 'spinach-rice', 'taameya', 'tacos', 'tikka', 'vermicelli-milk', 'waffle', 'yogurt-honey', 'zalabia', 'aish-shamsi', 'artichoke-tomato', 'baked-stuffed-zucchini', 'baladi-bread', 'bastila', 'belila', 'ceviche', 'chicken-liver', 'chicken-rice-soup', 'chickpea-curry', 'chickpeas-cumin', 'chow-mein', 'fatta-meat', 'french-toast', 'ful-chickpeas', 'ful-eggs', 'ful-sausage', 'ful-tomato', 'gazpacho', 'gnocchi-mushroom', 'green-beans-tomato', 'green-fava-sauce', 'grilled-eggplant-salad', 'harees', 'herring-salad', 'jareesh', 'kofta-rice', 'lentil-fatta', 'lentil-spinach-curry', 'liver-rice', 'luqaimat', 'mafe', 'minestrone', 'moussaka-egyptian', 'moussaka-greek', 'old-cheese-tomato', 'pad-thai', 'paella-veg', 'pho', 'pigeon-freekeh', 'ramen', 'spinach-lentil-soup', 'sweet-crepes', 'sweet-potato-lentil-tagine', 'thareed', 'trotter-soup', 'veg-curry', 'veg-lasagna', 'veg-noodles', 'wika', 'yogurt-rice-eggs-tagine', 'yogurt-rice-veg', 'zucchini-bechamel', 'zucchini-eggs', 'zucchini-yogurt', 'molokhia'] as const;
+export const ART_CLASSES = ['pizza', 'sushi', 'artichoke', 'cashew', 'fatteh', 'potatotomato', 'zucchini', 'pickles', 'oats-with-milk', 'vegetable-side', 'potato-side', 'bakedtray', 'ratatouille', 'freekeh', 'turnip', 'fried', 'mombar', 'stuffedchicken', 'stuffedduck', 'stuffedpigeon', 'stuffedfalafel', 'potatothyme', 'potatomozzarella', 'ammonia-biscuit', 'ashura', 'asida', 'baba-ghanoush', 'baghrir', 'balah-el-sham', 'banana-oat-cup', 'bessara', 'burger', 'calamari', 'churros', 'cordon-bleu', 'crispy-chicken', 'date-cookies', 'flan', 'fried-chicken', 'fried-eggplant', 'ghoraiba', 'grilled-pigeon', 'hot-dog', 'kahk', 'kofta-tomato', 'korean-chicken', 'kubba-laban', 'lamb-leg', 'lentil-rice-vermicelli', 'liver-alexandrian', 'liver-tahini', 'maasoub', 'mandi', 'masfouf', 'minced-zucchini', 'muhallabia', 'nachos', 'nuggets', 'paella-chicken', 'pancakes', 'philly-cheesesteak', 'phyllo-meat-pie', 'qamar-al-din', 'qatayef', 'red-beans-rice', 'rice-pudding', 'roast-turkey', 'sambousek-cheese', 'sambousek-meat', 'sawabe-zeinab', 'shabakiya', 'shrimp-garlic', 'shrimp-grilled', 'shrimp-kofta', 'shrimp-rice', 'shrimp-sauce', 'spinach-rice', 'taameya', 'tacos', 'tikka', 'vermicelli-milk', 'waffle', 'yogurt-honey', 'zalabia', 'aish-shamsi', 'artichoke-tomato', 'baked-stuffed-zucchini', 'baladi-bread', 'bastila', 'belila', 'ceviche', 'chicken-liver', 'chicken-rice-soup', 'chickpea-curry', 'chickpeas-cumin', 'chow-mein', 'fatta-meat', 'french-toast', 'ful-chickpeas', 'ful-eggs', 'ful-sausage', 'ful-tomato', 'gazpacho', 'gnocchi-mushroom', 'green-beans-tomato', 'green-fava-sauce', 'grilled-eggplant-salad', 'harees', 'herring-salad', 'jareesh', 'kofta-rice', 'lentil-fatta', 'lentil-spinach-curry', 'liver-rice', 'luqaimat', 'mafe', 'minestrone', 'moussaka-egyptian', 'moussaka-greek', 'old-cheese-tomato', 'pad-thai', 'paella-veg', 'pho', 'pigeon-freekeh', 'ramen', 'spinach-lentil-soup', 'sweet-crepes', 'sweet-potato-lentil-tagine', 'thareed', 'trotter-soup', 'veg-curry', 'veg-lasagna', 'veg-noodles', 'wika', 'yogurt-rice-eggs-tagine', 'yogurt-rice-veg', 'zucchini-bechamel', 'zucchini-eggs', 'zucchini-yogurt', 'molokhia', 'aglio-olio', 'alfredo', 'baked-cheese-bread', 'banh-mi', 'basbousa', 'beet-salad', 'bibimbap', 'bobotie', 'boiled-cumin-potatoes', 'burrito', 'butter-garlic-steak', 'carbonara', 'carrots-toast', 'cauliflower-chicken-bake', 'cauliflower-sausage', 'chakalaka', 'chicken-cream-sauce', 'chicken-curry', 'chicken-legs-potatoes', 'chicken-onion-sauce', 'chicken-pizza-bread', 'chicken-sauce-rice', 'chicken-stir-fry', 'chicken-tray-potatoes', 'doro-wat', 'eggplant-romi-cheese', 'eggplant-tahini', 'empanadas', 'fajita', 'fatta', 'fesikh', 'feteer-meshaltet', 'fish-kofta', 'fish-soup', 'fried-zucchini-yogurt', 'ful-medames', 'harsha', 'hawawshi', 'kofta-eggs-tagine', 'kofta-mozzarella', 'kunafa', 'kunafa-qishta', 'lamb-ribs', 'lasagna', 'liver-onion-peppers', 'manakish-zaatar', 'merguez-eggs', 'msemen', 'musakhan', 'mushroom-cream-pasta', 'okra-trotters', 'om-ali', 'orzo-chicken', 'pastrami-pizza', 'peas-carrot-rice', 'pesto-pasta', 'plain-white-rice', 'quesadilla', 'rakak-qishta', 'roz-moammar', 'sausage-peppers', 'sayadeya', 'sfiha', 'spanish-tortilla', 'spinach-garlic-pasta', 'spinach-stew', 'sweet-feteer', 'sweet-sour-chicken', 'taro-chard', 'trotters-kawari', 'vermicelli-rice', 'white-cheese-mint-pasta', 'whole-grilled-chicken', 'yogurt-cucumber-salad', 'yogurt-garlic-pasta'] as const;
 export type ArtClass = (typeof ART_CLASSES)[number];
 
 /** Dishes whose type art is a dedicated class (generated art, not a photo of the dish): pizza, sushi, mombar... Keyed by dish id so dishType (library logic) is untouched. */
@@ -115,6 +59,10 @@ Object.assign(ART_CLASS_BY_ID, { 'tb-034': 'bakedtray', 'tb-120': 'ratatouille',
 // Owner 2026-12-05: hm-002 كبدة بالطحينة showed the tahini bowl with no liver; pinned to the existing liver-strips drawing (no new art).
 // Owner 2026-12-05: the 300 dishes that had no art of their own get their own drawings, one dish at a time (never the family).
 Object.assign(ART_CLASS_BY_ID, { 'eg-011': 'molokhia' });
+
+// Image map (2026-12-05, image-style pass): every dish that already has a family drawing shows it. 372 dishes.
+Object.assign(ART_CLASS_BY_ID, { 'af-003': 'freekeh', 'af-008': 'mandi', 'af-012': 'mafe', 'ar-009': 'mandi', 'ar-014': 'baba-ghanoush', 'ar-016': 'taameya', 'ar-019': 'mandi', 'ar-022': 'mandi', 'ar-033': 'baba-ghanoush', 'eg-004': 'ful-medames', 'eg-005': 'ful-medames', 'eg-006': 'ful-medames', 'eg-012': 'molokhia', 'eg-019': 'okra-trotters', 'eg-042': 'trotters-kawari', 'eg-056': 'fesikh', 'eg-059': 'merguez-eggs', 'eg-070': 'chicken-rice-soup', 'eg-100': 'liver-rice', 'eg-104': 'lentil-rice-vermicelli', 'eg-107': 'green-beans-tomato', 'eg-112': 'molokhia', 'eg-130': 'baked-cheese-bread', 'eg-539': 'freekeh', 'eg-577': 'sambousek-cheese', 'eg-580': 'chicken-rice-soup', 'gl-005': 'taameya', 'gl-006': 'lentil-rice-vermicelli', 'gl-008': 'bessara', 'gl-034': 'peas-carrot-rice', 'gl-043': 'basbousa', 'hm-003': 'merguez-eggs', 'hm-010': 'old-cheese-tomato', 'hm-011': 'old-cheese-tomato', 'hm-026': 'lentil-rice-vermicelli', 'hm-042': 'molokhia', 'hm-048': 'taameya', 'hm-049': 'ful-medames', 'hm-051': 'ful-medames', 'hm-053': 'yogurt-cucumber-salad', 'lt-001': 'mandi', 'lt-007': 'red-beans-rice', 'mt-001': 'okra-trotters', 'mt-003': 'kofta-tomato', 'mt-005': 'roz-moammar', 'mt-006': 'chicken-rice-soup', 'mt-022': 'sayadeya', 'mt-030': 'molokhia', 'mt-031': 'molokhia', 'mt-032': 'spinach-stew', 'mt-033': 'green-beans-tomato', 'mt-035': 'moussaka-egyptian', 'mt-036': 'moussaka-egyptian', 'mt-045': 'merguez-eggs', 'mt-051': 'chicken-cream-sauce', 'mt-064': 'chicken-rice-soup', 'mt-066': 'mandi', 'mt-076': 'mandi', 'mt-098': 'yogurt-cucumber-salad', 'mt-105': 'mandi', 'mt-107': 'sayadeya', 'mt-112': 'chicken-rice-soup', 'mt-119': 'mandi', 'mt-121': 'mandi', 'mt-125': 'mandi', 'mt-126': 'yogurt-rice-veg', 'mt-127': 'mandi', 'tb-013': 'gazpacho', 'tb-015': 'potatotomato', 'tb-029': 'lentil-rice-vermicelli', 'tb-043': 'yogurt-cucumber-salad', 'tb-109': 'lentil-rice-vermicelli', 'tb-116': 'ratatouille', 'wd-020': 'chicken-stir-fry', 'wd-023': 'chicken-cream-sauce', 'wd-046': 'mandi' });
+Object.assign(ART_VARIANT_BY_ID, { 'af-003': 1, 'af-008': 1, 'af-012': 1, 'ar-009': 1, 'ar-014': 1, 'ar-016': 1, 'ar-019': 1, 'ar-022': 1, 'ar-033': 1, 'eg-004': 1, 'eg-005': 1, 'eg-006': 1, 'eg-012': 1, 'eg-019': 1, 'eg-042': 1, 'eg-056': 1, 'eg-059': 1, 'eg-070': 1, 'eg-100': 1, 'eg-104': 1, 'eg-107': 1, 'eg-112': 1, 'eg-130': 1, 'eg-539': 1, 'eg-577': 1, 'eg-580': 1, 'gl-005': 1, 'gl-006': 1, 'gl-008': 1, 'gl-034': 1, 'gl-043': 1, 'hm-003': 1, 'hm-010': 1, 'hm-011': 1, 'hm-026': 1, 'hm-042': 1, 'hm-048': 1, 'hm-049': 1, 'hm-051': 1, 'hm-053': 1, 'lt-001': 1, 'lt-007': 1, 'mt-001': 1, 'mt-003': 1, 'mt-005': 1, 'mt-006': 1, 'mt-022': 1, 'mt-030': 1, 'mt-031': 1, 'mt-032': 1, 'mt-033': 1, 'mt-035': 1, 'mt-036': 1, 'mt-045': 1, 'mt-051': 1, 'mt-064': 1, 'mt-066': 1, 'mt-076': 1, 'mt-098': 1, 'mt-105': 1, 'mt-107': 1, 'mt-112': 1, 'mt-119': 1, 'mt-121': 1, 'mt-125': 1, 'mt-126': 1, 'mt-127': 1, 'tb-013': 1, 'tb-015': 1, 'tb-029': 1, 'tb-043': 1, 'tb-109': 1, 'tb-116': 1, 'wd-020': 1, 'wd-023': 1, 'wd-046': 1 });
 Object.assign(ART_VARIANT_BY_ID, { 'eg-011': 1 });
 Object.assign(ART_CLASS_BY_ID, { 'eg-028': 'fried' });
 // Seven dishes that had no picture of their own (docs/NEW-ART.md): their own drawn class, from the art agent's sheet 6.

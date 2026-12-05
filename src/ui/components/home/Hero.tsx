@@ -6,7 +6,7 @@ import { Button } from '../ui/Button';
 import { DemoBadge } from '../ui/Chip';
 import { Photo } from '../ui/Photo';
 import type { CSSProperties } from 'react';
-import { DISH_PHOTOS } from '../../mock/images';
+import { MEAL_PHOTOS } from '../../mock/images';
 import { S } from '../../strings/ar';
 
 const MASK = 'linear-gradient(180deg, rgba(0,0,0,1) 30%, rgba(0,0,0,.35) 75%, rgba(0,0,0,0) 100%)';
@@ -50,16 +50,16 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-1/2 items-center justify-center" aria-hidden>
         <div className="m-glow-pulse absolute h-[400px] w-[400px] rounded-full" style={{ background: 'radial-gradient(closest-side, rgb(var(--gold) / .25), rgb(var(--gold) / 0))' }} />
         <motion.div style={{ y: y2 }} className="absolute start-[-28px] top-[8px] h-[112px] w-[112px]">
-          <div className="m-bob m-live h-full w-full" style={{ animationDelay: '.2s' }}><Photo src={DISH_PHOTOS.shakshuka[1]!} className="h-full w-full rounded-full border-4 border-cream" eager /></div>
+          <div className="m-bob m-live h-full w-full" style={{ animationDelay: '.2s' }}><Photo src={MEAL_PHOTOS.breakfast!} className="h-full w-full rounded-full border-4 border-cream" eager /></div>
         </motion.div>
         <motion.div style={{ y: y2 }} className="absolute end-[-28px] top-[96px] h-[112px] w-[112px]">
-          <div className="m-bob m-live h-full w-full" style={{ animationDelay: '1.1s' }}><Photo src={DISH_PHOTOS.lentil[0]!} className="h-full w-full rounded-full border-4 border-cream" eager /></div>
+          <div className="m-bob m-live h-full w-full" style={{ animationDelay: '1.1s' }}><Photo src={MEAL_PHOTOS.dinner!} className="h-full w-full rounded-full border-4 border-cream" eager /></div>
         </motion.div>
         {[-60, -10, 40].map((x, i) => (
           <svg key={x} className="m-steam m-live absolute start-1/2 -top-[56px] h-[90px] w-7" style={{ marginInlineStart: x, animationDelay: `${1.8 + i * 0.7}s` }} viewBox="0 0 28 90"><path d={STEAM} stroke="rgb(var(--cream))" strokeWidth="4" fill="none" strokeLinecap="round" opacity=".6" /></svg>
         ))}
         <motion.div style={{ y }} className="relative h-[300px] w-[300px]">
-          <div className="m-plate m-live h-full w-full rounded-full border-[6px] border-cream"><Photo src={DISH_PHOTOS.koshari[0]!} className="h-full w-full rounded-full" imgClassName="m-spin-slow m-live" eager /></div>
+          <div className="m-plate m-live h-full w-full rounded-full border-[6px] border-cream"><Photo src={MEAL_PHOTOS.any!} className="h-full w-full rounded-full" imgClassName="m-spin-slow m-live" eager /></div>
         </motion.div>
       </div>
     </section>

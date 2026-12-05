@@ -17,7 +17,7 @@ const walk = (dir) =>
     e.isDirectory() ? walk(join(dir, e.name)) : [`/${join(dir, e.name).slice(DIST.length)}`.replace(/\/+/g, '/')],
   );
 // First-screen photos (Home hero and the first dish cards, 179 KB in total) are precached so the offline first screen is not empty.
-const FIRST_SCREEN = ['/img/dishes/koshari-1.webp', '/img/dishes/shakshuka-2.webp', '/img/dishes/lentil-soup-1.webp'];
+const FIRST_SCREEN = [];
 // Kept out of the precache: anything a screen only fetches when it is actually shown. They are cached by the fetch
 // handler on first view (main 2026-12-05: /art/ and /og/ join the list - a first visit's warm was pulling 83 art files
 // while the visible card art waited).

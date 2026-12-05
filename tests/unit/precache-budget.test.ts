@@ -15,7 +15,7 @@ describe('the service worker warms the library gently', () => {
     expect(sw).toContain("!f.startsWith('/library/dish/')");
   });
   it('still precaches the shell and the library data', () => {
-    expect(sw).toContain("const FIRST_SCREEN = ['/img/dishes/koshari-1.webp'");
+    expect(sw).toContain('const FIRST_SCREEN = [];');
     expect(sw).not.toContain("!f.startsWith('/library/')");
   });
   it('purges cache entries whose stored type does not match the file on activate', () => {
