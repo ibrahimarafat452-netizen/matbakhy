@@ -389,11 +389,14 @@ export const MAX_MISSING = 2;
 export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, _legacyMinorOnly?: boolean, prefs?: PrefFlags): LibraryIndexEntry[] {
   void _legacyMinorOnly; // kept so older callers compile: the hiding rule is now hiddenFor() only
   const have = haveSet(ctx);
-  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
+  const literal = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const sel = expandPicks([...literal]); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
-    .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
+    // The pick itself must be in the dish's core: a same-family cousin (a yogurt bowl for a labneh pick) is a stand-in
+    // for a missing id, never the reason to serve the dish (QA 3: «لبنة لوحدها» must not come back as an oats bowl).
+    .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && e.coreIds.some((id) => literal.has(id)) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
     // «سفرة» holds on the fallback list too (QA 3 2026-12-05: the fallback ignored it and served a light dish for a full spread)
     .filter(({ e }) => !prefs?.hearty || spreadAnchorOk(e, ctx.mealType))
     .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05)

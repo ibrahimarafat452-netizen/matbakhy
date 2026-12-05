@@ -38,6 +38,10 @@ export const t = {
     noValidHint: 'جرّب تضيف مكون تاني أو تغيّر اختياراتك.',
     pantryOnlyHint: 'المكون ده لوحده مش كفاية، اختار مكون تاني معاه.',
     weakOnlyHint: 'المكونات دي لوحدها مش وجبة. ضيف حاجة أساسية معاها زي فراخ أو لحمة أو رز.',
+    // A chip is a filter: when nothing in the library fits it, say so. Never hand back a dish that fails the chip.
+    economyNoneHint: 'مفيش أكلة اقتصادية بالمكونات دي. شيل فلتر «اقتصادي» أو غيّر المكونات.',
+    quickNoneHint: 'مفيش أكلة سريعة بالمكونات دي. شيل فلتر «سريع» أو غيّر المكونات.',
+    healthyNoneHint: 'مفيش أكلة صحية بالمكونات دي. شيل فلتر «صحي» أو غيّر المكونات.',
     retryHint: 'حصلت مشكلة... جرّب تاني',
     /** the counters cannot be written (daily KV write budget gone): the AI path is paused until the budget resets at 02:00 Cairo */
     busyHint: 'سندس مشغولة أوي النهارده، جرّب بعد الساعة 2 بليل',

@@ -52,9 +52,78 @@ export const ART_CLASS_BY_ID: Record<string, ArtClass> = {
   'wd-060': 'pizza', 'wd-061': 'pizza', 'wd-062': 'pizza', 'wd-006': 'pizza', 'wd-078': 'sushi', 'eg-544': 'artichoke', 'wd-079': 'cashew',
   'eg-554': 'fatteh', 'eg-565': 'potatotomato', 'eg-566': 'zucchini', 'eg-572': 'pickles', 'eg-573': 'pickles', 'eg-574': 'pickles', 'eg-575': 'pickles',
 };
+
+/** owner batch 2026-12-05 (35 healthy dishes): provisional class art by dish type until the artist draws each one. */
+Object.assign(ART_CLASS_BY_ID, {
+  'eg-582': 'zucchini-eggs',
+  'eg-583': 'oats-with-milk',
+  'eg-584': 'veg-curry',
+  'eg-585': 'tikka',
+  'eg-586': 'veg-curry',
+  'eg-587': 'tikka',
+  'eg-588': 'vegetable-side',
+  'eg-589': 'minestrone',
+  'eg-590': 'baba-ghanoush',
+  'eg-591': 'vegetable-side',
+  'eg-592': 'oats-with-milk',
+  'eg-593': 'veg-curry',
+  'eg-594': 'zucchini-eggs',
+  'eg-598': 'veg-curry',
+  'eg-600': 'vegetable-side',
+  'eg-601': 'vegetable-side',
+  'eg-602': 'tikka',
+  'eg-603': 'sayadeya',
+  'eg-604': 'veg-curry',
+  'eg-605': 'baba-ghanoush',
+  'eg-606': 'baba-ghanoush',
+  'eg-607': 'baba-ghanoush',
+  'eg-608': 'vegetable-side',
+  'eg-609': 'vegetable-side',
+  'eg-610': 'vegetable-side',
+  'eg-611': 'minestrone',
+  'eg-612': 'minestrone',
+  'eg-613': 'minestrone',
+  'eg-614': 'tikka',
+  'eg-615': 'tikka',
+  'eg-616': 'baba-ghanoush',
+  'eg-617': 'veg-curry',
+  'eg-618': 'veg-curry',
+  'eg-620': 'baked-stuffed-zucchini',
+  'eg-621': 'veg-curry',
+});
 Object.assign(ART_CLASS_BY_ID, { 'gl-020': 'oats-with-milk', 'hm-022': 'vegetable-side', 'tb-001': 'vegetable-side', 'hm-041': 'vegetable-side', 'tb-025': 'vegetable-side', 'tb-042': 'vegetable-side', 'hm-043': 'vegetable-side', 'wd-058': 'potato-side', 'wd-059': 'potato-side', 'hm-046': 'potato-side' });
 /** Variants that show DIFFERENT dishes are pinned per dish id (never by name hash): vegetable-side 1 zucchini, 2 cabbage/cauliflower, 3 peas+carrots; potato-side 1 wedges, 2 mashed, 3 sweet potato. */
 export const ART_VARIANT_BY_ID: Record<string, number> = { 'wd-058': 1, 'wd-059': 2, 'hm-046': 3, 'hm-022': 1, 'tb-001': 1, 'hm-041': 2, 'tb-025': 2, 'tb-042': 2, 'hm-043': 3 };
+
+/** owner batch 2026-12-05: their class art has a single drawn variant, so the hash must not ask for -2/-3. */
+Object.assign(ART_VARIANT_BY_ID, {
+  'eg-582': 1,
+  'eg-584': 1,
+  'eg-585': 1,
+  'eg-586': 1,
+  'eg-587': 1,
+  'eg-589': 1,
+  'eg-590': 1,
+  'eg-593': 1,
+  'eg-594': 1,
+  'eg-598': 1,
+  'eg-602': 1,
+  'eg-603': 1,
+  'eg-604': 1,
+  'eg-605': 1,
+  'eg-606': 1,
+  'eg-607': 1,
+  'eg-611': 1,
+  'eg-612': 1,
+  'eg-613': 1,
+  'eg-614': 1,
+  'eg-615': 1,
+  'eg-616': 1,
+  'eg-617': 1,
+  'eg-618': 1,
+  'eg-620': 1,
+  'eg-621': 1,
+});
 Object.assign(ART_CLASS_BY_ID, { 'tb-034': 'bakedtray', 'tb-120': 'ratatouille', 'tb-124': 'freekeh', 'tb-126': 'turnip' });
 // Owner 2026-12-05: hm-002 كبدة بالطحينة showed the tahini bowl with no liver; pinned to the existing liver-strips drawing (no new art).
 // Owner 2026-12-05: the 300 dishes that had no art of their own get their own drawings, one dish at a time (never the family).

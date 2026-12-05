@@ -3733,7 +3733,7 @@
    "green_onion"
   ],
   "defIds": [
-   "parsley"
+   "bulgur"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -3847,7 +3847,6 @@
    "mozzarella"
   ],
   "defIds": [
-   "fino",
    "mozzarella"
   ],
   "reviewed": false,
@@ -3942,7 +3941,6 @@
    "eggs"
   ],
   "defIds": [
-   "white_beans",
    "eggs"
   ],
   "reviewed": false,
@@ -4515,12 +4513,12 @@
   ],
   "reviewed": false,
   "hasContent": true,
+  "kind": "both",
   "dishType": "salad",
   "mealTypes": [
    "lunch",
    "dinner"
-  ],
-  "kind": "both"
+  ]
  },
  {
   "id": "hm-008",
@@ -4831,13 +4829,13 @@
   ],
   "reviewed": false,
   "hasContent": true,
+  "kind": "both",
   "dishType": "dip",
   "mealTypes": [
    "breakfast",
    "dinner",
    "snack"
-  ],
-  "kind": "both"
+  ]
  },
  {
   "id": "hm-029",
@@ -4892,12 +4890,12 @@
   ],
   "reviewed": false,
   "hasContent": true,
+  "kind": "side",
   "dishType": "salad",
   "mealTypes": [
    "lunch",
    "dinner"
-  ],
-  "kind": "side"
+  ]
  },
  {
   "id": "hm-034",
@@ -4911,13 +4909,13 @@
   ],
   "reviewed": false,
   "hasContent": true,
+  "kind": "side",
   "dishType": "dip",
   "mealTypes": [
    "breakfast",
    "dinner",
    "snack"
-  ],
-  "kind": "side"
+  ]
  },
  {
   "id": "hm-037",
@@ -5815,8 +5813,7 @@
    "rice"
   ],
   "defIds": [
-   "eggplant",
-   "minced_beef"
+   "eggplant"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -7208,8 +7205,8 @@
    "pasta"
   ],
   "defIds": [
-   "minced_beef",
-   "pasta"
+   "pasta",
+   "minced_beef"
   ],
   "reviewed": false,
   "hasContent": true,
@@ -10563,18 +10560,13 @@
   "defIds": [
    "rice"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "butter",
    "oil",
    "chicken",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "rice",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10589,6 +10581,11 @@
     "for": "مرق فراخ أو لحمة",
     "text": "مية سخنة مع مكعب مرقة أو مية سخنة بس"
    }
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10601,17 +10598,12 @@
   "defIds": [
    "minced_beef"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "minced_beef",
    "onion",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10622,6 +10614,11 @@
     "for": "أسياخ أو أعواد خشب",
     "text": "شكّلها أصابع وشوّيها على صينية الفرن أو طاسة"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10634,19 +10631,14 @@
   "defIds": [
    "beef"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "beef",
    "minced_beef",
    "tomato",
    "lemon",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10665,6 +10657,11 @@
     "for": "عصير ليمون",
     "text": "خل بدل الليمون"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10679,6 +10676,8 @@
    "chicken",
    "freekeh"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "freekeh",
@@ -10687,13 +10686,6 @@
    "tomato",
    "ghee",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "rice",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10708,6 +10700,11 @@
     "for": "سمن",
     "text": "زبدة أو زيت"
    }
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10722,6 +10719,8 @@
    "pigeon",
    "freekeh"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pigeon",
    "freekeh",
@@ -10729,13 +10728,6 @@
    "ghee",
    "oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stuffed",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10750,6 +10742,11 @@
     "for": "زيت",
     "text": "سمن أو زبدة"
    }
+  ],
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10762,24 +10759,24 @@
   "defIds": [
    "pigeon"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pigeon",
    "olive_oil",
    "minced_beef",
    "salt"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ],
   "swaps": [
    {
     "for": "زيت زيتون أو زبدة",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10792,19 +10789,14 @@
   "defIds": [
    "fish"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "mullet",
    "minced_beef",
    "salt",
    "lemon",
    "olive_oil"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fish",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10815,6 +10807,11 @@
     "for": "زيت زيتون للدهان",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10827,6 +10824,8 @@
   "defIds": [
    "artichoke"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "artichoke",
    "tomato_paste",
@@ -10835,13 +10834,6 @@
    "butter",
    "oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stew",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10856,6 +10848,11 @@
     "for": "زيت",
     "text": "سمن"
    }
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10871,6 +10868,8 @@
    "artichoke",
    "oil"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "artichoke",
    "lemon",
@@ -10878,18 +10877,16 @@
    "minced_beef",
    "salt"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ],
   "swaps": [
    {
     "for": "عصير ليمون للسلق",
     "text": "خل"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10903,6 +10900,8 @@
   "defIds": [
    "green_fava"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "green_fava",
    "minced_beef",
@@ -10910,13 +10909,6 @@
    "ghee",
    "water",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stew",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10931,6 +10923,11 @@
     "for": "مية سخنة",
     "text": "مرق"
    }
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10943,19 +10940,14 @@
   "defIds": [
    "lamb_ribs"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "lamb_ribs",
    "olive_oil",
    "garlic",
    "lemon",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -10966,6 +10958,11 @@
     "for": "عصير ليمون",
     "text": "خل"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -10978,19 +10975,14 @@
   "defIds": [
    "lamb_leg"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "lamb_leg",
    "garlic",
    "lemon",
    "olive_oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11005,6 +10997,11 @@
     "for": "ورق ألومنيوم أو كيس فرن",
     "text": "ورق زبدة مع صينية مغطّاة"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11018,19 +11015,14 @@
   "defIds": [
    "chicken"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "ghee",
    "onion",
    "garlic",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11041,6 +11033,11 @@
     "for": "بصلة مقطعة نصين (للسلق)",
     "text": "بصل بودرة"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11055,6 +11052,8 @@
    "chicken",
    "potato"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "potato",
@@ -11064,13 +11063,6 @@
    "salt",
    "onion",
    "broth"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11089,6 +11081,11 @@
     "for": "مية أو شوربة",
     "text": "شوربة فراخ"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11103,6 +11100,8 @@
    "beef",
    "peas"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "beef",
    "peas",
@@ -11112,13 +11111,6 @@
    "ghee",
    "salt",
    "water"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stew",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11137,6 +11129,11 @@
     "for": "مية مغلية",
     "text": "مرق"
    }
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11149,6 +11146,8 @@
   "defIds": [
    "lamb"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "lamb",
    "potato",
@@ -11160,13 +11159,6 @@
    "olive_oil",
    "salt",
    "water"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stew",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11197,6 +11189,11 @@
     "for": "مية مغلية",
     "text": "مرق"
    }
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11209,6 +11206,8 @@
   "defIds": [
    "mokhasi"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "mokhasi",
    "onion",
@@ -11216,13 +11215,6 @@
    "lemon",
    "oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stew",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11237,6 +11229,11 @@
     "for": "زيت",
     "text": "سمن"
    }
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11251,6 +11248,8 @@
    "chicken",
    "bread"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "bread",
@@ -11260,13 +11259,6 @@
    "lemon",
    "ghee",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11289,6 +11281,11 @@
     "for": "زيت أو سمن",
     "text": "زبدة"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11303,6 +11300,8 @@
   "defIds": [
    "trotters"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "trotters",
    "bread",
@@ -11311,13 +11310,6 @@
    "ghee",
    "oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "stew",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11340,6 +11332,11 @@
     "for": "خل تفاح",
     "text": "خل أبيض"
    }
+  ],
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11352,6 +11349,8 @@
   "defIds": [
    "turkey"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "turkey",
    "butter",
@@ -11361,12 +11360,6 @@
    "onion",
    "oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch"
   ],
   "swaps": [
    {
@@ -11393,6 +11386,10 @@
     "for": "زيت (لسلق الرز)",
     "text": "سمن"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
   ]
  },
  {
@@ -11409,6 +11406,8 @@
    "tahini",
    "pine_nuts"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "fish",
    "tahini",
@@ -11418,13 +11417,6 @@
    "olive_oil",
    "water",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fish",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11447,6 +11439,11 @@
     "for": "مية",
     "text": "مية باردة بالتحديد"
    }
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11459,6 +11456,8 @@
   "defIds": [
    "shrimp"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "shrimp",
    "olive_oil",
@@ -11466,13 +11465,6 @@
    "minced_beef",
    "honey",
    "tomato_paste"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fish",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11491,6 +11483,11 @@
     "for": "صلصة صويا",
     "text": "ملح"
    }
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11504,6 +11501,8 @@
   "defIds": [
    "squid"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "squid",
    "flour",
@@ -11511,13 +11510,6 @@
    "minced_beef",
    "lemon",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fried",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11532,6 +11524,11 @@
     "for": "عصير ليمون",
     "text": "خل"
    }
+  ],
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11545,6 +11542,8 @@
   "defIds": [
    "renga"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "renga",
    "tahini",
@@ -11558,13 +11557,6 @@
    "eggs",
    "oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "breakfast",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11603,6 +11595,11 @@
     "for": "زيت",
     "text": "زيت زيتون"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -11615,17 +11612,16 @@
   "defIds": [
    "mullet"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "mullet",
    "salt",
    "fish"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fish",
-  "mealTypes": [
-   "breakfast",
-   "lunch"
+  "curingDays": [
+   10,
+   14
   ],
   "swaps": [
    {
@@ -11637,9 +11633,10 @@
     "text": "ورق مناديل"
    }
   ],
-  "curingDays": [
-   10,
-   14
+  "dishType": "fish",
+  "mealTypes": [
+   "breakfast",
+   "lunch"
   ]
  },
  {
@@ -11655,6 +11652,8 @@
    "peas",
    "carrot"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "peas",
    "carrot",
@@ -11662,13 +11661,6 @@
    "oil",
    "water",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "rice",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11683,6 +11675,11 @@
     "for": "مية",
     "text": "مرق"
    }
+  ],
+  "dishType": "rice",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11695,6 +11692,8 @@
   "defIds": [
    "pasta"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pasta",
    "butter",
@@ -11702,13 +11701,6 @@
    "pepper",
    "water",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "pasta",
-  "mealTypes": [
-   "dinner",
-   "lunch"
   ],
   "swaps": [
    {
@@ -11727,6 +11719,11 @@
     "for": "مية",
     "text": "مرق"
    }
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+   "dinner",
+   "lunch"
   ]
  },
  {
@@ -11739,6 +11736,8 @@
   "defIds": [
    "potato"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "potato",
    "tomato",
@@ -11748,13 +11747,6 @@
    "ghee",
    "broth",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11777,6 +11769,11 @@
     "for": "شوربة لحمة",
     "text": "مية"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11789,6 +11786,8 @@
   "defIds": [
    "zucchini"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "zucchini",
    "pepper",
@@ -11796,13 +11795,6 @@
    "oil",
    "garlic",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11817,6 +11809,11 @@
     "for": "زيت",
     "text": "زيت زيتون"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11831,6 +11828,8 @@
    "eggplant",
    "tahini"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "eggplant",
    "tahini",
@@ -11840,13 +11839,6 @@
    "minced_beef",
    "olive_oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fried",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11865,6 +11857,11 @@
     "for": "زيت زيتون",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11877,6 +11874,8 @@
   "defIds": [
    "arugula"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "arugula",
    "tomato",
@@ -11884,13 +11883,6 @@
    "olive_oil",
    "lemon",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11909,6 +11901,11 @@
     "for": "عصير ليمون",
     "text": "خل"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11921,6 +11918,8 @@
   "defIds": [
    "beetroot"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "beetroot",
    "minced_beef",
@@ -11929,13 +11928,6 @@
    "olive_oil",
    "eggs",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -11954,6 +11946,11 @@
     "for": "خل أبيض",
     "text": "عصير ليمون"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -11966,6 +11963,8 @@
   "defIds": [
    "tahini"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "tahini",
    "cucumber",
@@ -11975,13 +11974,6 @@
    "water",
    "minced_beef",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12004,6 +11996,11 @@
     "for": "مية",
     "text": "مية باردة"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12016,19 +12013,14 @@
   "defIds": [
    "eggplant"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "eggplant",
    "garlic",
    "olive_oil",
    "sugar",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12043,6 +12035,11 @@
     "for": "سكر",
     "text": "عسل"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12057,6 +12054,8 @@
    "turnip",
    "beetroot"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "turnip",
    "beetroot",
@@ -12064,11 +12063,9 @@
    "sugar",
    "water"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "pickles"
+  "curingDays": [
+   5,
+   7
   ],
   "swaps": [
    {
@@ -12084,9 +12081,9 @@
     "text": "مية مغلية ومبرّدة"
    }
   ],
-  "curingDays": [
-   5,
-   7
+  "dishType": "generic",
+  "mealTypes": [
+   "pickles"
   ]
  },
  {
@@ -12099,6 +12096,8 @@
   "defIds": [
    "cucumber"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "cucumber",
    "salt",
@@ -12106,11 +12105,9 @@
    "sugar",
    "water"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "pickles"
+  "curingDays": [
+   1,
+   1
   ],
   "swaps": [
    {
@@ -12126,9 +12123,9 @@
     "text": "مية"
    }
   ],
-  "curingDays": [
-   1,
-   1
+  "dishType": "generic",
+  "mealTypes": [
+   "pickles"
   ]
  },
  {
@@ -12143,6 +12140,8 @@
    "carrot",
    "turnip"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "carrot",
    "turnip",
@@ -12152,11 +12151,9 @@
    "eggs",
    "garlic"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "pickles"
+  "curingDays": [
+   7,
+   10
   ],
   "swaps": [
    {
@@ -12176,9 +12173,9 @@
     "text": "مية فلتر"
    }
   ],
-  "curingDays": [
-   7,
-   10
+  "dishType": "generic",
+  "mealTypes": [
+   "pickles"
   ]
  },
  {
@@ -12193,6 +12190,8 @@
   "defIds": [
    "spinach"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "flour",
    "spinach",
@@ -12204,13 +12203,6 @@
    "minced_beef",
    "lemon",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "pastry",
-  "mealTypes": [
-   "breakfast",
-   "snack"
   ],
   "swaps": [
    {
@@ -12237,6 +12229,11 @@
     "for": "عصير ليمون",
     "text": "خل"
    }
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast",
+   "snack"
   ]
  },
  {
@@ -12251,6 +12248,8 @@
   "defIds": [
    "olives"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "puff_pastry",
    "mozzarella",
@@ -12258,13 +12257,6 @@
    "eggs",
    "white_cheese",
    "butter"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "pastry",
-  "mealTypes": [
-   "breakfast",
-   "snack"
   ],
   "swaps": [
    {
@@ -12279,6 +12271,11 @@
     "for": "زبدة (لدهن الوش والصينية)",
     "text": "زيت"
    }
+  ],
+  "dishType": "pastry",
+  "mealTypes": [
+   "breakfast",
+   "snack"
   ]
  },
  {
@@ -12291,6 +12288,8 @@
   "defIds": [
    "pasta"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pasta",
    "chicken",
@@ -12298,13 +12297,6 @@
    "minced_beef",
    "butter",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "soup",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12323,6 +12315,11 @@
     "for": "زبدة",
     "text": "سمن"
    }
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12339,6 +12336,8 @@
    "mushroom",
    "cream"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "mushroom",
@@ -12350,16 +12349,9 @@
    "garlic",
    "salt"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "soup",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ],
   "swaps": [
    {
-    "for": "كريمة طبخ (قشطة)",
+    "for": "كريمة طبخ",
     "text": "حليب مع معلقة دقيق زيادة"
    },
    {
@@ -12382,6 +12374,11 @@
     "for": "زيت",
     "text": "زبدة"
    }
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12395,6 +12392,8 @@
   "defIds": [
    "beef"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "beef",
    "carrot",
@@ -12403,13 +12402,6 @@
    "minced_beef",
    "olive_oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "soup",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12432,6 +12424,11 @@
     "for": "زيت زيتون",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "soup",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12446,6 +12443,8 @@
    "custom:pizza_dough",
    "mozzarella"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "mozzarella",
    "tomato_paste",
@@ -12454,13 +12453,6 @@
    "onion",
    "mushroom",
    "olive_oil"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12491,6 +12483,11 @@
     "for": "زيت زيتون",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12506,6 +12503,8 @@
    "mushroom",
    "custom:pizza_dough"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "mushroom",
    "mozzarella",
@@ -12513,13 +12512,6 @@
    "tomato_paste",
    "tomato",
    "olive_oil"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12542,6 +12534,11 @@
     "for": "زيت زيتون",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12558,6 +12555,8 @@
    "mushroom",
    "cream"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pasta",
    "mushroom",
@@ -12568,16 +12567,9 @@
    "garlic",
    "salt"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "pasta",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ],
   "swaps": [
    {
-    "for": "كريمة طبخ (قشطة)",
+    "for": "كريمة طبخ",
     "text": "حليب مع معلقة نشا"
    },
    {
@@ -12592,6 +12584,11 @@
     "for": "حليب",
     "text": "كريمة زيادة مع مية"
    }
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12606,6 +12603,8 @@
   "defIds": [
    "pasta"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pasta",
    "tomato_paste",
@@ -12616,20 +12615,13 @@
    "minced_beef",
    "salt"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "pasta",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ],
   "swaps": [
    {
     "for": "صلصة طماطم",
     "text": "طماطم مهروسة"
    },
    {
-    "for": "كريمة طبخ (قشطة)",
+    "for": "كريمة طبخ",
     "text": "لبن مع معلقة نشا"
    },
    {
@@ -12644,6 +12636,11 @@
     "for": "زيت",
     "text": "سمن"
    }
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12657,6 +12654,8 @@
   "defIds": [
    "pasta"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pasta",
    "tomato",
@@ -12665,13 +12664,6 @@
    "chili",
    "garlic",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "pasta",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12690,6 +12682,11 @@
     "for": "شطة مجروشة",
     "text": "فلفل أسود"
    }
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12705,6 +12702,8 @@
    "pasta",
    "cheddar_cheese"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "pasta",
    "cheddar_cheese",
@@ -12712,13 +12711,6 @@
    "butter",
    "flour",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "pasta",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12733,6 +12725,11 @@
     "for": "جبنة بارميزان مبشورة",
     "text": "شيدر زيادة"
    }
+  ],
+  "dishType": "pasta",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12746,6 +12743,8 @@
   "defIds": [
    "chicken"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "breadcrumbs",
@@ -12754,13 +12753,6 @@
    "minced_beef",
    "garlic",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fried",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12779,6 +12771,11 @@
     "for": "بصل مفروم",
     "text": "بصل بودرة"
    }
+  ],
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12793,6 +12790,8 @@
    "bread",
    "sujuk"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "sausage",
    "sujuk",
@@ -12805,14 +12804,11 @@
    "garlic",
    "salt"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "sandwich",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ],
   "swaps": [
+   {
+    "for": "زيت نباتي",
+    "text": "زيت زيتون"
+   },
    {
     "for": "مايونيز",
     "text": "زبادي"
@@ -12837,6 +12833,11 @@
     "for": "زيت زيتون",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12849,23 +12850,23 @@
   "defIds": [
    "potato"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "potato",
    "oil",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fried",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
     "for": "زيت للقلي",
     "text": "سمن"
    }
+  ],
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12879,6 +12880,8 @@
   "defIds": [
    "beef"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "beef",
    "butter",
@@ -12886,18 +12889,16 @@
    "garlic",
    "salt"
   ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ],
   "swaps": [
    {
     "for": "زيت زيتون",
     "text": "زيت عادي"
    }
+  ],
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12911,6 +12912,8 @@
   "defIds": [
    "chicken"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "breadcrumbs",
@@ -12920,13 +12923,6 @@
    "oil",
    "garlic",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fried",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -12949,6 +12945,11 @@
     "for": "زيت للقلي",
     "text": "سمن"
    }
+  ],
+  "dishType": "fried",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -12963,18 +12964,13 @@
    "bread",
    "turkey"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "bread",
    "cheddar_cheese",
    "mayonnaise",
    "tomato"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "sandwich",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13001,6 +12997,11 @@
     "for": "طماطم شرايح",
     "text": "خيار شرايح"
    }
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13016,6 +13017,8 @@
    "beef",
    "bread"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "beef",
    "bread",
@@ -13026,13 +13029,6 @@
    "garlic",
    "minced_beef",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "sandwich",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13051,6 +13047,11 @@
     "for": "سكر بني",
     "text": "سكر أبيض"
    }
+  ],
+  "dishType": "sandwich",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13065,6 +13066,8 @@
    "lettuce",
    "chicken"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "minced_beef",
    "chicken",
@@ -13074,13 +13077,6 @@
    "garlic",
    "salt",
    "oil"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13103,6 +13099,11 @@
     "for": "زيت للشوي",
     "text": "زبدة"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13115,6 +13116,8 @@
   "defIds": [
    "cabbage"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "cabbage",
    "carrot",
@@ -13125,13 +13128,6 @@
    "eggs",
    "lemon",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13162,6 +13158,11 @@
     "for": "عصير ليمون",
     "text": "خل"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13177,6 +13178,8 @@
    "white_cheese",
    "cucumber"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "tomato",
    "cucumber",
@@ -13185,13 +13188,6 @@
    "olive_oil",
    "lemon",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "salad",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13218,6 +13214,11 @@
     "for": "عصير ليمون",
     "text": "خل"
    }
+  ],
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13230,6 +13231,8 @@
   "defIds": [
    "salmon"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "salmon",
    "olive_oil",
@@ -13237,13 +13240,6 @@
    "dill",
    "minced_beef",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fish",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13258,6 +13254,11 @@
     "for": "شبت طازج",
     "text": "زعتر مجفف"
    }
+  ],
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13273,6 +13274,8 @@
    "sushi_rice",
    "nori"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "sushi_rice",
    "nori",
@@ -13282,13 +13285,6 @@
    "sugar",
    "water",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13307,6 +13303,11 @@
     "for": "سكر",
     "text": "عسل"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13321,6 +13322,8 @@
    "chicken",
    "cashew"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "chicken",
    "cashew",
@@ -13332,13 +13335,6 @@
    "water",
    "garlic",
    "salt"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13353,6 +13349,11 @@
     "for": "بصل مقطع",
     "text": "بصل بودرة"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13368,18 +13369,13 @@
    "sujuk",
    "flour"
   ],
+  "reviewed": true,
+  "hasContent": true,
   "reqIds": [
    "flour",
    "sujuk",
    "mozzarella",
    "tomato"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ],
   "swaps": [
    {
@@ -13402,6 +13398,11 @@
     "for": "بصل أبيض شرايح",
     "text": "بصل أخضر"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "lunch",
+   "dinner"
   ]
  },
  {
@@ -13414,14 +13415,10 @@
   "defIds": [
    "lemon"
   ],
-  "reqIds": [
-   "lemon"
-  ],
   "reviewed": true,
   "hasContent": true,
-  "dishType": "generic",
-  "mealTypes": [
-   "pickles"
+  "reqIds": [
+   "lemon"
   ],
   "swaps": [
    {
@@ -13432,6 +13429,724 @@
     "for": "مية مغلية",
     "text": "مية مغلية"
    }
+  ],
+  "dishType": "generic",
+  "mealTypes": [
+   "pickles"
+  ]
+ },
+ {
+  "id": "eg-582",
+  "name": "شكشوكة بالكوسة في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "tomato",
+   "pepper",
+   "zucchini",
+   "onion"
+  ],
+  "defIds": [
+   "zucchini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-583",
+  "name": "زبادي بالشوفان والتفاح والقرفة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "yogurt"
+  ],
+  "defIds": [
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "generic",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-584",
+  "name": "فول بالسبانخ والليمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "fava",
+   "spinach",
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "fava",
+   "spinach"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-585",
+  "name": "كفتة دجاج مشوية بالزبادي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "minced_beef",
+   "onion",
+   "yogurt",
+   "cucumber"
+  ],
+  "defIds": [
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-586",
+  "name": "صينية فراخ بالليمون والأعشاب مع خضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "zucchini",
+   "carrot",
+   "pepper",
+   "onion"
+  ],
+  "defIds": [
+   "chicken"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-587",
+  "name": "بلطي مشوي بالليمون والزعتر",
+  "cuisine": "مصري",
+  "coreIds": [
+   "tilapia"
+  ],
+  "defIds": [
+   "tilapia"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-588",
+  "name": "سلطة حمص بالخيار والنعناع",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chickpeas",
+   "cucumber",
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "chickpeas",
+   "cucumber"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-589",
+  "name": "شوربة الشعير بالخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "carrot",
+   "celery",
+   "onion",
+   "tomato"
+  ],
+  "defIds": [
+   "carrot",
+   "celery"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-590",
+  "name": "متبل الكوسة المشوية بالطحينة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "yogurt"
+  ],
+  "defIds": [
+   "zucchini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-591",
+  "name": "قرنبيط مشوي بالبابريكا والليمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cauliflower"
+  ],
+  "defIds": [
+   "cauliflower"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "side",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-592",
+  "name": "شوفان باللبن والموز والقرفة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "milk",
+   "oats",
+   "banana"
+  ],
+  "defIds": [
+   "milk",
+   "oats"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "generic",
+  "mealTypes": [
+   "breakfast"
+  ]
+ },
+ {
+  "id": "eg-593",
+  "name": "طعمية مشوية بالفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chickpeas",
+   "onion"
+  ],
+  "defIds": [
+   "chickpeas",
+   "onion"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-594",
+  "name": "بيض مخبوز بالكوسة والبابريكا",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggs",
+   "zucchini",
+   "pepper",
+   "onion",
+   "milk"
+  ],
+  "defIds": [
+   "eggs",
+   "zucchini"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "eggs",
+  "mealTypes": [
+   "breakfast",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-598",
+  "name": "كاري فراخ بالزبادي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chicken",
+   "yogurt",
+   "onion",
+   "tomato"
+  ],
+  "defIds": [
+   "chicken",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-600",
+  "name": "سلطة تونة بالفاصوليا البيضا والليمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "tuna",
+   "white_beans",
+   "tomato",
+   "cucumber",
+   "onion"
+  ],
+  "defIds": [
+   "white_beans",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-601",
+  "name": "سلطة عدس بالليمون والكمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "tomato",
+   "cucumber",
+   "onion"
+  ],
+  "defIds": [
+   "lentils"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-602",
+  "name": "باذنجان مشوي بالطحينة والليمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "yogurt"
+  ],
+  "defIds": [
+   "eggplant"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-603",
+  "name": "طاجن جمبري بالطماطم في الفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "shrimp",
+   "tomato",
+   "pepper",
+   "onion"
+  ],
+  "defIds": [
+   "shrimp",
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "fish",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-604",
+  "name": "طاجن عدس بالخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "lentils",
+   "tomato",
+   "onion",
+   "carrot",
+   "pepper"
+  ],
+  "defIds": [
+   "lentils"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "legumes",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-605",
+  "name": "حمص بالشمندر",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chickpeas",
+   "beetroot"
+  ],
+  "defIds": [
+   "chickpeas",
+   "beetroot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-606",
+  "name": "زبادي بالجزر والكمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "yogurt",
+   "carrot"
+  ],
+  "defIds": [
+   "yogurt",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-607",
+  "name": "متبل الفلفل المشوي بالزبادي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "pepper",
+   "yogurt"
+  ],
+  "defIds": [
+   "pepper",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-608",
+  "name": "سلطة كرنب وجزر بالليمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cabbage",
+   "carrot"
+  ],
+  "defIds": [
+   "cabbage",
+   "carrot"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-609",
+  "name": "سلطة فاصوليا خضرا بالثوم والليمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "green_beans",
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "green_beans"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-610",
+  "name": "سلطة برغل بالخضار والأعشاب",
+  "cuisine": "مصري",
+  "coreIds": [
+   "bulgur",
+   "parsley",
+   "tomato",
+   "cucumber",
+   "onion"
+  ],
+  "defIds": [
+   "bulgur"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "salad",
+  "mealTypes": [
+   "lunch",
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-611",
+  "name": "شوربة كرنب بالخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cabbage",
+   "carrot",
+   "onion",
+   "tomato",
+   "celery"
+  ],
+  "defIds": [
+   "cabbage"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-612",
+  "name": "شوربة بامية بالطماطم والليمون",
+  "cuisine": "مصري",
+  "coreIds": [
+   "okra",
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-613",
+  "name": "شوربة طماطم بالريحان",
+  "cuisine": "مصري",
+  "coreIds": [
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "tomato"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "soup",
+  "mealTypes": [
+   "dinner"
+  ]
+ },
+ {
+  "id": "eg-614",
+  "name": "خضار مشوية مشكلة",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "pepper",
+   "eggplant",
+   "carrot",
+   "onion"
+  ],
+  "defIds": [
+   "zucchini",
+   "pepper"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-615",
+  "name": "بامية مشوية بالفرن",
+  "cuisine": "مصري",
+  "coreIds": [
+   "okra"
+  ],
+  "defIds": [
+   "okra"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "grill",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-616",
+  "name": "قرنبيط مهروس بالزبادي",
+  "cuisine": "مصري",
+  "coreIds": [
+   "cauliflower",
+   "yogurt"
+  ],
+  "defIds": [
+   "cauliflower",
+   "yogurt"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "dip",
+  "mealTypes": [
+   "breakfast",
+   "dinner",
+   "snack"
+  ]
+ },
+ {
+  "id": "eg-617",
+  "name": "كاري حمص بالسبانخ",
+  "cuisine": "مصري",
+  "coreIds": [
+   "chickpeas",
+   "spinach",
+   "onion",
+   "tomato"
+  ],
+  "defIds": [
+   "chickpeas",
+   "spinach"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-618",
+  "name": "طاجن كوسة بالحمص والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "chickpeas",
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "zucchini",
+   "chickpeas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-620",
+  "name": "كوسة محشية بالبرغل والخضار",
+  "cuisine": "مصري",
+  "coreIds": [
+   "zucchini",
+   "bulgur",
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "zucchini",
+   "bulgur"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stuffed",
+  "mealTypes": [
+   "lunch"
+  ]
+ },
+ {
+  "id": "eg-621",
+  "name": "طاجن باذنجان بالحمص والطماطم",
+  "cuisine": "مصري",
+  "coreIds": [
+   "eggplant",
+   "chickpeas",
+   "tomato",
+   "onion"
+  ],
+  "defIds": [
+   "eggplant",
+   "chickpeas"
+  ],
+  "reviewed": false,
+  "hasContent": true,
+  "dishType": "stew",
+  "mealTypes": [
+   "lunch"
   ]
  }
 ]

@@ -1272,6 +1272,16 @@
    "sug": 0
   },
   {
+   "match": "فلفل رومي|فلفل الوان|فلفل حلو",
+   "usda": "Peppers, sweet, red, raw (bell pepper - beats the رومي cheese pattern on length)",
+   "kcal": 26,
+   "fat": 0.2,
+   "sat": 0,
+   "na": 4,
+   "fib": 1.7,
+   "sug": 0
+  },
+  {
    "match": "فلفل",
    "usda": "Peppers, sweet, red, raw",
    "kcal": 26,

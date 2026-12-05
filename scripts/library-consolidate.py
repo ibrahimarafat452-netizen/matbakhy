@@ -21,8 +21,13 @@ for did in order + new_ids:
     if not os.path.exists(path):
         out.append(oldById[did]); continue  # index-only seed row (not serveable)
     d = json.load(open(path)); e = oldById.get(did, {})
+    # A dish that already carries a type keeps it: the rules have moved since those rows were written, and a
+    # regenerate must not re-type 54 shipped dishes (dessert -> fried, salad -> pastry). The classifier fills gaps.
+    keep_t, keep_m = d.get('dishType'), d.get('mealTypes')
     t, m = cl.classify({'id': did, 'name': d['name']})
+    if keep_t: t, m = keep_t, (keep_m or m or ['lunch'])
     if not t and e.get('name'): t, m = cl.classify({'id': did, 'name': e['name']})  # the seed spelling can differ from the dish file spelling (كوسا/كوسة)
+    if not t and e.get('dishType'): t, m = e['dishType'], (e.get('mealTypes') or ['lunch'])  # a name no rule types keeps the classification it already had instead of losing it
     d['coreIds'] = d.get('coreIds') or e.get('coreIds') or []
     if e.get('cuisine') or d.get('cuisine'): d['cuisine'] = d.get('cuisine') or e['cuisine']
     for k in ('dishType', 'mealTypes'): d.pop(k, None)
@@ -38,11 +43,14 @@ for did in order + new_ids:
     # owner rule 2026-12-04: only an ingredient the reviewer gave a substitute for may be missing.
     swaps = []
     for ing in d.get('recipe', {}).get('ingredients', []):
-        t = (ing.get('substitute') or '').strip()
-        if not t or ing.get('optional'): continue
+        sub = (ing.get('substitute') or '').strip()
+        if not sub or ing.get('optional'): continue
         n = (ing.get('name') or '').strip()
-        if n: swaps.append({'for': n, 'text': t})
+        if n: swaps.append({'for': n, 'text': sub})
     row.update({'coreIds': d['coreIds'], 'reviewed': d['reviewed'], 'hasContent': True})
+    for k in ('kind', 'reqIds', 'curingDays'):  # written by other passes, never recomputed here
+        v = d.get(k) if d.get(k) is not None else e.get(k)
+        if v is not None: row[k] = v
     if swaps: row['swaps'] = swaps[:16]
     if t: row['dishType'] = t; row['mealTypes'] = m
     out.append(row)

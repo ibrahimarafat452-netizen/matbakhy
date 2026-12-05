@@ -8,7 +8,7 @@ import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
 import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore } from './library';
 import { rankDishes } from './scoring';
-import type { LibraryIndexEntry } from '../../src/contract/library';
+import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
 import { ProviderHealth } from './state';
 import { t } from '../../src/lib/strings';
@@ -208,8 +208,11 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   let libraryMore: Recipe[] = [];
   if (!invent && env.LIBRARY_ENABLED === '1') {
     try {
+      // A chip is a filter on every library path, the strong hit included (QA 2026-12-05: كبدة + «اقتصادي» served a dish
+      // that is neither). A dish that fails a selected chip is not a candidate at all.
+      const fitsChip = (e: Parameters<typeof fitsPrefs>[0]) => !clean.preferences || fitsPrefs(e, clean.preferences);
       const entry = matchLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1');
-      if (entry) libraryHit = await loadLibraryDish(env, entry.id, deps.libraryDishes, entry);
+      if (entry && fitsChip(entry)) libraryHit = await loadLibraryDish(env, entry.id, deps.libraryDishes, entry);
       if (env.LIBRARY_MULTI === '1') {
         // first page: 8 ready + 6 near (unchanged). A «غيّرهم» press (names already shown are excluded) walks the REST of the ordered list:
         // whatever is still ready first, then missing 1-2. The 3+ tier is cancelled (owner ruling 2026-12-04): past that, the next press is Sundus.
@@ -249,12 +252,12 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         const byId = new Map([...strongDishes, ...nearDishes].map((r) => [r.id, r] as const));
         const orderedAll = servedOrder.map((e) => byId.get(e.id)).filter((r): r is Recipe => !!r);
         const all = !paging && orderedAll.length ? orderedAll : [...strongDishes, ...nearDishes]; // paging keeps the ready-first zone order
-        if (all.length) { libraryHit = all[0]!; libraryMore = all.slice(1); } else if (clean.preferences?.hearty) libraryHit = null; // «سفرة»: nothing hearty fits, so no lighter dish sneaks in
+        if (all.length) { libraryHit = all[0]!; libraryMore = all.slice(1); } else libraryHit = null; // nothing fits the chips (or «سفرة»): no lighter or unfit dish sneaks in
       }
       // Nothing matched on ingredients: the cook may have typed a DISH name («سمبوسه», «سمبوسك», «محشى»). Answer with
       // the reviewed dish of that name before any provider is asked, so a typo can never become a fabricated plate.
       if (!libraryHit) {
-        const named = dishNameLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 6);
+        const named = dishNameLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 6).filter(fitsChip);
         if (named.length) {
           const dishes = (await Promise.all(named.map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
           if (dishes.length) { libraryHit = dishes[0]!; libraryMore = dishes.slice(1); }
@@ -407,6 +410,16 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // Library first (design agreed with the owner via main): strong match, then missing 1-2. When the library has
   // nothing usable the request goes to AI and costs one of the 3/day - the 3+ «needs shopping» tier is cancelled
   // (owner ruling 2026-12-04), so there is no closest-dish exit on the normal path.
+  // A chip is a filter, not a hint (QA 2026-12-05): with «اقتصادي» on, a liver-only fridge was answered with كفتة داوود باشا
+  // and تشيلي باللحمة - dishes that are neither liver nor economy - because the empty library fell through to the AI, which
+  // knows nothing about the tag. Nothing fits the chip is the honest answer: say it, show no dish, and refund the generation.
+  const chipOn = !!(clean.preferences?.healthy || clean.preferences?.quick || clean.preferences?.economy);
+  if (chipOn && !invent && env.LIBRARY_ENABLED === '1') {
+    await r.refund();
+    const hint = clean.preferences?.economy ? t.api.economyNoneHint : clean.preferences?.quick ? t.api.quickNoneHint : t.api.healthyNoneHint;
+    log('generate', { requestId, outcome: 'chip-empty', ms: now() - started });
+    return fail('NO_VALID_RECIPES', 422, { hint });
+  }
   if (!invent && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') {
     // nothing in the library: fall through to the chain. The reservation stays counted - this is a real generation.
     log('generate', { requestId, outcome: 'library-empty-ai', ms: now() - started });
