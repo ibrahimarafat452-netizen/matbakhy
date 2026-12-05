@@ -18,7 +18,7 @@ describe('dish tips use one masculine/neutral address form', () => {
     const bad: string[] = [];
     for (const d of dishes) for (const t of d.recipe.tips ?? []) {
       for (const w of words(t)) if (FEM.has(w) && !NEUTRAL_OR_NOUN.has(w)) bad.push(`${d.id}: ${w}`);
-      if (/انتِ|انتي /.test(t)) bad.push(`${d.id}: انتِ`);
+      if (/(^|[^\u0621-\u0652])(انتِ|انتي )/.test(t)) bad.push(`${d.id}: انتِ`);
       if (/واخدة|شداد/.test(t)) bad.push(`${d.id}: feminine adjective`);
     }
     expect(bad).toEqual([]);
