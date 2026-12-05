@@ -26,12 +26,12 @@ describe('a meal word answers with the meal', () => {
   });
 
   it('counts the dishes of each meal (the number the sheet prints)', () => {
-    expect(mealDishes(index, 'breakfast').length).toBe(110);
+    expect(mealDishes(index, 'breakfast').length).toBe(109); // mt-109 بيتزا فراخ على العيش moved breakfast -> lunch/dinner in Ibrahim's corrections
     const bf = index.filter((e) => e.hasContent !== false && (e.mealTypes ?? []).includes('breakfast') && e.dishType !== 'dessert').length;
     expect(mealDishes(index, 'breakfast').length).toBe(bf); // breakfast tags minus the dessert-typed
     expect(mealDishes(index, 'breakfast').some((e) => e.dishType === 'dessert')).toBe(false);
-    expect(mealDishes(index, 'lunch').length).toBe(453);
-    expect(mealDishes(index, 'dinner').length).toBe(316);
+    expect(mealDishes(index, 'lunch').length).toBe(454);
+    expect(mealDishes(index, 'dinner').length).toBe(317);
     expect(mealDishes(index, 'snack').length).toBe(60);
     expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
@@ -40,7 +40,7 @@ describe('a meal word answers with the meal', () => {
   it('«عشاء» answers with dinner dishes and says how many there are', () => {
     const hits = searchDishesDetailed(index, 'عشاء', 6);
     expect(hits.hits.length).toBe(6);
-    expect(total('عشاء')).toBe(316);
+    expect(total('عشاء')).toBe(317);
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
   });
@@ -56,7 +56,7 @@ describe('a meal word answers with the meal', () => {
   it('a bare meal word follows the owner order, not a name hit', () => {
     // Ibrahim (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, in turn, and a dessert never shows
     expect(names('فطار').slice(0, 5)).toEqual(['فول شامي', 'طعمية', 'بيض بالسجق', 'جبنة قديمة بالطماطم', 'فطير مشلتت']);
-    expect(total('فطار')).toBe(110);
+    expect(total('فطار')).toBe(109);
   });
 
   it('a meal word plus a word narrows inside the meal', () => {
@@ -64,7 +64,7 @@ describe('a meal word answers with the meal', () => {
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     expect(hits.hits.length).toBeGreaterThan(0);
     for (const h of hits.hits) { expect(dinner.has(h.id)).toBe(true); expect(h.name).toContain('فراخ'); }
-    expect(hits.meal?.total).toBe(35);
+    expect(hits.meal?.total).toBe(36); // 36 after mt-109 moved into dinner
   });
 
   it('«فطور» no longer answers with mushroom dishes (فطر)', () => {
