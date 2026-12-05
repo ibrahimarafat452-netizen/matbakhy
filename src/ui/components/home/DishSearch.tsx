@@ -62,8 +62,13 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     const el = listRef.current;
     if (!el) return;
     const calc = () => {
-      const rowH = (rowRef.current?.offsetHeight ?? 52) + 8; // the row plus the gap-2 between rows
-      const n = Math.max(3, Math.floor((el.clientHeight + 8) / rowH));
+      // the row PITCH (row + the gap-2 under it) is what decides how many fit; offsetHeight of the li under-reports it by a
+      // few pixels because the button inside sits on a baseline, so the pitch is measured from two real rows when there are
+      // two (main 2026-12-05)
+      const lis = el.querySelectorAll('li');
+      const h0 = lis[0] ? lis[0].getBoundingClientRect().height : 50;
+      const pitch = lis.length > 1 ? lis[1]!.getBoundingClientRect().top - lis[0]!.getBoundingClientRect().top : h0 + 8;
+      const n = Math.max(3, Math.floor((el.clientHeight + 8) / (pitch || h0 + 8)));
       setPerPage((p) => (p === n ? p : n));
     };
     calc();
