@@ -176,8 +176,13 @@ function rank(index: DishEntry[], query: string): DishHit[] {
   return kept.sort((a, b) => b.score - a.score || addsProtein(a.name) - addsProtein(b.name) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
 }
 
+/** Owner 2026-12-05 (Ibrahim, via main): inside a meal the cook is looking for dinner, not for mezze - a main dish first,
+ *  then a soup, then a starter/salad/dip, and a side last; the shortest name leads inside each group. */
+const TYPE_RANK: Record<string, number> = { soup: 1, salad: 2, dip: 2, side: 3 };
+const rankOf = (e: DishEntry) => TYPE_RANK[e.dishType ?? ''] ?? 0;
+
 /** A meal word answers with the meal's dishes: a dish whose NAME carries the typed words comes first, then the rest of
- *  the meal, shortest name first, so the six rows the sheet shows are the plainest dishes of that meal. */
+ *  the meal, mains before soups before starters before sides, shortest name first. */
 function searchMeal(index: DishEntry[], query: string, type: MealType, limit: number): { hits: DishHit[]; total: number } {
   const pool = mealDishes(index, type);
   const rest = mealRest(query);
@@ -187,7 +192,7 @@ function searchMeal(index: DishEntry[], query: string, type: MealType, limit: nu
   if (rest) for (const h of rank(pool, rest)) keep(h);
   const head = [...named.values()].sort((a, b) => b.score - a.score || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'));
   const filler = pool.filter((e) => !named.has(e.id))
-    .sort((a, b) => a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
+    .sort((a, b) => rankOf(a) - rankOf(b) || a.name.length - b.name.length || a.name.localeCompare(b.name, 'ar'))
     .map((e) => ({ id: e.id, name: e.name, score: 40, via: 'meal' as const }));
   // total: how many dishes this meal word actually has, so the sheet can say «فطار · 115 طبق» instead of six silent rows
   const total = rest ? head.length : pool.length;

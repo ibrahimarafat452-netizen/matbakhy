@@ -42,6 +42,14 @@ describe('a meal word answers with the meal', () => {
     for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
   });
 
+  it('inside a meal a main dish leads, then soup, then starters, then sides', () => {
+    const late = new Set(['soup', 'salad', 'dip', 'side']);
+    for (const q of ['عشاء', 'غدا', 'فطار', 'حلويات']) {
+      const hits = searchDishesDetailed(index, q, 6).hits;
+      for (const h of hits) expect(late.has(index.find((e) => e.id === h.id)?.dishType ?? '')).toBe(false);
+    }
+  });
+
   it('a dish whose NAME carries the word comes before the rest of the meal', () => {
     expect(names('فطار')[0]).toBe('فطار بسطرمة وجبنة رومي');
     expect(total('فطار')).toBe(115);
