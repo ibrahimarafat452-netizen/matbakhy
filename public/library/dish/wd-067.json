@@ -8,8 +8,8 @@
     "dishType": "fried",
     "servings": 5,
     "prepTimeMinutes": 50,
-    "cookTimeMinutes": 0,
-    "totalTimeMinutes": 50,
+    "cookTimeMinutes": 10,
+    "totalTimeMinutes": 60,
     "difficulty": "medium",
     "ingredients": [
       {

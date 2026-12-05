@@ -21,6 +21,12 @@ describe('library data', () => {
       .map((s) => `${d.id} ${d.name}: ${s.instruction.slice(0, 60)}`));
     expect(bad).toEqual([]);
   });
+  it('never lists 0 minutes of cooking on a dish whose own steps fry, bake, boil or simmer (reviewer 4 2026-12-05)', () => {
+    const COOK = /(اقلي|اقلى|قلّب.*زيت|سخّن.*زيت|حمّر|اخبز|ادخل الفرن|اسلق|اتسلق|سلق|شوح|شوّح|اسبك|اتسبك|اطبخ)/;
+    const bad = dishes.filter((d) => d.recipe.cookTimeMinutes === 0 && d.recipe.steps.some((s) => COOK.test(s.instruction)))
+      .map((d) => `${d.id} ${d.name}`);
+    expect(bad).toEqual([]);
+  });
   it('writes الثوم, never التوم', () => {
     const bad = dishes.filter((d) => JSON.stringify(d).includes('التوم')).map((d) => d.id);
     expect(bad).toEqual([]);
