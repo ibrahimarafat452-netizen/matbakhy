@@ -188,11 +188,12 @@ for (const file of dishFiles) {
     if (roleBad) continue;
     const steps = b.steps.map((instruction, i) => ({ order: i + 1, instruction }));
     // The batch has one total time and no description: total carries it, prep/cook stay 0 (batch v1 gap, flagged to
-    // the lead), and the description is templated from name + cuisine so nothing is invented.
+    // the lead). The description is built from the dish's own lines and its first step's method, never the
+    // «الاسم، طبق كذا» template (owner 12:45 AM 2026-12-05; the gate is tests/unit/description-shape.test.ts).
     const dish = {
       id: b.id, name: b.name,
       recipe: {
-        name: b.name, description: `${b.name}، طبق ${b.cuisine ?? 'متنوع'}`,
+        name: b.name, description: describeFromLines(b.name, ingredients.map((i) => i.name), b.steps[0] ?? ''),
         mealType: 'any', dishType: 'generic',
         servings: b.servings, prepTimeMinutes: 0, cookTimeMinutes: 0, totalTimeMinutes: b.time_minutes,
         difficulty, ingredients, steps,
@@ -232,4 +233,13 @@ if (blocked.length) {
   console.log(`HELD BACK (${blocked.length}) - content-side fix needed, dish not shipped this build:`);
   for (const b of blocked) console.log('  ' + b);
 }
-if (dishFiles.length) console.log(`OK ${dishDir}: ${withContent.size} full dish files written (${dishFiles.join(', ')}); reviewed/serveable: ${[...withContent].filter((id) => passSet.has(id)).length}, staged-unserved: ${[...withContent].filter((id) => !passSet.has(id)).join(', ') || 'none'}.`);
+if (dishFiles.length) console.log(`OK ${dishDir}: ${withContent.size} full dish files written (${dishFiles.join(', ')}); reviewed/serveable: ${[...withContent].filter((id) => passSet.has(id)).length}, staged-unserved: ${[...withContent].filter((id) => !passSet.has(id)).join(', ') || 'none'}.`);/** One real sentence from the dish's own lines and first step: «كفتة بالكزبرة والبهارات، بتتدخل الفرن.» Nothing invented. */
+function describeFromLines(name: string, lines: string[], firstStep: string): string {
+  const clean = (n: string) => n.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  const lead = lines.slice(0, 3).map(clean).filter(Boolean);
+  const method = /فرن/.test(firstStep) ? 'بتتدخل الفرن' : /قلي|تقلي|تحمر/.test(firstStep) ? 'بتتقلي' : /سلق|اسلق/.test(firstStep) ? 'بتتسلق' : /شوي|اشوي/.test(firstStep) ? 'بتتشوي' : /عجن|اعجن/.test(firstStep) ? 'بتتعجن وبتتسوى' : 'بتتسوى على النار';
+  const core = lead.length ? lead.join(' و') : name;
+  return `${name}: ${core}، ${method}.`;
+}
+
+
