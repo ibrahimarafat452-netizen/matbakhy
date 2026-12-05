@@ -12,7 +12,7 @@ const head = async (p) => {
   const body = await r.text();
   const low = body.slice(0, 400).toLowerCase();
   return { status: r.status, type: (r.headers.get('content-type') || '').split(';')[0], cache: r.headers.get('cache-control') || '',
-    shell: low.includes('<!doctype html'), appshell: low.includes('dir="rtl"') && low.includes('/assets/') };
+    shell: low.includes('<!doctype html'), appshell: low.includes('dir="rtl"') && body.length > 5000 };
 };
 const fail = (m) => { bad++; console.log('FAIL ' + m); };
 for (const p of ROUTES) {

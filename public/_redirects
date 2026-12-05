@@ -2,23 +2,23 @@
 # package.json, a .map - falls through to 404.html with a 404 and no immutable header. Before this, Cloudflare Pages answered
 # every unknown path with the shell at 200, and /assets/* carried cache-control immutable for a year: one stale chunk
 # reference bricked that device until its caches were cleared.
-/fridge /index.html 200
-/fageny /index.html 200
-/stove /index.html 200
-/daftar /index.html 200
-/loading /index.html 200
-/results /index.html 200
-/favorites /index.html 200
-/history /index.html 200
-/settings /index.html 200
-/credits /index.html 200
-/ingredients /index.html 200
-/map /index.html 200
-/search /index.html 200
-/cook/:id /index.html 200
-/cook/* /index.html 200
-/recipe/:id /index.html 200
-/recipe/* /index.html 200
+/fridge / 200
+/fageny / 200
+/stove / 200
+/daftar / 200
+/loading / 200
+/results / 200
+/favorites / 200
+/history / 200
+/settings / 200
+/credits / 200
+/ingredients / 200
+/map / 200
+/search / 200
+/cook/:id / 200
+/cook/* / 200
+/recipe/:id / 200
+/recipe/* / 200
 
 # the removed duplicate dish: any stale link lands on the app, not on a cached file (main 2026-12-04)
 /library/dish/mt-081.json / 301
