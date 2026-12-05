@@ -67,9 +67,13 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       setPerPage((p) => (p === n ? p : n));
     };
     calc();
+    // the first pass can land before the row has its final height (a web font settles a frame later), so measure again
+    // once the layout is in: without this a small screen kept six rows and cut the sixth (main 2026-12-05)
+    const raf = requestAnimationFrame(calc);
+    const later = window.setTimeout(calc, 150);
     const ro = new ResizeObserver(calc);
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => { cancelAnimationFrame(raf); window.clearTimeout(later); ro.disconnect(); };
   }, [hits.length, q, perPage, paged]);
 
   const open = async (id: string, confirmed = false) => {
