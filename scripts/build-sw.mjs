@@ -400,5 +400,3 @@ try {
   process.exit(1);
 }
 console.log(`sw.js written: version ${version}, precache ${2 + files.length - 1} entries`);
-// handover proof run: this comment is part of the worker version by design.
-// worker-version bump for the handover proof, second run.
