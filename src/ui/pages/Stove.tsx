@@ -263,6 +263,10 @@ export default function Stove() {
             <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <CardArt key={r.id} src={rowImgs[i] ?? ""} />
+              {/* main 2026-12-05: a saved dish shows a badge on the drawing's top corner - the corner the «ناقصك»
+                  chip at the card's floor never reaches - so the heart is visible while scrolling past the stove,
+                  not only inside the opened sheet. Decoration: px, never rem, so the phone's text size cannot grow it. */}
+              {isFav(r.id) && <><span className="fav" aria-hidden>♥</span><span className="sr-only">{S.favorites.title}</span></>}
               <div className="nm">{cardTitle(r)}</div>
               {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{(r.optionalAdditions ?? []).join(' و')}</span>}
               {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
