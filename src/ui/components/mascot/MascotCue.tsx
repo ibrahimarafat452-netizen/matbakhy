@@ -47,7 +47,7 @@ export function MascotCue({ moment, className = '', inView = false, floatClass, 
     <div ref={ref} data-testid="mascot" data-moment={moment} data-shown={shown ? '1' : '0'} className={`${/\b(absolute|fixed)\b/.test(className) ? '' : 'relative'} ${cfg.place === 'inline' ? className : ''}`} style={{ width: w, height: h }}>
       <AnimatePresence>
         {shown && (
-          <motion.button key={moment} type="button" aria-label="اقفل الرسالة" onClick={hide} className="pointer-events-auto absolute inset-0 block select-none bg-transparent p-0 outline-none [-webkit-tap-highlight-color:transparent] focus:outline-none" style={{ transformOrigin: '50% 100%' }}
+          <motion.button key={moment} type="button" aria-hidden="true" tabIndex={-1} onClick={hide} className="pointer-events-auto absolute inset-0 block select-none bg-transparent p-0 outline-none [-webkit-tap-highlight-color:transparent] focus:outline-none" style={{ transformOrigin: '50% 100%' }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.88 }} animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92, transition: { duration: 0.22 } }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             <img src={MASCOT.src[cfg.pose]} alt="" width={w} height={h} draggable={false} decoding="async" className={"block h-full w-full" + (reduce ? "" : " m-bob")} />

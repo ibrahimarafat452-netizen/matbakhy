@@ -54,7 +54,7 @@ export default function Daftar() {
     <div ref={ref} className={`daftar-stage${slamming ? ' slamming' : ''}`} role="region" aria-label={S.daftar.title} onTouchStart={(e) => { tx0.current = e.touches[0]!.clientX; }} onTouchEnd={(e) => swipeEnd(e.changedTouches[0]!.clientX)}>
       <img className="art" src="/art/scene/daftar-2x.webp" alt="" draggable={false} />
       <div className="lightpulse" aria-hidden />
-      <button type="button" className="back" onClick={() => nav('/')}>{S.daftar.back} ↩</button>
+      <button type="button" className="back" aria-label={S.daftar.back} onClick={() => nav('/')}>{S.daftar.back} ↩</button>
       <div className="title">{S.daftar.title}</div>
       {WORLD && <div className="plate" style={UX2 ? { bottom: 8 } : { top: 0.955 * IH * g.s - g.oy }}>{S.app.credit}</div>}
 

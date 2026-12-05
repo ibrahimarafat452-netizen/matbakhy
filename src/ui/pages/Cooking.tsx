@@ -15,13 +15,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button, IconButton } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/Dialog';
-import { StateView } from '../components/ui/StateView';
 import { TilePattern } from '../components/ui/TilePattern';
 import { TimerRing, cue } from '../components/ui/TimerRing';
 import { useStepTimer } from '../components/ux2/useStepTimer';
 import { useFavorites } from '../hooks/useFavorites';
 import { useRecipes } from '../hooks/useRecipes';
-import { SearchX } from 'lucide-react';
+import NotFound from './NotFound';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
 import { S } from '../strings/ar';
@@ -172,7 +171,7 @@ export default function Cooking() {
     if (out === 'copied') st.pushToast(S.common.shareCopied);
     else if (out === 'failed') st.pushToast(S.toast.genFailed);
   };
-  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} pose="sad" /></div>;
+  if (!recipe) return <NotFound />; // one 404 screen everywhere (QA round 9): a missing dish is a missing page
   if (!step && !done) return null; // done: last step passed, step is undefined but the finish screen must still render
   return (
     <div className="relative flex h-dvh flex-col overflow-hidden bg-olive text-cream">

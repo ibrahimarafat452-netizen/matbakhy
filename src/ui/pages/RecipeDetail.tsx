@@ -1,5 +1,5 @@
 import { HOME_COPY } from '../components/home/homeCopy';
-import { Check, ChevronRight, Flag, Minus, Plus, Share2, TriangleAlert, SearchX, Timer } from 'lucide-react';
+import { Check, ChevronRight, Flag, Minus, Plus, Share2, TriangleAlert, Timer } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -16,6 +16,7 @@ import { UX2 } from '../components/world/worldFlag';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { StateView } from '../components/ui/StateView';
+import NotFound from './NotFound';
 import { Sheet } from '../components/ui/Dialog';
 import { reportProblem } from '@/lib/api/client';
 import { TimerRing, cue, useCountdown } from '../components/ui/TimerRing';
@@ -91,7 +92,7 @@ function RecipeDetailInner() {
 
   if (rec.detailState === 'loading') return <div aria-busy><Skeleton className="h-[360px] w-full" /><div className="space-y-4 p-6"><Skeleton className="h-10 w-2/3 rounded-full" /><Skeleton className="h-5 w-full rounded-full" /><Skeleton className="h-40 w-full rounded-card" /></div></div>;
   if (rec.detailState === 'error') return <div className="min-h-dvh"><StateView icon={TriangleAlert} tone="tomato" title={S.errors.generic.title} text={S.errors.generic.text} action={S.nav.back} onAction={() => nav(-1)} /></div>;
-  if (!recipe) return <div className="min-h-dvh"><StateView icon={SearchX} title={S.errors.notFound.title} text={S.errors.notFound.text} action={S.errors.notFound.action} onAction={() => nav('/')} pose="sad" /></div>;
+  if (!recipe) return <NotFound />; // one 404 screen everywhere (QA round 9): a missing dish is a missing page
 
   // exact photo only: the image helper falls back to a guess when the id has no match, so compare against a no-id lookup
   const exact = recipeImage(recipe) !== recipeImage({ name: recipe.name, dishType: recipe.dishType });
