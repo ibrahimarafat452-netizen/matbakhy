@@ -49,22 +49,28 @@
    "note": "one pigeon; duck/goose scaled by the same entry"
   },
   {
-   "match": "فرخ|فراخ|دجاج",
-   "grams": 1200,
-   "edible": 0.65,
-   "note": "whole chicken, bones out"
-  },
-  {
-   "match": "صدور|صدر فراخ|فيليه",
+   "match": "صدور|صدر (فراخ|دجاج|فرخ)|فيليه",
    "grams": 200,
    "edible": 1.0,
-   "note": "one breast fillet"
+   "note": "one breast fillet (a half breast), ~200 g; USDA FDC 171077 whole breast piece = 272 g (two halves); owner range 150-200 g (2026-12-05)"
   },
   {
    "match": "اوراك|وراك|افخاذ",
    "grams": 200,
    "edible": 0.85,
    "note": "thigh with skin and bone"
+  },
+  {
+   "match": "قطع (فراخ|دجاج|فرخ)",
+   "grams": 150.0,
+   "edible": 0.65,
+   "note": "one cut of a whole chicken (8 cuts per bird), bones out"
+  },
+  {
+   "match": "فرخ|فراخ|دجاج",
+   "grams": 1200,
+   "edible": 0.65,
+   "note": "whole chicken, bones out"
   },
   {
    "match": "لحم|كفته|بتلو|ضاني|ستيك|ريش|كبده|كوارع|ممبار",
