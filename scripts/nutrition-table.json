@@ -289,6 +289,16 @@
  ],
  "tbsp_grams": [
   {
+   "match": "صوص سمك",
+   "grams": 18,
+   "note": "FDC 174531 fish sauce, 1 tbsp = 18 g"
+  },
+  {
+   "match": "صويا|تيرياكي",
+   "grams": 16,
+   "note": "FDC 174277 soy sauce, 1 tbsp = 16 g"
+  },
+  {
    "match": "زيت|سمن|زبده|قشط",
    "grams": 13.5
   },
@@ -319,6 +329,16 @@
   }
  ],
  "tsp_grams": [
+  {
+   "match": "صوص سمك",
+   "grams": 6,
+   "note": "FDC 174531: 18 g per tbsp / 3"
+  },
+  {
+   "match": "صويا|تيرياكي",
+   "grams": 5.3,
+   "note": "FDC 174277 soy sauce, 1 tsp = 5.3 g"
+  },
   {
    "match": "زيت|سمن|زبده|قشط",
    "grams": 4.5
