@@ -308,6 +308,9 @@ export default function Stove() {
                   not only inside the opened sheet. Decoration: px, never rem, so the phone's text size cannot grow it. */}
               {isFav(r.id) && <><span className="fav" aria-hidden>♥</span><span className="sr-only">{S.favorites.title}</span></>}
               <CardName text={cardTitle(r)} />
+              {/* QA round 9 (via main 2026-12-05): the time the dish takes is on the card, not only inside the sheet. The
+                  numbers already exist (totalTimeMinutes); no cost is shown - there is no price in the library. */}
+              {UX2 && r.totalTimeMinutes ? <div className="time" data-testid="card-time">{S.results.mins(r.totalTimeMinutes)}</div> : null}
               {/* main 2026-12-05 (Ibrahim): with the صحي filter on, a dish that is healthy only with a catch says the catch under its name,
                   so nobody presses صحي and gets a dish that is not healthy as it stands. Full text, never cut. */}
               {st.prefs.healthy && HEALTHY_CONDITION[r.id] && <div className="cond" data-testid="card-condition">{HEALTHY_CONDITION[r.id]}</div>}

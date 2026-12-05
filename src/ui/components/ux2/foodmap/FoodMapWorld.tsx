@@ -25,6 +25,8 @@ function trailPath(points: Array<[number, number]>): string {
 const PLATE_W = 284; const PLATE_H = 336;
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 // Arabic-Indic digits on the map (QA round 9, via main 2026-12-05): the stop numbers and counts read ١ ٢ ٣ like the rest of the Arabic copy
+/** QA round 9: the story text carried Western digits (1936, 1914, 2025) while the map itself reads Arabic-Indic. */
+const arDigits = (t: string): string => t.replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)));
 const arNum = (n: number): string => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.charAt(Number(d)));
 void AR;
 const TOP_H = 2384;
@@ -98,7 +100,7 @@ export default function FoodMapWorld() {
               <motion.div className="fm-card" role="dialog" aria-modal="true" aria-label={sel.dish} initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 28 }} onClick={(e) => e.stopPropagation()}>
                 <span className="fm-chip">{sel.gov}</span>
                 <h2>{sel.dish}</h2>
-                <div className="fm-body">{sel.story.map((t) => <p key={t}>{t}</p>)}</div>
+                <div className="fm-body">{sel.story.map((t) => <p key={t}>{arDigits(t)}</p>)}</div>
                 {miss && <p className="fm-miss" role="status">مقدرناش نفتح الوصفة دلوقتي. جرّب تاني.</p>}
                 <div className="fm-acts"><button type="button" className="fm-cook" disabled={busy} onClick={() => void cookIt(sel)}>نطبخها</button><button type="button" className="fm-close" onClick={close}>تمام</button></div>
               </motion.div>

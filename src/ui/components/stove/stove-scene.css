@@ -78,6 +78,9 @@
   /* owner 2026-12-05 (photo of the live screen): a line must never leave its card - a title with no space to break on
      wraps inside the box instead of running over the border */
   max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+/* QA round 9: the dish time under the name on the card - small, muted, may wrap to two lines; the row is equalised
+   to its tallest card so a two-line time never cuts a neighbour. */
+.stove-stage .dish .time{font-size:11px;font-weight:700;color:#8a5a2e;line-height:1.35;margin-top:2px;max-width:96px}
 .stove-stage .dish .fant{display:inline-block;margin-top:4px;margin-inline-end:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#5a3410;color:#FFF8EC}
 .stove-stage .dish .st{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;
   padding:3px 9px;border-radius:999px;background:#E9F3E2;color:#4a6b33}
