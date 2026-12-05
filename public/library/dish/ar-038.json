@@ -22,7 +22,7 @@
       },
       {
         "name": "زبدة سيحة",
-        "quantity": 1,
+        "quantity": 0.5,
         "unit": "cup",
         "ingredientType": "pantry",
         "core": false,

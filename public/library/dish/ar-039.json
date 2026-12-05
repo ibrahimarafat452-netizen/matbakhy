@@ -22,7 +22,7 @@
       },
       {
         "name": "سمنة",
-        "quantity": 750,
+        "quantity": 400,
         "unit": "g",
         "ingredientType": "pantry",
         "core": true,
@@ -54,7 +54,7 @@
       },
       {
         "name": "معجون تمر (عجوة)",
-        "quantity": 1,
+        "quantity": 600,
         "unit": "kg",
         "ingredientType": "selected",
         "core": true,

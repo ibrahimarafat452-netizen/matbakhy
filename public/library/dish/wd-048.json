@@ -14,7 +14,7 @@
     "ingredients": [
       {
         "name": "أفخاذ فراخ بالعظم",
-        "quantity": 1.5,
+        "quantity": 1.2,
         "unit": "kg",
         "ingredientType": "selected",
         "core": true,

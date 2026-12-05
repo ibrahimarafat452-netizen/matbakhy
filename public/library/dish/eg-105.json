@@ -14,7 +14,7 @@
     "ingredients": [
       {
         "name": "لحم ضأن منزوع العظم",
-        "quantity": 1,
+        "quantity": 600,
         "unit": "kg",
         "ingredientType": "selected",
         "core": true,

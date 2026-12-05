@@ -30,8 +30,8 @@
       },
       {
         "name": "جبنة بيضاء مكعبات",
-        "quantity": null,
-        "unit": null,
+        "quantity": 200,
+        "unit": "g",
         "ingredientType": "selected",
         "core": true,
         "optional": false,
@@ -39,7 +39,7 @@
       },
       {
         "name": "خس",
-        "quantity": 3,
+        "quantity": 1,
         "unit": "piece",
         "ingredientType": "selected",
         "core": false,
@@ -100,8 +100,8 @@
       },
       {
         "name": "زيتون أسود شرايح",
-        "quantity": null,
-        "unit": null,
+        "quantity": 50,
+        "unit": "g",
         "ingredientType": "selected",
         "core": false,
         "optional": true

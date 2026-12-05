@@ -61,8 +61,8 @@
         "optional": false
       },
       {
-        "name": "زيت زيتون بقدر ما يملأ البرطمان",
-        "quantity": 250,
+        "name": "زيت زيتون",
+        "quantity": 100,
         "unit": "g",
         "ingredientType": "selected",
         "core": false,

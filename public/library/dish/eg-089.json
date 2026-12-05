@@ -14,8 +14,8 @@
     "ingredients": [
       {
         "name": "عبوة عجينة جلاش",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "piece",
         "ingredientType": "selected",
         "core": true,
         "optional": false
