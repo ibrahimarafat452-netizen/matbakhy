@@ -178,7 +178,10 @@ function rank(index: DishEntry[], query: string): DishHit[] {
 
 /** Owner 2026-12-05 (Ibrahim, via main): inside a meal the cook is looking for dinner, not for mezze - a main dish first,
  *  then a soup, then a starter/salad/dip, and a side last; the shortest name leads inside each group. */
-const TYPE_RANK: Record<string, number> = { soup: 1, salad: 2, dip: 2, side: 3 };
+// Ibrahim (main 2026-12-05): page one of «عشاء» must be real main dishes. A stew, grill, fish, rice, stuffed, fried or
+// pasta dish is the dinner itself; a soup comes next, then the mezze family (salad, dip, eggs, legumes, sandwich - بصارة
+// and طعمية are mezze, not dinner), then a side.
+const TYPE_RANK: Record<string, number> = { soup: 1, salad: 2, dip: 2, eggs: 2, legumes: 2, sandwich: 2, side: 3, pastry: 4 };
 const rankOf = (e: DishEntry) => TYPE_RANK[e.dishType ?? ''] ?? 0;
 
 /** A meal word answers with the meal's dishes: a dish whose NAME carries the typed words comes first, then the rest of
