@@ -96,9 +96,11 @@
 .fridge-stage .stepper button:active{transform:scale(.9)}
 .fridge-stage .stepper .val{font-size:30px;font-weight:800;color:#7a3d12;min-width:70px;text-align:center}
 .fridge-stage .stepper .val small{display:block;font-size:12px;font-weight:600;color:#8a5a2e}
-.fridge-stage .prefs{display:flex;flex-wrap:wrap;gap:9px}
-.fridge-stage .pref{border:2px solid #E3B96B;background:#fffdf7;border-radius:999px;
-  padding:9px 18px;font-size:14.5px;font-weight:700;color:#7a3d12;cursor:pointer;min-height:44px}
+/* owner 2026-12-05: four chips (أي حاجة، صحي، سريعة، اقتصادية). Four equal columns fill the row edge to edge at 360
+   instead of wrapping three-plus-one and leaving a hole. */
+.fridge-stage .prefs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.fridge-stage .pref{border:2px solid #E3B96B;background:#fffdf7;border-radius:999px;text-align:center;white-space:nowrap;
+  padding:9px 4px;font-size:13.5px;font-weight:700;color:#7a3d12;cursor:pointer;min-height:44px}
 .fridge-stage .pref.on{background:#E8A33D;border-color:#B4781F;color:#5a3410}
 .fridge-stage .go{margin-top:16px;width:100%;border:0;border-radius:16px;background:#9A5224;
   color:#FFF8EC;font:inherit;font-size:17.5px;font-weight:800;padding:15px;cursor:pointer;

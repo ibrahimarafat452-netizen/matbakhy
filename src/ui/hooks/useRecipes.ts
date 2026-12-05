@@ -48,7 +48,8 @@ export function useRecipes() {
     const c = ref.current;
     const body: GenerateRequest = {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
-      preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 && c.prefs.complete ? { hearty: true } : {}) },
+      // owner ruling 2026-12-05: a spread is the default for every meal, always on - hearty is not a chip any more
+      preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 ? { hearty: true } : {}) },
       excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count,
     };
     inflight?.abort();

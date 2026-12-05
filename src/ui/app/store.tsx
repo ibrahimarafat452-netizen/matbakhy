@@ -15,7 +15,8 @@ import {
 export interface SelectedIngredient { id: string; nameAr: string; custom?: boolean }
 export type ViewState = 'normal' | 'loading' | 'empty' | 'error';
 export type DevScreen = 'ingredients' | 'results' | 'detail' | 'favorites' | 'history';
-/** complete = «سفرة»: kept on the device only (never sent to the server); the results screen filters to hearty dishes that have real sides */
+/** complete = «سفرة»: the dish sheet's spread panel state, device only. The hearty preference itself is always sent
+ *  to the server (useRecipes: hearty true under UX2), so this flag never decides what the library returns. */
 export interface Prefs { healthy: boolean; quick: boolean; economy?: boolean; complete?: boolean }
 export interface Toast { id: number; text: string; actionLabel?: string; onAction?: () => void }
 /** Why the last generation failed; Results renders the matching state view. */

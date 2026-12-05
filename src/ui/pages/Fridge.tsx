@@ -6,7 +6,6 @@ import type { TaxonomyCategory } from '../../contract/taxonomy';
 import { OPENING_SCENE } from '../components/home/sceneFlag';
 import { S } from '../strings/ar';
 import { ContextBar } from '../components/world/ContextBar';
-import { SPREAD_WORD } from '../components/spread/copy';
 import { UX2, WORLD } from '../components/world/worldFlag';
 import { ev } from '@/lib/ev';
 import { addCustom, getCustom, removeCustom, useCustom } from '../components/ux2/customStore';
@@ -19,8 +18,10 @@ import '../components/fridge/fridge-scene.css';
  *  defaults) -> results. No bottom nav, no basket bubble; picks show in a top counter. Behind VITE_OPENING_SCENE.
  *  Touch-layer lesson from dc7fc41: every transparent overlay over the scene is pointer-events:none. */
 const MEALS: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack', 'any'];
-type PrefId = 'any' | 'healthy' | 'quick' | 'budget' | 'full';
-const PREFS: PrefId[] = UX2 ? ['any', 'healthy', 'quick', 'budget', 'full'] : ['any', 'healthy', 'quick', 'budget'];
+type PrefId = 'any' | 'healthy' | 'quick' | 'budget';
+/** Owner ruling 2026-12-05: four chips. «سفرة كاملة» left this row - a spread is the default for every meal now
+ *  (useRecipes always asks for hearty), and the spread panel in the dish sheet keeps its own pill. */
+const PREFS: PrefId[] = ['any', 'healthy', 'quick', 'budget'];
 
 const GROUPS: { id: TaxonomyCategory; name: string; color: string }[] = [
   { id: 'protein', name: S.fridge.catProtein, color: '#C0522F' },
@@ -128,8 +129,8 @@ export default function Fridge() {
       mealType: meal,
       servings,
       // أي حاجة = all off, صحي = healthy, سريعة = quick, اقتصادية = economy (sent to the API and applied server-side).
-      // «كمّل سفرتك» = complete (a spread, not a filter).
-      prefs: { healthy: prefSet.includes('healthy'), quick: prefSet.includes('quick'), economy: UX2 && prefSet.includes('budget'), complete: UX2 && prefSet.includes('full') },
+      // complete is left alone: it is the dish sheet's spread panel, not a filter, and it starts closed.
+      prefs: { healthy: prefSet.includes('healthy'), quick: prefSet.includes('quick'), economy: UX2 && prefSet.includes('budget') },
     });
     ev('ingredients_pick');
     nav('/loading');
@@ -261,7 +262,7 @@ export default function Fridge() {
           {PREFS.map((p) => (
             <button key={p} type="button" className={`pref${isOn(p) ? ' on' : ''}`} aria-pressed={isOn(p)}
               onClick={() => togglePref(p)}>
-              {p === 'any' ? S.fridge.prefAny : p === 'budget' ? S.fridge.prefBudget : p === 'full' ? SPREAD_WORD : S.prefs[p]}
+              {p === 'any' ? S.fridge.prefAny : p === 'budget' ? S.fridge.prefBudget : S.prefs[p]}
             </button>
           ))}
         </div>
