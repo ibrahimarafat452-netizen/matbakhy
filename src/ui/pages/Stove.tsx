@@ -277,13 +277,17 @@ export default function Stove() {
           {/* Owner 2026-12-05: the sheet is a scrolling body with a real footer under it, so the «يلا نطبخ» button is
               never covered by the «المكونات» chip or by content that grew above it, and the last block is never half
               hidden behind the button. The footer is a sibling in the flow, not a sticky child over the text. */}
-          <div className="sheetbody">
+          {/* QA 2026-12-05: the header was inside the scrolling body, so scrolling the ingredient list carried the title,
+              the ♡ and the «×» away with it - at 390x600 the «×» ended up off screen and the sheet could not be closed
+              without scrolling back up. It is a pinned row inside the sheet now: header, then the only scrolling body,
+              then the footer. */}
           <div className="sheettop">
             <h2>{recipe.name}</h2>
             <button type="button" className={`sheetheart${isFav(recipe.id) ? ' on' : ''}`} aria-pressed={isFav(recipe.id)}
               aria-label={S.favorites.title} onClick={() => toggleFav(recipe)}>{isFav(recipe.id) ? '♥' : '♡'}</button>
             <button type="button" className="sheetx" aria-label={S.common.close} onClick={() => setSel(null)}>×</button>
           </div>
+          <div className="sheetbody">
           {recipe.description ? <p className="desc">{recipe.description}</p> : null}
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
           {UX2 && dishTip(recipe)
