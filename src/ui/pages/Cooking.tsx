@@ -1,5 +1,5 @@
 import { HOME_COPY } from '../components/home/homeCopy';
-import { conditionFor } from '../components/recipe/healthyConditions';
+import { useDishCondition } from '../hooks/useDishCondition';
 import { play } from '../components/ux2/sfx';
 import { stepSeconds, shrinkPhoto } from '../components/ux2/cookTime';
 import { useStore } from '../app/store';
@@ -98,6 +98,8 @@ export default function Cooking() {
   useEffect(() => voicesReady(() => setArVoice(hasArabicVoice())), []);
   const fav = useFavorites();
   const recipe = getById(id);
+  // the reviewed condition, from tags.json - never from a copy inside the app (main 2026-12-06)
+  const cookCondition = useDishCondition(recipe?.id);
   const [i, setI] = useState(0);
   /** main 2026-12-04: cook mode opens on a preview step (photo, time, difficulty, servings, ingredients) instead of step 1.
    *  Same screen, one step earlier: no new route and no modal. «يلا نطبخ» advances to step 1. */
@@ -217,7 +219,7 @@ export default function Cooking() {
               {/* main 2026-12-05: /cook is where a shared /d/<id> link lands, and it was the one dish screen without the
                   description. Same text, same guard as the detail screen (nothing rendered when there is no description). */}
               {recipe.description ? <p data-testid="cook-desc" className="mt-2 text-base leading-relaxed text-cream/75">{recipe.description}</p> : null}
-              {conditionFor(recipe.id, recipe.healthyCondition) ? <p data-testid="healthy-condition" className="mt-2 text-[15px] font-bold leading-relaxed text-cream">{conditionFor(recipe.id, recipe.healthyCondition)}</p> : null}
+              {cookCondition ? <p data-testid="healthy-condition" className="mt-2 text-[15px] font-bold leading-relaxed text-cream">{cookCondition}</p> : null}
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{S.results.servings(shownServings)}</span>
                 <span className="flex items-center gap-1">

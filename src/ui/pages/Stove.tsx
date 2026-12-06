@@ -143,6 +143,19 @@ export default function Stove() {
   // QA caught exactly that on staging: «كاري دجاج» wd-021, economy=false, on the stove with «اقتصادية» on.
   const chipsOn = anyChip(st.prefs);
   const [chipOk, setChipOk] = useState<Set<string> | null>(null);
+  // the reviewed conditions, straight from tags.json (main 2026-12-06: one source, never a copy in the app)
+  const [condMap, setCondMap] = useState<Map<string, string>>(() => new Map());
+  useEffect(() => {
+    let live = true;
+    void loadTags().then((tags) => {
+      if (!live) return;
+      const m = new Map<string, string>();
+      tags.forEach((t, key) => { if (t.healthyCondition && t.healthyCondition.trim()) m.set(key, t.healthyCondition); });
+      setCondMap(m);
+    });
+    return () => { live = false; };
+  }, []);
+  const condOf = (id: string | undefined, fromDish?: string | null) => condMap.get(id ?? '') ?? fromDish;
   useEffect(() => {
     let live = true;
     if (!chipsOn) { setChipOk(null); return; }
@@ -339,7 +352,7 @@ export default function Stove() {
               {UX2 && r.totalTimeMinutes ? <div className="time" data-testid="card-time">{S.results.mins(r.totalTimeMinutes)}</div> : null}
               {/* main 2026-12-05 (Ibrahim): with the صحي filter on, a dish that is healthy only with a catch says the catch under its name,
                   so nobody presses صحي and gets a dish that is not healthy as it stands. Full text, never cut. */}
-              {st.prefs.healthy && conditionFor(r.id, r.healthyCondition) ? <div className="cond" data-testid="card-condition">{conditionFor(r.id, r.healthyCondition)}</div> : null}
+              {st.prefs.healthy && conditionFor(r.id, condOf(r.id, r.healthyCondition)) ? <div className="cond" data-testid="card-condition">{conditionFor(r.id, condOf(r.id, r.healthyCondition))}</div> : null}
               {/* owner 2026-12-05: the chip row keeps its height whether or not a card has a chip, so a dish with nothing
                   missing lines up with one that is missing something. The slot is always there; only its contents vary. */}
               <div className="meta">
@@ -370,7 +383,7 @@ export default function Stove() {
           <div className="sheetbody">
           {recipe.description ? <p className="desc">{recipe.description}</p> : null}
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
-          {conditionFor(recipe.id, recipe.healthyCondition) ? <p className="sheetcond" data-testid="sheet-condition">{conditionFor(recipe.id, recipe.healthyCondition)}</p> : null}
+          {conditionFor(recipe.id, condOf(recipe.id, recipe.healthyCondition)) ? <p className="sheetcond" data-testid="sheet-condition">{conditionFor(recipe.id, condOf(recipe.id, recipe.healthyCondition))}</p> : null}
           {UX2 && dishTip(recipe)
             ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>
             : UX2 ? null : (
