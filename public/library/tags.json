@@ -1953,14 +1953,14 @@
 "id": "eg-080",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 30.0 g, saturated 18.5 g, added sugar 71.4 g, calories 921, starch-based (96 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
+"healthyReason": "added sugar 23.0 g, starch-based (31 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
 "economyReason": "expensive non-essential ingredient: cream",
 "quick": false,
 "min": 55,
 "pg": 0,
 "nonEssG": {
-"cream": 48.0
+"cream": 15.5
 },
 "essG": {}
 },
@@ -2505,7 +2505,7 @@
 "id": "eg-120",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 41.0 g, saturated 25.0 g, added sugar 51.0 g, calories 935, starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
+"healthyReason": "added sugar 17.0 g, starch-based (34 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
 "economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
 "quick": false,
@@ -2518,7 +2518,7 @@
 "id": "eg-121",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 28.2 g, saturated 16.6 g, added sugar 20.4 g, calories 712, starch-based (101 g starch vs 0 g vegetable), vegetable+legume+protein 8% of weight, no protein or legume source (15 g)",
+"healthyReason": "added sugar 8.2 g, starch-based (41 g starch vs 0 g vegetable), vegetable+legume+protein 8% of weight, no protein or legume source (6 g)",
 "economy": true,
 "economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
 "quick": false,
