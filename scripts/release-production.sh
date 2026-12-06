@@ -18,6 +18,10 @@ PREVIEW_KV=862793666a31490a84f7cd01bce89962
 SHA=$(git rev-parse --short HEAD)
 npm test --silent
 npx tsc --noEmit
+# main 2026-12-06: the results screen shipped dead with React #185 (an effect loop) while 1019 unit tests passed, because
+# no unit test mounts a screen in a browser. The ux2 specs are the ones that actually render the stove and its cards, so
+# they gate the release now. Needs Chrome (channel 'chrome') on the machine running this; it builds its own server.
+npx playwright test -c playwright.ui.config.ts --project=ux2
 VITE_RATING=1 VITE_OPENING_SCENE=1 VITE_FAGENY=1 VITE_STOVE_SCENE=1 VITE_DAFTAR=1 VITE_WORLD=1 VITE_UX2=1 VITE_EV=1 VITE_DISH_SEARCH=1 \
   VITE_TURNSTILE_SITE_KEY=0x4AAAAAAGbRmw_4IzQm6qad npx vite build
 # the same two steps `npm run build` runs after vite: static first paint and the service worker (offline + push)

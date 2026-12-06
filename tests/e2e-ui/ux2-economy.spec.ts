@@ -57,8 +57,13 @@ test('no chip: both dishes are served, so the filter is what removed one', async
   expect(names.join(' ')).toContain('مافيه');
 });
 
-test('server ignores the chip: the screen still drops the dish that fails it', async ({ page }) => {
-  await toStove(page, ['اقتصادية'], [rich, eco], { ignoreFilter: true });
+test('server ignores the chip: the screen still drops a dish that needs an expensive non-essential', async ({ page }) => {
+  // main 2026-12-06: اقتصادية is the grade rule again, and the screen's guard is the fridge-aware one the owner described.
+  // A dish over the limit on an expensive essential the cook does NOT own is not this chip's business (the missing-
+  // ingredient logic owns it); a dish that needs an expensive non-essential he does not have is dropped whatever the
+  // server sent. af-010 is chicken with nuts, and there are no nuts in this kitchen.
+  const nuts = { ...recipe({ name: 'مافيه', description: 'يخنة فراخ بالمكسرات.' }), id: 'af-010', totalTimeMinutes: 40 };
+  await toStove(page, ['اقتصادية'], [nuts, eco], { ignoreFilter: true });
   const names = await page.locator('.stove-stage .dish .nm').allTextContents();
   expect(names.join(' ')).toContain('كبدة');
   expect(names.join(' ')).not.toContain('مافيه');
