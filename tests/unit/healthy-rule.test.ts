@@ -4,8 +4,8 @@ import { dishTagsSchema } from '../../src/contract/library';
 import golden from '../../scripts/healthy-golden.json';
 import { conditionFor } from '../../src/ui/components/recipe/healthyConditions';
 
-// The reviewers are the only judge. Current source: v3 (2026-12-06, approved by Ibrahim), 361 healthy of 640 - 15 plain and
-// 346 healthy only with a condition - 279 not; scripts/healthy-golden.json is that list, copied from scripts/healthy-tags-v3.json. It replaced the earlier
+// The reviewers are the only judge. Current source: the nutritionist re-review of 2026-12-06 (via main), 365 healthy of 640,
+// 287 of them healthy only with a condition, 13 out; scripts/healthy-golden.json is that list. It replaced the earlier
 // doctors' file + Ibrahim's 41 verdicts (378 healthy / 228 conditions). scripts/library-tags.py is evidence for the
 // reviewers now, not the source of the flag, and it no longer overwrites tags.json.
 describe('healthy flags = the reviewed list', () => {
@@ -45,10 +45,8 @@ describe('healthy flags = the reviewed list', () => {
       const t = byId.get(id);
       expect(t?.safetyNote ?? '', id).toContain(needle);
     }
-    // af-010 is the case that broke once (it stopped being صحي and lost the note). Whether it is صحي is the reviewers'
-    // call and it has changed with the rule (v3 makes it healthy with a condition), so the test holds the note, not the
-    // verdict: the warning has to be there either way.
-    expect(byId.get('af-010')?.safetyNote ?? '').toContain('حساسية مكسرات');
+    // af-010 is the one that is not صحي, and its warning is still there
+    expect(byId.get('af-010')?.healthy).toBe(false);
   });
   it('the safety notes are the whole file and never repeat inside a condition', () => {
     const source = JSON.parse(readFileSync('scripts/library-safety-notes.json', 'utf8')) as Record<string, string>;

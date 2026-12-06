@@ -117,27 +117,13 @@ G_LEAN = re.compile(r'فرخ|فراخ|دجاج|صدور|اوراك|وراك|شي
 G_RED = re.compile(r'لحم|كفته|بتلو|ضاني|بقري|ستيك|(?<![جقف])ريش|كبده|كبد|كوارع|ممبار|عكاوي')
 
 
-# a size word never names a food: «كبار» is listed by olives, so «بيض كبار» was read as olives (main 2026-12-06)
-SIZE_WORD = {'كبار', 'كبير', 'كبيره', 'صغير', 'صغيره', 'وسط'}
-
 def food(name):
-    """Longest matching pattern wins, on whole words of the normalised name.
-
-    The name is normalised the same way the patterns are (ة -> ه, أ -> ا) and a pattern that sits inside a longer word is
-    not a match: «طحينة» was flour because «طحين» sat inside it, and «خل ابيض» was eggs because «بيض» sat inside «ابيض»
-    (main 2026-12-06). «فلفل اسود» still beats «فلفل» and «بطاطس» still beats «بط».
-    """
-    n = _pat(name)
+    """Longest matching pattern wins, so «فلفل اسود» beats «فلفل» and «بطاطس» beats «بط»."""
     best = None; best_len = -1
     for pat, f in FOODS:
-        for m in pat.finditer(n):
-            s, e = m.span()
-            if s > 0 and n[s - 1] != ' ': continue
-            if e < len(n) and n[e] != ' ': continue
-            hit = m.group(0)
-            if hit in SIZE_WORD: continue
-            if e - s > best_len:
-                best, best_len = f, e - s
+        m = pat.search(name)
+        if m and len(m.group(0)) > best_len:
+            best, best_len = f, len(m.group(0))
     return best
 
 
