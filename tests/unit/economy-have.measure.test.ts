@@ -126,7 +126,11 @@ describe('economy by what the cook still has to pay for (measurement)', () => {
       console.log(`LIB cap ${cap}: ${ok.length} dishes`);
     }
     const at100 = new Set([...dishCache.keys()].filter((id) => passes(missing(id, none), 100)));
-    expect(at100.size).toBe(377); // 2026-12-05 evening: eg-012 left (its missing quantity line, msg21, now counts as an expensive line); 378 before; 2026-12-05: 368 before the broth and «بصلات مفرومين» price fixes (مرق priced as meat, onions as romi cheese); +3 with the ten healthy mains added later that day
+    expect(at100.size).toBe(385); // 2026-12-06 03:30: 385, up from 377. Every one of the eight is a servings correction, not a
+    // price change: ar-006, ar-022, ar-026, eg-080, eg-540, wd-018, wd-049, wd-060 each divide the same grams over more
+    // portions (ar-006 200 -> 61.5 g meat, wd-060 50 -> 8.3 g), and no ingredient gram moved in any of them. Before that:
+    // 2026-12-05 evening 377 (eg-012 left, its missing quantity line now counts as an expensive line); 378 before;
+    // 2026-12-05 368 before the broth and «بصلات مفرومين» price fixes; +3 with the ten healthy mains later that day.
   });
 
   it('20 realistic ingredient sets: economy under the old tag vs under "what is missing"', () => {
