@@ -130,6 +130,7 @@ PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 
 ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
                        'sausage', 'fesikh', 'basterma'}
 NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella', 'cream_cheese', 'chocolate', 'sesame'}
+DAIRY_PROTEIN = {'milk', 'yogurt', 'labneh'}  # a dairy protein counts toward the protein floor; cream and bechamel do not
 LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara'}
 VEG_CATS = {'vegetable'}
 STARCH_CATS = {'starch'}
@@ -206,11 +207,16 @@ def verdict(dish, index_row):
         if food['cat'] != 'water' and not frying_medium:
             weight['total'] += g
         cat = food['cat']
+        # main 2026-12-06 (healthy re-review): count by CATEGORY, not only by a hand-kept key list. The key lists had
+        # drifted - 20 of the 37 protein-category foods (lamb, minced beef, tilapia, seabass, sardines, salmon, sujuk,
+        # mumbar, trotters, oxtail, turkey...) were missing from PROTEIN_KEYS and counted as 0 g, and yogurt/milk/labneh
+        # were counted as nothing at all, so a dish built on them failed the protein floor. A new dish with a new protein
+        # now counts the day its food is in the table, without anyone remembering to add a key.
         if cat in VEG_CATS:
             weight['veg'] += g
-        elif food['key'] in LEGUME_KEYS:
+        elif cat == 'legume' or food['key'] in LEGUME_KEYS:
             weight['legume'] += g
-        elif food['key'] in PROTEIN_KEYS:
+        elif cat == 'protein' or food['key'] in PROTEIN_KEYS or food['key'] in DAIRY_PROTEIN:
             weight['protein'] += g
         elif cat in STARCH_CATS:
             weight['starch'] += g
