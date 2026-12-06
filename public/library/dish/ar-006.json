@@ -7,6 +7,7 @@
     "mealType": "lunch",
     "dishType": "fried",
     "servings": 13,
+    "pieces": 13,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 50,
     "totalTimeMinutes": 60,

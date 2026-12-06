@@ -3,6 +3,9 @@ import { appConfig } from '@/app/config';
 
 /** Arabic-Indic digits for counts (main 2026-12-05): «٣ أفراد»، «٣٥ دقيقة». */
 export const arNum = (n: number): string => n.toLocaleString('ar-EG');
+/** «قطعة» for a dish sold by the piece, «فرد» for the rest (item 9). */
+export const pieceLabel = (n: number): string => (n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتين' : `${arNum(n)} ${n <= 10 ? 'قطع' : 'قطعة'}`);
+
 export const APP_NAME: string = appConfig.name;
 export const S = {
   app: { name: APP_NAME, tagline: 'النهارده هتاكل إيه؟', demo: 'عرض تجريبي', credit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات' },
@@ -21,7 +24,7 @@ export const S = {
     suggest: 'اقترحلي أكلات', needIngredients: 'اختار مكون واحد على الأقل الأول', quotaLeft: (n: number, of: number) => `متبقي لك النهارده ${n} من ${of}`, footerCredit: 'تم الإنشاء بواسطة المهندس إبراهيم عرفات',
     plate: (i: number) => `طبق ${i}`,
   },
-  meals: { breakfast: 'فطار', lunch: 'غداء', dinner: 'عشاء', snack: 'لقمة خفيفة', pickles: 'مخللات', any: 'أي وقت' },
+  meals: { breakfast: 'فطار', lunch: 'غداء', dinner: 'عشاء', snack: 'لقمة خفيفة', dessert: 'حلويات', pickles: 'مخللات', any: 'أي وقت' },
   prefs: { healthy: 'صحي', quick: 'سريعة', complete: 'سفرة كاملة' },
   ingredients: {
     title: 'اختار المكونات', search: 'دوّر على مكون', usual: 'مكوناتي المعتادة', restore: 'رجّع آخر اختيار',
@@ -127,3 +130,5 @@ export const S = {
   states: { emptyTitle: 'لسه مفيش حاجة هنا', errorTitle: 'حصلت مشكلة', errorText: 'جرّب تاني بعد شوية.' },
   toast: { challenge: 'مش قادرين نتأكد إنك مش روبوت. جرّب تاني', genFailed: 'مقدرناش نجيب اقتراحات. جرّب تاني', swapFailed: 'مقدرناش نبدّل الأكلة. جرّب تاني', quotaDone: 'خلّصت اقتراحات النهارده', burst: 'استنى دقيقة وجرّب تاني', favAdded: 'اتحفظت في المفضلة', favRemoved: 'اتشالت من المفضلة' },
 } as const;
+/** The count of a dish on screen: «قطعة» when the dish is sold by the piece, «فرد» otherwise (item 9). */
+export const servingsFor = (r: { pieces?: number } | null | undefined, n: number): string => (r?.pieces ? pieceLabel(n) : S.results.servings(n));

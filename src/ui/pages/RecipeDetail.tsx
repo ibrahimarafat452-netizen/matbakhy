@@ -153,7 +153,7 @@ function RecipeDetailInner() {
 
         <section className="mt-8" aria-labelledby="sv"><h2 id="sv" className="sr-only">{S.detail.servings}</h2>
           <div className="flex items-center justify-between rounded-card border border-line bg-surface p-4">
-            <div><p className="text-base font-bold">{S.detail.servings}</p><p className="text-[15px] text-ink-soft">{UX2 ? 'الكميات بتتظبط على العدد' : S.detail.servingsNote}</p></div>
+            <div><p className="text-base font-bold">{recipe.pieces ? 'عدد القطع' : S.detail.servings}</p><p className="text-[15px] text-ink-soft">{UX2 ? 'الكميات بتتظبط على العدد' : S.detail.servingsNote}</p></div>
             <div className="flex items-center gap-3">
               <IconButton label={S.common.fewer} onClick={() => setServings((s) => Math.max(1, s - 1))} className="border-2 border-line text-olive"><Minus size={20} aria-hidden /></IconButton>
               <span className="w-10 text-center text-3xl font-bold text-olive" role="status"><RollingNumber value={servings} /></span>

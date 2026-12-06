@@ -4,7 +4,7 @@ import { Check, Clock, Gauge, Heart, Plus, Users } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Recipe } from '../../contract';
-import { S } from '../../strings/ar';
+import { S, servingsFor } from '../../strings/ar';
 import { Pill } from '../ui/Chip';
 import { IconButton } from '../ui/Button';
 
@@ -26,7 +26,7 @@ export function MatchBadge({ recipe, ingredientNames }: { recipe: Recipe; ingred
   );
 }
 export function MetaRow({ recipe, servings, className = '' }: { recipe: Recipe; servings: number; className?: string }) {
-  const items = [{ I: Clock, t: S.results.mins(recipe.totalTimeMinutes) }, { I: Gauge, t: S.results.difficulty[recipe.difficulty] }, { I: Users, t: S.results.servings(servings) }];
+  const items = [{ I: Clock, t: S.results.mins(recipe.totalTimeMinutes) }, { I: Gauge, t: S.results.difficulty[recipe.difficulty] }, { I: Users, t: servingsFor(recipe, servings) }];
   return <ul className={`flex flex-nowrap items-center gap-x-3 whitespace-nowrap text-sm ${className}`}>{items.map(({ I, t }) => <li key={t} className="flex items-center gap-1.5"><I size={16} aria-hidden />{t}</li>)}</ul>;
 }
 /** 8 burst particles, one every 45deg; angle is read from --a by the m-fav-particle keyframe. */

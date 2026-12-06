@@ -181,7 +181,7 @@ const sweetMealAllowed = (meal: Context['mealType']): boolean =>
 /** The cook NAMED this sweet: a picked word is the dish's own head word (كنافة -> «كنافة بالكريمة»), never a pantry word
  *  that merely sits inside the name («دقيق» in «عصيدة دقيق باللبن»). Owner 2026-12-05: with DESSERTS_IN_MEALS off this is
  *  the only way a dessert reaches a meal route - the cook asked for it by name, which is the name search by another door. */
-const namesSweet = (e: LibraryIndexEntry, words: readonly string[]): boolean => {
+export const namesSweet = (e: LibraryIndexEntry, words: readonly string[]): boolean => {
   const head = stripArticle(normalizeText(e.name).split(' ')[0] ?? '');
   const full = normalizeText(e.name);
   return words.some((k) => { const p = stripArticle(normalizeText(k)); return p.length >= 3 && (head === p || full === p); });
@@ -324,11 +324,12 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   // A sweet is never offered for غدا or عشا, not even when the pool widens to other meals: «دقيق» for lunch used to come
   // back with شباكية. A pick that NAMES the sweet is an explicit ask and is honoured (the cook typed كنافة).
   const sweetOk = sweetMealAllowed(ctx.mealType);
-  const typed = ctx.selected.map((s) => normalizeText(s.nameAr ?? ''));
   // A pick NAMES the sweet only when it is the dish's own head word (كنافة -> «كنافة بالكريمة»). A pantry word that merely
   // appears inside the name («دقيق» in «عصيدة دقيق باللبن») is not an ask for a dessert: that is how dinner دقيق+لبن+شوفان
   // came back with عصيدة for a main meal (QA 4 2026-12-05).
-  const namedSweet = (e: LibraryIndexEntry): boolean => !sweetOk && sweetLike(e) && namesSweet(e, [...sel, ...typed]);
+  // Ibrahim 2026-12-06: desserts are found by the dish-name search ONLY. A pick that carries a dessert's head word no longer
+  // brings it into a meal pool or the fridge flow (namesSweet/typed stay for reference, they decide nothing now).
+  const namedSweet = (_e: LibraryIndexEntry): boolean => false;
   const have = haveSet(ctx);
   // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
   const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!sweetLike(e) || sweetOk || namedSweet(e)));
@@ -638,7 +639,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     if (stranded.length) {
       const excludedNames = new Set(ctx.excluded.map(exclusionKey));
       const extraReady = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have)
-        && !excludedNames.has(exclusionKey(e.name)) && (!sweetLike(e) || stranded.some((id) => namesSweet(e, [nameOfId(id) ?? ''])))
+        && !excludedNames.has(exclusionKey(e.name)) && !sweetLike(e)
         && e.coreIds.every((id) => have.has(id)) && ids(e).some((id) => stranded.includes(id))
         && !strong.some((x) => x.e.id === e.id) && !near.some((x) => x.e.id === e.id));
       const named = (e: LibraryIndexEntry) => Number(ids(e).some((id) => stranded.includes(id) && inTitle(e.name, id)));
@@ -791,7 +792,7 @@ export async function loadLibraryDish(env: Env, id: string, hook?: Record<string
     const dishType = d.dishType ?? meta?.dishType ?? d.recipe.dishType;
     // «pickles» is a library tag, never a meal a cook requests: a jar of torshi is served as any-time food
     const tag = d.mealTypes?.[0] ?? meta?.mealTypes?.[0];
-    const mealType = d.recipe.mealType !== 'any' ? d.recipe.mealType : tag && tag !== 'pickles' ? tag : d.recipe.mealType;
+    const mealType = d.recipe.mealType !== 'any' ? d.recipe.mealType : tag && tag !== 'pickles' && tag !== 'dessert' ? tag : d.recipe.mealType;
     // the reviewed condition travels with the dish: it is what the card and the dish page show, and it comes from
     // tags.json through the index entry (main 2026-12-06: one source, no second copy in the app)
     const healthyCondition = meta?.healthyCondition;

@@ -7,6 +7,7 @@
     "mealType": "lunch",
     "dishType": "sandwich",
     "servings": 10,
+    "pieces": 10,
     "prepTimeMinutes": 15,
     "cookTimeMinutes": 25,
     "totalTimeMinutes": 40,

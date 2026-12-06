@@ -50,6 +50,10 @@ export const aiRecipeSchema = z.strictObject({
   /** main 2026-12-06: a tray of كعك is 48 pieces and a batch of بسكوتة is 25. The 12 was written when servings meant
    *  people at a table; it rejected 11 real dishes. One number, honest, capped above anything a real tray produces. */
   servings: z.number().int().min(1).max(500),
+  /** Ibrahim 2026-12-06 (item 9): a dish sold by the piece (بسبوسة, شباكية, كبة مقلية) carries its piece count here and the
+   *  screens say «قطعة» for it; every other dish leaves this out and keeps «فرد». `servings` is untouched (it is what the
+   *  per-person limits and the quantities are computed on). */
+  pieces: z.number().int().min(1).max(500).optional(),
   prepTimeMinutes: mins,
   cookTimeMinutes: mins,
   totalTimeMinutes: mins,

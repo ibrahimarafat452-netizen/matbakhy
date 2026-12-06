@@ -7,6 +7,7 @@
     "mealType": "snack",
     "dishType": "dessert",
     "servings": 23,
+    "pieces": 23,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 50,
     "totalTimeMinutes": 60,
@@ -182,6 +183,6 @@
   "cuisine": "عالمي",
   "dishType": "dessert",
   "mealTypes": [
-    "snack"
+    "dessert"
   ]
 }

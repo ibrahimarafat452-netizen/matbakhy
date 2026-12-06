@@ -23,7 +23,7 @@ import { useRecipes } from '../hooks/useRecipes';
 import NotFound from './NotFound';
 import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
-import { arNum, S } from '../strings/ar';
+import { arNum, S, servingsFor } from '../strings/ar';
 import { UX2 } from '../components/world/worldFlag';
 import { loadServings, saveServings } from '../components/ux2/servings';
 import { usePrefs, setPrefs } from '../components/ux2/prefs';
@@ -224,7 +224,7 @@ export default function Cooking() {
               {cookCondition ? <p data-testid="healthy-condition" className="mt-2 text-[15px] font-bold leading-relaxed text-cream">{cookCondition}</p> : null}
               {cookSafety ? <p data-testid="safety-note" className="mt-2 rounded-lg border border-[#E8B24A] bg-[#3A2A0E] px-3 py-2 text-[15px] font-bold leading-relaxed text-[#FFD98A]">{cookSafety}</p> : null}
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
-                <span className="text-base text-cream/90">{S.results.servings(shownServings)}</span>
+                <span className="text-base text-cream/90">{servingsFor(recipe, shownServings)}</span>
                 <span className="flex items-center gap-1">
                   <button type="button" aria-label={S.common.more} onClick={() => { const x = Math.min(12, shownServings + 1); setServPick(x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">+</button>
                   <button type="button" aria-label={S.common.fewer} onClick={() => { const x = Math.max(1, shownServings - 1); setServPick(x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
