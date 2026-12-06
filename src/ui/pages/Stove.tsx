@@ -19,7 +19,6 @@ import { useQuota } from '../hooks/useQuota';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
-import { conditionFor } from '../components/recipe/healthyConditions';
 import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
@@ -143,16 +142,11 @@ export default function Stove() {
   // QA caught exactly that on staging: «كاري دجاج» wd-021, economy=false, on the stove with «اقتصادية» on.
   const chipsOn = anyChip(st.prefs);
   const [chipOk, setChipOk] = useState<Set<string> | null>(null);
-  // the reviewed conditions, straight from tags.json (main 2026-12-06: one source, never a copy in the app)
-  const [condMap, setCondMap] = useState<Map<string, string>>(() => new Map());
   const [safMap, setSafMap] = useState<Map<string, string>>(() => new Map());
   useEffect(() => {
     let live = true;
     void loadTags().then((tags) => {
       if (!live) return;
-      const m = new Map<string, string>();
-      tags.forEach((t, key) => { if (t.healthyCondition && t.healthyCondition.trim()) m.set(key, t.healthyCondition); });
-      setCondMap(m);
       // main 2026-12-06: safety notes ride the same load but their own map - they render whatever صحي says
       const sm = new Map<string, string>();
       tags.forEach((t, key) => { if (t.safetyNote && t.safetyNote.trim()) sm.set(key, t.safetyNote); });
@@ -160,7 +154,6 @@ export default function Stove() {
     });
     return () => { live = false; };
   }, []);
-  const condOf = (id: string | undefined, fromDish?: string | null) => condMap.get(id ?? '') ?? fromDish;
   useEffect(() => {
     let live = true;
     if (!chipsOn) { setChipOk(null); return; }
@@ -386,7 +379,7 @@ export default function Stove() {
               {UX2 && waitBadge(r) ? <div className="waitbadge" data-testid="card-wait">{waitBadge(r)}</div> : null}
               {/* main 2026-12-05 (Ibrahim): with the صحي filter on, a dish that is healthy only with a catch says the catch under its name,
                   so nobody presses صحي and gets a dish that is not healthy as it stands. Full text, never cut. */}
-              {st.prefs.healthy && conditionFor(r.id, condOf(r.id, r.healthyCondition)) ? <div className="cond" data-testid="card-condition">{conditionFor(r.id, condOf(r.id, r.healthyCondition))}</div> : null}
+              {/* Ibrahim via main 2026-12-06: the condition note is shown nowhere, the card included */}
               {/* main 2026-12-06: a safety note is not a verdict. It shows on the card whatever the صحي filter and whatever
                   the tag says, because af-010 lost «حساسية مكسرات» the moment it stopped being صحي. */}
               {safMap.get(r.id ?? '') ? <div className="safety" data-testid="card-safety">{safMap.get(r.id ?? '')}</div> : null}
