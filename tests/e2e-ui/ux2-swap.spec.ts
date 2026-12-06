@@ -98,6 +98,15 @@ test('item 4 at 390px: 104px cards, 14px gap, plain text controls clear of the c
     const bottom = Math.max(...g.cards.map((c) => c.b));
     expect(f.t).toBeGreaterThanOrEqual(bottom - 1 + 0);
   };
+  // the controls clear the mascot and the credit bar (main 2026-12-06: «غيّرها» sat on شمسون's feet, «اللي قبلهم» touched the bar)
+  const clear = () => p.evaluate(() => {
+    const r = (s: string) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
+    const hit = (a: DOMRect | null, b: DOMRect | null) => !!a && !!b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const ctl = ['.swaparrow:not(.back)', '.swaparrow.back'].map(r).filter(Boolean) as DOMRect[];
+    return ctl.flatMap((c) => [hit(c, r('.stove-stage .shamsoon')), hit(c, r('.stove-stage .plate')), hit(c, r('.stove-stage .bubble'))]);
+  });
+  expect((await clear()).some(Boolean)).toBe(false);
+  if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/item4-first.png` });
   check(await geo());
   expect((await geo()).back).toBeNull();
   await p.getByRole('button', { name: 'غيّرها' }).click(); await p.waitForTimeout(400);
@@ -106,6 +115,8 @@ test('item 4 at 390px: 104px cards, 14px gap, plain text controls clear of the c
   expect(g2.back).not.toBeNull();
   expect(g2.back!.bg).toBe('rgba(0, 0, 0, 0)');
   expect(g2.back!.l).toBeGreaterThan(g2.fwd!.r);
+  expect((await clear()).some(Boolean)).toBe(false);
+  if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/item4-forward.png` });
   await p.getByRole('button', { name: 'اللي قبلهم' }).click(); await p.waitForTimeout(300);
   expect((await geo()).back).toBeNull();
 });

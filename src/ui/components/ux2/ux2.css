@@ -44,7 +44,7 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 .stove-stage .swapcount{font-size:13.5px;font-weight:700;color:#6B4A2A;background:rgba(255,248,236,.85);border-radius:999px;padding:2px 12px}
 /* QA 4: the quota / end-of-library message is a quiet line under the cards, never a pill among them, and it keeps clear
    of the mascot's own bubble (which sits at bottom 132px on the left). */
-.stove-stage .quotaline{position:absolute;left:16px;right:16px;bottom:214px;z-index:6;margin:0 auto;max-width:340px;text-align:center;font-size:13px;font-weight:600;color:#5C3E20;line-height:1.5;background:rgba(255,250,240,.94);border:1px solid rgba(120,90,50,.18);border-radius:14px;padding:8px 12px;box-shadow:0 2px 10px rgba(60,35,10,.10);pointer-events:none}
+.stove-stage .quotaline{position:absolute;left:16px;right:16px;bottom:282px;z-index:6;margin:0 auto;max-width:340px;text-align:center;font-size:13px;font-weight:600;color:#5C3E20;line-height:1.5;background:rgba(255,250,240,.94);border:1px solid rgba(120,90,50,.18);border-radius:14px;padding:8px 12px;box-shadow:0 2px 10px rgba(60,35,10,.10);pointer-events:none}
 .stove-stage .swapbtn{position:relative;left:auto;transform:none;bottom:auto;z-index:6;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2.5px solid #E3B96B;background:rgba(255,248,236,.92);font:inherit;font-size:16px;font-weight:800;color:#7a3d12;cursor:pointer}
 /* the AI handover (main 2026-12-04): the button looks like the miss screen's invitation, not like a page flip */
 .stove-stage .swapbtn.ai{border-color:#C98A2E;background:linear-gradient(rgba(255,241,213,.97),rgba(247,214,160,.97));box-shadow:0 2px 10px rgba(150,95,40,.22)}
@@ -150,6 +150,6 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
 
 /* main 2026-12-06 (Ibrahim's call, via main): the swap control is one quiet grey arrow on the right of the cards.
    Small and low-contrast on purpose - it is the way to the next page, not an offer. No text, no pill, no colour. */
-.stove-stage .swaparrow{position:fixed;bottom:14px;z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stove-stage .swaparrow{position:fixed;bottom:52px;z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .swaparrow:disabled{opacity:.45;cursor:default}
 
