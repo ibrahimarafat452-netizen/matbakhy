@@ -58,7 +58,7 @@ def norm(s):
 QUAL = {
     'مفروم', 'مفرومه', 'مهروس', 'مهروسه', 'مطحون', 'مطحونه', 'مبشور', 'مبشوره', 'مقطع', 'مقطعه',
     'مكعبات', 'شرايح', 'شرائح', 'خضره', 'ناشف', 'ناشفه', 'مجمد', 'مجمدء', 'مسلوق', 'مسلوقه',
-    'معلب', 'معلبه', 'طازج', 'طازجه', 'صغير', 'صغيره', 'كبير', 'كبيره', 'متوسط', 'متوسطه',
+    'طازج', 'طازجه', 'صغير', 'صغيره', 'كبير', 'كبيره', 'متوسط', 'متوسطه',
     'للقلي', 'غزير', 'للتزيين', 'للتقديم', 'اختياري', 'اختياريه', 'حسب', 'الرغبه', 'او', 'و',
     'الي', 'علي', 'في', 'مع', 'بدون', 'قليل', 'قليله', 'الدسم', 'كامل', 'الملح', 'الطعم',
     'مغسول', 'منقوع', 'مصفى', 'متصفي', 'مقشر', 'مقشره', 'طويل', 'طويله', 'رفيع', 'رفيعه',
@@ -70,8 +70,9 @@ QUAL = {
 def base_words(name):
     """The ingredient's own words with the cut/style words removed.
 
-    «قطع» stays: it is a cut, but it changes the weight (six pieces of cut chicken is one bird, not six), so the
-    table needs to see it to pick the cut-piece weight instead of the whole-bird one.
+    «قطع» and «معلب» stay: they are not style words. A cut changes the weight (six pieces of cut chicken is one
+    bird, not six) and a tin changes the sodium (canned foul is 350 mg/100 g, dried foul 5), so the table needs to
+    see both to pick the right row.
     """
     n = norm(name)
     n = re.sub(r'\([^)]*\)', ' ', n)

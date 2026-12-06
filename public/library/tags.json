@@ -874,7 +874,7 @@
 "id": "eg-003",
 "healthy": true,
 "healthyCondition": "الملح نص ملعقة",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: sodium 782 mg)",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: sodium 1069 mg, vegetable+legume+protein 4% of weight, no protein or legume source (0 g))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> not economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese)",
 "quick": true,
