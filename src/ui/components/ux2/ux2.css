@@ -150,6 +150,6 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
 
 /* main 2026-12-06 (Ibrahim's call, via main): the swap control is one quiet grey arrow on the right of the cards.
    Small and low-contrast on purpose - it is the way to the next page, not an offer. No text, no pill, no colour. */
-.stove-stage .swaparrow{position:fixed;z-index:7;width:34px;height:56px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:rgba(255,248,236,.88);color:#6b5a44;box-shadow:0 1px 4px rgba(60,40,10,.14);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stove-stage .swaparrow{position:fixed;bottom:14px;z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .swaparrow:disabled{opacity:.45;cursor:default}
-.stove-stage .swaparrow:active:not(:disabled){transform:scale(.94);background:rgba(255,248,236,1)}
+

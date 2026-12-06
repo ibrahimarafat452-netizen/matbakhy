@@ -34,7 +34,7 @@
 .stove-stage .pots{position:absolute;inset:0;transition:opacity .4s}
 .stove-stage.zoom .pots{opacity:0;pointer-events:none}
 .stove-stage .dish-pos{position:absolute;transform:translateY(-100%)}
-.stove-stage .dish{position:relative;width:110px;background:rgba(255,253,247,.97);
+.stove-stage .dish{position:relative;width:104px;background:rgba(255,253,247,.97);
   /* main 2026-12-05: one height for every card, so a two-line meta or a «ناقصك» note cannot make one card stand taller
      than its neighbours; the note sits on the card's floor (margin-top:auto) and the row keeps one straight top line */
   /* owner 2026-12-05: one fixed height for every card in the row. min-height let a four-line name make its card taller

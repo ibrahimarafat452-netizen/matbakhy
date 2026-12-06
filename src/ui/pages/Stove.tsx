@@ -237,7 +237,7 @@ export default function Stove() {
   const [ratingDismissed, setRatingDismissed] = useState(false);
   const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04)
   const [geom, setGeom] = useState({ s: 1, ox: 0, oy: 0 });
-  const [arrow, setArrow] = useState({ top: 140, left: 12, right: 344 });
+  const [arrow, setArrow] = useState({ left: 25, right: 25 });
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -298,10 +298,12 @@ export default function Stove() {
   const stageW = IW * geom.s - 2 * geom.ox;
   // main 2026-12-06 (Ibrahim's call, via main): «غيّرها» is gone; one quiet arrow on the right of the cards is the only way
   // to the next page. It needs its own strip, so the cards stop short of it instead of running under it.
-  const arrowStrip = UX2 && sel === null && n > 0 ? 36 : 0;
-  // the left arrow only exists once the cook has moved forward, and it gets the same strip
-  const backStrip = UX2 && sel === null && n > 0 && canBack(trail) ? 36 : 0;
-  const clampLeft = (x: number, w: number) => Math.min(Math.max(x, 8 + backStrip), Math.max(8 + backStrip, stageW - w - 8 - arrowStrip));
+  // item 4 (Ibrahim, via main 2026-12-06): fixed 104px cards, 14px gap, one centred group, nothing negative. At 390 wide
+  // three cards plus two gaps are 340px, so 25px of margin each side. The controls live at the bottom, not beside the cards.
+  const CARD_W = 104, CARD_GAP = 14;
+  const shownN = shownIdx.length;
+  const groupW = shownN * CARD_W + Math.max(0, shownN - 1) * CARD_GAP;
+  const slotLeft = (i: number) => Math.round((stageW - groupW) / 2 + i * (CARD_W + CARD_GAP));
   const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}`;
   const showRating = done && ratingEligible && !ratingDismissed;
   // owner 2026-12-05: the cards sit in their own absolutely positioned slots, so nothing makes them equal by itself.
@@ -317,10 +319,10 @@ export default function Stove() {
         // placed in viewport coordinates, inside the visible box of the stage, with 12px of air from the screen edge.
         const cr = cards[0].getBoundingClientRect(), sr = stage.getBoundingClientRect();
         const visL = Math.max(sr.left, 0), visR = Math.min(sr.right, window.innerWidth);
-        const next = { top: Math.round(cr.top + cr.height / 2 - 28), left: Math.round(visL + 12), right: Math.round(visR - 12 - 34) };
+        void cr; const next = { left: Math.round(visL + 25), right: Math.round(window.innerWidth - visR + 25) };
         // and the setter stays quiet when the numbers did not move: a fresh object is a state change to React even when
         // every field is equal, so this is the second half of the same guard (main 2026-12-06)
-        setArrow((prev) => (prev.top === next.top && prev.left === next.left && prev.right === next.right ? prev : next));
+        setArrow((prev) => (prev.left === next.left && prev.right === next.right ? prev : next));
       }
       cards.forEach((c) => { c.style.minHeight = ''; });
       const max = Math.max(...cards.map((c) => c.offsetHeight));
@@ -362,12 +364,12 @@ export default function Stove() {
         </div>
       )}
       {UX2 && sel === null && shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
-        <button key={`pot-${r.id}`} type="button" className="pothit" aria-label={r.name} style={{ left: clampLeft(potX(i) - 58, 116), top: potY + 18 }}
+        <button key={`pot-${r.id}`} type="button" className="pothit" aria-label={r.name} style={{ left: slotLeft(i) - 6, top: potY + 18 }}
           onClick={() => { setSel(ri); setDone(false); setStepIdx(0); }} />
       ); })}
       <div className="pots">
         {shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
-          <div key={r.id} className="dish-pos" style={{ left: clampLeft(potX(i) - 55, 110), top: potY - 10 }}>
+          <div key={r.id} className="dish-pos" style={{ left: slotLeft(i), top: potY - 10 }}>
             <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <CardArt key={r.id} src={rowImgs[i] ?? ""} />
@@ -507,18 +509,18 @@ export default function Stove() {
       {UX2 && sel === null && n > 0 && (
         <>
           {canBack(trail) && (
-            <button type="button" className="swaparrow back" aria-label={U.results.back} title={U.results.back}
-              style={{ top: arrow.top, left: arrow.left }}
+            <button type="button" className="swaparrow back" aria-label={U.results.back}
+              style={{ right: arrow.right }}
               onClick={() => setTrail((t) => trailBack(t) ?? t)}>
-              <ChevronLeft size={24} aria-hidden strokeWidth={2.4} />
+              <span>{U.results.back}</span><ChevronRight size={14} aria-hidden strokeWidth={2.4} />
             </button>
           )}
           {sw.offer !== 'disabled' && (
-            <button type="button" className="swaparrow" aria-label={U.results.swap} title={U.results.swap}
-              style={{ top: arrow.top, left: arrow.right }}
+            <button type="button" className="swaparrow" aria-label={U.results.swap}
+              style={{ left: arrow.left }}
               disabled={swapBusy} aria-busy={swapBusy || undefined}
               onClick={() => void swapNext()}>
-              {swapBusy ? <Loader2 className="swapspin" size={20} aria-hidden /> : <ChevronRight size={24} aria-hidden strokeWidth={2.4} />}
+              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{U.results.swap}</span>
             </button>
           )}
         </>

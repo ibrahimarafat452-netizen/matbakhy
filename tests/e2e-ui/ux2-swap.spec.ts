@@ -77,6 +77,39 @@ for (const w of [360, 390, 412]) {
   });
 }
 
+test('item 4 at 390px: 104px cards, 14px gap, plain text controls clear of the cards, back only after a forward move', async ({ page: p }) => {
+  await p.setViewportSize({ width: 390, height: 780 });
+  await stub(p, 8, []);
+  await toStove(p);
+  const geo = async () => p.evaluate(() => {
+    const r = [...document.querySelectorAll('.stove-stage .dish')].map((e) => e.getBoundingClientRect());
+    const c = (sel: string) => { const e = document.querySelector(sel) as HTMLElement | null; if (!e) return null; const b = e.getBoundingClientRect(), cs = getComputedStyle(e); return { l: b.left, r: b.right, t: b.top, color: cs.color, bg: cs.backgroundColor, sh: cs.boxShadow, fs: cs.fontSize, fw: cs.fontWeight }; };
+    return { cards: r.map((b) => ({ l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width })), fwd: c('.swaparrow:not(.back)'), back: c('.swaparrow.back') };
+  });
+  const check = (g: Awaited<ReturnType<typeof geo>>) => {
+    expect(g.cards).toHaveLength(3);
+    for (const c of g.cards) expect(Math.round(c.w)).toBe(104);
+    expect(Math.round(g.cards[1]!.l - g.cards[0]!.r)).toBe(14);
+    expect(Math.round(g.cards[2]!.l - g.cards[1]!.r)).toBe(14);
+    expect(Math.round(g.cards[0]!.l)).toBe(25);
+    const f = g.fwd!;
+    expect(f.color).toBe('rgb(74, 50, 24)'); expect(f.fs).toBe('13.5px'); expect(f.fw).toBe('600');
+    expect(f.bg).toBe('rgba(0, 0, 0, 0)'); expect(f.sh).toBe('none');
+    const bottom = Math.max(...g.cards.map((c) => c.b));
+    expect(f.t).toBeGreaterThanOrEqual(bottom - 1 + 0);
+  };
+  check(await geo());
+  expect((await geo()).back).toBeNull();
+  await p.getByRole('button', { name: 'غيّرها' }).click(); await p.waitForTimeout(400);
+  const g2 = await geo();
+  check(g2);
+  expect(g2.back).not.toBeNull();
+  expect(g2.back!.bg).toBe('rgba(0, 0, 0, 0)');
+  expect(g2.back!.l).toBeGreaterThan(g2.fwd!.r);
+  await p.getByRole('button', { name: 'اللي قبلهم' }).click(); await p.waitForTimeout(300);
+  expect((await geo()).back).toBeNull();
+});
+
 test('«غيّرهم» at the end of the pool: 1-dish answers are gathered into a full page, never a lone card (QA 2026-12-03)', async ({ page: p }) => {
   const calls: string[][] = [];
   await stub(p, 8, calls, 1);
