@@ -16,7 +16,8 @@
    "na": 38758,
    "fib": 0,
    "sug": 0,
-   "dens": 1.2
+   "dens": 1.2,
+   "usda": "Salt, table (sodium counted separately at 390 mg per gram)"
   },
   {
    "key": "stock_cube",
@@ -40,7 +41,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 9
+   "piece": 9,
+   "usda": "Soup, stock, chicken, prepared"
   },
   {
    "key": "soy_sauce",
@@ -56,7 +58,8 @@
    "na": 5500,
    "fib": 0.8,
    "sug": 0,
-   "dens": 1.15
+   "dens": 1.15,
+   "usda": "Soy sauce, made from soy and wheat"
   },
   {
    "key": "vinegar",
@@ -91,7 +94,8 @@
    "fib": 1.2,
    "sug": 0,
    "dens": 1.0,
-   "piece": 20
+   "piece": 20,
+   "usda": "Pickles, cucumber, sour"
   },
   {
    "key": "olives",
@@ -106,7 +110,8 @@
    "fib": 3.2,
    "sug": 0,
    "dens": 1.0,
-   "piece": 4
+   "piece": 4,
+   "usda": "Olives, ripe, canned"
   },
   {
    "key": "fesikh",
@@ -124,7 +129,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 100
+   "piece": 100,
+   "usda": "Fish, herring, salted"
   },
   {
    "key": "basterma",
@@ -155,7 +161,8 @@
    "fib": 25,
    "sug": 0,
    "dens": 0.5,
-   "piece": 0.3
+   "piece": 0.3,
+   "usda": "Spices, ground (negligible at recipe amounts)"
   },
   {
    "key": "cumin",
@@ -319,7 +326,8 @@
    "fib": 25,
    "sug": 0,
    "dens": 0.5,
-   "piece": 0.3
+   "piece": 0.3,
+   "usda": "Peppers, hot chili, red, raw"
   },
   {
    "key": "spice_mix",
@@ -457,7 +465,8 @@
    "fib": 25,
    "sug": 0,
    "dens": 0.5,
-   "piece": 0.3
+   "piece": 0.3,
+   "usda": "Leavening / flavouring, negligible"
   },
   {
    "key": "vanilla",
@@ -488,7 +497,8 @@
    "fib": 25,
    "sug": 0,
    "dens": 0.5,
-   "piece": 0.3
+   "piece": 0.3,
+   "usda": "Leavening agents, yeast, baker's, active dry"
   },
   {
    "key": "saffron",
@@ -518,7 +528,8 @@
    "fib": 25,
    "sug": 0,
    "dens": 0.5,
-   "piece": 0.3
+   "piece": 0.3,
+   "usda": "Chocolate, dark, 70-85% cacao"
   },
   {
    "key": "water",
@@ -541,7 +552,8 @@
    "na": 0,
    "fib": 0,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Water, tap"
   },
   {
    "key": "broth",
@@ -566,7 +578,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "cup": 240
+   "cup": 240,
+   "usda": "Soup, stock, chicken, prepared"
   },
   {
    "key": "rose_water",
@@ -597,7 +610,8 @@
    "fib": 1.7,
    "sug": 0,
    "dens": 1.0,
-   "piece": 110
+   "piece": 110,
+   "usda": "Onions, raw"
   },
   {
    "key": "garlic",
@@ -617,7 +631,8 @@
    "sug": 0,
    "dens": 1.0,
    "clove": 5,
-   "piece": 40
+   "piece": 40,
+   "usda": "Garlic, raw"
   },
   {
    "key": "tomato",
@@ -636,7 +651,8 @@
    "sug": 0,
    "dens": 1.0,
    "piece": 120,
-   "can": 400
+   "can": 400,
+   "usda": "Tomatoes, red, ripe, raw / paste"
   },
   {
    "key": "tomato_paste",
@@ -672,7 +688,8 @@
    "fib": 2.2,
    "sug": 0,
    "dens": 1.0,
-   "piece": 150
+   "piece": 150,
+   "usda": "Potatoes, boiled, cooked without skin"
   },
   {
    "key": "sweet_potato",
@@ -689,7 +706,8 @@
    "fib": 3,
    "sug": 0,
    "dens": 1.0,
-   "piece": 180
+   "piece": 180,
+   "usda": "Sweet potato, cooked, boiled"
   },
   {
    "key": "carrot",
@@ -705,7 +723,8 @@
    "fib": 2.8,
    "sug": 0,
    "dens": 1.0,
-   "piece": 70
+   "piece": 70,
+   "usda": "Carrots, raw"
   },
   {
    "key": "zucchini",
@@ -737,7 +756,8 @@
    "fib": 3,
    "sug": 0,
    "dens": 1.0,
-   "piece": 250
+   "piece": 250,
+   "usda": "Eggplant, raw"
   },
   {
    "key": "okra",
@@ -753,7 +773,8 @@
    "fib": 3.2,
    "sug": 0,
    "dens": 1.0,
-   "piece": 12
+   "piece": 12,
+   "usda": "Okra, raw (FDC 169260)"
   },
   {
    "key": "pepper_green",
@@ -773,7 +794,8 @@
    "fib": 1.7,
    "sug": 0,
    "dens": 1.0,
-   "piece": 120
+   "piece": 120,
+   "usda": "Peppers, sweet, red, raw (bell pepper - beats the رومي cheese pattern on length)"
   },
   {
    "key": "chili_fresh",
@@ -807,7 +829,8 @@
    "fib": 0.5,
    "sug": 0,
    "dens": 1.0,
-   "piece": 100
+   "piece": 100,
+   "usda": "Cucumber, with peel, raw"
   },
   {
    "key": "cabbage",
@@ -823,7 +846,8 @@
    "fib": 2.5,
    "sug": 0,
    "dens": 1.0,
-   "piece": 900
+   "piece": 900,
+   "usda": "Cabbage, raw"
   },
   {
    "key": "spinach",
@@ -839,7 +863,8 @@
    "fib": 2.2,
    "sug": 0,
    "dens": 1.0,
-   "piece": 300
+   "piece": 300,
+   "usda": "Spinach, raw"
   },
   {
    "key": "molokhia",
@@ -870,7 +895,8 @@
    "na": 5,
    "fib": 5.1,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Peas, green, cooked, boiled"
   },
   {
    "key": "green_bean",
@@ -886,7 +912,8 @@
    "na": 6,
    "fib": 2.7,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Beans, snap/white/red, cooked, boiled"
   },
   {
    "key": "mallow",
@@ -902,7 +929,8 @@
    "fib": 4,
    "sug": 0,
    "dens": 1.0,
-   "piece": 200
+   "piece": 200,
+   "usda": "Chard / mallow leaves, raw"
   },
   {
    "key": "lettuce",
@@ -919,7 +947,8 @@
    "fib": 1.3,
    "sug": 0,
    "dens": 1.0,
-   "piece": 300
+   "piece": 300,
+   "usda": "Lettuce, cos or romaine, raw"
   },
   {
    "key": "parsley",
@@ -941,7 +970,8 @@
    "fib": 3.3,
    "sug": 0,
    "dens": 1.0,
-   "bunch": 30
+   "bunch": 30,
+   "usda": "Parsley, fresh"
   },
   {
    "key": "leek",
@@ -973,7 +1003,8 @@
    "fib": 2.8,
    "sug": 0,
    "dens": 1.0,
-   "piece": 200
+   "piece": 200,
+   "usda": "Beets, raw"
   },
   {
    "key": "turnip",
@@ -989,7 +1020,8 @@
    "fib": 1.8,
    "sug": 0,
    "dens": 1.0,
-   "piece": 200
+   "piece": 200,
+   "usda": "Taro, raw (FDC 169308)"
   },
   {
    "key": "cauliflower",
@@ -1005,7 +1037,8 @@
    "fib": 2,
    "sug": 0,
    "dens": 1.0,
-   "piece": 500
+   "piece": 500,
+   "usda": "Cauliflower, raw"
   },
   {
    "key": "broccoli",
@@ -1020,7 +1053,8 @@
    "fib": 2.6,
    "sug": 0,
    "dens": 1.0,
-   "piece": 300
+   "piece": 300,
+   "usda": "Broccoli, raw"
   },
   {
    "key": "mushroom",
@@ -1036,7 +1070,8 @@
    "fib": 1,
    "sug": 0,
    "dens": 1.0,
-   "piece": 15
+   "piece": 15,
+   "usda": "Mushrooms, white, raw"
   },
   {
    "key": "pumpkin",
@@ -1052,7 +1087,8 @@
    "fib": 0.5,
    "sug": 0,
    "dens": 1.0,
-   "piece": 500
+   "piece": 500,
+   "usda": "Pumpkin, raw"
   },
   {
    "key": "corn",
@@ -1067,7 +1103,8 @@
    "na": 15,
    "fib": 2.7,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Corn, sweet, yellow, raw"
   },
   {
    "key": "artichoke",
@@ -1083,7 +1120,8 @@
    "sug": 0,
    "dens": 1.0,
    "piece": 150,
-   "can": 400
+   "can": 400,
+   "usda": "Artichokes, (globe or french), raw — FDC 169205 (SR Legacy)"
   },
   {
    "key": "radish",
@@ -1098,7 +1136,8 @@
    "fib": 1.6,
    "sug": 0,
    "dens": 1.0,
-   "piece": 30
+   "piece": 30,
+   "usda": "Radishes, raw"
   },
   {
    "key": "lemon",
@@ -1117,7 +1156,8 @@
    "fib": 2.8,
    "sug": 0,
    "dens": 1.0,
-   "piece": 60
+   "piece": 60,
+   "usda": "Lemons, raw, without peel"
   },
   {
    "key": "orange",
@@ -1162,7 +1202,8 @@
    "fib": 2.6,
    "sug": 0,
    "dens": 1.0,
-   "piece": 120
+   "piece": 120,
+   "usda": "Bananas, raw"
   },
   {
    "key": "grape",
@@ -1195,7 +1236,8 @@
    "sug": 0,
    "dens": 0.5,
    "piece": 2,
-   "can": 400
+   "can": 400,
+   "usda": "Grape leaves, raw"
   },
   {
    "key": "mango",
@@ -1226,7 +1268,8 @@
    "fib": 4,
    "sug": 0,
    "dens": 1.0,
-   "piece": 150
+   "piece": 150,
+   "usda": "Pomegranates, raw — FDC 169134 (SR Legacy)"
   },
   {
    "key": "lemon_dried",
@@ -1260,7 +1303,8 @@
    "fib": 5.4,
    "sug": 0,
    "dens": 0.85,
-   "can": 250
+   "can": 250,
+   "usda": "Broadbeans (fava beans), mature seeds, cooked"
   },
   {
    "key": "fava_canned",
@@ -1279,7 +1323,8 @@
    "fib": 5.4,
    "sug": 0,
    "dens": 0.85,
-   "can": 250
+   "can": 250,
+   "usda": "Broadbeans (fava), canned (FDC 173754)"
   },
   {
    "key": "lentils",
@@ -1296,7 +1341,8 @@
    "na": 2,
    "fib": 7.9,
    "sug": 0,
-   "dens": 0.85
+   "dens": 0.85,
+   "usda": "Lentils, mature seeds, cooked, boiled"
   },
   {
    "key": "chickpeas",
@@ -1313,7 +1359,8 @@
    "fib": 7.6,
    "sug": 0,
    "dens": 0.85,
-   "can": 250
+   "can": 250,
+   "usda": "Chickpeas, mature seeds, cooked, boiled"
   },
   {
    "key": "chickpeas_canned",
@@ -1378,7 +1425,8 @@
    "na": 2,
    "fib": 8.7,
    "sug": 0,
-   "dens": 0.85
+   "dens": 0.85,
+   "usda": "Cowpeas, catjang, cooked, boiled"
   },
   {
    "key": "cowpeas",
@@ -1442,7 +1490,8 @@
    "fib": 0.4,
    "sug": 0,
    "dens": 0.85,
-   "cup": 158
+   "cup": 158,
+   "usda": "Rice, white, long-grain, regular, dry"
   },
   {
    "key": "pasta",
@@ -1466,7 +1515,8 @@
    "fib": 1.8,
    "sug": 0,
    "dens": 0.85,
-   "cup": 140
+   "cup": 140,
+   "usda": "Pasta, dry, unenriched"
   },
   {
    "key": "bread",
@@ -1488,7 +1538,8 @@
    "fib": 2.4,
    "sug": 1,
    "dens": 0.85,
-   "piece": 90
+   "piece": 90,
+   "usda": "Bread, pita, whole wheat (baladi)"
   },
   {
    "key": "bread_fino",
@@ -1522,7 +1573,8 @@
    "sug": 0,
    "dens": 1.0,
    "piece": 100,
-   "bunch": 100
+   "bunch": 100,
+   "usda": "Arugula, raw"
   },
   {
    "key": "chard",
@@ -1599,7 +1651,8 @@
    "fib": 2.7,
    "sug": 0,
    "dens": 0.85,
-   "cup": 125
+   "cup": 125,
+   "usda": "Seeds, sesame butter, tahini"
   },
   {
    "key": "semolina",
@@ -1633,7 +1686,8 @@
    "fib": 0.9,
    "sug": 0,
    "dens": 0.85,
-   "tbsp": 8
+   "tbsp": 8,
+   "usda": "Cornstarch"
   },
   {
    "key": "bulgur",
@@ -1648,7 +1702,8 @@
    "fib": 12.5,
    "sug": 0,
    "dens": 0.85,
-   "cup": 182
+   "cup": 182,
+   "usda": "Bulgur, dry"
   },
   {
    "key": "freekeh",
@@ -1664,7 +1719,8 @@
    "fib": 12,
    "sug": 0,
    "dens": 0.85,
-   "cup": 180
+   "cup": 180,
+   "usda": "Wheat, freekeh, dry"
   },
   {
    "key": "couscous",
@@ -1680,7 +1736,8 @@
    "fib": 5,
    "sug": 0,
    "dens": 0.85,
-   "cup": 173
+   "cup": 173,
+   "usda": "Couscous, dry"
   },
   {
    "key": "vermicelli",
@@ -1711,7 +1768,8 @@
    "fib": 10.6,
    "sug": 0,
    "dens": 0.85,
-   "cup": 90
+   "cup": 90,
+   "usda": "Oats"
   },
   {
    "key": "potato_flour",
@@ -1746,7 +1804,8 @@
    "fib": 1.5,
    "sug": 1,
    "dens": 0.85,
-   "piece": 25
+   "piece": 25,
+   "usda": "Dough, pizza / pastry sheet, raw"
   },
   {
    "key": "tortilla",
@@ -1793,7 +1852,8 @@
    "sug": 0,
    "dens": 1.0,
    "slice": 200,
-   "piece": 200
+   "piece": 200,
+   "usda": "Beef, ground, regular, raw (Egyptian lean-trimmed ~10% fat)"
   },
   {
    "key": "liver",
@@ -1811,7 +1871,8 @@
    "na": 80,
    "fib": 0,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Chicken, liver, raw"
   },
   {
    "key": "chicken",
@@ -1829,7 +1890,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 1200
+   "piece": 1200,
+   "usda": "Chicken, broilers, whole, meat and skin, raw"
   },
   {
    "key": "chicken_cut",
@@ -1896,7 +1958,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 145
+   "piece": 145,
+   "usda": "Chicken, broilers, breast, meat only, raw"
   },
   {
    "key": "duck",
@@ -1912,7 +1975,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 1500
+   "piece": 1500,
+   "usda": "Duck, domesticated, meat and skin, raw"
   },
   {
    "key": "pigeon",
@@ -1928,7 +1992,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 300
+   "piece": 300,
+   "usda": "Pigeon, squab, meat and skin, raw"
   },
   {
    "key": "rabbit",
@@ -1944,7 +2009,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 1000
+   "piece": 1000,
+   "usda": "Rabbit, domesticated, meat only, raw"
   },
   {
    "key": "fish",
@@ -1972,7 +2038,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 300
+   "piece": 300,
+   "usda": "Fish, salmon, Atlantic, farmed, raw"
   },
   {
    "key": "shrimp",
@@ -1989,7 +2056,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 10
+   "piece": 10,
+   "usda": "Crustaceans, shrimp, mixed species, raw"
   },
   {
    "key": "squid",
@@ -2024,7 +2092,8 @@
    "fib": 0,
    "sug": 1,
    "dens": 1.0,
-   "piece": 40
+   "piece": 40,
+   "usda": "Sausage, beef, cured (processed meat)"
   },
   {
    "key": "tuna_can",
@@ -2040,7 +2109,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "can": 140
+   "can": 140,
+   "usda": "Fish, tuna, light, canned in oil, drained"
   },
   {
    "key": "eggs",
@@ -2098,7 +2168,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 200
+   "piece": 200,
+   "usda": "Beef, shank, meat and fat, raw"
   },
   {
    "key": "canned_meat",
@@ -2133,7 +2204,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "cup": 244
+   "cup": 244,
+   "usda": "Milk, whole, 3.25% milkfat"
   },
   {
    "key": "yogurt",
@@ -2152,7 +2224,8 @@
    "sug": 0,
    "dens": 1.0,
    "cup": 245,
-   "can": 170
+   "can": 170,
+   "usda": "Yogurt, plain, whole milk"
   },
   {
    "key": "labneh",
@@ -2167,7 +2240,8 @@
    "na": 350,
    "fib": 0,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Cheese, labneh (strained yogurt, salted)"
   },
   {
    "key": "cream",
@@ -2190,7 +2264,8 @@
    "sug": 0,
    "dens": 1.0,
    "cup": 240,
-   "can": 170
+   "can": 170,
+   "usda": "Cream, fluid, heavy whipping / cooking cream"
   },
   {
    "key": "butter",
@@ -2273,7 +2348,8 @@
    "na": 364,
    "fib": 0,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Cheese, cottage, lowfat (Egyptian qareesh, fresh, unsalted)"
   },
   {
    "key": "romi_cheese",
@@ -2295,7 +2371,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "slice": 30
+   "slice": 30,
+   "usda": "Cheese, parmesan, hard (Egyptian roumy)"
   },
   {
    "key": "cheddar",
@@ -2312,7 +2389,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "slice": 20
+   "slice": 20,
+   "usda": "Cheese, cheddar"
   },
   {
    "key": "mozzarella",
@@ -2329,7 +2407,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 125
+   "piece": 125,
+   "usda": "Cheese, mozzarella, whole milk"
   },
   {
    "key": "cream_cheese",
@@ -2346,7 +2425,8 @@
    "na": 400,
    "fib": 0,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Cheese, cream"
   },
   {
    "key": "oil",
@@ -2382,7 +2462,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 0.92,
-   "tbsp": 14
+   "tbsp": 14,
+   "usda": "Oil, olive, salad or cooking"
   },
   {
    "key": "sesame_oil",
@@ -2427,7 +2508,8 @@
    "fib": 0,
    "sug": 4,
    "dens": 0.95,
-   "tbsp": 14
+   "tbsp": 14,
+   "usda": "Salad dressing, mayonnaise, regular"
   },
   {
    "key": "nuts",
@@ -2450,7 +2532,8 @@
    "na": 10,
    "fib": 7,
    "sug": 0,
-   "dens": 0.6
+   "dens": 0.6,
+   "usda": "Nuts, coconut meat, dried"
   },
   {
    "key": "sesame",
@@ -2465,7 +2548,8 @@
    "na": 11,
    "fib": 11.8,
    "sug": 0,
-   "dens": 0.6
+   "dens": 0.6,
+   "usda": "Seeds, sesame seeds, whole, dried"
   },
   {
    "key": "raisins",
@@ -2479,7 +2563,8 @@
    "na": 11,
    "fib": 3.7,
    "sug": 0,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Raisins, seedless"
   },
   {
    "key": "dates",
@@ -2517,7 +2602,8 @@
    "fib": 0,
    "sug": 100,
    "dens": 0.85,
-   "tbsp": 12
+   "tbsp": 12,
+   "usda": "Sugars, granulated"
   },
   {
    "key": "honey",
@@ -2538,7 +2624,8 @@
    "fib": 0,
    "sug": 82,
    "dens": 1.42,
-   "tbsp": 21
+   "tbsp": 21,
+   "usda": "Honey"
   },
   {
    "key": "molasses",
@@ -2586,7 +2673,8 @@
    "na": 30,
    "fib": 1,
    "sug": 49,
-   "dens": 1.3
+   "dens": 1.3,
+   "usda": "Jams and preserves"
   },
   {
    "key": "biscuit",
@@ -2604,7 +2692,8 @@
    "na": 400,
    "fib": 2,
    "sug": 25,
-   "dens": 1.0
+   "dens": 1.0,
+   "usda": "Bread crumbs, dry, grated"
   },
   {
    "key": "breadcrumbs",
@@ -2760,7 +2849,8 @@
    "fib": 1.6,
    "sug": 0,
    "dens": 1.0,
-   "piece": 40
+   "piece": 40,
+   "usda": "Celery, raw"
   },
   {
    "key": "mustard",
@@ -2790,7 +2880,8 @@
    "na": 900,
    "fib": 0.3,
    "sug": 22,
-   "dens": 1.1
+   "dens": 1.1,
+   "usda": "Catsup/ketchup (FDC 168556)"
   },
   {
    "key": "teriyaki",
@@ -2837,7 +2928,8 @@
    "na": 320,
    "fib": 0.3,
    "sug": 0,
-   "dens": 1.05
+   "dens": 1.05,
+   "usda": "White sauce (bechamel), prepared"
   },
   {
    "key": "semolina_fine",
@@ -2907,7 +2999,8 @@
    "fib": 6.7,
    "sug": 0,
    "dens": 1.0,
-   "piece": 200
+   "piece": 200,
+   "usda": "Avocados, raw, California — FDC 171706 (SR Legacy)"
   },
   {
    "key": "pineapple",
@@ -2956,7 +3049,8 @@
    "fib": 0.3,
    "sug": 0,
    "dens": 1.0,
-   "piece": 3
+   "piece": 3,
+   "usda": "Seaweed, dried — FDC 2709988 (FNDDS); nori sheet"
   },
   {
    "key": "crab_stick",

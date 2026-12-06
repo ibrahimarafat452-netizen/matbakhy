@@ -13,7 +13,7 @@ R6 the core ingredients (water and spices out) must be at least 50% vegetables,
    legumes or light protein by weight - not bread, rice or pasta
 R7 starch >= 50 g per serving requires fibre >= 4 g
 
-Numbers come from scripts/nutrition-table.json (USDA FoodData Central per 100 g,
+Numbers come from scripts/library-nutrition.json (USDA FoodData Central per 100 g,
 with sourced piece/cup/spoon weights). An ingredient with no value in that table
 excludes the dish as missing data: unknown is never healthy.
 """
@@ -22,9 +22,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from healthy_rule_matcher import has, canon, norm
 
-TABLE = json.load(open(os.path.join(HERE, 'nutrition-table.json'), encoding='utf-8'))
+def load_table():
+    """One food table for the whole repo (main 2026-12-06).
+
+    scripts/library-nutrition.json is the only table: library-tags.py reads it directly, and this builds the shape the
+    rest of healthy-rule.py expects from it. Two tables with two sets of keys is how جرجير could be arugula in one
+    script and lettuce in the other; the old scripts/nutrition-table.json is deleted and its USDA source labels were
+    moved onto the matching rows here.
+    """
+    data = json.load(open(os.path.join(HERE, 'library-nutrition.json'), encoding='utf-8'))
+    foods, units = [], {'piece': [], 'cup': [], 'tbsp': [], 'tsp': []}
+    for f in data['foods']:
+        match = '|'.join(f['pats'])
+        row = {'match': match, 'kcal': f['kc'], 'fat': f['fat'], 'sat': f['sat'],
+               'na': f['na'], 'fib': f['fib'], 'sug': f['sug']}
+        if f.get('usda'):
+            row['usda'] = f['usda']
+        foods.append(row)
+        for unit, bucket in units.items():
+            if f.get(unit):
+                bucket.append({'match': match, 'grams': f[unit]})
+    return {'foods': foods, 'piece_grams': units['piece'], 'cup_grams': units['cup'],
+            'tbsp_grams': units['tbsp'], 'tsp_grams': units['tsp']}
+
+TABLE = load_table()
 SALT_NA_PER_G = 390.0
-SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount (nutrition-table.json meta.salt_default)
+SALT_DEFAULT_G = 5.7   # one teaspoon per pot when the recipe gives no amount
 PICKLE = re.compile(r'مخلل|طرشي|طراشي|كبيس|محلول ملح|محلول مالح')
 PROC_MEAT = re.compile(r'سجق|بسطرم|لانشون|هوت دوج|سوسيس|سلامي|مرقاز|نقانق|برجر|ناجتس|مورتاديلا|تيركي|تيركى|رنجه مملحه|رنجة مملحة|فسيخ|ملوحه|ملوحة')
 BREAD_LINE = re.compile(r'عيش|خبز|رغيف|ارغف|فينو|توست')
@@ -34,7 +57,7 @@ SWEET_POTATO = re.compile(r'بطاطا حلو|بطاطس حلو')
 FRY_OIL_LINE = re.compile(r'(زيت|دهن|سمن)[^+]*(للقلي|للتقلي|غزير|للتحمير|لتحمير)')
 FRY_OIL_ABSORBED = 0.15
 BROTH_LINE = re.compile(r'(^| )(مرق|مرقه|مرقة|شورب|شوربه|ستوك|استوك)( |$)|مرق (لحم|فراخ|دجاج|خضار|سمك)|مرقه (لحم|فراخ|دجاج|خضار|سمك)')
-BROTH_FOOD = [f for f in TABLE['foods'] if f['match'] == 'مرقه'][0]
+BROTH_FOOD = [f for f in TABLE['foods'] if 'مرقه' in f['match'].split('|')][0]
 # Chicken sold by weight with the bone in: only ~60% reaches the plate (main 2026-12-05: mt-128, tb-016, tb-017; USDA whole chicken yield ~ 60%)
 BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي')
 BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
