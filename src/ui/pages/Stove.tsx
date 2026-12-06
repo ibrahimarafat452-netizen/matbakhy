@@ -231,7 +231,7 @@ export default function Stove() {
   const [ratingDismissed, setRatingDismissed] = useState(false);
   const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04)
   const [geom, setGeom] = useState({ s: 1, ox: 0, oy: 0 });
-  const [arrowTop, setArrowTop] = useState(140);
+  const [arrow, setArrow] = useState({ top: 140, left: 12, right: 344 });
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -307,8 +307,11 @@ export default function Stove() {
       // the arrows ride the card row: measured, not guessed, because the stage scales with the screen (main 2026-12-06)
       const stage = stageRef.current;
       if (stage && cards[0]) {
+        // main 2026-12-06: the stage is wider than the screen, so `right: 4` put half the pill off the edge. The arrows are
+        // placed in viewport coordinates, inside the visible box of the stage, with 12px of air from the screen edge.
         const cr = cards[0].getBoundingClientRect(), sr = stage.getBoundingClientRect();
-        setArrowTop(Math.round(cr.top - sr.top + cr.height / 2 - 28));
+        const visL = Math.max(sr.left, 0), visR = Math.min(sr.right, window.innerWidth);
+        setArrow({ top: Math.round(cr.top + cr.height / 2 - 28), left: Math.round(visL + 12), right: Math.round(visR - 12 - 34) });
       }
       cards.forEach((c) => { c.style.minHeight = ''; });
       const max = Math.max(...cards.map((c) => c.offsetHeight));
@@ -496,17 +499,19 @@ export default function Stove() {
         <>
           {canBack(trail) && (
             <button type="button" className="swaparrow back" aria-label={U.results.back} title={U.results.back}
-              style={{ top: arrowTop, left: 4 }}
+              style={{ top: arrow.top, left: arrow.left }}
               onClick={() => setTrail((t) => trailBack(t) ?? t)}>
               <ChevronLeft size={24} aria-hidden strokeWidth={2.4} />
             </button>
           )}
-          <button type="button" className="swaparrow" aria-label={U.results.swap} title={U.results.swap}
-            style={{ top: arrowTop, right: 4 }}
-            disabled={sw.offer === 'disabled' || swapBusy} aria-busy={swapBusy || undefined}
-            onClick={() => void swapNext()}>
-            {swapBusy ? <Loader2 className="swapspin" size={20} aria-hidden /> : <ChevronRight size={24} aria-hidden strokeWidth={2.4} />}
-          </button>
+          {sw.offer !== 'disabled' && (
+            <button type="button" className="swaparrow" aria-label={U.results.swap} title={U.results.swap}
+              style={{ top: arrow.top, left: arrow.right }}
+              disabled={swapBusy} aria-busy={swapBusy || undefined}
+              onClick={() => void swapNext()}>
+              {swapBusy ? <Loader2 className="swapspin" size={20} aria-hidden /> : <ChevronRight size={24} aria-hidden strokeWidth={2.4} />}
+            </button>
+          )}
         </>
       )}
       {/* QA 4: the quota message was a card-shaped pill sitting among the dish cards, reading like a broken card. It is
