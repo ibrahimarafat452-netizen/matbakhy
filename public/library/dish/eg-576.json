@@ -6,7 +6,7 @@
     "description": "فطاير مثلثة بعجينة خميرة وحشوة سبانخ وبصل بالسماق والليمون، بتتخبز في الفرن.",
     "mealType": "breakfast",
     "dishType": "pastry",
-    "servings": 5,
+    "servings": 16,
     "prepTimeMinutes": 40,
     "cookTimeMinutes": 20,
     "totalTimeMinutes": 60,

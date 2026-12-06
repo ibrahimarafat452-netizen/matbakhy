@@ -6,7 +6,7 @@
     "description": "عجينة بيتزا بصلصة طماطم وموتزاريلا وشرايح سجق بقري وزيتون أسود وبصل.",
     "mealType": "lunch",
     "dishType": "generic",
-    "servings": 1,
+    "servings": 6,
     "prepTimeMinutes": 20,
     "cookTimeMinutes": 12,
     "totalTimeMinutes": 32,

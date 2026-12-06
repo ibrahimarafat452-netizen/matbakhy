@@ -6,7 +6,7 @@
     "description": "لفائف سوشي بأرز سوشي وكابوريا وأفوكادو وخيار ملفوفة في ورق نوري.",
     "mealType": "lunch",
     "dishType": "generic",
-    "servings": 2,
+    "servings": 3,
     "prepTimeMinutes": 40,
     "cookTimeMinutes": 40,
     "totalTimeMinutes": 80,

@@ -6,7 +6,7 @@
     "description": "أرز مطبوخ من قبل يتقلب مع كيمتشي وثوم وبصل أخضر وصويا وزيت سمسم، وبيضة تتقلب معاه في الآخر.",
     "mealType": "lunch",
     "dishType": "rice",
-    "servings": 2,
+    "servings": 3,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 20,
     "totalTimeMinutes": 30,
