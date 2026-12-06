@@ -243,7 +243,24 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
           }
           return out.concat(list.filter((e) => !used.has(e.id)));
         };
-        const servedOrder = spreadReady(ordered);
+        // main 2026-12-06 (the user's own spec, via main): one stable sort on the FINISHED list, so the spread above can never
+        // leave the groups interleaved (a near miss hoisted into the ready block) and a dish that really carries the pick's
+        // protein leads its group on grams, not on a yes/no. Grouping first (missing ascending), then protein grams descending,
+        // then picks used descending, then minutes ascending. Equal keys keep the spread's order (Array#sort is stable).
+        const have = haveSet(ctx);
+        const settle = (list: typeof ordered): typeof ordered => {
+          const key = (e: (typeof ordered)[number]) => {
+            const m = e.coreIds.filter((id) => !have.has(id)).length;
+            const u = (e.allIds ?? e.coreIds).filter((id) => picks.has(id)).length;
+            return { m, u, pg: e.pg ?? 0, min: e.min ?? 0 };
+          };
+          const ks = new Map(list.map((e) => [e, key(e)]));
+          return [...list].sort((a, b) => {
+            const x = ks.get(a)!, y = ks.get(b)!;
+            return x.m - y.m || y.pg - x.pg || y.u - x.u || x.min - y.min;
+          });
+        };
+        const servedOrder = settle(spreadReady(ordered));
         const strongIds = new Set(m.strong.map((e) => e.id));
         const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);
