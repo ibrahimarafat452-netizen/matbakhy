@@ -15,16 +15,22 @@ describe('compact quality screen', () => {
   it('latin text', () => expect(c({ tips: ['ممكن تستخدم pan كبيرة'] })).toContain('TIP_BROKEN'));
   it('feminine wording', () => expect(c({ tips: ['سيبي الأكل يرتاح شوية بعد الطبخ'] })).toContain('FEMININE_WORDING'));
 });
-describe('designer samples (if present locally)', () => {
-  const dir = '/downloads/ab';
-  const run = existsSync(dir) ? it : it.skip;
-  run('screen flags some compact v1 samples and fewer normal ones', () => {
-    const flag = (kind: string) => readdirSync(dir).filter((f) => f.endsWith(kind + '.txt')).map((f) => compactQualityCodes(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8').split('\n\n').slice(1).join('\n\n'))).length > 0);
-    const compact = flag('compact').filter(Boolean).length; const normal = flag('normal').filter(Boolean).length;
-    const detail = readdirSync(dir).filter((f) => f.endsWith('.txt')).map((f) => f.slice(0, 10) + ':' + compactQualityCodes(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8').split('\n\n').slice(1).join('\n\n'))).join('+')).filter((x) => !x.endsWith(':')).join(' ');
-    console.log('QUALITY detail', detail);
-    console.log('QUALITY flagged compact', compact, 'of 10; normal', normal, 'of', readdirSync(dir).filter((f) => f.endsWith('normal.txt')).length);
-    expect(compact).toBeGreaterThanOrEqual(0);
+describe('screen on committed compact/normal fixtures', () => {
+  // self-contained: the samples live in tests/fixtures/quality-ab (they were /downloads/ab on one machine, so this test used to skip)
+  const dir = 'tests/fixtures/quality-ab';
+  const codes = (f: string) => compactQualityCodes(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8').split('\n\n').slice(1).join('\n\n')));
+  it('screen flags some compact v1 samples and fewer normal ones', () => {
+    const files = readdirSync(dir).filter((f) => f.endsWith('.txt'));
+    const compact = files.filter((f) => f.endsWith('compact.txt')), normal = files.filter((f) => f.endsWith('normal.txt'));
+    expect(compact.length).toBeGreaterThan(0); expect(normal.length).toBeGreaterThan(0);
+    const fc = compact.filter((f) => codes(f).length > 0).length, fn = normal.filter((f) => codes(f).length > 0).length;
+    expect(fc).toBeGreaterThanOrEqual(3);
+    expect(fn).toBe(0);
+    expect(fc).toBeGreaterThan(fn);
+    expect(codes('c1-compact.txt')).toContain('NAME_BROKEN');
+    expect(codes('c2-compact.txt')).toEqual(expect.arrayContaining(['STEP_DURATION_MISSING', 'DISHTYPE_GENERIC', 'TIP_BROKEN']));
+    expect(codes('c3-compact.txt')).toContain('FEMININE_WORDING');
+    expect(codes('c4-compact.txt')).toEqual([]);
   });
 });
 import { contentMismatchCodes } from '../../functions/_lib/quality';

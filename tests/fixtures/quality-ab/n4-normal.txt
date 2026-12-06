@@ -1,0 +1,23 @@
+fixture: synthetic sample of the designer's compact-v1 rejection categories
+
+{
+ "name": "عدس بالأرز",
+ "dishType": "legumes",
+ "description": "عدس بالأرز والبصل المحمر",
+ "totalTimeMinutes": 30,
+ "tips": [
+  "قدمه سخن مع الشطة"
+ ],
+ "steps": [
+  {
+   "order": 1,
+   "instruction": "اسلق العدس لحد ما يطرى",
+   "durationMinutes": 15
+  },
+  {
+   "order": 2,
+   "instruction": "ضيف الأرز والبصل وسيبهم يستووا",
+   "durationMinutes": 12
+  }
+ ]
+}

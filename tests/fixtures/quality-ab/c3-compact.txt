@@ -1,0 +1,23 @@
+fixture: synthetic sample of the designer's compact-v1 rejection categories
+
+{
+ "name": "فراخ مشوية",
+ "dishType": "grill",
+ "description": "فراخ مشوية في الفرن بالتتبيلة",
+ "totalTimeMinutes": 60,
+ "tips": [
+  "سيبي الفراخ ترتاح شوية بعد الطبخ"
+ ],
+ "steps": [
+  {
+   "order": 1,
+   "instruction": "تبّلي الفراخ وسيبيها ساعة",
+   "durationMinutes": 5
+  },
+  {
+   "order": 2,
+   "instruction": "اشويها في الفرن",
+   "durationMinutes": 20
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+fixture: synthetic sample of the designer's compact-v1 rejection categories
+
+{
+ "name": "مكرونة بالبشاميل",
+ "dishType": "pasta",
+ "description": "مكرونة بالبشاميل واللحمة المفرومة",
+ "totalTimeMinutes": 45,
+ "tips": [
+  "قدمها سخنة فور خروجها من الفرن"
+ ],
+ "steps": [
+  {
+   "order": 1,
+   "instruction": "اسلق المكرونة في مية مغلية",
+   "durationMinutes": 12
+  },
+  {
+   "order": 2,
+   "instruction": "حضّر الصوص وقلّب لحد ما يتقل",
+   "durationMinutes": 15
+  },
+  {
+   "order": 3,
+   "instruction": "اخبزها في الفرن لحد ما وشها يحمر",
+   "durationMinutes": 18
+  }
+ ]
+}

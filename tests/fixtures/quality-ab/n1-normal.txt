@@ -1,0 +1,28 @@
+fixture: synthetic sample of the designer's compact-v1 rejection categories
+
+{
+ "name": "شكشوكة بالبيض والطماطم",
+ "dishType": "eggs",
+ "description": "شكشوكة سريعة بالطماطم والبيض",
+ "totalTimeMinutes": 20,
+ "tips": [
+  "ممكن تضيف شطة لو بتحب الحراقة"
+ ],
+ "steps": [
+  {
+   "order": 1,
+   "instruction": "سخّن الزيت في الطاسة",
+   "durationMinutes": 2
+  },
+  {
+   "order": 2,
+   "instruction": "ضيف الطماطم وسيبها تستوي",
+   "durationMinutes": 10
+  },
+  {
+   "order": 3,
+   "instruction": "اكسر البيض وسيبه يتسوي",
+   "durationMinutes": 6
+  }
+ ]
+}

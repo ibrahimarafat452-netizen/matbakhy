@@ -1,0 +1,21 @@
+fixture: synthetic sample of the designer's compact-v1 rejection categories
+
+{
+ "name": "مكرونة بالبشاميل",
+ "dishType": "generic",
+ "description": "مكرونة بالبشاميل واللحمة المفرومة",
+ "totalTimeMinutes": 45,
+ "tips": [
+  "ضيف مع"
+ ],
+ "steps": [
+  {
+   "order": 1,
+   "instruction": "سلق المكرونة في مية مغلية"
+  },
+  {
+   "order": 2,
+   "instruction": "حضّر الصوص وقلّب"
+  }
+ ]
+}
