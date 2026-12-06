@@ -136,9 +136,7 @@ test('«غيّرهم» at the end of the pool: 1-dish answers are gathered into 
 // REAL handler + REAL library (no stub dishes): the browser's requests are answered by handleGenerate in this process,
 // with the AI down, so the only dishes are the library's. Chicken lunch, tapping until the end.
 test('«غيّرهم» against the real handler and library: chicken lunch, tap to the end, zero repeats, no counter, real end state', async ({ page: p }) => {
-  // parked unless a real API is behind the page: this one talks to the actual /api/recipes/generate handler, and the
-  // preview build has no Functions (main 2026-12-05). Run with REAL_API=1 against a deployment that has them.
-  test.skip(!process.env.REAL_API, 'needs the real /api handler; the preview build has no Functions');
+  // un-skipped: the page's /api requests are answered by the real handleGenerate in this process (route below), so no Functions deployment is needed.
   p.setDefaultTimeout(15_000);
   const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
   const dishes: Record<string, unknown> = {};
