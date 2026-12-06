@@ -88,7 +88,11 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     setBusy('ai'); setMsg(null);
     const desc = (description ?? '').trim().slice(0, 200);
     try {
-      const res = await generateRecipes({ ingredients: [], pantryIngredients: [], mealType: 'any', servings: st.servings, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1, mode: 'dish', dishName: q.trim().slice(0, 60) || desc.slice(0, 60), ...(desc ? { dishDescription: desc } : {}) });
+      // main 2026-12-06 (Ibrahim typed «كعك» in the name and «سبانخ حمراء» in this box and got the كعك): a filled description
+      // is what she cooks from, so it is what the request carries as the dish. The name field keeps driving the library rows and
+      // the suggestions above, and only reaches سندس when this box is empty.
+      const name = desc ? desc.slice(0, 60) : q.trim().slice(0, 60);
+      const res = await generateRecipes({ ingredients: [], pantryIngredients: [], mealType: 'any', servings: st.servings, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1, mode: 'dish', dishName: name, ...(desc ? { dishDescription: desc } : {}) });
       const r = res.recipes[0];
       if (!r || !r.id) { setMsg(C.fail); return; }
       // the check could not run, so this is the reviewed library dish of that name, served as itself (main 2026-12-04)

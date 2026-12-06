@@ -27,6 +27,9 @@ export const DISH_ALIASES: Record<string, string[]> = {
   'فول مدمس': ['فول'],
   'كفتة بالطاسة': ['كفته'],
   'مكرونة بالصلصة': ['معكرونة', 'باستا'],
+  // main 2026-12-06 (Ibrahim typed «كحك» and the library's كعك never came up): the Eid kahk is spelled both ways in Egypt.
+  'كعك تمر': ['كحك', 'كحك تمر'],
+  'كعك العيد': ['كحك', 'كحك العيد', 'كحك بالسمسم'],
 };
 
 /** Proteins a dish name can add that the cook did not type: «كبدة» must not lead with «كبدة فراخ». */
@@ -275,6 +278,9 @@ export function closestDishes(index: DishEntry[], query: string, limit = 4): Dis
       if (nw.some((x) => x === w)) s += 3;
       else if (w.length >= 4 && nw.some((x) => x.startsWith(w.slice(0, 4)))) s += 2;
       else if (w.length >= 4 && nw.some((x) => within(w, x, w.length >= 7 ? 2 : 1))) s += 1.5;
+      // main 2026-12-06: a short word gets one edit too, so «كحك» reaches «كعك» when no alias exists for it. This only
+      // feeds the «تقصد واحدة من دول؟» panel on a miss, so a loose three-letter guess can never replace a real result.
+      else if (w.length >= 3 && nw.some((x) => within(w, x, 1))) s += 1.5;
       else if (nw.some((x) => x.includes(w) && w.length >= 3)) s += 1;
     }
     return { id: e.id, name: e.name, score: s };
