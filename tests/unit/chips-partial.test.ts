@@ -26,21 +26,19 @@ const noEconomy = list.map((e) => ({ ...e, economy: false }));
 const ALL = { healthy: true, quick: true, economy: true };
 
 describe('multi-chip: nothing is dropped in silence', () => {
-  it('تونة + صحي+سريع+اقتصادي: the tuna salad answers, and the empty economy chip is named', () => {
-    // hm-007 سلطة تونة بالليمون is healthy (Ibrahim's condition «تونة في مياه، قلل المايونيز») and quick. It is not economy
-    // any more: main 2026-12-06 replaced the economy verdict with the cost rule, and 80% of this dish's portion cost comes
-    // from lines with no quantity, so it fails closed. The answer is the dish plus one named chip, never a silent drop.
+  it('تونة + صحي+سريع+اقتصادي: the tuna salad answers, and nothing is dropped', () => {
+    // main 2026-12-06: the economy tag is the grade rule again. hm-007's tuna is canned tuna (fish, 120 g limit) and the
+    // dish carries 80 g a person, so it is economy and all three chips hold. The old cost rule had called it expensive.
     const s = server(['tuna'], ALL);
-    expect(s.dropped).toEqual(['economy']);
+    expect(s.dropped).toEqual([]);
     expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['hm-007']);
     const p = phone(['tuna'], ALL);
-    expect(p.dropped).toEqual(['economy']);
+    expect(p.dropped).toEqual([]);
     expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-007']);
     const g = by.get('hm-007')!;
     expect(g.healthy).toBe(true);
     expect(g.quick).toBe(true);
-    expect(g.economy).toBe(false);
-    expect(g.economyReason).toMatch(/^price mostly a guess: \d+% of the portion cost/);
+    expect(g.economy).toBe(true);
   });
 
   it('تونة + صحي+سريع: the tuna salad on both paths, nothing named', () => {

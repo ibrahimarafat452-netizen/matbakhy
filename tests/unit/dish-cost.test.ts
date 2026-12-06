@@ -10,7 +10,9 @@ const REF = { 'eg-064': 'كشري أصفر إسكنداني', 'eg-003': 'فول 
 
 describe('cost per portion', () => {
   it('the price table carries its read date and its sources', () => {
-    expect(PRICES.read_at).toBe('2026-12-05');
+    // the table says when it was read; the date moves with every re-read, the property is that it carries one
+    expect(PRICES.read_at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(PRICES._read.startsWith(PRICES.read_at)).toBe(true);
     expect(PRICES.sources.length).toBeGreaterThan(1);
     expect(PRICES.groups.length).toBe(64);
     for (const g of PRICES.groups) expect(typeof g.egp_per_kg).toBe('number');
@@ -69,6 +71,9 @@ describe('cost per portion', () => {
   it('broth is priced as broth, not as the meat it came from', () => {
     const broth = dishCost({ recipe: { name: 't', servings: 4, ingredients: [{ name: 'شوربة', quantity: 1000, unit: 'g' }] } });
     const meat = dishCost({ recipe: { name: 't', servings: 4, ingredients: [{ name: 'لحمة بقري', quantity: 1000, unit: 'g' }] } });
-    expect(broth.perPortion).toBeLessThan(meat.perPortion / 4);
+    // broth has its own group (176 EGP/kg in the 2026-12-06 read) and beef has its own (450): the same 1000 g of broth
+    // must cost less than the same 1000 g of beef, and it must not be priced as the meat it was made from
+    expect(broth.perPortion).toBeLessThan(meat.perPortion);
+    expect(broth.detail[0]!.group).toBe('مرق/شوربة');
   });
 });

@@ -47,17 +47,14 @@ describe('phone matcher answers exactly like the server', () => {
     expect(empty).toEqual(serverIds(['trotters'], 'economy'));
   });
 
-  it('economy + a liver fridge serves the open-tier liver dishes, same set on both paths', () => {
-    // liver moved to the open tier (owner 2026-12-05), so the fridge is no longer empty; parity is what holds it
+  it('economy + a liver fridge: the two paths agree, and 125 g of liver a person is over the limit', () => {
+    // main 2026-12-06: the economy tag is Ibrahim's grade rule again (no money). Liver is an expensive essential with a
+    // 100 g limit per person, and the liver dishes carry 125 g, so a liver fridge serves none of them - the dish is over
+    // the limit whether or not the cook owns the liver. What this test holds is that both paths say so and agree.
     const phone = phoneIds(['liver'], 'economy').slice().sort();
     const server = serverIds(['liver'], 'economy').slice().sort();
-    expect(phone.length).toBeGreaterThan(0);
     expect(phone).toEqual(server);
-    // main 2026-12-06: the badge is the cost rule now (30 EGP a portion, scripts/economy-rule.json) while this chip still
-    // filters on the old protein-grams test with the cook's fridge cancelling what they own. So a dish served under the
-    // chip no longer has to carry the badge, and asserting it did would be asserting the old meaning of the word. The two
-    // need aligning - that is a separate change, named in the report - and until then parity between the two paths is the
-    // property this test can honestly hold.
+    expect(phone).toEqual([]);
   });
 
   it('without a chip the phone still falls back to a closest list when nothing matches', () => {

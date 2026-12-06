@@ -45,12 +45,15 @@ OUT = os.path.join(ROOT, 'public', 'library', 'tags.json')
 # the "healthy with a catch" sentences, migrated out of the UI map (src/ui/components/recipe/healthyConditions.ts) so the
 # data carries them. Any entry whose id is not in the library stays in the UI map as legacy and is reported below.
 CONDITIONS = json.load(open(COND_PATH, encoding='utf-8')) if os.path.exists(COND_PATH) else {}
-# main 2026-12-06: اقتصادية is the cost rule now - 30 EGP a portion, one named constant, and a dish whose price is mostly
-# a defaulted weight does not get it. The cost comes from scripts/dish-cost.mjs through scripts/dish-costs.json, so the
-# price lives in one implementation instead of a second one written in Python.
-ECONOMY_RULE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'economy-rule.json'), encoding='utf-8'))
-COSTS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dish-costs.json')
-COSTS = json.load(open(COSTS_PATH, encoding='utf-8')) if os.path.exists(COSTS_PATH) else {}
+# main 2026-12-06: اقتصادية is Ibrahim's own rule again - ingredient grades, no money anywhere. An expensive
+# non-essential ingredient of any weight disqualifies the dish; an expensive essential one is allowed up to a per-person
+# limit. Butter and ghee are out of the rule entirely (they are in neither list, so they never count either way).
+ESS_LIMIT_DEFAULT = 100          # grams per person for an expensive essential ingredient
+ESS_LIMIT_G = {'fish': 120,      # a whole fish is not all meat; the owner's limit for سمك
+               'tuna_can': 120,  # canned tuna is fish, drained
+               'shrimp': 100,    # peeled shrimp
+               'squid': 100,     # كاليماري
+               }
 # main 2026-12-06: a safety note (allergy, illness, pregnancy) is not nutrition advice and must never be deleted by a
 # verdict. It lives in its own file and its own field, it is emitted whatever صحي says, and the app renders it always.
 SAFETY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'library-safety-notes.json')
@@ -196,15 +199,20 @@ PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chi
                 'minced_beef', 'lamb', 'lamb_ribs', 'lamb_leg', 'oxtail', 'trotters', 'mumbar', 'mokhasi', 'kidneys',
                 'turkey', 'crab_stick', 'renga', 'sardines', 'tilapia', 'mullet', 'seabass', 'mackerel', 'salmon',
                 'luncheon', 'sujuk'}
-# owner 2026-12-06 (via main): the final expensive essential protein list - لحمة، كبدة، فراخ، بط، حمام، أرنب، سمك
-# (the whole fish family, one key), جمبري، كاليماري، سجق، فسيخ، بسطرمة. لحمة معلبة (canned_meat) and أحشاء (offal) came off it.
-ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
-                       'sausage', 'fesikh', 'basterma'}
-NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella', 'cream_cheese', 'chocolate', 'sesame',
-                          # main 2026-12-06: the two cheeses that went into the table without a category. A dish whose main
-                          # ingredient is halloumi cannot say «no imported cheese», and «essential protein 0 g» for 50 g of
-                          # halloumi reads as if the dish has no protein at all.
-                          'halloumi', 'feta', 'white_cheese', 'cottage_cheese'}
+# owner 2026-12-06 (via main), the closed list. Applied literally: an ingredient he did not name is in no list, so it
+# counts for nothing either way (like butter and ghee). Where a named group maps to several table keys, every key is here.
+#   غالي أساسي بحد للفرد: فراخ، لحمة مفرومة، لحمة بقري، ضاني، بتلو/جملي، كبدة، سجق، بط/حمام/رومي، كوارع/ممبار (100 جم)
+#                          سمك (120 جم) — فسيخ and tuna are fish; جمبري/سي فود (100 جم مقشر)
+#   غالي مش أساسي (أي كمية): مكسرات، جبنة رومي، موتزاريلا/شيدر، قشطة/كريمة، بذور/سمسم، كاكاو، بسطرمة
+# Not in either list, on purpose: أرنب، أوكازيون/ذيل، مخاصي، كلاوي، لانشون، سجق رومي (sujuk)، لحمة معلبة، أحشاء، حلوم،
+# كراب ستيك — he did not name them.
+ESSENTIAL_EXPENSIVE = {'beef', 'minced_beef', 'lamb', 'lamb_ribs', 'lamb_leg', 'liver', 'sausage',
+                       'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast',
+                       'duck', 'pigeon', 'turkey', 'trotters', 'mumbar',
+                       'fish', 'tuna_can', 'renga', 'sardines', 'tilapia', 'mullet', 'seabass', 'mackerel', 'salmon', 'fesikh',
+                       'shrimp', 'squid'}
+NONESSENTIAL_EXPENSIVE = {'nuts', 'romi_cheese', 'mozzarella', 'cheddar', 'cream', 'cream_cheese', 'sesame', 'chocolate',
+                          'basterma'}
 LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara',
                'fava_canned', 'chickpeas_canned'}  # the tinned ones are the same legume, drained
 VEG_CATS = {'vegetable'}
@@ -350,24 +358,18 @@ def verdict(dish, index_row):
     out['quick'] = bool(out['min'] is not None and out['min'] <= 35)  # the shipped rule: quick = total time <= 35 min
     out['pg'] = int(round(sum(out['essG'].values())))  # grams of expensive protein per person, same meaning as before
     out['nonEssG'] = {k: round(g / servings, 1) for k, g in grams_by_key.items() if k in NONESSENTIAL_EXPENSIVE}
-    # ---- اقتصادية: what it costs, not how much protein it carries (main 2026-12-06, the owner's decision)
-    ceiling = float(ECONOMY_RULE['ceiling_egp'])
-    max_default = float(ECONOMY_RULE['max_default_share'])
-    c = COSTS.get(dish.get('id') or '')
-    if unknown:
+    # ---- اقتصادية: the grades, per person (Ibrahim, via main 2026-12-06)
+    over = [(k, g) for k, g in out['essG'].items() if g > ESS_LIMIT_G.get(k, ESS_LIMIT_DEFAULT)]
+    if out['nonEssG']:
+        out['economyReason'] = 'غالي مش أساسي: ' + '، '.join(sorted(out['nonEssG']))
+    elif over:
+        out['economyReason'] = 'فوق الحد للفرد: ' + '، '.join(
+            '%s %.0f جم (الحد %d جم)' % (k, g, ESS_LIMIT_G.get(k, ESS_LIMIT_DEFAULT)) for k, g in over)
+    elif unknown:
         out['economyReason'] = 'unknown data, fails closed: ' + '; '.join(unknown[:3])
-    elif not c:
-        out['economyReason'] = 'no price: this dish is not in scripts/dish-costs.json (run scripts/compute-costs.mjs)'
-    elif c.get('unpriced'):
-        out['economyReason'] = 'price fails closed: %d line(s) with no price group' % int(c['unpriced'])
-    elif c.get('defaultShare', 1) > max_default:
-        out['economyReason'] = 'price mostly a guess: %.0f%% of the portion cost comes from lines with no quantity' % (
-            100 * float(c['defaultShare']))
-    elif float(c['per']) <= ceiling:
-        out['economy'] = True
-        out['economyReason'] = 'costs %.0f EGP a portion, under the %d EGP ceiling' % (float(c['per']), int(ceiling))
     else:
-        out['economyReason'] = 'costs %.0f EGP a portion, over the %d EGP ceiling' % (float(c['per']), int(ceiling))
+        out['economy'] = True
+        out['economyReason'] = 'مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد'
     return out
 
 # ---------------------------------------------------------------- main
@@ -403,6 +405,25 @@ def main(argv):
     # main 2026-12-06: the reviewed list (nutritionist pass) is now the authority, so this script no longer overwrites
     # tags.json on every build - the rule output above is evidence only. --write regenerates the rule-derived file from
     # scratch (a fresh baseline); --check validates the committed file instead.
+    if '--economy-only' in argv:
+        # main 2026-12-06: the economy rule changed and the healthy verdict did not. Rewriting the whole file would move
+        # صحي as a side effect of an economy commit, so this mode writes only the economy fields into the file already
+        # on disk, dish by dish, and leaves every healthy field byte for byte.
+        cur = json.load(open(OUT, encoding='utf-8'))
+        gen = {r['id']: r for r in rows}
+        moved = 0
+        for row in cur:
+            g = gen.get(row['id'])
+            if not g:
+                continue
+            if bool(row.get('economy')) != bool(g['economy']):
+                moved += 1
+            for k in ('economy', 'economyReason', 'essG', 'nonEssG', 'pg'):
+                row[k] = g[k]
+        with open(OUT, 'w', encoding='utf-8') as f:
+            json.dump(cur, f, ensure_ascii=False, indent=0)
+            f.write('\n')
+        sys.stderr.write('economy-only: %d dishes changed verdict\n' % moved)
     if '--write' in argv:
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump(rows, f, ensure_ascii=False, indent=0)
