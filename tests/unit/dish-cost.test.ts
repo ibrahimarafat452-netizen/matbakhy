@@ -12,7 +12,7 @@ describe('cost per portion', () => {
   it('the price table carries its read date and its sources', () => {
     // the table says when it was read; the date moves with every re-read, the property is that it carries one
     expect(PRICES.read_at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(PRICES._read.startsWith(PRICES.read_at)).toBe(true);
+    expect(String((PRICES as unknown as Record<string, unknown>)._read).startsWith(PRICES.read_at)).toBe(true);
     expect(PRICES.sources.length).toBeGreaterThan(1);
     expect(PRICES.groups.length).toBe(64);
     for (const g of PRICES.groups) expect(typeof g.egp_per_kg).toBe('number');

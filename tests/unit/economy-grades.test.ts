@@ -58,13 +58,13 @@ describe('economy = ingredient grades', () => {
     expect(tags).toHaveLength(640);
     for (const t of tags) {
       expect(typeof t.economy, t.id).toBe('boolean');
-      expect(t.economyReason.length, t.id).toBeGreaterThan(0);
+      expect((t.economyReason ?? '').length, t.id).toBeGreaterThan(0);
     }
     const notEconomy = tags.filter((t) => !t.economy);
     for (const t of notEconomy) {
       const hasNonEss = Object.keys(t.nonEssG ?? {}).length > 0;
       const over = Object.entries(t.essG ?? {}).some(([k, g]) => g > essLimit(k));
-      expect(hasNonEss || over || /unknown data/.test(t.economyReason), t.id).toBe(true);
+      expect(hasNonEss || over || /unknown data/.test(t.economyReason ?? ''), t.id).toBe(true);
     }
     // a dish that is economy carries no expensive non-essential and nothing over its limit
     for (const t of tags.filter((x) => x.economy)) {
