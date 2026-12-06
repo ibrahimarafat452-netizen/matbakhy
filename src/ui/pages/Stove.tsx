@@ -13,7 +13,7 @@ import { recordHistory } from '../../services/storage';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
-import { swapState } from './swapRow';
+import { nextPress, swapState } from './swapRow';
 import { back as trailBack, canBack, forward, pageOf, startTrail } from './swapTrail';
 import { useQuota } from '../hooks/useQuota';
 import { isColdLoad } from '../lib/coldLoad';
@@ -193,8 +193,9 @@ export default function Stove() {
   const swapNext = async () => {
     if (busyRef.current) return;
     const next = off + 3;
-    // the pool already covers the next page: no request, no wait
-    if (next + 3 <= n) { setTrail((t) => forward(t, next)); return; }
+    // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
+    // turning pages of dishes the cook has already seen instead of asking Sundus (Ibrahim, 2026-12-07)
+    if (nextPress({ n, off, libraryDry: st.libraryDry, exhausted }) === 'page') { setTrail((t) => forward(t, next)); return; }
     // one request per press. The server answers a library round with every dish it still holds and an AI round with a full
     // page, so there is nothing to top up here - the old loop fired up to 3 requests and then slept 1.5s before letting
     // go of the button (that sleep is what read as a hang and as a dead second tap; main 2026-12-04).
@@ -525,11 +526,11 @@ export default function Stove() {
             </button>
           )}
           {sw.offer !== 'disabled' && (
-            <button type="button" className="swaparrow" aria-label={U.results.swap}
+            <button type="button" className="swaparrow" aria-label={sw.offer === 'sundus' ? U.results.sundusOffer : U.results.swap}
               style={{ left: arrow.left }}
               disabled={swapBusy} aria-busy={swapBusy || undefined}
               onClick={() => void swapNext()}>
-              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{U.results.swap}</span>
+              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{sw.offer === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
             </button>
           )}
         </>

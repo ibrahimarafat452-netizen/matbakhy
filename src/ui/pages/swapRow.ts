@@ -19,7 +19,16 @@ export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLef
   // one line is «مفيش غير دول» - the allowance message that used to sit here said the same thing in more words.
   if (!o.quotaLeft) return { line: 'libraryEmpty', offer: 'disabled' };
   // Owner ruling 2026-12-04 (voice 4:29): a short library is not a reason to offer Sundus before the cook asks. The quiet
-  // arrow is there from the first view; the Sundus round happens behind a press that came back with nothing new, and the
-  // press itself looks the same - Ibrahim 2026-12-06 removed the separate offer.
+  // arrow is there from the first view; the Sundus round happens behind a press that came back with nothing new.
+  // Ibrahim 2026-12-07: the arrow is the same button in the same place, and only its words change once the library is done.
   return { line: null, offer: 'sundus' };
+}
+
+/** One press of the quiet arrow: page through dishes already in hand, or ask the server for new ones.
+ *  Ibrahim 2026-12-07 (via main): the press never turns a page in cached results once the library is dry - that paging loop
+ *  showed the cook groups she had already seen and never reached a Sundus round. A dry library or a press that came back
+ *  with nothing new sends the press straight to the server. */
+export function nextPress(o: { n: number; off: number; libraryDry: boolean; exhausted: boolean }): 'page' | 'request' {
+  if (o.libraryDry || o.exhausted) return 'request';
+  return o.off + 3 + 3 <= o.n ? 'page' : 'request';
 }

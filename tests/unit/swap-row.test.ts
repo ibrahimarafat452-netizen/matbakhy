@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { swapState } from '@/ui/pages/swapRow';
+import { nextPress, swapState } from '@/ui/pages/swapRow';
 import { MAX_EXCLUDED } from '@/ui/hooks/useRecipes';
+import { U } from '@/ui/components/ux2/copy';
 
 // Owner ruling 2026-12-04 (via main): «خلصت اختياراتك» must never show while Sundus can still make a dish.
 describe('the stove swap row', () => {
@@ -44,4 +45,26 @@ describe('the exclusion list sent with every request', () => {
 import { it as it2, expect as expect2 } from 'vitest';
 it2('ended: nothing left anywhere reads «مفيش غير دول» and the button stops', () => {
   expect2(swapState({ libraryDry: true, exhausted: true, quotaLeft: true, ended: true })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
+});
+
+describe('one press of the quiet arrow: page cached results or ask the server', () => {
+  // Ibrahim 2026-12-07 (via main): the press must never turn a page of dishes already seen once the library is dry - that
+  // loop showed two saved groups forever, never asked the server and never reached a Sundus round.
+  it('pages while the results in hand still cover the next page and the library is not dry', () => {
+    expect(nextPress({ n: 9, off: 0, libraryDry: false, exhausted: false })).toBe('page');
+    expect(nextPress({ n: 6, off: 0, libraryDry: false, exhausted: false })).toBe('page');
+  });
+  it('asks the server when the next page is not covered', () => {
+    expect(nextPress({ n: 6, off: 3, libraryDry: false, exhausted: false })).toBe('request');
+    expect(nextPress({ n: 3, off: 0, libraryDry: false, exhausted: false })).toBe('request');
+  });
+  it('asks the server as soon as the library is dry, even with results left in hand', () => {
+    expect(nextPress({ n: 99, off: 0, libraryDry: true, exhausted: false })).toBe('request');
+    expect(nextPress({ n: 99, off: 0, libraryDry: false, exhausted: true })).toBe('request');
+  });
+  it('the arrow says what the press will do once the library is done', () => {
+    expect(U.results.sundusOffer).toBe('مفيش عاجبك؟ نعمل لك أكلة جديدة');
+    expect(U.results.swap).toBe('غيّرها');
+    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true }).offer).toBe('sundus');
+  });
 });

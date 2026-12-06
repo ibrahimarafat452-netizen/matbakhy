@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_GROUPS, back, canBack, forward, pageOf, startTrail } from '@/ui/pages/swapTrail';
+import { back, canBack, forward, pageOf, startTrail } from '@/ui/pages/swapTrail';
 
 // main 2026-12-06 (Ibrahim's spec, via main): one arrow forward, one arrow back through the last five groups, no counter.
 describe('the stove page trail', () => {
@@ -28,15 +28,17 @@ describe('the stove page trail', () => {
     expect(t.pages).toEqual([0, 3, 6]);
   });
 
-  it('holds five groups: the oldest is dropped, never the one on screen', () => {
+  it('keeps every group: nothing is dropped, so a late press never comes back to a group already seen', () => {
+    // Ibrahim 2026-12-07 (via main): «مفيش لف ومفيش رجوع لمجموعة قديمة». The old trail held five groups and shifted the
+    // oldest out, which is what made a press past the end show the first group again. It now keeps them all.
     let t = startTrail();
-    for (const next of [3, 6, 9, 12, 15, 18]) t = forward(t, next);
-    expect(t.pages).toHaveLength(MAX_GROUPS);
-    expect(t.pages).toEqual([3, 6, 9, 12, 15, 18].slice(-MAX_GROUPS));
+    const offsets = [3, 6, 9, 12, 15, 18];
+    for (const next of offsets) t = forward(t, next);
+    expect(t.pages).toEqual([0, ...offsets]);
     expect(pageOf(t)).toBe(18);
-    for (let i = 0; i < MAX_GROUPS; i++) t = back(t) ?? t;
+    for (let i = offsets.length; i > 0; i--) t = back(t) ?? t;
     expect(canBack(t)).toBe(false);
-    expect(pageOf(t)).toBe(6);
+    expect(pageOf(t)).toBe(0);
   });
 
   it('a Sundus group is just another group, so back walks from it into the library', () => {

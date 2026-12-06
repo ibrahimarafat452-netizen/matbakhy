@@ -166,19 +166,33 @@ test('«غيّرهم» against the real handler and library: chicken lunch, tap 
     await r.fulfill({ status: res.status, contentType: 'application/json', headers: Object.fromEntries(res.headers), body: await res.text() });
   });
   await toStove(p);
-  const seen: string[] = []; const pageSizes: number[] = []; let ended = false;
+  const seen: string[] = []; const pageSizes: number[] = []; let ended = false; let sawSundusLabel = false; let sundusWidth = 0;
   for (let tap = 0; tap < 60 && !ended; tap++) {
     if (await p.getByText('مفيش غير دول').count()) { ended = true; break; } // the last page stays on screen: nothing new to read
     const pg = await names(p); pageSizes.push(pg.length);
     for (const n of pg) { expect(seen, `tap ${tap}: «${n}» repeated`).not.toContain(n); seen.push(n); }
-    const btn = p.getByRole('button', { name: 'غيّرها' });
+    // Ibrahim 2026-12-07: the same arrow changes its own words once the library is done, so both names are the same button
+    const btn = p.getByRole('button', { name: /غيّرها|مفيش عاجبك/ });
+    const sundus = p.getByRole('button', { name: 'مفيش عاجبك؟ نعمل لك أكلة جديدة' });
+    if (await sundus.count()) {
+      sawSundusLabel = true;
+      // the longer wording must fit the phone: the button stays inside the 390px screen
+      const b = await sundus.boundingBox();
+      expect(b, 'the relabelled arrow must have a box').not.toBeNull();
+      expect(b!.x, `left ${b!.x}`).toBeGreaterThanOrEqual(0);
+      expect(b!.x + b!.width, `right ${b!.x + b!.width}`).toBeLessThanOrEqual(390);
+      sundusWidth = b!.width;
+    }
     await expect(btn).toBeEnabled();
     await btn.click();
     await p.waitForTimeout(350);
     // settled: the swap button is enabled again (new page) or the end message replaced it
     await p.waitForFunction(() => { const b = document.querySelector('.swapbtn') as HTMLButtonElement | null; return !b || !b.disabled; });
   }
-  expect(ended, 'the end state «خلصت اختياراتك» must appear').toBe(true);
+  expect(ended, 'the end state «مفيش غير دول» must appear').toBe(true);
+  // the press that reached the dry library relabelled the arrow itself before the end line appeared
+  expect(sawSundusLabel, 'the arrow must say «مفيش عاجبك؟ نعمل لك أكلة جديدة» once the library is done').toBe(true);
+  expect(sundusWidth, `the arrow is ${sundusWidth}px wide on a 390px screen`).toBeLessThanOrEqual(390);
   // every page except the very last holds exactly 3 cards, including the boundary between the first pool and the fetched ones
   expect(pageSizes.slice(0, -1).every((c) => c === 3), `page sizes ${pageSizes.join(',')}`).toBe(true);
   expect(pageSizes.at(-1)!).toBeGreaterThan(0);
