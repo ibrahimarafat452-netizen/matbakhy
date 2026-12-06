@@ -43,7 +43,7 @@ describe('the reviewed condition is the only condition the app can show', () => 
     expect(rule, 'the card condition rule must exist').toBeTruthy();
     expect(rule![1]).not.toContain('line-clamp');
     expect(rule![1]).not.toContain('overflow:hidden');
-    const longest = [...tags].sort((a, b) => (b.healthyCondition ?? '').length - (a.healthyCondition ?? '').length)[0];
+    const longest = [...tags].sort((a, b) => (b.healthyCondition ?? '').length - (a.healthyCondition ?? '').length)[0]!;
     expect(conditionFor(longest.id, longest.healthyCondition)).toBe(longest.healthyCondition);
   });
 });
