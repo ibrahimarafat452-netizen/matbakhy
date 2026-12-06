@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { HEALTHY_UI } from '@/lib/library/healthyGate';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CATALOG, useStore } from '../app/store';
 import type { MealType } from '../contract';
@@ -23,7 +24,8 @@ const MEALS: MealType[] = ['breakfast', 'lunch', 'dinner'];
 type PrefId = 'any' | 'healthy' | 'quick' | 'budget';
 /** Owner ruling 2026-12-05: four chips. «سفرة كاملة» left this row - a spread is the default for every meal now
  *  (useRecipes always asks for hearty), and the spread panel in the dish sheet keeps its own pill. */
-const PREFS: PrefId[] = ['any', 'healthy', 'quick', 'budget'];
+// main 2026-12-06: صحي is closed until the review lands (src/lib/library/healthyGate.ts), so the chip is not offered
+const PREFS: PrefId[] = HEALTHY_UI ? ['any', 'healthy', 'quick', 'budget'] : ['any', 'quick', 'budget'];
 
 const GROUPS: { id: TaxonomyCategory; name: string; color: string }[] = [
   { id: 'protein', name: S.fridge.catProtein, color: '#C0522F' },
@@ -73,7 +75,7 @@ export default function Fridge() {
   // QA 2026-12-05: the chips came back off after a reload while the picks and the meal survived, so «اقتصادي» looked saved and
   // was not. All three chips start from the request store, exactly like the meal and the picks do.
   const [prefSet, setPrefSet] = useState<PrefId[]>(() => [
-    ...(storePrefs.healthy ? ['healthy' as const] : []), ...(storePrefs.quick ? ['quick' as const] : []), ...(UX2 && storePrefs.economy ? ['budget' as const] : []),
+    ...(HEALTHY_UI && storePrefs.healthy ? ['healthy' as const] : []), ...(storePrefs.quick ? ['quick' as const] : []), ...(UX2 && storePrefs.economy ? ['budget' as const] : []),
   ]);
   const togglePref = (p: PrefId) => setPrefSet((cur) => (p === 'any' ? [] : !UX2 ? [p] : cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
   const isOn = (p: PrefId) => (p === 'any' ? prefSet.length === 0 : prefSet.includes(p));

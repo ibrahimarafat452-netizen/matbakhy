@@ -24,6 +24,7 @@ import { goCook } from '../components/ux2/goCook';
 import { STOVE_SCENE } from '../components/stove/stoveFlag';
 import { S } from '../strings/ar';
 import { isColdLoad } from '../lib/coldLoad';
+import { HEALTHY_UI } from '@/lib/library/healthyGate';
 
 /** Success cue: the mascot and bubble sit in a row right below the first card (never over content); the row opens, then closes when the cue leaves. */
 function SuccessRow() {
@@ -43,7 +44,7 @@ function EmptyKitchen({ onAction }: { onAction: () => void }) {
   // a chip is a filter: when it is what emptied the list, say so instead of blaming the ingredients
   // QA 2026-12-05: the empty screen named ONE chip (economy first) even when all three were on, so it blamed the wrong filter.
   // Every chip that is on is named, in the order the chips sit on the screen.
-  const on = [prefs.healthy && 'صحي', prefs.quick && 'سريعة', prefs.economy && 'اقتصادية'].filter((x): x is string => !!x);
+  const on = [HEALTHY_UI && prefs.healthy && 'صحي', prefs.quick && 'سريعة', prefs.economy && 'اقتصادية'].filter((x): x is string => !!x);
   const e = on.length >= 2
     ? { ...base, title: `مفيش أكلة ${on.map((x) => `«${x}»`).join(' و')} بالمكونات دي`, text: 'شيل فلتر أو اتنين، أو غيّر المكونات.' }
     : on.length === 1 ? { ...base, title: `مفيش أكلة «${on[0]}» بالمكونات دي`, text: 'جرّب «أي حاجة» أو غيّر المكونات.' } : base;
