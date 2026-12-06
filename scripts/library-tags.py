@@ -172,6 +172,20 @@ def match_food(name):
 ML = {'tsp': 5.0, 'tbsp': 15.0, 'cup': 240.0, 'ml': 1.0, 'l': 1000.0, 'pinch': 0.3, 'handful': 30.0}
 GRAMS = {'g': 1.0, 'kg': 1000.0, 'gram': 1.0, 'جرام': 1.0, 'كيلو': 1000.0}
 
+def written_qty(name):
+    """Grams for a quantity that is written in the line's NAME because the quantity field is empty: «لترين مية» is 2000,
+    «لتر» 1000, «رشة ...» and «... حسب الرغبة/الحاجة/الذوق» are to-taste amounts (0: they never change a verdict). None = not written."""
+    n = norm(name)
+    if 'لترين' in n.split():
+        return 2000.0
+    if 'لتر' in n.split():
+        return 1000.0
+    if re.search(r'(^| )رشه( |$)|حسب (ال)?(رغبه|حاجه|ذوق)', n):
+        return 0.0
+    return None
+
+NOMINAL_G = 5.0  # a line with no quantity that names an expensive non-essential: any amount disqualifies, so a nominal 5 g records it
+
 def to_grams(food, qty, unit):
     """(grams, None) or (None, reason)."""
     if qty is None:
@@ -276,6 +290,7 @@ def verdict(dish, index_row):
     grams_by_key = {}
     foods_in_dish = []
     unknown = []
+    econ_unknown = []  # the unknown lines that could change the economy verdict (expensive, or not identified)
     for ing in lines:
         if ing.get('optional') or re.search(r'اختياري|للتزيين|للتقديم', norm(ing.get('name') or '')):
             continue  # an optional line or a garnish is not part of the dish the cook eats
@@ -285,10 +300,19 @@ def verdict(dish, index_row):
             continue  # brine, poured off, not eaten
         if not food:
             unknown.append('ingredient not in the nutrition table: %s' % (ing.get('name') or ''))
+            econ_unknown.append('ingredient not in the nutrition table: %s' % (ing.get('name') or ''))
             continue
         g, why = to_grams(food, ing.get('quantity'), ing.get('unit'))
+        if g is None and why == 'quantity missing':
+            wq = written_qty(ing.get('name') or '')
+            if wq is not None:
+                g, why = wq, None
         if g is None:
             unknown.append('%s: %s' % (ing.get('name'), why))
+            if food['key'] in NONESSENTIAL_EXPENSIVE:
+                grams_by_key[food['key']] = grams_by_key.get(food['key'], 0.0) + NOMINAL_G
+            elif food['key'] in ESSENTIAL_EXPENSIVE:
+                econ_unknown.append('%s: %s' % (ing.get('name'), why))
             continue
         g = float(g)
         if food['key'] in BONE_IN_KEYS:
@@ -365,8 +389,8 @@ def verdict(dish, index_row):
     elif over:
         out['economyReason'] = 'فوق الحد للفرد: ' + '، '.join(
             '%s %.0f جم (الحد %d جم)' % (k, g, ESS_LIMIT_G.get(k, ESS_LIMIT_DEFAULT)) for k, g in over)
-    elif unknown:
-        out['economyReason'] = 'unknown data, fails closed: ' + '; '.join(unknown[:3])
+    elif econ_unknown:
+        out['economyReason'] = 'unknown data, fails closed: ' + '; '.join(econ_unknown[:3])
     else:
         out['economy'] = True
         out['economyReason'] = 'مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد'
