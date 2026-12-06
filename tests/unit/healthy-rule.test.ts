@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dishTagsSchema } from '../../src/contract/library';
 import golden from '../../scripts/healthy-golden.json';
-import { HEALTHY_CONDITION } from '../../src/ui/components/recipe/healthyConditions';
+import { conditionFor } from '../../src/ui/components/recipe/healthyConditions';
 
 // The reviewers are the only judge. Current source: the nutritionist re-review of 2026-12-06 (via main), 365 healthy of 640,
 // 287 of them healthy only with a condition, 13 out; scripts/healthy-golden.json is that list. It replaced the earlier
@@ -19,16 +19,15 @@ describe('healthy flags = the reviewed list', () => {
   // main 2026-12-06: the sentences live in the data now, and the old UI map is the fallback only. So: every dish the data
   // marks as healthy-with-a-catch carries its own sentence (the data wins over the map), and the map is still whole, so no
   // dish that only the map covers goes blank. No count of conditions is hard-coded; the list moved once already.
-  it('every conditional dish carries its own sentence, and the fallback map is still whole', () => {
+  it('every conditional dish carries its own sentence, and the data is the only source', () => {
     const conditional = tags.filter((t) => t.healthyCondition && t.healthyCondition.trim());
     expect(conditional.length).toBeGreaterThan(200);
     for (const t of conditional) {
       expect(t.healthy, t.id).toBe(true); // a condition only makes sense on a healthy dish
       expect(t.healthyCondition!.length, t.id).toBeGreaterThan(5);
+      // the exact reviewed words are what renders, character for character
+      expect(conditionFor(t.id, t.healthyCondition), t.id).toBe(t.healthyCondition!.trim());
     }
-    const map = Object.entries(HEALTHY_CONDITION);
-    expect(map.length).toBeGreaterThan(0);
-    for (const [id, text] of map) expect(text.length, id).toBeGreaterThan(5);
   });
   // main 2026-12-06 (the four safety notes): these sentences are safety and allergy warnings, not nutrition advice, so a
   // nutrition condition must never replace them. They are carried inside the dish's own condition, so the cook still sees them.

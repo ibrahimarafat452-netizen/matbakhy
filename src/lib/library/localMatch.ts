@@ -98,8 +98,10 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
     for (const e of zoneSort([...strong, ...near], have, picks)) {
       const r = await loadLocalDish(e);
       if (!r) continue;
-      if (strong.includes(e)) out.push(r);
-      else out.push({ ...r, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingLabels(e, have) });
+      // the reviewed condition travels with the dish on the phone path too, from the same tags.json (main 2026-12-06)
+      const withCond = e.healthyCondition ? { ...r, healthyCondition: e.healthyCondition } : r;
+      if (strong.includes(e)) out.push(withCond);
+      else out.push({ ...withCond, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingLabels(e, have) });
       if (out.length >= 6) break;
     }
     if (out.length) return { recipes: out, source: 'library', ...(dropped.length ? { prefsDropped: dropped } : {}) };
