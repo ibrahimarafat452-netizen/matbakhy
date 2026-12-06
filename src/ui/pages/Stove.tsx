@@ -211,8 +211,21 @@ export default function Stove() {
         out = await rec.more([], 3);
         if (!out.ok) { setEnded(true); setExhausted(true); }
       }
-      if (out.ok && out.recipes.length) {
-        st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: st.results.length + out.recipes.length }); // the list is ordered from the current page on, so no batch is pinned in place
+      // main 2026-12-06 (the user's Dec-3 rule: a single card must never stand alone): a BOUNDED gather. One answer is usually
+      // the whole page (the server sends every dish it still holds on a library round, a full page on an AI round), so this
+      // only runs when an answer came back short while the pool is not dry: at most two more asks, never a loop. swapBusy is
+      // already on, so the arrow spins while it gathers and it reads as working, not as a hang.
+      const GATHER_MAX = 3;
+      let got = out.ok ? [...out.recipes] : [];
+      let dryNow = st.libraryDry || exhausted || (out.ok && out.libraryExhausted === true);
+      for (let attempt = 1; got.length > 0 && got.length < 3 && attempt < GATHER_MAX && !dryNow; attempt++) {
+        const again = await rec.more([], 1);
+        if (!again.ok || !again.recipes.length) { dryNow = dryNow || !again.ok; break; }
+        got = [...got, ...again.recipes];
+        dryNow = dryNow || (again.ok && again.libraryExhausted === true);
+      }
+      if (got.length) {
+        st.set({ results: [...st.results, ...byMissing(got)], resultsHead: st.results.length + got.length }); // the list is ordered from the current page on, so no batch is pinned in place
         setTrail((t) => forward(t, next));
         setExhausted(false);
         setEnded(false);
