@@ -134,12 +134,16 @@
       {
         "order": 2,
         "instruction": "تبّل اللحمة في الخليط وسيبها في التلاجة 3 ساعات على الأقل، أو لحد الصبح لو تقدر.",
-        "durationMinutes": 180
+        "durationMinutes": 180,
+        "waitMinutes": 180,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
         "instruction": "طلع اللحمة من التلاجة حوالي 20 دقيقة قبل الطبخ.",
-        "durationMinutes": 20
+        "durationMinutes": 20,
+        "waitMinutes": 20,
+        "waitType": "راحة"
       },
       {
         "order": 4,
@@ -162,7 +166,12 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-036"
+    "id": "eg-036",
+    "waitMinutes": 200,
+    "waitTypes": [
+      "تتبيل",
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

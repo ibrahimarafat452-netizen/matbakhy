@@ -96,7 +96,9 @@
       },
       {
         "order": 3,
-        "instruction": "غطي العجينة وسيبها ترتاح حوالي ساعة."
+        "instruction": "غطي العجينة وسيبها ترتاح حوالي ساعة.",
+        "waitMinutes": 60,
+        "waitType": "راحة"
       },
       {
         "order": 4,
@@ -116,7 +118,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-090"
+    "id": "eg-090",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

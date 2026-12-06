@@ -92,7 +92,9 @@
       },
       {
         "order": 2,
-        "instruction": "سيبها ساعة في التلاجة على الأقل (وقت سلبي مش محسوب)."
+        "instruction": "سيبها ساعة في التلاجة على الأقل (وقت سلبي مش محسوب).",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
@@ -112,7 +114,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "mt-007"
+    "id": "mt-007",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

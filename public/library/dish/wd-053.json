@@ -116,7 +116,9 @@
       },
       {
         "order": 6,
-        "instruction": "دخلها التلاجة ساعتين على الأقل (وقت سلبي مش محسوب) لحد ما تبقى ساقعة جدًا."
+        "instruction": "دخلها التلاجة ساعتين على الأقل (وقت سلبي مش محسوب) لحد ما تبقى ساقعة جدًا.",
+        "waitMinutes": 120,
+        "waitType": "تبريد"
       },
       {
         "order": 7,
@@ -128,7 +130,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-053"
+    "id": "wd-053",
+    "waitMinutes": 120,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

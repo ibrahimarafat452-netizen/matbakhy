@@ -28,7 +28,7 @@ import { UX2 } from '../components/world/worldFlag';
 import { loadServings, saveServings } from '../components/ux2/servings';
 import { usePrefs, setPrefs } from '../components/ux2/prefs';
 import { U } from '../components/ux2/copy';
-import { timeInfo } from '../components/ux2/cookTime';
+import { timeLines } from '../components/ux2/cookTime';
 import { shareDishLink } from '../components/ux2/shareDish';
 import { isDishLinkId } from './dishLinkId';
 import { blip, hasArabicVoice, speak, stopSpeech, voicesReady } from '../components/ux2/sound';
@@ -217,7 +217,7 @@ export default function Cooking() {
               <div className="mt-4">
                 <h2 className="display text-[1.75rem] leading-tight">{recipe.name}</h2>
               </div>
-              <p className="mt-1 text-base text-cream/80">{[timeInfo(recipe), S.results.difficulty[recipe.difficulty]].filter(Boolean).join(' · ')}</p>
+              <p className="mt-1 text-base text-cream/80">{[...timeLines(recipe), S.results.difficulty[recipe.difficulty]].filter(Boolean).join(' · ')}</p>
               {/* main 2026-12-05: /cook is where a shared /d/<id> link lands, and it was the one dish screen without the
                   description. Same text, same guard as the detail screen (nothing rendered when there is no description). */}
               {recipe.description ? <p data-testid="cook-desc" className="mt-2 text-base leading-relaxed text-cream/75">{recipe.description}</p> : null}

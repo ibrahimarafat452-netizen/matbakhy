@@ -116,7 +116,9 @@
       },
       {
         "order": 2,
-        "instruction": "انقع الفراخ في الخلطة (حوالي ساعة)."
+        "instruction": "انقع الفراخ في الخلطة (حوالي ساعة).",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
@@ -140,7 +142,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-019"
+    "id": "wd-019",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

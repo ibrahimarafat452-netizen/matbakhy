@@ -117,7 +117,9 @@
       },
       {
         "order": 4,
-        "instruction": "غطي العجينة وسيبها ترتاح حوالي ساعة في حرارة الأوضة (وقت سلبي مش محسوب)."
+        "instruction": "غطي العجينة وسيبها ترتاح حوالي ساعة في حرارة الأوضة (وقت سلبي مش محسوب).",
+        "waitMinutes": 60,
+        "waitType": "راحة"
       },
       {
         "order": 5,
@@ -137,7 +139,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "ar-017"
+    "id": "ar-017",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

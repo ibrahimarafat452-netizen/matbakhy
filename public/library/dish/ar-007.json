@@ -97,7 +97,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "اغسل البرغل وانقعه في مية نص ساعة (وقت سلبي مش محسوب) وبعدين صفيه كويس وافرمه في الخلاط على الشفرة الناعمة."
+        "instruction": "اغسل البرغل وانقعه في مية نص ساعة (وقت سلبي مش محسوب) وبعدين صفيه كويس وافرمه في الخلاط على الشفرة الناعمة.",
+        "waitMinutes": 30,
+        "waitType": "نقع"
       },
       {
         "order": 2,
@@ -137,7 +139,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "ar-007"
+    "id": "ar-007",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "نقع"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

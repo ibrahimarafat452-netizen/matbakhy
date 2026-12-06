@@ -108,7 +108,9 @@
       },
       {
         "order": 8,
-        "instruction": "سيبه يبرد وبعدين دخله التلاجة 4 ساعات على الأقل (وقت سلبي مش محسوب)."
+        "instruction": "سيبه يبرد وبعدين دخله التلاجة 4 ساعات على الأقل (وقت سلبي مش محسوب).",
+        "waitMinutes": 240,
+        "waitType": "تبريد"
       },
       {
         "order": 9,
@@ -120,7 +122,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "lt-011"
+    "id": "lt-011",
+    "waitMinutes": 240,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -20,6 +20,8 @@ export type MealType = z.infer<typeof mealTypeSchema>;
 
 const txt = (max: number) => z.string().trim().min(1).max(max);
 const mins = z.number().int().min(0).max(600);
+/** a wait can be a night or two (12 hours soaking, 24 hours curing): the 600 cap that fits a cooking time does not fit it. */
+const waitMins = z.number().int().min(0).max(2880);
 
 export const recipeIngredientSchema = z.strictObject({
   name: txt(60),
@@ -34,11 +36,19 @@ export const recipeIngredientSchema = z.strictObject({
    *  never blocks a dish, so the field has to survive validation or every reviewer dish carrying one is rejected. */
   substitute: txt(120).optional(),
 });
+/** The closed set of waits a dish can carry (Ibrahim, via main 2026-12-06). Nothing else is a wait. */
+export const WAIT_TYPES = ['تتبيل', 'تبريد', 'تخمير', 'نقع', 'راحة'] as const;
+export const waitTypeSchema = z.enum(WAIT_TYPES);
+export type WaitType = z.infer<typeof waitTypeSchema>;
 export const recipeStepSchema = z.strictObject({
   order: z.number().int().min(1).max(30),
   instruction: txt(400),
   durationMinutes: mins.optional(),
   timerSeconds: z.number().int().min(0).max(36000).optional(),
+  /** the passive time this step carries, and what kind of wait it is. The dish's waitMinutes is the sum of these,
+   *  so the total is a sum anyone can check against the steps (Ibrahim, via main 2026-12-06). */
+  waitMinutes: waitMins.optional(),
+  waitType: waitTypeSchema.optional(),
 });
 /** What the AI must return for each recipe. Extra keys (e.g. calories) make it invalid. */
 export const aiRecipeSchema = z.strictObject({
@@ -56,7 +66,11 @@ export const aiRecipeSchema = z.strictObject({
   pieces: z.number().int().min(1).max(500).optional(),
   prepTimeMinutes: mins,
   cookTimeMinutes: mins,
+  /** active time only: prep + cook. The wait is never folded in here (see waitMinutes). */
   totalTimeMinutes: mins,
+  /** total passive time (marinate, chill, prove, soak, rest), summed from the steps that carry it. Absent = no wait. */
+  waitMinutes: waitMins.optional(),
+  waitTypes: z.array(waitTypeSchema).max(5).optional(),
   difficulty: z.enum(['easy', 'medium', 'hard']),
   ingredients: z.array(recipeIngredientSchema).min(1).max(30).refine((arr) => arr.some((i) => i.core), { message: 'at least one core ingredient' }),
   steps: z.array(recipeStepSchema).min(1).max(30),

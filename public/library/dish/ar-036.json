@@ -96,7 +96,9 @@
       },
       {
         "order": 3,
-        "instruction": "غطي البولة وسيب العجينة تتخمر 30 دقيقة (وقت سلبي مش محسوب)."
+        "instruction": "غطي البولة وسيب العجينة تتخمر 30 دقيقة (وقت سلبي مش محسوب).",
+        "waitMinutes": 30,
+        "waitType": "تخمير"
       },
       {
         "order": 4,
@@ -124,7 +126,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "ar-036"
+    "id": "ar-036",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "تخمير"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -133,7 +133,9 @@
       {
         "order": 4,
         "instruction": "شكل كور أو أصابع بإيد مدهونة بزيت، وغطيها وحطها في التلاجة نص ساعة على الأقل (ممكن لحد 24 ساعة لو بتحضر قبلها).",
-        "durationMinutes": 30
+        "durationMinutes": 30,
+        "waitMinutes": 30,
+        "waitType": "تبريد"
       },
       {
         "order": 5,
@@ -156,7 +158,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-032"
+    "id": "eg-032",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -93,7 +93,9 @@
       },
       {
         "order": 2,
-        "instruction": "غطّي مكعبات الفراخ بالتتبيلة وسيبها ساعتين في التلاجة (وقت سلبي مش محسوب)."
+        "instruction": "غطّي مكعبات الفراخ بالتتبيلة وسيبها ساعتين في التلاجة (وقت سلبي مش محسوب).",
+        "waitMinutes": 120,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
@@ -116,7 +118,11 @@
       "انقع الأسياخ الخشب نص ساعة قبل الشوي، واتبّل الفراخ في الزبادي ساعتين على الأقل عشان تطري."
     ],
     "optionalAdditions": [],
-    "matchedIngredients": []
+    "matchedIngredients": [],
+    "waitMinutes": 120,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

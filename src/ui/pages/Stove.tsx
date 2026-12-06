@@ -29,7 +29,7 @@ import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
-import { timeInfo } from '../components/ux2/cookTime';
+import { activeMinutes, timeLines, waitBadge } from '../components/ux2/cookTime';
 import { dishTip } from '../components/ux2/dishTip';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { U } from '../components/ux2/copy';
@@ -380,7 +380,10 @@ export default function Stove() {
               <CardName text={cardTitle(r)} />
               {/* QA round 9 (via main 2026-12-05): the time the dish takes is on the card, not only inside the sheet. The
                   numbers already exist (totalTimeMinutes); no cost is shown - there is no price in the library. */}
-              {UX2 && r.totalTimeMinutes ? <div className="time" data-testid="card-time">{S.results.mins(r.totalTimeMinutes)}</div> : null}
+              {UX2 && activeMinutes(r) ? <div className="time" data-testid="card-time">{S.results.mins(activeMinutes(r))}</div> : null}
+              {/* item 6.3 (Ibrahim, via main 2026-12-06): the number on the card is the active time; a dish that also waits
+                  says how long, and what kind of wait, in one small badge under it. No wait = one clean number, no badge. */}
+              {UX2 && waitBadge(r) ? <div className="waitbadge" data-testid="card-wait">{waitBadge(r)}</div> : null}
               {/* main 2026-12-05 (Ibrahim): with the صحي filter on, a dish that is healthy only with a catch says the catch under its name,
                   so nobody presses صحي and gets a dish that is not healthy as it stands. Full text, never cut. */}
               {st.prefs.healthy && conditionFor(r.id, condOf(r.id, r.healthyCondition)) ? <div className="cond" data-testid="card-condition">{conditionFor(r.id, condOf(r.id, r.healthyCondition))}</div> : null}
@@ -416,7 +419,7 @@ export default function Stove() {
           </div>
           <div className="sheetbody">
           {recipe.description ? <p className="desc">{recipe.description}</p> : null}
-          <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeInfo(recipe) ? ` · ${timeInfo(recipe)}` : ''}</div>
+          <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeLines(recipe).length ? ` · ${timeLines(recipe).join(' · ')}` : ''}</div>
           {conditionFor(recipe.id, condOf(recipe.id, recipe.healthyCondition)) ? <p className="sheetcond" data-testid="sheet-condition">{conditionFor(recipe.id, condOf(recipe.id, recipe.healthyCondition))}</p> : null}
           {safMap.get(recipe.id ?? '') ? <p className="sheetsafety" data-testid="sheet-safety">{safMap.get(recipe.id ?? '')}</p> : null}
           {UX2 && dishTip(recipe)

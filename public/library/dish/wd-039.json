@@ -96,7 +96,9 @@
       },
       {
         "order": 2,
-        "instruction": "سيب العجينة ترتاح (حوالي 20 دقيقة، وقت سلبي)."
+        "instruction": "سيب العجينة ترتاح (حوالي 20 دقيقة، وقت سلبي).",
+        "waitMinutes": 20,
+        "waitType": "راحة"
       },
       {
         "order": 3,
@@ -116,7 +118,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-039"
+    "id": "wd-039",
+    "waitMinutes": 20,
+    "waitTypes": [
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

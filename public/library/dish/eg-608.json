@@ -93,14 +93,20 @@
    },
    {
     "order": 4,
-    "instruction": "ضيف البقدونس والنعناع وقلّب، وسيبها في التلاجة نص ساعة قبل التقديم."
+    "instruction": "ضيف البقدونس والنعناع وقلّب، وسيبها في التلاجة نص ساعة قبل التقديم.",
+    "waitMinutes": 30,
+    "waitType": "تبريد"
    }
   ],
   "tips": [
    "اعصر الكرنب بإيدك بالملح كويس، ده اللي بيخليه طري من غير ما يفقد القرمشة."
   ],
   "optionalAdditions": [],
-  "matchedIngredients": []
+  "matchedIngredients": [],
+  "waitMinutes": 30,
+  "waitTypes": [
+   "تبريد"
+  ]
  },
  "cuisine": "مصري",
  "coreIds": [

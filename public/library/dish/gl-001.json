@@ -87,7 +87,9 @@
       {
         "order": 1,
         "instruction": "انقع البرغل في ماية 15 دقيقة وصفّيه واعصره.",
-        "durationMinutes": 15
+        "durationMinutes": 15,
+        "waitMinutes": 15,
+        "waitType": "نقع"
       },
       {
         "order": 2,
@@ -100,7 +102,9 @@
       },
       {
         "order": 4,
-        "instruction": "سيبها 10 دقايق في التلاجة قبل التقديم."
+        "instruction": "سيبها 10 دقايق في التلاجة قبل التقديم.",
+        "waitMinutes": 10,
+        "waitType": "تبريد"
       }
     ],
     "tips": [
@@ -108,7 +112,12 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "gl-001"
+    "id": "gl-001",
+    "waitMinutes": 25,
+    "waitTypes": [
+      "نقع",
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

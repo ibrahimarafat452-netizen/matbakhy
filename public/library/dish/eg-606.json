@@ -85,14 +85,20 @@
    },
    {
     "order": 4,
-    "instruction": "سيبه في التلاجة نص ساعة قبل التقديم."
+    "instruction": "سيبه في التلاجة نص ساعة قبل التقديم.",
+    "waitMinutes": 30,
+    "waitType": "تبريد"
    }
   ],
   "tips": [
    "ابشر الجزر ناعم وسيب الزبادي في التلاجة شوية قبل التقديم، عشان الطعم يتجمع."
   ],
   "optionalAdditions": [],
-  "matchedIngredients": []
+  "matchedIngredients": [],
+  "waitMinutes": 30,
+  "waitTypes": [
+   "تبريد"
+  ]
  },
  "cuisine": "مصري",
  "coreIds": [

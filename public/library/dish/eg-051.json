@@ -116,7 +116,9 @@
       },
       {
         "order": 3,
-        "instruction": "تبّل السمك بالخلطة من كل الجهات، وغطيه ودخله التلاجة ساعة لساعتين."
+        "instruction": "تبّل السمك بالخلطة من كل الجهات، وغطيه ودخله التلاجة ساعة لساعتين.",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 4,
@@ -140,7 +142,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-051"
+    "id": "eg-051",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

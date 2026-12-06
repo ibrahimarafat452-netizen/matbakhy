@@ -100,7 +100,9 @@
       },
       {
         "order": 4,
-        "instruction": "صب الليمون مع الثوم والفلفل وقلب، وسيبه 15 دقيقة بس في التلاجة؛ أكتر من كده القوام بيبقى مطاطي."
+        "instruction": "صب الليمون مع الثوم والفلفل وقلب، وسيبه 15 دقيقة بس في التلاجة؛ أكتر من كده القوام بيبقى مطاطي.",
+        "waitMinutes": 15,
+        "waitType": "تبريد"
       },
       {
         "order": 5,
@@ -112,7 +114,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "lt-005"
+    "id": "lt-005",
+    "waitMinutes": 15,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

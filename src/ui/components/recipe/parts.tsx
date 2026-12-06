@@ -5,6 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Recipe } from '../../contract';
 import { S, servingsFor } from '../../strings/ar';
+import { timeLines } from '../ux2/cookTime';
 import { Pill } from '../ui/Chip';
 import { IconButton } from '../ui/Button';
 
@@ -26,8 +27,11 @@ export function MatchBadge({ recipe, ingredientNames }: { recipe: Recipe; ingred
   );
 }
 export function MetaRow({ recipe, servings, className = '' }: { recipe: Recipe; servings: number; className?: string }) {
-  const items = [{ I: Clock, t: S.results.mins(recipe.totalTimeMinutes) }, { I: Gauge, t: S.results.difficulty[recipe.difficulty] }, { I: Users, t: servingsFor(recipe, servings) }];
-  return <ul className={`flex flex-nowrap items-center gap-x-3 whitespace-nowrap text-sm ${className}`}>{items.map(({ I, t }) => <li key={t} className="flex items-center gap-1.5"><I size={16} aria-hidden />{t}</li>)}</ul>;
+  // item 6.4 (Ibrahim, via main 2026-12-06): the time is two lines named by the activity - «طبخ ٧٥ دقيقة» and
+  // «تتبيل ساعة» - never one «شغل» or «انتظار» figure, and never the old fixed «راحة ساعة».
+  const lines = timeLines(recipe);
+  const items = [{ I: Clock, t: lines.join('\n'), lines }, { I: Gauge, t: S.results.difficulty[recipe.difficulty] }, { I: Users, t: servingsFor(recipe, servings) }];
+  return <ul className={`flex flex-nowrap items-center gap-x-3 whitespace-nowrap text-sm ${className}`}>{items.map(({ I, t, lines }) => <li key={t} className="flex items-start gap-1.5"><I size={16} aria-hidden className="mt-0.5 shrink-0" />{lines && lines.length > 1 ? <span className="flex flex-col">{lines.map((l) => <span key={l}>{l}</span>)}</span> : t}</li>)}</ul>;
 }
 /** 8 burst particles, one every 45deg; angle is read from --a by the m-fav-particle keyframe. */
 const BURST_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];

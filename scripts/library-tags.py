@@ -378,6 +378,7 @@ def verdict(dish, index_row):
     # ---- اقتصادي
     out['essG'] = {k: round(g / servings, 1) for k, g in grams_by_key.items() if k in ESSENTIAL_EXPENSIVE}
     minutes = r.get('totalTimeMinutes')
+    if isinstance(minutes, (int, float)): minutes = minutes + (r.get('waitMinutes') or 0)  # item 5/6: quick counts active + wait
     out['min'] = int(minutes) if isinstance(minutes, (int, float)) else None
     out['quick'] = bool(out['min'] is not None and out['min'] <= 35)  # the shipped rule: quick = total time <= 35 min
     out['pg'] = int(round(sum(out['essG'].values())))  # grams of expensive protein per person, same meaning as before

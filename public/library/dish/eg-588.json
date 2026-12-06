@@ -113,14 +113,20 @@
    },
    {
     "order": 5,
-    "instruction": "قلّب كله وسيبها في التلاجة نص ساعة قبل التقديم عشان النكهات تتجانس."
+    "instruction": "قلّب كله وسيبها في التلاجة نص ساعة قبل التقديم عشان النكهات تتجانس.",
+    "waitMinutes": 30,
+    "waitType": "تبريد"
    }
   ],
   "tips": [
    "اعمل الصوص قبل التقديم بشوية، لأن الليمون مع الخيار بيطلع مية ويطري السلطة لو سابتها كتير."
   ],
   "optionalAdditions": [],
-  "matchedIngredients": []
+  "matchedIngredients": [],
+  "waitMinutes": 30,
+  "waitTypes": [
+   "تبريد"
+  ]
  },
  "cuisine": "مصري",
  "coreIds": [

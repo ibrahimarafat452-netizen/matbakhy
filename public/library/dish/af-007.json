@@ -92,7 +92,9 @@
       },
       {
         "order": 4,
-        "instruction": "انقع الفواكه المجففة والزبيب في مية دافية 10 دقايق وبعدين صفيهم."
+        "instruction": "انقع الفواكه المجففة والزبيب في مية دافية 10 دقايق وبعدين صفيهم.",
+        "waitMinutes": 10,
+        "waitType": "نقع"
       },
       {
         "order": 5,
@@ -108,7 +110,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "af-007"
+    "id": "af-007",
+    "waitMinutes": 10,
+    "waitTypes": [
+      "نقع"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

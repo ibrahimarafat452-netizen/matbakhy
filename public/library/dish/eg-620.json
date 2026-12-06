@@ -109,7 +109,9 @@
    },
    {
     "order": 2,
-    "instruction": "انقع البرغل في كوب مية سخنة 10 دقايق."
+    "instruction": "انقع البرغل في كوب مية سخنة 10 دقايق.",
+    "waitMinutes": 10,
+    "waitType": "نقع"
    },
    {
     "order": 3,
@@ -128,7 +130,11 @@
    "سيب جزء من اللب جوه الكوسة وماتفضيهاش خالص، عشان جدارها يفضل متماسك وقت الحشو."
   ],
   "optionalAdditions": [],
-  "matchedIngredients": []
+  "matchedIngredients": [],
+  "waitMinutes": 10,
+  "waitTypes": [
+   "نقع"
+  ]
  },
  "cuisine": "مصري",
  "coreIds": [

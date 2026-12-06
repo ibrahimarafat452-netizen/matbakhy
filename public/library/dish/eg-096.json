@@ -118,7 +118,9 @@
       },
       {
         "order": 2,
-        "instruction": "ضيف الملح والفلفل والبهارات والبيكنج باودر واضرب تاني لحد ما العجينة تتماسك، وسيبها ترتاح ربع ساعة."
+        "instruction": "ضيف الملح والفلفل والبهارات والبيكنج باودر واضرب تاني لحد ما العجينة تتماسك، وسيبها ترتاح ربع ساعة.",
+        "waitMinutes": 15,
+        "waitType": "راحة"
       },
       {
         "order": 3,
@@ -142,7 +144,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-096"
+    "id": "eg-096",
+    "waitMinutes": 15,
+    "waitTypes": [
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

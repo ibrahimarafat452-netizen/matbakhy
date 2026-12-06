@@ -111,7 +111,9 @@
       },
       {
         "order": 3,
-        "instruction": "غطّي الوعاء وحطه في التلاجة من ساعتين لتلات ساعات قبل التقديم (وقت سلبي مش محسوب)."
+        "instruction": "غطّي الوعاء وحطه في التلاجة من ساعتين لتلات ساعات قبل التقديم (وقت سلبي مش محسوب).",
+        "waitMinutes": 120,
+        "waitType": "تبريد"
       }
     ],
     "tips": [
@@ -119,7 +121,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-075"
+    "id": "wd-075",
+    "waitMinutes": 120,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

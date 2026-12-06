@@ -79,7 +79,9 @@
    },
    {
     "order": 3,
-    "instruction": "سيبه في التلاجة 10 دقايق عشان الطعم يتجانس وقدّمه بارد."
+    "instruction": "سيبه في التلاجة 10 دقايق عشان الطعم يتجانس وقدّمه بارد.",
+    "waitMinutes": 10,
+    "waitType": "تبريد"
    }
   ],
   "tips": [
@@ -87,7 +89,11 @@
   ],
   "optionalAdditions": [],
   "matchedIngredients": [],
-  "id": "gl-038"
+  "id": "gl-038",
+  "waitMinutes": 10,
+  "waitTypes": [
+   "تبريد"
+  ]
  },
  "reviewed": true,
  "source": "pipeline",

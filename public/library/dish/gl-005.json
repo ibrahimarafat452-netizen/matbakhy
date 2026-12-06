@@ -84,7 +84,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "انقع الحمص 12 ساعة وصفّيه من غير سلق."
+        "instruction": "انقع الحمص 12 ساعة وصفّيه من غير سلق.",
+        "waitMinutes": 720,
+        "waitType": "نقع"
       },
       {
         "order": 2,
@@ -107,7 +109,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "gl-005"
+    "id": "gl-005",
+    "waitMinutes": 720,
+    "waitTypes": [
+      "نقع"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

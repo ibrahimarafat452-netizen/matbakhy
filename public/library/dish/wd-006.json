@@ -96,7 +96,9 @@
       },
       {
         "order": 3,
-        "instruction": "غطي العجينة وسيبها ساعة لحد ما حجمها يتضاعف."
+        "instruction": "غطي العجينة وسيبها ساعة لحد ما حجمها يتضاعف.",
+        "waitMinutes": 60,
+        "waitType": "تخمير"
       },
       {
         "order": 4,
@@ -120,7 +122,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-006"
+    "id": "wd-006",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تخمير"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

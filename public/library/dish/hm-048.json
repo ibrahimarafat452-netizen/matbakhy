@@ -92,7 +92,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "انقع الفول 12 ساعة وصفّيه."
+        "instruction": "انقع الفول 12 ساعة وصفّيه.",
+        "waitMinutes": 720,
+        "waitType": "نقع"
       },
       {
         "order": 2,
@@ -120,7 +122,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "hm-048"
+    "id": "hm-048",
+    "waitMinutes": 720,
+    "waitTypes": [
+      "نقع"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -88,7 +88,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "اخلط الفراخ مع الزبادي والثوم والملح والفلفل وسيبها ساعة في التلاجة."
+        "instruction": "اخلط الفراخ مع الزبادي والثوم والملح والفلفل وسيبها ساعة في التلاجة.",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 2,
@@ -116,7 +118,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "mt-126"
+    "id": "mt-126",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

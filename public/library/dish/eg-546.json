@@ -126,7 +126,9 @@
       },
       {
         "order": 4,
-        "instruction": "سيب الريش في التلاجة ساعتين على الأقل، ويفضل ليلة كاملة."
+        "instruction": "سيب الريش في التلاجة ساعتين على الأقل، ويفضل ليلة كاملة.",
+        "waitMinutes": 120,
+        "waitType": "تتبيل"
       },
       {
         "order": 5,
@@ -146,7 +148,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-546"
+    "id": "eg-546",
+    "waitMinutes": 120,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

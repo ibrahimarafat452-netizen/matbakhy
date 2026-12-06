@@ -65,7 +65,9 @@
       },
       {
         "order": 3,
-        "instruction": "غطي البولة وسيب العجينة ترتاح حوالي 30 دقيقة."
+        "instruction": "غطي البولة وسيب العجينة ترتاح حوالي 30 دقيقة.",
+        "waitMinutes": 30,
+        "waitType": "تخمير"
       },
       {
         "order": 4,
@@ -85,7 +87,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-093"
+    "id": "eg-093",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "تخمير"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -96,7 +96,9 @@
       },
       {
         "order": 4,
-        "instruction": "غطّيه بورقة زبدة تانية واضغط تاني، وحطه في التلاجة نص ساعة."
+        "instruction": "غطّيه بورقة زبدة تانية واضغط تاني، وحطه في التلاجة نص ساعة.",
+        "waitMinutes": 30,
+        "waitType": "تبريد"
       },
       {
         "order": 5,
@@ -120,7 +122,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-067"
+    "id": "wd-067",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

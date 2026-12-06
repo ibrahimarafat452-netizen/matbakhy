@@ -144,7 +144,9 @@
       },
       {
         "order": 5,
-        "instruction": "سيب الفرخة متبلة في التلاجة 12 ساعة على الأقل (وقت سلبي مش محسوب)."
+        "instruction": "سيب الفرخة متبلة في التلاجة 12 ساعة على الأقل (وقت سلبي مش محسوب).",
+        "waitMinutes": 720,
+        "waitType": "تتبيل"
       },
       {
         "order": 6,
@@ -164,7 +166,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "af-017"
+    "id": "af-017",
+    "waitMinutes": 720,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

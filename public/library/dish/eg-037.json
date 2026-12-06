@@ -99,7 +99,9 @@
       {
         "order": 3,
         "instruction": "غطي الفرخة بالتتبيلة كويس وسيبها في التلاجة 3 ساعات على الأقل (أو لحد الصبح).",
-        "durationMinutes": 180
+        "durationMinutes": 180,
+        "waitMinutes": 180,
+        "waitType": "تتبيل"
       },
       {
         "order": 4,
@@ -117,7 +119,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-037"
+    "id": "eg-037",
+    "waitMinutes": 180,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

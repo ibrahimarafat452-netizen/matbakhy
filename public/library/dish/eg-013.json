@@ -100,7 +100,9 @@
       },
       {
         "order": 2,
-        "instruction": "انقع الأرز 10 دقايق وصفيه، واخلطه مع البصل والطماطم والخضرة والكمون والملح والسمن ومعلقتين صلصة."
+        "instruction": "انقع الأرز 10 دقايق وصفيه، واخلطه مع البصل والطماطم والخضرة والكمون والملح والسمن ومعلقتين صلصة.",
+        "waitMinutes": 10,
+        "waitType": "نقع"
       },
       {
         "order": 3,
@@ -124,7 +126,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-013"
+    "id": "eg-013",
+    "waitMinutes": 10,
+    "waitTypes": [
+      "نقع"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

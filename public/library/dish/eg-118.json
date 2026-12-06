@@ -96,7 +96,9 @@
       },
       {
         "order": 3,
-        "instruction": "اعمل حفرة في الدقيق وضيف المية على مراحل مع العجن لحد ما تتكون عجينة متماسكة، وسيبها ترتاح ساعة."
+        "instruction": "اعمل حفرة في الدقيق وضيف المية على مراحل مع العجن لحد ما تتكون عجينة متماسكة، وسيبها ترتاح ساعة.",
+        "waitMinutes": 60,
+        "waitType": "راحة"
       },
       {
         "order": 4,
@@ -132,7 +134,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-118"
+    "id": "eg-118",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

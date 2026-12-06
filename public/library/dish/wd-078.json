@@ -120,7 +120,9 @@
       },
       {
         "order": 6,
-        "instruction": "حط اللفائف في التلاجة 60 دقيقة، وبعدين شيل الورق البلاستيك وقطّعها قطع متساوية وقدّمها بالصويا صوص."
+        "instruction": "حط اللفائف في التلاجة 60 دقيقة، وبعدين شيل الورق البلاستيك وقطّعها قطع متساوية وقدّمها بالصويا صوص.",
+        "waitMinutes": 60,
+        "waitType": "تبريد"
       }
     ],
     "tips": [
@@ -128,7 +130,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-078"
+    "id": "wd-078",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

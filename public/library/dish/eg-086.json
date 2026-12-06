@@ -72,7 +72,9 @@
       },
       {
         "order": 5,
-        "instruction": "ادخلها التلاجة حوالي ساعتين لحد ما تتماسك وتبرد."
+        "instruction": "ادخلها التلاجة حوالي ساعتين لحد ما تتماسك وتبرد.",
+        "waitMinutes": 120,
+        "waitType": "تبريد"
       }
     ],
     "tips": [
@@ -80,7 +82,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-086"
+    "id": "eg-086",
+    "waitMinutes": 120,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -118,7 +118,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "اغسل الديك كويس وانقعه ساعة في مية وملح."
+        "instruction": "اغسل الديك كويس وانقعه ساعة في مية وملح.",
+        "waitMinutes": 60,
+        "waitType": "نقع"
       },
       {
         "order": 2,
@@ -147,7 +149,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-556"
+    "id": "eg-556",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "نقع"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

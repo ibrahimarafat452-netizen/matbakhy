@@ -97,7 +97,9 @@
       },
       {
         "order": 3,
-        "instruction": "غطيها وسيبها في مكان دافي حوالي ساعة لحد ما تختمر ويتضاعف حجمها."
+        "instruction": "غطيها وسيبها في مكان دافي حوالي ساعة لحد ما تختمر ويتضاعف حجمها.",
+        "waitMinutes": 60,
+        "waitType": "تخمير"
       },
       {
         "order": 4,
@@ -121,7 +123,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-087"
+    "id": "eg-087",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تخمير"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -152,7 +152,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "تبل قطع الفراخ بملح وفلفل وبابريكا وأوريجانو وسيبها 20 دقيقة (وقت سلبي مش محسوب)."
+        "instruction": "تبل قطع الفراخ بملح وفلفل وبابريكا وأوريجانو وسيبها 20 دقيقة (وقت سلبي مش محسوب).",
+        "waitMinutes": 20,
+        "waitType": "تتبيل"
       },
       {
         "order": 2,
@@ -196,7 +198,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "lt-001"
+    "id": "lt-001",
+    "waitMinutes": 20,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

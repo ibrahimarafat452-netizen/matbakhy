@@ -144,7 +144,9 @@
       },
       {
         "order": 3,
-        "instruction": "قلب الفراخ في التتبيلة كويس وغطيها وسيبها في التلاجة من ساعتين لحد ليلة كاملة (الليلة أحسن للنكهة)."
+        "instruction": "قلب الفراخ في التتبيلة كويس وغطيها وسيبها في التلاجة من ساعتين لحد ليلة كاملة (الليلة أحسن للنكهة).",
+        "waitMinutes": 120,
+        "waitType": "تتبيل"
       },
       {
         "order": 4,
@@ -168,7 +170,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-009"
+    "id": "wd-009",
+    "waitMinutes": 120,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

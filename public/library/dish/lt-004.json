@@ -117,7 +117,9 @@
       },
       {
         "order": 2,
-        "instruction": "ضيف المية بالتدريج واعجن لحد ما تتكون عجينة، وغلفها ودخلها التلاجة ترتاح 30 دقيقة (وقت سلبي مش محسوب)."
+        "instruction": "ضيف المية بالتدريج واعجن لحد ما تتكون عجينة، وغلفها ودخلها التلاجة ترتاح 30 دقيقة (وقت سلبي مش محسوب).",
+        "waitMinutes": 30,
+        "waitType": "راحة"
       },
       {
         "order": 3,
@@ -153,7 +155,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "lt-004"
+    "id": "lt-004",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

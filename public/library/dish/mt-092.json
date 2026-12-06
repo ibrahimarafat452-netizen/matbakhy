@@ -93,7 +93,9 @@
       },
       {
         "order": 2,
-        "instruction": "غطّي الفراخ بالتتبيلة وسيبها ساعة (وقت سلبي مش محسوب)."
+        "instruction": "غطّي الفراخ بالتتبيلة وسيبها ساعة (وقت سلبي مش محسوب).",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
@@ -116,7 +118,11 @@
       "اتبّل الفراخ بالليمون والأعشاب من الليل، وحط البطاطس تحتها في الصينية عشان تشرب من العصير."
     ],
     "optionalAdditions": [],
-    "matchedIngredients": []
+    "matchedIngredients": [],
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

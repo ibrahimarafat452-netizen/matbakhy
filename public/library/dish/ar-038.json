@@ -137,7 +137,9 @@
       },
       {
         "order": 3,
-        "instruction": "اعجن لحد ما تحصل على عجينة لينة متجانسة وغطيها وسيبها ترتاح 30 دقيقة (وقت سلبي مش محسوب)."
+        "instruction": "اعجن لحد ما تحصل على عجينة لينة متجانسة وغطيها وسيبها ترتاح 30 دقيقة (وقت سلبي مش محسوب).",
+        "waitMinutes": 30,
+        "waitType": "راحة"
       },
       {
         "order": 4,
@@ -165,7 +167,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "ar-038"
+    "id": "ar-038",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "راحة"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

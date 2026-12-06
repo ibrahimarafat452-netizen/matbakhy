@@ -153,7 +153,9 @@
       },
       {
         "order": 2,
-        "instruction": "تبّل شرايح الفراخ في الخليط كويس، وغطيها ودخلها التلاجة ساعتين على الأقل. ولو بالليل يبقى أحسن."
+        "instruction": "تبّل شرايح الفراخ في الخليط كويس، وغطيها ودخلها التلاجة ساعتين على الأقل. ولو بالليل يبقى أحسن.",
+        "waitMinutes": 120,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
@@ -169,7 +171,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-035"
+    "id": "eg-035",
+    "waitMinutes": 120,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

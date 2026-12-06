@@ -104,7 +104,9 @@
       },
       {
         "order": 5,
-        "instruction": "غطّي السلطة وسيبها في التلاجة 30 دقيقة قبل التقديم."
+        "instruction": "غطّي السلطة وسيبها في التلاجة 30 دقيقة قبل التقديم.",
+        "waitMinutes": 30,
+        "waitType": "تبريد"
       }
     ],
     "tips": [
@@ -112,7 +114,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-127"
+    "id": "eg-127",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "تبريد"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

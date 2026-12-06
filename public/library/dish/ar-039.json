@@ -89,7 +89,9 @@
       },
       {
         "order": 3,
-        "instruction": "سيب العجينة تتخمر 6 ساعات على الأقل (وقت سلبي مش محسوب)."
+        "instruction": "سيب العجينة تتخمر 6 ساعات على الأقل (وقت سلبي مش محسوب).",
+        "waitMinutes": 360,
+        "waitType": "تخمير"
       },
       {
         "order": 4,
@@ -109,7 +111,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "ar-039"
+    "id": "ar-039",
+    "waitMinutes": 360,
+    "waitTypes": [
+      "تخمير"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -57,14 +57,20 @@
    },
    {
     "order": 3,
-    "instruction": "قلّب كله وسيبه في التلاجة ربع ساعة عشان الشوفان يطري، وقدمه بارد."
+    "instruction": "قلّب كله وسيبه في التلاجة ربع ساعة عشان الشوفان يطري، وقدمه بارد.",
+    "waitMinutes": 15,
+    "waitType": "تبريد"
    }
   ],
   "tips": [
    "سيب الشوفان في الزبادي ربع ساعة على الأقل عشان يطري، ولو عايزه أنعم سيبه ساعة في التلاجة."
   ],
   "optionalAdditions": [],
-  "matchedIngredients": []
+  "matchedIngredients": [],
+  "waitMinutes": 15,
+  "waitTypes": [
+   "تبريد"
+  ]
  },
  "cuisine": "مصري",
  "coreIds": [

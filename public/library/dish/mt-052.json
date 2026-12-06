@@ -85,7 +85,9 @@
       },
       {
         "order": 2,
-        "instruction": "غطّي الأوراك بالتتبيلة وسيبها في التلاجة ساعة على الأقل (وقت سلبي مش محسوب)."
+        "instruction": "غطّي الأوراك بالتتبيلة وسيبها في التلاجة ساعة على الأقل (وقت سلبي مش محسوب).",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
@@ -104,7 +106,11 @@
       "انقع الأوراك في الزبادي والثوم ساعة على الأقل عشان تطري، وشيل الغطا في آخر 15 دقيقة عشان تتحمر."
     ],
     "optionalAdditions": [],
-    "matchedIngredients": []
+    "matchedIngredients": [],
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

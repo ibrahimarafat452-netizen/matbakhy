@@ -68,7 +68,9 @@
       },
       {
         "order": 4,
-        "instruction": "ضيف خليط الخل والثوم على الباذنجان المقلي وسيبه 15 دقيقة لحد ما يتشرب التتبيلة."
+        "instruction": "ضيف خليط الخل والثوم على الباذنجان المقلي وسيبه 15 دقيقة لحد ما يتشرب التتبيلة.",
+        "waitMinutes": 15,
+        "waitType": "تتبيل"
       },
       {
         "order": 5,
@@ -80,7 +82,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-095"
+    "id": "eg-095",
+    "waitMinutes": 15,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

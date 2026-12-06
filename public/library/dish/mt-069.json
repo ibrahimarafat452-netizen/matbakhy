@@ -109,7 +109,9 @@
       },
       {
         "order": 2,
-        "instruction": "غطّي شرائح الفراخ بالتتبيلة وسيبها ساعة (وقت سلبي مش محسوب)."
+        "instruction": "غطّي شرائح الفراخ بالتتبيلة وسيبها ساعة (وقت سلبي مش محسوب).",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 3,
@@ -132,7 +134,11 @@
       "اتبّل الفراخ بالزبادي والليمون والثوم من ساعة قبلها، وحمّرها في الطاسة السخنة على دفعات عشان تتحمّر مش تتسلق."
     ],
     "optionalAdditions": [],
-    "matchedIngredients": []
+    "matchedIngredients": [],
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

@@ -138,7 +138,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "تبل قطع الفراخ بمكونات التتبيلة وغطيها وسيبها في التلاجة 30 دقيقة على الأقل."
+        "instruction": "تبل قطع الفراخ بمكونات التتبيلة وغطيها وسيبها في التلاجة 30 دقيقة على الأقل.",
+        "waitMinutes": 30,
+        "waitType": "تتبيل"
       },
       {
         "order": 2,
@@ -174,7 +176,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "wd-024"
+    "id": "wd-024",
+    "waitMinutes": 30,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

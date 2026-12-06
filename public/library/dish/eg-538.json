@@ -112,7 +112,9 @@
       },
       {
         "order": 4,
-        "instruction": "غطّي اللحمة بالتتبيلة وسيبها في التلاجة ساعة على الأقل."
+        "instruction": "غطّي اللحمة بالتتبيلة وسيبها في التلاجة ساعة على الأقل.",
+        "waitMinutes": 60,
+        "waitType": "تتبيل"
       },
       {
         "order": 5,
@@ -125,7 +127,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-538"
+    "id": "eg-538",
+    "waitMinutes": 60,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

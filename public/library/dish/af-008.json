@@ -137,7 +137,9 @@
     "steps": [
       {
         "order": 1,
-        "instruction": "تبل مكعبات الفراخ بنص الثوم والزنجبيل ورشة ملح وفلفل وسيبها 10 دقايق."
+        "instruction": "تبل مكعبات الفراخ بنص الثوم والزنجبيل ورشة ملح وفلفل وسيبها 10 دقايق.",
+        "waitMinutes": 10,
+        "waitType": "تتبيل"
       },
       {
         "order": 2,
@@ -173,7 +175,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "af-008"
+    "id": "af-008",
+    "waitMinutes": 10,
+    "waitTypes": [
+      "تتبيل"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

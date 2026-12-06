@@ -49,20 +49,33 @@ export async function shrinkPhoto(file: File, max = 480): Promise<string> {
   } finally { cleanup(); }
 }
 
-const REST = /(تتبيل|تتبّل|التلاجة|نقع|تنقع|تخمر|ترتاح|يرتاح|تتشرب|اسيبه|سيبه|سيبها)/;
-/** «طبخ 45 دقيقة + تتبيل ساعتين»: waiting steps (marinate, soak, rise, rest) of an hour or more are split from the cooking time.
- *  When such a step gives no number, the total stays but is marked «شامل التتبيل», never a guessed split. */
-export function timeInfo(r: { totalTimeMinutes?: number; steps: { instruction: string }[] }): string {
-  const total = r.totalTimeMinutes ?? 0; if (!total) return '';
-  let rest = 0, unnamed = false;
-  for (const st of r.steps) {
-    if (!REST.test(st.instruction)) continue;
-    const sec = stepSeconds(st.instruction);
-    if (sec >= 3600) rest += sec / 60; else if (!sec && /ساعات|كام ساعة|طول الليل|لبكرة/.test(st.instruction)) unnamed = true;
-  }
-  if (rest >= 60 && total - rest >= 5) return `طبخ ${timeLabel(total - rest).replace('حوالي ', '')} + راحة ${timeLabel(rest).replace('حوالي ', '')}`;
-  // the stated total is shorter than the rest itself: it can only be the cooking time, the rest is on top
-  if (rest >= 60 && rest > total) return `${timeLabel(total)} + راحة ${timeLabel(rest).replace('حوالي ', '')}`;
-  if (unnamed && total >= 120) return `${timeLabel(total)} شامل التتبيل`;
-  return timeLabel(total);
+/** What a dish takes, read from its own numbers: active = prep + cook, and every wait the steps carry.
+ *  Ibrahim, via main 2026-12-06: the old version guessed the wait from a regex over the step text and printed
+ *  «راحة ساعة» on dishes that had no rest at all. Nothing here reads the text. */
+type TimeRecipe = { prepTimeMinutes?: number; cookTimeMinutes?: number; waitMinutes?: number; steps: { waitMinutes?: number; waitType?: string }[] };
+/** what the cook stands over the pot for */
+export const activeMinutes = (r: TimeRecipe) => (r.prepTimeMinutes ?? 0) + (r.cookTimeMinutes ?? 0);
+/** one line per wait type, summed from the steps that carry it - the dish total is that sum */
+export function waitLines(r: TimeRecipe): { type: string; minutes: number }[] {
+  const by = new Map<string, number>();
+  for (const s of r.steps) if (s.waitMinutes && s.waitType) by.set(s.waitType, (by.get(s.waitType) ?? 0) + s.waitMinutes);
+  return [...by].map(([type, minutes]) => ({ type, minutes }));
 }
+export const waitTotal = (r: TimeRecipe) => waitLines(r).reduce((a, w) => a + w.minutes, 0);
+/** the whole time the dish takes from the cook's day */
+export const totalWithWait = (r: TimeRecipe) => activeMinutes(r) + waitTotal(r);
+const bare = (m: number) => timeLabel(m).replace('حوالي ', '');
+/** «طبخ ٧٥ دقيقة» and «تتبيل ساعة»: each line is named by the activity, never «شغل» or «انتظار» */
+export function timeLines(r: TimeRecipe): string[] {
+  const out: string[] = [];
+  const active = activeMinutes(r);
+  if (active > 0) out.push(`طبخ ${bare(active)}`);
+  for (const w of waitLines(r)) out.push(`${w.type} ${bare(w.minutes)}`);
+  return out;
+}
+/** the small badge under the card's number: «+ تتبيل ساعة», and nothing at all when the dish has no wait */
+export function waitBadge(r: TimeRecipe): string {
+  const w = waitLines(r);
+  return w.length ? `+ ${w.map((x) => `${x.type} ${bare(x.minutes)}`).join(' + ')}` : '';
+}
+/** shrink a photo to a small jpeg data URL so it fits in local storage */
