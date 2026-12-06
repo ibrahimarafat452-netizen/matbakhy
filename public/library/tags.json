@@ -115,9 +115,9 @@
 "id": "af-009",
 "healthy": true,
 "healthyCondition": "الملح نص ملعقة، ومن غير جلد",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: sodium 796 mg)",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: unknown data, fails closed: مكعبات مرقة: no weight for unit 'piece')",
 "economy": false,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 180 g per serving)",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: unknown data, fails closed: مكعبات مرقة: no weight for unit 'piece')",
 "quick": false,
 "min": 85,
 "pg": 180,
@@ -332,17 +332,17 @@
 "id": "ar-006",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fried (قلي), fat 37.1 g, calories 899, starch-based (125 g starch vs 51 g vegetable)",
+"healthyReason": "fried (قلي), starch-based (77 g starch vs 32 g vegetable)",
 "economy": false,
 "economyReason": "expensive non-essential ingredient: nuts",
 "quick": false,
 "min": 60,
-"pg": 100,
+"pg": 62,
 "essG": {
-"beef": 100.0
+"beef": 61.5
 },
 "nonEssG": {
-"nuts": 3.4
+"nuts": 2.1
 }
 },
 {
@@ -383,14 +383,14 @@
 "id": "ar-009",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fried (واقلي), fat 36.9 g, sodium 908 mg, calories 1139",
+"healthyReason": "fried (واقلي), fat 33.4 g, sodium 1340 mg, calories 963",
 "economy": false,
-"economyReason": "expensive essential protein 426 g per serving",
+"economyReason": "expensive essential protein 300 g per serving",
 "quick": false,
 "min": 90,
-"pg": 426,
+"pg": 300,
 "essG": {
-"chicken": 426.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -806,7 +806,7 @@
 "id": "ar-038",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fried (اقلي), fat 31.3 g, saturated 10.5 g, added sugar 36.5 g, calories 871, starch-based (128 g starch vs 0 g vegetable), vegetable+legume+protein 3% of weight, no protein or legume source (6 g)",
+"healthyReason": "fried (اقلي), added sugar 7.3 g, starch-based (26 g starch vs 0 g vegetable), vegetable+legume+protein 3% of weight, no protein or legume source (1 g)",
 "economy": true,
 "economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
 "quick": false,
@@ -1424,15 +1424,13 @@
 "id": "eg-042",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 63.4 g, saturated 26.9 g, sodium 881 mg, calories 1052",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: fat 46.0 g, saturated 19.8 g, sodium 1094 mg, calories 770, vegetable+legume+protein 29% of weight, no protein or legume source (0 g))",
 "economy": false,
-"economyReason": "expensive essential protein 120 g per serving",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese)",
 "quick": false,
 "min": 210,
-"pg": 120,
-"essG": {
-"beef": 120.0
-},
+"pg": 0,
+"essG": {},
 "nonEssG": {}
 },
 {
@@ -1970,7 +1968,7 @@
 "id": "eg-081",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fried (زيت غزير in deep oil), fat 27.7 g, added sugar 47.3 g, starch-based (37 g starch vs 0 g vegetable), vegetable+legume+protein 12% of weight, no protein or legume source (17 g)",
+"healthyReason": "fried (زيت غزير in deep oil), added sugar 12.3 g, starch-based (10 g starch vs 0 g vegetable), vegetable+legume+protein 12% of weight, no protein or legume source (4 g)",
 "economy": true,
 "economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
 "quick": false,
@@ -1983,7 +1981,7 @@
 "id": "eg-082",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fried (اقليها in deep oil), added sugar 69.4 g, starch-based (72 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
+"healthyReason": "fried (اقليها in deep oil), added sugar 14.9 g, starch-based (15 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
 "economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
 "quick": false,
@@ -2052,7 +2050,7 @@
 "id": "eg-087",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fried (واقليها), added sugar 93.9 g, calories 808, starch-based (70 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
+"healthyReason": "fried (واقليها), added sugar 24.5 g, starch-based (18 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
 "economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
 "quick": false,
@@ -2493,14 +2491,14 @@
 "id": "eg-119",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 79.1 g, saturated 47.8 g, calories 1187, starch-based (129 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
+"healthyReason": "fat 26.4 g, saturated 15.9 g, starch-based (43 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
 "economyReason": "expensive non-essential ingredient: sesame",
 "quick": false,
 "min": 120,
 "pg": 0,
 "nonEssG": {
-"sesame": 2.2
+"sesame": 0.8
 },
 "essG": {}
 },
@@ -3920,14 +3918,14 @@
 "id": "lt-012",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fried (اقلي), fat 42.0 g, saturated 10.2 g, added sugar 38.6 g, calories 751, starch-based (52 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
+"healthyReason": "fried (اقلي), added sugar 10.3 g, starch-based (14 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": false,
 "economyReason": "expensive non-essential ingredient: chocolate",
 "quick": true,
 "min": 35,
 "pg": 0,
 "nonEssG": {
-"chocolate": 25.0
+"chocolate": 6.7
 },
 "essG": {}
 },
@@ -7178,15 +7176,14 @@
 "id": "wd-045",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: fried (اقلي), fat 27.6 g, sodium 1037 mg, starch-based (98 g starch vs 69 g vegetable))",
+"healthyReason": "fried (اقلي), fat 25.5 g, sodium 1294 mg, starch-based (98 g starch vs 69 g vegetable), vegetable+legume+protein 40% of weight",
 "economy": true,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 148 g per serving)",
+"economyReason": "essential protein 72 g per serving, no nuts/cream/imported cheese",
 "quick": false,
 "min": 60,
-"pg": 148,
+"pg": 72,
 "essG": {
-"chicken_breast": 72.5,
-"chicken": 75.0
+"chicken_breast": 72.5
 },
 "nonEssG": {}
 },
@@ -7429,15 +7426,14 @@
 "id": "mt-121",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: fat 26.1 g, saturated 10.4 g, sodium 1348 mg, starch-based (102 g starch vs 59 g vegetable))",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: sodium 1718 mg, starch-based (102 g starch vs 59 g vegetable), vegetable+legume+protein 37% of weight)",
 "economy": true,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 224 g per serving)",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 116 g per serving)",
 "quick": false,
 "min": 80,
-"pg": 224,
+"pg": 116,
 "essG": {
-"chicken_thigh": 115.8,
-"chicken": 108.0
+"chicken_thigh": 115.8
 },
 "nonEssG": {}
 },
@@ -7584,15 +7580,13 @@
 "id": "eg-536",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 48% of weight)",
+"healthyReason": "sodium 1034 mg, starch-based (102 g starch vs 0 g vegetable), vegetable+legume+protein 0% of weight, no protein or legume source (0 g)",
 "economy": true,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 108 g per serving)",
+"economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
 "quick": true,
 "min": 35,
-"pg": 108,
-"essG": {
-"chicken": 108.0
-},
+"pg": 0,
+"essG": {},
 "nonEssG": {}
 },
 {
@@ -8128,30 +8122,27 @@
 "id": "eg-579",
 "healthy": true,
 "healthyCondition": "مع سلطة أو خضار",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: starch-based (33 g starch vs 18 g vegetable))",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: starch-based (33 g starch vs 18 g vegetable), vegetable+legume+protein 13% of weight, no protein or legume source (0 g))",
 "economy": true,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: essential protein 50 g per serving, no nuts/cream/imported cheese)",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese)",
 "quick": false,
 "min": 75,
-"pg": 50,
-"essG": {
-"chicken": 50.0
-},
+"pg": 0,
+"essG": {},
 "nonEssG": {}
 },
 {
 "id": "eg-580",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 29.1 g, saturated 13.1 g",
+"healthyReason": "fat 27.7 g, saturated 12.7 g, sodium 711 mg, vegetable+legume+protein 38% of weight",
 "economy": false,
-"economyReason": "expensive essential protein 133 g per serving, expensive non-essential ingredient: cream",
+"economyReason": "expensive non-essential ingredient: cream",
 "quick": false,
 "min": 80,
-"pg": 133,
+"pg": 83,
 "essG": {
-"chicken_breast": 83.3,
-"chicken": 50.0
+"chicken_breast": 83.3
 },
 "nonEssG": {
 "cream": 40.0
@@ -8161,14 +8152,14 @@
 "id": "eg-581",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 58.5 g, saturated 22.4 g, sodium 877 mg, calories 1036",
+"healthyReason": "sodium 1305 mg",
 "economy": false,
-"economyReason": "expensive essential protein 365 g per serving",
+"economyReason": "expensive essential protein 125 g per serving",
 "quick": false,
 "min": 45,
-"pg": 365,
+"pg": 125,
 "essG": {
-"beef": 365.0
+"beef": 125.0
 },
 "nonEssG": {}
 },
@@ -8312,13 +8303,15 @@
 "id": "wd-070",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "unknown data, fails closed: شرايح ستيك لحم: no weight for unit 'piece'",
+"healthyReason": "fat 68.1 g, saturated 29.2 g, calories 848",
 "economy": false,
-"economyReason": "unknown data, fails closed: شرايح ستيك لحم: no weight for unit 'piece'",
+"economyReason": "expensive essential protein 200 g per serving",
 "quick": false,
 "min": 45,
-"pg": 0,
-"essG": {},
+"pg": 200,
+"essG": {
+"beef": 200.0
+},
 "nonEssG": {}
 },
 {
