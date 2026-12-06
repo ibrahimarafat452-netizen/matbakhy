@@ -539,7 +539,7 @@ export default function Stove() {
               style={{ left: arrow.left }}
               disabled={swapBusy} aria-busy={swapBusy || undefined}
               onClick={() => void swapNext()}>
-              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
+              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden data-testid="swap-busy" /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
             </button>
           )}
         </>

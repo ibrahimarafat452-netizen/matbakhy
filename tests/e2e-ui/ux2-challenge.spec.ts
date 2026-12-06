@@ -105,3 +105,39 @@ test('a failed Sundus round keeps the arrow on the stove and offers «حاول �
   await expect(p.getByRole('button', { name: 'حاول تاني' })).toBeVisible();
   await expect(p.getByTestId('swap-line')).toBeVisible();
 });
+
+test('the daily allowance on the stove keeps the arrow and says the allowance is done', async ({ page: p }) => {
+  const mk = (name: string) => ({ ...recipe({ name }), id: `id-${name}`, matchStatus: 'fully_matched' });
+  let calls = 0;
+  await p.route('**/library/index.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+  await p.route('**/api/health', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, dishAI: true }) }));
+  await p.route('**/api/recipes/generate', async (r) => {
+    calls++;
+    if (calls === 1) {
+      await r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ recipes: [mk('طبق أول'), mk('طبق تاني'), mk('طبق تالت')], metadata: { model: 'library', attempts: 1, requestId: 'r', libraryExhausted: true }, quota }) });
+      return;
+    }
+    // the allowance is what stopped this round, not the check: a slow answer so the wait is on screen for a moment
+    await new Promise((res) => setTimeout(res, 800));
+    await r.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'x', requestId: 'r', reason: 'DEVICE_DAILY' }, quota: { ...quota, used: 3, remaining: 0 } }) });
+  });
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.goto('/'); await skipIntro(p);
+  await p.getByRole('radio', { name: 'غداء' }).click();
+  await p.getByRole('button', { name: 'فراخ', exact: true }).click({ timeout: 15_000 });
+  await p.getByRole('button', { name: /كمّل/ }).click();
+  await p.getByRole('button', { name: /يلا نشوف/ }).click();
+  await expect(p.locator('.dish').first()).toBeVisible({ timeout: 20_000 });
+  await p.getByRole('button', { name: 'مفيش عاجبك؟ نعمل لك أكلة جديدة' }).click();
+  // a visible loading indicator while the round runs, not only a text change
+  await expect(p.getByTestId('swap-busy')).toBeVisible({ timeout: 5_000 });
+  // then the allowance's own line, never the check's words, and the arrow stays
+  await expect(p.getByTestId('swap-line')).toHaveText('اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول.');
+  await expect(p.getByText('محتاجين نتأكد إنك مش روبوت. دوس حاول تاني')).toHaveCount(0);
+  const arrow = p.getByRole('button', { name: 'حاول تاني' });
+  await expect(arrow).toBeVisible();
+  const box = (await arrow.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  await expect(p.getByTestId('swap-busy')).toHaveCount(0);
+});
