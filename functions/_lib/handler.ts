@@ -332,6 +332,10 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       let model = 'library-closest';
       let dishNotInLibrary = false;
       if (dishMode) {
+        // main 2026-12-06 (Ibrahim typed «كعك» in the name and «سبانخ حمراء» in the description box and got the كعك): when the
+        // cook wrote a description, that is what she asked for. The challenge fallback cannot cook it, so it must not answer with
+        // the name dish instead and pretend it is the request - the screen says honestly that it could not prepare it.
+        if ((clean.dishDescription ?? '').trim()) return null;
         const typed = (clean.dishName ?? '').trim();
         if (!typed) return null;
         // the typed name goes through the same resolver a typed ingredient does, so «كشري» can never become «كاري»
