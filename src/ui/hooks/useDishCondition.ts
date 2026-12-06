@@ -20,3 +20,23 @@ export function useDishCondition(id: string | undefined): string | undefined {
   }, []);
   return conditionFor(id, id ? map?.get(id) : undefined);
 }
+
+/** The safety note for a dish (allergy, illness, pregnancy), from tags.json. It is rendered whatever صحي says: a verdict
+ *  must never delete a warning (main 2026-12-06, af-010 lost its peanut warning when it lost the tag). */
+export function useDishSafetyNote(id: string | undefined): string | undefined {
+  const [map, setMap] = useState<Map<string, string> | null>(null);
+  useEffect(() => {
+    let live = true;
+    void loadTags().then((tags) => {
+      if (!live) return;
+      const m = new Map<string, string>();
+      tags.forEach((t, key) => {
+        if (t.safetyNote && t.safetyNote.trim()) m.set(key, t.safetyNote);
+      });
+      setMap(m);
+    }).catch(() => { if (live) setMap(new Map()); });
+    return () => { live = false; };
+  }, []);
+  const t = (id ? map?.get(id) : '') ?? '';
+  return t.trim() ? t.trim() : undefined;
+}

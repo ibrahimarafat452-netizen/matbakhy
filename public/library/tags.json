@@ -141,7 +141,8 @@
 },
 "nonEssG": {
 "nuts": 25.0
-}
+},
+"safetyNote": "غير مناسب لمن عنده حساسية مكسرات."
 },
 {
 "id": "af-011",
@@ -1409,14 +1410,14 @@
 "id": "eg-041",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: fat 43.1 g, saturated 15.7 g, sodium 2021 mg, calories 1221)",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: fat 33.2 g, saturated 13.1 g, sodium 1936 mg, calories 1033)",
 "economy": true,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 300 g per serving)",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 168 g per serving)",
 "quick": false,
 "min": 105,
-"pg": 300,
+"pg": 168,
 "essG": {
-"pigeon": 300.0
+"pigeon": 168.0
 },
 "nonEssG": {}
 },
@@ -1529,7 +1530,7 @@
 {
 "id": "eg-049",
 "healthy": true,
-"healthyCondition": "من غير مكعب مرقة، والملح ربع ملعقة. يتسوى كويس جدًا. غير المستوي كويس بيسبب هرش وتهيج.",
+"healthyCondition": "من غير مكعب مرقة، والملح ربع ملعقة. يتسوى كويس جدًا.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: sodium 1182 mg, vegetable+legume+protein 40% of weight, no protein or legume source (0 g))",
 "economy": false,
 "economyReason": "reviewed 2026-12-06 -> not economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese)",
@@ -1537,7 +1538,8 @@
 "min": 30,
 "pg": 0,
 "essG": {},
-"nonEssG": {}
+"nonEssG": {},
+"safetyNote": "غير المستوي كويس بيسبب هرش وتهيج."
 },
 {
 "id": "eg-050",
@@ -2193,6 +2195,7 @@
 "min": 40,
 "pg": 0,
 "nonEssG": {
+"feta": 24.0,
 "mozzarella": 48.0
 },
 "essG": {}
@@ -2366,7 +2369,7 @@
 {
 "id": "eg-110",
 "healthy": true,
-"healthyCondition": "من غير مكعب مرقة، والملح ربع ملعقة. يتسوى كويس جدًا. السلق فيه أوكسالات، يقلل منه من عنده حصوات كلى.",
+"healthyCondition": "من غير مكعب مرقة، والملح ربع ملعقة. يتسوى كويس جدًا.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: sodium 1395 mg, no protein or legume source (0 g))",
 "economy": false,
 "economyReason": "reviewed 2026-12-06 -> not economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese)",
@@ -2374,7 +2377,8 @@
 "min": 50,
 "pg": 0,
 "essG": {},
-"nonEssG": {}
+"nonEssG": {},
+"safetyNote": "السلق فيه أوكسالات، يقلل منه من عنده حصوات كلى."
 },
 {
 "id": "eg-111",
@@ -3815,7 +3819,7 @@
 {
 "id": "lt-005",
 "healthy": true,
-"healthyCondition": "الملح نص ملعقة. السمك فيه نيّ، اعمله بسمك متجمد من قبل ومن مصدر موثوق، ومش للحامل ولا لضعيف المناعة.",
+"healthyCondition": "الملح نص ملعقة.",
 "healthyReason": "within all limits: 209 kcal, 7.5 g fat, 1.8 g sat, 673 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
 "economyReason": "expensive essential protein 150 g per serving",
@@ -3825,7 +3829,8 @@
 "essG": {
 "fish": 150.0
 },
-"nonEssG": {}
+"nonEssG": {},
+"safetyNote": "السمك فيه نيّ، اعمله بسمك متجمد من قبل ومن مصدر موثوق، ومش للحامل ولا لضعيف المناعة."
 },
 {
 "id": "lt-006",
@@ -4713,14 +4718,16 @@
 "id": "mt-057",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "sodium 1403 mg, starch-based (45 g starch vs 30 g vegetable)",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: sodium 1403 mg, starch-based (45 g starch vs 30 g vegetable))",
 "economy": true,
-"economyReason": "essential protein 0 g per serving, no nuts/cream/imported cheese",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive non-essential ingredient: halloumi)",
 "quick": true,
 "min": 15,
 "pg": 0,
 "essG": {},
-"nonEssG": {}
+"nonEssG": {
+"halloumi": 50.0
+}
 },
 {
 "id": "mt-058",
@@ -7637,14 +7644,14 @@
 "id": "eg-540",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 26.9 g, starch-based (51 g starch vs 42 g vegetable)",
+"healthyReason": "starch-based (51 g starch vs 42 g vegetable)",
 "economy": false,
-"economyReason": "expensive essential protein 300 g per serving",
+"economyReason": "expensive essential protein 168 g per serving",
 "quick": false,
 "min": 90,
-"pg": 300,
+"pg": 168,
 "essG": {
-"pigeon": 300.0
+"pigeon": 168.0
 },
 "nonEssG": {}
 },
@@ -7652,14 +7659,14 @@
 "id": "eg-541",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: fat 32.9 g, sodium 777 mg)",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: within all limits: 333 kcal, 23.0 g fat, 4.8 g sat, 691 mg sodium, 0.0 g added sugar per serving)",
 "economy": true,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 300 g per serving)",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 168 g per serving)",
 "quick": false,
 "min": 65,
-"pg": 300,
+"pg": 168,
 "essG": {
-"pigeon": 300.0
+"pigeon": 168.0
 },
 "nonEssG": {}
 },
@@ -8107,12 +8114,13 @@
 "healthyCondition": "",
 "healthyReason": "saturated 10.3 g, sodium 1097 mg, starch-based (4 g starch vs 0 g vegetable), vegetable+legume+protein 7% of weight, no protein or legume source (8 g)",
 "economy": false,
-"economyReason": "expensive non-essential ingredient: mozzarella",
+"economyReason": "expensive non-essential ingredient: feta, mozzarella",
 "quick": false,
 "min": 40,
 "pg": 0,
 "nonEssG": {
-"mozzarella": 40.0
+"mozzarella": 40.0,
+"feta": 20.0
 },
 "essG": {}
 },

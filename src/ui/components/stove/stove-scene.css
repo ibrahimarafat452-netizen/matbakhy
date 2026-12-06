@@ -239,3 +239,7 @@
    The tip box is a note, not a control, so it is lighter than the two tappable cards. */
 .stove-stage .sheetbody{padding-bottom:28px}
 .stove-stage .tipbox{border:1.5px solid #EBD5A9;background:#FFFCF3;box-shadow:none}
+/* main 2026-12-06: a safety note (allergy, illness, pregnancy) is not the healthy-with-a-catch line. It is amber, it
+   shows whatever صحي says, and it never depends on a filter being on. */
+.stove-stage .dish .safety{width:100%;margin-top:3px;font-size:10.5px;font-weight:800;line-height:1.35;color:#8A5A00;background:#FFF3D6;border-radius:6px;padding:2px 4px;overflow-wrap:break-word;text-align:center;}
+.sheet .sheetsafety{margin:6px 0 4px;font-size:15px;font-weight:800;line-height:1.5;color:#8A5A00;background:#FFF3D6;border-radius:8px;padding:8px 10px}

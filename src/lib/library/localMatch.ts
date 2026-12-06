@@ -24,7 +24,7 @@ export function loadLocalIndex(): Promise<LibraryIndexEntry[]> {
       try {
         const t = await fetch('/library/tags.json');
         const tags = t.ok ? dishTagsSchema.safeParse(await t.json()) : null;
-        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.healthyCondition ? { healthyCondition: g.healthyCondition } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e; }); }
+        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.healthyCondition ? { healthyCondition: g.healthyCondition } : {}), ...(g.safetyNote ? { safetyNote: g.safetyNote } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e; }); }
       } catch { /* untagged */ }
       return list;
     })().catch((e) => { indexCache = null; throw e; });
@@ -99,7 +99,7 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       const r = await loadLocalDish(e);
       if (!r) continue;
       // the reviewed condition travels with the dish on the phone path too, from the same tags.json (main 2026-12-06)
-      const withCond = e.healthyCondition ? { ...r, healthyCondition: e.healthyCondition } : r;
+      const withCond = e.healthyCondition || e.safetyNote ? { ...r, ...(e.healthyCondition ? { healthyCondition: e.healthyCondition } : {}), ...(e.safetyNote ? { safetyNote: e.safetyNote } : {}) } : r;
       if (strong.includes(e)) out.push(withCond);
       else out.push({ ...withCond, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingLabels(e, have) });
       if (out.length >= 6) break;

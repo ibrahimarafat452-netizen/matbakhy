@@ -20,7 +20,8 @@ export type HistoryEntry = z.infer<typeof historyEntrySchema>;
 /** The user's generation defaults, persisted between sessions. */
 export const userPrefsSchema = z.strictObject({
   mealType: mealTypeSchema,
-  servings: z.number().int().min(1).max(12),
+  /** main 2026-12-06: same cap as the recipe itself (a batch can be 48 pieces); the cook screen still steps by hand. */
+  servings: z.number().int().min(1).max(500),
   healthy: z.boolean(),
   quick: z.boolean(),
 });

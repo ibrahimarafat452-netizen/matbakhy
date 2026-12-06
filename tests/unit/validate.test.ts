@@ -267,7 +267,8 @@ describe('request schema', () => {
     for (const bad of [
       { count: 2 },
       { servings: 0 },
-      { servings: 13 },
+      { servings: 501 }, // main 2026-12-06: the cap moved from 12 to 500 because a tray of كعك is 48 pieces
+      { servings: 13.5 },
       { ingredients: [] },
       { ingredients: [{ name: 'ا'.repeat(41) }] },
       { extra: 1 },

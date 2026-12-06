@@ -45,6 +45,10 @@ OUT = os.path.join(ROOT, 'public', 'library', 'tags.json')
 # the "healthy with a catch" sentences, migrated out of the UI map (src/ui/components/recipe/healthyConditions.ts) so the
 # data carries them. Any entry whose id is not in the library stays in the UI map as legacy and is reported below.
 CONDITIONS = json.load(open(COND_PATH, encoding='utf-8')) if os.path.exists(COND_PATH) else {}
+# main 2026-12-06: a safety note (allergy, illness, pregnancy) is not nutrition advice and must never be deleted by a
+# verdict. It lives in its own file and its own field, it is emitted whatever صحي says, and the app renders it always.
+SAFETY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'library-safety-notes.json')
+SAFETY = json.load(open(SAFETY_PATH, encoding='utf-8')) if os.path.exists(SAFETY_PATH) else {}
 
 # ---------------------------------------------------------------- text
 def norm(s):
@@ -166,7 +170,11 @@ PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chi
 # (the whole fish family, one key), جمبري، كاليماري، سجق، فسيخ، بسطرمة. لحمة معلبة (canned_meat) and أحشاء (offal) came off it.
 ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
                        'sausage', 'fesikh', 'basterma'}
-NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella', 'cream_cheese', 'chocolate', 'sesame'}
+NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella', 'cream_cheese', 'chocolate', 'sesame',
+                          # main 2026-12-06: the two cheeses that went into the table without a category. A dish whose main
+                          # ingredient is halloumi cannot say «no imported cheese», and «essential protein 0 g» for 50 g of
+                          # halloumi reads as if the dish has no protein at all.
+                          'halloumi', 'feta'}
 LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara'}
 VEG_CATS = {'vegetable'}
 STARCH_CATS = {'starch'}
@@ -349,7 +357,7 @@ def main(argv):
         for k in ('quick', 'min', 'pg'):
             if k in old:
                 v[k] = old[k]
-        rows.append({'id': did, 'healthyCondition': CONDITIONS.get(did, ''), **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}})
+        rows.append({'id': did, 'healthyCondition': CONDITIONS.get(did, ''), 'safetyNote': SAFETY.get(did, ''), **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}})
         report.append({'id': did, 'name': dish.get('name'), 'dishType': row.get('dishType'),
                        'mealTypes': row.get('mealTypes') or [], **v})
     # main 2026-12-06: the reviewed list (nutritionist pass) is now the authority, so this script no longer overwrites
@@ -390,6 +398,10 @@ def main(argv):
                 bad.append(did + ' (condition too long)')
             elif (r.get('healthyCondition') or '').strip() and not r['healthy']:
                 bad.append(did + ' (condition on a dish that is not healthy)')
+            elif SAFETY.get(did) and (r.get('safetyNote') or '') != SAFETY[did]:
+                bad.append(did + ' (safety note missing or changed)')
+            elif r.get('safetyNote') and r['safetyNote'] in (r.get('healthyCondition') or ''):
+                bad.append(did + ' (safety note repeated inside the condition)')
         if bad or missing:
             sys.stderr.write('FAIL: %d rows invalid (%s), %d dishes without a dish file\n' % (len(bad), ', '.join(bad[:5]), len(missing)))
             return 1

@@ -2061,8 +2061,8 @@
    "fib": 0,
    "sug": 0,
    "dens": 1.0,
-   "piece": 300,
-   "usda": "Pigeon, squab, meat and skin, raw"
+   "piece": 168,
+   "usda": "Pigeon, squab, meat only, raw (SR Legacy 171079)"
   },
   {
    "key": "rabbit",
@@ -3708,6 +3708,23 @@
    "sat": 0,
    "na": 2640,
    "fib": 0.3,
+   "sug": 0,
+   "dens": 1.0
+  },
+  {
+   "key": "water_bath",
+   "pats": [
+    "حمام مائي",
+    "حمام ماء",
+    "حمام ميه",
+    "حمام مائى"
+   ],
+   "cat": "water",
+   "kc": 0,
+   "fat": 0,
+   "sat": 0,
+   "na": 0,
+   "fib": 0,
    "sug": 0,
    "dens": 1.0
   }

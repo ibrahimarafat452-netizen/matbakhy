@@ -16,7 +16,7 @@ export type SelectedItem = z.infer<typeof selectedItemSchema>;
 export const requestSchema = z.object({
   selected: z.array(selectedItemSchema).max(60),
   mealType: z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'any']),
-  servings: z.number().int().min(1).max(12),
+  servings: z.number().int().min(1).max(500),
   healthy: z.boolean(),
   quick: z.boolean(),
   // QA 2026-12-05: «اقتصادي» was never saved, so a reloaded page sent a request with no economy key at all and the chip
@@ -66,7 +66,7 @@ export const sessionStore = createStore<SessionState>({
   schema: z.object({
     recipeIds: z.array(z.string()).max(6),
     suggestedNames: z.array(z.string()).max(60),
-    servings: z.number().int().min(1).max(12),
+    servings: z.number().int().min(1).max(500),
     at: z.number(),
   }),
   defaults: () => ({ recipeIds: [], suggestedNames: [], servings: 2, at: 0 }),

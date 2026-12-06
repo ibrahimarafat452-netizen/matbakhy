@@ -47,7 +47,7 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
   try {
     const res = await env.ASSETS.fetch(new Request('https://assets.library/library/tags.json'));
     const tags = res.ok ? dishTagsSchema.safeParse(await res.json()) : null;
-    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}), ...(t.economyReason !== undefined ? { economyReason: t.economyReason } : {}), ...(t.healthyCondition ? { healthyCondition: t.healthyCondition } : {}), ...(t.essG !== undefined ? { essG: t.essG } : {}), ...(t.nonEssG !== undefined ? { nonEssG: t.nonEssG } : {}) } : e; }); }
+    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}), ...(t.economyReason !== undefined ? { economyReason: t.economyReason } : {}), ...(t.healthyCondition ? { healthyCondition: t.healthyCondition } : {}), ...(t.safetyNote ? { safetyNote: t.safetyNote } : {}), ...(t.essG !== undefined ? { essG: t.essG } : {}), ...(t.nonEssG !== undefined ? { nonEssG: t.nonEssG } : {}) } : e; }); }
   } catch { /* untagged */ }
   return merged;
 }
@@ -795,7 +795,8 @@ export async function loadLibraryDish(env: Env, id: string, hook?: Record<string
     // the reviewed condition travels with the dish: it is what the card and the dish page show, and it comes from
     // tags.json through the index entry (main 2026-12-06: one source, no second copy in the app)
     const healthyCondition = meta?.healthyCondition;
-    return { ...d.recipe, dishType, mealType, id: d.recipe.id ?? d.id, matchStatus: 'unknown', ...(healthyCondition ? { healthyCondition } : {}) };
+    const safetyNote = meta?.safetyNote;
+    return { ...d.recipe, dishType, mealType, id: d.recipe.id ?? d.id, matchStatus: 'unknown', ...(healthyCondition ? { healthyCondition } : {}), ...(safetyNote ? { safetyNote } : {}) };
   } catch {
     return null;
   }

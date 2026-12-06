@@ -47,7 +47,9 @@ export const aiRecipeSchema = z.strictObject({
   description: txt(240),
   mealType: mealTypeSchema,
   dishType: dishTypeSchema,
-  servings: z.number().int().min(1).max(12),
+  /** main 2026-12-06: a tray of كعك is 48 pieces and a batch of بسكوتة is 25. The 12 was written when servings meant
+   *  people at a table; it rejected 11 real dishes. One number, honest, capped above anything a real tray produces. */
+  servings: z.number().int().min(1).max(500),
   prepTimeMinutes: mins,
   cookTimeMinutes: mins,
   totalTimeMinutes: mins,
@@ -64,6 +66,8 @@ export const aiRecipeSchema = z.strictObject({
   /** the "healthy with a catch" sentence, carried by tags.json and merged onto the dish (main 2026-12-06). Absent = the
    *  dish has no condition; the UI falls back to the legacy map for ids the data does not carry yet. */
   healthyCondition: z.string().max(300).optional(),
+  /** a safety note (allergy, illness, pregnancy), rendered whatever صحي says (main 2026-12-06) */
+  safetyNote: z.string().max(300).optional(),
   /** «فاجئني» invent mode (owner 2026-12-02): a shamshon invention carries its badge everywhere it is served. Internal tag; UI renders «من خيال شمشون». */
   inventedBy: z.literal('shamshon').optional(),
   /** dish-by-name search miss (DISH_AI): the cook asked for this dish by name and AI prepared it on tap. Internal tag; UI renders «جهّزناها بالذكاء الاصطناعي». */
@@ -95,7 +99,7 @@ export const generateRequestSchema = z.strictObject({
   ingredients: z.array(requestIngredientSchema).max(200),
   pantryIngredients: z.array(txt(40)).max(20).default([]),
   mealType: mealTypeSchema,
-  servings: z.number().int().min(1).max(12),
+  servings: z.number().int().min(1).max(500),
   preferences: z.strictObject({ healthy: z.boolean(), quick: z.boolean(), economy: z.boolean().optional(), hearty: z.boolean().optional() }),
   excludedRecipeNames: z.array(txt(80)).max(200).default([]),
   /** dishes this device was served in earlier sessions/days: a soft preference for the library (avoid when alternatives exist), never a hard exclusion */

@@ -80,7 +80,9 @@ describe('versioned store', () => {
     expect(() => s.clear()).not.toThrow();
   });
   it('request schema rejects out-of-range servings', () => {
-    expect(requestSchema.safeParse({ ...defaultRequest(), servings: 13 }).success).toBe(false);
+    // main 2026-12-06: a batch is not a table of four. 48 pieces of كعك is a real servings count, 13 is no longer out of range.
+    expect(requestSchema.safeParse({ ...defaultRequest(), servings: 48 }).success).toBe(true);
+    expect(requestSchema.safeParse({ ...defaultRequest(), servings: 501 }).success).toBe(false);
     expect(requestSchema.safeParse(defaultRequest()).success).toBe(true);
   });
 });

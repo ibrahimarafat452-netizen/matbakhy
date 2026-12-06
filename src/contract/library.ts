@@ -51,6 +51,8 @@ export const libraryIndexEntrySchema = z.strictObject({
   /** the "healthy with a catch" sentence, migrated out of the UI map into the data (main 2026-12-06). Absent = the dish has
    *  no condition; the UI falls back to the legacy map for ids the data does not carry yet. */
   healthyCondition: z.string().max(300).optional(),
+  /** a safety note (allergy, illness, pregnancy): rendered whatever صحي says, never deleted by a verdict (main 2026-12-06) */
+  safetyNote: z.string().max(300).optional(),
   /** live-intake dishes are stored in ONE KV batch key per generation (free-tier write budget: 1 write for the whole
    *  batch instead of one per dish). Absent = a static dish or an older per-dish key. */
   batch: z.string().max(40).optional(),
@@ -106,6 +108,7 @@ export const dishTagSchema = z.strictObject({
   essG: z.record(z.string(), z.number().min(0)).optional(),
   nonEssG: z.record(z.string(), z.number().min(0)).optional(),
   healthyCondition: z.string().max(300).optional(),
+  safetyNote: z.string().max(300).optional(),
   pg: z.number().min(0).max(5000).optional(), min: z.number().min(0).max(2000).optional(),
 });
 export const dishTagsSchema = z.array(dishTagSchema).max(5000);

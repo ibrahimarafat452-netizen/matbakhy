@@ -30,8 +30,10 @@ describe('healthy flags = the reviewed list', () => {
     }
   });
   // main 2026-12-06 (the four safety notes): these sentences are safety and allergy warnings, not nutrition advice, so a
-  // nutrition condition must never replace them. They are carried inside the dish's own condition, so the cook still sees them.
-  it('the four safety notes survive inside their dish conditions', () => {
+  // nutrition verdict must never delete them. af-010 lost «حساسية مكسرات» the moment it stopped being صحي, because the
+  // note lived inside the condition and a condition only exists on a healthy dish. It has its own field now, rendered
+  // whatever صحي says, and this test fails if any note goes missing again.
+  it('every safety note survives its dish losing or gaining a verdict', () => {
     const byId = new Map(tags.map((t) => [t.id, t]));
     const safety: Record<string, string> = {
       'af-010': 'حساسية مكسرات',
@@ -39,6 +41,22 @@ describe('healthy flags = the reviewed list', () => {
       'eg-110': 'حصوات كلى',
       'lt-005': 'مش للحامل',
     };
-    for (const [id, needle] of Object.entries(safety)) expect(byId.get(id)?.healthyCondition ?? '', id).toContain(needle);
+    for (const [id, needle] of Object.entries(safety)) {
+      const t = byId.get(id);
+      expect(t?.safetyNote ?? '', id).toContain(needle);
+    }
+    // af-010 is the one that is not صحي, and its warning is still there
+    expect(byId.get('af-010')?.healthy).toBe(false);
+  });
+  it('the safety notes are the whole file and never repeat inside a condition', () => {
+    const source = JSON.parse(readFileSync('scripts/library-safety-notes.json', 'utf8')) as Record<string, string>;
+    const byId = new Map(tags.map((t) => [t.id, t]));
+    expect(Object.keys(source).length).toBeGreaterThanOrEqual(4);
+    for (const [id, note] of Object.entries(source)) {
+      const t = byId.get(id);
+      expect(t, id).toBeTruthy();
+      expect(t!.safetyNote, id).toBe(note);
+      expect(t!.healthyCondition ?? '', id).not.toContain(note);
+    }
   });
 });

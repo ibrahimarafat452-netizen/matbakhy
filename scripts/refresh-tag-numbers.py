@@ -20,6 +20,9 @@ import tempfile
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, 'public', 'library', 'tags.json')
+# main 2026-12-06: the safety notes are carried on every refresh, whatever the verdict - a note is never a casualty of
+# a number changing.
+SAFETY = json.load(open(os.path.join(HERE, 'scripts', 'library-safety-notes.json'), encoding='utf-8'))
 KEEP = ('healthy', 'economy', 'healthyCondition', 'quick', 'min')
 FRESH = ('healthyReason', 'economyReason', 'pg', 'essG', 'nonEssG')
 
@@ -72,6 +75,14 @@ def main(argv):
     for row in live:
         if isinstance(row.get('essG'), dict):
             row['pg'] = int(round(sum(row['essG'].values())))
+        note = SAFETY.get(row['id'], '')
+        if note:
+            if row.get('safetyNote') != note:
+                changed += 1
+                row['safetyNote'] = note
+        elif 'safetyNote' in row:
+            changed += 1
+            row.pop('safetyNote')
     if not check:
         with open(OUT, 'w', encoding='utf-8') as f:
             json.dump(live, f, ensure_ascii=False, indent=0)
