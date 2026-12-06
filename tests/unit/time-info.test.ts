@@ -29,3 +29,9 @@ it('Egyptian minute words: 5 دقايق, 10 دقايق, 15 دقيقة; hours kee
   expect(timeLabel(15)).toBe('حوالي ١٥ دقيقة');
   expect(timeLabel(65)).toBe('حوالي ساعة و٥ دقايق');
 });
+
+it('eleven hours and more say ساعة, not ساعات (af-017 printed «١٢ ساعات»)', () => {
+  expect(timeLabel(720)).toBe('حوالي ١٢ ساعة');
+  expect(timeLabel(600)).toBe('حوالي ١٠ ساعات');
+  expect(timeLabel(660)).toBe('حوالي ١١ ساعة');
+});

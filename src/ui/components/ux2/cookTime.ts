@@ -25,7 +25,7 @@ export function timeLabel(min?: number): string {
   const mins = (n: number): string => (n >= 3 && n <= 10 ? `${ar(n)} دقايق` : `${ar(n)} دقيقة`); // ٥ دقايق, ١٠ دقايق, ١٥ دقيقة
   if (m < 60) return `حوالي ${mins(m)}`;
   const h = Math.floor(m / 60), r = m % 60;
-  const hs = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : `${ar(h)} ساعات`;
+  const hs = h === 1 ? 'ساعة' : h === 2 ? 'ساعتين' : h <= 10 ? `${ar(h)} ساعات` : `${ar(h)} ساعة`; // ١١ ساعة، ١٢ ساعة
   return `حوالي ${hs}${r === 0 ? '' : r === 30 ? ' ونص' : r === 15 ? (h === 1 ? ' وربع' : ' وربع') : ` و${mins(r)}`}`;
 }
 /** shrink a photo to a small jpeg data URL so it fits in local storage */
