@@ -913,7 +913,7 @@
 {
 "id": "eg-013",
 "healthy": true,
-"healthyCondition": "الملح ربع ملعقة",
+"healthyCondition": "الملح معظمه جاي من الشوربة اللي بتسلق فيها؛ استخدم شوربة قليلة الملح أو مية، وقلل الملح في الحشو.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: sodium 1256 mg, vegetable+legume+protein 45% of weight, no protein or legume source (0 g)))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese))",
@@ -1089,7 +1089,7 @@
 {
 "id": "eg-027",
 "healthy": true,
-"healthyCondition": "لحمة قليلة الدهن، والزيت ملعقتين",
+"healthyCondition": "قلل الملح في الحشو، والعيش البلدي نفسه مملح.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: within all limits: 539 kcal, 20.8 g fat, 8.8 g sat, 514 mg sodium, 1.0 g added sugar per serving))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: essential protein 83 g per serving, no nuts/cream/imported cheese))",
@@ -1639,7 +1639,7 @@
 {
 "id": "eg-069",
 "healthy": true,
-"healthyCondition": "الملح ربع ملعقة",
+"healthyCondition": "الشوربة الجاهزة ومكعب المرقة هما مصدر الملح الأساسي؛ استخدم شوربة قليلة الملح أو مية، وبعدها قلل الملح.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: sodium 1495 mg, starch-based (26 g starch vs 18 g vegetable), vegetable+legume+protein 4% of weight, no protein or legume source (0 g)))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese))",
@@ -1678,7 +1678,7 @@
 {
 "id": "eg-072",
 "healthy": true,
-"healthyCondition": "من غير مكعب مرقة، والملح ربع ملعقة",
+"healthyCondition": "مرقة الدجاج الجاهزة مملحة؛ استخدم مرقة مسلوقة في البيت أو قلل الملح.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: unknown data, fails closed: ingredient not in the nutrition table: كشك مطحون))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: unknown data, fails closed: ingredient not in the nutrition table: كشك مطحون))",
@@ -2611,7 +2611,7 @@
 {
 "id": "gl-028",
 "healthy": true,
-"healthyCondition": "الملح نص ملعقة",
+"healthyCondition": "اللبنة والعيش مملحين أصلاً؛ من غير ملح زيادة.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: sodium 911 mg, vegetable+legume+protein 44% of weight, no protein or legume source (0 g)))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese))",
@@ -4390,7 +4390,7 @@
 {
 "id": "mt-069",
 "healthy": true,
-"healthyCondition": "الملح ربع ملعقة",
+"healthyCondition": "الفراخ متبلة والبهارات مملحة؛ قلل الملح في التتبيلة نفسها.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: fat 43.4 g, saturated 11.2 g, sodium 1706 mg, calories 1831, starch-based (90 g starch vs 61 g vegetable)))",
 "economy": false,
 "economyReason": "reviewed 2026-12-06 -> not economy (rule said: reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 900 g per serving))",
@@ -5785,7 +5785,7 @@
 {
 "id": "tb-121",
 "healthy": true,
-"healthyCondition": "الزيت ملعقتين للحلة",
+"healthyCondition": "الجبنة البيضاء هي مصدر الملح الأساسي؛ انقعها في مية قبل الحشو أو استخدم قليلة الملح، وقلل الملح.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: sodium 714 mg, no protein or legume source (12 g)))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: essential protein 0 g per serving, no nuts/cream/imported cheese))",
@@ -7598,7 +7598,7 @@
 {
 "id": "wd-076",
 "healthy": true,
-"healthyCondition": "الزيت ملعقتين للحلة",
+"healthyCondition": "الجبنة البيضاء هي مصدر الملح كله تقريباً؛ قللها أو استخدم قليلة الملح.",
 "healthyReason": "reviewed 2026-12-06 -> healthy (rule said: reviewed 2026-12-06 -> healthy (rule said: unknown data, fails closed: ملح: quantity missing))",
 "economy": true,
 "economyReason": "reviewed 2026-12-06 -> economy (rule said: reviewed 2026-12-06 -> economy (rule said: unknown data, fails closed: ملح: quantity missing))",

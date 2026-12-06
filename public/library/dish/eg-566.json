@@ -1,159 +1,159 @@
 {
-  "id": "eg-566",
+ "id": "eg-566",
+ "name": "كوسة مشوية",
+ "recipe": {
   "name": "كوسة مشوية",
-  "recipe": {
-    "name": "كوسة مشوية",
-    "description": "كوسة وفلفل وبصل متبّلين بالثوم والنعناع والبابريكا ومشويين في الفرن، وفوقهم لبن وبقدونس وسماق.",
-    "mealType": "lunch",
-    "dishType": "generic",
-    "servings": 4,
-    "prepTimeMinutes": 15,
-    "cookTimeMinutes": 20,
-    "totalTimeMinutes": 35,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "كوسة دوائر",
-        "quantity": 4,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "فلفل (فليفلة) دوائر",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "substitute": "فلفل ألوان"
-      },
-      {
-        "name": "بصل دوائر",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "substitute": "بصل أخضر"
-      },
-      {
-        "name": "زيت",
-        "quantity": 3,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false,
-        "substitute": "زيت زيتون"
-      },
-      {
-        "name": "ثوم",
-        "quantity": 3,
-        "unit": "clove",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "بابريكا",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "نعناع مجفف",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "فلفل حار مجفف",
-        "quantity": null,
-        "unit": null,
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "فلفل أسود",
-        "quantity": null,
-        "unit": null,
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "لبن (زبادي) للتقديم",
-        "quantity": null,
-        "unit": null,
-        "ingredientType": "selected",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "بقدونس مفروم وسماق للتزيين",
-        "quantity": null,
-        "unit": null,
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "ملح",
-        "quantity": null,
-        "unit": null,
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "قطّع الكوسة والفلفل والبصل دوائر وحطهم في وعاء كبير."
-      },
-      {
-        "order": 2,
-        "instruction": "ضيف الزيت والثوم والملح والفلفل الأسود والبابريكا والفلفل المجفف والنعناع المجفف وقلّب لحد ما يتغلّفوا."
-      },
-      {
-        "order": 3,
-        "instruction": "رصّهم في صينية فرن عليها ورق زبدة."
-      },
-      {
-        "order": 4,
-        "instruction": "ادخّلهم الفرن على 220 درجة حوالي 20 دقيقة وقلّبهم من وقت للتاني."
-      },
-      {
-        "order": 5,
-        "instruction": "حطهم في طبق التقديم وضيف عليهم اللبن، وزيّن بالبقدونس والسماق."
-      }
-    ],
-    "tips": [
-      "قلّب الخضار في نص الوقت عشان تستوي كلها زي بعض."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "eg-566"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-04T10:30:00.000Z",
-  "sources": [
-    "https://yummy.layalina.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A9-%D8%A8%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%B3%D9%87%D9%84%D8%A9-%D9%88%D9%85%D8%B0%D8%A7%D9%82-%D8%B4%D9%87%D9%8A-771696.html"
-  ],
-  "coreIds": [
-    "zucchini"
-  ],
-  "cuisine": "مصري",
+  "description": "كوسة وفلفل وبصل متبّلين بالثوم والنعناع والبابريكا ومشويين في الفرن، وفوقهم لبن وبقدونس وسماق.",
+  "mealType": "lunch",
   "dishType": "generic",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "servings": 4,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 20,
+  "totalTimeMinutes": 35,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "كوسة دوائر",
+    "quantity": 4,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل (فليفلة) دوائر",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false,
+    "substitute": "فلفل ألوان"
+   },
+   {
+    "name": "بصل دوائر",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false,
+    "substitute": "بصل أخضر"
+   },
+   {
+    "name": "زيت",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false,
+    "substitute": "زيت زيتون"
+   },
+   {
+    "name": "ثوم",
+    "quantity": 3,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بابريكا",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "نعناع مجفف",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "فلفل حار مجفف",
+    "quantity": null,
+    "unit": null,
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": null,
+    "unit": null,
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "لبن (زبادي) للتقديم",
+    "quantity": null,
+    "unit": null,
+    "ingredientType": "selected",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "بقدونس مفروم وسماق للتزيين",
+    "quantity": null,
+    "unit": null,
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "pinch",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الكوسة والفلفل والبصل دوائر وحطهم في وعاء كبير."
+   },
+   {
+    "order": 2,
+    "instruction": "ضيف الزيت والثوم والملح والفلفل الأسود والبابريكا والفلفل المجفف والنعناع المجفف وقلّب لحد ما يتغلّفوا."
+   },
+   {
+    "order": 3,
+    "instruction": "رصّهم في صينية فرن عليها ورق زبدة."
+   },
+   {
+    "order": 4,
+    "instruction": "ادخّلهم الفرن على 220 درجة حوالي 20 دقيقة وقلّبهم من وقت للتاني."
+   },
+   {
+    "order": 5,
+    "instruction": "حطهم في طبق التقديم وضيف عليهم اللبن، وزيّن بالبقدونس والسماق."
+   }
+  ],
+  "tips": [
+   "قلّب الخضار في نص الوقت عشان تستوي كلها زي بعض."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "eg-566"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-04T10:30:00.000Z",
+ "sources": [
+  "https://yummy.layalina.com/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%A7%D9%84%D9%83%D9%88%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%B4%D9%88%D9%8A%D8%A9-%D8%A8%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%B3%D9%87%D9%84%D8%A9-%D9%88%D9%85%D8%B0%D8%A7%D9%82-%D8%B4%D9%87%D9%8A-771696.html"
+ ],
+ "coreIds": [
+  "zucchini"
+ ],
+ "cuisine": "مصري",
+ "dishType": "generic",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }
