@@ -18,8 +18,11 @@ const by = new Map(tags.map((x) => [x.id, x]));
 const list = idx.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy } : e; });
 const ctx = (keys: string[]): Context => ({ selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantryKeys: new Set(), servings: 4, quick: false, excluded: [], mealType: 'lunch' } as unknown as Context);
 const NAMES: Record<string, string> = { liver: 'كبدة', tuna: 'تونة', fish: 'سمك', shrimp: 'جمبري', rice: 'رز', garlic: 'توم' };
-const phone = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>) => matchOnPhone({ ingredients: picks.map((id) => ({ name: NAMES[id] ?? id, id })), pantryIngredients: [], mealType: 'lunch', servings: 4, preferences: prefs, excludedRecipeNames: [], count: 3 } as any, list as any);
-const server = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>) => multiLibrary(ctx(picks), list as never, true, 8, 6, prefs as never);
+const phone = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>, L: typeof list = list) => matchOnPhone({ ingredients: picks.map((id) => ({ name: NAMES[id] ?? id, id })), pantryIngredients: [], mealType: 'lunch', servings: 4, preferences: prefs, excludedRecipeNames: [], count: 3 } as any, L as any);
+const server = (picks: string[], prefs: Partial<Record<'healthy' | 'quick' | 'economy', boolean>>, L: typeof list = list) => multiLibrary(ctx(picks), L as never, true, 8, 6, prefs as never);
+// the tags change as the review moves, so the "one chip has nothing" case is built from the data rather than hoped for:
+// every candidate for these picks is stripped of the chip, and the two-chip answer must still name it.
+const noEconomy = list.map((e) => ({ ...e, economy: false }));
 const ALL = { healthy: true, quick: true, economy: true };
 
 describe('multi-chip: nothing is dropped in silence', () => {
@@ -54,7 +57,7 @@ describe('multi-chip: nothing is dropped in silence', () => {
   });
 
   it('two chips answer, the third is named: جمبري+رز+توم serves healthy+quick dishes and reports economy unavailable', () => {
-    const s = server(['shrimp', 'rice', 'garlic'], ALL);
+    const s = server(['shrimp', 'rice', 'garlic'], ALL, noEconomy);
     const served = [...s.strong, ...s.near];
     expect(served.length).toBeGreaterThan(0);
     expect(s.dropped).toEqual(['economy']);
@@ -110,7 +113,7 @@ describe('multi-chip through handleGenerate', () => {
 
   it('جمبري+رز+توم + الصلاتة: serves the two-chip dishes and says «economy» is the one that has nothing', async () => {
     const body: any = validBody({ ingredients: [{ name: 'جمبري' }, { name: 'رز' }, { name: 'توم' }], mealType: 'lunch', count: 3, preferences: ALL });
-    const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
+    const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index.map((e: any) => ({ ...e, economy: false })), libraryDishes: dishes } as any);
     const b: any = await res.json();
     expect(res.status).toBe(200);
     expect((b.recipes ?? []).length).toBeGreaterThan(0);
