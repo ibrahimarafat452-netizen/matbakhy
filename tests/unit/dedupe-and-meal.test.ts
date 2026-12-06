@@ -1,6 +1,6 @@
 import { describe, expect, it, beforeAll, afterAll, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { multiLibrary } from '../../functions/_lib/library';
+import { multiLibrary, sameDish } from '../../functions/_lib/library';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
@@ -11,14 +11,19 @@ const ctx = (keys: string[], mealType = 'any'): Context => ({
 } as unknown as Context);
 const ids = (keys: string[], meal = 'any') => { const m = multiLibrary(ctx(keys, meal), index, false, 8, 6); return [...m.strong, ...m.near].map((e) => e.id); };
 
+// Ibrahim 2026-12-06 (item 5): every dish is reviewed now, so hm-019 is served and the béchamel pair is decided between two
+// eligible dishes instead of one. Both are مكرونة بالبشاميل with the same core set; the pair rule keeps the better one and it
+// is now hm-019 (the home-style version, and ready on flour when the cook has it). Old expectation was eg-045 in and hm-019
+// out; the expectation below is the same rule on the new pool, and the pair is still exactly one dish.
+const BECHAMEL = ['eg-045', 'hm-019'];
 describe('near-duplicates: the better-matching dish wins (bug 2, béchamel pair)', () => {
-  it('eg-045 مكرونة بشاميل wins over hm-019 when it is missing less', () => {
+  it('the pair is served as one dish: hm-019 wins over eg-045 when both miss only the flour', () => {
     const r = ids(['pasta', 'minced_beef', 'milk']);
-    expect(r).toContain('eg-045'); expect(r).not.toContain('hm-019');
+    expect(r.filter((x) => BECHAMEL.includes(x))).toEqual(['hm-019']);
   });
-  it('and when the cook has everything for it', () => {
+  it('and it is the one served when the cook has everything for it', () => {
     const r = ids(['pasta', 'minced_beef', 'milk', 'flour']);
-    expect(r).toContain('eg-045');
+    expect(r.filter((x) => BECHAMEL.includes(x))).toEqual(['hm-019']);
   });
 });
 
@@ -39,9 +44,15 @@ describe('meal gate: with no meal picked (أي وقت) no single-meal dish is hi
       if (!keys.length) continue;
       const any = multiLibrary(ctx(keys, 'any'), index, false, 500, 500);
       const picked = multiLibrary(ctx(keys, e.mealTypes![0]!), index, false, 500, 500);
-      const inAny = [...any.strong, ...any.near].some((x) => x.id === e.id);
+      const anyList = [...any.strong, ...any.near];
+      const inAny = anyList.some((x) => x.id === e.id);
       const inOwn = [...picked.strong, ...picked.near].some((x) => x.id === e.id);
-      if (inOwn && !inAny) hiddenByMeal++; // shown for its own meal but gone at any-time: the tag would be hiding it
+      // Ibrahim 2026-12-06 (item 5): with all 640 reviewed, two dishes built from the same ingredients are both eligible and
+      // the R3 pair rule keeps one. mt-026 سمك مشوي بالكمون is absent at any-time only because hm-017 سمك مقلي بالطحينة (same
+      // dishType, same core) took the slot - so the meal tag hid nothing; a sibling is on the screen. Count a dish only when
+      // no near-duplicate of it is served either.
+      const sibling = anyList.some((x) => x.id !== e.id && sameDish(x, e));
+      if (inOwn && !inAny && !sibling) hiddenByMeal++;
     }
     expect(hiddenByMeal).toBe(0);
   });
