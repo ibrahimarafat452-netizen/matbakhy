@@ -7,15 +7,28 @@ Run `scripts/release-production.sh`; never `wrangler pages deploy` by hand.
 1. `wrangler pages deploy` replaces the plain-text env with `wrangler.toml [vars]`. The repo toml has the PREVIEW KV id
    and none of LIBRARY_MULTI / LIBRARY_ENRICH / LIBRARY_SERVE_UNREVIEWED / DISH_AI_ENABLED. Only the release script
    fixes that. Dashboard edits to plain-text vars are overwritten by the next deploy.
-2. Never PATCH the Pages project env with values read back from the API: secrets come back redacted and the PATCH
+2. A guard that searches for a flag name can pass on a comment. `wrangler.toml` mentions LIBRARY_MULTI in a comment
+   above `[vars]`, so a hand-deploy helper that inserts the flags only `if 'LIBRARY_MULTI' not in file` silently does
+   nothing, and the deploy that follows still wipes the project env to a `[vars]` block with no flags. That is how
+   production ran single mode for a whole night of deploys on 2026-12-06 while every deploy verified green (recovered
+   08:17 by `scripts/release-production.sh`). A check that passes while doing nothing is worse than no check: test the
+   edit, not the guard - after injecting, assert the line itself exists (`grep -q '^LIBRARY_MULTI = "1"' wrangler.toml`).
+3. Never PATCH the Pages project env with values read back from the API: secrets come back redacted and the PATCH
    wipes them (happened 2026-12-04 21:02, recovered). Secrets: GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY,
    CF_AI_TOKEN, TURNSTILE_SECRET, DEVICE_SECRET, IP_SALT, VAPID_PRIVATE_JWK.
-3. No Git integration: a push to `main` changes GitHub only.
-4. Production KV is `0eab7d0ddb9445c89ef5b01cd60f0d89`; never point production at the staging project's KV.
-5. Dish files in `public/library/dish/` are the source of truth, `index.json` mirrors them (indent 2 per dish file,
+4. No Git integration: a push to `main` changes GitHub only.
+5. Production KV is `0eab7d0ddb9445c89ef5b01cd60f0d89`; never point production at the staging project's KV.
+6. Dish files in `public/library/dish/` are the source of truth, `index.json` mirrors them (indent 2 per dish file,
    `ensure_ascii=False`). A test pins the reviewed count.
 
 ## Log
+- 2026-12-06 08:17  Flags restored, released through `scripts/release-production.sh`. Deployment 7e1d782e @ 23c6551.
+  The four flags were found unset on the project: every hand `wrangler pages deploy` since the 4 December launch had
+  replaced the plain-text env with a `[vars]` block carrying none of them, so production had been running the library
+  in single mode (one dish, no near misses, no chip step-down, no paging). Restored: LIBRARY_MULTI=1, LIBRARY_ENRICH=1,
+  LIBRARY_SERVE_UNREVIEWED=1, DISH_AI_ENABLED=0. Verified from the Cloudflare API and live: كبدة + صحي+سريع+اقتصادي
+  answers 200 with eg-029 and eg-028 (it was 422), رز+لبن answers 200 with the pair and names «healthy», «غيّرهم» pages
+  14 dishes to 26 different ones. Same commit also carries the economy cost rule: 30 EGP a portion, economy 352 -> 338.
 - 2026-12-04 22:19  Surprise is Egyptian-only. Deployment 586a8795 @ 00249c3. `surprisePool` now draws from dishes tagged مصري/egyptian (359 of the indexed dishes); foreign dishes stay reachable by search. 16 live taps at 390/360 returned Egyptian dishes only. Unit test `tests/unit/surprise-pool.test.ts`. Also: `.github/workflows/deploy.yml` no longer runs on push (it would deploy with the repo toml and overwrite production env); manual `workflow_dispatch` only.
 - 2026-12-04 22:10  Library-only launch. Deployment c77f34e6 @ ad3c7bc. DISH_AI_ENABLED=0 and the client built without VITE_DISH_AI, so the «سندس تعملها» button is gone. Turn AI back on with `DISH_AI=1 scripts/release-production.sh` once the dish quality gates are proven. Qualifier note («مفيش عندنا ... من غير جمبري») before opening a dish that lacks a typed ingredient; neutral art for ممبار and non-vegetable stuffed dishes; favicon.ico, 404s for sitemap/.env/package.json; sw cache renamed matbakhy-.
 - 2026-12-04 PM  QA 3 fixes: dish-by-name AI (empty-ingredients prompt, empty answer no longer ends the chain), `/cook/<uuid>`
