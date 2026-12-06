@@ -5,8 +5,9 @@ import { handleGenerate } from '../../functions/_lib/handler';
 import { memKv } from '../helpers/kv';
 import { StubProvider } from '../helpers/stubs';
 import { skipIntro } from '../helpers/intro';
-// «غيّرهم» (QA 2026-12-03): the stove pages forward only and never re-shows a served dish. Past the last page it asks the
-// server for dishes with every shown name excluded; when none are left it says «خلصت اختياراتك» instead of wrapping.
+// The stove's swap arrows (main 2026-12-06, Ibrahim's spec): one quiet arrow on the right brings three new dishes and never
+// re-shows a served one; past the last page it asks the server with every shown name excluded. A second arrow on the left
+// walks back through the last five groups. When nothing is left anywhere the right arrow fades and «مفيش غير دول» stays.
 const POOL = Array.from({ length: 12 }, (_, i) => `طبق ${'أبجدهوزحطيكلمن'[i]}${i}`);
 const quota = { limit: 5, used: 1, remaining: 4, resetAt: Date.now() + 3_600_000 };
 const mk = (name: string) => ({ ...recipe({ name }), id: `id-${name}`, matchStatus: 'fully_matched' });
@@ -44,7 +45,7 @@ for (const w of [360, 390, 412]) {
       const now = await names(p);
       for (const n of now) { expect(seen, `tap ${tap}: «${n}» was already shown`).not.toContain(n); seen.push(n); }
       const btn = p.getByRole('button', { name: 'غيّرها' });
-      if (!(await btn.count())) { ended = true; break; }
+      if (!(await btn.count()) || (await btn.isDisabled())) { ended = true; break; }
       await btn.click();
       await p.waitForTimeout(400);
       if (await p.getByText('مفيش غير دول').count()) { ended = true; break; } // the last page stays as it was: nothing new to read
@@ -56,6 +57,23 @@ for (const w of [360, 390, 412]) {
     for (const c of calls.slice(1)) expect(c.length).toBeGreaterThanOrEqual(8);
     expect(12).toBeGreaterThan(calls.length - 1); // ≥10 taps were exercised in total
     expect(seen.length / 3).toBeGreaterThanOrEqual(4);
+  });
+
+  test(`the back arrow ${w}px: two presses forward, then back returns the group before`, async ({ page: p }) => {
+    await p.setViewportSize({ width: w, height: 780 });
+    const calls: string[][] = [];
+    await stub(p, 8, calls);
+    await toStove(p);
+    const first = await names(p);
+    const fwd = p.getByRole('button', { name: 'غيّرها' });
+    await fwd.click(); await p.waitForTimeout(400);
+    const second = await names(p);
+    expect(second).not.toEqual(first);
+    const backArrow = p.getByRole('button', { name: 'اللي قبلهم' });
+    await expect(backArrow).toBeVisible();
+    await backArrow.click(); await p.waitForTimeout(300);
+    expect(await names(p)).toEqual(first);
+    await expect(p.getByRole('button', { name: 'اللي قبلهم' })).toHaveCount(0); // nothing before the first group
   });
 }
 

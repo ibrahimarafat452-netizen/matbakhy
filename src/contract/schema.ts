@@ -109,9 +109,12 @@ export const generateRequestSchema = z.strictObject({
   mode: z.enum(['invent', 'dish']).optional(),
   /** mode 'dish': the dish the cook typed in the Home search. Only honoured when the server flag DISH_AI_ENABLED=1. */
   dishName: txt(60).optional(),
+  /** mode 'dish', main 2026-12-06 (Ibrahim): when the search results are not what the cook meant, she writes what she has in
+   *  mind in her own words and THAT is what Sundus cooks from. A description is not a name, so it gets its own field. */
+  dishDescription: txt(200).optional(),
 }).superRefine((v, ctx) => {
   // Invent mode may run with zero selected ingredients (full freedom, owner-approved design); every other request needs at least one.
-  if (v.mode === 'dish' && !(v.dishName ?? '').trim()) ctx.addIssue({ code: 'custom', path: ['dishName'], message: 'dishName required' });
+  if (v.mode === 'dish' && !(v.dishName ?? '').trim() && !(v.dishDescription ?? '').trim()) ctx.addIssue({ code: 'custom', path: ['dishName'], message: 'dishName or dishDescription required' });
   if (v.mode === undefined && v.ingredients.length === 0)
     ctx.addIssue({ code: 'custom', path: ['ingredients'], message: 'at least one ingredient' });
 });

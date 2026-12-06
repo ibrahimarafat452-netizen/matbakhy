@@ -14,9 +14,8 @@ import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
 import { swapState } from './swapRow';
+import { back as trailBack, canBack, forward, pageOf, startTrail } from './swapTrail';
 import { useQuota } from '../hooks/useQuota';
-import { useDishAi } from '../hooks/useDishAi';
-import { busyCopy } from '../lib/aiTag';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
@@ -26,7 +25,7 @@ import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
 import { loadTags } from '@/lib/library/tags';
 import { t } from '@/lib/strings';
-import { Loader2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
@@ -62,7 +61,6 @@ function CardName({ text }: { text: string }) {
 export default function Stove() {
   const nav = useNavigate();
   const st = useStore();
-  const aiOn = useDishAi();
   // Old finding 29: a cold load with nothing picked has no dishes to blame, so it goes back to the kitchen
   useEffect(() => { if (isColdLoad(st.selection.length, st.results.length)) nav('/', { replace: true }); }, [nav, st.selection.length, st.results.length]);
   // UX2: the server's first answer keeps its order (one dish per pick); a later batch is ordered ready-first
@@ -120,7 +118,9 @@ export default function Stove() {
   // are left, says so (QA 2026-12-03: wrapping re-showed served dishes).
   const rec = useRecipes();
   const quota = useQuota();
-  const [off, setOff] = useState(0);
+  // main 2026-12-06: the pages already seen, so a left arrow can walk back through them (five groups, no counter)
+  const [trail, setTrail] = useState(startTrail);
+  const off = pageOf(trail);
   // Dishes already served keep their place (nothing the cook has seen moves), and everything from the current page onward is
   // ordered ready -> missing 1 -> missing 2 across ALL batches, not just inside the batch that arrived (QA 3 2026-12-05: a
   // «غيّرهم» batch restarted at ready dishes).
@@ -195,7 +195,7 @@ export default function Stove() {
     if (busyRef.current) return;
     const next = off + 3;
     // the pool already covers the next page: no request, no wait
-    if (next + 3 <= n) { setOff(next); return; }
+    if (next + 3 <= n) { setTrail((t) => forward(t, next)); return; }
     // one request per press. The server answers a library round with every dish it still holds and an AI round with a full
     // page, so there is nothing to top up here - the old loop fired up to 3 requests and then slept 1.5s before letting
     // go of the button (that sleep is what read as a hang and as a dead second tap; main 2026-12-04).
@@ -214,7 +214,7 @@ export default function Stove() {
       }
       if (out.ok && out.recipes.length) {
         st.set({ results: [...st.results, ...byMissing(out.recipes)], resultsHead: st.results.length + out.recipes.length }); // the list is ordered from the current page on, so no batch is pinned in place
-        setOff(next);
+        setTrail((t) => forward(t, next));
         setExhausted(false);
         setEnded(false);
       } else if (!out.ok) {
@@ -231,6 +231,7 @@ export default function Stove() {
   const [ratingDismissed, setRatingDismissed] = useState(false);
   const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04)
   const [geom, setGeom] = useState({ s: 1, ox: 0, oy: 0 });
+  const [arrowTop, setArrowTop] = useState(140);
   const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -289,7 +290,12 @@ export default function Stove() {
   // (1px at 860, 13px at 940) and the first card leaves the left edge the same way. Clamp the cards and their tap
   // targets inside the stage so every dish stays whole and tappable at any height.
   const stageW = IW * geom.s - 2 * geom.ox;
-  const clampLeft = (x: number, w: number) => Math.min(Math.max(x, 8), Math.max(8, stageW - w - 8));
+  // main 2026-12-06 (Ibrahim's call, via main): «غيّرها» is gone; one quiet arrow on the right of the cards is the only way
+  // to the next page. It needs its own strip, so the cards stop short of it instead of running under it.
+  const arrowStrip = UX2 && sel === null && n > 0 ? 36 : 0;
+  // the left arrow only exists once the cook has moved forward, and it gets the same strip
+  const backStrip = UX2 && sel === null && n > 0 && canBack(trail) ? 36 : 0;
+  const clampLeft = (x: number, w: number) => Math.min(Math.max(x, 8 + backStrip), Math.max(8 + backStrip, stageW - w - 8 - arrowStrip));
   const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}`;
   const showRating = done && ratingEligible && !ratingDismissed;
   // owner 2026-12-05: the cards sit in their own absolutely positioned slots, so nothing makes them equal by itself.
@@ -298,6 +304,12 @@ export default function Stove() {
     const fit = () => {
       const cards = [...document.querySelectorAll<HTMLElement>('.stove-stage .dish')];
       if (!cards.length) return;
+      // the arrows ride the card row: measured, not guessed, because the stage scales with the screen (main 2026-12-06)
+      const stage = stageRef.current;
+      if (stage && cards[0]) {
+        const cr = cards[0].getBoundingClientRect(), sr = stage.getBoundingClientRect();
+        setArrowTop(Math.round(cr.top - sr.top + cr.height / 2 - 28));
+      }
       cards.forEach((c) => { c.style.minHeight = ''; });
       const max = Math.max(...cards.map((c) => c.offsetHeight));
       cards.forEach((c) => { c.style.minHeight = `${max}px`; });
@@ -476,32 +488,32 @@ export default function Stove() {
         )}
       </div>
 
-      {UX2 && sel === null && (n > 0 || exhausted) && (
-        <div className="swaprow">
-          {/* the stove shows three at a time; this pages to the next three (main 2026-12-03) */}
-          {/* no counter (Ibrahim 2026-12-03, via main): a "1-3 من N" label only invites more tapping */}
-          {/* library -> AI handover (main 2026-12-04): the line and the label both come from the server's own answer, so the
-              button never promises a library page it cannot deliver and never spends a generation the cook did not expect */}
-          {swapBusy
-            ? <span className="swapcount" role="status" aria-live="polite">{busyCopy(aiOn, st.libraryDry, U.results)}</span>
-            : null}
-          {sw.offer === 'disabled'
-            ? <button type="button" className="swapbtn" disabled aria-disabled="true">{U.results.swap}</button>
-            : (
-              // Ibrahim 2026-12-04: one button. In the 'sundus' state it still reads «غيّرهم»; the press runs the Sundus generation (counted
-              // against the quota) behind it, with the thinking text above while it works. No second label, no sparkle.
-              <button type="button" className="swapbtn secondary" disabled={swapBusy} aria-busy={swapBusy || undefined} onClick={() => void swapNext()}>
-                {swapBusy ? <><Loader2 className="swapspin" size={18} aria-hidden />{U.results.busy}</>
-                  : U.results.swap}
-              </button>
-            )}
-        </div>
+      {/* main 2026-12-06 (Ibrahim's call, via main): one quiet arrow on the right of the cards, and nothing else. No
+          «غيّرها» button, no line announcing Sundus, no separate AI offer. The same arrow pages the library while it has
+          dishes, and when the library is dry the same press spends one generation - silently. It stops only when the
+          library and the allowance are both gone, and that is the one line it ever shows. */}
+      {UX2 && sel === null && n > 0 && (
+        <>
+          {canBack(trail) && (
+            <button type="button" className="swaparrow back" aria-label={U.results.back} title={U.results.back}
+              style={{ top: arrowTop, left: 4 }}
+              onClick={() => setTrail((t) => trailBack(t) ?? t)}>
+              <ChevronLeft size={24} aria-hidden strokeWidth={2.4} />
+            </button>
+          )}
+          <button type="button" className="swaparrow" aria-label={U.results.swap} title={U.results.swap}
+            style={{ top: arrowTop, right: 4 }}
+            disabled={sw.offer === 'disabled' || swapBusy} aria-busy={swapBusy || undefined}
+            onClick={() => void swapNext()}>
+            {swapBusy ? <Loader2 className="swapspin" size={20} aria-hidden /> : <ChevronRight size={24} aria-hidden strokeWidth={2.4} />}
+          </button>
+        </>
       )}
       {/* QA 4: the quota message was a card-shaped pill sitting among the dish cards, reading like a broken card. It is
           one quiet line now, clear of the mascot's bubble. */}
-      {sel === null && !swapBusy && sw.line && <div className="quotaline" role="note">{sw.line === 'libraryEmpty' ? U.results.libraryEmpty : U.results.allowanceGone}</div>}
-      {sel === null && sw.offer !== 'sundus' && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
-      {sel === null && <img className={`shamsoon${sw.offer === 'sundus' ? ' gone' : ''}`} src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
+      {sel === null && !swapBusy && sw.line === 'libraryEmpty' && <div className="quotaline" role="note">{U.results.libraryEmpty}</div>}
+      {sel === null && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
+      {sel === null && <img className="shamsoon" src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
     </div>
   );
 }

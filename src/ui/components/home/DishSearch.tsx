@@ -40,6 +40,9 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const quota = useQuota(); // the store re-asks the server after its resetAt, so a new day brings the button back
   const aiOn = useDishAi(); // the server owns the gate (DISH_AI_ENABLED), read once per session // the daily AI quota is used up: the button stays off for this visit
   const [swap, setSwap] = useState<{ id: string; note: string } | null>(null); // a typed ingredient the matched dish does not have
+  // main 2026-12-06 (Ibrahim): «مش دول؟ دوس هنا» opens one box. What she writes there is the dish Sundus cooks from.
+  const [descOpen, setDescOpen] = useState(false);
+  const [desc, setDesc] = useState('');
   const box = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let alive = true;
@@ -78,11 +81,14 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     st.set({ results: [r] });
     goCook(nav, r, st.servings || r.servings || 4);
   };
-  const askAi = async () => {
+  // main 2026-12-06 (Ibrahim): the description she writes is what Sundus cooks from. The typed search word rides along as
+  // the name so the library's own name match still gets its chance first.
+  const askAi = async (description?: string) => {
     if (busy) return;
     setBusy('ai'); setMsg(null);
+    const desc = (description ?? '').trim().slice(0, 200);
     try {
-      const res = await generateRecipes({ ingredients: [], pantryIngredients: [], mealType: 'any', servings: st.servings, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1, mode: 'dish', dishName: q.trim().slice(0, 60) });
+      const res = await generateRecipes({ ingredients: [], pantryIngredients: [], mealType: 'any', servings: st.servings, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1, mode: 'dish', dishName: q.trim().slice(0, 60) || desc.slice(0, 60), ...(desc ? { dishDescription: desc } : {}) });
       const r = res.recipes[0];
       if (!r || !r.id) { setMsg(C.fail); return; }
       // the check could not run, so this is the reviewed library dish of that name, served as itself (main 2026-12-04)
@@ -140,6 +146,23 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
           </div>
         </div>
       )}
+      {hits.length > 0 && aiOn && !descOpen && (
+        <button type="button" onClick={() => setDescOpen(true)} data-testid="dish-describe"
+          className="mt-3 min-h-11 w-full rounded-2xl border border-line/40 bg-cream/40 px-4 text-sm font-bold text-ink-soft">
+          {C.describe}
+        </button>
+      )}
+      {descOpen && aiOn && (
+        <div className="mt-3 flex flex-col gap-2" data-testid="dish-describe-box">
+          <label htmlFor="dish-desc" className="text-sm font-bold text-ink-soft">{C.describeHint}</label>
+          <textarea id="dish-desc" value={desc} onChange={(e) => setDesc(e.target.value)} rows={2} maxLength={200}
+            className="w-full rounded-2xl border-2 border-[#B4781F]/70 bg-cream/60 p-3 text-base text-ink outline-none focus:border-olive" />
+          <button type="button" disabled={!!busy || !desc.trim()} onClick={() => void askAi(desc)}
+            className="touch flex min-h-12 w-full items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface px-4 text-base font-bold disabled:opacity-50">
+            {busy === 'ai' ? C.asking : C.describeSend}
+          </button>
+        </div>
+      )}
       {paged && pages > 1 && (
         <div className="mt-2 flex items-center justify-between gap-2" data-testid="dish-pager">
           <button type="button" disabled={shown === 0} onClick={() => setPage(shown - 1)} className="touch flex min-h-11 min-w-20 items-center justify-center rounded-2xl border border-line/60 px-3 text-sm font-bold text-olive disabled:opacity-40" data-testid="dish-prev">{C.prev}</button>
@@ -154,10 +177,12 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
             <p className="text-sm text-ink-soft">{C.closest}</p>
             <ul className="flex flex-col gap-2">{near.map((h) => <li key={h.id}><button type="button" disabled={!!busy} onClick={() => void open(h.id)} className={rowCls}>{h.name}</button></li>)}</ul>
           </>}
-          {aiOn && <div className="mt-2 flex flex-col gap-2">
-            <div className="flex items-center gap-3 text-sm text-ink-soft" role="separator"><span className="h-px flex-1 bg-line/60" />{C.orElse}<span className="h-px flex-1 bg-line/60" /></div>
-            <button type="button" disabled={!!busy || aiOut} onClick={() => void askAi()} className="touch flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 text-base font-bold text-[#3b2a06] disabled:opacity-60">{busy === 'ai' ? C.asking : C.askAi}</button>
-          </div>}
+          {aiOn && !descOpen && (
+            <button type="button" disabled={!!busy || aiOut} onClick={() => setDescOpen(true)}
+              className="touch mt-2 flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 text-base font-bold text-[#3b2a06] disabled:opacity-60">
+              {C.describe}
+            </button>
+          )}
           <button type="button" onClick={toIngredients} className="touch mt-1 flex min-h-12 w-full items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface px-4 text-base font-medium">{C.byIngredients}</button>
         </div>
       )}

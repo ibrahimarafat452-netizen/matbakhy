@@ -13,18 +13,24 @@ describe('the stove swap row', () => {
   it('a press that came back with nothing usable does the same, so no end line shows', () => {
     expect(swapState({ libraryDry: false, exhausted: true, quotaLeft: true })).toEqual({ line: null, offer: 'sundus' });
   });
-  it('with no generations left it is the allowance line and a disabled button', () => {
-    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: false })).toEqual({ line: 'allowanceGone', offer: 'disabled' });
-    expect(swapState({ libraryDry: false, exhausted: true, quotaLeft: false })).toEqual({ line: 'allowanceGone', offer: 'disabled' });
+  it('with the library dry and no generations left it is the one end line and a faded arrow', () => {
+    // main 2026-12-06: the allowance message is gone; «مفيش غير دول» is the only sentence the swap area says
+    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: false })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
+    expect(swapState({ libraryDry: false, exhausted: true, quotaLeft: false })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
+  });
+  it('a dry library with the allowance still there is a silent Sundus round: no line, no separate offer', () => {
+    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true })).toEqual({ line: null, offer: 'sundus' });
   });
   it('a short library keeps the quiet «غيّرهم» first; Sundus only after a press that came back empty', () => {
     // owner voice 2026-12-04 4:29: no Sundus button next to the first results, however few dishes there are
     expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true })).toEqual({ line: null, offer: 'swap' });
     expect(swapState({ libraryDry: false, exhausted: true, quotaLeft: true })).toEqual({ line: null, offer: 'sundus' });
   });
-  it('never asks for the old end line', () => {
+  it('says one sentence at most, and only when nothing is left', () => {
     for (const libraryDry of [true, false]) for (const exhausted of [true, false]) for (const quotaLeft of [true, false]) {
-      expect(['libraryEmpty', 'allowanceGone', null]).toContain(swapState({ libraryDry, exhausted, quotaLeft }).line);
+      const s = swapState({ libraryDry, exhausted, quotaLeft });
+      expect([null, 'libraryEmpty']).toContain(s.line);
+      if (s.line) expect(s.offer).toBe('disabled');
     }
   });
 });

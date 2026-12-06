@@ -22,6 +22,12 @@ export const HOME_COPY = {
     orElse: 'لو أكلتك مش من دول',
     swapNote: (typed: string, dish: string, lack: string[]) => `مفيش عندنا «${typed}» بالظبط. الأقرب «${dish}»، من غير ${lack.join(' و')}.`, swapGo: 'افتح الأقرب برضه',
     byIngredients: 'دوّر بالمكونات اللي عندك',
+    /** main 2026-12-06 (Ibrahim, verbatim): one line under the results, and the same line is the primary answer when the
+     *  search finds nothing. It opens a box for what the cook actually has in mind, and that text is what Sundus cooks from.
+     *  The screen never says «AI» and never offers «سندس هتعملها لك». */
+    describe: 'مش دول؟ دوس هنا',
+    describeHint: 'اكتب الأكلة اللي في دماغك، أو الوصف اللي نفسك فيه',
+    describeSend: 'ابعت',
     askAi: 'دوس هنا وسندس هتعملها لك',
     asking: 'سندس بتجهّزها...',
     quota: 'اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول، ومستنيك بكرة بأكلات جديدة.',

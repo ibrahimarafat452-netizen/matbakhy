@@ -59,22 +59,27 @@ test('a miss shows closest names, no AI call until the tap, then opens the AI di
   await page.getByRole('searchbox').fill('سوشي سالمون');
   const miss = page.getByTestId('dish-miss');
   await expect(miss).toBeVisible();
-  await expect(miss.getByText('لو أكلتك مش من دول')).toBeVisible();
+  await expect(miss.getByText('مش دول؟ دوس هنا')).toBeVisible(); // main 2026-12-06 (Ibrahim): the one line, verbatim
   await expect(miss.getByRole('button', { name: 'دوّر بالمكونات اللي عندك' })).toBeVisible();
   await miss.scrollIntoViewIfNeeded();
   await shot(page, '4-miss');
   await page.waitForTimeout(600);
   expect(calls.length).toBe(0); // typing never spends quota
-  await miss.getByRole('button', { name: 'دوس هنا وسندس هتعملها لك' }).click();
+  await miss.getByRole('button', { name: 'مش دول؟ دوس هنا' }).click();
+  // the line opens one box; what she writes there is what Sundus cooks from (main 2026-12-06)
+  await page.getByTestId('dish-describe-box').locator('textarea').fill('سوشي بالسالمون والأفوكادو');
+  await page.getByRole('button', { name: 'ابعت' }).click();
   await expect(page).toHaveURL(/\/cook\//, { timeout: 15_000 });
   expect(calls.length).toBe(1);
-  expect(calls[0]).toMatchObject({ mode: 'dish', dishName: 'سوشي سالمون', count: 1 });
+  expect(calls[0]).toMatchObject({ mode: 'dish', dishName: 'سوشي سالمون', dishDescription: 'سوشي بالسالمون والأفوكادو', count: 1 });
 });
 test('quota out shows one inline line under the search box, not a dialog', async ({ page }) => {
   await home(page);
   await page.route('**/api/recipes/generate', (r) => r.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'x', requestId: 'r', reason: 'GLOBAL_DAILY' }, quota }) }));
   await page.getByRole('searchbox').fill('سوشي سالمون');
-  await page.getByRole('button', { name: 'دوس هنا وسندس هتعملها لك' }).click();
+  await page.getByRole('button', { name: 'مش دول؟ دوس هنا' }).click();
+  await page.getByTestId('dish-describe-box').locator('textarea').fill('سوشي بالسالمون');
+  await page.getByRole('button', { name: 'ابعت' }).click();
   // the copy moved on (main 2026-12-05): the miss screen now names the reset, not just the limit
   // main 2026-12-05: one short line in the search area, nothing blocking, nothing to dismiss
   const note = page.getByTestId('dish-quota-note');
