@@ -59,7 +59,7 @@ FRY_OIL_ABSORBED = 0.15
 BROTH_LINE = re.compile(r'(^| )(مرق|مرقه|مرقة|شورب|شوربه|ستوك|استوك)( |$)|مرق (لحم|فراخ|دجاج|خضار|سمك)|مرقه (لحم|فراخ|دجاج|خضار|سمك)')
 BROTH_FOOD = [f for f in TABLE['foods'] if 'مرقه' in f['match'].split('|')][0]
 # Chicken sold by weight with the bone in: only ~60% reaches the plate (main 2026-12-05: mt-128, tb-016, tb-017; USDA whole chicken yield ~ 60%)
-BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي')
+BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي|بطه|بطة|ارنب|أرنب')
 BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
 BONE_IN_EDIBLE = 0.6
 def u_of(it): return norm(it.get('unit') or '')

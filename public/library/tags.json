@@ -545,14 +545,14 @@
 "id": "ar-020",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 37.4 g, saturated 15.2 g, calories 701, starch-based (102 g starch vs 85 g vegetable)",
+"healthyReason": "fat 25.9 g, saturated 10.6 g, starch-based (102 g starch vs 85 g vegetable)",
 "economy": false,
-"economyReason": "expensive essential protein 167 g per serving, expensive non-essential ingredient: nuts",
+"economyReason": "expensive non-essential ingredient: nuts",
 "quick": false,
 "min": 120,
-"pg": 167,
+"pg": 90,
 "essG": {
-"beef": 166.7
+"beef": 90.0
 },
 "nonEssG": {
 "nuts": 8.3
@@ -592,14 +592,14 @@
 "id": "ar-023",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 36.5 g, saturated 15.8 g",
+"healthyReason": "saturated 10.3 g",
 "economy": false,
-"economyReason": "expensive essential protein 200 g per serving",
+"economyReason": "expensive essential protein 108 g per serving",
 "quick": false,
 "min": 85,
-"pg": 200,
+"pg": 108,
 "essG": {
-"beef": 200.0
+"beef": 108.0
 },
 "nonEssG": {}
 },
@@ -994,14 +994,14 @@
 "id": "eg-012",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: saturated 10.7 g, sodium 782 mg, calories 830)",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: saturated 10.2 g, sodium 756 mg, calories 733)",
 "economy": true,
-"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 375 g per serving)",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive essential protein 319 g per serving)",
 "quick": false,
 "min": 90,
-"pg": 375,
+"pg": 319,
 "essG": {
-"rabbit": 375.0
+"rabbit": 318.8
 },
 "nonEssG": {}
 },
@@ -1393,14 +1393,14 @@
 "id": "eg-040",
 "healthy": false,
 "healthyCondition": "",
-"healthyReason": "fat 59.4 g, saturated 21.3 g, calories 821",
+"healthyReason": "reviewed 2026-12-06 -> healthy (rule said: within all limits: 402 kcal, 24.7 g fat, 9.3 g sat, 282 mg sodium, 0.0 g added sugar per serving)",
 "economy": false,
-"economyReason": "expensive essential protein 200 g per serving, expensive non-essential ingredient: nuts",
+"economyReason": "reviewed 2026-12-06 -> not economy (rule said: expensive non-essential ingredient: nuts)",
 "quick": false,
 "min": 150,
-"pg": 200,
+"pg": 76,
 "essG": {
-"duck": 200.0
+"duck": 76.0
 },
 "nonEssG": {
 "nuts": 0.1

@@ -95,14 +95,28 @@ def load_table():
 # A bird sold by weight still has its bones in it: only ~60% reaches the plate. Same rule, same number as
 # scripts/healthy-rule.py (BONE_IN / BONELESS / BONE_IN_EDIBLE), so the two paths cannot disagree on the same dish.
 # main 2026-12-06: the bone yield is a bug, not a judgement call - the dish does not care which script reads it.
-BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي')
+BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي|بطه|بطة|ارنب|أرنب')
 BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
 BONE_IN_KEYS = {'chicken', 'chicken_cut', 'chicken_thigh', 'duck', 'pigeon', 'rabbit', 'turkey'}
 BONE_IN_EDIBLE = 0.6
 # main 2026-12-06: a whole turkey yields less than a chicken does - 4 kg dressed bird, 1880 g of cooked meat without skin,
 # 47% (USDA Food Buying Guide whole-turkey yield, cross-checked against USDA's 29% bone / 71% roast retention). The row's
 # per-100 g figures are meat-only (USDA 171481), so the yield and the row now agree instead of counting bone as meat.
-EDIBLE_BY_KEY = {'turkey': 0.47}
+EDIBLE_BY_KEY = {'turkey': 0.47,
+                 # main 2026-12-06, USDA Food Buying Guide Section 1, each paired with the row that measures the same food:
+                 # the lamb rows are cooked, so they take the cooked yields; the duck row is meat and skin cooked, so it
+                 # takes 38% and not the 30% skinless figure. A yield next to a row that measures a different food is the
+                 # pigeon mistake in a new coat.
+                 'lamb_ribs': 0.46,   # eg-546: 1 kg chops -> 460 g
+                 'lamb_leg': 0.61,    # eg-547: 2 kg leg -> 1220 g
+                 'duck': 0.38,        # eg-040: 2 kg whole duck -> 760 g
+                 'rabbit': 0.85}      # eg-012: 1.5 kg rabbit -> 1275 g
+# bone-in beef and lamb that is not a key of its own (ar-020, ar-023: «لحمة بالعضم»)
+EDIBLE_BY_NAME = (re.compile(r'بالعضم|بالعظم'), 0.54)
+# Deliberately left gross, and this is a written limitation, not an oversight (main 2026-12-06):
+#   eg-052 سمك بوري  - a whole fish's bones are eaten around, not deducted
+#   eg-042 عكاوي      - the edible part is marrow and cartilage, and no source gives an honest percentage
+#   eg-555 كوارع      - same as عكاوي
 # Frying oil: only what the food actually absorbs enters it (scripts/healthy-rule.py FRY_OIL_ABSORBED, main 2026-12-06).
 FRY_OIL_ABSORBED = 0.15
 
@@ -267,6 +281,8 @@ def verdict(dish, index_row):
             nm = norm(ing.get('name') or '')
             if BONE_IN.search(nm) and not BONELESS.search(nm):
                 g *= EDIBLE_BY_KEY.get(food['key'], BONE_IN_EDIBLE)
+        elif EDIBLE_BY_NAME[0].search(norm(ing.get('name') or '')) and food['cat'] == 'protein':
+            g *= EDIBLE_BY_NAME[1]
         if frying_medium:
             # a litre in the pan is not a litre on the plate: same 15% absorbed as scripts/healthy-rule.py
             g *= FRY_OIL_ABSORBED
