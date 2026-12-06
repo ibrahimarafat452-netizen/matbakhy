@@ -130,6 +130,8 @@ PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 
 ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
                        'sausage', 'fesikh', 'basterma'}
 NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella', 'cream_cheese', 'chocolate', 'sesame'}
+# Dish types that are not a meal, so the 20 g protein floor does not apply to them (owner 2026-12-06).
+NO_FLOOR_TYPES = {'salad', 'dip', 'side', 'sauce', 'dessert', 'sweet', 'drink'}
 DAIRY_PROTEIN = {'milk', 'yogurt', 'labneh'}  # a dairy protein counts toward the protein floor; cream and bechamel do not
 LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara'}
 VEG_CATS = {'vegetable'}
@@ -247,7 +249,11 @@ def verdict(dish, index_row):
         share = (wper['veg'] + wper['legume'] + wper['protein']) / wper['total'] if wper['total'] else 0
         if share < 0.5:
             reasons.append('vegetable+legume+protein %.0f%% of weight' % (share * 100))
-        if wper['protein'] + wper['legume'] < 20:
+        # main 2026-12-06 (owner via main): the protein floor is for a MEAL. A salad, a dip or a side is not failing to be
+        # a meal by having no protein - it is being what it is, and the doctor passed them on that basis. Mains keep it.
+        dtype = (r.get('dishType') or index_row.get('dishType') or '').strip().lower()
+        floor_applies = dtype not in NO_FLOOR_TYPES
+        if floor_applies and wper['protein'] + wper['legume'] < 20:
             reasons.append('no protein or legume source (%.0f g)' % (wper['protein'] + wper['legume']))
         if reasons:
             out['healthyReason'] = ', '.join(reasons)
