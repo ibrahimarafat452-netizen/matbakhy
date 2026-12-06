@@ -86,7 +86,12 @@ def load_table():
 FOODS = load_table()
 
 def match_food(name):
-    """Longest pattern that appears as whole words inside the ingredient name."""
+    """Longest pattern that appears as whole words inside the ingredient name.
+
+    Same-length patterns are settled by position: the word the line starts with wins, so «ثوم مهروسة بشوية ملح»
+    is garlic and not salt, and «بصل مقطع في ملح» is onion. Before, the winner was whichever entry came first in
+    the table, which is how a line could be read as salt because of its last word.
+    """
     ws = base_words(name)
     if not ws:
         return None
@@ -94,10 +99,15 @@ def match_food(name):
     best = None
     for food, pats in FOODS:
         for p in pats:
-            if ' ' + p + ' ' in joined or (' ' + p) == joined[:len(p) + 1]:
-                if best is None or len(p) > best[1]:
-                    best = (food, len(p))
-                break
+            at = joined.find(' ' + p + ' ')
+            if at < 0 and (' ' + p) == joined[:len(p) + 1]:
+                at = 0
+            if at < 0:
+                continue
+            cand = (len(p), -at)
+            if best is None or cand > best[1]:
+                best = (food, cand)
+            break
     return best[0] if best else None
 
 # ---------------------------------------------------------------- units
@@ -123,11 +133,11 @@ def to_grams(food, qty, unit):
     return None, 'unknown unit %r' % u
 
 # ---------------------------------------------------------------- nutrition
-PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
+PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
                 'sausage', 'tuna_can', 'eggs', 'egg_white', 'offal', 'canned_meat', 'fesikh', 'basterma'}
 # owner 2026-12-06 (via main): the final expensive essential protein list - لحمة، كبدة، فراخ، بط، حمام، أرنب، سمك
 # (the whole fish family, one key), جمبري، كاليماري، سجق، فسيخ، بسطرمة. لحمة معلبة (canned_meat) and أحشاء (offal) came off it.
-ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
+ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
                        'sausage', 'fesikh', 'basterma'}
 NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella', 'cream_cheese', 'chocolate', 'sesame'}
 LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara'}
