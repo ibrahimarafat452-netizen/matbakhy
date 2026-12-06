@@ -12,6 +12,7 @@ import { S } from '../strings/ar';
 import { UX2 } from '../components/world/worldFlag';
 import { goCook } from '../components/ux2/goCook';
 import { PotLoader } from '../components/ux2/PotLoader';
+import { isTurnstileChallengeLive } from '../../lib/turnstile';
 
 /** If the request has not settled after 25s, stop waiting and show the honest error state. */
 const TIMEOUT_MS = 25_000;
@@ -32,11 +33,16 @@ export default function Loading() {
     if (!started.current) {
       started.current = true;
       // honest timeout: abort the hung request and land on the generic error state (with retry)
-      timeoutRef.current = setTimeout(() => {
-        cancel();
-        set({ genError: 'UNAVAILABLE' });
-        nav('/results', { replace: true });
-      }, TIMEOUT_MS);
+      // item 3: a live robot-check card is the person's own 90s window; the 25s clock waits until it is gone
+      const arm = (ms: number) => {
+        timeoutRef.current = setTimeout(() => {
+          if (isTurnstileChallengeLive()) { arm(2_000); return; }
+          cancel();
+          set({ genError: 'UNAVAILABLE' });
+          nav('/results', { replace: true });
+        }, ms);
+      };
+      arm(TIMEOUT_MS);
       // the real request: Results renders either the recipes or the matching error state
       void generate(true).then((o) => {
         if (timeoutRef.current) { clearTimeout(timeoutRef.current); timeoutRef.current = null; }

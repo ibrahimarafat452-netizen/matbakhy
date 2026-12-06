@@ -65,6 +65,14 @@ function makeContainer(): HTMLElement {
   return el;
 }
 
+/** item 3 (Ibrahim, via main 2026-12-06): a tap that needs a token may show the Arabic card. `promptWanted` is set by the tap;
+ *  a silent prefetch already in flight is upgraded through `pendingReveal`; `challengeLive` is true while the card is on screen
+ *  so the 25s Loading timeout does not cut the person's 90s window. */
+let promptWanted = false;
+let pendingReveal: (() => void) | null = null;
+let challengeLive = false;
+export function isTurnstileChallengeLive(): boolean { return challengeLive; }
+
 let lastError: string | null = null;
 const note = (code: unknown): void => {
   lastError = String(code ?? 'error').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 24) || 'error';
@@ -85,6 +93,8 @@ function attempt(api: TurnstileApi, allowPrompt: boolean): Promise<string> {
     let widgetId: string | undefined;
     let done = false;
     const cleanup = () => {
+      if (pendingReveal === reveal) pendingReveal = null;
+      if (revealed) challengeLive = false;
       try {
         api.remove?.(widgetId ?? el);
       } catch {
@@ -102,8 +112,11 @@ function attempt(api: TurnstileApi, allowPrompt: boolean): Promise<string> {
     let timer = setTimeout(() => { note('timeout'); finish(() => reject(new Error('turnstile attempt timed out'))); }, ATTEMPT_TIMEOUT_MS);
     // Cloudflare needs a tap (a hidden 1px widget can never get one, which is how a phone ends up with a silent timeout):
     // reveal the widget in a centered card with a clear Arabic prompt, and give the person time to tap it.
+    let revealed = false;
     const reveal = () => {
-      if (!allowPrompt) return; // silent prefetch: wait out the timeout, the tap that needs it will ask visibly
+      if (!allowPrompt && !promptWanted) { pendingReveal = reveal; return; } // silent prefetch: a tap that needs it will ask visibly
+      if (revealed || done) return;
+      revealed = true; challengeLive = true;
       clearTimeout(timer);
       timer = setTimeout(() => { note('timeout'); finish(() => reject(new Error('turnstile attempt timed out'))); }, INTERACTIVE_TIMEOUT_MS);
       el.style.cssText = 'position:fixed;inset:auto 0 24px 0;margin:0 auto;width:min(340px,92vw);padding:14px;background:#fff;color:#222;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.35);z-index:2147483000;direction:rtl;text-align:center;font:600 15px/1.5 system-ui,sans-serif';
@@ -239,8 +252,14 @@ export async function getTurnstileToken(): Promise<string | null> {
     if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
     const left = deadline - Date.now();
     if (left <= 0) break;
-    // silent only: a mint started from a tap never reveals a challenge (the AI surface, when it exists, asks for one itself)
-    await Promise.race([startMint(false), new Promise<null>((r) => setTimeout(() => r(null), left))]);
+    // item 3: a mint started from a tap may show the Arabic card. An in-flight silent prefetch is upgraded in place.
+    promptWanted = true;
+    const m = startMint(true);
+    pendingReveal?.();
+    await Promise.race([m, new Promise<null>((r) => setTimeout(() => r(null), left))]);
+    // the short budget ran out while the card is on screen: the person is tapping it, so wait for the mint itself (<= 90s)
+    if (challengeLive) { await m; promptWanted = false; return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null; }
+    promptWanted = false;
   }
   return null;
 }
