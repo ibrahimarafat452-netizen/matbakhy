@@ -74,7 +74,7 @@
     "matchedIngredients": [],
     "id": "gl-045"
   },
-  "reviewed": false,
+  "reviewed": true,
   "source": "pipeline",
   "addedAt": "2026-12-03",
   "sources": [

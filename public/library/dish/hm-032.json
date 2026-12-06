@@ -83,7 +83,7 @@
     "matchedIngredients": [],
     "id": "hm-032"
   },
-  "reviewed": false,
+  "reviewed": true,
   "source": "pipeline",
   "addedAt": "2026-12-03",
   "sources": [

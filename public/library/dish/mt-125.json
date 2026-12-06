@@ -114,7 +114,7 @@
     "matchedIngredients": [],
     "id": "mt-125"
   },
-  "reviewed": false,
+  "reviewed": true,
   "source": "pipeline",
   "addedAt": "2026-12-03T12:00:00.000Z",
   "coreIds": [

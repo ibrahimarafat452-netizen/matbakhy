@@ -190,7 +190,7 @@
     "matchedIngredients": [],
     "id": "wd-055"
   },
-  "reviewed": false,
+  "reviewed": true,
   "source": "pipeline",
   "addedAt": "2026-12-02T16:05:09.905Z",
   "sources": [],

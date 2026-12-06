@@ -118,7 +118,7 @@
  "coreIds": [
   "cauliflower"
  ],
- "reviewed": false,
+ "reviewed": true,
  "source": "pipeline",
  "sources": [],
  "addedAt": "2026-12-05T13:36:16Z",

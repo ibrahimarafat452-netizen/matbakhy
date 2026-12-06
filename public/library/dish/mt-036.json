@@ -106,7 +106,7 @@
     "matchedIngredients": [],
     "id": "mt-036"
   },
-  "reviewed": false,
+  "reviewed": true,
   "source": "pipeline",
   "addedAt": "2026-12-03T10:30:00.000Z",
   "coreIds": [
