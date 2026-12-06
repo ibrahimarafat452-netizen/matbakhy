@@ -32,7 +32,7 @@ describe('a meal word answers with the meal', () => {
     expect(mealDishes(index, 'breakfast').some((e) => e.dishType === 'dessert')).toBe(false);
     expect(mealDishes(index, 'lunch').length).toBe(454);
     expect(mealDishes(index, 'dinner').length).toBe(314); // 2026-12-06: the six feast dishes and four breakfast movers left dinner
-    expect(mealDishes(index, 'snack').length).toBe(60);
+    expect(mealDishes(index, 'snack').length).toBe(24); // 2026-12-06 desserts item: the 36 desserts left snack (60 -> 24) and carry 'dessert'
     expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
   });

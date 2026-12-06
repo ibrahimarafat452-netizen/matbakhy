@@ -24,5 +24,7 @@ describe('sweets', () => {
   it('never offers a sweet for dinner', () => expect(got([['flour', 'دقيق']], 'dinner')).not.toContain('شباكية'));
   it('never offers a sweet for «لقمة خفيفة» either (owner 2026-12-05: the snack route loses them too)', () => expect(got([['flour', 'دقيق']], 'snack')).not.toContain('كنافة'));
   it('never offers a sweet for «أي وقت»', () => expect(got([['flour', 'دقيق']], 'any')).not.toContain('كنافة'));
-  it('honours a pick that names the sweet', () => expect(got([['flour', 'كنافة']], 'lunch')).toContain('كنافة'));
+  // 2026-12-06 (Ibrahim, desserts item 4): desserts are found by the dish-name search ONLY. OLD expectation: a pick that names the sweet
+  // (كنافة) brings it into a lunch route. NEW: it does not; the sweet never enters a meal pool, named or not.
+  it('a pick that names the sweet no longer brings it into a meal route (name search only)', () => expect(got([['flour', 'كنافة']], 'lunch')).not.toContain('كنافة'));
 });

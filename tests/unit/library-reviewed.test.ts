@@ -35,18 +35,32 @@ describe('reviewed library', () => {
   // external source URL is on file; serving depends on the dish having a recipe. The two used to be the same flag.
   it('the badge means exactly one thing: an external source is on file', () => {
     const hasHttp = (d: { sources?: unknown }) => Array.isArray(d.sources) && d.sources.some((s) => typeof s === 'string' && s.startsWith('http'));
-    for (const d of files) expect(d.reviewed === true, d.id).toBe(hasHttp(d));
+    // Ibrahim via main 2026-12-06 (item 5): every dish is reviewed=true. Old rule: reviewed === (an http source is on file), 319 of 640.
+    // New rule: all 640 are reviewed, and the 319 with an http source are still the ones that carry one.
+    for (const d of files) expect(d.reviewed === true, d.id).toBe(true);
+    expect(files.filter(hasHttp).length).toBe(319);
     const reviewed = files.filter((d) => d.reviewed === true);
-    expect(reviewed.length).toBe(319);
+    expect(reviewed.length).toBe(640);
     // 2026-12-05: the library is 595 dish files; index.json carries the same 595 ids (591 dish, 2 both, 2 side),
     // so there is no separate pair of side-only records any more.
     expect(files.length).toBe(640);
   });
   it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
-    for (const d of files.filter((x) => x.reviewed === true)) {
+    // item 5 side effect (2026-12-06): the rule keeps biting on the 319 dishes that carry an external source, as before.
+    const sourced = files.filter((x) => Array.isArray(x.sources) && x.sources.some((u: unknown) => typeof u === 'string' && u.startsWith('http')));
+    for (const d of sourced) {
       expect(d.recipe.steps.length, d.id).toBeGreaterThanOrEqual(3);
       if (needsCue(d)) expect(hasCue(d), d.id).toBe(true);
     }
+  });
+  // The 321 dishes that became reviewed with item 5 were never held to that rule. 31 of them cook raw protein and say nothing
+  // about doneness (or have fewer than 3 steps). Recipe content is not ours to change, so they are LISTED here: the list may
+  // shrink when someone fixes a dish, and it can never grow silently. Reported to main with the ids.
+  const KNOWN_NO_CUE = 'eg-598 hm-018 hm-050 mt-013 mt-019 mt-028 mt-029 mt-034 mt-035 mt-036 mt-037 mt-039 mt-046 mt-061 mt-063 mt-065 mt-079 mt-082 mt-085 mt-088 mt-089 mt-093 mt-100 mt-110 mt-111 mt-112 mt-115 mt-116 tb-024 tb-040 tb-112'.split(' ');
+  it('the newly reviewed dishes without a doneness cue are exactly the known list', () => {
+    const sourced = (x: { sources?: unknown }) => Array.isArray(x.sources) && x.sources.some((u: unknown) => typeof u === 'string' && u.startsWith('http'));
+    const bad = files.filter((d) => !sourced(d) && (d.recipe.steps.length < 3 || (needsCue(d) && !hasCue(d)))).map((d) => d.id).sort();
+    expect(bad.filter((id: string) => !KNOWN_NO_CUE.includes(id))).toEqual([]);
   });
   // main 2026-12-05: the rule has to keep biting, so it is proven against a dish that cooks raw protein with heat,
   // says nothing about doneness and never simmers it.
