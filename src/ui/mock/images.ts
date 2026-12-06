@@ -231,6 +231,11 @@ export const TYPE_ART_VARIANT_BY_ID: Record<string, number> = {
   'eg-547': 1, 'eg-549': 2, 'eg-556': 2, 'eg-576': 3, 'eg-580': 2, 'wd-070': 1,
 };
 
+/** Art batch 32 (2026-12-07, Ibrahim): six redraws of existing classes, each pinned to variant 1, wired to the dish
+ *  whose plate it is. The files replace the earlier drawings under the same names. */
+Object.assign(ART_CLASS_BY_ID, { 'hm-009': 'fried-bread-egg-cheese', 'mt-111': 'fish-kofta', 'eg-118': 'feteer-cheese-honey', 'eg-047': 'baked-pasta-chicken', 'eg-034': 'shrimp-kofta', 'tb-126': 'turnip' });
+Object.assign(ART_VARIANT_BY_ID, { 'hm-009': 1, 'mt-111': 1, 'eg-118': 1, 'eg-047': 1, 'eg-034': 1, 'tb-126': 1 });
+
 const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic','fried','dip','sandwich','salad','eggs','dessert','pasta','legumes','rice','fish']);
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a
  *  hash of the dish name so neighbours of the same type differ). Shamshon's inventions always get the fantasy card, never a real photo. */
