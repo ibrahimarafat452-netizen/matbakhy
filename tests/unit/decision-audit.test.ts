@@ -65,7 +65,13 @@ describe('decision audit', () => {
     add('7.2', s3.some((h) => /كشري/.test(h.name)) && s4.some((h) => /كشري/.test(h.name)) ? 'PASS' : 'FAIL', 'ignores ى/ي, ة/ه, tashkeel, «ال»; finds كشري from كشرى', `«كشرى» -> ${s3[0]?.name}; «الكُشري» -> ${s4[0]?.name}; tests/unit/dishSearch.test.ts runs hamza/tashkeel/typo over the whole index`);
     const hc = read('src/ui/components/home/homeCopy.ts');
     add('7.3', hc.includes("label: 'اكتب اسم أكلتك'") && !/كشري/.test(hc) ? 'PASS' : 'FAIL', 'label «اكتب اسم أكلتك», no «كشري» example', 'src/ui/components/home/homeCopy.ts dish.label / placeholder. (the placeholder is «اكتب اسم الأكلة»; size "small" needs the screenshot)');
-    add('6.1', hc.includes('تقصد واحدة من دول؟') && hc.includes('لو أكلتك مش من دول') && hc.includes('دوس هنا وسندس هتعملها لك') ? 'PASS' : 'FAIL', 'name not found: «تقصد واحدة من دول؟» + «لو أكلتك مش من دول» + «دوس هنا وسندس هتعملها لك»', 'homeCopy.ts dish.closest | orElse | askAi (copy only; flow in the UI run)');
+    // main 2026-12-06 (Ibrahim 8:56, 9:05, 9:07, 9:10): «دوس هنا وسندس هتعملها لك» is forbidden copy - the arrow under the
+    // results is the AI button now, so the line says «مش دول؟ دوس هنا» and nothing promises a person. The audit asked for the
+    // forbidden sentence, which is why it printed FAIL while the screen was already right.
+    // comments are not copy: homeCopy.ts explains the rule in a comment and names the forbidden sentence there
+    const copyOnly = hc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+    const forbidden = /هتعملها لك/.test(copyOnly);
+    add('6.1', hc.includes('تقصد واحدة من دول؟') && hc.includes('لو أكلتك مش من دول') && /دوس هنا/.test(copyOnly) && !forbidden ? 'PASS' : 'FAIL', 'name not found: «تقصد واحدة من دول؟» + «لو أكلتك مش من دول» + «دوس هنا» (the forbidden «سندس هتعملها لك» must not appear)', 'homeCopy.ts dish.closest | orElse | describe (copy only; flow in the UI run)');
     add('6.2', !read('src/ui/components/ux2/copy.ts').includes('swapAI') && !read('src/ui/pages/Stove.tsx').includes('swapAI') ? 'PASS' : 'FAIL', '«غيّرهم» stays the only button label when the library runs out; Sundus generation runs behind it (Ibrahim via main 2026-12-04 4:51 PM, replaces the old «سندس هتعملها لك أكلة جديدة» label)', 'ux2/copy.ts has no swapAI key; Stove.tsx button label is always results.swap');
     const lock = /setTimeout\([^)]*1500|sleep\(1500|await new Promise[^;]*1500/.test(read('src/ui/pages/Stove.tsx'));
     add('6.3', lock ? 'FAIL' : 'PASS', 'no 1.5 s lock on «غيّرهم»', 'no 1.5 s sleep in src/ui/pages/Stove.tsx (only a comment says it was removed; one request per press, main 2026-12-04)');
