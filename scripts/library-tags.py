@@ -64,11 +64,15 @@ QUAL = {
     'مغسول', 'منقوع', 'مصفى', 'متصفي', 'مقشر', 'مقشره', 'طويل', 'طويله', 'رفيع', 'رفيعه',
     'مثلج', 'سخن', 'سخنه', 'بارد', 'بارده', 'دافئ', 'دافيه', 'مغلي', 'مغليه', 'محمص', 'محمصه',
     'مشوي', 'مشويه', 'مقطع', 'صحيح', 'صحيحه', 'مطحون', 'مجروش', 'مجروشه', 'بودره', 'جاهز',
-    'جاهزه', 'منزوع', 'مخلي', 'مخليه', 'نص', 'نصين', 'قطع', 'قطعا', 'الوان', 'الوانه',
+    'جاهزه', 'منزوع', 'مخلي', 'مخليه', 'نص', 'نصين', 'الوان', 'الوانه',
 }
 
 def base_words(name):
-    """The ingredient's own words with the cut/style words removed."""
+    """The ingredient's own words with the cut/style words removed.
+
+    «قطع» stays: it is a cut, but it changes the weight (six pieces of cut chicken is one bird, not six), so the
+    table needs to see it to pick the cut-piece weight instead of the whole-bird one.
+    """
     n = norm(name)
     n = re.sub(r'\([^)]*\)', ' ', n)
     ws = [w for w in n.split(' ') if w and w not in QUAL and len(w) > 1]
