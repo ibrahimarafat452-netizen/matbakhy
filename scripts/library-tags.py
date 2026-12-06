@@ -97,8 +97,12 @@ def load_table():
 # main 2026-12-06: the bone yield is a bug, not a judgement call - the dish does not care which script reads it.
 BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي')
 BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
-BONE_IN_KEYS = {'chicken', 'chicken_cut', 'chicken_thigh', 'duck', 'pigeon', 'rabbit'}
+BONE_IN_KEYS = {'chicken', 'chicken_cut', 'chicken_thigh', 'duck', 'pigeon', 'rabbit', 'turkey'}
 BONE_IN_EDIBLE = 0.6
+# main 2026-12-06: a whole turkey yields less than a chicken does - 4 kg dressed bird, 1880 g of cooked meat without skin,
+# 47% (USDA Food Buying Guide whole-turkey yield, cross-checked against USDA's 29% bone / 71% roast retention). The row's
+# per-100 g figures are meat-only (USDA 171481), so the yield and the row now agree instead of counting bone as meat.
+EDIBLE_BY_KEY = {'turkey': 0.47}
 # Frying oil: only what the food actually absorbs enters it (scripts/healthy-rule.py FRY_OIL_ABSORBED, main 2026-12-06).
 FRY_OIL_ABSORBED = 0.15
 
@@ -165,7 +169,13 @@ def to_grams(food, qty, unit):
 
 # ---------------------------------------------------------------- nutrition
 PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid', 'halloumi',
-                'sausage', 'tuna_can', 'eggs', 'egg_white', 'offal', 'canned_meat', 'fesikh', 'basterma'}
+                'sausage', 'tuna_can', 'eggs', 'egg_white', 'offal', 'canned_meat', 'fesikh', 'basterma',
+                # main 2026-12-06: the table grew species and cuts of their own, and each one that was not named here counted
+                # as nothing - a dish of salmon or minced beef read as having no protein source at all. Dairy stays out on
+                # purpose: a rice pudding must not clear a protein floor.
+                'minced_beef', 'lamb', 'lamb_ribs', 'lamb_leg', 'oxtail', 'trotters', 'mumbar', 'mokhasi', 'kidneys',
+                'turkey', 'crab_stick', 'renga', 'sardines', 'tilapia', 'mullet', 'seabass', 'mackerel', 'salmon',
+                'luncheon', 'sujuk'}
 # owner 2026-12-06 (via main): the final expensive essential protein list - لحمة، كبدة، فراخ، بط، حمام، أرنب، سمك
 # (the whole fish family, one key), جمبري، كاليماري، سجق، فسيخ، بسطرمة. لحمة معلبة (canned_meat) and أحشاء (offal) came off it.
 ESSENTIAL_EXPENSIVE = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
@@ -174,8 +184,9 @@ NONESSENTIAL_EXPENSIVE = {'nuts', 'cream', 'romi_cheese', 'cheddar', 'mozzarella
                           # main 2026-12-06: the two cheeses that went into the table without a category. A dish whose main
                           # ingredient is halloumi cannot say «no imported cheese», and «essential protein 0 g» for 50 g of
                           # halloumi reads as if the dish has no protein at all.
-                          'halloumi', 'feta'}
-LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara'}
+                          'halloumi', 'feta', 'white_cheese', 'cottage_cheese'}
+LEGUME_KEYS = {'fava', 'lentils', 'chickpeas', 'white_beans', 'red_beans', 'black_beans', 'cowpeas', 'green_fava', 'bisara',
+               'fava_canned', 'chickpeas_canned'}  # the tinned ones are the same legume, drained
 VEG_CATS = {'vegetable'}
 STARCH_CATS = {'starch'}
 SIDE_TYPES = {'side'}
@@ -218,6 +229,10 @@ def fried(steps, foods_in_dish):
 # Pickles are salted in brine and the brine is poured away (main 2026-12-06). The sodium of a pickle comes from the
 # pickled vegetable, not from the tablespoons of salt that went into the jar.
 PICKLE_DISH = re.compile(r'مخلل|طرشي|طراشي|كبيس|مكدوس')
+# main 2026-12-06: the pickled things, in their own classification. Their sodium is curing, not a salt line, and breads and
+# condiments deliberately stay out of it: a fino roll reading 500 mg is true and stays true.
+BRINE_KEYS = {'pickled_lemon', 'pickled_turnip', 'pickled_cucumber', 'capers', 'torshi', 'kimchi', 'pickles',
+              'pickled_veg', 'sauerkraut', 'olives', 'renga', 'sardines', 'anchovy'}
 
 def verdict(dish, index_row):
     r = dish.get('recipe') or {}
@@ -251,7 +266,7 @@ def verdict(dish, index_row):
         if food['key'] in BONE_IN_KEYS:
             nm = norm(ing.get('name') or '')
             if BONE_IN.search(nm) and not BONELESS.search(nm):
-                g *= BONE_IN_EDIBLE
+                g *= EDIBLE_BY_KEY.get(food['key'], BONE_IN_EDIBLE)
         if frying_medium:
             # a litre in the pan is not a litre on the plate: same 15% absorbed as scripts/healthy-rule.py
             g *= FRY_OIL_ABSORBED
