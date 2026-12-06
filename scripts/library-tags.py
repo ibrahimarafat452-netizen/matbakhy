@@ -94,6 +94,8 @@ BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك
 BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
 BONE_IN_KEYS = {'chicken', 'chicken_cut', 'chicken_thigh', 'duck', 'pigeon', 'rabbit'}
 BONE_IN_EDIBLE = 0.6
+# Frying oil: only what the food actually absorbs enters it (scripts/healthy-rule.py FRY_OIL_ABSORBED, main 2026-12-06).
+FRY_OIL_ABSORBED = 0.15
 
 FOODS = load_table()
 
@@ -223,13 +225,15 @@ def verdict(dish, index_row):
             nm = norm(ing.get('name') or '')
             if BONE_IN.search(nm) and not BONELESS.search(nm):
                 g *= BONE_IN_EDIBLE
+        if frying_medium:
+            # a litre in the pan is not a litre on the plate: same 15% absorbed as scripts/healthy-rule.py
+            g *= FRY_OIL_ABSORBED
         if not frying_medium:
             grams_by_key[food['key']] = grams_by_key.get(food['key'], 0.0) + g
         foods_in_dish.append((food, [norm(p) for p in food['pats']]))
-        if not frying_medium:
-            for k in totals:
-                totals[k] += float(food[k]) * g / 100.0
-        if food['cat'] != 'water' and not frying_medium:
+        for k in totals:
+            totals[k] += float(food[k]) * g / 100.0
+        if food['cat'] != 'water':
             weight['total'] += g
         cat = food['cat']
         if cat in VEG_CATS:
