@@ -46,21 +46,12 @@ describe('reviewed library', () => {
     expect(files.length).toBe(640);
   });
   it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
-    // item 5 side effect (2026-12-06): the rule keeps biting on the 319 dishes that carry an external source, as before.
-    const sourced = files.filter((x) => Array.isArray(x.sources) && x.sources.some((u: unknown) => typeof u === 'string' && u.startsWith('http')));
-    for (const d of sourced) {
+    // Ibrahim via main 2026-12-06: all 640 are reviewed, so the doneness rule applies to all 640 again. The 31 dishes that lacked
+    // a cue got one from their own existing cooking step (no new steps), so there is no exception list any more.
+    for (const d of files.filter((x) => x.reviewed === true)) {
       expect(d.recipe.steps.length, d.id).toBeGreaterThanOrEqual(3);
       if (needsCue(d)) expect(hasCue(d), d.id).toBe(true);
     }
-  });
-  // The 321 dishes that became reviewed with item 5 were never held to that rule. 31 of them cook raw protein and say nothing
-  // about doneness (or have fewer than 3 steps). Recipe content is not ours to change, so they are LISTED here: the list may
-  // shrink when someone fixes a dish, and it can never grow silently. Reported to main with the ids.
-  const KNOWN_NO_CUE = 'eg-598 hm-018 hm-050 mt-013 mt-019 mt-028 mt-029 mt-034 mt-035 mt-036 mt-037 mt-039 mt-046 mt-061 mt-063 mt-065 mt-079 mt-082 mt-085 mt-088 mt-089 mt-093 mt-100 mt-110 mt-111 mt-112 mt-115 mt-116 tb-024 tb-040 tb-112'.split(' ');
-  it('the newly reviewed dishes without a doneness cue are exactly the known list', () => {
-    const sourced = (x: { sources?: unknown }) => Array.isArray(x.sources) && x.sources.some((u: unknown) => typeof u === 'string' && u.startsWith('http'));
-    const bad = files.filter((d) => !sourced(d) && (d.recipe.steps.length < 3 || (needsCue(d) && !hasCue(d)))).map((d) => d.id).sort();
-    expect(bad.filter((id: string) => !KNOWN_NO_CUE.includes(id))).toEqual([]);
   });
   // main 2026-12-05: the rule has to keep biting, so it is proven against a dish that cooks raw protein with heat,
   // says nothing about doneness and never simmers it.
