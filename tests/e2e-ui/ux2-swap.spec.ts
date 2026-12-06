@@ -103,7 +103,9 @@ test('item 4 at 390px: 104px cards, 14px gap, plain text controls clear of the c
     const r = (s: string) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect() : null; };
     const hit = (a: DOMRect | null, b: DOMRect | null) => !!a && !!b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
     const ctl = ['.swaparrow:not(.back)', '.swaparrow.back'].map(r).filter(Boolean) as DOMRect[];
-    return ctl.flatMap((c) => [hit(c, r('.stove-stage .shamsoon')), hit(c, r('.stove-stage .plate')), hit(c, r('.stove-stage .bubble'))]);
+    // main 2026-12-06 (Ibrahim): at least 24px of empty floor between her bubble/feet and the hints, nothing touching
+    const gap = (c: DOMRect, o: DOMRect | null) => !!o && c.top - o.bottom < 24 && c.right > o.left && c.left < o.right;
+    return ctl.flatMap((c) => [hit(c, r('.stove-stage .shamsoon')), hit(c, r('.stove-stage .plate')), hit(c, r('.stove-stage .bubble')), gap(c, r('.stove-stage .shamsoon'))]);
   });
   expect((await clear()).some(Boolean)).toBe(false);
   if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/item4-first.png` });
