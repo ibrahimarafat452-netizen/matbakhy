@@ -6,7 +6,7 @@
     "description": "عجينة مية وزيت ودقيق تتقل على النار، تتدفع في كيس بفوهة نجمة وتتقلي، وتتلف سكر وقرفة دافية.",
     "mealType": "snack",
     "dishType": "dessert",
-    "servings": 15,
+    "servings": 9,
     "prepTimeMinutes": 10,
     "cookTimeMinutes": 25,
     "totalTimeMinutes": 35,

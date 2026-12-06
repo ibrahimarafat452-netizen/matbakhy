@@ -160,7 +160,7 @@ def to_grams(food, qty, unit):
     return None, 'unknown unit %r' % u
 
 # ---------------------------------------------------------------- nutrition
-PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid',
+PROTEIN_KEYS = {'beef', 'liver', 'chicken', 'chicken_cut', 'chicken_thigh', 'chicken_breast', 'duck', 'pigeon', 'rabbit', 'fish', 'shrimp', 'squid', 'halloumi',
                 'sausage', 'tuna_can', 'eggs', 'egg_white', 'offal', 'canned_meat', 'fesikh', 'basterma'}
 # owner 2026-12-06 (via main): the final expensive essential protein list - لحمة، كبدة، فراخ، بط، حمام، أرنب، سمك
 # (the whole fish family, one key), جمبري، كاليماري، سجق، فسيخ، بسطرمة. لحمة معلبة (canned_meat) and أحشاء (offal) came off it.

@@ -2444,6 +2444,49 @@
    "usda": "Cheese, parmesan, hard (Egyptian roumy)"
   },
   {
+   "key": "feta",
+   "pats": [
+    "فيتا",
+    "جبنه فيتا",
+    "جبن فيتا",
+    "فيتا مالحه"
+   ],
+   "cat": "cheese",
+   "kc": 265,
+   "fat": 21.5,
+   "sat": 13.3,
+   "na": 1139,
+   "fib": 0,
+   "sug": 0,
+   "dens": 1.0,
+   "piece": 30,
+   "usda": "USDA SR Legacy 173420 (feta, full fat, brine packed)"
+  },
+  {
+   "key": "halloumi",
+   "pats": [
+    "حلوم",
+    "جبنه حلوم",
+    "جبن حلوم",
+    "حلوم مشوي",
+    "حلوم مشويه",
+    "جبنه حلوم او جبنه بيضاء",
+    "حلوم او جبنه بيضاء",
+    "جبنه حلوم او بيضاء"
+   ],
+   "cat": "cheese",
+   "kc": 313,
+   "fat": 23.5,
+   "sat": 16.6,
+   "na": 1200,
+   "fib": 0,
+   "sug": 0,
+   "dens": 1.0,
+   "piece": 30,
+   "slice": 30,
+   "usda": "UK CoFID 12-496 (halloumi)"
+  },
+  {
    "key": "cheddar",
    "pats": [
     "شيدر",
