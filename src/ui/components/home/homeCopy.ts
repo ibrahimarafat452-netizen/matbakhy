@@ -28,7 +28,6 @@ export const HOME_COPY = {
     describe: 'مش دول؟ دوس هنا',
     describeHint: 'اكتب الأكلة اللي في دماغك، أو الوصف اللي نفسك فيه',
     describeSend: 'ابعت',
-    askAi: 'دوس هنا وسندس هتعملها لك',
     asking: 'سندس بتجهّزها...',
     quota: 'اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول، ومستنيك بكرة بأكلات جديدة.',
     /** main 2026-12-05: a 429 under the search box, one line, no dialog: the smart suggestions are out, the library is not. */
