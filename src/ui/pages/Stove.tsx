@@ -420,7 +420,7 @@ export default function Stove() {
           <div className="sheetbody">
           {recipe.description ? <p className="desc">{recipe.description}</p> : null}
           <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeLines(recipe).length ? ` · ${timeLines(recipe).join(' · ')}` : ''}</div>
-          {conditionFor(recipe.id, condOf(recipe.id, recipe.healthyCondition)) ? <p className="sheetcond" data-testid="sheet-condition">{conditionFor(recipe.id, condOf(recipe.id, recipe.healthyCondition))}</p> : null}
+          {/* Ibrahim via main 2026-12-06: no healthyCondition note on the dish page */}
           {safMap.get(recipe.id ?? '') ? <p className="sheetsafety" data-testid="sheet-safety">{safMap.get(recipe.id ?? '')}</p> : null}
           {UX2 && dishTip(recipe)
             ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>

@@ -1,5 +1,5 @@
 import { HOME_COPY } from '../components/home/homeCopy';
-import { useDishCondition, useDishSafetyNote } from '../hooks/useDishCondition';
+import { useDishSafetyNote } from '../hooks/useDishCondition';
 import { play } from '../components/ux2/sfx';
 import { stepSeconds, shrinkPhoto } from '../components/ux2/cookTime';
 import { useStore } from '../app/store';
@@ -99,7 +99,6 @@ export default function Cooking() {
   const fav = useFavorites();
   const recipe = getById(id);
   // the reviewed condition, from tags.json - never from a copy inside the app (main 2026-12-06)
-  const cookCondition = useDishCondition(recipe?.id);
   // main 2026-12-06: the safety note shows here too, whatever the verdict says
   const cookSafety = useDishSafetyNote(recipe?.id);
   const [i, setI] = useState(0);
@@ -221,7 +220,7 @@ export default function Cooking() {
               {/* main 2026-12-05: /cook is where a shared /d/<id> link lands, and it was the one dish screen without the
                   description. Same text, same guard as the detail screen (nothing rendered when there is no description). */}
               {recipe.description ? <p data-testid="cook-desc" className="mt-2 text-base leading-relaxed text-cream/75">{recipe.description}</p> : null}
-              {cookCondition ? <p data-testid="healthy-condition" className="mt-2 text-[15px] font-bold leading-relaxed text-cream">{cookCondition}</p> : null}
+              {/* Ibrahim via main 2026-12-06: the condition note is no longer shown on any dish page (data field and healthy tags untouched) */}
               {cookSafety ? <p data-testid="safety-note" className="mt-2 rounded-lg border border-[#E8B24A] bg-[#3A2A0E] px-3 py-2 text-[15px] font-bold leading-relaxed text-[#FFD98A]">{cookSafety}</p> : null}
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{servingsFor(recipe, shownServings)}</span>
