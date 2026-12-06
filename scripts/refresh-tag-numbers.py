@@ -66,12 +66,20 @@ def main(argv):
                 changed += 1
                 if not check:
                     row[k] = new
-        if row['healthy'] == (f['healthy'] == 'True') and row['economy'] == (f['economy'] == 'True'):
-            for k in ('healthyReason', 'economyReason'):
-                row[k] = strip_review(f[k])
-        else:
-            for k, verdict in (('healthyReason', 'healthy'), ('economyReason', 'not economy')):
-                row[k] = 'reviewed 2026-12-06 -> %s (rule said: %s)' % (verdict, strip_review(f[k]))
+        # main 2026-12-07: the sentence has to state the verdict it is attached to. The old branch wrote «-> healthy» for
+        # every mismatch, so 58 dishes that are not healthy carried a reason saying they were, and a dish the review
+        # cleared carried a rule that could not score as if the rule had decided.
+        def say(key, tag, computed_ok):
+            reviewed = 'healthy' if row['healthy'] else 'not healthy'
+            if key == 'economyReason':
+                reviewed = 'economy' if row['economy'] else 'not economy'
+            if computed_ok:
+                return strip_review(f[key])
+            if 'fails closed' in f[key] or 'unknown data' in f[key]:
+                return 'reviewed 2026-12-06: %s; the rule could not score it: %s' % (reviewed, strip_review(f[key]).replace('unknown data, fails closed: ', ''))
+            return 'reviewed 2026-12-06: %s; rule said: %s' % (reviewed, strip_review(f[key]))
+        row['healthyReason'] = say('healthyReason', 'healthy', row['healthy'] == (f['healthy'] == 'True'))
+        row['economyReason'] = say('economyReason', 'economy', row['economy'] == (f['economy'] == 'True'))
     for row in live:
         if isinstance(row.get('essG'), dict):
             row['pg'] = int(round(sum(row['essG'].values())))
