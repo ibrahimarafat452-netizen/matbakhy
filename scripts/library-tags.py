@@ -45,6 +45,12 @@ OUT = os.path.join(ROOT, 'public', 'library', 'tags.json')
 # the "healthy with a catch" sentences, migrated out of the UI map (src/ui/components/recipe/healthyConditions.ts) so the
 # data carries them. Any entry whose id is not in the library stays in the UI map as legacy and is reported below.
 CONDITIONS = json.load(open(COND_PATH, encoding='utf-8')) if os.path.exists(COND_PATH) else {}
+# main 2026-12-06: اقتصادية is the cost rule now - 30 EGP a portion, one named constant, and a dish whose price is mostly
+# a defaulted weight does not get it. The cost comes from scripts/dish-cost.mjs through scripts/dish-costs.json, so the
+# price lives in one implementation instead of a second one written in Python.
+ECONOMY_RULE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'economy-rule.json'), encoding='utf-8'))
+COSTS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dish-costs.json')
+COSTS = json.load(open(COSTS_PATH, encoding='utf-8')) if os.path.exists(COSTS_PATH) else {}
 # main 2026-12-06: a safety note (allergy, illness, pregnancy) is not nutrition advice and must never be deleted by a
 # verdict. It lives in its own file and its own field, it is emitted whatever صحي says, and the app renders it always.
 SAFETY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'library-safety-notes.json')
@@ -344,21 +350,24 @@ def verdict(dish, index_row):
     out['quick'] = bool(out['min'] is not None and out['min'] <= 35)  # the shipped rule: quick = total time <= 35 min
     out['pg'] = int(round(sum(out['essG'].values())))  # grams of expensive protein per person, same meaning as before
     out['nonEssG'] = {k: round(g / servings, 1) for k, g in grams_by_key.items() if k in NONESSENTIAL_EXPENSIVE}
+    # ---- اقتصادية: what it costs, not how much protein it carries (main 2026-12-06, the owner's decision)
+    ceiling = float(ECONOMY_RULE['ceiling_egp'])
+    max_default = float(ECONOMY_RULE['max_default_share'])
+    c = COSTS.get(dish.get('id') or '')
     if unknown:
         out['economyReason'] = 'unknown data, fails closed: ' + '; '.join(unknown[:3])
+    elif not c:
+        out['economyReason'] = 'no price: this dish is not in scripts/dish-costs.json (run scripts/compute-costs.mjs)'
+    elif c.get('unpriced'):
+        out['economyReason'] = 'price fails closed: %d line(s) with no price group' % int(c['unpriced'])
+    elif c.get('defaultShare', 1) > max_default:
+        out['economyReason'] = 'price mostly a guess: %.0f%% of the portion cost comes from lines with no quantity' % (
+            100 * float(c['defaultShare']))
+    elif float(c['per']) <= ceiling:
+        out['economy'] = True
+        out['economyReason'] = 'costs %.0f EGP a portion, under the %d EGP ceiling' % (float(c['per']), int(ceiling))
     else:
-        ess = sum(g for k, g in grams_by_key.items() if k in ESSENTIAL_EXPENSIVE) / servings
-        non = sorted(k for k in grams_by_key if k in NONESSENTIAL_EXPENSIVE)
-        reasons = []
-        if ess > 100:
-            reasons.append('expensive essential protein %.0f g per serving' % ess)
-        if non:
-            reasons.append('expensive non-essential ingredient: %s' % ', '.join(non))
-        if reasons:
-            out['economyReason'] = ', '.join(reasons)
-        else:
-            out['economy'] = True
-            out['economyReason'] = 'essential protein %.0f g per serving, no nuts/cream/imported cheese' % ess
+        out['economyReason'] = 'costs %.0f EGP a portion, over the %d EGP ceiling' % (float(c['per']), int(ceiling))
     return out
 
 # ---------------------------------------------------------------- main

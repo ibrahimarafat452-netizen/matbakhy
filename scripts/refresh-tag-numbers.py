@@ -1,6 +1,7 @@
 """Refresh the figures inside tags.json from the current nutrition table, without touching a verdict.
 
-main 2026-12-06: the 2026-12-06 review is the authority for healthy/economy and for the condition, but the
+main 2026-12-06: the 2026-12-06 review is the authority for healthy and for the condition, and the cost rule is the
+authority for économie (30 EGP a portion, scripts/economy-rule.json), but the
 numbers baked into the reason sentences (and into pg / essG / nonEssG) must come from the table as it is today,
 otherwise the app serves «1200 g of chicken per serving» on a dish that carries 200 g.
 
@@ -23,8 +24,8 @@ OUT = os.path.join(HERE, 'public', 'library', 'tags.json')
 # main 2026-12-06: the safety notes are carried on every refresh, whatever the verdict - a note is never a casualty of
 # a number changing.
 SAFETY = json.load(open(os.path.join(HERE, 'scripts', 'library-safety-notes.json'), encoding='utf-8'))
-KEEP = ('healthy', 'economy', 'healthyCondition', 'quick', 'min')
-FRESH = ('healthyReason', 'economyReason', 'pg', 'essG', 'nonEssG')
+KEEP = ('healthy', 'healthyCondition', 'quick', 'min')
+FRESH = ('healthyReason', 'economyReason', 'economy', 'pg', 'essG', 'nonEssG')
 
 
 def strip_review(s):
@@ -60,6 +61,8 @@ def main(argv):
                 new = int(new)
             elif k in ('essG', 'nonEssG'):
                 new = ast.literal_eval(new) if isinstance(new, str) else new
+            if k == 'economy':
+                new = (new == 'True') if isinstance(new, str) else bool(new)
             if k == 'pg':
                 new = int(round(sum((new or {}).values()))) if isinstance(new, dict) else int(new)
             if row.get(k) != new:
@@ -79,7 +82,8 @@ def main(argv):
                 return 'reviewed 2026-12-06: %s; the rule could not score it: %s' % (reviewed, strip_review(f[key]).replace('unknown data, fails closed: ', ''))
             return 'reviewed 2026-12-06: %s; rule said: %s' % (reviewed, strip_review(f[key]))
         row['healthyReason'] = say('healthyReason', 'healthy', row['healthy'] == (f['healthy'] == 'True'))
-        row['economyReason'] = say('economyReason', 'economy', row['economy'] == (f['economy'] == 'True'))
+        # main 2026-12-06: the cost rule decides économie now, so its sentence is the rule's own, never a review's.
+        row['economyReason'] = strip_review(f['economyReason'])
     for row in live:
         if isinstance(row.get('essG'), dict):
             row['pg'] = int(round(sum(row['essG'].values())))

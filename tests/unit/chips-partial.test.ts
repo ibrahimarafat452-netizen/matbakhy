@@ -26,19 +26,21 @@ const noEconomy = list.map((e) => ({ ...e, economy: false }));
 const ALL = { healthy: true, quick: true, economy: true };
 
 describe('multi-chip: nothing is dropped in silence', () => {
-  it('تونة + صحي+سريع+اقتصادي: the tuna salad fits all three chips, so nothing is named', () => {
-    // hm-007 سلطة تونة بالليمون is healthy (Ibrahim's condition «تونة في مياه، قلل المايونيز»), quick and economy after his
-    // 41 verdicts (2026-12-05), so the three-chip answer is the tuna salad itself and no chip is named
+  it('تونة + صحي+سريع+اقتصادي: the tuna salad answers, and the empty economy chip is named', () => {
+    // hm-007 سلطة تونة بالليمون is healthy (Ibrahim's condition «تونة في مياه، قلل المايونيز») and quick. It is not economy
+    // any more: main 2026-12-06 replaced the economy verdict with the cost rule, and 80% of this dish's portion cost comes
+    // from lines with no quantity, so it fails closed. The answer is the dish plus one named chip, never a silent drop.
     const s = server(['tuna'], ALL);
-    expect(s.dropped).toEqual([]);
+    expect(s.dropped).toEqual(['economy']);
     expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['hm-007']);
     const p = phone(['tuna'], ALL);
-    expect(p.dropped).toEqual([]);
+    expect(p.dropped).toEqual(['economy']);
     expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-007']);
     const g = by.get('hm-007')!;
     expect(g.healthy).toBe(true);
     expect(g.quick).toBe(true);
-    expect(g.economy).toBe(true);
+    expect(g.economy).toBe(false);
+    expect(g.economyReason).toMatch(/^price mostly a guess: \d+% of the portion cost/);
   });
 
   it('تونة + صحي+سريع: the tuna salad on both paths, nothing named', () => {
@@ -100,15 +102,16 @@ describe('multi-chip through handleGenerate', () => {
   for (const f of readdirSync('public/library/dish')) dishes[f.replace('.json', '')] = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8'));
   const env = (): any => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 's', ALLOWED_ORIGIN: 'https://x', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' });
 
-  it('كبدة + الصلاتة: 200 with the two liver dishes that fit all three chips, nothing named', async () => {
-    // the doctors' final file made both liver dishes healthy as well as quick+economy, so the three-chip answer is not empty
+  it('كبدة + الصلاتة: 200 with the two liver dishes, and «economy» named as the chip with nothing', async () => {
+    // the doctors' final file made both liver dishes healthy as well as quick. Under the cost rule (main 2026-12-06) both
+    // cost 62 EGP a portion, over the 30 EGP ceiling, so the economy chip is empty here and must be named rather than dropped.
     const body: any = validBody({ ingredients: [{ name: 'كبدة' }], mealType: 'lunch', count: 3, preferences: ALL });
     const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
     const b: any = await res.json();
     expect(res.status).toBe(200);
     expect((b.recipes ?? []).map((r: any) => r.id).sort()).toEqual(['eg-028', 'eg-029']);
-    expect(b.metadata?.prefsDropped).toBeUndefined();
-    for (const r of b.recipes) { const g = by.get(r.id); if (g) { expect(g.healthy).toBe(true); expect(g.quick).toBe(true); expect(g.economy).toBe(true); } }
+    expect(b.metadata?.prefsDropped).toEqual(['economy']);
+    for (const r of b.recipes) { const g = by.get(r.id); if (g) { expect(g.healthy).toBe(true); expect(g.quick).toBe(true); expect(g.economy).toBe(false); } }
   });
 
   it('جمبري+رز+توم + الصلاتة: serves the two-chip dishes and says «economy» is the one that has nothing', async () => {
