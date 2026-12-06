@@ -87,6 +87,14 @@ def load_table():
         foods.append((f, pats))
     return foods
 
+# A bird sold by weight still has its bones in it: only ~60% reaches the plate. Same rule, same number as
+# scripts/healthy-rule.py (BONE_IN / BONELESS / BONE_IN_EDIBLE), so the two paths cannot disagree on the same dish.
+# main 2026-12-06: the bone yield is a bug, not a judgement call - the dish does not care which script reads it.
+BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي')
+BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
+BONE_IN_KEYS = {'chicken', 'chicken_cut', 'chicken_thigh', 'duck', 'pigeon', 'rabbit'}
+BONE_IN_EDIBLE = 0.6
+
 FOODS = load_table()
 
 def match_food(name):
@@ -211,6 +219,10 @@ def verdict(dish, index_row):
             unknown.append('%s: %s' % (ing.get('name'), why))
             continue
         g = float(g)
+        if food['key'] in BONE_IN_KEYS:
+            nm = norm(ing.get('name') or '')
+            if BONE_IN.search(nm) and not BONELESS.search(nm):
+                g *= BONE_IN_EDIBLE
         if not frying_medium:
             grams_by_key[food['key']] = grams_by_key.get(food['key'], 0.0) + g
         foods_in_dish.append((food, [norm(p) for p in food['pats']]))
