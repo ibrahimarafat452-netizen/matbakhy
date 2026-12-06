@@ -111,8 +111,12 @@ def match_food(name):
     if not ws:
         return None
     joined = ' ' + ' '.join(ws) + ' '
+    # a salt line is salt only when salt IS the ingredient: «2 cup مرقة فراخ خفيفة الملح» is broth, «بصل مقطوع
+    # ينقع في ملح وخل» is onion, «زيت نباتي وملح» is oil. So salt is matched only when nothing else in the line does.
     best = None
     for food, pats in FOODS:
+        if food['key'] == 'salt':
+            continue
         for p in pats:
             at = joined.find(' ' + p + ' ')
             if at < 0 and (' ' + p) == joined[:len(p) + 1]:
@@ -123,7 +127,15 @@ def match_food(name):
             if best is None or cand > best[1]:
                 best = (food, cand)
             break
-    return best[0] if best else None
+    if best:
+        return best[0]
+    for food, pats in FOODS:
+        if food['key'] != 'salt':
+            continue
+        for p in pats:
+            if ' ' + p + ' ' in joined or (' ' + p) == joined[:len(p) + 1]:
+                return food
+    return None
 
 # ---------------------------------------------------------------- units
 ML = {'tsp': 5.0, 'tbsp': 15.0, 'cup': 240.0, 'ml': 1.0, 'l': 1000.0, 'pinch': 0.3, 'handful': 30.0}
@@ -195,6 +207,10 @@ def fried(steps, foods_in_dish):
             return hit                        # something solid is fried, not just the onion base
     return None
 
+# Pickles are salted in brine and the brine is poured away (main 2026-12-06). The sodium of a pickle comes from the
+# pickled vegetable, not from the tablespoons of salt that went into the jar.
+PICKLE_DISH = re.compile(r'مخلل|طرشي|طراشي|كبيس|مكدوس')
+
 def verdict(dish, index_row):
     r = dish.get('recipe') or {}
     servings = r.get('servings') or 0
@@ -214,6 +230,8 @@ def verdict(dish, index_row):
             continue  # an optional line or a garnish is not part of the dish the cook eats
         frying_medium = bool(re.search(r'للقلي|غزير|للقلى', norm(ing.get('name') or '')))
         food = match_food(ing.get('name') or '')
+        if food and food['key'] == 'salt' and PICKLE_DISH.search(norm(dish.get('name') or '')):
+            continue  # brine, poured off, not eaten
         if not food:
             unknown.append('ingredient not in the nutrition table: %s' % (ing.get('name') or ''))
             continue
