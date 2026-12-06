@@ -44,6 +44,12 @@ export function groupFor(name) {
   const n = norm(name);
   if (INDEX.has(n)) return INDEX.get(n);
   const toks = n.split(' ');
+  // water costs nothing: «مية أو شوربة خضار» was priced as broth because «شوربة» is a word of the line and the water group
+  // is only reachable by its own name (main 2026-12-06). Any line that carries مية/ماء/مياه is water, whatever else it says.
+  if (toks.some((t) => t === 'ميه' || t === 'ماء' || t === 'مياه')) {
+    const water = P.groups.find((g) => g.group === 'ماء');
+    return water ?? { group: 'ماء', egp_per_kg: 0 };
+  }
   // broth is priced as broth, not as the meat it was made from: «مرقة فراخ» is not chicken and «مكعب مرق لحمة» is not beef.
   // The table has its own مرق/شوربة group, but the longest-substring match handed these lines to لحمة/فراخ (owner 2026-12-05)
   if (toks.some((t) => t === 'مرق' || t === 'مرقه' || t === 'شوربه') || (toks.includes('مرق') && toks.some((t) => t === 'مكعب' || t === 'مكعبات'))) {
@@ -53,11 +59,14 @@ export function groupFor(name) {
   // a whole word of the line that IS a listed name («خل للدقة» -> خل, «رز منقوع ومصفى» -> رز): two-letter words count only here,
   // as a word of their own, so «خلطة» can never be read as «خل»
   const words = new Set(toks);
+  // «كبار» is a size, not an ingredient: the olive group lists it, so «بيض كبار» was read as olives (main 2026-12-06).
+  // Size words never decide a match on their own; a phrase that carries one still matches normally.
+  const SIZE = new Set(['كبار', 'كبير', 'كبيره', 'صغير', 'صغيره', 'وسط', 'كبيره الحجم']);
   let word = null;
-  for (const [k, g] of INDEX) if (!k.includes(' ') && words.has(k) && (!word || k.length > word.k.length)) word = { k, g };
+  for (const [k, g] of INDEX) if (!k.includes(' ') && words.has(k) && !SIZE.has(k) && (!word || k.length > word.k.length)) word = { k, g };
   // otherwise the longest listed spelling that starts a word of the line («لحمة مفرومة ناعم» -> «لحمة مفرومة»)
   let best = word;
-  for (const [k, g] of INDEX) if (k.length >= 3 && (!best || k.length > best.k.length) && startsWord(n, k)) best = { k, g };
+  for (const [k, g] of INDEX) if (k.length >= 3 && !SIZE.has(k) && (!best || k.length > best.k.length) && startsWord(n, k)) best = { k, g };
   return best?.g;
 }
 
