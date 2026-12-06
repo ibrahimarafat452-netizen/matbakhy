@@ -114,6 +114,17 @@ export const dishTagSchema = z.strictObject({
 export const dishTagsSchema = z.array(dishTagSchema).max(5000);
 export type DishTag = z.infer<typeof dishTagSchema>;
 
+/** The one «سريع» rule (Ibrahim, via main 2026-12-06): a dish is quick when its total time counting the wait is 35 minutes or
+ *  less. The generator that writes tags.json applies exactly this (`scripts/library-tags.py`: `min = totalTimeMinutes +
+ *  waitMinutes`, `quick = min <= 35`), and the validator used to carry its own copy at 30 minutes on the active time alone -
+ *  which rejected 44 dishes the data calls quick. Both sides read the number from here now; `tests/unit/quick-rule.test.ts`
+ *  pins the three boundary cases so they cannot drift apart again. */
+export const QUICK_MAX_MINUTES = 35;
+/** Active time plus the passive time, which is the field «سريع» counts. A dish's waitMinutes is the sum of its step waits
+ *  (`src/contract/schema.ts`), so a recipe that carries step waits but no top-level total still counts them here. */
+export const totalWithWait = (r: { totalTimeMinutes: number; waitMinutes?: number; steps?: Array<{ waitMinutes?: number }> }): number =>
+  r.totalTimeMinutes + (r.waitMinutes ?? (r.steps ?? []).reduce((n, s) => n + (s.waitMinutes ?? 0), 0));
+
 export interface PrefFlags { healthy?: boolean; quick?: boolean; economy?: boolean; hearty?: boolean }
 export const PREF_KEYS = ['healthy', 'quick', 'economy'] as const;
 export type PrefKey = (typeof PREF_KEYS)[number];

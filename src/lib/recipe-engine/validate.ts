@@ -2,6 +2,7 @@
 import { CATALOG, customId, getById, matchCatalog, resolveInput, type Role } from '../ingredients/taxonomy';
 import { normalizeText } from '../ingredients/normalize';
 import { aiRecipeSchema, type AiRecipe, type GenerateRequest, type MatchStatus, type Recipe } from './schema';
+import { QUICK_MAX_MINUTES, totalWithWait } from '../../contract/library';
 
 export type RejectReason =
   | 'SCHEMA_INVALID' | 'SELECTED_NOT_PROVIDED' | 'FORBIDDEN_MAIN' | 'OPTIONAL_NOT_FLAGGED' | 'NO_SELECTED_USED'
@@ -89,7 +90,9 @@ export function validateOne(raw: unknown, ctx: Context): { recipe?: AiRecipe; re
   if (usedSelected.size === 0 && !ctx.invent) add('NO_SELECTED_USED');
 
   if (r.totalTimeMinutes !== r.prepTimeMinutes + r.cookTimeMinutes) add('TIME_MISMATCH', `${r.prepTimeMinutes}+${r.cookTimeMinutes}!=${r.totalTimeMinutes}`);
-  if (ctx.quick && r.totalTimeMinutes > 30) add('QUICK_TOO_LONG', String(r.totalTimeMinutes));
+  // «سريع» is one rule for the data and the validator (Ibrahim, via main 2026-12-06): 35 minutes counting the wait.
+  // It used to be 30 on the active time here, which disagreed with the tags the library ships.
+  if (ctx.quick && totalWithWait(r) > QUICK_MAX_MINUTES) add('QUICK_TOO_LONG', String(totalWithWait(r)));
   if (r.servings !== ctx.servings) add('SERVINGS_MISMATCH', `${r.servings}!=${ctx.servings}`);
   if (r.steps.length < 2 || r.steps.length > 15) add('STEP_COUNT', String(r.steps.length));
   if (r.steps.some((s, i) => s.order !== i + 1)) add('STEPS_ORDER');

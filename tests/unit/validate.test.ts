@@ -150,9 +150,15 @@ describe('validator rules', () => {
       ingredients: [{ name: 'ليمون' }],
     });
   });
-  it('6 total time must equal prep + cook; quick mode caps at 30', () => {
+  it('6 total time must equal prep + cook; quick mode caps at 35 counting the wait', () => {
     has(recipe({ totalTimeMinutes: 40 }), 'TIME_MISMATCH');
-    has(recipe(), 'QUICK_TOO_LONG', { preferences: { healthy: false, quick: true } });
+    // the fixture is 10 + 25 = 35 with no wait: it fits «سريع» now (the old 30-minute cap rejected it)
+    has(recipe({ prepTimeMinutes: 10, cookTimeMinutes: 26, totalTimeMinutes: 36 }), 'QUICK_TOO_LONG', {
+      preferences: { healthy: false, quick: true },
+    });
+    expect(
+      codes(recipe(), { preferences: { healthy: false, quick: true } }),
+    ).toEqual([]);
     expect(
       codes(recipe({ prepTimeMinutes: 5, cookTimeMinutes: 20, totalTimeMinutes: 25 }), {
         preferences: { healthy: false, quick: true },
