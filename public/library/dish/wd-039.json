@@ -30,19 +30,21 @@
       },
       {
         "name": "لبن",
-        "quantity": 1.5,
+        "quantity": 2,
         "unit": "cup",
         "ingredientType": "selected",
         "core": true,
-        "optional": false
+        "optional": false,
+        "note": "كوب ونص للعجينة ونص كوب للحشو"
       },
       {
         "name": "سكر",
-        "quantity": 1,
+        "quantity": 5,
         "unit": "tbsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": false,
+        "note": "معلقة للعجينة و٤ معالق للحشو"
       },
       {
         "name": "فانيليا",
@@ -70,27 +72,9 @@
         "note": "للحشو"
       },
       {
-        "name": "سكر",
-        "quantity": 4,
-        "unit": "tbsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "note": "للحشو"
-      },
-      {
         "name": "قشطة",
         "quantity": 4,
         "unit": "tbsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "note": "للحشو"
-      },
-      {
-        "name": "لبن",
-        "quantity": 0.5,
-        "unit": "cup",
         "ingredientType": "selected",
         "core": false,
         "optional": false,

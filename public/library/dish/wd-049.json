@@ -30,19 +30,21 @@
       },
       {
         "name": "خل أرز",
-        "quantity": 0.5,
-        "unit": "cup",
+        "quantity": 26,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": false,
+        "note": "نص كوب للمخلل ومعلقتين صغيرتين للتتبيل"
       },
       {
         "name": "سكر",
-        "quantity": 0.33,
-        "unit": "cup",
+        "quantity": 18,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false
+        "optional": false,
+        "note": "تلت كوب للمخلل ومعلقتين صغيرتين للتتبيل"
       },
       {
         "name": "جزر",
@@ -72,26 +74,8 @@
         "note": "للتتبيل"
       },
       {
-        "name": "خل أرز",
-        "quantity": 2,
-        "unit": "tsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "note": "للتتبيل"
-      },
-      {
         "name": "صوص سمك",
         "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "note": "للتتبيل"
-      },
-      {
-        "name": "سكر",
-        "quantity": 2,
         "unit": "tsp",
         "ingredientType": "selected",
         "core": false,

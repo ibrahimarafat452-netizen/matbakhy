@@ -41,11 +41,12 @@
       },
       {
         "name": "زيت زيتون",
-        "quantity": 2,
+        "quantity": 10,
         "unit": "tbsp",
         "ingredientType": "selected",
-        "core": false,
-        "optional": false
+        "core": true,
+        "optional": false,
+        "note": "معلقتين للعجينة ونص كوب للحشوة"
       },
       {
         "name": "سكر",
@@ -88,15 +89,6 @@
         "unit": "cup",
         "ingredientType": "pantry",
         "core": false,
-        "optional": false,
-        "note": "للحشوة"
-      },
-      {
-        "name": "زيت زيتون",
-        "quantity": 0.5,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
         "optional": false,
         "note": "للحشوة"
       },
