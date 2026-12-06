@@ -91,22 +91,31 @@ test('quota out shows one inline line under the search box, not a dialog', async
   await expect(page).toHaveURL(/\/cook\//, { timeout: 15_000 });
 });
 test('reminder picker is a 12-hour clock with ص/م', async ({ page, context }) => {
-  // retired unless push is live: the reminder section is gated by pushIsLive(), which needs a real VAPID key and a
-  // registered service worker. The preview build has neither, so the section cannot render there (main 2026-12-05).
-  test.skip(!process.env.PUSH_LIVE, 'push is not live in this build, so the reminder picker is not rendered');
+  // un-skipped: the reminder section is gated by pushIsLive() (GET /api/push/key says enabled). The preview build has no
+  // Functions, so this test answers that one request with the REAL key handler, flag on and a generated VAPID key.
+  const { webcrypto } = await import('node:crypto');
+  const { onRequestGet: getKey } = await import('../../functions/api/push/key');
+  const { memKv } = await import('../helpers/kv');
+  const k = await webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const j = await webcrypto.subtle.exportKey('jwk', k.privateKey);
+  const env = { APP_ENV: 'test', REMINDERS_PUSH: '1', IP_SALT: 's', VAPID_PRIVATE_JWK: JSON.stringify({ kty: 'EC', crv: 'P-256', x: j.x, y: j.y, d: j.d }), QUOTA_KV: memKv() } as never;
+  await page.route('**/api/push/key', async (r) => {
+    const res = await getKey({ request: new Request(r.request().url(), { headers: { origin: 'http://127.0.0.1:4176' } }), env });
+    await r.fulfill({ status: res.status, contentType: 'application/json', body: await res.text() });
+  });
   await context.grantPermissions(['notifications']);
   await page.setViewportSize({ width: 412, height: 860 });
   await page.addInitScript(() => localStorage.setItem('matbakhy:reminder:v1', JSON.stringify({ enabled: true, times: { breakfast: '08:00', lunch: '14:00', dinner: '20:00' } })));
   await page.goto('/'); await skipIntro(page);
   await page.getByRole('button', { name: 'الإعدادات' }).first().click();
-  const hours = page.getByLabel('الوقت — عشا: الساعة');
+  const hours = page.getByLabel('الوقت، عشاء: الساعة');
   await expect(hours).toBeVisible({ timeout: 10_000 });
   const opts = await hours.locator('option').allInnerTexts();
   expect(opts.sort((a, b) => Number(a) - Number(b))).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']);
   await expect(hours).toHaveValue('8');
-  await expect(page.getByLabel('الوقت — عشا: ص أو م')).toHaveValue('pm');
-  await page.getByLabel('الوقت — عشا: ص أو م').selectOption('am');
-  await page.getByLabel('الوقت — عشا: الساعة').selectOption('9');
+  await expect(page.getByLabel('الوقت، عشاء: ص أو م')).toHaveValue('pm');
+  await page.getByLabel('الوقت، عشاء: ص أو م').selectOption('am');
+  await page.getByLabel('الوقت، عشاء: الساعة').selectOption('9');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('matbakhy:reminder:v1')!).times.dinner)).toBe('09:00');
   const sec = page.locator('section[aria-labelledby="u-rem"]');
   await sec.scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
