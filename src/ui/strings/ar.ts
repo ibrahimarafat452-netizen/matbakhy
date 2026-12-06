@@ -54,7 +54,8 @@ export const S = {
     quota: { title: 'خلّصت اقتراحات النهارده', text: 'اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول، ومستنيك بكرة بأكلات جديدة.', action: 'افتح المفضلة' },
     rateGlobal: { title: 'الخدمة زحمة النهارده', text: 'الاقتراحات اليومية للكل خلصت. جرّب تاني بكرة، ووصفاتك المحفوظة معاك.', action: 'افتح المفضلة' },
     rateIp: { title: 'الشبكة دي خلّصت اقتراحاتها النهارده', text: 'الشبكة اللي إنت عليها وصلت لحد اقتراحاتها النهارده، وده مش حد موبايلك. جرّب شبكة تانية أو استنى بعد نص الليل.', action: 'افتح المفضلة' },
-    challenge: { title: 'مش قادرين نتأكد إنك مش روبوت', text: 'محتاجين نتأكد إنك شخص حقيقي. جرّب تاني.', action: 'جرّب تاني' },
+    // Ibrahim 2026-12-07 (via main): the same words everywhere the human check is what failed - never a second wording
+    challenge: { title: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني', text: '', action: 'حاول تاني' },
     rateBurst: { title: 'استنى لحظة', text: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.', action: 'جرّب تاني' },
     busy: { title: 'سندس مشغولة أوي النهارده', text: 'جرّب بعد الساعة 2 بليل، ووصفاتك المحفوظة معاك.', action: 'جرّب تاني' },
     unavailable: { title: 'حصلت مشكلة', text: 'جرّب تاني بعد شوية.', action: 'جرّب تاني' },
@@ -128,7 +129,7 @@ export const S = {
         aboutBody: `${APP_NAME} بتساعدك تطبخ من اللي عندك في البيت.`, aboutBodyDemo: `${APP_NAME} بتساعدك تطبخ من اللي عندك في البيت. ده عرض تجريبي.`, credits: 'حقوق الصور', rights: 'الحقوق', creditSource: 'صفحة الصورة', creditsText: 'الصور من ويكيميديا كومنز وفليكر وراو بيكسل، برخص مفتوحة. كل صورة معاها اسم صاحبها ورخصتها. الصور اللي اتقصّت أو اتغيّر حجمها متعلّم عليها بكلمة معدّلة.', creditModified: 'معدّلة (قص وتغيير حجم)', creditsError: 'قايمة الحقوق مش متاحة دلوقتي. جرّب تاني بعد شوية.',
   },
   states: { emptyTitle: 'لسه مفيش حاجة هنا', errorTitle: 'حصلت مشكلة', errorText: 'جرّب تاني بعد شوية.' },
-  toast: { challenge: 'مش قادرين نتأكد إنك مش روبوت. جرّب تاني', genFailed: 'مقدرناش نجيب اقتراحات. جرّب تاني', swapFailed: 'مقدرناش نبدّل الأكلة. جرّب تاني', quotaDone: 'خلّصت اقتراحات النهارده', burst: 'استنى دقيقة وجرّب تاني', favAdded: 'اتحفظت في المفضلة', favRemoved: 'اتشالت من المفضلة' },
+  toast: { challenge: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني', genFailed: 'مقدرناش نجيب اقتراحات. جرّب تاني', swapFailed: 'مقدرناش نبدّل الأكلة. جرّب تاني', quotaDone: 'خلّصت اقتراحات النهارده', burst: 'استنى دقيقة وجرّب تاني', favAdded: 'اتحفظت في المفضلة', favRemoved: 'اتشالت من المفضلة' },
 } as const;
 /** The count of a dish on screen: «قطعة» when the dish is sold by the piece, «فرد» otherwise (item 9). */
 export const servingsFor = (r: { pieces?: number } | null | undefined, n: number): string => (r?.pieces ? pieceLabel(n) : S.results.servings(n));

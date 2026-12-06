@@ -13,7 +13,7 @@ import { recordHistory } from '../../services/storage';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
-import { nextPress, swapState } from './swapRow';
+import { nextPress, swapArrow, swapState, type SwapFail } from './swapRow';
 import { back as trailBack, canBack, forward, pageOf, startTrail } from './swapTrail';
 import { useQuota } from '../hooks/useQuota';
 import { isColdLoad } from '../lib/coldLoad';
@@ -171,6 +171,8 @@ export default function Stove() {
   const [swapBusy, setSwapBusy] = useState(false);
   const [exhausted, setExhausted] = useState(false);
   const [ended, setEnded] = useState(false);
+  // a Sundus round that failed for a reason the cook can act on: the arrow stays and says «حاول تاني»
+  const [swapFail, setSwapFail] = useState<SwapFail>(null);
   // idempotent taps: state updates are async, so the real in-flight guard is a ref (a second tap during the same frame used to slip through)
   const busyRef = useRef(false);
   const n = recipes.length;
@@ -186,6 +188,7 @@ export default function Stove() {
   // a short library no longer brings Sundus forward (owner voice 2026-12-04 4:29): the quiet «غيّرهم» shows first, and
   // Sundus appears only after a press that came back with nothing new
   const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended });
+  const arrowUi = swapArrow({ state: sw, fail: swapFail });
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
@@ -201,6 +204,7 @@ export default function Stove() {
     // go of the button (that sleep is what read as a hang and as a dead second tap; main 2026-12-04).
     busyRef.current = true;
     setSwapBusy(true);
+    setSwapFail(null);
     try {
       // read before the request: it decides what this press costs. exhausted counts as dry, because a press that came back
       // with nothing usable is followed by a Sundus round, not another library page (main 2026-12-04)
@@ -231,9 +235,14 @@ export default function Stove() {
         setExhausted(false);
         setEnded(false);
       } else if (!out.ok) {
-        const end = swapEnd(out.error);
-        if (end.kind === 'exhausted') { if (dry) setEnded(true); setExhausted(true); } // already dry and Sundus gave nothing either: that is all there is
-        else if (end.kind === 'toast') st.pushToast(end.text);
+        // the check or the allowance is what stopped this round: say it, keep the arrow, let her press again
+        if (out.error === 'CHALLENGE') setSwapFail('challenge');
+        else if (out.error === 'RATE_DEVICE' || out.error === 'RATE_IP' || out.error === 'RATE_GLOBAL') setSwapFail('quota');
+        else {
+          const end = swapEnd(out.error);
+          if (end.kind === 'exhausted') { if (dry) setEnded(true); setExhausted(true); } // already dry and Sundus gave nothing either: that is all there is
+          else if (end.kind === 'toast') st.pushToast(end.text);
+        }
       }
     } finally {
       busyRef.current = false;
@@ -525,19 +534,23 @@ export default function Stove() {
               <span>{U.results.back}</span><ChevronRight size={14} aria-hidden strokeWidth={2.4} />
             </button>
           )}
-          {sw.offer !== 'disabled' && (
-            <button type="button" className="swaparrow" aria-label={sw.offer === 'sundus' ? U.results.sundusOffer : U.results.swap}
+          {arrowUi.show && (
+            <button type="button" className="swaparrow" aria-label={arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}
               style={{ left: arrow.left }}
               disabled={swapBusy} aria-busy={swapBusy || undefined}
               onClick={() => void swapNext()}>
-              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{sw.offer === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
+              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
             </button>
           )}
         </>
       )}
       {/* QA 4: the quota message was a card-shaped pill sitting among the dish cards, reading like a broken card. It is
           one quiet line now, clear of the mascot's bubble. */}
-      {sel === null && !swapBusy && sw.line === 'libraryEmpty' && <div className="quotaline" role="note">{U.results.libraryEmpty}</div>}
+      {sel === null && !swapBusy && arrowUi.line && (
+        <div className="quotaline" role="note" data-testid="swap-line">
+          {arrowUi.line === 'challenge' ? U.results.challenge : arrowUi.line === 'quota' ? U.results.quotaLine : U.results.libraryEmpty}
+        </div>
+      )}
       {sel === null && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}
       {sel === null && <img className="shamsoon" src="/art/mascot/girl/wave.webp" alt="" draggable={false} />}
     </div>

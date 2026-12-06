@@ -32,3 +32,12 @@ export function nextPress(o: { n: number; off: number; libraryDry: boolean; exha
   if (o.libraryDry || o.exhausted) return 'request';
   return o.off + 3 + 3 <= o.n ? 'page' : 'request';
 }
+
+/** What the arrow shows after a Sundus round failed (Ibrahim, 2026-12-07 via main): a failed human check never hides the arrow
+ *  and never leaves the screen silent - the arrow stays, says «حاول تاني», and the line above it names what happened. */
+export type SwapFail = 'challenge' | 'quota' | null;
+
+export function swapArrow(o: { state: SwapState; fail: SwapFail }): { show: boolean; label: 'swap' | 'sundus' | 'retry'; line: 'libraryEmpty' | 'challenge' | 'quota' | null } {
+  if (o.fail) return { show: true, label: 'retry', line: o.fail };
+  return { show: o.state.offer !== 'disabled', label: o.state.offer === 'sundus' ? 'sundus' : 'swap', line: o.state.line };
+}

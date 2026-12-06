@@ -1,7 +1,8 @@
-import { Search, X } from 'lucide-react';
+import { Loader2, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ApiError, generateRecipes } from '@/lib/api/client';
+import { generateRecipes } from '@/lib/api/client';
+import { askFailure } from './askFailure';
 import { closestDishes, searchDishesDetailed, type DishEntry } from '@/lib/library/dishSearch';
 import { missingQualifiers } from '@/lib/library/dishSearch';
 import { cacheRecipes, type StoredRecipe } from '@/services/storage';
@@ -41,6 +42,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   const aiOn = useDishAi(); // the server owns the gate (DISH_AI_ENABLED), read once per session // the daily AI quota is used up: the button stays off for this visit
   const [swap, setSwap] = useState<{ id: string; note: string } | null>(null); // a typed ingredient the matched dish does not have
   // main 2026-12-06 (Ibrahim): «مش دول؟ دوس هنا» opens one box. What she writes there is the dish Sundus cooks from.
+  // Ibrahim 2026-12-07 (via main): a failed human check gets its own line, one retry button and a waiting state - never the
+  // generic «سندس مقدرتش تجهّزها» and never mixed with the daily-quota line.
+  const [challenge, setChallenge] = useState(false);
+  const [lastAsk, setLastAsk] = useState('');
   const [descOpen, setDescOpen] = useState(false);
   const [desc, setDesc] = useState('');
   const box = useRef<HTMLInputElement>(null);
@@ -87,8 +92,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     if (busy) return;
     setBusy('ai'); setMsg(null);
     const desc = (description ?? '').trim().slice(0, 200);
+    setLastAsk(desc);
     try {
       const res = await generateRecipes({ ingredients: [], pantryIngredients: [], mealType: 'any', servings: st.servings, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 1, mode: 'dish', dishName: q.trim().slice(0, 60) || desc.slice(0, 60), ...(desc ? { dishDescription: desc } : {}) });
+      setChallenge(false);
       const r = res.recipes[0];
       if (!r || !r.id) { setMsg(C.fail); return; }
       // the check could not run, so this is the reviewed library dish of that name, served as itself (main 2026-12-04)
@@ -105,11 +112,12 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       st.set({ results: [r], quota: res.quota });
       goCook(nav, r, st.servings || r.servings || 4);
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'RATE_LIMITED') {
-        if (e.reason === 'BURST') setMsg(C.busy);
-        else { setAiOut(true); setQuotaNote(true); setMsg(null); }
-      }
-      else setMsg(C.fail);
+      // the check failing says so; the allowance running out keeps its own line; neither is «سندس مقدرتش تجهّزها»
+      const f = askFailure(e);
+      if (f === 'challenge') { setChallenge(true); setMsg(null); }
+      else if (f === 'burst') { setChallenge(false); setMsg(C.busy); }
+      else if (f === 'quota') { setChallenge(false); setAiOut(true); setQuotaNote(true); setMsg(null); }
+      else { setChallenge(false); setMsg(C.fail); }
     } finally { setBusy(null); }
   };
   // Owner 2026-12-05 (Ibrahim, live): inside the World sheet there is no id=have-h to scroll to, so the button was dead.
@@ -131,6 +139,16 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
         {q && <button type="button" aria-label={C.clear} onClick={() => { setQ(''); setMsg(null); setPage(0); box.current?.focus(); }} className="touch absolute end-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-ink-soft"><X size={18} aria-hidden /></button>}
       </div>
       {quotaNote && <p role="status" className="mt-2 text-sm font-bold leading-relaxed text-ink-soft" data-testid="dish-quota-note">{C.quotaInline}</p>}
+      {/* Ibrahim 2026-12-07 (via main): the human check failing says exactly that, with one retry that re-sends the same words
+          and a visible wait while it runs (the check takes 18-25 s). It never borrows the quota line's words. */}
+      {challenge && (
+        <div className="mt-3 rounded-2xl border-2 border-[#B4781F]/70 bg-cream/70 p-3" role="status" data-testid="dish-challenge">
+          <p className="text-base font-bold text-ink">{C.challenge}</p>
+          {busy === 'ai'
+            ? <p className="mt-2 flex min-h-12 items-center justify-center gap-2 text-sm font-bold text-ink-soft" data-testid="dish-challenge-wait"><Loader2 className="animate-spin" size={16} aria-hidden />{C.challengeWait}</p>
+            : <button type="button" onClick={() => void askAi(lastAsk)} className="touch mt-2 flex min-h-12 w-full items-center justify-center rounded-full bg-gradient-to-b from-golden to-golden-600 px-4 text-base font-bold text-[#3b2a06]" data-testid="dish-challenge-retry">{C.challengeRetry}</button>}
+        </div>
+      )}
       {meal && hits.length > 0 && <p className="mt-3 text-sm font-bold text-ink-soft" data-testid="dish-meal-count">{C.mealCount(meal.label, meal.total)}</p>}
       {hits.length > 0 && !meal && hits.every((h) => h.score < 70) && <p className="mt-3 text-sm text-ink-soft">{C.closest}</p>}
       {hits.length > 0 && (

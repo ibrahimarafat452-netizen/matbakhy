@@ -32,6 +32,11 @@ export const HOME_COPY = {
     quota: 'اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول، ومستنيك بكرة بأكلات جديدة.',
     /** main 2026-12-05: a 429 under the search box, one line, no dialog: the smart suggestions are out, the library is not. */
     quotaInline: 'الاقتراحات الذكية مش متاحة دلوقتي، بس نتايج المكتبة زي ما هي.',
+    /** Ibrahim 2026-12-07 (via main): the human check failing is its own fact, said plainly, with one retry button next to it.
+     *  Never «سندس مقدرتش تجهّزها» and never the quota line: those say something else happened. */
+    challenge: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني',
+    challengeRetry: 'حاول تاني',
+    challengeWait: 'بنتأكد إنك مش روبوت...',
     busy: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.',
     fail: 'سندس مقدرتش تجهّزها دلوقتي. جرّب تاني بعد شوية.',
     openFail: 'الأكلة دي مفتحتش دلوقتي. جرّب تاني.',

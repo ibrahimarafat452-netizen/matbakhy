@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextPress, swapState } from '@/ui/pages/swapRow';
+import { nextPress, swapArrow, swapState } from '@/ui/pages/swapRow';
 import { MAX_EXCLUDED } from '@/ui/hooks/useRecipes';
 import { U } from '@/ui/components/ux2/copy';
 
@@ -66,5 +66,23 @@ describe('one press of the quiet arrow: page cached results or ask the server', 
     expect(U.results.sundusOffer).toBe('مفيش عاجبك؟ نعمل لك أكلة جديدة');
     expect(U.results.swap).toBe('غيّرها');
     expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true }).offer).toBe('sundus');
+  });
+});
+
+describe('the arrow after a failed Sundus round', () => {
+  // Ibrahim 2026-12-07 (via main): a failed human check must never hide the arrow or leave the screen silent - the arrow
+  // stays, says «حاول تاني», and the line above it names what happened. A spent allowance says its own thing.
+  it('a failed check keeps the arrow, labels it «حاول تاني» and puts the check line above it', () => {
+    const state = swapState({ libraryDry: true, exhausted: false, quotaLeft: false });
+    expect(swapArrow({ state, fail: 'challenge' })).toEqual({ show: true, label: 'retry', line: 'challenge' });
+  });
+  it('a spent allowance keeps the arrow too, with its own line', () => {
+    const state = swapState({ libraryDry: true, exhausted: false, quotaLeft: false });
+    expect(swapArrow({ state, fail: 'quota' })).toEqual({ show: true, label: 'retry', line: 'quota' });
+  });
+  it('with no failure the arrow is exactly what the state says', () => {
+    expect(swapArrow({ state: swapState({ libraryDry: true, exhausted: false, quotaLeft: true }), fail: null })).toEqual({ show: true, label: 'sundus', line: null });
+    expect(swapArrow({ state: swapState({ libraryDry: false, exhausted: false, quotaLeft: true }), fail: null })).toEqual({ show: true, label: 'swap', line: null });
+    expect(swapArrow({ state: swapState({ libraryDry: true, exhausted: false, quotaLeft: false }), fail: null })).toEqual({ show: false, label: 'swap', line: 'libraryEmpty' });
   });
 });

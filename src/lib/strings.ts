@@ -25,7 +25,7 @@ export const t = {
     errors: {
       INVALID_REQUEST: 'مش فاهمين الطلب ده، جرّب تاني.',
       RATE_LIMITED: 'وصلت للحد المسموح.',
-      CHALLENGE_REQUIRED: 'مش قادرين نتأكد إنك مش روبوت.',
+      CHALLENGE_REQUIRED: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني',
       AI_TIMEOUT: 'الرد اتأخر أوي.',
       AI_UNAVAILABLE: 'خدمة الاقتراحات مش متاحة دلوقتي.',
       NO_VALID_RECIPES: 'مش قادرين نطلع وصفة من المكونات دي.',
@@ -47,7 +47,7 @@ export const t = {
     retryHint: 'حصلت مشكلة... جرّب تاني',
     /** the counters cannot be written (daily KV write budget gone): the AI path is paused until the budget resets at 02:00 Cairo */
     busyHint: 'سندس مشغولة أوي النهارده، جرّب بعد الساعة 2 بليل',
-    turnstileHint: 'مش قادرين نتأكد إنك مش روبوت. جرّب تاني.',
+    turnstileHint: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني',
   },
   notFound: {
     title: 'الصفحة مش موجودة',
@@ -224,7 +224,7 @@ export const t = {
       relaxCta: 'عدّل الاختيارات',
     },
     AI_TIMEOUT: { title: 'الرد اتأخر أوي', hint: 'الخدمة واخدة وقت أطول من المعتاد. جرّب تاني.' },
-    CHALLENGE_REQUIRED: { title: 'مش قادرين نتأكد إنك مش روبوت', hint: 'محتاجين نتأكد إنك شخص حقيقي. جرّب تاني.' },
+    CHALLENGE_REQUIRED: { title: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني', hint: '' },
     AI_UNAVAILABLE: { title: 'الخدمة مش متاحة دلوقتي', hint: 'في مشكلة عند مزوّد الاقتراحات. جرّب تاني بعد شوية.' },
     INVALID_REQUEST: { title: 'الطلب فيه حاجة مش مظبوطة', hint: 'راجع المكونات وجرّب تاني.' },
   },

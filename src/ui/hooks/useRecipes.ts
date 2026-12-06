@@ -77,14 +77,18 @@ export function useRecipes() {
       const f = toError(e);
       if (f.error === 'NETWORK' || f.error === 'CHALLENGE') { // no server (or the verification could not mint): serve the library on the phone instead of an error: match on the phone (library index and dish files, else saved dishes)
         const local = await generateOnPhone(body).catch(() => null);
-        if (local && !local.recipes.length && !ctl.signal.aborted) return { ok: false, error: 'NO_RECIPES' }; // the chip filtered everything out: say so, not «مفيش نت»
+        // nothing on the phone either: the chip filtered everything out («مفيش نت» would be wrong), but a failed human check is
+        // still a failed check - say that, so the stove offers «حاول تاني» instead of pretending the dishes ran out (2026-12-07)
+        if (local && !local.recipes.length && !ctl.signal.aborted) return { ok: false, error: f.error === 'CHALLENGE' ? 'CHALLENGE' : 'NO_RECIPES' };
         if (local && !ctl.signal.aborted) {
           const servedLocal = await chipsFit(local.recipes as Recipe[]);
           if (!servedLocal.length && onChips) return { ok: false, error: 'NO_RECIPES' };
           cacheRecipes(servedLocal as StoredRecipe[]);
           // the phone names a chip it had no dish for exactly like the server does (owner 2026-12-05: never dropped in silence)
           set({ prefsDropped: local.prefsDropped ?? [] });
-          return { ok: true, recipes: servedLocal, model: 'library-phone' }; // a phone-side library match is a library dish, never an invented one
+          // a press that fell back here because the check failed keeps that fact: when the phone has only dishes already on
+          // screen, the press brought nothing new BECAUSE the check stopped it - that is «حاول تاني», not «مفيش غير دول» (2026-12-07)
+          return { ok: true, recipes: servedLocal, model: 'library-phone', challengeFallback: f.error === 'CHALLENGE' }; // a phone-side library match is a library dish, never an invented one
         }
       }
       if (f.quota) set({ quota: f.quota });
@@ -127,7 +131,9 @@ export function useRecipes() {
     const out = await run(count, [...c.shownNames, ...alsoSeen]);
     if (!out.ok) return out;
     const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));
-    if (!novel.length) return { ok: false, error: 'NO_RECIPES' };
+    // nothing new only because the human check sent this press to the phone: say the check failed, so the stove keeps the
+    // arrow and offers «حاول تاني» instead of ending the screen with «مفيش غير دول» (Ibrahim 2026-12-07)
+    if (!novel.length) return { ok: false, error: out.challengeFallback ? 'CHALLENGE' : 'NO_RECIPES' };
     pushRecent(novel.map((r) => r.name));
     const fromAi = !(out.model ?? '').startsWith('library');
     set((s) => ({ shownNames: [...s.shownNames, ...novel.map((r) => r.name)].slice(-MAX_EXCLUDED), libraryDry: out.libraryExhausted ?? s.libraryDry, aiNames: fromAi ? [...s.aiNames, ...novel.map((r) => r.name)].slice(-120) : s.aiNames }));
