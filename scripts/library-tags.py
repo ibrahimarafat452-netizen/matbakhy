@@ -55,6 +55,13 @@ COSTS = json.load(open(COSTS_PATH, encoding='utf-8')) if os.path.exists(COSTS_PA
 # verdict. It lives in its own file and its own field, it is emitted whatever صحي says, and the app renders it always.
 SAFETY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'library-safety-notes.json')
 SAFETY = json.load(open(SAFETY_PATH, encoding='utf-8')) if os.path.exists(SAFETY_PATH) else {}
+# main 2026-12-06: v3 is the healthy rule the owner approved (15 healthy / 346 healthy with a condition / 279 not). The
+# verdict and the condition sentence come from scripts/healthy-tags-v3.json, which carries the criteria block with its
+# sources too (docs/healthy-criteria-v3.csv is the human copy), so this script copies the reviewed verdict instead of
+# recomputing it and the two cannot drift.
+V3_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'healthy-tags-v3.json')
+V3 = json.load(open(V3_PATH, encoding='utf-8')) if os.path.exists(V3_PATH) else None
+V3_BY_ID = {d['id']: d for d in (V3 or {}).get('dishes', [])}
 
 # ---------------------------------------------------------------- text
 def norm(s):
@@ -393,11 +400,27 @@ def main(argv):
             continue
         dish = json.load(open(path, encoding='utf-8'))
         v = verdict(dish, row)
+        v3 = V3_BY_ID.get(did)
+        if v3:
+            v['healthy'] = v3['verdict'] != 'no'
+            fails = ', '.join(v3.get('fails') or [])
+            cond = (v3.get('healthyCondition') or '').strip()
+            if not v['healthy']:
+                v['healthyReason'] = 'v3: fails ' + fails
+            elif cond:
+                v['healthyReason'] = 'v3: within the hard limits, needs: ' + cond
+            else:
+                v['healthyReason'] = 'v3: passes every criterion'
         old = prev.get(did) or {}
         for k in ('quick', 'min', 'pg'):
             if k in old:
                 v[k] = old[k]
-        rows.append({'id': did, 'healthyCondition': CONDITIONS.get(did, ''), 'safetyNote': SAFETY.get(did, ''), **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}})
+        cond_out = (v3.get('healthyCondition') or '') if v3 else CONDITIONS.get(did, '')
+        row_out = {'id': did, 'healthyCondition': cond_out, **{k: v[k] for k in ('healthy', 'healthyReason', 'economy', 'economyReason', 'quick', 'min', 'pg', 'essG', 'nonEssG')}}
+        # the note keeps its own field and is written only when there is one, so the file stays the shape it had
+        if SAFETY.get(did):
+            row_out['safetyNote'] = SAFETY[did]
+        rows.append(row_out)
         report.append({'id': did, 'name': dish.get('name'), 'dishType': row.get('dishType'),
                        'mealTypes': row.get('mealTypes') or [], **v})
     # main 2026-12-06: the reviewed list (nutritionist pass) is now the authority, so this script no longer overwrites
