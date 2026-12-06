@@ -146,7 +146,10 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
           </div>
         </div>
       )}
-      {hits.length > 0 && aiOn && !descOpen && (
+      {/* main 2026-12-06 (Ibrahim 10:00): the AI button belongs to an unresolved name, not to every result list. An exact
+          name, a spelling correction or a normal close match answers with ordinary results and no button; only when every
+          row is a weak «closest» match (score < 70) does the button open the description and then the AI. */}
+      {hits.length > 0 && aiOn && !descOpen && hits.every((h) => h.score < 70) && (
         <button type="button" onClick={() => setDescOpen(true)} data-testid="dish-describe"
           className="mt-3 min-h-11 w-full rounded-2xl border border-line/40 bg-cream/40 px-4 text-sm font-bold text-ink-soft">
           {C.describe}
