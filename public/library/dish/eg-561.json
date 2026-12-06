@@ -22,8 +22,8 @@
       },
       {
         "name": "ملح خشن",
-        "quantity": null,
-        "unit": null,
+        "quantity": 1,
+        "unit": "tsp",
         "ingredientType": "pantry",
         "core": false,
         "optional": false
