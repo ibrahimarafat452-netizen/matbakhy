@@ -1,5 +1,5 @@
 import { UX2, WORLD } from '../components/world/worldFlag';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { stoveCardImage, stoveCardImages } from '../mock/images';
@@ -181,7 +181,13 @@ export default function Stove() {
   // idempotent taps: state updates are async, so the real in-flight guard is a ref (a second tap during the same frame used to slip through)
   const busyRef = useRef(false);
   const n = recipes.length;
-  const shownIdx = UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i);
+  // main 2026-12-06: this array is a dependency of the measuring effect below. Built inline it was a new reference on
+  // every render, so that effect re-ran every render, set state, and the screen died with React #185 (Maximum update
+  // depth exceeded) - the whole results page was blank. Memoised on the values it is actually made of.
+  const shownIdx = useMemo(
+    () => (UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i)),
+    [UX2, n, off, recipes],
+  );
   const rowImgs = stoveCardImages(shownIdx.map((ri) => { const r = recipes[ri]!; return { inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) }; }));
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
   // a short library no longer brings Sundus forward (owner voice 2026-12-04 4:29): the quiet «غيّرهم» shows first, and
@@ -311,7 +317,10 @@ export default function Stove() {
         // placed in viewport coordinates, inside the visible box of the stage, with 12px of air from the screen edge.
         const cr = cards[0].getBoundingClientRect(), sr = stage.getBoundingClientRect();
         const visL = Math.max(sr.left, 0), visR = Math.min(sr.right, window.innerWidth);
-        setArrow({ top: Math.round(cr.top + cr.height / 2 - 28), left: Math.round(visL + 12), right: Math.round(visR - 12 - 34) });
+        const next = { top: Math.round(cr.top + cr.height / 2 - 28), left: Math.round(visL + 12), right: Math.round(visR - 12 - 34) };
+        // and the setter stays quiet when the numbers did not move: a fresh object is a state change to React even when
+        // every field is equal, so this is the second half of the same guard (main 2026-12-06)
+        setArrow((prev) => (prev.top === next.top && prev.left === next.left && prev.right === next.right ? prev : next));
       }
       cards.forEach((c) => { c.style.minHeight = ''; });
       const max = Math.max(...cards.map((c) => c.offsetHeight));
