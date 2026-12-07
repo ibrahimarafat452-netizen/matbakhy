@@ -34,6 +34,7 @@ import { isDishLinkId } from './dishLinkId';
 import { blip, hasArabicVoice, speak, stopSpeech, voicesReady } from '../components/ux2/sound';
 import { scaleStepText } from '@/lib/recipe-engine/scaleQty';
 import { stepIngredients } from '../components/ux2/stepIngredients';
+import { cleanStep, stepNeedsAmount, inlineStep } from '../components/ux2/stepText';
 import { isMissing } from '../components/ux2/ingredientStatus';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { pickHandArt } from '../components/cook/hands';
@@ -163,6 +164,18 @@ export default function Cooking() {
   // step here, above the early returns, so it keeps counting while the cook reads another step.
   const timerSeconds = step?.timerSeconds ?? (UX2 ? stepSeconds(step?.instruction ?? '') || undefined : undefined);
   const timer = useStepTimer(recipe?.id ?? '', i, timerSeconds ?? 0, cue);
+  /** Ibrahim via main 2026-12-07 (voice note): two comparison shapes for the step screen, picked by ?steps= on the cook page and
+   *  ignored everywhere else. 'line' is what ships today (one amount line under the step, and only on steps where an amount can go
+   *  wrong), 'none' is the step with no amount line at all, 'inline' puts the amount inside the sentence itself. */
+  const stepsMode = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search).get('steps');
+  const cookRaw = step?.instruction ?? '';
+  const cookStepText = UX2
+    ? (() => { const ings = recipe?.ingredients ?? []; const scaled = scaleStepText(cleanStep(cookRaw, ings), factorC); return stepsMode === 'inline' ? inlineStep(scaled, ings, factorC) : scaled; })()
+    : scaleStepText(cookRaw, factorC);
+  const cookIngs = recipe?.ingredients ?? [];
+  const cookStepUses = UX2 && stepsMode !== 'none' && stepsMode !== 'inline' && stepNeedsAmount(cookRaw, cookIngs, factorC)
+    ? stepIngredients(cookRaw, cookIngs, factorC)
+    : undefined;
   const spoken = step ? scaleStepText(step.instruction, factorC) : '';
   useEffect(() => { if (UX2 && prefs.voice && arVoice && spoken) speak(spoken); else stopSpeech(); }, [spoken, prefs.voice, arVoice]);
   useEffect(() => () => stopSpeech(), []);
@@ -312,7 +325,7 @@ export default function Cooking() {
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
               custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex min-h-0 flex-1 touch-pan-y flex-col justify-start pb-2 pt-2">
               <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
-              <StepBlock key={i} text={scaleStepText(step?.instruction ?? '', factorC)} seconds={timerSeconds} timer={timer} uses={UX2 ? stepIngredients(step?.instruction ?? '', recipe.ingredients, factorC) : undefined} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
+              <StepBlock key={i} text={cookStepText} seconds={timerSeconds} timer={timer} uses={cookStepUses} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
             </motion.div>
           )}
         </AnimatePresence>
