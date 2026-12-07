@@ -69,7 +69,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
         {/* Ibrahim via main 2026-12-07 (9:04pm): one shape for every step, not one per length - the text is right aligned
             (RTL) in a short measure at a size a cook can read standing at the stove, the same 22px on a narrow phone and
             24px above it. The four sizes the length used to pick are gone. */}
-        <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.65] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
+        <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.6] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
         {/* Ibrahim via main 2026-12-07: the amounts are one compact line joined by «·», not a row of chips - nothing here
             competes with the timer for weight. It wraps to a second line only when it cannot fit; it is never cut. */}
         {uses && uses.length ? <p aria-label="المكونات" className={`relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85 relative`}>{uses.join('  ·  ')}</p> : null}
