@@ -53,9 +53,9 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       <div className="w-full pb-1">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
-      <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
-        <div className="relative h-[72px] w-[72px]" aria-hidden>
-          <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
+      <div className={`flex w-full items-start justify-between gap-2 ${text.length > 240 ? 'mb-1 mt-0' : 'mb-3 mt-1'}`}>
+        <div className={`relative ${text.length > 240 ? 'h-[52px] w-[52px]' : 'h-[72px] w-[72px]'}`} aria-hidden>
+          <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width={text.length > 240 ? 40 : 56} height={text.length > 240 ? 40 : 56} focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
         </div>
         {/* main 2026-12-05: the cook-step mascot was hidden whenever the step had a timer (`seconds ? null : cueSlot`),
@@ -72,7 +72,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
         <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.65] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
         {/* Ibrahim via main 2026-12-07: the amounts are one compact line joined by «·», not a row of chips - nothing here
             competes with the timer for weight. It wraps to a second line only when it cannot fit; it is never cut. */}
-        {uses && uses.length ? <p aria-label="المكونات" className={`relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85 sticky z-10 -mx-1 rounded-xl bg-[rgba(35,34,27,0.9)] px-1 py-1 ${seconds ? 'bottom-[76px]' : 'bottom-[10px]'}`}>{uses.join('  ·  ')}</p> : null}
+        {uses && uses.length ? <p aria-label="المكونات" className={`relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85 relative`}>{uses.join('  ·  ')}</p> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
