@@ -44,6 +44,14 @@ describe('stepIngredients', () => {
     expect(out).toContain('٢ كيلو فراخ');
     expect(out).toContain('حسب الذوق ملح');
   });
+  it('a step that calls the ingredient another name still shows its amount (Ibrahim 2026-12-07)', () => {
+    // «الفراخ» in the step, «فرخة (أو أوراك)» in the list: the catalog knows they are the same thing
+    const out = stepIngredients('هنحط الفراخ في الحلة ونغطيها', [ing('فرخة (أو أوراك)', 0.5, 'piece'), ing('بصلة', 1, 'piece')], 1);
+    expect(out).toContain('نص فرخة (أو أوراك)');
+    expect(out).not.toContain('واحد بصلة'); // this step never mentions an onion
+    expect(stepIngredients('نشوح البصل الأول', [ing('بصلة', 1, 'piece')], 1)).toEqual(['واحد بصلة']);
+    expect(stepIngredients('نضيف الطماطم', [ing('طماطم', 2, 'piece')], 1)).toEqual(['اتنين طماطم']);
+  });
   it('keeps the chips to names only when there is no amount', () => {
     const out = stepIngredients('نضيف الكزبرة', [ing('كزبرة', null, null)], 1);
     expect(out).toEqual(['كزبرة']);
