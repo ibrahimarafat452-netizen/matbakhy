@@ -4,9 +4,11 @@ import { recipe } from '../helpers/fixtures';
 /** Stage 7 (main 2026-12-05): the economy chip end to end on the phone UI, with POST /api/recipes/generate mocked.
  *  The mock answers the exact path the app calls and behaves like the function does (it honours `preferences.economy`),
  *  so the test measures the real client path: what the phone sends, what it renders, and the screen's own chip guard.
- *  eg-029 (كبدة فراخ) is economy in tags.json; af-001 is not. */
+ *  The economy dish is ar-021 مندي دجاج (chicken 90 g a person, inside the 100 g limit). Ibrahim 2026-12-07: the chip is
+ *  «بالنسبة لك» with the cap enforced, so the old fixture eg-029 كبدة فراخ (liver 125 g) is NOT economy any more - the
+ *  screen's guard drops it, which is why this test now uses a dish that really is. af-001 (beef 125 g) is not. */
 const quota = { limit: 5, used: 1, remaining: 4, resetAt: Date.now() + 3_600_000 };
-const eco = { ...recipe({ name: 'كبدة فراخ', description: 'كبدة فراخ متبلة على الطريقة الإسكندراني.' }), id: 'eg-029', totalTimeMinutes: 35 };
+const eco = { ...recipe({ name: 'مندي دجاج', description: 'مندي دجاج على الطريقة الحضرمية.' }), id: 'ar-021', totalTimeMinutes: 60 };
 const rich = { ...recipe({ name: 'مافيه', description: 'يخنة فراخ بزبدة الفول السوداني والطماطم.' }), id: 'af-001', totalTimeMinutes: 75 };
 
 type Seen = { economy?: boolean; bodies: Array<{ preferences?: { economy?: boolean } }> };
@@ -21,7 +23,7 @@ async function toStove(p: Page, prefs: string[], dishes: unknown[], opts: { igno
     seen.economy = ecoOn;
     // like the function: economy on = only economy dishes are served. `ignoreFilter` deliberately serves both, to prove the
     // screen's own chip guard drops the one that fails the chip whatever the server did.
-    const served = ecoOn && !opts.ignoreFilter ? dishes.filter((d) => (d as { id: string }).id === 'eg-029') : dishes;
+    const served = ecoOn && !opts.ignoreFilter ? dishes.filter((d) => (d as { id: string }).id === 'ar-021') : dishes;
     return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ recipes: served, metadata: { model: 'library', attempts: 0, requestId: 'r' }, quota }) });
   });
   await p.goto('/fridge');
@@ -41,7 +43,7 @@ test('economy on: the phone sends economy, only the economy dish reaches the sto
   const seen = await toStove(page, ['اقتصادية'], [rich, eco]);
   expect(seen.economy).toBe(true);
   const names = await page.locator('.stove-stage .dish .nm').allTextContents();
-  expect(names.join(' ')).toContain('كبدة');
+  expect(names.join(' ')).toContain('مندي');
   expect(names.join(' ')).not.toContain('مافيه');
   const times = await page.getByTestId('card-time').allTextContents();
   expect(times.length).toBeGreaterThan(0);
@@ -53,7 +55,7 @@ test('no chip: both dishes are served, so the filter is what removed one', async
   const seen = await toStove(page, [], [rich, eco]);
   expect(seen.economy).toBeFalsy();
   const names = await page.locator('.stove-stage .dish .nm').allTextContents();
-  expect(names.join(' ')).toContain('كبدة');
+  expect(names.join(' ')).toContain('مندي');
   expect(names.join(' ')).toContain('مافيه');
 });
 
@@ -65,6 +67,6 @@ test('server ignores the chip: the screen still drops a dish that needs an expen
   const nuts = { ...recipe({ name: 'مافيه', description: 'يخنة فراخ بالمكسرات.' }), id: 'af-010', totalTimeMinutes: 40 };
   await toStove(page, ['اقتصادية'], [nuts, eco], { ignoreFilter: true });
   const names = await page.locator('.stove-stage .dish .nm').allTextContents();
-  expect(names.join(' ')).toContain('كبدة');
+  expect(names.join(' ')).toContain('مندي');
   expect(names.join(' ')).not.toContain('مافيه');
 });
