@@ -1,5 +1,5 @@
 import { APP_VERSION } from '../../version';
-import { ChevronRight, Clock, Download, Heart, Info, Lightbulb, Trash2, X } from 'lucide-react';
+import { ChevronRight, Clock, Download, Heart, Info, Lightbulb, X } from 'lucide-react';
 import { UX2, WORLD } from '../components/world/worldFlag';
 import { Ux2Settings } from '../components/ux2/Ux2Settings';
 import { useState } from 'react';
@@ -7,7 +7,6 @@ import { Link } from 'react-router-dom';
 import { TopBar } from '../components/layout/TopBar';
 import { ToggleChip } from '../components/ui/Chip';
 import { Button } from '../components/ui/Button';
-import { ConfirmDialog } from '../components/ui/Dialog';
 import { useSettings } from '../hooks/useSettings';
 import { useStore, type DevScreen, type ViewState } from '../app/store';
 import { CATALOG } from '../mock/ingredients';
@@ -47,8 +46,6 @@ function Row({ icon: I, label, to, onClick, expanded }: { icon: typeof Info; lab
 }
 export default function Settings() {
   const s = useSettings();
-  const { pushToast } = useStore();
-  const [clear, setClear] = useState(false);
   const [taps, setTaps] = useState(0);
   const [staples, setStaples] = useState(false);
   const [about, setAbout] = useState(false);
@@ -77,7 +74,6 @@ export default function Settings() {
           {suggest && <SuggestBox />}
           <Row icon={Info} label={S.settings.about} expanded={about} onClick={() => setAbout((x) => !x)} />
           {about && <div className="space-y-2 border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft"><p>{USING_MOCK ? S.settings.aboutBodyDemo : S.settings.aboutBody}</p><p className="text-ink">{S.app.credit}</p></div>}
-          <Row icon={Trash2} label={S.settings.clear} onClick={() => setClear(true)} />
         </section>
         {/* Owner 2026-12-02: the pantry chips section is gone; a small text link at the very bottom opens
             a remove-only editor for the default staples (the 19 pantry items of catalog v4). */}
@@ -98,7 +94,6 @@ export default function Settings() {
           </section>
         )}
       </div>
-      <ConfirmDialog open={clear} title={S.settings.clearTitle} text={S.settings.clearText} confirmLabel={S.common.delete} danger onConfirm={() => { s.clearAll(); pushToast(S.settings.cleared); }} onClose={() => setClear(false)} />
     </div>
   );
 }
