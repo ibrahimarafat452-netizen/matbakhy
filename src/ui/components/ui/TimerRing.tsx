@@ -36,7 +36,10 @@ export function TimerRing({ cd, size = 220, stroke = 10, light, big, compact }: 
         <div className={`absolute inset-0 flex flex-col items-center justify-center tabular-nums ${light ? 'text-cream' : 'text-olive'}`} dir="ltr">
           {/* main 2026-12-04: the label was a fixed size, so «25:00» ran outside a 64px ring while «2:00» fitted.
               The digits are sized from the character count and the ring, so any length sits inside the same circle. */}
-          <span className="font-bold leading-none" style={{ fontSize: Math.round(Math.min(size * (big ? 0.28 : 0.34), (size * 0.86) / (fmt(cd.left).length * 0.6))) }}>{fmt(cd.left)}</span>
+          {/* Ibrahim via main 2026-12-08 (12:56am): the number read as off-centre and the ring as tight. The digits are a
+              full-width block centred by text-align (not by the flex box), so the colon in «20:00» cannot pull them sideways,
+              and the ring is bigger (76 at 390, 66 at 360). */}
+          <span className="block w-full text-center font-bold leading-none tabular-nums" style={{ fontSize: Math.round(Math.min(size * (big ? 0.28 : 0.32), (size * 0.84) / (fmt(cd.left).length * 0.6))) }}>{fmt(cd.left)}</span>
           {cd.left === 0 && <span className="mt-1 text-base" dir="rtl">{S.cook.timerDone}</span>}
         </div>
       </div>
@@ -44,7 +47,9 @@ export function TimerRing({ cd, size = 220, stroke = 10, light, big, compact }: 
         <button type="button" onClick={cd.running ? cd.pause : cd.start} className={`touch inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 font-bold leading-none ${light ? 'bg-golden text-goldink' : 'bg-olive text-cream'}`}>
           {(cd.running ? <Pause size={18} aria-hidden className="shrink-0" /> : <Play size={18} aria-hidden className="shrink-0" />)}{cd.running ? S.cook.pause : cd.left === 0 ? S.cook.reset : cd.left === cd.total ? S.cook.start : S.cook.resume}
         </button>
-        <button type="button" onClick={cd.reset} aria-label={S.cook.reset} className={`touch flex h-12 w-12 items-center justify-center rounded-full border-2 ${light ? 'border-cream/40 text-cream' : 'border-olive text-olive'}`}><RotateCcw size={18} aria-hidden /></button>
+        {/* Ibrahim via main 2026-12-08 (12:55am): the reset arrow appears only after the timer has been started - before
+            that it is a second button on a strip that should read as one. */}
+        {(cd.running || cd.left !== cd.total) && <button type="button" onClick={cd.reset} aria-label={S.cook.reset} className={`touch flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 ${light ? 'border-cream/40 text-cream' : 'border-olive text-olive'}`}><RotateCcw size={18} aria-hidden /></button>}
       </div>
     </div>
   );

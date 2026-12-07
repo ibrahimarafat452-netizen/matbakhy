@@ -60,6 +60,10 @@ export const TO_TASTE = 'حسب الذوق';
  *  the recipe's own share (Ibrahim via main 2026-12-07). */
 const up = (v: number, step: number): number => Math.ceil(v / step - 1e-9) * step;
 const QUARTER = 0.25;
+/** a tenth of a kilo or a litre: 100 g / 100 ml (Ibrahim via main 2026-12-08) */
+const HECTO = 0.1;
+/** is this remainder exactly one of the fractions the app says out loud? */
+const onFractionGrid = (rest: number): boolean => FRACTIONS.some(([v]) => Math.abs(rest - v) < 1e-6);
 
 /** How finely a thing counted by the piece may be cut (Ibrahim via main 2026-12-07): vegetables and fruit are bought and
  *  counted in halves - «ربع بصلة» is not a quantity anyone buys - eggs are whole, and a bird or a cut of meat may be a
@@ -83,7 +87,9 @@ function kitchen(q: number, unit: Unit | null, name?: string | null): { q: numbe
   // a spoon or a cup is measured in quarters and halves - «كوباية وتلت» and «0.13 كوباية» are gone
   if (u === 'tbsp' || u === 'tsp' || u === 'cup') v = Math.max(QUARTER, up(v, QUARTER));
   if (u === 'g' || u === 'ml') v = v < 10 ? Math.ceil(v) : v < 100 ? up(v, 5) : v < 500 ? up(v, 10) : up(v, 25);
-  if (u === 'kg' || u === 'l') v = Math.max(QUARTER, up(v, QUARTER));
+  // Ibrahim via main 2026-12-08 (12:54am): a kilo or a litre rounds to 100 g / 100 ml, not to a quarter - «كيلو وربع»
+  // for 1.05 kg was a 250 g jump. Still up, never below the exact amount.
+  if (u === 'kg' || u === 'l') v = Math.max(HECTO, up(v, HECTO));
   // a counted thing is cut as finely as its own kind allows: no «ثمن فرخة» and no 0.33 of a piece
   if (!u || u === 'none' || u === 'piece') { const step = pieceStep(name); v = Math.max(step, up(v, step)); }
   return { q: v, unit: u };
@@ -102,8 +108,15 @@ export function formatQuantity(q: number | null, unit: Unit | null, name?: strin
 function formatQuantityWords(q: number, unit: Unit | null, name?: string | null): string {
   const k = kitchen(q, unit, name);
   q = k.q; unit = k.unit;
+  // a kilo or a litre is on the 100 g grid now, so most amounts are not on the spoken-fraction grid at all. An amount
+  // that lands exactly on a fraction a cook says out loud keeps its words at every size («نص كيلو», «كيلو ونص»); anything
+  // else under one kilo reads in grams («٩٠٠ جرام») and anything else above one reads as a plain number («١٫٤ كيلو»),
+  // never a fraction word standing in for a different weight.
+  if ((unit === 'kg' || unit === 'l') && q < 1 - EPS && !onFractionGrid(q)) { q = Math.round(q * 1000); unit = unit === 'kg' ? 'g' : 'ml'; }
   const s = split(q);
-  if (!s) return `${Math.round(q * 100) / 100}${unit && unit !== 'none' && NOUNS[unit] ? ' ' + NOUNS[unit]!.one : ''}`; // far from any fraction: plain number
+  const rest = q - Math.floor(q + EPS);
+  if (!s || ((unit === 'kg' || unit === 'l') && rest > 1e-6 && !onFractionGrid(rest)))
+    return `${Math.round(q * 100) / 100}${unit && unit !== 'none' && NOUNS[unit] ? ' ' + NOUNS[unit]!.one : ''}`; // far from any fraction: plain number
   const { whole, frac, word, suffix } = s;
   // bare counts (piece / none): spoken words, e.g. "واحد ونص", "اتنين ونص", "نص"
   if (!unit || unit === 'none' || unit === 'piece') {
