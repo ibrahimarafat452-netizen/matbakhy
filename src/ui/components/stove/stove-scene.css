@@ -209,7 +209,11 @@
   white-space:normal;overflow:hidden;overflow-wrap:anywhere;word-break:break-word;text-overflow:clip}
 
 /* the ingredient list the cook can open from the dish sheet before starting (UX2) */
-.sheet .ingList { margin: 4px 0 0; padding: 0; list-style: none; max-height: 42vh; overflow-y: auto; border: 1px solid rgba(120,80,30,.18); border-radius: 14px; background: rgba(255,252,245,.72); }
+/* main 2026-12-07: the pill says (١١) and only ٨ rows were on screen. The list itself carried max-height:42vh with its own
+   scrollbar inside the sheet body, which already scrolls, so the last rows were clipped with no sign there was more. The
+   list has no cap of its own now: it grows in the sheet body and the body is the only thing that scrolls, so every row the
+   count names is in the list. */
+.sheet .ingList { margin: 4px 0 0; padding: 0; list-style: none; border: 1px solid rgba(120,80,30,.18); border-radius: 14px; background: rgba(255,252,245,.72); }
 .sheet .ingList li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-bottom: 1px solid rgba(120,80,30,.12); font-size: 15px; }
 .sheet .ingList li:last-child { border-bottom: 0; }
 .sheet .ingList b { color: #8a5a12; white-space: nowrap; }
