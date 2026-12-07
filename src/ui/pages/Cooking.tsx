@@ -174,7 +174,7 @@ export default function Cooking() {
   })();
   const cookRaw = step?.instruction ?? '';
   const cookStepText = UX2
-    ? (() => { const ings = recipe?.ingredients ?? []; const scaled = scaleStepText(cleanStep(cookRaw, ings), factorC); return stepsMode === 'inline' ? inlineStep(scaled, ings, factorC) : scaled; })()
+    ? (() => { const ings = recipe?.ingredients ?? []; const scaled = scaleStepText(cleanStep(cookRaw, ings), factorC); return stepsMode === 'inline' && stepNeedsAmount(cookRaw, ings, factorC) ? inlineStep(scaled, ings, factorC) : scaled; })()
     : scaleStepText(cookRaw, factorC);
   const cookIngs = recipe?.ingredients ?? [];
   const cookStepUses = UX2 && stepsMode !== 'none' && stepsMode !== 'inline' && stepNeedsAmount(cookRaw, cookIngs, factorC)
