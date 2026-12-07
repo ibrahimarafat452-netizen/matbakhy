@@ -29,7 +29,7 @@ import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
-import { activeMinutes, timeLines, waitBadge } from '../components/ux2/cookTime';
+import { activeShown, timeLines, waitBadge } from '../components/ux2/cookTime';
 import { dishTip } from '../components/ux2/dishTip';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { U } from '../components/ux2/copy';
@@ -397,7 +397,7 @@ export default function Stove() {
               <CardName text={cardTitle(r)} />
               {/* QA round 9 (via main 2026-12-05): the time the dish takes is on the card, not only inside the sheet. The
                   numbers already exist (totalTimeMinutes); no cost is shown - there is no price in the library. */}
-              {UX2 && activeMinutes(r) ? <div className="time" data-testid="card-time">{S.results.mins(activeMinutes(r))}</div> : null}
+              {UX2 && activeShown(r) ? <div className="time" data-testid="card-time">{S.results.mins(activeShown(r))}</div> : null}
               {/* item 6.3 (Ibrahim, via main 2026-12-06): the number on the card is the active time; a dish that also waits
                   says how long, and what kind of wait, in one small badge under it. No wait = one clean number, no badge. */}
               {UX2 && waitBadge(r) ? <div className="waitbadge" data-testid="card-wait">{waitBadge(r)}</div> : null}

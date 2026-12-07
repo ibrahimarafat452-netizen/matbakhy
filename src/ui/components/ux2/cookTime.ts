@@ -55,6 +55,13 @@ export async function shrinkPhoto(file: File, max = 480): Promise<string> {
 type TimeRecipe = { prepTimeMinutes?: number; cookTimeMinutes?: number; waitMinutes?: number; steps: { waitMinutes?: number; waitType?: string }[] };
 /** what the cook stands over the pot for */
 export const activeMinutes = (r: TimeRecipe) => (r.prepTimeMinutes ?? 0) + (r.cookTimeMinutes ?? 0);
+/** Ibrahim via main 2026-12-07: every time a cook reads is a multiple of five - no ١١, no ١٣, no ١٧ - and the total is the
+ *  sum of the ROUNDED parts, so the card's one number and the dish page's detail can never disagree. The raw data keeps its
+ *  own numbers (tags, the quick rule and the library tests read activeMinutes). */
+export const round5 = (n?: number): number => (n && n > 0 ? Math.max(5, Math.round(n / 5) * 5) : 0);
+export const prepShown = (r: TimeRecipe) => round5(r.prepTimeMinutes);
+export const cookShown = (r: TimeRecipe) => round5(r.cookTimeMinutes);
+export const activeShown = (r: TimeRecipe) => prepShown(r) + cookShown(r);
 /** one line per wait type, summed from the steps that carry it - the dish total is that sum */
 export function waitLines(r: TimeRecipe): { type: string; minutes: number }[] {
   const by = new Map<string, number>();
@@ -65,17 +72,24 @@ export const waitTotal = (r: TimeRecipe) => waitLines(r).reduce((a, w) => a + w.
 /** the whole time the dish takes from the cook's day */
 export const totalWithWait = (r: TimeRecipe) => activeMinutes(r) + waitTotal(r);
 const bare = (m: number) => timeLabel(m).replace('حوالي ', '');
-/** «طبخ ٧٥ دقيقة» and «تتبيل ساعة»: each line is named by the activity, never «شغل» or «انتظار» */
+/** «تحضير ٥ دقايق · طبخ ٥٥ دقيقة · تتبيل ساعة»: the dish page's detail, each line named by its activity, never «شغل» or
+ *  «انتظار». The card shows the total alone (totalLine); both read the same rounded numbers. */
 export function timeLines(r: TimeRecipe): string[] {
   const out: string[] = [];
-  const active = activeMinutes(r);
-  if (active > 0) out.push(`طبخ ${bare(active)}`);
-  for (const w of waitLines(r)) out.push(`${w.type} ${bare(w.minutes)}`);
+  const prep = prepShown(r), cook = cookShown(r);
+  if (prep) out.push(`تحضير ${bare(prep)}`);
+  if (cook) out.push(`طبخ ${bare(cook)}`);
+  for (const w of waitLines(r)) out.push(`${w.type} ${bare(round5(w.minutes))}`);
   return out;
 }
+/** the one number: prep + cook, each rounded to five first, so it equals the sum of the parts beside it */
+export const totalLine = (r: TimeRecipe): string => {
+  const a = activeShown(r);
+  return a ? `الإجمالي ${bare(a)}` : '';
+};
 /** the small badge under the card's number: «+ تتبيل ساعة», and nothing at all when the dish has no wait */
 export function waitBadge(r: TimeRecipe): string {
   const w = waitLines(r);
-  return w.length ? `+ ${w.map((x) => `${x.type} ${bare(x.minutes)}`).join(' + ')}` : '';
+  return w.length ? `+ ${w.map((x) => `${x.type} ${bare(round5(x.minutes))}`).join(' + ')}` : '';
 }
 /** shrink a photo to a small jpeg data URL so it fits in local storage */
