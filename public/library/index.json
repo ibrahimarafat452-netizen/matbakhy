@@ -13497,13 +13497,21 @@
   "name": "كفتة دجاج مشوية بالزبادي",
   "cuisine": "مصري",
   "coreIds": [
-   "minced_beef",
+   "minced_chicken",
    "onion",
    "yogurt",
    "cucumber"
   ],
   "defIds": [
    "yogurt"
+  ],
+  "alts": [
+   {
+    "for": "minced_chicken",
+    "ids": [
+     "minced_beef"
+    ]
+   }
   ],
   "reviewed": true,
   "hasContent": true,

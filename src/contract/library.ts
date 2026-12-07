@@ -24,6 +24,10 @@ export const libraryIndexEntrySchema = z.strictObject({
   /** every id the dish REQUIRES: its essential (core:true) ids plus its needed (core:false, optional:false) ids.
    *  Optional ids are never listed. Absent = coreIds only (the shipped tier carries no needed split yet). */
   reqIds: z.array(z.string().min(1).max(60)).max(60).optional(),
+  /** a dish's own accepted alternatives for a core id (Ibrahim 2026-12-07 via main): «for» is the core id the recipe
+   *  writes, «ids» the catalog ids that satisfy it in this dish. A cook holding one of them sees the dish in the 1-2
+   *  missing tier with the swap named on the card. Scoped to the dish: it never widens a swap family. */
+  alts: z.array(z.strictObject({ for: z.string().min(1).max(60), ids: z.array(z.string().min(1).max(60)).min(1).max(4) })).max(4).optional(),
   reviewed: z.boolean(),
   /** true when a full dish file ships with the static tier (public/library/dish/<id>.json); absent/false = index-only, not serveable */
   hasContent: z.boolean().optional(),
@@ -88,6 +92,8 @@ export const libraryDishSchema = z.strictObject({
   kind: z.enum(['dish', 'side', 'both']).optional(),
   /** a cured dish (فسيخ, ملوحة, مخلل): the days it needs before it is ready. Display only; cookTimeMinutes stays 0. */
   curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
+  /** the dish's own accepted alternatives for a core id, carried from the dish file into its index row (see the index schema). */
+  alts: z.array(z.strictObject({ for: z.string().min(1).max(60), ids: z.array(z.string().min(1).max(60)).min(1).max(4) })).max(4).optional(),
 });
 export type LibraryDish = z.infer<typeof libraryDishSchema>;
 

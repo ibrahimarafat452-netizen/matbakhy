@@ -112,6 +112,11 @@ export const standinFor = (e: LibraryIndexEntry, id: string, have: ReadonlySet<s
   const nm = normalizeText(nameOfId(id));
   const own = nm && e.swaps?.find((s) => { const f = normalizeText(s.for); return f === nm || f.split(' ').map(stripArticle)[0] === stripArticle(nm); });
   if (own) return { text: own.text };
+  // A dish may name its own accepted alternative for one core id (Ibrahim 2026-12-07 via main: كفتة دجاج مشوية بالزبادي is
+  // فراخ مفرومة, and لحمة مفرومة works in it too - a pair, not a replacement). The dish's own alternate beats the family,
+  // so the pair stays on the one dish the owner asked about and never widens a family.
+  const alt = e.alts?.find((a) => a.for === id)?.ids.find((x) => have.has(x));
+  if (alt) return { id: alt };
   const f = familyOf(id).find((x) => x !== id && have.has(x));
   return f ? { id: f } : undefined;
 };

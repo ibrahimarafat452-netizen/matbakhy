@@ -59,7 +59,9 @@ describe('catalog integrity', () => {
       expect(existsSync(`public/art/ing/ing-${id}.webp`), id).toBe(true);
     }
     expect(roleOf('garlic')).toBe('pantry');
-    expect(TAXONOMY.filter((t) => t.role === 'main').length).toBe(37);
+    // 38 since 2026-12-07: minced_chicken «فراخ مفرومة» joined as a main protein (Ibrahim via main), so the
+    // substitute pair with minced_beef has a name a cook can type. Was 37.
+    expect(TAXONOMY.filter((t) => t.role === 'main').length).toBe(38);
   });
   it('covers the owner-approved v6.3 catalog (2026-12-02)', () => {
     // 155 entries: 37 main + 37 pantry (garlic is pantry) + 81 typing. Every name resolves through matchCatalog.

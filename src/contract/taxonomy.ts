@@ -21,6 +21,7 @@ export const TAXONOMY: readonly TaxonomyEntry[] = [
   { id: 'chicken', nameAr: 'فراخ', category: 'protein', role: 'main' },
   { id: 'beef', nameAr: 'لحمة', category: 'protein', role: 'main' },
   { id: 'minced_beef', nameAr: 'لحمة مفرومة', category: 'protein', role: 'main' },
+  { id: 'minced_chicken', nameAr: 'فراخ مفرومة', category: 'protein', role: 'main' },
   { id: 'fish', nameAr: 'سمك', category: 'protein', role: 'main' },
   { id: 'tuna', nameAr: 'تونة', category: 'protein', role: 'main' },
   { id: 'eggs', nameAr: 'بيض', category: 'protein', role: 'main' },

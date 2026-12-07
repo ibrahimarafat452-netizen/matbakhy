@@ -142,7 +142,7 @@
  },
  "cuisine": "مصري",
  "coreIds": [
-  "minced_beef",
+  "minced_chicken",
   "onion",
   "yogurt",
   "cucumber"
@@ -154,5 +154,13 @@
  "dishType": "grill",
  "mealTypes": [
   "lunch"
+ ],
+ "alts": [
+  {
+   "for": "minced_chicken",
+   "ids": [
+    "minced_beef"
+   ]
+  }
  ]
 }

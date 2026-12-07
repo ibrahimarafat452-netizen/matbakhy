@@ -48,7 +48,7 @@ for did in order + new_ids:
         n = (ing.get('name') or '').strip()
         if n: swaps.append({'for': n, 'text': sub})
     row.update({'coreIds': d['coreIds'], 'reviewed': d['reviewed'], 'hasContent': True})
-    for k in ('kind', 'reqIds', 'curingDays'):  # written by other passes, never recomputed here
+    for k in ('kind', 'reqIds', 'curingDays', 'alts'):  # written by other passes, never recomputed here
         v = d.get(k) if d.get(k) is not None else e.get(k)
         if v is not None: row[k] = v
     if swaps: row['swaps'] = swaps[:16]

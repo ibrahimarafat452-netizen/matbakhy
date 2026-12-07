@@ -52,6 +52,9 @@ export const CATALOG: readonly Ingredient[] = [
   P('chicken', 'فراخ', ['دجاج', 'chicken', 'فرخة']),
   P('beef', 'لحمة', ['لحم', 'كندوز', 'beef', 'meat']),
   P('minced_beef', 'لحمة مفرومة', ['لحم مفروم', 'مفروم', 'ground beef', 'minced meat']),
+  // Ibrahim 2026-12-07 (via main): minced chicken is an accepted alternative to minced beef, and the other way round.
+  // The typed name «فراخ مفرومة» used to fall through to custom:فراخ مفرومة and matched nothing, so كفتة دجاج never showed.
+  P('minced_chicken', 'فراخ مفرومة', ['فرخة مفرومة', 'فراخ مفرومه', 'فرخة مفرومه', 'minced chicken', 'ground chicken']),
   P('fish', 'سمك', ['fish']),
   P('tuna', 'تونة', ['تونه', 'tuna']),
   P('eggs', 'بيض', ['بيضة', 'بيضه', 'egg', 'eggs']),
