@@ -11,7 +11,7 @@ import { DemoBadge, Pill } from '../components/ui/Chip';
 import { RollingNumber } from '../components/ui/RollingNumber';
 import { Skeleton } from '../components/ui/Skeleton';
 import { dishTip } from '../components/ux2/dishTip';
-import { saveServings } from '../components/ux2/servings';
+import { loadServings, saveServings } from '../components/ux2/servings';
 import { UX2 } from '../components/world/worldFlag';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
@@ -74,12 +74,21 @@ function RecipeDetailInner() {
   const rec = useRecipes();
   const fav = useFavorites();
   const hist = useHistory();
-  const { pushToast, servings: chosenServings, set: setStore } = useStore();
+  const { pushToast } = useStore();
   const recipe = rec.getById(id);
-  const [servings, setServings] = useState(UX2 ? chosenServings : recipe?.servings ?? 2);
-  // main 2026-12-05: the number chosen here is the number the whole app shows. It used to live only on this screen (and in
-  // the per-dish cooking copy), so /fageny and /stove kept saying «فردين» after a cook chose 3. One world, one count.
-  useEffect(() => { if (UX2 && recipe?.id) saveServings(recipe.id, servings); if (UX2) setStore({ servings }); }, [servings, recipe?.id, setStore]);
+  // Ibrahim via main 2026-12-07: every dish opens on the count it is written for, and keeps its own count. It used to open
+  // on the app-wide default («فردين»), and the choice made here was written into that global count, so the next dish opened
+  // with the previous dish's number. Now the order is: this dish's own saved count, else the recipe's own servings, else 2.
+  const [servings, setServings] = useState(() => (UX2 ? loadServings(id) ?? recipe?.servings ?? 2 : recipe?.servings ?? 2));
+  // a cold load has no recipe yet, so the recipe's own count is adopted the moment it arrives - unless this dish already has
+  // a saved count, which always wins.
+  useEffect(() => {
+    if (!UX2 || !recipe?.id) return;
+    const saved = loadServings(recipe.id);
+    setServings(saved ?? recipe.servings ?? 2);
+  }, [UX2, recipe?.id, recipe?.servings]);
+  // the per-dish copy is what the cooking page reads (Cooking.tsx:153); the app-wide count is deliberately NOT written here.
+  useEffect(() => { if (UX2 && recipe?.id) saveServings(recipe.id, servings); }, [servings, recipe?.id]);
   const quota = useQuota();
   const [busy, setBusy] = useState(false);
   const [checked, setChecked] = useState<Set<number>>(new Set());

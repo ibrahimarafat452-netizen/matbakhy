@@ -161,6 +161,14 @@ describe('formatQuantity (Egyptian Arabic)', () => {
     expect(formatQuantity(3, 'can')).toBe('3 علب');
     expect(formatQuantity(2, 'bunch')).toBe('حزمتين');
   });
+  it('pieces come in quarters, halves, three quarters and wholes - never ثمن, never a raw decimal', () => {
+    // Ibrahim via main 2026-12-07: «ثمن فرخة» and «0.33» are not cookable; the rounding goes UP so nobody is short.
+    expect(formatQuantity(0.125, 'piece')).toBe('ربع');
+    expect(formatQuantity(0.33, 'none')).toBe('نص');
+    expect(formatQuantity(0.375, 'piece')).toBe('نص');
+    expect(formatQuantity(1.1, 'piece')).toBe('واحد وربع');
+    expect(formatQuantity(0.05, 'piece')).toBe('ربع');
+  });
   it('bare counts use spoken numbers up to ten and digits above', () => {
     expect(formatQuantity(3, 'piece')).toBe('تلاتة');
     expect(formatQuantity(12, 'piece')).toBe('12');

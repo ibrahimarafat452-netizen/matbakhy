@@ -62,6 +62,9 @@ function kitchen(q: number, unit: Unit | null): { q: number; unit: Unit | null }
   if (u === 'tbsp' || u === 'tsp') v = v >= 1 ? Math.round(v * 4) / 4 : Math.max(0.25, Math.round(v * 4) / 4);
   if (u === 'g' || u === 'ml') v = v < 10 ? Math.round(v) : v < 100 ? Math.round(v / 5) * 5 : v < 500 ? Math.round(v / 10) * 10 : Math.round(v / 25) * 25;
   if (u === 'kg' || u === 'l') v = Math.round(v * 100) / 100;
+  // Ibrahim via main 2026-12-07: a counted thing comes in ربع / نص / تلات ارباع / واحد صحيح, rounded UP so a cook is never
+  // short. No «ثمن فرخة» and no 0.33 of a piece. Measured units keep their own snapping above.
+  if (!u || u === 'none' || u === 'piece') v = Math.max(0.25, Math.ceil(v * 4 - 1e-9) / 4);
   return { q: v, unit: u };
 }
 
