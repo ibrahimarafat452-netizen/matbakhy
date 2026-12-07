@@ -107,7 +107,7 @@ def load_table():
 BONE_IN = re.compile(r'فرخه|فراخ|دجاج|افخاذ|اوراك|وراك|ديك رومي|بطه|بطة|ارنب|أرنب')
 BONELESS = re.compile(r'صدور|صدر|مخلي|مخليه|غير عضم|بدون عظم|من العظم|بدون عضم|مفروم|مكعبات|شرايح|فيليه|كبد|بانيه')
 BONE_IN_KEYS = {'chicken', 'chicken_cut', 'chicken_thigh', 'duck', 'pigeon', 'rabbit', 'turkey'}
-BONE_IN_EDIBLE = 0.6
+BONE_IN_EDIBLE = 1.0  # Ibrahim via main 2026-12-07: no yield factor - every dish counts on the weight as written
 # main 2026-12-06: a whole turkey yields less than a chicken does - 4 kg dressed bird, 1880 g of cooked meat without skin,
 # 47% (USDA Food Buying Guide whole-turkey yield, cross-checked against USDA's 29% bone / 71% roast retention). The row's
 # per-100 g figures are meat-only (USDA 171481), so the yield and the row now agree instead of counting bone as meat.
@@ -121,7 +121,7 @@ EDIBLE_BY_KEY = {'turkey': 0.47,
                  'duck': 0.38,        # eg-040: 2 kg whole duck -> 760 g
                  'rabbit': 0.85}      # eg-012: 1.5 kg rabbit -> 1275 g
 # bone-in beef and lamb that is not a key of its own (ar-020, ar-023: «لحمة بالعضم»)
-EDIBLE_BY_NAME = (re.compile(r'بالعضم|بالعظم'), 0.54)
+EDIBLE_BY_NAME = (re.compile(r'بالعضم|بالعظم'), 1.0)  # Ibrahim via main 2026-12-07: no yield factor
 # Deliberately left gross, and this is a written limitation, not an oversight (main 2026-12-06):
 #   eg-052 سمك بوري  - a whole fish's bones are eaten around, not deducted
 #   eg-042 عكاوي      - the edible part is marrow and cartilage, and no source gives an honest percentage

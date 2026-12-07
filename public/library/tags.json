@@ -119,12 +119,12 @@
 "healthyCondition": "الملح نص ملعقة، ومن غير جلد",
 "healthyReason": "reviewed 2026-12-06: healthy; the rule could not score it: مكعبات مرقة: no weight for unit 'piece'",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 205,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -139,7 +139,7 @@
 "min": 75,
 "pg": 75,
 "essG": {
-"chicken_cut": 75.0
+"chicken_cut": 125.0
 },
 "nonEssG": {
 "nuts": 25.0
@@ -174,7 +174,7 @@
 "min": 95,
 "pg": 75,
 "essG": {
-"chicken_cut": 75.0
+"chicken_cut": 125.0
 },
 "nonEssG": {
 "nuts": 47.9
@@ -198,13 +198,13 @@
 "healthy": false,
 "healthyCondition": "",
 "healthyReason": "fried (وقليه), fat 32.1 g, sodium 1329 mg",
-"economy": true,
-"economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
+"economy": false,
+"economyReason": "فوق الحد للفرد: chicken_thigh 167 جم (الحد 100 جم)",
 "quick": false,
 "min": 110,
 "pg": 100,
 "essG": {
-"chicken_thigh": 100.0
+"chicken_thigh": 166.7
 },
 "nonEssG": {}
 },
@@ -244,12 +244,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1884 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 840,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -408,7 +408,7 @@
 "min": 70,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {
 "nuts": 36.0
@@ -534,12 +534,12 @@
 "healthyCondition": "",
 "healthyReason": "fat 39.8 g, saturated 19.5 g, calories 899",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_cut 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_cut 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 60,
 "pg": 180,
 "essG": {
-"chicken_cut": 180.0
+"chicken_cut": 300.0
 },
 "nonEssG": {}
 },
@@ -554,7 +554,7 @@
 "min": 120,
 "pg": 90,
 "essG": {
-"beef": 90.0
+"beef": 166.7
 },
 "nonEssG": {
 "nuts": 8.3
@@ -565,13 +565,13 @@
 "healthy": false,
 "healthyCondition": "",
 "healthyReason": "starch-based (51 g starch vs 18 g vegetable), vegetable+legume+protein 36% of weight",
-"economy": true,
-"economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
+"economy": false,
+"economyReason": "فوق الحد للفرد: chicken 150 جم (الحد 100 جم)",
 "quick": false,
 "min": 75,
 "pg": 90,
 "essG": {
-"chicken": 90.0
+"chicken": 150.0
 },
 "nonEssG": {}
 },
@@ -596,12 +596,12 @@
 "healthyCondition": "",
 "healthyReason": "saturated 10.3 g",
 "economy": false,
-"economyReason": "فوق الحد للفرد: beef 108 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: beef 200 جم (الحد 100 جم)",
 "quick": false,
 "min": 85,
 "pg": 108,
 "essG": {
-"beef": 108.0
+"beef": 200.0
 },
 "nonEssG": {}
 },
@@ -616,7 +616,7 @@
 "min": 150,
 "pg": 60,
 "essG": {
-"chicken": 60.0
+"chicken": 100.0
 },
 "nonEssG": {}
 },
@@ -686,12 +686,12 @@
 "healthyCondition": "",
 "healthyReason": "reviewed 2026-12-06: not healthy; rule said: within all limits: 361 kcal, 7.3 g fat, 2.0 g sat, 151 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 200 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 332 جم (الحد 100 جم)",
 "quick": false,
 "min": 85,
 "pg": 200,
 "essG": {
-"chicken": 199.5
+"chicken": 332.5
 },
 "nonEssG": {}
 },
@@ -719,7 +719,7 @@
 "min": 90,
 "pg": 60,
 "essG": {
-"chicken": 60.0
+"chicken": 100.0
 },
 "nonEssG": {
 "nuts": 50.0
@@ -983,12 +983,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 746 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 60,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -1350,12 +1350,12 @@
 "healthyCondition": "الملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 750 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 225 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 375 جم (الحد 100 جم)",
 "quick": false,
 "min": 465,
 "pg": 225,
 "essG": {
-"chicken": 225.0
+"chicken": 375.0
 },
 "nonEssG": {}
 },
@@ -1380,12 +1380,12 @@
 "healthyCondition": "الملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; the rule could not score it: ingredient not in the nutrition table: أعواد أسنان خشب",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 120 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 200 جم (الحد 100 جم)",
 "quick": false,
 "min": 270,
 "pg": 120,
 "essG": {
-"chicken": 120.0
+"chicken": 200.0
 },
 "nonEssG": {}
 },
@@ -1828,7 +1828,7 @@
 "min": 70,
 "pg": 60,
 "essG": {
-"chicken": 60.0
+"chicken": 100.0
 },
 "nonEssG": {}
 },
@@ -3780,12 +3780,12 @@
 "healthyCondition": "من غير مكعب مرقة، والملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 901 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 120 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 200 جم (الحد 100 جم)",
 "quick": false,
 "min": 95,
 "pg": 120,
 "essG": {
-"chicken": 120.0
+"chicken": 200.0
 },
 "nonEssG": {}
 },
@@ -4002,12 +4002,12 @@
 "healthyCondition": "قلل السمن والزبدة لنص",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 726 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 80,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4017,12 +4017,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 795 mg, starch-based (102 g starch vs 28 g vegetable), vegetable+legume+protein 42% of weight",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 85,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4047,12 +4047,12 @@
 "healthyCondition": "قلل السمن والزبدة لنص",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 717 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 145,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4062,12 +4062,12 @@
 "healthyCondition": "قلل السمن والزبدة لنص",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 725 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 55,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4077,12 +4077,12 @@
 "healthyCondition": "قلل السمن والزبدة لنص",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 730 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 70,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4349,12 +4349,12 @@
 "healthyCondition": "التقلية ملعقة سمن صغيرة، والملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: fried (تقليه), sodium 742 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 60,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4469,12 +4469,12 @@
 "healthyCondition": "قلل السمن والزبدة لنص",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 735 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 65,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4673,12 +4673,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 703 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 116 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 193 جم (الحد 100 جم)",
 "quick": false,
 "min": 135,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {}
 },
@@ -4688,12 +4688,12 @@
 "healthyCondition": "",
 "healthyReason": "fat 25.7 g, sodium 958 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 116 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 193 جم (الحد 100 جم)",
 "quick": false,
 "min": 70,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {}
 },
@@ -4871,12 +4871,12 @@
 "healthyCondition": "الملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: starch-based (122 g starch vs 119 g vegetable)",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 144 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 240 جم (الحد 100 جم)",
 "quick": false,
 "min": 95,
 "pg": 144,
 "essG": {
-"chicken": 144.0
+"chicken": 240.0
 },
 "nonEssG": {}
 },
@@ -4901,12 +4901,12 @@
 "healthyCondition": "",
 "healthyReason": "fat 37.2 g, sodium 1162 mg, calories 840",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 90,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -4976,12 +4976,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 757 mg, calories 793",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 80,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5006,12 +5006,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 762 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 70,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5021,12 +5021,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 725 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 80,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5036,12 +5036,12 @@
 "healthyCondition": "الملح نص ملعقة، ومن غير جلد",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 793 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 90,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5126,12 +5126,12 @@
 "healthyCondition": "الملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 740 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 60,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5235,12 +5235,12 @@
 "healthyCondition": "الملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 726 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 135,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5297,12 +5297,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 722 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 75,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5312,12 +5312,12 @@
 "healthyCondition": "من غير جلد، والزيت ملعقتين",
 "healthyReason": "within all limits: 423 kcal, 19.8 g fat, 4.4 g sat, 691 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 116 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 193 جم (الحد 100 جم)",
 "quick": false,
 "min": 70,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {}
 },
@@ -5434,12 +5434,12 @@
 "healthyCondition": "",
 "healthyReason": "starch-based (102 g starch vs 48 g vegetable)",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 116 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 193 جم (الحد 100 جم)",
 "quick": false,
 "min": 70,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {}
 },
@@ -5575,12 +5575,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 724 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 116 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 193 جم (الحد 100 جم)",
 "quick": false,
 "min": 65,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {}
 },
@@ -5633,12 +5633,12 @@
 "healthyCondition": "الملح نص ملعقة",
 "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 727 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 60,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -5834,12 +5834,12 @@
 "healthyCondition": "",
 "healthyReason": "fat 27.0 g, sodium 1336 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 150 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 250 جم (الحد 100 جم)",
 "quick": false,
 "min": 75,
 "pg": 150,
 "essG": {
-"chicken": 150.0
+"chicken": 250.0
 },
 "nonEssG": {}
 },
@@ -5849,12 +5849,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1005 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 150 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 250 جم (الحد 100 جم)",
 "quick": false,
 "min": 75,
 "pg": 150,
 "essG": {
-"chicken": 150.0
+"chicken": 250.0
 },
 "nonEssG": {}
 },
@@ -6910,7 +6910,7 @@
 "min": 90,
 "pg": 120,
 "essG": {
-"chicken_cut": 120.0
+"chicken_cut": 200.0
 },
 "nonEssG": {
 "cream": 72.0
@@ -7174,7 +7174,7 @@
 "min": 60,
 "pg": 150,
 "essG": {
-"chicken_thigh": 150.0
+"chicken_thigh": 250.0
 },
 "nonEssG": {
 "sesame": 0.8
@@ -7262,12 +7262,12 @@
 "healthyCondition": "",
 "healthyReason": "within all limits: 392 kcal, 14.3 g fat, 3.8 g sat, 142 mg sodium, 1.4 g added sugar per serving",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 120 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 200 جم (الحد 100 جم)",
 "quick": false,
 "min": 65,
 "pg": 127,
 "essG": {
-"chicken_thigh": 120.0,
+"chicken_thigh": 200.0,
 "fish": 6.7
 },
 "nonEssG": {}
@@ -7433,12 +7433,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1277 mg, starch-based (102 g starch vs 28 g vegetable)",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 150 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 250 جم (الحد 100 جم)",
 "quick": false,
 "min": 60,
 "pg": 150,
 "essG": {
-"chicken": 150.0
+"chicken": 250.0
 },
 "nonEssG": {}
 },
@@ -7463,12 +7463,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1718 mg, starch-based (102 g starch vs 59 g vegetable), vegetable+legume+protein 37% of weight",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 116 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 193 جم (الحد 100 جم)",
 "quick": false,
 "min": 80,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {}
 },
@@ -7478,12 +7478,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1306 mg, starch-based (102 g starch vs 44 g vegetable)",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 65,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -7508,12 +7508,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1283 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 120 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 200 جم (الحد 100 جم)",
 "quick": false,
 "min": 65,
 "pg": 120,
 "essG": {
-"chicken": 120.0
+"chicken": 200.0
 },
 "nonEssG": {}
 },
@@ -7538,12 +7538,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1293 mg, starch-based (76 g starch vs 31 g vegetable), vegetable+legume+protein 50% of weight",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 116 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 193 جم (الحد 100 جم)",
 "quick": false,
 "min": 130,
 "pg": 116,
 "essG": {
-"chicken_thigh": 115.8
+"chicken_thigh": 193.0
 },
 "nonEssG": {}
 },
@@ -7558,7 +7558,7 @@
 "min": 75,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {
 "nuts": 18.0
@@ -7570,12 +7570,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 1289 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 150 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 250 جم (الحد 100 جم)",
 "quick": false,
 "min": 75,
 "pg": 150,
 "essG": {
-"chicken": 150.0
+"chicken": 250.0
 },
 "nonEssG": {}
 },
@@ -7659,12 +7659,12 @@
 "healthyCondition": "",
 "healthyReason": "starch-based (100 g starch vs 95 g vegetable)",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 144 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 240 جم (الحد 100 جم)",
 "quick": false,
 "min": 120,
 "pg": 144,
 "essG": {
-"chicken": 144.0
+"chicken": 240.0
 },
 "nonEssG": {}
 },
@@ -7788,12 +7788,12 @@
 "healthyCondition": "",
 "healthyReason": "sodium 716 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken 180 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken 300 جم (الحد 100 جم)",
 "quick": false,
 "min": 65,
 "pg": 180,
 "essG": {
-"chicken": 180.0
+"chicken": 300.0
 },
 "nonEssG": {}
 },
@@ -7803,12 +7803,12 @@
 "healthyCondition": "",
 "healthyReason": "fat 30.7 g, sodium 804 mg",
 "economy": false,
-"economyReason": "فوق الحد للفرد: chicken_thigh 150 جم (الحد 100 جم)",
+"economyReason": "فوق الحد للفرد: chicken_thigh 250 جم (الحد 100 جم)",
 "quick": false,
 "min": 140,
 "pg": 150,
 "essG": {
-"chicken_thigh": 150.0
+"chicken_thigh": 250.0
 },
 "nonEssG": {}
 },
