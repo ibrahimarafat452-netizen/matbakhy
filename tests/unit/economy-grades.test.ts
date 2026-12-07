@@ -41,6 +41,20 @@ describe('economy = ingredient grades', () => {
     expect(economyOk({ economy: true, essG: {}, nonEssG: { nuts: 1 } }, new Set(['nuts']))).toBe(false);
   });
 
+  it('Ibrahim 2026-12-07: a picked protein does not excuse 250 g, and a cut counts as the bird he picked', () => {
+    // his two examples from the live screen: شيش طاووق 250 g a person and كبسة 180 g were both served under «اقتصادية»
+    // because the cook had picked «فراخ». Both must be out now, whether or not he picked chicken.
+    const picked = new Set(['chicken', 'tomato', 'onion', 'rice', 'bread']);
+    expect(economyOk({ economy: true, essG: { chicken_thigh: 250 }, nonEssG: {} }, picked)).toBe(false);
+    expect(economyOk({ economy: true, essG: { chicken_cut: 180 }, nonEssG: {} }, picked)).toBe(false);
+    expect(economyOk({ economy: true, essG: { chicken: 225 }, nonEssG: {} }, picked)).toBe(false);
+    // under the limit, and the cut is covered by the bird he picked
+    expect(economyOk({ economy: true, essG: { chicken_breast: 72.5 }, nonEssG: {} }, picked)).toBe(true);
+    expect(economyOk({ economy: true, essG: { chicken: 90 }, nonEssG: {} }, picked)).toBe(true);
+    // an expensive protein he did not pick is out whatever its weight: he would have to buy it
+    expect(economyOk({ economy: true, essG: { beef: 90 }, nonEssG: {} }, picked)).toBe(false);
+  });
+
   it('butter and ghee never count: neither list carries them', () => {
     // a dish whose only fat is ghee has no expensive line at all, so the tag is true and the fridge test leaves it alone
     const ghee = tags.filter((t) => t.economy && !Object.keys(t.nonEssG ?? {}).length && !Object.keys(t.essG ?? {}).length);
