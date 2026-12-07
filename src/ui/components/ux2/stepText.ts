@@ -11,6 +11,10 @@ import { norm, wordsOf, stepIngredients } from './stepIngredients';
  *  short ingredient alternative («أو أوراك»), or when it names a food the dish actually uses («من غير جبنة جواه»). Anything else goes. */
 
 const THERMO = /ترمومتر|ميزان حرارة/;
+/** main 2026-12-07: «74 درجة» is thermometer talk too when the word itself sat in a parenthesis that went. An oven runs 150-250,
+ *  a meat probe 60-90, so only the probe range is a thermometer reading. Nothing is put in its place: no doneness claim is added. */
+const PROBE_DEG = /(?:^|[^\d٠-٩])(?:6\d|7\d|8\d)\s*درجة/;
+const isThermo = (c: string) => THERMO.test(c) || PROBE_DEG.test(c);
 const MEASURE = /[0-9٠-٩]|كوب|كوباية|كوبايات|ملعقة|معلقة|معالق|دقيقة|دقايق|دقائق|ساعة|ساعات|جرام|كيلو|مللي|لتر|نص|ربع|شوية|رشة/;
 const PAREN = /[\(\（]([^)\）]*)[\)\）]/g;
 
@@ -37,7 +41,14 @@ function keepParen(content: string, ingredients: LineIngredient[]): boolean {
 
 /** The step as the cook should read it: no procedural asides, no thermometer, no empty punctuation left behind. */
 export function cleanStep(text: string, ingredients: LineIngredient[] = []): string {
-  const kept = clauses(text).filter((c) => !THERMO.test(c));
+  // a parenthesis that holds the thermometer next to a real alternative keeps the alternative:
+  // «(لو عندك ترمومتر 180 درجة، أو طرف معلقة خشب ...)» -> «(أو طرف معلقة خشب ...)»
+  const repaired = text.replace(PAREN, (m, inner: string) => {
+    if (!isThermo(inner)) return m;
+    const rest = inner.split(/،\s*/).filter((part: string) => !isThermo(part)).join('، ').trim();
+    return rest ? `(${rest})` : '';
+  });
+  const kept = clauses(repaired).filter((c) => !isThermo(c));
   const out = kept
     .map((c) => c.replace(PAREN, (m, inner: string) => (keepParen(inner, ingredients) ? m : '')).replace(/\s{2,}/g, ' '))
     .join(' ')
