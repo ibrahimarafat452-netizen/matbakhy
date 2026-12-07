@@ -11,23 +11,6 @@ import { norm, wordsOf, stepIngredients } from './stepIngredients';
  *  short ingredient alternative («أو أوراك»), or when it names a food the dish actually uses («من غير جبنة جواه»). Anything else goes. */
 
 const THERMO = /ترمومتر|ميزان حرارة/;
-/** «74 درجة» is thermometer talk too when the word itself was in a parenthesis that went: an oven is 150-250, a meat probe is 60-90. */
-const PROBE_DEG = /(?:^|[^\d٠-٩])(?:6\d|7\d|8\d)\s*درجة/;
-const isThermo = (c: string) => THERMO.test(c) || PROBE_DEG.test(c);
-/** main 2026-12-07: removing the thermometer is a swap, never a deletion - a cook still needs to know when the bird is done.
- *  The swap only ever goes where a doneness test was already missing; the 221 meat dishes that never had a test get nothing added. */
-const SENSORY = /العصارة|العصير|صافي|صافيه|ابيض|أبيض|وردي|العضم|العظم|الشوكة|الشوكه|يتفكك|سايب العضم/;
-const PROTEINS: Array<{ words: string[]; text: string }> = [
-  { words: ['فراخ', 'فرخة', 'دجاج', 'دجاجة'], text: 'استوت لما العصارة تطلع صافية واللحم يبقى أبيض من جوه جنب العظم' },
-  { words: ['بط', 'بطة'], text: 'استوت لما العصارة تطلع صافية واللحم يبقى داكن طري وسايب العضم' },
-  { words: ['حمام', 'حمامة'], text: 'استوت لما العصارة تطلع صافية واللحم يبقى طري وسايب العضم' },
-  { words: ['لحمة', 'لحم', 'بتلو', 'ضاني', 'ضأن', 'كندوز'], text: 'استوت لما اللحمة تتفكك بالشوكة والعصارة تطلع صافية' },
-  { words: ['سمك', 'سلمون', 'جمبري', 'بلطي', 'بوري'], text: 'استوى لما اللحم يتفصل بالشوكة ويبقى معتم مش شفاف' },
-];
-function donenessFor(ingredients: LineIngredient[]): string | null {
-  const names = ingredients.map((i) => i.name).join(' ');
-  return PROTEINS.find((p) => p.words.some((w) => names.includes(w)))?.text ?? null;
-}
 const MEASURE = /[0-9٠-٩]|كوب|كوباية|كوبايات|ملعقة|معلقة|معالق|دقيقة|دقايق|دقائق|ساعة|ساعات|جرام|كيلو|مللي|لتر|نص|ربع|شوية|رشة/;
 const PAREN = /[\(\（]([^)\）]*)[\)\）]/g;
 
@@ -54,23 +37,8 @@ function keepParen(content: string, ingredients: LineIngredient[]): boolean {
 
 /** The step as the cook should read it: no procedural asides, no thermometer, no empty punctuation left behind. */
 export function cleanStep(text: string, ingredients: LineIngredient[] = []): string {
-  // a parenthesis that holds the thermometer next to a real alternative keeps the alternative:
-  // «(لو عندك ترمومتر 180 درجة، أو طرف معلقة خشب ...)» -> «(أو طرف معلقة خشب ...)»
-  const noThermoParen = text.replace(PAREN, (m, inner: string) => {
-    if (!isThermo(inner)) return m;
-    const rest = inner.split(/،\s*/).filter((part: string) => !isThermo(part)).join('، ').trim();
-    return rest ? `(${rest})` : '';
-  });
-  const all = clauses(noThermoParen);
-  const withoutThermo = all.filter((c) => !isThermo(c));
-  const restText = withoutThermo.join(' ');
-  const swapped = all.map((c) => {
-    if (!isThermo(c)) return c;
-    if (SENSORY.test(restText)) return ''; // the step already says how to tell it is done
-    const done = donenessFor(ingredients);
-    return done ? `${done}.` : '';
-  });
-  const out = swapped
+  const kept = clauses(text).filter((c) => !THERMO.test(c));
+  const out = kept
     .map((c) => c.replace(PAREN, (m, inner: string) => (keepParen(inner, ingredients) ? m : '')).replace(/\s{2,}/g, ' '))
     .join(' ')
     .replace(/\s+([،.؛])/g, '$1')
@@ -80,6 +48,7 @@ export function cleanStep(text: string, ingredients: LineIngredient[] = []): str
     .trim();
   return out || text.trim();
 }
+
 
 /** Ibrahim via main 2026-12-07: «واحد بصل» is not how a cook talks. A bare count of one, two or three pieces becomes the counted
  *  phrase a person would say - «بصلة», «بصلتين», «٣ حبات حبهان» - and only from four up does a number sit next to a noun. Spices
