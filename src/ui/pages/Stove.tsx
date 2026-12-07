@@ -31,9 +31,11 @@ import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
 import { activeShown, timeLines, waitBadge } from '../components/ux2/cookTime';
 import { loadServings } from '../components/ux2/servings';
+import { pantryStore } from '@/services/storage';
 import { HEALTHY_UI } from '@/lib/library/healthyGate';
 import { dishTip } from '../components/ux2/dishTip';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
+import { groupIngredients } from '../components/ux2/ingredientGroups';
 import { U } from '../components/ux2/copy';
 import '../components/stove/stove-scene.css';
 
@@ -503,8 +505,15 @@ export default function Stove() {
           )}
           {UX2 && ingOpen && (
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
-              {recipe.ingredients.map((ing, k) => (
-                <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b></li>
+              {groupIngredients(recipe.ingredients, st.selection.map((x) => x.id), pantryStore.load()).map((g) => (
+                <li key={g.key} className="ingGrp">
+                  {g.key === 'all' ? null : <div className="grpH">{g.key === 'have' ? U.stove.have : g.key === 'pantry' ? S.detail.pantry : U.stove.missing}</div>}
+                  <ul>
+                    {g.items.map((ing, k) => (
+                      <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b></li>
+                    ))}
+                  </ul>
+                </li>
               ))}
             </ul>
           )}
