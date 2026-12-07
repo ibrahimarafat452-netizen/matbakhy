@@ -125,17 +125,9 @@ export default function Stove() {
   // how many dishes the server's first answer held: those keep the server's spread order (main 2026-12-05)
   const [spreadEnd, setSpreadEnd] = useState(0);
   useEffect(() => { if (st.round === 0) setSpreadEnd(st.results.length); }, [st.round, st.results.length]);
-  // main 2026-12-05: the dish name is the one thing the cook must be able to read. A name that fits three lines at the normal
-  // size keeps it; a long one steps down in half-points to a 14px floor. Only below the floor does the clamp cut a name.
-  useEffect(() => {
-    document.querySelectorAll<HTMLElement>('.stove-stage .dish .nm').forEach((el) => {
-      el.style.fontSize = '';
-      for (let fs = 15.5; fs >= 14; fs -= 0.5) {
-        el.style.fontSize = `${fs}px`;
-        if (el.scrollHeight <= el.clientHeight + 1) break;
-      }
-    });
-  }, [st.results, off, spreadEnd]);
+  // Ibrahim 2026-12-07 (approved mock-up): one name size on every card - 12.5px, two lines, then an ellipsis. The old
+  // per-card step-down (15.5px down to 14px until the name fit) is gone on purpose: it gave three cards three type sizes,
+  // which is what made the row look uneven. Nothing else changed.
   // main 2026-12-05: a filter that leaks is worse than no filter. The chips are enforced where a page enters the store
   // (useRecipes), but a page restored from sessionStorage - or served before the chip went on - never passed through it.
   // QA caught exactly that on staging: «كاري دجاج» wd-021, economy=false, on the stove with «اقتصادية» on.
