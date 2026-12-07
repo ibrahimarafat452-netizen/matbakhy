@@ -60,7 +60,7 @@ export default function FoodMapWorld() {
       </header>
       {/* Sheet state machine (QA round 9): while a sheet is open the map layer is inert, so a tap that misses the
           card (the veil is capped at 430px on a wide viewport) can never open a second sheet underneath. */}
-      <div className="fm-map" ref={box} style={{ height: MAP_PX_H * k + 128 }} inert={sel ? true : undefined}>
+      <div className="fm-map" ref={box} style={{ height: MAP_PX_H * k }} inert={sel ? true : undefined}>
         <img className="fm-slice" src="/art/map/map-1.webp" alt="" width={MAP_W} height={TOP_H} style={{ top: 0, height: TOP_H * k }} draggable={false}/>
         <img className="fm-slice" src="/art/map/map-2.webp" alt="" width={MAP_W} height={TOT_H - TOP_H} style={{ top: TOP_H * k, height: (TOT_H - TOP_H) * k }} draggable={false}/>
         <svg className="fm-trail" viewBox={`0 0 ${MAP_W} ${MAP_PX_H}`} preserveAspectRatio="none" aria-hidden>
@@ -75,8 +75,11 @@ export default function FoodMapWorld() {
           const labTop = Math.round(R + CH / 2 + 12); const right = d.cx > MAP_W / 2;
           // main 2026-12-04: the badge number sat on the plate rim and read as empty at the last stop; push it clear of the art
           const badge = Math.round(0.707 * (PLATE_W / 2 + 34) * k + 26);
+          // Ibrahim 2026-12-07 (approved mock-up): the frame ends with the art, so the last stop's plate and its label are
+          // lifted enough to sit inside the drawing instead of hanging over its edge.
+          const lift = i === MAP_DISHES.length - 1 ? Math.round(56 * k + 40) : 0;
           return (
-            <button key={d.id} type="button" className={`fm-dish${isNext ? ' is-next' : ''}${done ? ' is-done' : ''}`} style={{ left, top: Math.round(d.cy * k - R), width: Bw, height: labTop + 96, animationDelay: `${0.05 + i * 0.12}s` }} onClick={(e) => open(d, e.timeStamp)} aria-label={`${d.gov}، ${d.dish}. افتح الحكاية`}>
+            <button key={d.id} type="button" className={`fm-dish${isNext ? ' is-next' : ''}${done ? ' is-done' : ''}`} style={{ left, top: Math.round(d.cy * k - R) - lift, width: Bw, height: labTop + 96, animationDelay: `${0.05 + i * 0.12}s` }} onClick={(e) => open(d, e.timeStamp)} aria-label={`${d.gov}، ${d.dish}. افتح الحكاية`}>
               {isNext && <span className="fm-halo" style={{ width: C * 1.5, height: C * 1.5, left: px - C * 0.75, top: R - C * 0.75 }} aria-hidden />}
               <img className="fm-plate" src={`/art/map/dish-${d.id}.webp`} alt="" width={288} height={288} style={{ width: C, height: CH, left: px - C / 2, top: R - CH / 2 }} draggable={false}/>
               {isNext
