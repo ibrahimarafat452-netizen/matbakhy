@@ -33,7 +33,6 @@ import { shareDishLink } from '../components/ux2/shareDish';
 import { isDishLinkId } from './dishLinkId';
 import { blip, hasArabicVoice, speak, stopSpeech, voicesReady } from '../components/ux2/sound';
 import { scaleStepText } from '@/lib/recipe-engine/scaleQty';
-import { stepIngredients } from '../components/ux2/stepIngredients';
 import { cleanStep, splitStepSentences } from '../components/ux2/stepText';
 import { isMissing } from '../components/ux2/ingredientStatus';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
@@ -41,7 +40,7 @@ import { pickHandArt } from '../components/cook/hands';
 import '../components/cook/cook-fx.css';
 
 /** One step: spot art on a cream tile (steam above it, a saffron glow under it while the step timer runs), the instruction, the timer. The art is decoration and never blocks cooking. */
-function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seconds?: number; uses?: string[]; cueSlot?: React.ReactNode; timer: ReturnType<typeof useStepTimer> }) {
+function StepBlock({ text, seconds, cueSlot, timer }: { text: string; seconds?: number; cueSlot?: React.ReactNode; timer: ReturnType<typeof useStepTimer> }) {
   const cd = timer;
   const ringRef = useRef<HTMLDivElement>(null);
   const art = pickHandArt(text);
@@ -54,7 +53,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       <div className="w-full pb-1">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
-      <div className={`flex w-full items-start justify-between gap-2 ${seconds && (text.length > 120 || (uses?.length ?? 0) > 0) ? 'hidden' : text.length > 240 ? 'mb-1 mt-0' : 'mb-3 mt-1'}`}>
+      <div className={`flex w-full items-start justify-between gap-2 ${seconds && text.length > 200 ? 'hidden' : text.length > 240 ? 'mb-1 mt-0' : 'mb-3 mt-1'}`}>
         <div className={`relative ${text.length > 240 ? 'h-[52px] w-[52px]' : 'h-[72px] w-[72px]'}`} aria-hidden>
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width={text.length > 240 ? 40 : 56} height={text.length > 240 ? 40 : 56} focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
@@ -73,9 +72,8 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
         {/* Ibrahim via main 2026-12-07: short sentences with room to breathe - one line of text per sentence, a clear gap between
             them, and a measure a cook can follow standing up. Never one solid block. */}
         <p className="relative flex max-w-[30ch] flex-col gap-2 text-start font-medium text-[1.375rem] leading-[1.5] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{splitStepSentences(text).map((line, k) => <span key={k} className="block">{line}</span>)}</p>
-        {/* Ibrahim via main 2026-12-07 (11:23pm): the amounts go back to exactly the shape they shipped in - the same chip list,
-            same classes, same sizes - not a text line written under the step. Restored by the letter from 342d233. */}
-        {uses && uses.length ? <ul className={`relative ${text.length > 240 ? 'mt-1.5 gap-1.5' : text.length > 150 ? 'mt-2 gap-2' : 'mt-3 gap-2'} flex flex-wrap`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full ${text.length > 240 ? 'px-2 py-0.5 text-[0.8125rem]' : 'px-3 py-1 text-[0.9375rem]'} ${UX2 ? 'bg-white/25 text-white' : 'text-cream/90 bg-cream/15'}`}>{u}</li>)}</ul> : null}
+        {/* Ibrahim via main 2026-12-08 (12:23am): no ingredients under a step at all. The step screen is the steps; the amounts
+            live in the «المكونات» pill at the top and open only if the cook asks. The chip list is gone from this screen. */}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
@@ -170,7 +168,6 @@ export default function Cooking() {
    *  same chip list as always. The procedural parentheses and the thermometer are cleaned at render time for the whole library. */
   const cookRaw = step?.instruction ?? '';
   const cookStepText = UX2 ? scaleStepText(cleanStep(cookRaw, recipe?.ingredients ?? []), factorC) : scaleStepText(cookRaw, factorC);
-  const cookStepUses = UX2 ? stepIngredients(cookRaw, recipe?.ingredients ?? [], factorC) : undefined;
   const spoken = step ? scaleStepText(step.instruction, factorC) : '';
   useEffect(() => { if (UX2 && prefs.voice && arVoice && spoken) speak(spoken); else stopSpeech(); }, [spoken, prefs.voice, arVoice]);
   useEffect(() => () => stopSpeech(), []);
@@ -318,9 +315,9 @@ export default function Cooking() {
             </motion.div>
           ) : (
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
-              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className="relative flex min-h-0 flex-1 touch-pan-y flex-col justify-start pb-2 pt-2">
+              custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className={`relative flex min-h-0 flex-1 touch-pan-y flex-col ${cookStepText.length <= 120 && !timerSeconds ? 'justify-center' : 'justify-start'} pb-2 pt-2`}>
               <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
-              <StepBlock key={i} text={cookStepText} seconds={timerSeconds} timer={timer} uses={cookStepUses} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
+              <StepBlock key={i} text={cookStepText} seconds={timerSeconds} timer={timer} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
             </motion.div>
           )}
         </AnimatePresence>
