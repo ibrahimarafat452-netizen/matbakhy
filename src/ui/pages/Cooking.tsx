@@ -9,7 +9,7 @@ import { stoveCardImage } from '../mock/images';
 import { Camera, Share2 } from 'lucide-react';
 import { MascotCue } from '../components/mascot/MascotCue';
 import { ownTip } from '../components/ux2/dishTip';
-import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -52,7 +52,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       <div className="w-full pb-1">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
-      <div className={`flex w-full items-start justify-between gap-2 ${text.length > 150 ? 'mb-2 mt-0' : 'mb-3 mt-1'}`}>
+      <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
         <div className="relative h-[72px] w-[72px]" aria-hidden>
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
@@ -65,8 +65,13 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       </div>
       {/* owner 2026-12-05 (via main, two screenshots): no dark panel/frame around the step text and its ingredient chips; the chips keep their own darker fill. */}
       <div className="relative">
-        <p className={`relative font-medium ${text.length > 240 ? 'text-[1.28125rem] leading-[1.3]' : text.length > 150 ? 'text-[1.4375rem] leading-[1.34]' : text.length > 95 ? 'text-[1.625rem] leading-[1.5]' : 'text-[1.875rem] leading-[1.5]'}`}>{text}</p>
-        {uses && uses.length ? <ul className={`relative ${text.length > 240 ? 'mt-1.5 gap-1.5' : text.length > 150 ? 'mt-2 gap-2' : 'mt-3 gap-2'} flex flex-wrap`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full ${text.length > 240 ? 'px-2 py-0.5 text-[0.8125rem]' : 'px-3 py-1 text-[0.9375rem]'} ${UX2 ? 'bg-white/25 text-white' : 'text-cream/90 bg-cream/15'}`}>{u}</li>)}</ul> : null}
+        {/* Ibrahim via main 2026-12-07 (9:04pm): one shape for every step, not one per length - the text is right aligned
+            (RTL) in a short measure at a size a cook can read standing at the stove, the same 22px on a narrow phone and
+            24px above it. The four sizes the length used to pick are gone. */}
+        <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.65] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
+        {/* Ibrahim via main 2026-12-07: the amounts are one compact line joined by «·», not a row of chips - nothing here
+            competes with the timer for weight. It wraps to a second line only when it cannot fit; it is never cut. */}
+        {uses && uses.length ? <p aria-label="المكونات" className="relative mt-2 max-w-[30ch] text-start text-[0.9375rem] leading-[1.5] text-cream/80">{uses.join(' · ')}</p> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
@@ -74,17 +79,12 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
           reaches it, and a small «التايمر تحت» pill above it makes it obvious there is a timer down there. */}
       </div>
       {seconds ? (
-        <>
-          {/* main 2026-12-05: text, then the chip, then the ring, with designer spacing rather than a full line's worth.
-              At 390 a seven-line instruction left the ring sliced by the fixed bottom bar at rest (QA capture), so the
-              gaps are tighter and a long step gets a smaller ring instead of one the bar cuts. */}
-          <div className="mt-1 flex shrink-0 justify-center">
-            <button type="button" onClick={() => ringRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} className="touch inline-flex items-center gap-1 rounded-full border border-cream/30 bg-[rgba(41,40,32,0.55)] px-3 py-1 text-[0.8125rem] font-medium text-cream/85">
-              {S.cook.timerBelow}<ChevronDown size={14} aria-hidden />
-            </button>
-          </div>
-          <div ref={ringRef} className="mt-1 flex shrink-0 justify-center pb-1"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : text.length > 120 ? 104 : 160} stroke={window.innerWidth <= 360 ? 8 : text.length > 120 ? 6 : 9} light /></div>
-        </>
+        /* Ibrahim via main 2026-12-07: the timer is its own action under the step - a hairline, the word «المؤقت», then the
+           ring - never a chip between the amounts, and one size for every step. */
+        <div ref={ringRef} className="mt-4 w-full shrink-0 border-t border-cream/20 pt-3">
+          <p className="mb-2 text-start text-[0.8125rem] font-bold text-cream/70">{U.cook.timerLabel}</p>
+          <div className="flex justify-start"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : 160} stroke={window.innerWidth <= 360 ? 8 : 9} light /></div>
+        </div>
       ) : null}
     </div>
   );
