@@ -32,6 +32,10 @@ export const U = {
     sundusOffer: 'مفيش عاجبك؟ نعمل لك أكلة جديدة',
     // Ibrahim 2026-12-07 (via main): a failed Sundus round never hides the arrow and never leaves the screen silent
     retry: 'حاول تاني', challenge: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني',
+    // Ibrahim 2026-12-07: after two failed checks in one session the app stops asking, and says so with a way forward
+    challengeBlocked: 'مش قادر أتأكد منك دلوقتي',
+    challengeLater: 'جرّب تاني بعد شوية',
+    searchDish: 'ابحث عن أكلة',
     quotaLine: 'اقتراحات النهارده خلصت، وبعد نص الليل بترجع من الأول.',
     busy: 'لحظة',
     // owner-approved 2026-12-05: a filter that found nothing says so in plain words instead of a vague note

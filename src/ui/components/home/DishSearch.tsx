@@ -12,6 +12,7 @@ import { useDishAi } from '../../hooks/useDishAi';
 import { useQuota } from '../../hooks/useQuota';
 import { libraryRecipeById } from '../ux2/pickDish';
 import { HOME_COPY } from './homeCopy';
+import { challengeBlocked, noteChallengeFail } from '../../lib/challengeSession';
 
 const C = HOME_COPY.dish;
 const rowCls = 'touch flex min-h-12 w-full items-center rounded-2xl border border-line/50 bg-cream/70 px-4 text-start text-base font-bold text-olive active:scale-[0.99]';
@@ -45,6 +46,8 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   // Ibrahim 2026-12-07 (via main): a failed human check gets its own line, one retry button and a waiting state - never the
   // generic «سندس مقدرتش تجهّزها» and never mixed with the daily-quota line.
   const [challenge, setChallenge] = useState(false);
+  // Ibrahim 2026-12-07: two failed checks in this session and the search stops asking for one (see challengeSession.ts)
+  const [blocked, setBlocked] = useState(() => challengeBlocked());
   const [lastAsk, setLastAsk] = useState('');
   const [descOpen, setDescOpen] = useState(false);
   const [desc, setDesc] = useState('');
@@ -89,6 +92,8 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
   // main 2026-12-06 (Ibrahim): the description she writes is what Sundus cooks from. The typed search word rides along as
   // the name so the library's own name match still gets its chance first.
   const askAi = async (description?: string) => {
+    // Ibrahim 2026-12-07: once two checks have failed in this session the app never asks for another one - it says so
+    if (blocked) { setBlocked(true); return; }
     if (busy) return;
     setBusy('ai'); setMsg(null);
     const desc = (description ?? '').trim().slice(0, 200);
@@ -114,7 +119,7 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
     } catch (e) {
       // the check failing says so; the allowance running out keeps its own line; neither is «سندس مقدرتش تجهّزها»
       const f = askFailure(e);
-      if (f === 'challenge') { setChallenge(true); setMsg(null); }
+      if (f === 'challenge') { setMsg(null); if (noteChallengeFail() >= 2) { setChallenge(false); setBlocked(true); } else setChallenge(true); }
       else if (f === 'burst') { setChallenge(false); setMsg(C.busy); }
       else if (f === 'quota') { setChallenge(false); setAiOut(true); setQuotaNote(true); setMsg(null); }
       else { setChallenge(false); setMsg(C.fail); }
@@ -141,7 +146,13 @@ export function DishSearch({ autoFocus = false, onToFridge }: { autoFocus?: bool
       {quotaNote && <p role="status" className="mt-2 text-sm font-bold leading-relaxed text-ink-soft" data-testid="dish-quota-note">{C.quotaInline}</p>}
       {/* Ibrahim 2026-12-07 (via main): the human check failing says exactly that, with one retry that re-sends the same words
           and a visible wait while it runs (the check takes 18-25 s). It never borrows the quota line's words. */}
-      {challenge && (
+      {blocked && (
+        <div className="mt-3 rounded-2xl border-2 border-[#B4781F]/70 bg-cream/70 p-3" role="status" data-testid="dish-challenge-blocked">
+          <p className="text-base font-bold text-ink">{C.challengeBlocked}</p>
+          <p className="mt-1 text-sm font-bold text-ink-soft">{C.challengeLater}</p>
+        </div>
+      )}
+      {challenge && !blocked && (
         <div className="mt-3 rounded-2xl border-2 border-[#B4781F]/70 bg-cream/70 p-3" role="status" data-testid="dish-challenge">
           <p className="text-base font-bold text-ink">{C.challenge}</p>
           {busy === 'ai'

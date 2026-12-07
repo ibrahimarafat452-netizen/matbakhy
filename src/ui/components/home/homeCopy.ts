@@ -37,6 +37,9 @@ export const HOME_COPY = {
     challenge: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني',
     challengeRetry: 'حاول تاني',
     challengeWait: 'بنتأكد إنك مش روبوت...',
+    // Ibrahim 2026-12-07: two failed checks in one session end the asking - no retry button, just the truth and a wait
+    challengeBlocked: 'مش قادر أتأكد منك دلوقتي',
+    challengeLater: 'جرّب تاني بعد شوية',
     busy: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.',
     fail: 'سندس مقدرتش تجهّزها دلوقتي. جرّب تاني بعد شوية.',
     openFail: 'الأكلة دي مفتحتش دلوقتي. جرّب تاني.',

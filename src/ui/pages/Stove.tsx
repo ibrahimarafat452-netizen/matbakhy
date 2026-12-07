@@ -21,6 +21,7 @@ import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
 import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
+import { challengeBlocked, noteChallengeFail } from '../lib/challengeSession';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
 import { loadTags } from '@/lib/library/tags';
 import { t } from '@/lib/strings';
@@ -44,9 +45,6 @@ const POT_FY = 0.354;
 const OZ = ['20% 40%', '50% 40%', '79% 40%'] as const;
 const IW = 822, IH = 1233;
 
-/** The «ناقصك» copy on a card, capped at three items. The card's chip row is three lines tall, so a list longer than
- *  three items is a copy problem, not a layout one: it ends on «وغيرها» instead of running into an ellipsis. */
-const missCopy = (items: string[]): string => `${items.slice(0, 2).join(' و')}${items.length > 2 ? ' وغيرها' : ''}`;
 
 /** The dish name on a stove card: two lines at 12.5px, and a name longer than that ends on an ellipsis (Ibrahim via main
  *  2026-12-07, approved mock-up). That keeps the three cards one height whatever the name length. It replaces the earlier
@@ -55,6 +53,10 @@ const missCopy = (items: string[]): string => `${items.slice(0, 2).join(' و')}$
 function CardName({ text }: { text: string }) {
   return <div className="nmwrap"><div className="nm">{text}</div></div>;
 }
+
+/** The «ناقصك» copy on a card, capped at three items. The card's chip row is three lines tall, so a list longer than
+ *  three items is a copy problem, not a layout one: it ends on «وغيرها» instead of running into an ellipsis. */
+const missCopy = (items: string[]): string => `${items.slice(0, 2).join(' و')}${items.length > 2 ? ' وغيرها' : ''}`;
 
 export default function Stove() {
   const nav = useNavigate();
@@ -164,6 +166,9 @@ export default function Stove() {
   const [ended, setEnded] = useState(false);
   // a Sundus round that failed for a reason the cook can act on: the arrow stays and says «حاول تاني»
   const [swapFail, setSwapFail] = useState<SwapFail>(null);
+  // Ibrahim 2026-12-07: two failed human checks in this session and the stove stops asking for one - the message says so,
+  // «ابحث عن أكلة» is the way forward, and no press spends another check (see challengeSession.ts)
+  const [challengeOut, setChallengeOut] = useState(() => challengeBlocked());
   // idempotent taps: state updates are async, so the real in-flight guard is a ref (a second tap during the same frame used to slip through)
   const busyRef = useRef(false);
   const n = recipes.length;
@@ -186,6 +191,7 @@ export default function Stove() {
   const sharedMiss = missList.length > 0 && missList.every((m) => m && m.join('|') === missList[0]!.join('|')) ? missList[0] : null;
   const swapNext = async () => {
     if (busyRef.current) return;
+    if (challengeOut || challengeBlocked()) { setChallengeOut(true); setSwapFail(null); return; }
     const next = off + 3;
     // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
     // turning pages of dishes the cook has already seen instead of asking Sundus (Ibrahim, 2026-12-07)
@@ -227,7 +233,7 @@ export default function Stove() {
         setEnded(false);
       } else if (!out.ok) {
         // the check or the allowance is what stopped this round: say it, keep the arrow, let her press again
-        if (out.error === 'CHALLENGE') setSwapFail('challenge');
+        if (out.error === 'CHALLENGE') { if (noteChallengeFail() >= 2) { setChallengeOut(true); setSwapFail(null); } else setSwapFail('challenge'); }
         else if (out.error === 'RATE_DEVICE' || out.error === 'RATE_IP' || out.error === 'RATE_GLOBAL') setSwapFail('quota');
         else {
           const end = swapEnd(out.error);
@@ -291,7 +297,6 @@ export default function Stove() {
     if ('vibrate' in navigator) navigator.vibrate(10);
   };
 
-  if (!STOVE_SCENE || !st.results.length) return null;
   const potX = (i: number) => POT_FX[i]! * IW * geom.s - geom.ox;
   // QA round 9 (via main 2026-12-05): the «مفيش سفرة…» / chip strip used to float at top:62 over the cards and covered their
   // images and titles. When the strip is there the whole pot row moves down by its band, so the strip owns the space above
@@ -340,6 +345,11 @@ export default function Stove() {
     document.fonts?.ready.then(fit).catch(() => {});
     return () => window.removeEventListener('resize', fit);
   }, [shownIdx, sel]);
+
+  // Every hook above runs on every render. This guard used to sit before the useLayoutEffect, so the moment the results
+  // emptied while the stove was still mounted (leaving it for the home camera) React saw one hook fewer and the whole app
+  // fell to a blank screen - React #300, 2026-12-07, from the «ابحث عن أكلة» button on the blocked line.
+  if (!STOVE_SCENE || !st.results.length) return null;
 
   const status = (r: (typeof recipes)[number]) => r.matchStatus === 'fully_matched' ? S.stove.okAll : S.stove.missOne;
   return (
@@ -525,7 +535,7 @@ export default function Stove() {
               <span>{U.results.back}</span><ChevronRight size={14} aria-hidden strokeWidth={2.4} />
             </button>
           )}
-          {arrowUi.show && (
+          {arrowUi.show && !challengeOut && (
             <button type="button" className="swaparrow" aria-label={arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}
               style={{ left: arrow.left }}
               disabled={swapBusy} aria-busy={swapBusy || undefined}
@@ -537,7 +547,14 @@ export default function Stove() {
       )}
       {/* QA 4: the quota message was a card-shaped pill sitting among the dish cards, reading like a broken card. It is
           one quiet line now, clear of the mascot's bubble. */}
-      {sel === null && !swapBusy && arrowUi.line && (
+      {sel === null && challengeOut && (
+        <div className="quotaline challengeline" role="note" data-testid="challenge-blocked" style={{ whiteSpace: 'normal' }}>
+          <div>{U.results.challengeBlocked}</div>
+          <div style={{ marginTop: 4 }}>{U.results.challengeLater}</div>
+          <button type="button" className="swaparrow" style={{ position: 'static', margin: '10px auto 0' }} onClick={() => nav('/?search=1')}>{U.results.searchDish}</button>
+        </div>
+      )}
+      {sel === null && !swapBusy && !challengeOut && arrowUi.line && (
         <div className="quotaline" role="note" data-testid="swap-line">
           {arrowUi.line === 'challenge' ? U.results.challenge : arrowUi.line === 'quota' ? U.results.quotaLine : U.results.libraryEmpty}
         </div>

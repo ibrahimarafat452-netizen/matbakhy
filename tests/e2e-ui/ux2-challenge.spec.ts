@@ -64,6 +64,7 @@ test('the daily allowance keeps its own line and never shows the challenge text'
 });
 
 test('a failed Sundus round keeps the arrow on the stove and offers «حاول تاني»', async ({ page: p }) => {
+  test.setTimeout(70_000);
   const mk = (name: string) => ({ ...recipe({ name }), id: `id-${name}`, matchStatus: 'fully_matched' });
   let calls = 0;
   // the phone has no library cache: the press cannot be covered by a dish already in hand, so the failed check is what shows
@@ -98,12 +99,23 @@ test('a failed Sundus round keeps the arrow on the stove and offers «حاول �
   const box = (await retry.boundingBox())!;
   expect(box.height).toBeGreaterThanOrEqual(44);
   expect(box.x + box.width).toBeLessThanOrEqual(390);
-  // the retry re-sends, and a second failure still keeps the arrow
+  // Ibrahim 2026-12-07: the retry re-sends once. A SECOND failure ends the asking for this session - no «حاول تاني», the
+  // stove says «مش قادر أتأكد منك دلوقتي» with «جرّب تاني بعد شوية» and «ابحث عن أكلة» instead. This is the one expectation
+  // that changed with that decision: before it, the arrow kept saying «حاول تاني» after any number of failures.
   const before = calls;
   await retry.click();
   await expect.poll(() => calls, { timeout: 20_000 }).toBeGreaterThan(before);
-  await expect(p.getByRole('button', { name: 'حاول تاني' })).toBeVisible();
-  await expect(p.getByTestId('swap-line')).toBeVisible();
+  const blocked = p.getByTestId('challenge-blocked');
+  await expect(blocked).toBeVisible({ timeout: 20_000 });
+  await expect(blocked).toContainText('مش قادر أتأكد منك دلوقتي');
+  await expect(blocked).toContainText('جرّب تاني بعد شوية');
+  await expect(p.getByRole('button', { name: 'ابحث عن أكلة' })).toBeVisible();
+  await expect(p.getByRole('button', { name: 'حاول تاني' })).toHaveCount(0);
+  // «ابحث عن أكلة» opens the dish search on the home screen (?search=1), which is the way forward the message promises
+  await p.getByRole('button', { name: 'ابحث عن أكلة' }).click();
+  // the search opens on arrival: the sheet is on screen with its box ready for the dish name
+  await expect(p.getByTestId('dish-search')).toBeVisible({ timeout: 20_000 });
+  await expect(p.getByRole('searchbox')).toBeFocused();
 });
 
 test('the daily allowance on the stove keeps the arrow and says the allowance is done', async ({ page: p }) => {

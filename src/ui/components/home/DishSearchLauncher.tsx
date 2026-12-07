@@ -1,11 +1,14 @@
 import { Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DishSearch } from './DishSearch';
 import { HOME_COPY } from './homeCopy';
 
 /** World home: a pill above the meal board opens the dish search on its own sheet (room for the keyboard and the results). */
 export function DishSearchLauncher({ top, onToFridge }: { top: number; onToFridge?: () => void }) {
-  const [open, setOpen] = useState(false);
+  // Ibrahim 2026-12-07: «ابحث عن أكلة» on the stove is a route here, so the sheet opens on arrival (?search=1)
+  const [params] = useSearchParams();
+  const [open, setOpen] = useState(params.get('search') === '1');
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
