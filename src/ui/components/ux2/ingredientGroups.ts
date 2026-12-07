@@ -1,9 +1,10 @@
 import { fuzzyMatchCatalog, matchCatalog } from '@/lib/ingredients/taxonomy';
 
-/** Ibrahim via main 2026-12-07 (8:35pm): the dish sheet's ingredient list is grouped - «موجود» for what he picked in the
- *  fridge, «من أساسيات المطبخ» for the staples the app assumes, «ناقص» for the rest. With nothing picked in the fridge
- *  there is no «ناقص» group and no groups at all: one plain list, exactly as before. */
-export type IngredientGroupKey = 'all' | 'have' | 'pantry' | 'miss';
+/** Ibrahim via main 2026-12-07 (8:43pm, his final word): two groups only - «موجود» for what he picked in the fridge plus
+ *  the kitchen staples the app assumes (pantryStore), «ناقص» for the rest. The «من أساسيات المطبخ» group is gone from the
+ *  display, and nothing reads the dish file's own ingredientType any more: the split comes from pantryStore and the fridge
+ *  choice alone. With nothing picked in the fridge there is no «ناقص» group and no groups at all: one plain list, as before. */
+export type IngredientGroupKey = 'all' | 'have' | 'miss';
 
 /** Which group one ingredient falls in. The id comes from the catalog, so «فرخة (أو أوراك)» and «فراخ» land together;
  *  an ingredient the catalog does not know can only be missing (it can never be claimed as a staple). */
@@ -22,8 +23,8 @@ export function catalogIdOf(name: string): string | undefined {
 
 export function groupOf(name: string, selectedIds: Set<string>, pantryIds: Set<string>): Exclude<IngredientGroupKey, 'all'> {
   const id = catalogIdOf(name);
-  if (id && selectedIds.has(id)) return 'have';
-  if (id && pantryIds.has(id)) return 'pantry';
+  // a staple counts as موجود whether or not the cook ticked it: salt and oil are in the kitchen, not on the list
+  if (id && (selectedIds.has(id) || pantryIds.has(id))) return 'have';
   return 'miss';
 }
 
@@ -35,7 +36,7 @@ export function groupIngredients<T extends { name: string }>(
   if (sel.size === 0) return [{ key: 'all', items }];
   const pan = new Set(pantryIds);
   const out: { key: IngredientGroupKey; items: T[] }[] = [];
-  for (const key of ['have', 'pantry', 'miss'] as const) {
+  for (const key of ['have', 'miss'] as const) {
     const g = items.filter((x) => groupOf(x.name, sel, pan) === key);
     if (g.length) out.push({ key, items: g });
   }

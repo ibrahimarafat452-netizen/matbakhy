@@ -507,7 +507,7 @@ export default function Stove() {
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
               {groupIngredients(recipe.ingredients, st.selection.map((x) => x.id), pantryStore.load()).map((g) => (
                 <li key={g.key} className="ingGrp">
-                  {g.key === 'all' ? null : <div className="grpH">{g.key === 'have' ? U.stove.have : g.key === 'pantry' ? S.detail.pantry : U.stove.missing}</div>}
+                  {g.key === 'all' ? null : <div className="grpH">{g.key === 'have' ? U.stove.have : U.stove.missing}</div>}
                   <ul>
                     {g.items.map((ing, k) => (
                       <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b></li>
