@@ -256,7 +256,9 @@ export default function Cooking() {
                   {(() => {
                     const sel = new Set(st.selection.map((x) => x.id)), pan = new Set(pantryStore.load());
                     const rows = recipe.ingredients.map((ing, k) => ({ ing, k }));
-                    const miss = rows.filter((r) => isMissing(r.ing.name, sel, pan));
+                    // nothing picked in the fridge = nothing to call missing: the list stays one block (Ibrahim's own rule
+                    // for the stove sheet, 2026-12-07 8:35pm, applied to the same shape here)
+                    const miss = sel.size ? rows.filter((r) => isMissing(r.ing.name, sel, pan)) : [];
                     const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                       <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                         <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
@@ -327,7 +329,7 @@ export default function Cooking() {
             {(() => {
               const sel = new Set(st.selection.map((x) => x.id)), pan = new Set(pantryStore.load());
               const rows = recipe.ingredients.map((ing, k) => ({ ing, k }));
-              const miss = rows.filter((r) => isMissing(r.ing.name, sel, pan));
+              const miss = sel.size ? rows.filter((r) => isMissing(r.ing.name, sel, pan)) : [];
               const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                 <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                   <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
