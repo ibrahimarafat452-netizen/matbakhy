@@ -342,7 +342,7 @@
    "pepper",
    "tomato",
    "carrot",
-   "green_beans"
+   "white_beans"
   ],
   "defIds": [
    "pepper",
@@ -5525,7 +5525,7 @@
    "tomato",
    "broth",
    "custom:corn",
-   "green_beans"
+   "white_beans"
   ],
   "defIds": [
    "broth"
@@ -9313,7 +9313,7 @@
   "coreIds": [
    "chicken",
    "bread",
-   "green_beans",
+   "red_beans",
    "mozzarella",
    "rice"
   ],
