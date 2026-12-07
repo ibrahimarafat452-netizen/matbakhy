@@ -48,11 +48,10 @@ const IW = 822, IH = 1233;
  *  three items is a copy problem, not a layout one: it ends on «وغيرها» instead of running into an ellipsis. */
 const missCopy = (items: string[]): string => `${items.slice(0, 2).join(' و')}${items.length > 2 ? ' وغيرها' : ''}`;
 
-/** The dish name on a stove card. Its area is exactly three lines tall, so every card in the row is the same height.
- *  A name that needs four lines drops one type step instead of being cut (owner 2026-12-05: «بيض بالطماطم والجبنة الرومي»
- *  took four lines, its chip came out truncated with «…», and «فول بالزبدة» left a hole under one short word). The step
- *  is measured, not guessed: the box is 3 lines of the base size and the small size only applies when the content is
- *  taller than the box. Re-measured when the web font swaps in and when the phone is turned or resized. */
+/** The dish name on a stove card: two lines at 12.5px, and a name longer than that ends on an ellipsis (Ibrahim via main
+ *  2026-12-07, approved mock-up). That keeps the three cards one height whatever the name length. It replaces the earlier
+ *  rule where the name took every line it needed and a four-line name dropped a type step. The full name is never lost:
+ *  the dish page and the pot sheet print it whole. */
 function CardName({ text }: { text: string }) {
   return <div className="nmwrap"><div className="nm">{text}</div></div>;
 }

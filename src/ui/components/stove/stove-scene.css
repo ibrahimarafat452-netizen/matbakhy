@@ -50,9 +50,9 @@
 .stove-stage .dish-pos:nth-child(3) .dish{animation-delay:1s}
 @keyframes stove-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .stove-stage .dish:active{transform:scale(.94)}
-.stove-stage .dish img{width:123px;height:64px;object-fit:cover;border-radius:10px;pointer-events:none}
+.stove-stage .dish img{width:100%;height:66px;object-fit:cover;border-radius:10px;pointer-events:none}
 /* main 2026-12-05: the quiet panel that replaces a photo which failed twice - never an empty cream box */
-.stove-stage .dish .noimg{width:123px;height:64px;border-radius:10px;pointer-events:none;
+.stove-stage .dish .noimg{width:100%;height:66px;border-radius:10px;pointer-events:none;
   /* main 2026-12-05: the placeholder has to carry the card on its own - three white cards on the results screen read as
      broken, not as loading. Warm tile, a pot outline, and a soft sheen so it looks deliberate. */
   background:linear-gradient(160deg,#F3DFBE,#E4C79C);box-shadow:inset 0 0 0 2px rgba(154,82,36,.35);
@@ -68,19 +68,21 @@
 /* main 2026-12-05: a flex child stretches by default, so the one-line name sat on the first line of a 54px box and read
    as a card with a hole under it. It keeps its own height and the wrap centres it. */
 .stove-stage .dish .nmwrap .nm{align-self:center;flex:0 0 auto}
-.stove-stage .dish .nm{font-size:15.5px;font-weight:800;color:#5a3410;width:100%;
-  /* QA 2026-12-05: a long title took three lines and pushed the meta and the note out of the card. Four lines, then a cut. */
-  /* clamp only: a max-height in em cut the third line silently instead of showing the ellipsis the clamp draws */
-  /* owner 2026-12-05: three lines, and a name that needs four drops one type step (see CardName) instead of being cut.
+/* Ibrahim 2026-12-07 (approved mock-up): the name is two lines at 12.5px and the third line is an ellipsis, so a long
+   dish name never takes four lines and the three cards keep one height. The full name stays on the dish page. */
+.stove-stage .dish .nm{font-size:12.5px;font-weight:800;color:#5a3410;width:100%;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;
+  /* Ibrahim 2026-12-07: two lines, then the ellipsis - the card height is fixed by the name, not by the dish's title.
+     This replaces the 2026-12-05 rule (three lines, then a four-line name dropped a type step).
      The 1px inline padding is not cosmetic: with overflow:hidden the glyph's own side bearing was clipped, which is why
      the edges of «زبدة» looked eaten. */
-  line-height:1.15;padding:0 1px;
+  line-height:1.3;padding:0 1px;
   /* owner 2026-12-05 (photo of the live screen): a line must never leave its card - a title with no space to break on
      wraps inside the box instead of running over the border */
   max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 /* QA round 9: the dish time under the name on the card - small, muted, may wrap to two lines; the row is equalised
    to its tallest card so a two-line time never cuts a neighbour. */
-.stove-stage .dish .time{font-size:11px;font-weight:700;color:#8a5a2e;line-height:1.35;margin-top:2px;max-width:96px}
+.stove-stage .dish .time{font-size:10.5px;font-weight:700;color:#8a5a2e;line-height:1.35;margin-top:2px;max-width:96px}
 /* item 6.3 (Ibrahim, via main 2026-12-06): the wait, small and quiet under the active time - one badge, never a second number */
 .stove-stage .dish .waitbadge{font-size:9.5px;font-weight:700;color:#7a5a34;line-height:1.3;margin-top:1px;max-width:96px;opacity:.9}
 .stove-stage .dish .fant{display:inline-block;margin-top:4px;margin-inline-end:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#5a3410;color:#FFF8EC}
