@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cleanStep, stepNeedsAmount, inlineStep } from '../../src/ui/components/ux2/stepText';
+import { cleanStep, stepNeedsAmount, inlineStep, stepAmountLine } from '../../src/ui/components/ux2/stepText';
 
 const ings = [
   { name: 'جبنة شيدر', quantity: 100, unit: 'g' },
@@ -62,5 +62,23 @@ describe('inlineStep — the amount inside the sentence', () => {
   });
   it('does not repeat a quantity the step already states', () => {
     expect(inlineStep('ضيف الصلصة وكوب مية والملح.', ings)).toBe('ضيف الصلصة وكوب مية والملح.');
+  });
+});
+
+describe('stepAmountLine — a counted phrase, not a number next to a noun', () => {
+  it('one piece is the singular noun alone', () => {
+    expect(stepAmountLine({ name: 'جزر', quantity: 1, unit: 'piece' })).toBe('جزرة');
+    expect(stepAmountLine({ name: 'بصل شرايح', quantity: 1, unit: 'piece' })).toBe('بصلة شرايح');
+  });
+  it('two pieces is the dual', () => {
+    expect(stepAmountLine({ name: 'ورق لورا', quantity: 2, unit: 'piece' })).toBe('ورقتين لورا');
+    expect(stepAmountLine({ name: 'بصل', quantity: 2, unit: 'piece' })).toBe('بصلتين');
+  });
+  it('three pieces keeps a number, spices count in حبات', () => {
+    expect(stepAmountLine({ name: 'بطاطس', quantity: 3, unit: 'piece' })).toBe('٣ بطاطس');
+    expect(stepAmountLine({ name: 'حبهان', quantity: 3, unit: 'piece' })).toBe('٣ حبات حبهان');
+  });
+  it('four and up is untouched', () => {
+    expect(stepAmountLine({ name: 'بصل', quantity: 4, unit: 'piece' })).toBe('أربعة بصل');
   });
 });

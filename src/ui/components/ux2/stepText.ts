@@ -49,6 +49,36 @@ export function cleanStep(text: string, ingredients: LineIngredient[] = []): str
   return out || text.trim();
 }
 
+
+/** Ibrahim via main 2026-12-07: «واحد بصل» is not how a cook talks. A bare count of one, two or three pieces becomes the counted
+ *  phrase a person would say - «بصلة», «بصلتين», «٣ حبات حبهان» - and only from four up does a number sit next to a noun. Spices
+ *  and things you cannot count one by one keep «حبة/حبتين/٣ حبات» so nothing turns into «حبهانة». */
+const MASS = ['حبهان', 'ملح', 'فلفل', 'كمون', 'قرفة', 'شطة', 'بهارات', 'زعتر', 'سمنة', 'زيت', 'مية', 'لبن', 'دقيق', 'ارز', 'مكرونة', 'شعرية', 'جبنة', 'سكر', 'شاي', 'خميرة', 'نشا', 'عصير', 'صلصة', 'عسل', 'كريمة', 'لحمة', 'فراخ', 'سمك'];
+
+const firstWord = (name: string) => name.trim().split(/\s+/)[0] ?? '';
+const isMass = (name: string) => MASS.some((m) => norm(firstWord(name)).includes(norm(m)));
+const feminine = (w: string) => /[ةه]$/.test(w);
+const singular = (w: string) => (feminine(w) ? w : `${w}ة`);
+const dual = (w: string) => (feminine(w) ? `${w.slice(0, -1)}تين` : `${w}ين`);
+
+/** The whole phrase a step shows for one ingredient: «بصلة», «بصلتين», «٣ حبات حبهان», or the normal amount for everything else. */
+export function stepAmountLine(ing: LineIngredient, factor = 1): string {
+  const q = (ing.quantity ?? 0) * (factor > 0 ? factor : 1);
+  const unit = String(ing.unit ?? '');
+  const whole = Math.round(q);
+  const bare = unit === '' || unit === 'none' || unit === 'piece';
+  if (bare && Math.abs(q - whole) < 1e-9 && whole >= 1 && whole <= 3) {
+    const w = firstWord(ing.name);
+    const rest = ing.name.trim().slice(w.length).trim();
+    const tail = rest ? ` ${rest}` : '';
+    if (isMass(ing.name)) return whole === 1 ? ing.name : whole === 2 ? `حبتين ${ing.name}` : `٣ حبات ${ing.name}`;
+    if (whole === 1) return `${singular(w)}${tail}`;
+    if (whole === 2) return `${dual(singular(w))}${tail}`;
+    return `٣ ${ing.name}`;
+  }
+  return ingredientAmount(ing, factor) ? `${ingredientAmount(ing, factor)} ${ing.name}` : ing.name;
+}
+
 /** Steps that only heat, wait, cover, check or serve carry no amount: the cook cannot get anything wrong there.
  *  A step gets amounts only when it both names an ingredient of the dish and asks for an adding/measuring action. */
 const ADD = /ضيف|أضف|اضف|حط|اخلط|أخلط|اضرب|أضرب|رش|تبّل|تبل|اعجن|صب|وزّع|شوح|حمّر|حمر|نزل/;
