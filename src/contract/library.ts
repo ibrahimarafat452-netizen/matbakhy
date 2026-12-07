@@ -104,7 +104,7 @@ export const dishTagSchema = z.strictObject({
   /** why the verdict is what it is, in the generator's own words (main 2026-12-06: tags are generated, never hand-edited) */
   healthyReason: z.string().max(300).optional(),
   economyReason: z.string().max(300).optional(),
-  /** grams per serving of each expensive ingredient, so the fridge can cancel what the cook already owns (see economyOk) */
+  /** grams per serving of each expensive ingredient; the economy chip caps each of them per person (see economyOk) */
   essG: z.record(z.string(), z.number().min(0)).optional(),
   nonEssG: z.record(z.string(), z.number().min(0)).optional(),
   healthyCondition: z.string().max(300).optional(),

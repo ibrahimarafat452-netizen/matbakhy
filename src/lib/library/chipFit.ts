@@ -22,8 +22,8 @@ export function chipFit<T extends { id: string }>(
   return recipes.filter((r) => {
     const t = tags.get(r.id);
     if (!t) return false;
-    // main 2026-12-06: with the fridge known, économie is the fridge-aware verdict the server used, not the static tag,
-    // otherwise this guard would drop a dish the server just served because the cook already owns its protein.
+    // Ibrahim 2026-12-07: economy is the library tag on its own (see economy.ts), so the guard and the server agree again;
+    // `have` is still passed for the call's shape and no longer changes the verdict.
     const fit = have && prefs.economy ? { ...t, economy: economyOk(t, have) } : t;
     return fitsPrefs(fit, f);
   });

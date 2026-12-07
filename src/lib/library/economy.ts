@@ -1,4 +1,4 @@
-/** The fridge-aware economy test, in one place (main 2026-12-06, tags wiring note §4).
+/** The economy test, in one place (main 2026-12-06, tags wiring note §4; re-decided by Ibrahim 2026-12-07).
  *  Ibrahim's rule (via main 2026-12-06): ingredient grades, no money anywhere. The generated tag answers «is this dish
  *  cheap on its own»: no expensive non-essential ingredient of any weight, and no expensive essential one over its
  *  per-person limit. The cook's fridge changes that, exactly as the owner described it:
@@ -19,10 +19,13 @@ export const withinGrades = (essG: Record<string, number> = {}, nonEssG: Record<
   Object.keys(nonEssG).length === 0 && Object.entries(essG).every(([id, g]) => g <= essLimit(id));
 export type EconomyTag = { economy?: boolean; essG?: Record<string, number>; nonEssG?: Record<string, number> };
 
-export function economyOk(e: EconomyTag, have: ReadonlySet<string>): boolean {
+export function economyOk(e: EconomyTag, _have?: ReadonlySet<string>): boolean {
   if (!e.essG && !e.nonEssG) return e.economy === true; // no data: only the generated verdict, never a rescue
-  // an expensive non-essential of any weight is out when it is not in his kitchen
-  if (Object.keys(e.nonEssG ?? {}).some((id) => !have.has(id))) return false;
-  // what he owns of an expensive essential is what the limit applies to
-  return Object.entries(e.essG ?? {}).every(([id, g]) => (have.has(id) ? g <= essLimit(id) : true));
+  // Ibrahim 2026-12-07 (via main, after testing the live filter): the chip has to be the dish on its own - no expensive
+  // non-essential of any weight, and every expensive essential inside its per-person limit. The fridge-aware version that
+  // came before (owned grams cancelled the cap) made the filter a no-op on the live screen: with «فراخ» picked, a dish
+  // with 225 g of chicken per person still came back under «اقتصادية», and the same 14 dishes returned with and without
+  // the chip. His words: «نفس المدخلات لازم ترجع مجموعة أصغر وكلها ≤١٠٠ جرام/فرد». `have` stays in the signature because
+  // every caller already passes it, and it is deliberately not read.
+  return withinGrades(e.essG, e.nonEssG);
 }

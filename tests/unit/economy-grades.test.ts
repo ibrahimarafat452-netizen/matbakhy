@@ -6,7 +6,8 @@ import { economyOk, essLimit, withinGrades, ESS_LIMIT_DEFAULT } from '../../src/
 // main 2026-12-06: اقتصادية is Ibrahim's own rule again - ingredient grades, no money anywhere. An expensive
 // non-essential ingredient of any weight disqualifies a dish; an expensive essential one is allowed up to a per-person
 // limit (meat 100 g, fish 120 g, peeled shrimp 100 g). Butter and ghee are out of the rule entirely. These tests hold the
-// edges of that rule and the fridge filter the owner described.
+// edges of that rule. Ibrahim 2026-12-07: the fridge filter is gone - the chip is the dish on its own, so a picked protein
+// never cancels the limit (see economy.ts).
 describe('economy = ingredient grades', () => {
   const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
   const byId = new Map(tags.map((t) => [t.id, t]));
@@ -32,10 +33,12 @@ describe('economy = ingredient grades', () => {
     expect(withinGrades({ shrimp: 101 })).toBe(false);
   });
 
-  it('an expensive non-essential of any weight is out when the kitchen does not have it', () => {
+  it('an expensive non-essential of any weight is out, in his kitchen or not', () => {
+    // Ibrahim 2026-12-07: the chip is the dish on its own, so owning the nuts no longer rescues the dish. The old test
+    // expected `true` here - that expectation was the fridge rule, and it is what let over-limit dishes through live.
     const none = new Set<string>();
     expect(economyOk({ economy: true, essG: {}, nonEssG: { nuts: 1 } }, none)).toBe(false);
-    expect(economyOk({ economy: true, essG: {}, nonEssG: { nuts: 1 } }, new Set(['nuts']))).toBe(true);
+    expect(economyOk({ economy: true, essG: {}, nonEssG: { nuts: 1 } }, new Set(['nuts']))).toBe(false);
   });
 
   it('butter and ghee never count: neither list carries them', () => {
@@ -45,13 +48,18 @@ describe('economy = ingredient grades', () => {
     expect(economyOk({ economy: true, essG: {}, nonEssG: {} }, new Set())).toBe(true);
   });
 
-  it('the fridge filter, both ways: what he owns is what the limit counts', () => {
-    // owns nothing: the 125 g of beef is not in his kitchen, so it does not count against him
-    expect(economyOk({ economy: false, essG: { beef: 125 }, nonEssG: {} }, new Set())).toBe(true);
-    // owns the beef: now the 125 g is his, and it is over the 100 g limit
+  it('the chip is the library tag: owning the protein never rescues a dish over the limit', () => {
+    // Ibrahim 2026-12-07 (via main, after testing the live filter): «اقتصادي» means ≤ 100 g of protein a person, even when
+    // that protein is one he picked. The three expectations below are the exact opposite of the fridge rule they replace:
+    // that rule returned true for an over-limit dish nobody owned and false for the same dish once he owned it.
+    const none = new Set<string>();
+    expect(economyOk({ economy: false, essG: { beef: 125 }, nonEssG: {} }, none)).toBe(false);
     expect(economyOk({ economy: false, essG: { beef: 125 }, nonEssG: {} }, new Set(['beef']))).toBe(false);
-    // owns the beef but only 90 g a person is used: in
     expect(economyOk({ economy: false, essG: { beef: 90 }, nonEssG: {} }, new Set(['beef']))).toBe(true);
+    // and the verdict is the same with the fridge, without it, and with the whole library in it
+    const all = new Set(Object.keys({ beef: 1, chicken: 1, nuts: 1 }));
+    expect(economyOk({ economy: true, essG: { chicken: 225 }, nonEssG: {} }, all)).toBe(false);
+    expect(economyOk({ economy: true, essG: { chicken: 225 }, nonEssG: {} }, none)).toBe(false);
   });
 
   it('every dish carries a boolean tag and a reason, and no dish is left unlabelled', () => {
