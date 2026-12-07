@@ -36,11 +36,21 @@ npx wrangler pages deploy dist --project-name matbakhy --branch main --commit-ha
 # never a failure: while Cloudflare is in a fail-open window (Pages Functions requests count against the Workers Free
 # plan's 100,000/day and, once spent, the Function is bypassed and the static site answers /api/* - main 2026-12-06),
 # /api/health returns the app's 404 page. A script that exits non-zero after a successful deploy is worse than no check.
-live=$(curl -fsS --max-time 15 https://matbakhy.pages.dev/version.json || true)
-case "$live" in
-  *"\"commit\":\"$SHA\""*) echo "live version.json: $live" ;;
-  *) echo "FAIL: live version.json does not carry $SHA (got: ${live:-no answer})"; exit 1 ;;
-esac
+# The CDN edge keeps serving the previous version.json for a minute or two after a deploy (2026-12-07: a correct release
+# printed FAIL on the first read and the script stopped), so this polls with a cache-buster and only fails when the
+# deployed commit really is wrong after three minutes. An unanswered edge is not a wrong commit either.
+live=""
+for attempt in $(seq 1 18); do
+  got=$(curl -fsS --max-time 10 "https://matbakhy.pages.dev/version.json?release=$SHA&try=$attempt" || true)
+  case "$got" in
+    *"\"commit\":\"$SHA\""*) live=$got; echo "live version.json: $got (check $attempt)"; break ;;
+    *) sleep 10 ;;
+  esac
+done
+if [ -z "$live" ]; then
+  last=$(curl -fsS --max-time 10 "https://matbakhy.pages.dev/version.json?release=final" || true)
+  echo "FAIL: live version.json does not carry $SHA after 3 minutes of polling (got: ${last:-no answer})"; exit 1
+fi
 if health=$(curl -fsS --max-time 10 https://matbakhy.pages.dev/api/health 2>/dev/null); then
   echo "api health: $health"
 else
