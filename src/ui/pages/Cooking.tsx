@@ -54,12 +54,10 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
       <div className="mb-3 mt-1 flex w-full items-start justify-between gap-2">
-        {/* Ibrahim via main 2026-12-07 (9:16pm): on a long step the decoration gives way, so the amounts line is not left
-            behind the bottom bar. The mascot cue stays. */}
-        {text.length > 240 ? null : <div className="relative h-[72px] w-[72px]" aria-hidden>
+        <div className="relative h-[72px] w-[72px]" aria-hidden>
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width="56" height="56" focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
-        </div>}
+        </div>
         {/* main 2026-12-05: the cook-step mascot was hidden whenever the step had a timer (`seconds ? null : cueSlot`),
             which is why QA saw it on eg-001/wd-001/af-006/tb-026 and not on ar-023/lt-001/mt-004: those three open on a
             step whose text carries a duration. It lives in the art row opposite the hand art, and the timer pill and
