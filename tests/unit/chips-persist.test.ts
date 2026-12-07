@@ -50,12 +50,15 @@ describe('the screen never renders a dish that fails an active chip', () => {
   ]);
   const recipes = [{ id: 'eg-044' }, { id: 'eg-029' }, { id: 'wd-051' }, { id: 'ai-untagged' }];
 
+  // Ibrahim via main 2026-12-07: a dish with no tags is not a dish that failed the chip. tags.json holds library ids only,
+  // so the guard used to delete every generated (live:) dish whenever a chip was on. Old expectation here excluded
+  // 'ai-untagged' from every chip case; new expectation keeps it, because there is nothing to judge it by.
   it('drops the dish that fails the chip the stove was showing it under', () => {
-    expect(chipFit(recipes, { quick: true }, tags).map((r) => r.id)).toEqual(['eg-029', 'wd-051']);
+    expect(chipFit(recipes, { quick: true }, tags).map((r) => r.id)).toEqual(['eg-029', 'wd-051', 'ai-untagged']);
   });
-  it('keeps only what fits every chip that is on, and never an untagged dish', () => {
-    expect(chipFit(recipes, { healthy: true, quick: true }, tags).map((r) => r.id)).toEqual(['wd-051']);
-    expect(chipFit(recipes, { healthy: true, quick: true, economy: true }, tags)).toEqual([]);
+  it('keeps what fits every chip that is on, and keeps an untagged dish it cannot judge', () => {
+    expect(chipFit(recipes, { healthy: true, quick: true }, tags).map((r) => r.id)).toEqual(['wd-051', 'ai-untagged']);
+    expect(chipFit(recipes, { healthy: true, quick: true, economy: true }, tags).map((r) => r.id)).toEqual(['ai-untagged']);
   });
   it('with no chip on, every dish is left alone', () => {
     expect(chipFit(recipes, {}, tags)).toEqual(recipes);

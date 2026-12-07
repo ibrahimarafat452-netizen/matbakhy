@@ -9,8 +9,12 @@ export const anyChip = (prefs: { healthy?: boolean; quick?: boolean; economy?: b
 
 /** QA 2026-12-05: the stove showed eg-044 طاجن كبدة (quick=false) while «سريعة» was on. The matcher was right; what reached the
  *  screen was a page served before the chip (or from the session's saved dishes). So the guard sits where the list enters the
- *  store: with a chip on, a dish that fails it is dropped before it can be rendered, whatever path served it. An untagged dish
- *  never fits a chip - the same rule the matcher applies. */
+ *  store: with a chip on, a dish that fails it is dropped before it can be rendered, whatever path served it.
+ *  Ibrahim via main 2026-12-07: a dish with NO tags is not a dish that failed the chip. tags.json holds library ids only, so
+ *  a generated dish (live: id) was never a key in that map and the guard deleted every one of them the moment any chip was
+ *  on - with «اقتصادية» on, a real cook got no generated dish at all. An untagged dish now keeps its own grams as the only
+ *  verdict it can have, and is let through when there is nothing to evaluate. A tagged dish that fails a chip is still
+ *  dropped, which is what the «server ignores the chip» test depends on. */
 export function chipFit<T extends { id: string }>(
   recipes: T[],
   prefs: { healthy?: boolean; quick?: boolean; economy?: boolean },
@@ -21,7 +25,12 @@ export function chipFit<T extends { id: string }>(
   const f = chipFilter(prefs);
   return recipes.filter((r) => {
     const t = tags.get(r.id);
-    if (!t) return false;
+    if (!t) {
+      // nothing to evaluate: a generated dish carries no tags row. Judge it on its own grams when it has them, never delete it.
+      const own = r as unknown as { essG?: Record<string, number>; nonEssG?: Record<string, number> };
+      if (own.essG || own.nonEssG) return fitsPrefs({ ...(t as unknown as PrefFlags), economy: economyOk(own as never, have ?? new Set()) } as PrefFlags, f);
+      return true;
+    }
     // Ibrahim 2026-12-07: economy is the library tag on its own (see economy.ts), so the guard and the server agree again;
     // `have` is still passed for the call's shape and no longer changes the verdict.
     const fit = have && prefs.economy ? { ...t, economy: economyOk(t, have) } : t;
