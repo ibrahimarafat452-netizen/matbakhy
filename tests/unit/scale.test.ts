@@ -19,11 +19,12 @@ describe('scaleQuantity (25+ cases)', () => {
   it('4 grams 125 x 2 -> 250', () => {
     expect(sq(125, 'g', 2).quantity).toBe(250);
   });
-  it('5 grams crossing 1000 convert to kg on quarter steps', () => {
-    expect(sq(500, 'g', 2.5)).toEqual({ quantity: 1.25, unit: 'kg' });
+  // QA 2026-12-08: the conversion is up to the next 100 g, not to a quarter kilo (was 1.25 for 1250 g)
+  it('5 grams crossing 1000 convert to kg on 100 g steps', () => {
+    expect(sq(500, 'g', 2.5)).toEqual({ quantity: 1.3, unit: 'kg' });
   });
   it('6 ml crossing 1000 convert to l', () => {
-    expect(sq(400, 'ml', 3)).toEqual({ quantity: 1.25, unit: 'l' });
+    expect(sq(400, 'ml', 3)).toEqual({ quantity: 1.2, unit: 'l' });
   });
   it('7 ml under 100 round to 5', () => {
     expect(sq(60, 'ml', 0.5)).toEqual({ quantity: 30, unit: 'ml' });
@@ -31,14 +32,14 @@ describe('scaleQuantity (25+ cases)', () => {
   it('8 tiny grams keep the 5 minimum', () => {
     expect(sq(10, 'g', 0.2).quantity).toBe(5);
   });
-  it('9 kg snaps to quarters', () => {
-    expect(sq(1, 'kg', 1.6).quantity).toBe(1.5);
+  it('9 kg snaps to 100 g', () => {
+    expect(sq(1, 'kg', 1.6).quantity).toBe(1.6);
   });
-  it('10 kg minimum is a quarter', () => {
-    expect(sq(0.5, 'kg', 0.1).quantity).toBe(0.25);
+  it('10 kg minimum is 100 g', () => {
+    expect(sq(0.5, 'kg', 0.1).quantity).toBe(0.1);
   });
-  it('11 liters snap to quarters', () => {
-    expect(sq(1, 'l', 1.3).quantity).toBe(1.25);
+  it('11 liters snap to 100 ml', () => {
+    expect(sq(1, 'l', 1.3).quantity).toBe(1.3);
   });
   it('12 tbsp snaps to a quarter (1 -> 1.5 for ratio 1.4)', () => {
     expect(sq(1, 'tbsp', 1.4).quantity).toBe(1.5);

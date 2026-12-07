@@ -21,6 +21,15 @@ export function cue() {
   if (UX2) { play('timer'); return; }
   try { const A = window.AudioContext; const c = new A(); const o = c.createOscillator(); const g = c.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.12, c.currentTime + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.9); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 1); } catch { /* no audio */ }
 }
+/** QA 2026-12-08 (item 1): the digits ran onto the ring's arc - the ring is 76px and the inner disc 70px, and the
+ *  font was sized from the character count alone, so «20:00» filled the whole circle. The width budget is 72% of the
+ *  ring and the glyph widths are tabular (a digit is 0.6em, the colon 0.3em), so 5 digits and 6 digits both leave a
+ *  clear margin inside the arc. */
+function fontFor(size: number, text: string, big?: boolean): number {
+  const em = [...text].reduce((a, c) => a + (c === ':' ? 0.3 : 0.6), 0) || 1;
+  return Math.min(size * (big ? 0.26 : 0.3), (size * 0.72) / em);
+}
+
 export function TimerRing({ cd, size = 220, stroke = 10, light, big, compact }: { cd: ReturnType<typeof useCountdown>; size?: number; stroke?: number; light?: boolean; big?: boolean; compact?: boolean }) {
   const r = (size - stroke) / 2; const c = 2 * Math.PI * r; const frac = cd.total ? cd.left / cd.total : 0;
   const fg = light ? 'rgb(var(--gold))' : 'rgb(var(--brand))'; const bg = light ? 'rgb(var(--cream) / .18)' : 'rgb(var(--line))';
@@ -39,7 +48,7 @@ export function TimerRing({ cd, size = 220, stroke = 10, light, big, compact }: 
           {/* Ibrahim via main 2026-12-08 (12:56am): the number read as off-centre and the ring as tight. The digits are a
               full-width block centred by text-align (not by the flex box), so the colon in «20:00» cannot pull them sideways,
               and the ring is bigger (76 at 390, 66 at 360). */}
-          <span className="block w-full text-center font-bold leading-none tabular-nums" style={{ fontSize: Math.round(Math.min(size * (big ? 0.28 : 0.32), (size * 0.84) / (fmt(cd.left).length * 0.6))) }}>{fmt(cd.left)}</span>
+          <span className="block w-full text-center font-bold leading-none tabular-nums" style={{ fontSize: Math.round(fontFor(size, fmt(cd.left), big)) }}>{fmt(cd.left)}</span>
           {cd.left === 0 && <span className="mt-1 text-base" dir="rtl">{S.cook.timerDone}</span>}
         </div>
       </div>

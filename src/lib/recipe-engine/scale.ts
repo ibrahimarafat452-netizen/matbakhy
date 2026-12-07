@@ -22,10 +22,12 @@ export function scaleQuantity(q: number | null, unit: Unit | null, ratio: number
     case 'g': case 'ml': {
       const step = v < 100 ? 5 : 10;
       const r = Math.max(step, nearest(v, step));
-      if (r >= 1000) return { quantity: clean(nearest(r / 1000, 0.25)), unit: unit === 'g' ? 'kg' : 'l' };
+      // QA 2026-12-08 (item 3): 800 g x 8/6 = 1067 g used to convert to «كيلو» (nearest quarter of a kilo), so 67 g
+      // vanished. The conversion is up to the next 100 g, so the cook never gets less than the scaled amount.
+      if (r >= 1000) return { quantity: clean(Math.ceil(r / 100) / 10), unit: unit === 'g' ? 'kg' : 'l' };
       return { quantity: r, unit };
     }
-    case 'kg': case 'l': return { quantity: Math.max(0.25, clean(nearest(v, 0.25))), unit };
+    case 'kg': case 'l': return { quantity: Math.max(0.1, clean(nearest(v, 0.1))), unit };
     case 'tsp': case 'tbsp': case 'cup': return { quantity: Math.max(0.25, clean(nearest(v, 0.25))), unit };
     case 'bunch': case 'handful': return { quantity: Math.max(0.5, clean(nearest(v, 0.5))), unit };
     default: return { quantity: clean(v), unit };

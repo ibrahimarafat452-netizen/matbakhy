@@ -83,7 +83,7 @@ function StepBlock({ text, seconds, cueSlot, timer }: { text: string; seconds?: 
       {seconds ? (
         /* Ibrahim via main 2026-12-07 (9:28pm): the timer is one short row that rides above the bottom bar - «المؤقت», a
            compact ring and its buttons side by side, never a tall block that eats the step's room. */
-        <div ref={ringRef} className="mt-3 -mx-4 flex w-[calc(100%+2rem)] shrink-0 items-center justify-between gap-2 rounded-2xl border border-cream/15 bg-[rgba(35,34,27,0.6)] px-3 py-1">
+        <div ref={ringRef} className="mt-3 -mx-4 flex w-[calc(100%+2rem)] shrink-0 items-center justify-center gap-3 rounded-2xl border border-cream/15 bg-[rgba(35,34,27,0.6)] px-3 py-1">
           {/* Ibrahim via main 2026-12-08 (12:55am): the strip is quieter - the word «المؤقت» is gone, so the ring and the
               one button are what the eye lands on. The ring stays and counts down, and the reset arrow only appears once
               the timer has been started (see TimerRing). */}
