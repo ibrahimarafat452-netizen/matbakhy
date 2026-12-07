@@ -21,7 +21,7 @@ export const U = {
     unsupported: 'المتصفح ده مش بيدعم التنبيهات.',
   },
   fridge: { carriedNote: (n: number) => (n === 1 ? 'مكون واحد متختار من المرة اللي فاتت' : `${n} مكونات متختارة من المرة اللي فاتت`), clearAll: 'مسح الكل', addTitle: 'مش لاقي مكون؟', addPlaceholder: 'اكتب اسم المكون', add: 'ضيف', added: 'اتضاف',
-    found: (n: string) => `لقيناه: ${n}`, limit: 'الاسم طويل شوية، اختصره', exists: 'المكون ده متضاف قبل كده', unknown: 'مش لاقيين المكون ده. اكتب اسمه تاني', didYouMean: (n: string) => `تقصد ${n}؟ اكتبها كده` },
+    found: (n: string) => `لقيناه: ${n}`, limit: 'الاسم طويل شوية، اختصره', exists: 'المكون ده متضاف قبل كده', unknown: 'مش لاقيين المكون ده. اكتب اسمه تاني', didYouMean: (n: string) => `تقصد ${n}؟ اكتبها كده`, unclear: 'تقصد إيه؟ اختار من دول' },
   // the map's own name lives in one place (stories/copy): the shelf chip says exactly what the map screen says
   shelf: { title: 'رف سندس', surprise: 'فاجئني', days: 'أكلاتي', map: M.name },
   results: { more: 'كمان أكلات', swap: 'غيّرها', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكون أو اتنين', ready: 'تقدر تطبخها دلوقتي',

@@ -67,8 +67,27 @@ export default function Fridge() {
   // UX2: coming back to edit keeps the picks (the store holds them until the meal is finished)
   const [picked, setPicked] = useState<string[]>(() => (UX2 ? storeSel.map((x) => x.id).filter((id) => CATALOG.some((c) => c.id === id && c.image) || getCustom().some((c) => c.id === id)) : []));
   const custom = useCustom();
+  /** Ibrahim via main 2026-12-07: a shelf word («خضار»، «فاكهة»، «لحوم»، «أجبان») is never turned into one ingredient.
+   *  The screen asks which one and offers the shelf's own names, and only a tap on a name adds it. */
+  const [shelfOpts, setShelfOpts] = useState<string[]>([]);
   const [typed, setTyped] = useState('');
   const [addMsg, setAddMsg] = useState('');
+  const applyAdded = (ing: { id: string; nameAr: string }, known: boolean) => {
+    const tile = tiles.some((t) => t.id === ing.id);
+    if (tile) removeCustom(ing.id); // a known ingredient with a tile in the fridge: just pick that tile
+    setPicked((p) => (p.includes(ing.id) ? p : [...p, ing.id])); setTyped(''); setShelfOpts([]);
+    setAddMsg(known ? U.fridge.found(ing.nameAr) : U.fridge.added);
+    if (tile) setCat('all');
+  };
+  const takeResult = (r: ReturnType<typeof addCustom>) => {
+    if (r.ok) { applyAdded(r.ing, r.known); return; }
+    if (r.reason === 'unclear') { setShelfOpts(r.options); setAddMsg(U.fridge.unclear); return; }
+    setShelfOpts([]);
+    if (r.reason === 'exists') setAddMsg(U.fridge.exists);
+    else if (r.reason === 'long') setAddMsg(U.fridge.limit);
+    else if (r.reason === 'unknown') setAddMsg(r.suggestion ? U.fridge.didYouMean(r.suggestion) : U.fridge.unknown);
+    else setAddMsg('');
+  };
   const [sheet, setSheet] = useState(false);
   // servings is not asked in the fridge any more: the store value rides along untouched until the dish screen
   const [servings] = useState(UX2 ? storeServings : 2);
@@ -189,21 +208,19 @@ export default function Fridge() {
               <div className="addtitle">{U.fridge.addTitle}</div>
               <form className="addrow" onSubmit={(e) => {
                 e.preventDefault();
-                const r = addCustom(typed);
-                if (r.ok) {
-                  const tile = tiles.some((t) => t.id === r.ing.id);
-                  if (tile) removeCustom(r.ing.id); // a known ingredient with a tile in the fridge: just pick that tile
-                  setPicked((p) => (p.includes(r.ing.id) ? p : [...p, r.ing.id])); setTyped('');
-                  setAddMsg(r.known ? U.fridge.found(r.ing.nameAr) : U.fridge.added);
-                  if (tile) setCat('all');
-                }
-                else if (r.reason === 'exists') setAddMsg(U.fridge.exists);
-                else setAddMsg(r.reason === 'long' ? U.fridge.limit : r.reason === 'unknown' ? (r.suggestion ? U.fridge.didYouMean(r.suggestion) : U.fridge.unknown) : '');
+                takeResult(addCustom(typed));
               }}>
                 <input value={typed} onChange={(e) => { setTyped(e.target.value); setAddMsg(''); }} placeholder={U.fridge.addPlaceholder} maxLength={60} aria-label={U.fridge.addPlaceholder} enterKeyHint="done" tabIndex={open ? 0 : -1} />
                 <button type="submit" disabled={!typed.trim()} tabIndex={open ? 0 : -1}>{U.fridge.add}</button>
               </form>
               <div className="addmsg" aria-live="polite">{addMsg}</div>
+              {shelfOpts.length > 0 && (
+                <div className="addlist" role="group" aria-label={U.fridge.unclear}>
+                  {shelfOpts.map((n) => (
+                    <button key={n} type="button" className="chip" onClick={() => takeResult(addCustom(n))} tabIndex={open ? 0 : -1}>{n}</button>
+                  ))}
+                </div>
+              )}
               {custom.length > 0 && (
                 <div className="addlist">{custom.map((c) => (
                   <button key={c.id} type="button" className={`chip${picked.includes(c.id) ? ' on' : ''}`} aria-pressed={picked.includes(c.id)} tabIndex={open ? 0 : -1} onClick={() => toggle(c.id)}>{c.nameAr}</button>
