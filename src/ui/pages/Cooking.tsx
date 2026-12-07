@@ -92,7 +92,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
 export default function Cooking() {
   const { id = '' } = useParams();
   const nav = useNavigate();
-  const { getById, servings: pathServings } = useRecipes();
+  const { getById } = useRecipes();
   const prefs = usePrefs();
   const [arVoice, setArVoice] = useState(hasArabicVoice());
   useEffect(() => voicesReady(() => setArVoice(hasArabicVoice())), []);
@@ -150,7 +150,9 @@ export default function Cooking() {
   // The recipe comes from the store, and leaving the scene resets the store while this page is still animating out,
   // so `recipe` can become undefined on a later render. With the two speech effects below the `if (!recipe)` return,
   // that render called two fewer hooks and React threw #300 and unmounted the whole tree.
-  const factorC = recipe && UX2 ? (servPick ?? loadServings(recipe.id ?? '') ?? pathServings ?? recipe.servings) / (recipe.servings || 1) : 1;
+  // Ibrahim via main 2026-12-07: the count on this dish is the one chosen here, else the one saved for this dish, else the
+  // count the recipe is written for. The app-wide count used to sit between them, so every dish opened on «فردين».
+  const factorC = recipe && UX2 ? (servPick ?? loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1) : 1;
   const shownServings = recipe ? Math.max(1, Math.round((recipe.servings || 1) * factorC)) : 1;
   const missingAdds = ((recipe as { optionalAdditions?: string[]; matchStatus?: string } | undefined)?.matchStatus === 'needs_small_addition'
     ? (recipe as { optionalAdditions?: string[] }).optionalAdditions ?? []

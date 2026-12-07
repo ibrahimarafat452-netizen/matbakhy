@@ -14,7 +14,6 @@ import { OfflineBanner } from '../components/layout/OfflineBanner';
 import { Welcome } from '../components/home/Welcome';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useRecipes } from '../hooks/useRecipes';
-import { saveServings } from '../components/ux2/servings';
 import { cacheRecipes, type StoredRecipe } from '@/services/storage';
 import { libraryRecipeById } from '../components/ux2/pickDish';
 import { isDishLinkId } from '../pages/dishLinkId';
@@ -66,8 +65,10 @@ function Page({ children, plain }: { children: React.ReactNode; plain?: boolean 
 }
 /** UX2: there is no recipe page any more; any link to a dish goes straight into the steps screen */
 function RecipeToCook() {
-  const { id = '' } = useParams(); const { servings } = useRecipes(); const nav = useNavigate();
-  useEffect(() => { saveServings(id, servings); nav(`/cook/${id}`, { replace: true }); }, [id, servings, nav]);
+  // Ibrahim via main 2026-12-07: a link to a dish opens it on its own count, so nothing is written into the dish's slot here.
+  // It used to save the app-wide count first, and that write beat the recipe's own servings on the steps screen.
+  const { id = '' } = useParams(); const nav = useNavigate();
+  useEffect(() => { nav(`/cook/${id}`, { replace: true }); }, [id, nav]);
   return null;
 }
 /** /cook/<id> on a cold load (typed address, reload, or a share link's landing): the recipe may not be in this
@@ -76,7 +77,7 @@ function RecipeToCook() {
  *  on direct load of /cook/eg-028, and on reload after a share link). */
 function CookRoute() {
   const { id = '' } = useParams();
-  const { getById, servings } = useRecipes();
+  const { getById } = useRecipes();
   const [lib, setLib] = useState<{ id: string; ok: boolean } | null>(null);
   const inStore = !!getById(id);
   const badId = !isDishLinkId(id);
@@ -87,7 +88,8 @@ function CookRoute() {
       if (!alive) return;
       if (r && r.id) {
         cacheRecipes([{ ...r, matchStatus: 'unknown' } as unknown as StoredRecipe]); // same shape the server stamps
-        saveServings(r.id, servings); // the app-flow default, not the dish's own (QA 3 item 5)
+        // Ibrahim via main 2026-12-07: a cold dish load opens on the dish's own count. The app-wide default used to be saved
+        // here first (QA 3 item 5), which is exactly why a dish written for six opened on «فردين».
       }
       setLib({ id, ok: !!(r && r.id) });
     });
