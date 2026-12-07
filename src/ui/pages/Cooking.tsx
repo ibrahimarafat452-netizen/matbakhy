@@ -3,7 +3,7 @@ import { useDishSafetyNote } from '../hooks/useDishCondition';
 import { play } from '../components/ux2/sfx';
 import { stepSeconds, shrinkPhoto } from '../components/ux2/cookTime';
 import { useStore } from '../app/store';
-import { recordHistory } from '../../services/storage';
+import { pantryStore, recordHistory } from '../../services/storage';
 import { recordCooked, savePhotoFreeingSpace, setPhoto } from '../components/daftar/daftarStore';
 import { stoveCardImage } from '../mock/images';
 import { Camera, Share2 } from 'lucide-react';
@@ -34,6 +34,7 @@ import { isDishLinkId } from './dishLinkId';
 import { blip, hasArabicVoice, speak, stopSpeech, voicesReady } from '../components/ux2/sound';
 import { scaleStepText } from '@/lib/recipe-engine/scaleQty';
 import { stepIngredients } from '../components/ux2/stepIngredients';
+import { isMissing } from '../components/ux2/ingredientStatus';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { pickHandArt } from '../components/cook/hands';
 import '../components/cook/cook-fx.css';
@@ -250,23 +251,30 @@ export default function Cooking() {
               </button>
               {prevIngOpen && (
                 <div data-testid="preview-ing-list" className="shrink-0">
-                  {([['selected', S.detail.have], ['pantry', S.detail.pantry], ['optional', S.detail.optional]] as const).map(([type, label]) => {
-                    const items = recipe.ingredients.map((ing, k) => ({ ing, k })).filter((x) => x.ing.ingredientType === type);
-                    if (!items.length) return null;
-                    return (
-                      <div key={type} className="mt-3">
-                        <h3 className="mb-2 text-base font-bold text-golden">{label}</h3>
-                        <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-olive/90">
-                          {items.map(({ ing, k }) => (
-                            <li key={k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
-                              <span className="text-base">{ing.name}</span>
-                              <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(ing, factorC)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                  {/* Ibrahim via main 2026-12-07 (9:10pm): one plain list of every ingredient, and what he does not have at the
+                      end under a small «ناقص» heading - no «عندك» / «أساسيات» / «اختياري» groups. */}
+                  {(() => {
+                    const sel = new Set(st.selection.map((x) => x.id)), pan = new Set(pantryStore.load());
+                    const rows = recipe.ingredients.map((ing, k) => ({ ing, k }));
+                    const miss = rows.filter((r) => isMissing(r.ing.name, sel, pan));
+                    const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
+                      <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
+                        <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
+                        <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
+                      </li>
                     );
-                  })}
+                    return (
+                      <>
+                        <ul className="mt-3 overflow-hidden rounded-2xl border border-cream/20 bg-olive/90">{rows.map(row)}</ul>
+                        {miss.length ? (
+                          <div className="mt-4">
+                            <h3 className="mb-2 text-sm font-bold text-golden">{U.stove.missing}</h3>
+                            <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-olive/90">{miss.map(row)}</ul>
+                          </div>
+                        ) : null}
+                      </>
+                    );
+                  })()}
                 </div>
               )}
               {missingAdds.length > 0 && <p className="mt-3 text-sm font-bold text-golden">{U.cook.missing}: {missingAdds.join('، ')}</p>}
@@ -315,23 +323,29 @@ export default function Cooking() {
             <span className="text-sm text-cream/70">الكميات على {arNum(shownServings)}</span>
           </header>
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[max(24px,env(safe-area-inset-bottom))] pt-3">
-            {([['selected', S.detail.have], ['pantry', S.detail.pantry], ['optional', S.detail.optional]] as const).map(([type, label]) => {
-              const items = recipe.ingredients.map((ing, k) => ({ ing, k })).filter((x) => x.ing.ingredientType === type);
-              if (!items.length) return null;
-              return (
-                <div key={type} className="mb-5">
-                  <h3 className="mb-2 text-base font-bold text-golden">{label}</h3>
-                  <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">
-                    {items.map(({ ing, k }) => (
-                      <li key={k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
-                        <span className="text-base">{ing.name}</span>
-                        <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(ing, factorC)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            {/* Ibrahim via main 2026-12-07 (9:10pm): the same one plain list here, with «ناقص» at the end. */}
+            {(() => {
+              const sel = new Set(st.selection.map((x) => x.id)), pan = new Set(pantryStore.load());
+              const rows = recipe.ingredients.map((ing, k) => ({ ing, k }));
+              const miss = rows.filter((r) => isMissing(r.ing.name, sel, pan));
+              const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
+                <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
+                  <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
+                  <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
+                </li>
               );
-            })}
+              return (
+                <>
+                  <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">{rows.map(row)}</ul>
+                  {miss.length ? (
+                    <div className="mb-5 mt-4">
+                      <h3 className="mb-2 text-sm font-bold text-golden">{U.stove.missing}</h3>
+                      <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">{miss.map(row)}</ul>
+                    </div>
+                  ) : null}
+                </>
+              );
+            })()}
           </div>
         </div>
       )}
