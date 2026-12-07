@@ -49,7 +49,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
        so any instruction longer than about two lines was cut mid-line behind the box edge and the «التايمر تحت» pill sat
        on the cut line. 2,450 of the library's 3,284 steps are longer than 34 characters, so that was most of cook mode.
        The step now takes the height it needs and the page scrolls instead; the pill and the ring follow it in flow. */
-    <div className={`flex w-full flex-col ${seconds ? 'pb-[108px]' : 'pb-[84px]'}`}>
+    <div className="flex w-full flex-col" style={{ paddingBottom: seconds ? 108 : 84 }}>
       <div className="w-full pb-1">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
