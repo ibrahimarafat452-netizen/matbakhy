@@ -224,11 +224,13 @@ export default function Cooking() {
               {recipe.description ? <p data-testid="cook-desc" className="mt-2 text-base leading-relaxed text-cream/75">{recipe.description}</p> : null}
               {/* Ibrahim via main 2026-12-06: the condition note is no longer shown on any dish page (data field and healthy tags untouched) */}
               {cookSafety ? <p data-testid="safety-note" className="mt-2 rounded-lg border border-[#E8B24A] bg-[#3A2A0E] px-3 py-2 text-[15px] font-bold leading-relaxed text-[#FFD98A]">{cookSafety}</p> : null}
+              {/* Ibrahim via main 2026-12-07: every tap on + or - is saved for this dish straight away, so a reload keeps
+                  the count the cook set (it used to be saved only on the way out, and a reload brought back the old number). */}
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{servingsFor(recipe, shownServings)}</span>
                 <span className="flex items-center gap-1">
-                  <button type="button" aria-label={S.common.more} onClick={() => { const x = Math.min(12, shownServings + 1); setServPick(x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">+</button>
-                  <button type="button" aria-label={S.common.fewer} onClick={() => { const x = Math.max(1, shownServings - 1); setServPick(x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
+                  <button type="button" aria-label={S.common.more} onClick={() => { const x = Math.min(12, shownServings + 1); setServPick(x); saveServings(recipe.id ?? '', x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">+</button>
+                  <button type="button" aria-label={S.common.fewer} onClick={() => { const x = Math.max(1, shownServings - 1); setServPick(x); saveServings(recipe.id ?? '', x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
                 </span>
               </div>
               {/* owner 2026-12-04: the ingredient list is gone from the preview - the cook sees it once «يلا نطبخ» opens the

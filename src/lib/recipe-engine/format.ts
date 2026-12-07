@@ -1,5 +1,8 @@
-// Arabic (Egyptian) quantity formatter. Digits are Western (0-9) on purpose; fractions and small counts use spoken words.
+// Arabic (Egyptian) quantity formatter. Ibrahim via main 2026-12-07: digits are Arabic-Indic (٠١٢٣) and fractions are
+// spoken words, and every rounding goes UP so a cook is never short of what the recipe's own share would give them.
 import type { Unit } from './schema';
+import { fuzzyMatchCatalog, matchCatalog } from '../ingredients/taxonomy';
+import { normalizeText } from '../ingredients/normalize';
 
 const WORDS = ['صفر', 'واحد', 'اتنين', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'تمانية', 'تسعة', 'عشرة'];
 interface Noun { one: string; two: string; few: string; many: string; adj?: { one: string; two: string; few: string } }
@@ -53,24 +56,51 @@ export const TO_TASTE = 'حسب الذوق';
 
 /** Kitchen units: a scaled cup under a quarter becomes spoons, a spoon under a quarter becomes teaspoons, grams and
  *  millilitres round to steps a scale can show. Nothing here ever shows a raw decimal. */
-function kitchen(q: number, unit: Unit | null): { q: number; unit: Unit | null } {
+/** Round UP to a kitchen step: never below the exact amount, because anything less leaves each person with less than
+ *  the recipe's own share (Ibrahim via main 2026-12-07). */
+const up = (v: number, step: number): number => Math.ceil(v / step - 1e-9) * step;
+const QUARTER = 0.25;
+
+/** How finely a thing counted by the piece may be cut (Ibrahim via main 2026-12-07): vegetables and fruit are bought and
+ *  counted in halves - «ربع بصلة» is not a quantity anyone buys - eggs are whole, and a bird or a cut of meat may be a
+ *  quarter, because «ربع فرخة» makes sense and «ثمن» does not. Anything the catalog cannot place keeps the quarter. */
+const FRUITS = ['ليمون', 'برتقان', 'تفاح', 'موز', 'مانجا', 'فراوله', 'عنب', 'جوافه', 'بطيخ', 'خوخ', 'مشمش', 'رمان', 'تين', 'بلح', 'كمثري', 'اناناس', 'كيوي'];
+export function pieceStep(name?: string | null): number {
+  if (!name) return QUARTER;
+  const flat = normalizeText(name);
+  if (FRUITS.some((f) => flat.includes(f))) return 0.5; // fruit is bought and counted in halves like vegetables
+  const hit = matchCatalog(name) ?? fuzzyMatchCatalog(name);
+  if (!hit) return QUARTER;
+  if (hit.id === 'eggs') return 1;
+  return hit.category === 'vegetables' ? 0.5 : QUARTER;
+}
+
+function kitchen(q: number, unit: Unit | null, name?: string | null): { q: number; unit: Unit | null } {
   let v = q;
   let u = unit;
-  if (u === 'cup' && v < 0.25) { v *= 16; u = 'tbsp'; }
-  if (u === 'tbsp' && v < 0.25) { v *= 3; u = 'tsp'; }
-  if (u === 'tsp' && v < 0.25) v = 0.25;
-  if (u === 'tbsp' || u === 'tsp') v = v >= 1 ? Math.round(v * 4) / 4 : Math.max(0.25, Math.round(v * 4) / 4);
-  if (u === 'g' || u === 'ml') v = v < 10 ? Math.round(v) : v < 100 ? Math.round(v / 5) * 5 : v < 500 ? Math.round(v / 10) * 10 : Math.round(v / 25) * 25;
-  if (u === 'kg' || u === 'l') v = Math.round(v * 100) / 100;
-  // Ibrahim via main 2026-12-07: a counted thing comes in ربع / نص / تلات ارباع / واحد صحيح, rounded UP so a cook is never
-  // short. No «ثمن فرخة» and no 0.33 of a piece. Measured units keep their own snapping above.
-  if (!u || u === 'none' || u === 'piece') v = Math.max(0.25, Math.ceil(v * 4 - 1e-9) / 4);
+  if (u === 'cup' && v < QUARTER) { v *= 16; u = 'tbsp'; }
+  if (u === 'tbsp' && v < QUARTER) { v *= 3; u = 'tsp'; }
+  // a spoon or a cup is measured in quarters and halves - «كوباية وتلت» and «0.13 كوباية» are gone
+  if (u === 'tbsp' || u === 'tsp' || u === 'cup') v = Math.max(QUARTER, up(v, QUARTER));
+  if (u === 'g' || u === 'ml') v = v < 10 ? Math.ceil(v) : v < 100 ? up(v, 5) : v < 500 ? up(v, 10) : up(v, 25);
+  if (u === 'kg' || u === 'l') v = Math.max(QUARTER, up(v, QUARTER));
+  // a counted thing is cut as finely as its own kind allows: no «ثمن فرخة» and no 0.33 of a piece
+  if (!u || u === 'none' || u === 'piece') { const step = pieceStep(name); v = Math.max(step, up(v, step)); }
   return { q: v, unit: u };
 }
 
-export function formatQuantity(q: number | null, unit: Unit | null): string {
+const AR = '٠١٢٣٤٥٦٧٨٩';
+/** every number a cook reads is Arabic-Indic, and a decimal point is the Arabic one */
+const arDigits = (s: string): string => s.replace(/[0-9]/g, (d) => AR[+d]!).replace('.', '٫');
+
+/** `name` is the ingredient the amount belongs to: it decides how finely a counted thing may be cut. */
+export function formatQuantity(q: number | null, unit: Unit | null, name?: string | null): string {
   if (q === null || q <= 0) return TO_TASTE;
-  const k = kitchen(q, unit);
+  return arDigits(formatQuantityWords(q, unit, name));
+}
+
+function formatQuantityWords(q: number, unit: Unit | null, name?: string | null): string {
+  const k = kitchen(q, unit, name);
   q = k.q; unit = k.unit;
   const s = split(q);
   if (!s) return `${Math.round(q * 100) / 100}${unit && unit !== 'none' && NOUNS[unit] ? ' ' + NOUNS[unit]!.one : ''}`; // far from any fraction: plain number

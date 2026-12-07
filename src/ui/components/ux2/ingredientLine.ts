@@ -26,6 +26,6 @@ export function ingredientLine(ing: LineIngredient, factor = 1): string {
 export function ingredientAmount(ing: LineIngredient, factor = 1): string {
   const f = factor > 0 ? factor : 1;
   const q = ing.quantity == null ? null : ing.quantity * f;
-  if (q != null && q > 0) return formatQuantity(q, (ing.unit ?? null) as Unit | null);
+  if (q != null && q > 0) return formatQuantity(q, (ing.unit ?? null) as Unit | null, ing.name);
   return isByTaste(ing.name, ing.quantity) ? TO_TASTE : '';
 }

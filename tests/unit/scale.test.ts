@@ -133,9 +133,9 @@ describe('formatQuantity (Egyptian Arabic)', () => {
   it('spoken tablespoon agreement: singular, dual, plural 3-10, singular 11+', () => {
     expect(formatQuantity(1, 'tbsp')).toBe('ملعقة كبيرة');
     expect(formatQuantity(2, 'tbsp')).toBe('ملعقتين كبيرتين');
-    expect(formatQuantity(3, 'tbsp')).toBe('3 معالق كبيرة');
-    expect(formatQuantity(10, 'tsp')).toBe('10 معالق صغيرة');
-    expect(formatQuantity(11, 'tsp')).toBe('11 ملعقة صغيرة');
+    expect(formatQuantity(3, 'tbsp')).toBe('٣ معالق كبيرة');
+    expect(formatQuantity(10, 'tsp')).toBe('١٠ معالق صغيرة');
+    expect(formatQuantity(11, 'tsp')).toBe('١١ ملعقة صغيرة');
   });
   it('fractions before and after a whole', () => {
     expect(formatQuantity(0.25, 'cup')).toBe('ربع كوباية');
@@ -143,22 +143,22 @@ describe('formatQuantity (Egyptian Arabic)', () => {
     expect(formatQuantity(0.75, 'cup')).toBe('تلات ارباع كوباية');
     expect(formatQuantity(1.5, 'cup')).toBe('كوباية ونص');
     expect(formatQuantity(2.5, 'cup')).toBe('كوبايتين ونص');
-    expect(formatQuantity(3.25, 'cup')).toBe('3 كوبايات وربع');
+    expect(formatQuantity(3.25, 'cup')).toBe('٣ كوبايات وربع');
   });
   it('weights and volumes use digits with a singular noun; half and quarter kilo in words', () => {
-    expect(formatQuantity(250, 'g')).toBe('250 جرام');
-    expect(formatQuantity(500, 'ml')).toBe('500 مل');
+    expect(formatQuantity(250, 'g')).toBe('٢٥٠ جرام');
+    expect(formatQuantity(500, 'ml')).toBe('٥٠٠ مل');
     expect(formatQuantity(0.5, 'kg')).toBe('نص كيلو');
     expect(formatQuantity(1, 'kg')).toBe('كيلو');
     expect(formatQuantity(1.5, 'kg')).toBe('كيلو ونص');
-    expect(formatQuantity(2, 'l')).toBe('2 لتر');
+    expect(formatQuantity(2, 'l')).toBe('٢ لتر');
   });
   it('counted nouns', () => {
     expect(formatQuantity(1, 'clove')).toBe('فص');
     expect(formatQuantity(2, 'clove')).toBe('فصين');
-    expect(formatQuantity(4, 'clove')).toBe('4 فصوص');
+    expect(formatQuantity(4, 'clove')).toBe('٤ فصوص');
     expect(formatQuantity(1, 'pinch')).toBe('رشة');
-    expect(formatQuantity(3, 'can')).toBe('3 علب');
+    expect(formatQuantity(3, 'can')).toBe('٣ علب');
     expect(formatQuantity(2, 'bunch')).toBe('حزمتين');
   });
   it('pieces come in quarters, halves, three quarters and wholes - never ثمن, never a raw decimal', () => {
@@ -171,18 +171,18 @@ describe('formatQuantity (Egyptian Arabic)', () => {
   });
   it('bare counts use spoken numbers up to ten and digits above', () => {
     expect(formatQuantity(3, 'piece')).toBe('تلاتة');
-    expect(formatQuantity(12, 'piece')).toBe('12');
+    expect(formatQuantity(12, 'piece')).toBe('١٢');
   });
   it('null or zero quantity is "to taste"', () => {
     expect(formatQuantity(null, null)).toBe(TO_TASTE);
     expect(formatQuantity(0, 'g')).toBe(TO_TASTE);
   });
   it('snaps a scaled amount to a fraction a cook can measure, never a raw decimal', () => {
-    expect(formatQuantity(1.3, 'cup')).toBe('كوباية وتلت');
-    expect(formatQuantity(0.13, 'cup')).toBe('ملعقتين كبيرتين'); // a fifth of a cup is two spoons, not 0.13
-    expect(formatQuantity(0.1, 'tbsp')).toBe('ربع ملعقة صغيرة');
+    expect(formatQuantity(1.3, 'cup')).toBe('كوباية ونص');
+    expect(formatQuantity(0.13, 'cup')).toBe('ملعقتين كبيرتين وربع'); // a fifth of a cup is spoons, not 0.13
+    expect(formatQuantity(0.1, 'tbsp')).toBe('نص ملعقة صغيرة');
     expect(formatQuantity(0.06, 'cup')).toBe('ملعقة كبيرة'); // a sixteenth of a cup is one spoon
     expect(formatQuantity(0.015, 'cup')).toBe('تلات ارباع ملعقة صغيرة'); // below a spoon it drops to small spoons
-    expect(formatQuantity(37, 'g')).toBe('35 جرام'); // grams land on a scale step
+    expect(formatQuantity(37, 'g')).toBe('٤٠ جرام'); // grams land on a scale step, and the step rounds UP
   });
 });

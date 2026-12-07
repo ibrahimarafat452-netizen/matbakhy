@@ -1,3 +1,4 @@
+import { pieceStep } from './format';
 /** Scales the quantity written at the start of a library ingredient line ("2 كوب أرز", "ربع كوب زيت", "4-5 فصوص ثوم", "معلقتين ملح").
  *  Library dishes carry quantities inside the ingredient text (quantity/unit fields are null), so scaling works on the text.
  *  Lines without a recognizable leading quantity ("ملح", "رشة فلفل", "بصلة") stay exactly as written: never guess. */
@@ -17,10 +18,20 @@ const UNIT_OF = new Map<string, [string, string, string]>(UNITS.flatMap((u) => u
 function withUnit(num: string, value: number, unit: string, tail: string): string {
   const u = UNIT_OF.get(unit);
   const body = tail.slice(unit.length).trim();
+  // «كيلو ونص» and «لتر ونص» read better than «١ ونص كيلو»: with one whole, the unit goes first
+  if (!u && /^(كيلو|لتر|كوباية|كوبايات)$/.test(unit) && !Number.isInteger(value) && Math.floor(value + 1e-9) === 1) {
+    const w0 = fmtWord(value - 1);
+    if (w0) return `${unit} و${w0}${body ? ` ${body}` : ''}`;
+  }
   if (!u) return `${num}${tail ? ` ${tail}` : ''}`;
   const isInt = Number.isInteger(value);
   if (isInt && value === 2) return `${u[1]}${body ? ` ${body}` : ''}`;
   const form = isInt && value >= 3 && value <= 10 ? u[2] : u[0];
+  // «كوب ونص» reads better than «١ ونص كوب»: with one whole, the unit goes first
+  const whole = Math.floor(value + 1e-9);
+  const rest = value - whole;
+  const w = !isInt && whole === 1 ? fmtWord(rest) : null;
+  if (w) return `${u[0]} و${w}${body ? ` ${body}` : ''}`;
   return `${num} ${form}${body ? ` ${body}` : ''}`;
 }
 const WEIGHT = /^(جرام|جم|غرام|كيلو|مل|لتر)/;
@@ -33,26 +44,36 @@ const fmtWord = (n: number): string | null => {
   if (near(0.75)) return 'تلات أرباع';
   return null;
 };
-const COUNTABLE = new Set(['فص', 'فصوص', 'حبة', 'حبات', 'بصلة', 'بصلات', 'بيضة', 'بيضات', 'طماطمة', 'طماطمات', 'فلفلة', 'فلفلات', 'قطعة', 'قطع', 'عود', 'أعواد', 'علبة', 'علب', 'شريحة', 'شرايح', 'مكعب', 'مكعبات', 'حزمة', 'حزم']);
-/** sensible kitchen rounding: whole pieces for countables; quarters (1.5, 0.25 as "ربع") for spoons and cups; grams/ml in steps of 10/25/50 */
+const AR = '٠١٢٣٤٥٦٧٨٩';
+/** words that count a thing by the piece, so the ingredient's own kind decides how finely it may be cut */
+const PIECE_WORDS = new Set(['فص', 'فصوص', 'حبة', 'حبات', 'بصلة', 'بصلات', 'بيضة', 'بيضات', 'طماطمة', 'طماطمات', 'فلفلة', 'فلفلات', 'قطعة', 'قطع', 'عود', 'أعواد', 'علبة', 'علب', 'شريحة', 'شرايح', 'مكعب', 'مكعبات', 'حزمة', 'حزم']);
+const pieceStepOf = (hint: string): number => {
+  const w0 = hint.split(/\s+/)[0] ?? '';
+  return w0 && PIECE_WORDS.has(w0) ? pieceStep(hint) : QUARTER;
+};
+/** every number a cook reads is Arabic-Indic */
+const arDigits = (s: string): string => s.replace(/[0-9]/g, (d) => AR[+d]!);
+/** Round UP to a kitchen step: never below the exact amount, so nobody is left with less than the recipe's own share
+ *  (Ibrahim via main 2026-12-07). */
+const up = (v: number, step: number): number => Math.ceil(v / step - 1e-9) * step;
+const QUARTER = 0.25;
+/** a snapped amount as the cook reads it: Arabic-Indic digits and the fraction in words («١ وربع», «نص», «٢») */
+function show(n: number): string {
+  const whole = Math.floor(n + 1e-9);
+  const rest = n - whole;
+  if (rest < 1e-6) return arDigits(String(whole));
+  const w = fmtWord(rest) ?? arDigits(String(Math.round(rest * 100) / 100));
+  return whole === 0 ? w : `${arDigits(String(whole))} و${w}`;
+}
+/** sensible kitchen rounding, always up: quarters and halves for spoons, cups and counted things; grams/ml in steps a
+ *  scale can show (5 under 100, 10 under 500, 25 above); kilos and litres in quarters. */
 function nice(n: number, unitHint: string): string {
-  const u0 = unitHint.split(/\s+/)[0] ?? '';
   if (WEIGHT.test(unitHint) && !/^(كيلو|لتر)/.test(unitHint)) {
-    const step = n < 100 ? 10 : n < 500 ? 25 : 50;
-    return String(Math.max(step, Math.round(n / step) * step));
+    const step = n < 100 ? 5 : n < 500 ? 10 : 25;
+    return arDigits(String(Math.max(step, up(n, step))));
   }
-  if (COUNTABLE.has(u0)) {
-    if (n < 0.75) return 'نص';
-    return String(Math.max(1, Math.round(n)));
-  }
-  if (n < 1) { const q = Math.max(0.25, Math.round(n * 4) / 4); return fmtWord(q) ?? String(q); }
-  if (n < 10) {
-    const q = Math.round(n * 4) / 4;
-    const whole = Math.floor(q); const frac = q - whole;
-    if (frac === 0) return String(whole);
-    return String(q);
-  }
-  return String(Math.round(n));
+  const step = pieceStepOf(unitHint);
+  return show(Math.max(step, up(n, step)));
 }
 
 export function scaleIngredientText(text: string, factor: number): string {
@@ -61,7 +82,7 @@ export function scaleIngredientText(text: string, factor: number): string {
   // dual unit: "معلقتين ملح"
   const first = t.split(/\s+/)[0] ?? '';
   const rest = t.slice(first.length).trim();
-  if (DUAL[first]) { const v = 2 * factor; return withUnit(nice(v, rest), v, DUAL[first]!, `${DUAL[first]} ${rest}`.trim()); }
+  if (DUAL[first]) { const v = 2 * factor; return withUnit(nice(v, `${DUAL[first]} ${rest}`.trim()), v, DUAL[first]!, `${DUAL[first]} ${rest}`.trim()); }
   // "نص كوب" / "ربع كوب": fraction word then unit
   if (WORD[first] !== undefined) { const v = WORD[first]! * factor; return withUnit(nice(v, rest), v, rest.split(/\s+/)[0] ?? '', rest); }
   // ranges "4-5 فصوص", numbers "1.5 كيلو", "2 كوب"
