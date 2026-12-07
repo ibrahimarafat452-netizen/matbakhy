@@ -80,6 +80,46 @@ export function cleanStep(text: string, ingredients: LineIngredient[] = []): str
 }
 
 
+
+/** Ibrahim via main 2026-12-07: a step must not read as one block. It becomes short sentences, each one a whole thought ending in
+ *  a full stop. The rule is not «split on every comma»: a comma only ends a sentence when what follows starts a new action (an
+ *  imperative cooking verb) or a new stage («بعدين»، «ثم»، «بعد كده»). Everything else - a list of ingredients, a condition, a
+ *  result, a reason - stays inside its sentence, because cutting it there would leave two half-thoughts. */
+const ACTION = /^(?:و\s*)?(?:شوح|ضيف|أضف|اضف|حط|اخلط|أخلط|اخلطي|اضرب|أضرب|رش|تبّل|تبل|اعجن|صب|وزّع|حمّر|حمر|اقلبي|اقلط|اقل|قلّب|قلب|غطي|غطّي|سيب|اسلق|اسلقي|دخل|ادخل|طلع|اطلع|اخرج|قدم|صفّي|صفي|شيل|اكشف|كشّف|لف|قطّع|قطع|افرد|اعمل|نضّف|جفف|جفّف|سخن|سخّن|انزل|بلل|دهّن|ادهن|رص|رتب|حضّر|كمل|كمّل|عيد|كرر|زين|زيّن|برّد|ارفع|هوّي|صفّيها|جمد|جمّد|اسكب|صبّ|اقلب|اقلي|اقليها|ضع|ضعي)/;
+const STAGE = /^(?:و\s*)?(?:بعدين|ثم|بعد كده|بعدها|بعد ذلك|أخيرًا|اخيرا|في الآخر|في الاخر|الخطوة اللي بعدها)/;
+
+const VERB_LIST = 'شوح|ضيف|أضف|اضف|حط|اخلط|أخلط|اضرب|رش|تبّل|تبل|اعجن|صب|وزّع|حمّر|حمر|اقل|قلّب|قلب|غطي|غطّي|سيب|اسلق|دخل|ادخل|طلع|اطلع|اخرج|قدم|صفّي|صفي|شيل|اكشف|كشّف|لف|قطّع|قطع|افرد|اعمل|نضّف|جفف|جفّف|سخن|سخّن|انزل|بلل|دهّن|ادهن|رص|رتب|حضّر|كمل|كمّل|عيد|كرر|زين|زيّن|برّد|ارفع|هوّي|اسكب|صبّ|اقلي|ضع|ضعي|تبل|أضيف|اضيف|كشف|غطى|قدمي|ضيفي';
+const AND_ACTION = new RegExp(`\\s+(?=و(?:${VERB_LIST})\\b)`);
+
+/** One sentence per action, each ending with a full stop. */
+export function splitStepSentences(text: string): string[] {
+  const out: string[] = [];
+  const push = (s: string) => { const t = s.trim(); if (t) out.push(t); };
+  for (const base of text.split(/(?<=[.؛!؟])\s*/)) {
+    let cur = '';
+    for (const part of base.split(/(?<=،)\s*/)) {
+      const next = part.trim();
+      if (!next) continue;
+      if (cur && (ACTION.test(next) || STAGE.test(next))) { push(cur); cur = next; continue; }
+      // inside a part, «و» plus a new action also starts a sentence, but only once the sentence already says something
+      const chunks = next.split(AND_ACTION);
+      if (chunks.length > 1 && cur) { push(cur); cur = ''; }
+      chunks.forEach((chunk, i) => {
+        const piece = chunk.trim();
+        if (!piece) return;
+        if (!cur) { cur = piece; return; }
+        if (i > 0) { push(cur); cur = piece; return; }
+        cur = `${cur} ${piece}`;
+      });
+    }
+    push(cur);
+  }
+  return out
+    .map((s) => s.replace(/[،؛]\s*$/, '').trim())
+    .filter(Boolean)
+    .map((s) => (/[.؛!؟]$/.test(s) ? s : `${s}.`));
+}
+
 /** Ibrahim via main 2026-12-07: «واحد بصل» is not how a cook talks. A bare count of one, two or three pieces becomes the counted
  *  phrase a person would say - «بصلة», «بصلتين», «٣ حبات حبهان» - and only from four up does a number sit next to a noun. Spices
  *  and things you cannot count one by one keep «حبة/حبتين/٣ حبات» so nothing turns into «حبهانة». */

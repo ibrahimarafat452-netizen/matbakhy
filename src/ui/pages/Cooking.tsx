@@ -34,7 +34,7 @@ import { isDishLinkId } from './dishLinkId';
 import { blip, hasArabicVoice, speak, stopSpeech, voicesReady } from '../components/ux2/sound';
 import { scaleStepText } from '@/lib/recipe-engine/scaleQty';
 import { stepIngredients } from '../components/ux2/stepIngredients';
-import { cleanStep, stepNeedsAmount, inlineStep } from '../components/ux2/stepText';
+import { cleanStep, splitStepSentences } from '../components/ux2/stepText';
 import { isMissing } from '../components/ux2/ingredientStatus';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { pickHandArt } from '../components/cook/hands';
@@ -70,10 +70,12 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
         {/* Ibrahim via main 2026-12-07 (9:04pm): one shape for every step, not one per length - the text is right aligned
             (RTL) in a short measure at a size a cook can read standing at the stove, the same 22px on a narrow phone and
             24px above it. The four sizes the length used to pick are gone. */}
-        <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.6] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
-        {/* Ibrahim via main 2026-12-07: the amounts are one compact line joined by «·», not a row of chips - nothing here
-            competes with the timer for weight. It wraps to a second line only when it cannot fit; it is never cut. */}
-        {uses && uses.length ? <p aria-label="المكونات" className={`relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85 relative`}>{uses.join('  ·  ')}</p> : null}
+        {/* Ibrahim via main 2026-12-07: short sentences with room to breathe - one line of text per sentence, a clear gap between
+            them, and a measure a cook can follow standing up. Never one solid block. */}
+        <p className="relative flex max-w-[30ch] flex-col gap-2 text-start font-medium text-[1.375rem] leading-[1.5] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{splitStepSentences(text).map((line, k) => <span key={k} className="block">{line}</span>)}</p>
+        {/* Ibrahim via main 2026-12-07 (11:23pm): the amounts go back to exactly the shape they shipped in - the same chip list,
+            same classes, same sizes - not a text line written under the step. Restored by the letter from 342d233. */}
+        {uses && uses.length ? <ul className={`relative ${text.length > 240 ? 'mt-1.5 gap-1.5' : text.length > 150 ? 'mt-2 gap-2' : 'mt-3 gap-2'} flex flex-wrap`} aria-label="المكونات">{uses.map((u) => <li key={u} className={`rounded-full ${text.length > 240 ? 'px-2 py-0.5 text-[0.8125rem]' : 'px-3 py-1 text-[0.9375rem]'} ${UX2 ? 'bg-white/25 text-white' : 'text-cream/90 bg-cream/15'}`}>{u}</li>)}</ul> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
@@ -164,22 +166,11 @@ export default function Cooking() {
   // step here, above the early returns, so it keeps counting while the cook reads another step.
   const timerSeconds = step?.timerSeconds ?? (UX2 ? stepSeconds(step?.instruction ?? '') || undefined : undefined);
   const timer = useStepTimer(recipe?.id ?? '', i, timerSeconds ?? 0, cue);
-  /** Ibrahim via main 2026-12-07 (voice note): two comparison shapes for the step screen, picked by ?steps= on the cook page and
-   *  ignored everywhere else. 'line' is what ships today (one amount line under the step, and only on steps where an amount can go
-   *  wrong), 'none' is the step with no amount line at all, 'inline' puts the amount inside the sentence itself. */
-  const stepsMode = (() => {
-    if (typeof window === 'undefined') return null;
-    const q = new URLSearchParams(window.location.search).get('steps');
-    try { return q ?? window.sessionStorage.getItem('loqma.steps'); } catch { return q; }
-  })();
+  /** Ibrahim via main 2026-12-07: one shape, and it is the one that shipped - the step text in short sentences, the amounts in the
+   *  same chip list as always. The procedural parentheses and the thermometer are cleaned at render time for the whole library. */
   const cookRaw = step?.instruction ?? '';
-  const cookStepText = UX2
-    ? (() => { const ings = recipe?.ingredients ?? []; const scaled = scaleStepText(cleanStep(cookRaw, ings), factorC); return stepsMode === 'inline' && stepNeedsAmount(cookRaw, ings, factorC) ? inlineStep(scaled, ings, factorC) : scaled; })()
-    : scaleStepText(cookRaw, factorC);
-  const cookIngs = recipe?.ingredients ?? [];
-  const cookStepUses = UX2 && stepsMode !== 'none' && stepsMode !== 'inline' && stepNeedsAmount(cookRaw, cookIngs, factorC)
-    ? stepIngredients(cookRaw, cookIngs, factorC)
-    : undefined;
+  const cookStepText = UX2 ? scaleStepText(cleanStep(cookRaw, recipe?.ingredients ?? []), factorC) : scaleStepText(cookRaw, factorC);
+  const cookStepUses = UX2 ? stepIngredients(cookRaw, recipe?.ingredients ?? [], factorC) : undefined;
   const spoken = step ? scaleStepText(step.instruction, factorC) : '';
   useEffect(() => { if (UX2 && prefs.voice && arVoice && spoken) speak(spoken); else stopSpeech(); }, [spoken, prefs.voice, arVoice]);
   useEffect(() => () => stopSpeech(), []);
