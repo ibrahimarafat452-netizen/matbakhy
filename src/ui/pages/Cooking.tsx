@@ -167,7 +167,11 @@ export default function Cooking() {
   /** Ibrahim via main 2026-12-07 (voice note): two comparison shapes for the step screen, picked by ?steps= on the cook page and
    *  ignored everywhere else. 'line' is what ships today (one amount line under the step, and only on steps where an amount can go
    *  wrong), 'none' is the step with no amount line at all, 'inline' puts the amount inside the sentence itself. */
-  const stepsMode = new URLSearchParams(typeof window === 'undefined' ? '' : window.location.search).get('steps');
+  const stepsMode = (() => {
+    if (typeof window === 'undefined') return null;
+    const q = new URLSearchParams(window.location.search).get('steps');
+    try { return q ?? window.sessionStorage.getItem('loqma.steps'); } catch { return q; }
+  })();
   const cookRaw = step?.instruction ?? '';
   const cookStepText = UX2
     ? (() => { const ings = recipe?.ingredients ?? []; const scaled = scaleStepText(cleanStep(cookRaw, ings), factorC); return stepsMode === 'inline' ? inlineStep(scaled, ings, factorC) : scaled; })()
