@@ -213,9 +213,10 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
   // so refuse with the service-wide reason (honest "busy, try later" text), never with the user's own quota message.
   if (readFailed) return { ok: false, quota, reason: 'global', refund: noop };
   if (d >= L.perDay) return { ok: false, quota, reason: 'device', refund: noop };
-  // Lean mode: the IP counter counts NEW devices per IP per day (written only on a device's first generation of the day), so a
-  // cookie-clearing client is still counted on every request while a normal user costs one IP write per day.
-  if (i >= L.ipPerDay && (!L.lean || d === 0)) return { ok: false, quota, reason: 'ip', refund: noop };
+  // The network cap is a real ceiling (Ibrahim item 26, via main 2026-12-07): EVERY generation counts on the IP counter and
+  // EVERY device is subject to it, recorded counter or not. Lean mode used to count only a device's first generation of the
+  // day and to skip the check for a device with d > 0, so a counted device could keep generating while the IP never moved.
+  if (i >= L.ipPerDay) return { ok: false, quota, reason: 'ip', refund: noop };
   if (b >= L.burstPerMin) return { ok: false, quota, reason: 'burst', refund: noop };
   if (gk && L.globalCap && g >= L.globalCap) return { ok: false, quota, reason: 'global', refund: noop };
   // Newcomer reserve: past the extras cap only a device's first generation of the day passes.
@@ -226,7 +227,7 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
   memServed.set(k.device, isoN);
   if (memServed.size > 5000) memServed.clear();
   const ttl = Math.ceil((resetAtSec(now) * 1000 - now) / 1000) + 3600;
-  const countIp = !L.lean || d === 0;
+  const countIp = true; // item 26: the network counter is a per-generation ceiling, in lean mode too
   const resKey = `q:res:${deviceId}:${crypto.randomUUID()}`;
   if (L.lean && !opts.burstCounted) {
     memBurst.set(burstKey, b + 1);

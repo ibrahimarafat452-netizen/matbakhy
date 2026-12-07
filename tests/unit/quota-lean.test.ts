@@ -8,13 +8,16 @@ const now = Date.parse('2026-12-02T10:00:00Z');
 const env = (o: Record<string, string> = {}) => ({ APP_ENV: 'test', QUOTA_PER_DAY: '3', ...o }) as unknown as Env;
 
 describe('lean KV quota mode', () => {
-  it('uses at most 3 KV writes for a first generation and 1 for the next (no reservation key, no burst key)', async () => {
+  it('uses 3 KV writes for a first generation and 3 for the next (no reservation key, no burst key)', async () => {
     const c = counting(); const e = env({ QUOTA_LEAN: '1', GLOBAL_DAILY_CAP: '400' });
     await reserve(c.kv, 'devA', 'ipA', e, now);
     expect(c.puts()).toBe(3); // device + ip + global
     const before = c.puts();
     await reserve(c.kv, 'devA', 'ipA', e, now);
-    expect(c.puts() - before).toBe(2); // device + global
+    // item 26 (Ibrahim 2026-12-07): the IP counter is written on EVERY generation, so the network cap is a real ceiling.
+    // This expectation changed from 2 to 3 with that decision: before it, only a device's first generation of the day
+    // touched the IP counter.
+    expect(c.puts() - before).toBe(3); // device + ip + global
   });
   it('default mode keeps the old behaviour (more writes)', async () => {
     const c = counting();

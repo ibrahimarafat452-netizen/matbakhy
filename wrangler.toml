@@ -26,7 +26,7 @@ GROQ_EXTRA_MODELS = "openai/gpt-oss-120b"
 PROVIDER_TIMEOUT_MS = "6000" # a hung provider is cut at 6s so a fallback keeps ~9s; the LAST provider in the chain gets the whole remaining budget (target: 15s total)
 OVERALL_TIMEOUT_MS = "15000" # whole failover chain budget (target: about 15s total)
 # --- Capacity plan (owner decision 2026-12-02: lean ON, Turnstile enforced, hard cap at the provider bound) ---
-QUOTA_LEAN = "1"           # 3 KV writes/first generation, 2 after (free KV: 1,000 writes/day); burst in isolate memory; IP counts new devices
+QUOTA_LEAN = "1"           # 3 KV writes per generation (device + ip + global; free KV: 1,000 writes/day); burst in isolate memory; the IP counter is written on every generation (item 26, Ibrahim 2026-12-07)
 GLOBAL_EXTRAS_CAP = "109"  # newcomer reserve: past this, only a device's first generation of the day passes. MUST stay below GLOBAL_DAILY_CAP to engage (scripts/cap.mjs: floor(137 x 0.8) = 109)
 GLOBAL_DAILY_CAP = "137"   # hard stop. Provider bound from scripts/cap.mjs (lean KV writes ~2.2/generation move the binding limit to providers: floor(0.8 x 559 / 2.5 / 1.3) = 137)
 # OPENROUTER_MODEL = "baidu/ernie-5.5-flash-preview:free"  # needs the OPENROUTER_API_KEY secret on the Pages project
