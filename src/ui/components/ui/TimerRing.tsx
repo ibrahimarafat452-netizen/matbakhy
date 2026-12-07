@@ -21,11 +21,13 @@ export function cue() {
   if (UX2) { play('timer'); return; }
   try { const A = window.AudioContext; const c = new A(); const o = c.createOscillator(); const g = c.createGain(); o.frequency.value = 660; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(0.12, c.currentTime + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.9); o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 1); } catch { /* no audio */ }
 }
-export function TimerRing({ cd, size = 220, stroke = 10, light, big }: { cd: ReturnType<typeof useCountdown>; size?: number; stroke?: number; light?: boolean; big?: boolean }) {
+export function TimerRing({ cd, size = 220, stroke = 10, light, big, compact }: { cd: ReturnType<typeof useCountdown>; size?: number; stroke?: number; light?: boolean; big?: boolean; compact?: boolean }) {
   const r = (size - stroke) / 2; const c = 2 * Math.PI * r; const frac = cd.total ? cd.left / cd.total : 0;
   const fg = light ? 'rgb(var(--gold))' : 'rgb(var(--brand))'; const bg = light ? 'rgb(var(--cream) / .18)' : 'rgb(var(--line))';
   return (
-    <div className="flex flex-col items-center gap-4">
+    /* Ibrahim via main 2026-12-07 (9:28pm): a compact ring sits beside its buttons in one row, so the cook-screen timer can be
+       a single short line instead of a tall block that eats the step's room. */
+    <div className={compact ? 'flex flex-row items-center gap-2' : 'flex flex-col items-center gap-4'}>
       <div className="relative" style={{ width: size, height: size }} role="timer" aria-label={fmt(cd.left)}>
         <svg width={size} height={size} className="-rotate-90" aria-hidden>
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={bg} strokeWidth={stroke} />
@@ -38,7 +40,7 @@ export function TimerRing({ cd, size = 220, stroke = 10, light, big }: { cd: Ret
           {cd.left === 0 && <span className="mt-1 text-base" dir="rtl">{S.cook.timerDone}</span>}
         </div>
       </div>
-      <div className="flex gap-3">
+      <div className={compact ? 'flex items-center gap-2' : 'flex gap-3'}>
         <button type="button" onClick={cd.running ? cd.pause : cd.start} className={`touch inline-flex h-12 items-center gap-2 rounded-full px-5 font-bold ${light ? 'bg-golden text-goldink' : 'bg-olive text-cream'}`}>
           {cd.running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}{cd.running ? S.cook.pause : cd.left === 0 ? S.cook.reset : cd.left === cd.total ? S.cook.start : S.cook.resume}
         </button>

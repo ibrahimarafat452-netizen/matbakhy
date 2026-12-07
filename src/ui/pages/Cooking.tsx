@@ -72,7 +72,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
         <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.65] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
         {/* Ibrahim via main 2026-12-07: the amounts are one compact line joined by «·», not a row of chips - nothing here
             competes with the timer for weight. It wraps to a second line only when it cannot fit; it is never cut. */}
-        {uses && uses.length ? <p aria-label="المكونات" className="relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85">{uses.join('  ·  ')}</p> : null}
+        {uses && uses.length ? <p aria-label="المكونات" className={`relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85 ${seconds ? 'sticky bottom-[76px] z-10 -mx-1 rounded-xl bg-[rgba(35,34,27,0.88)] px-1 py-1' : ''}`}>{uses.join('  ·  ')}</p> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
@@ -80,13 +80,11 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
           reaches it, and a small «التايمر تحت» pill above it makes it obvious there is a timer down there. */}
       </div>
       {seconds ? (
-        /* Ibrahim via main 2026-12-07: the timer is its own action under the step - a hairline, the word «المؤقت», then the
-           ring - never a chip between the amounts, and one size for every step. */
-        <div ref={ringRef} className="sticky bottom-1 z-10 mt-4 flex w-full shrink-0 items-center gap-3 rounded-2xl border-t border-cream/20 bg-[rgba(41,40,32,0.72)] px-2 pt-2 pb-1 backdrop-blur-sm">
-          {/* Ibrahim via main 2026-12-07 (9:16pm): the timer must be reachable without hunting, so on a long step it rides at
-              the bottom of the screen instead of sitting below the fold - compact ring, its own row, never among the amounts. */}
-          <p className="text-[0.9375rem] font-bold text-cream/75">{U.cook.timerLabel}</p>
-          <div className="flex flex-1 justify-start"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 84 : 104} stroke={window.innerWidth <= 360 ? 6 : 8} light /></div>
+        /* Ibrahim via main 2026-12-07 (9:28pm): the timer is one short row that rides above the bottom bar - «المؤقت», a
+           compact ring and its buttons side by side, never a tall block that eats the step's room. */
+        <div ref={ringRef} className="sticky bottom-0 z-20 mt-3 flex w-full shrink-0 items-center gap-2 rounded-2xl border border-cream/15 bg-[rgba(35,34,27,0.92)] px-2 py-1 backdrop-blur-sm">
+          <p className="text-[0.875rem] font-bold text-cream/75">{U.cook.timerLabel}</p>
+          <TimerRing cd={cd} size={window.innerWidth <= 360 ? 58 : 66} stroke={window.innerWidth <= 360 ? 5 : 6} light compact />
         </div>
       ) : null}
     </div>
