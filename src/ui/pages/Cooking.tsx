@@ -72,7 +72,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
         <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.65] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
         {/* Ibrahim via main 2026-12-07: the amounts are one compact line joined by «·», not a row of chips - nothing here
             competes with the timer for weight. It wraps to a second line only when it cannot fit; it is never cut. */}
-        {uses && uses.length ? <p aria-label="المكونات" className={`relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85 ${seconds ? 'sticky bottom-[76px] z-10 -mx-1 rounded-xl bg-[rgba(35,34,27,0.88)] px-1 py-1' : ''}`}>{uses.join('  ·  ')}</p> : null}
+        {uses && uses.length ? <p aria-label="المكونات" className={`relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85 sticky z-10 -mx-1 rounded-xl bg-[rgba(35,34,27,0.9)] px-1 py-1 ${seconds ? 'bottom-[76px]' : 'bottom-[10px]'}`}>{uses.join('  ·  ')}</p> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
