@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { cleanStep, stepNeedsAmount, inlineStep, stepAmountLine } from '../../src/ui/components/ux2/stepText';
 
 const ings = [
+  { name: 'فراخ', quantity: 500, unit: 'g' },
   { name: 'جبنة شيدر', quantity: 100, unit: 'g' },
   { name: 'جزر', quantity: 1, unit: 'piece' },
   { name: 'بسلة', quantity: 250, unit: 'g' },
@@ -32,8 +33,20 @@ describe('cleanStep — the parentheses a cook does not need', () => {
 });
 
 describe('cleanStep — no thermometer talk', () => {
-  it('drops the thermometer clause and keeps the doneness test', () => {
-    expect(cleanStep('تأكد إن الفراخ استوت من جوه، والترمومتر في أتخن حتة يقول 74 درجة لو معاك.')).toBe('تأكد إن الفراخ استوت من جوه.');
+  it('swaps the thermometer for a sensory test when the step has none', () => {
+    expect(cleanStep('تأكد إن الفراخ استوت من جوه، والترمومتر في أتخن حتة يقول 74 درجة لو معاك.', ings)).toBe(
+      'تأكد إن الفراخ استوت من جوه، استوت لما العصارة تطلع صافية واللحم يبقى أبيض من جوه جنب العظم.',
+    );
+  });
+  it('keeps the step\'s own doneness test and only drops the thermometer', () => {
+    expect(cleanStep('اتأكد إن الفراخ استوت من جوه والعصارة صافية، والترمومتر في أتخن حتة يقول 74 درجة لو معاك، وقدمها مع أرز أبيض.', ings)).toBe(
+      'اتأكد إن الفراخ استوت من جوه والعصارة صافية، وقدمها مع أرز أبيض.',
+    );
+  });
+  it('adds no doneness line when the dish has no meat', () => {
+    expect(cleanStep('سخن الزيت كويس (لو عندك ترمومتر 180 درجة، أو طرف معلقة خشب يطلع حواليه فقاقيع) واضغط أصابع.', [])).toBe(
+      'سخن الزيت كويس (أو طرف معلقة خشب يطلع حواليه فقاقيع) واضغط أصابع.',
+    );
   });
 
   it('leaves a real oven temperature alone', () => {
