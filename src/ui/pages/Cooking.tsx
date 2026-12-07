@@ -87,7 +87,7 @@ function StepBlock({ text, seconds, cueSlot, timer }: { text: string; seconds?: 
           {/* Ibrahim via main 2026-12-08 (12:55am): the strip is quieter - the word «المؤقت» is gone, so the ring and the
               one button are what the eye lands on. The ring stays and counts down, and the reset arrow only appears once
               the timer has been started (see TimerRing). */}
-          <TimerRing cd={cd} size={window.innerWidth <= 360 ? 66 : 76} stroke={window.innerWidth <= 360 ? 5 : 6} light compact />
+          <TimerRing cd={cd} size={window.innerWidth <= 360 ? 74 : 84} stroke={window.innerWidth <= 360 ? 5 : 6} light compact />
         </div>
       ) : null}
     </div>

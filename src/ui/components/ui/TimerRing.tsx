@@ -26,8 +26,11 @@ export function cue() {
  *  ring and the glyph widths are tabular (a digit is 0.6em, the colon 0.3em), so 5 digits and 6 digits both leave a
  *  clear margin inside the arc. */
 function fontFor(size: number, text: string, big?: boolean): number {
-  const em = [...text].reduce((a, c) => a + (c === ':' ? 0.3 : 0.6), 0) || 1;
-  return Math.min(size * (big ? 0.26 : 0.3), (size * 0.72) / em);
+  // measured on the live ring: every tabular character, the colon included, takes ~0.61em. The width budget is 66% of
+  // the ring, which leaves ~8px of clear space between the digits and the arc at 390 and ~6px at 360, for five digits
+  // («20:00») and six («130:15») alike.
+  const em = [...text].length * 0.61 || 1;
+  return Math.min(size * (big ? 0.26 : 0.3), (size * 0.66) / em);
 }
 
 export function TimerRing({ cd, size = 220, stroke = 10, light, big, compact }: { cd: ReturnType<typeof useCountdown>; size?: number; stroke?: number; light?: boolean; big?: boolean; compact?: boolean }) {
