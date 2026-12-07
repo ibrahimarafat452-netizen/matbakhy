@@ -496,8 +496,12 @@ export default function Stove() {
                 if (next) requestAnimationFrame(() => spreadBtn.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
                 return next;
               })}>
-              {/* Ibrahim 2026-12-06 (via main): the count stays visible when the list is open, so the row never loses its size. */}
-              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
+              {/* Ibrahim 2026-12-06 (via main): the count stays visible when the list is open, so the row never loses its size.
+                  main 2026-12-07: the count is gone entirely. Eleven ingredients are 456px of rows and the sheet body is 461px at
+                  360x780 with the pill above the list, so the number could never equal the rows on screen - it said (١١) over
+                  eight visible rows and read as a list that had dropped three. A list longer than the screen needs no number to
+                  explain itself; a number that disagrees with the screen does. The row is still full width and never shrinks. */}
+              <span>{ingOpen ? 'إخفاء المكونات' : 'المكونات'}</span>
               <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${ingOpen ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
             </button>
           )}
