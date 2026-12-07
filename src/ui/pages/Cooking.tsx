@@ -82,7 +82,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       {seconds ? (
         /* Ibrahim via main 2026-12-07 (9:28pm): the timer is one short row that rides above the bottom bar - «المؤقت», a
            compact ring and its buttons side by side, never a tall block that eats the step's room. */
-        <div ref={ringRef} className="sticky bottom-0 z-20 mt-3 flex w-full shrink-0 items-center gap-2 rounded-2xl border border-cream/15 bg-[rgba(35,34,27,0.92)] px-2 py-1 backdrop-blur-sm">
+        <div ref={ringRef} className="mt-3 flex w-full shrink-0 items-center gap-2 rounded-2xl border border-cream/15 bg-[rgba(35,34,27,0.6)] px-2 py-1">
           <p className="text-[0.875rem] font-bold text-cream/75">{U.cook.timerLabel}</p>
           <TimerRing cd={cd} size={window.innerWidth <= 360 ? 58 : 66} stroke={window.innerWidth <= 360 ? 5 : 6} light compact />
         </div>
