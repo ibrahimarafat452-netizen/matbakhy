@@ -26,10 +26,16 @@ export function DishSearchLauncher({ top, onToFridge }: { top: number; onToFridg
           <Search size={16} aria-hidden className="shrink-0 text-olive/80" /><span className="flex-1 truncate text-[11.5px] font-medium text-ink-soft">{HOME_COPY.dish.label}</span>
         </span>
       </button>
+      {/* QA 2026-12-08 (item 2): on a wide screen this sheet stretched to the whole viewport (~1500px) while the app is a
+          430px column, and the page behind it still showed. Same shape as the stove sheet now: a dim layer over the whole
+          viewport, and the sheet itself in the app's own column (mx-auto max-w-[430px], the width BottomNav and the Home
+          bars already use), scrolling inside itself. */}
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={HOME_COPY.dish.label} className="fixed inset-0 z-50 overflow-y-auto bg-cream/95 p-4 backdrop-blur-sm">
-          <button type="button" aria-label={HOME_COPY.dish.close} onClick={() => setOpen(false)} className="touch mb-3 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface text-olive"><X size={22} aria-hidden /></button>
-          <DishSearch autoFocus onToFridge={onToFridge ? () => { setOpen(false); onToFridge(); } : undefined} />
+        <div role="dialog" aria-modal="true" aria-label={HOME_COPY.dish.label} className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm">
+          <div className="mx-auto flex h-full w-full max-w-[430px] flex-col overflow-y-auto bg-cream p-4">
+            <button type="button" aria-label={HOME_COPY.dish.close} onClick={() => setOpen(false)} className="touch mb-3 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-[#B4781F]/70 bg-surface text-olive"><X size={22} aria-hidden /></button>
+            <DishSearch autoFocus onToFridge={onToFridge ? () => { setOpen(false); onToFridge(); } : undefined} />
+          </div>
         </div>
       )}
     </>

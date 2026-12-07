@@ -41,8 +41,8 @@ export function TimerRing({ cd, size = 220, stroke = 10, light, big, compact }: 
         </div>
       </div>
       <div className={compact ? 'flex items-center gap-2' : 'flex gap-3'}>
-        <button type="button" onClick={cd.running ? cd.pause : cd.start} className={`touch inline-flex h-12 items-center gap-2 rounded-full px-5 font-bold ${light ? 'bg-golden text-goldink' : 'bg-olive text-cream'}`}>
-          {cd.running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}{cd.running ? S.cook.pause : cd.left === 0 ? S.cook.reset : cd.left === cd.total ? S.cook.start : S.cook.resume}
+        <button type="button" onClick={cd.running ? cd.pause : cd.start} className={`touch inline-flex h-12 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-5 font-bold leading-none ${light ? 'bg-golden text-goldink' : 'bg-olive text-cream'}`}>
+          {(cd.running ? <Pause size={18} aria-hidden className="shrink-0" /> : <Play size={18} aria-hidden className="shrink-0" />)}{cd.running ? S.cook.pause : cd.left === 0 ? S.cook.reset : cd.left === cd.total ? S.cook.start : S.cook.resume}
         </button>
         <button type="button" onClick={cd.reset} aria-label={S.cook.reset} className={`touch flex h-12 w-12 items-center justify-center rounded-full border-2 ${light ? 'border-cream/40 text-cream' : 'border-olive text-olive'}`}><RotateCcw size={18} aria-hidden /></button>
       </div>

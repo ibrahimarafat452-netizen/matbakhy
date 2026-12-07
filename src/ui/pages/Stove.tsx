@@ -441,7 +441,7 @@ export default function Stove() {
 
       {recipe && sel !== null && <button type="button" className="sheetback" aria-label={S.common.closeBackdrop} onClick={() => setSel(null)} />}
       {recipe && (
-        <div className="sheet" ref={sheetRef} role="dialog" aria-modal="true" aria-label={recipe.name}>
+        <div className={`sheet${ingOpen ? ' ingsopen' : ''}`} ref={sheetRef} role="dialog" aria-modal="true" aria-label={recipe.name}>
           {/* Owner 2026-12-05: the sheet is a scrolling body with a real footer under it, so the «يلا نطبخ» button is
               never covered by the «المكونات» chip or by content that grew above it, and the last block is never half
               hidden behind the button. The footer is a sibling in the flow, not a sticky child over the text. */}
@@ -457,7 +457,10 @@ export default function Stove() {
           </div>
           <div className="sheetbody">
           {recipe.description ? <p className="desc">{recipe.description}</p> : null}
-          <div className="sum">{S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched')}{UX2 && timeLines(recipe).length ? ` · ${timeLines(recipe).join(' · ')}` : ''}</div>
+          {/* QA 2026-12-08 (item 6): «٥ خطوات · تحضير ١٥ دقيقة · طبخ ٤ ساعات ونص · تتبيل ٣ ساعات» broke «ساعات» alone onto
+              a third line, so the number lost its unit. Each phrase is one unbreakable piece now and the line only breaks
+              between phrases; the « · » travels with the phrase it follows, never starting a line. */}
+          <div className="sum">{[S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched'), ...(UX2 ? timeLines(recipe) : [])].filter(Boolean).map((seg, k, all) => <span key={k}>{seg}{k < all.length - 1 ? ' · ' : ''}</span>)}</div>
           {/* Ibrahim via main 2026-12-06: no healthyCondition note on the dish page */}
           {safMap.get(recipe.id ?? '') ? <p className="sheetsafety" data-testid="sheet-safety">{safMap.get(recipe.id ?? '')}</p> : null}
           {UX2 && dishTip(recipe)
