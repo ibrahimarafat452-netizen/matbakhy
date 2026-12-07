@@ -151,12 +151,14 @@
 .stove-stage .stepnav button.primary{background:#9A5224;color:#FFF8EC}
 
 /* shamsoon - same fixed spot as the fridge scene, clear of the pots */
-.stove-stage .shamsoon{position:absolute;left:4px;bottom:136px;width:96px;pointer-events:none;
-  transform-origin:50% 96%;animation:stove-rock 2.4s ease-in-out infinite;z-index:5;
+.stove-stage .shamsoon{position:absolute;right:4px;bottom:132px;width:134px;pointer-events:none;
+  transform-origin:50% 96%;animation:stove-rock-flip 2.4s ease-in-out infinite;z-index:5;
   transition:opacity .3s}
 @keyframes stove-rock{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+/* Ibrahim 2026-12-07 (staging preview): on the right she is the same drawing mirrored, so her face still turns to the room */
+@keyframes stove-rock-flip{0%,100%{transform:scaleX(-1) rotate(-5deg)}50%{transform:scaleX(-1) rotate(6deg)}}
 .stove-stage .shamsoon.gone{opacity:0;pointer-events:none}
-.stove-stage .bubble{position:absolute;left:8px;bottom:224px;background:#fffdf7;
+.stove-stage .bubble{position:absolute;right:8px;bottom:284px;background:#fffdf7;
   transition:bottom .25s ease}
 .stove-stage .bubble{
   border:2.5px solid #B4781F;border-radius:14px;padding:6px 8px;font-size:12.5px;
@@ -164,6 +166,10 @@
   width:104px;text-align:center;animation:stove-bob 3s ease-in-out infinite;z-index:6;
   transition:opacity .3s;pointer-events:none}
 @keyframes stove-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.stove-stage .bubble::after,.stove-stage .bubble::before{content:'';position:absolute;width:0;height:0;border-style:solid}
+.stove-stage .bubble::after{right:52px;bottom:-11px;border-width:11px 10px 0 10px;border-color:#B4781F transparent transparent transparent}
+.stove-stage .bubble::before{right:54px;bottom:-7px;border-width:8px 8px 0 8px;border-color:#fffdf7 transparent transparent transparent;z-index:1}
+
 .stove-stage.zoom .bubble,.stove-stage.zoom .shamsoon{opacity:0;pointer-events:none}
 .stove-stage .cookSham{position:absolute;top:-38px;left:12px;width:66px;pointer-events:none;
   transform-origin:50% 96%;animation:stove-rock 2.4s ease-in-out infinite}
@@ -210,7 +216,7 @@
 .stove-stage .sheet .go{position:static;bottom:auto;margin-top:0;width:100%;z-index:3;box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}
 
 /* QA 2026-12-05: at 360 the «اختار حلتك!» bubble sat on the mascot's head. Lift it on narrow screens. */
-@media (max-width:380px){.stove-stage .bubble{bottom:248px;left:10px}}
+@media (max-width:380px){.stove-stage .bubble{bottom:308px;right:10px}}
 
 .stove-stage .sheetheart{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(122,61,18,.45);
   background:#FFF8EC;color:#9A5224;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
