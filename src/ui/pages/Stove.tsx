@@ -30,6 +30,8 @@ import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
 import { activeShown, timeLines, waitBadge } from '../components/ux2/cookTime';
+import { loadServings } from '../components/ux2/servings';
+import { HEALTHY_UI } from '@/lib/library/healthyGate';
 import { dishTip } from '../components/ux2/dishTip';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { U } from '../components/ux2/copy';
@@ -54,6 +56,10 @@ function CardName({ text }: { text: string }) {
   return <div className="nmwrap"><div className="nm">{text}</div></div>;
 }
 
+/** item 7 (Ibrahim via main 2026-12-07): the same filters the fridge offers, reachable from the stove header. */
+type ChipKey = 'economy' | 'quick' | 'healthy';
+const CHIP_KEYS: ChipKey[] = HEALTHY_UI ? ['economy', 'quick', 'healthy'] : ['economy', 'quick'];
+const CHIP_LABEL: Record<ChipKey, string> = { economy: S.fridge.prefBudget, quick: S.prefs.quick, healthy: S.prefs.healthy };
 /** The «ناقصك» copy on a card, capped at three items. The card's chip row is three lines tall, so a list longer than
  *  three items is a copy problem, not a layout one: it ends on «وغيرها» instead of running into an ellipsis. */
 const missCopy = (items: string[]): string => `${items.slice(0, 2).join(' و')}${items.length > 2 ? ' وغيرها' : ''}`;
@@ -135,6 +141,8 @@ export default function Stove() {
   // QA caught exactly that on staging: «كاري دجاج» wd-021, economy=false, on the stove with «اقتصادية» on.
   const chipsOn = anyChip(st.prefs);
   const [chipOk, setChipOk] = useState<Set<string> | null>(null);
+  /** item 7: the filter chips live in the stove header too, so a cook can change the filter without walking back to the fridge. */
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [safMap, setSafMap] = useState<Map<string, string>>(() => new Map());
   useEffect(() => {
     let live = true;
@@ -363,10 +371,23 @@ export default function Stove() {
         <div key={`steam-${i}`} className="steam" style={{ left: potX(i) - 17, top: potY - 46 }} aria-hidden><i /><i /><i /></div>
       ))}
 
+      {/* Ibrahim via main 2026-12-07: the header names the meal only. The count chip («فردين») is gone: the dish opens on its
+          own count now, so a number here said nothing true about the dishes below it. */}
       <div className="topbar">
-        <span className="tag plain">{S.stove.context(S.meals[st.mealType], st.servings)}</span>
+        <span className="tag plain">{S.meals[st.mealType]}</span>
+        <button type="button" className={`tag${filtersOpen ? ' on' : ''}`} aria-expanded={filtersOpen} aria-controls="stove-filters"
+          onClick={() => setFiltersOpen((o) => !o)}>{U.stove.filter}</button>
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
+      {/* item 7 (Ibrahim via main 2026-12-07): the filters are reachable from the stove itself, not only from the fridge. */}
+      {filtersOpen && (
+        <div className="lines stovefilters" id="stove-filters" role="group" aria-label={U.stove.filter}>
+          {CHIP_KEYS.map((k) => (
+            <button key={k} type="button" className={`pref${st.prefs[k] ? ' on' : ''}`} aria-pressed={!!st.prefs[k]}
+              onClick={() => st.set({ prefs: { ...st.prefs, [k]: !st.prefs[k] } })}>{CHIP_LABEL[k]}</button>
+          ))}
+        </div>
+      )}
 
       {UX2 && (st.prefsDropped.length > 0 || sharedMiss) && (
         <div className="lines">
@@ -483,7 +504,7 @@ export default function Stove() {
           {UX2 && ingOpen && (
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
               {recipe.ingredients.map((ing, k) => (
-                <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (st.servings || recipe.servings) / (recipe.servings || 1))}</b></li>
+                <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b></li>
               ))}
             </ul>
           )}
