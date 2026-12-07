@@ -72,7 +72,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
         <p className="relative max-w-[30ch] text-start font-medium text-[1.375rem] leading-[1.65] [text-wrap:pretty] min-[361px]:text-[1.5rem]">{text}</p>
         {/* Ibrahim via main 2026-12-07: the amounts are one compact line joined by «·», not a row of chips - nothing here
             competes with the timer for weight. It wraps to a second line only when it cannot fit; it is never cut. */}
-        {uses && uses.length ? <p aria-label="المكونات" className="relative mt-2 max-w-[30ch] text-start text-[0.9375rem] leading-[1.5] text-cream/80">{uses.join(' · ')}</p> : null}
+        {uses && uses.length ? <p aria-label="المكونات" className="relative mt-2.5 max-w-[30ch] text-start text-[1.0625rem] leading-[1.7] text-cream/85">{uses.join('  ·  ')}</p> : null}
       </div>
       {/* main 2026-12-04: a half circle above the nav bar read as broken, so the ring is sized to sit whole above the bar
           at 360 and at 412 (it was 150/200 and the bottom of it fell under the bar at both widths). */}
@@ -82,9 +82,9 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       {seconds ? (
         /* Ibrahim via main 2026-12-07: the timer is its own action under the step - a hairline, the word «المؤقت», then the
            ring - never a chip between the amounts, and one size for every step. */
-        <div ref={ringRef} className="mt-4 w-full shrink-0 border-t border-cream/20 pt-3">
-          <p className="mb-2 text-start text-[0.8125rem] font-bold text-cream/70">{U.cook.timerLabel}</p>
-          <div className="flex justify-start"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 120 : 160} stroke={window.innerWidth <= 360 ? 8 : 9} light /></div>
+        <div ref={ringRef} className="mt-4 flex w-full shrink-0 items-center gap-3 border-t border-cream/20 pt-3">
+          <p className="text-[0.9375rem] font-bold text-cream/75">{U.cook.timerLabel}</p>
+          <div className="flex flex-1 justify-start"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 96 : 120} stroke={window.innerWidth <= 360 ? 7 : 8} light /></div>
         </div>
       ) : null}
     </div>
@@ -259,6 +259,7 @@ export default function Cooking() {
                     // nothing picked in the fridge = nothing to call missing: the list stays one block (Ibrahim's own rule
                     // for the stove sheet, 2026-12-07 8:35pm, applied to the same shape here)
                     const miss = sel.size ? rows.filter((r) => isMissing(r.ing.name, sel, pan)) : [];
+                    const have = rows.filter((r) => !miss.includes(r));
                     const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                       <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                         <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
@@ -267,7 +268,7 @@ export default function Cooking() {
                     );
                     return (
                       <>
-                        <ul className="mt-3 overflow-hidden rounded-2xl border border-cream/20 bg-olive/90">{rows.map(row)}</ul>
+                        <ul className="mt-3 overflow-hidden rounded-2xl border border-cream/20 bg-olive/90">{have.map(row)}</ul>
                         {miss.length ? (
                           <div className="mt-4">
                             <h3 className="mb-2 text-sm font-bold text-golden">{U.stove.missing}</h3>
@@ -330,6 +331,7 @@ export default function Cooking() {
               const sel = new Set(st.selection.map((x) => x.id)), pan = new Set(pantryStore.load());
               const rows = recipe.ingredients.map((ing, k) => ({ ing, k }));
               const miss = sel.size ? rows.filter((r) => isMissing(r.ing.name, sel, pan)) : [];
+              const have = rows.filter((r) => !miss.includes(r));
               const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                 <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                   <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
@@ -338,7 +340,7 @@ export default function Cooking() {
               );
               return (
                 <>
-                  <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">{rows.map(row)}</ul>
+                  <ul className="overflow-hidden rounded-2xl border border-cream/20 bg-cream/[0.06]">{have.map(row)}</ul>
                   {miss.length ? (
                     <div className="mb-5 mt-4">
                       <h3 className="mb-2 text-sm font-bold text-golden">{U.stove.missing}</h3>
