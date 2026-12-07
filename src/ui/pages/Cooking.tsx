@@ -53,7 +53,7 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       <div className="w-full pb-1">
       {/* main 2026-12-04: the cook-step mascot floats in the art row, opposite the hand art, so it can never sit on the
           «المكونات» pill, the step text or the ingredient chips. */}
-      <div className={`flex w-full items-start justify-between gap-2 ${text.length > 240 ? 'mb-1 mt-0' : 'mb-3 mt-1'}`}>
+      <div className={`flex w-full items-start justify-between gap-2 ${seconds && text.length > 200 ? 'hidden' : text.length > 240 ? 'mb-1 mt-0' : 'mb-3 mt-1'}`}>
         <div className={`relative ${text.length > 240 ? 'h-[52px] w-[52px]' : 'h-[72px] w-[72px]'}`} aria-hidden>
           <div className="flex h-full w-full items-center justify-center rounded-2xl bg-cream p-2"><svg viewBox="0 0 48 48" width={text.length > 240 ? 40 : 56} height={text.length > 240 ? 40 : 56} focusable="false"><use href={`/art/cook/hands-sprite.svg#${art}`} /></svg></div>
           <div className={`cookFX !top-0 ${cd.running ? 'is-on' : ''}`} data-testid="cookfx"><span className="steamFX"><i /><i /><i /></span><span className="flameFX" /></div>
