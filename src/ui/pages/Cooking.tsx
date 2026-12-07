@@ -82,9 +82,12 @@ function StepBlock({ text, seconds, uses, cueSlot, timer }: { text: string; seco
       {seconds ? (
         /* Ibrahim via main 2026-12-07: the timer is its own action under the step - a hairline, the word «المؤقت», then the
            ring - never a chip between the amounts, and one size for every step. */
-        <div ref={ringRef} className="mt-4 flex w-full shrink-0 items-center gap-3 border-t border-cream/20 pt-3">
+        {/* Ibrahim via main 2026-12-07 (9:16pm): the timer has to be reachable without hunting for it, so on a long step it
+            rides at the bottom of the screen instead of sitting below the fold. Compact ring, its own row, never among the
+            amounts. */}
+        <div ref={ringRef} className="sticky bottom-1 z-10 mt-4 flex w-full shrink-0 items-center gap-3 rounded-2xl border-t border-cream/20 bg-[rgba(41,40,32,0.72)] px-2 pt-2 pb-1 backdrop-blur-sm">
           <p className="text-[0.9375rem] font-bold text-cream/75">{U.cook.timerLabel}</p>
-          <div className="flex flex-1 justify-start"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 96 : 120} stroke={window.innerWidth <= 360 ? 7 : 8} light /></div>
+          <div className="flex flex-1 justify-start"><TimerRing cd={cd} size={window.innerWidth <= 360 ? 84 : 104} stroke={window.innerWidth <= 360 ? 6 : 8} light /></div>
         </div>
       ) : null}
     </div>
