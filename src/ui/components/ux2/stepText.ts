@@ -39,6 +39,25 @@ function keepParen(content: string, ingredients: LineIngredient[]): boolean {
   return namesFood(c, ingredients);
 }
 
+
+/** Cut only the thermometer's own segment out of a clause, so a doneness test glued to it survives:
+ *  «وتأكد إن العصارة صافية والترمومتر في أتخن حتة يقول 74 درجة» -> «وتأكد إن العصارة صافية». */
+function dropThermoSegment(clause: string): string {
+  const m = THERMO.exec(clause) ?? PROBE_DEG.exec(clause);
+  if (!m) return clause;
+  const i = m.index;
+  let cut = 0;
+  for (let k = i - 1; k >= 0; k -= 1) {
+    if (clause[k] === '،' || clause[k] === '؛') { cut = k + 1; break; }
+    if (clause[k] === 'و' && (k === 0 || /\s/.test(clause[k - 1] ?? ' '))) { cut = k; break; }
+  }
+  let end = clause.length;
+  for (let k = i; k < clause.length; k += 1) {
+    if (clause[k] === '،' || clause[k] === '؛' || clause[k] === '.') { end = k + 1; break; }
+  }
+  return `${clause.slice(0, cut)} ${clause.slice(end)}`.replace(/\s{2,}/g, ' ').trim();
+}
+
 /** The step as the cook should read it: no procedural asides, no thermometer, no empty punctuation left behind. */
 export function cleanStep(text: string, ingredients: LineIngredient[] = []): string {
   // a parenthesis that holds the thermometer next to a real alternative keeps the alternative:
@@ -48,7 +67,7 @@ export function cleanStep(text: string, ingredients: LineIngredient[] = []): str
     const rest = inner.split(/،\s*/).filter((part: string) => !isThermo(part)).join('، ').trim();
     return rest ? `(${rest})` : '';
   });
-  const kept = clauses(repaired).filter((c) => !isThermo(c));
+  const kept = clauses(repaired).map((c) => (isThermo(c) ? dropThermoSegment(c) : c)).filter((c) => c.trim().length > 0);
   const out = kept
     .map((c) => c.replace(PAREN, (m, inner: string) => (keepParen(inner, ingredients) ? m : '')).replace(/\s{2,}/g, ' '))
     .join(' ')
