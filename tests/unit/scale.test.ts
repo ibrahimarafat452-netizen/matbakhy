@@ -127,8 +127,8 @@ describe('scaleRecipe', () => {
 describe('formatQuantity (Egyptian Arabic)', () => {
   it('spec examples', () => {
     expect(formatQuantity(0.5, 'none')).toBe('نص');
-    expect(formatQuantity(1.5, 'none')).toBe('واحد ونص');
-    expect(formatQuantity(2.5, 'piece')).toBe('اتنين ونص');
+    expect(formatQuantity(1.5, 'none')).toBe('١٫٥'); // no ingredient named: the plain number, never a masculine guess
+    expect(formatQuantity(2.5, 'piece')).toBe('٢٫٥');
     expect(formatQuantity(1.25, 'tbsp')).toBe('ملعقة كبيرة وربع');
   });
   it('spoken tablespoon agreement: singular, dual, plural 3-10, singular 11+', () => {
@@ -167,11 +167,11 @@ describe('formatQuantity (Egyptian Arabic)', () => {
     expect(formatQuantity(0.125, 'piece')).toBe('ربع');
     expect(formatQuantity(0.33, 'none')).toBe('نص');
     expect(formatQuantity(0.375, 'piece')).toBe('نص');
-    expect(formatQuantity(1.1, 'piece')).toBe('واحد وربع');
+    expect(formatQuantity(1.1, 'piece')).toBe('١٫٢٥');
     expect(formatQuantity(0.05, 'piece')).toBe('ربع');
   });
   it('bare counts use spoken numbers up to ten and digits above', () => {
-    expect(formatQuantity(3, 'piece')).toBe('تلاتة');
+    expect(formatQuantity(3, 'piece')).toBe('٣');
     expect(formatQuantity(12, 'piece')).toBe('١٢');
   });
   it('null or zero quantity is "to taste"', () => {

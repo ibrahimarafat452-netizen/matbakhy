@@ -23,11 +23,11 @@ export function ingredientLine(ing: LineIngredient, factor = 1): string {
 }
 
 /** Just the amount, for a row that shows the name and the amount in separate columns. Empty when there is none.
- *  `countedDigits` is for those separate-column tables: a counted thing reads as its plain number («١٫٧٥»), since the
- *  name in the next column already carries the noun. */
-export function ingredientAmount(ing: LineIngredient, factor = 1, countedDigits = false): string {
+ *  The name decides the numeral's gender, so a counted ingredient reads «واحدة ونص» / «أربع ورقات» and never the
+ *  masculine form of a feminine noun (Ibrahim via main 2026-12-08). */
+export function ingredientAmount(ing: LineIngredient, factor = 1): string {
   const f = factor > 0 ? factor : 1;
   const q = ing.quantity == null ? null : ing.quantity * f;
-  if (q != null && q > 0) return formatQuantity(q, (ing.unit ?? null) as Unit | null, ing.name, countedDigits);
+  if (q != null && q > 0) return formatQuantity(q, (ing.unit ?? null) as Unit | null, ing.name);
   return isByTaste(ing.name, ing.quantity) ? TO_TASTE : '';
 }

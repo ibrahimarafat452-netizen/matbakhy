@@ -3,8 +3,12 @@
 import type { Unit } from './schema';
 import { fuzzyMatchCatalog, matchCatalog } from '../ingredients/taxonomy';
 import { normalizeText } from '../ingredients/normalize';
+import { countGender } from '../ingredients/gender';
 
 const WORDS = ['صفر', 'واحد', 'اتنين', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'تمانية', 'تسعة', 'عشرة'];
+/** the same numbers for a feminine counted noun: «واحدة فرخة», «اتنتين بصلة», «تلات ورقات», «أربع بيضات». Above ten a
+ *  counted noun takes one form, and that is the plain number the caller writes. */
+const WORDS_F = ['صفر', 'واحدة', 'اتنتين', 'تلات', 'أربع', 'خمس', 'ست', 'سبع', 'تمان', 'تسع', 'عشر'];
 interface Noun { one: string; two: string; few: string; many: string; adj?: { one: string; two: string; few: string } }
 const NOUNS: Partial<Record<Unit, Noun>> = {
   g: { one: 'جرام', two: 'جرام', few: 'جرام', many: 'جرام' },
@@ -49,7 +53,11 @@ function split(q: number): { whole: number; frac: number; word: string; suffix: 
   if (f[0] >= 0.95) return { whole: whole + 1, frac: 0, word: '', suffix: '' };
   return { whole, frac: f[0], word: f[1], suffix: f[2] };
 }
-const numWord = (n: number) => (n >= 0 && n <= 10 ? WORDS[n]! : String(n));
+const numWord = (n: number, g: 'm' | 'f' | null) => {
+  if (n < 0 || n > 10) return String(n);
+  if (g === 'f') return WORDS_F[n]!;
+  return g === 'm' ? WORDS[n]! : String(n); // no known gender: the plain number, never a masculine guess
+};
 
 /** "to taste" text for items with no numeric quantity. */
 export const TO_TASTE = 'حسب الذوق';
@@ -99,16 +107,14 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 /** every number a cook reads is Arabic-Indic, and a decimal point is the Arabic one */
 const arDigits = (s: string): string => s.replace(/[0-9]/g, (d) => AR[+d]!).replace('.', '٫');
 
-/** `name` is the ingredient the amount belongs to: it decides how finely a counted thing may be cut.
- *  `countedDigits` is for a table column that shows the amount on its own, with the ingredient's name beside it: a
- *  counted thing reads as the plain number («١٫٧٥», «٥٫٥») instead of words, because the name next to it already carries
- *  the noun and «واحد وتلات ارباع» beside «فرخة مقطعة» repeats it (Ibrahim via main 2026-12-08). */
-export function formatQuantity(q: number | null, unit: Unit | null, name?: string | null, countedDigits = false): string {
+/** `name` is the ingredient the amount belongs to: it decides how finely a counted thing may be cut, and which gender
+ *  the numeral has to agree with (Ibrahim via main 2026-12-08). */
+export function formatQuantity(q: number | null, unit: Unit | null, name?: string | null): string {
   if (q === null || q <= 0) return TO_TASTE;
-  return arDigits(formatQuantityWords(q, unit, name, countedDigits));
+  return arDigits(formatQuantityWords(q, unit, name));
 }
 
-function formatQuantityWords(q: number, unit: Unit | null, name?: string | null, countedDigits = false): string {
+function formatQuantityWords(q: number, unit: Unit | null, name?: string | null): string {
   const k = kitchen(q, unit, name);
   q = k.q; unit = k.unit;
   // a kilo or a litre is on the 100 g grid now, so most amounts are not on the spoken-fraction grid at all. An amount
@@ -124,9 +130,12 @@ function formatQuantityWords(q: number, unit: Unit | null, name?: string | null,
   // bare counts (piece / none): spoken words, e.g. "واحد ونص", "اتنين ونص", "نص" - or, in a column beside the name,
   // the plain number the amount actually is: «١٫٧٥», «٥٫٥», «٢»
   if (!unit || unit === 'none' || unit === 'piece') {
-    if (countedDigits) return String(Math.round(q * 100) / 100);
+    // a bare fraction («نص»، «ربع») agrees with nothing, so it stays a word
     if (whole === 0) return word;
-    return numWord(whole) + (frac ? ' ' + suffix : '');
+    // a noun whose gender nobody wrote down: the plain number, which never guesses the masculine
+    const g = countGender(name);
+    if (!g) return String(Math.round(q * 100) / 100);
+    return numWord(whole, g) + (frac ? ' ' + suffix : '');
   }
   const n = NOUNS[unit]!;
   const adj = (k2: 'one' | 'two' | 'few') => (n.adj ? ' ' + n.adj[k2] : '');

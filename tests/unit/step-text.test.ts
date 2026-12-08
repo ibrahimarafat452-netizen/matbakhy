@@ -58,7 +58,7 @@ describe('stepNeedsAmount — only where an amount can go wrong', () => {
 
 describe('inlineStep — the amount inside the sentence', () => {
   it('puts the amount right after the ingredient', () => {
-    expect(inlineStep('ضيف الجزر والبسلة.', ings)).toBe('ضيف الجزر واحد والبسلة ٢٥٠ جرام.');
+    expect(inlineStep('ضيف الجزر والبسلة.', ings)).toBe('ضيف الجزر واحدة والبسلة ٢٥٠ جرام.');
   });
   it('does not repeat a quantity the step already states', () => {
     expect(inlineStep('ضيف الصلصة وكوب مية والملح.', ings)).toBe('ضيف الصلصة وكوب مية والملح.');
@@ -79,6 +79,6 @@ describe('stepAmountLine — a counted phrase, not a number next to a noun', () 
     expect(stepAmountLine({ name: 'حبهان', quantity: 3, unit: 'piece' })).toBe('٣ حبات حبهان');
   });
   it('four and up is untouched', () => {
-    expect(stepAmountLine({ name: 'بصل', quantity: 4, unit: 'piece' })).toBe('أربعة بصل');
+    expect(stepAmountLine({ name: 'بصل', quantity: 4, unit: 'piece' })).toBe('أربع بصل');
   });
 });

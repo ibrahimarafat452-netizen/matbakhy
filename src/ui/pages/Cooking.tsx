@@ -25,7 +25,7 @@ import { RatingScreen } from '../components/rating/RatingScreen';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
 import { arNum, S, servingsFor } from '../strings/ar';
 import { UX2 } from '../components/world/worldFlag';
-import { loadServings, saveServings } from '../components/ux2/servings';
+import { loadServings, loadStep, saveServings, saveStep } from '../components/ux2/servings';
 import { usePrefs, setPrefs } from '../components/ux2/prefs';
 import { U } from '../components/ux2/copy';
 import { timeLines, totalLine } from '../components/ux2/cookTime';
@@ -105,15 +105,18 @@ export default function Cooking() {
   // the reviewed condition, from tags.json - never from a copy inside the app (main 2026-12-06)
   // main 2026-12-06: the safety note shows here too, whatever the verdict says
   const cookSafety = useDishSafetyNote(recipe?.id);
-  const [i, setI] = useState(0);
+  // the step the cook was on, restored from this session (Ibrahim via main 2026-12-08): a refresh used to drop them
+  // back to step one while the timer kept counting
+  const [i, setI] = useState(() => { const s = loadStep(recipe?.id); return s ? Math.min(s.i, recipe?.steps.length ?? 0) : 0; });
   /** main 2026-12-04: cook mode opens on a preview step (photo, time, difficulty, servings, ingredients) instead of step 1.
    *  Same screen, one step earlier: no new route and no modal. «يلا نطبخ» advances to step 1. */
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(() => loadStep(recipe?.id)?.started ?? false);
   const [servPick, setServPick] = useState<number | null>(null);
   const [dir, setDir] = useState(1);
   const [exit, setExit] = useState(false);
   const total = recipe?.steps.length ?? 0;
   const done = i >= total;
+  useEffect(() => { if (recipe?.id) saveStep(recipe.id, { i, started }); }, [recipe?.id, i, started]);
   const [ratingDismissed, setRatingDismissed] = useState(false);
   const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04); was once per 7 days
   // Owner 2026-12-05 (voice note): the stars open by themselves the moment the finish screen is reached - there is no
@@ -270,7 +273,7 @@ export default function Cooking() {
                     const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                       <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                         <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
-                        <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC, true)}</span>
+                        <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
                       </li>
                     );
                     return (
@@ -342,7 +345,7 @@ export default function Cooking() {
               const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                 <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                   <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
-                  <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC, true)}</span>
+                  <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
                 </li>
               );
               return (

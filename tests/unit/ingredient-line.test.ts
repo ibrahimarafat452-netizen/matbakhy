@@ -49,8 +49,8 @@ describe('stepIngredients', () => {
     const out = stepIngredients('هنحط الفراخ في الحلة ونغطيها', [ing('فرخة (أو أوراك)', 0.5, 'piece'), ing('بصلة', 1, 'piece')], 1);
     expect(out).toContain('نص فرخة (أو أوراك)');
     expect(out).not.toContain('واحد بصلة'); // this step never mentions an onion
-    expect(stepIngredients('نشوح البصل الأول', [ing('بصلة', 1, 'piece')], 1)).toEqual(['واحد بصلة']);
-    expect(stepIngredients('نضيف الطماطم', [ing('طماطم', 2, 'piece')], 1)).toEqual(['اتنين طماطم']);
+    expect(stepIngredients('نشوح البصل الأول', [ing('بصلة', 1, 'piece')], 1)).toEqual(['واحدة بصلة']);
+    expect(stepIngredients('نضيف الطماطم', [ing('طماطم', 2, 'piece')], 1)).toEqual(['اتنتين طماطم']);
   });
   it('keeps the chips to names only when there is no amount', () => {
     const out = stepIngredients('نضيف الكزبرة', [ing('كزبرة', null, null)], 1);
