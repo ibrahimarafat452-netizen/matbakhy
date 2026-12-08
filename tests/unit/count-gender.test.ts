@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
-import { countGender } from '../../src/lib/ingredients/gender';
+import { CLASSIFIED, countGender, headWord } from '../../src/lib/ingredients/gender';
 import { formatQuantity } from '../../src/lib/recipe-engine/format';
 import { ingredientLine } from '../../src/ui/components/ux2/ingredientLine';
 
@@ -14,10 +14,24 @@ const counted = (i: Ing) => i.quantity != null && i.quantity > 0 && [null, '', '
 const dishes: Dish[] = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
 
 describe('every counted ingredient has a known gender', () => {
-  it('no counted head word is left unplaced', () => {
+  it('no counted head word is left unplaced, in all 640 dishes', () => {
     const unknown = new Set<string>();
-    for (const d of dishes) for (const ing of d.recipe.ingredients) if (counted(ing) && !countGender(ing.name)) unknown.add(ing.name);
+    let lines = 0;
+    for (const d of dishes) for (const ing of d.recipe.ingredients) if (counted(ing)) { lines += 1; if (!countGender(ing.name)) unknown.add(ing.name); }
     expect([...unknown]).toEqual([]);
+    expect(dishes.length).toBe(640);
+    expect(lines).toBeGreaterThan(1200);
+  });
+  it('every head is classified by hand - nothing is decided by how the word is spelled', () => {
+    const heads = new Set<string>();
+    for (const d of dishes) for (const ing of d.recipe.ingredients) if (counted(ing)) heads.add(headWord(ing.name));
+    const unlisted = [...heads].filter((h) => !CLASSIFIED.has(h));
+    expect(unlisted).toEqual([]);
+    // the words QA caught reading in the wrong gender: each one is masculine, on purpose, in the list
+    for (const w of ['فلفل', 'باذنجان', 'بهار', 'قرنفل', 'هيل', 'حبهان', 'سمك', 'كرفس', 'عيش', 'خبز']) {
+      expect(countGender(w), w).toBe('m');
+      expect(CLASSIFIED.has(w), w).toBe(true);
+    }
   });
   it('the counted nouns the library actually uses come out feminine or masculine as their own noun is', () => {
     expect(countGender('فرخة كاملة متقطعة')).toBe('f');
@@ -26,7 +40,11 @@ describe('every counted ingredient has a known gender', () => {
     expect(countGender('ورقات غار')).toBe('f');
     expect(countGender('ليمونة')).toBe('f');
     expect(countGender('بيضة')).toBe('f');
-    expect(countGender('باذنجان كبار شرايح طولية')).toBe('f');
+    expect(countGender('باذنجان كبار شرايح طولية')).toBe('m');
+    expect(countGender('فلفل حار شرايح')).toBe('m');
+    expect(countGender('بهار حلو')).toBe('m');
+    expect(countGender('حبهان')).toBe('m');
+    expect(countGender('عيش بلدي')).toBe('m');
     expect(countGender('طماطم')).toBe('f');
     expect(countGender('بيض')).toBe('f');
     expect(countGender('صدور فراخ')).toBe('f');
@@ -44,7 +62,9 @@ describe('the numeral agrees with the ingredient', () => {
     expect(formatQuantity(1.25, 'piece', 'بصلة صغيرة مبشورة')).toBe('واحدة وربع');
     expect(formatQuantity(2, 'piece', 'ليمونة')).toBe('اتنتين');
     expect(formatQuantity(3, 'piece', 'بيضة')).toBe('تلات');
-    expect(formatQuantity(4.5, 'piece', 'باذنجان كبار شرايح طولية')).toBe('أربع ونص');
+    expect(formatQuantity(4.5, 'piece', 'باذنجان كبار شرايح طولية')).toBe('أربعة ونص');
+    expect(formatQuantity(1.25, 'piece', 'فلفل حار شرايح')).toBe('واحد وربع');
+    expect(formatQuantity(2.5, 'piece', 'حبهان')).toBe('اتنين ونص');
     expect(formatQuantity(7, 'piece', 'ورقات غار')).toBe('سبع');
     expect(formatQuantity(10, 'piece', 'ورقة غار')).toBe('عشر');
   });
