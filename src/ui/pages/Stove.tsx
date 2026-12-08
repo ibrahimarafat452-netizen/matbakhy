@@ -512,7 +512,7 @@ export default function Stove() {
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
               {/* Ibrahim via main 2026-12-07 (9:07pm): the sheet is one plain list again - the موجود/ناقص split is gone. */}
               {recipe.ingredients.map((ing, k) => (
-                <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b></li>
+                <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1), true)}</b></li>
               ))}
             </ul>
           )}

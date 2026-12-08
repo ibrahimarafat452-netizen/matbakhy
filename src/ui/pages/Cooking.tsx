@@ -270,7 +270,7 @@ export default function Cooking() {
                     const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                       <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                         <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
-                        <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
+                        <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC, true)}</span>
                       </li>
                     );
                     return (
@@ -342,7 +342,7 @@ export default function Cooking() {
               const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                 <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
                   <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
-                  <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
+                  <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC, true)}</span>
                 </li>
               );
               return (

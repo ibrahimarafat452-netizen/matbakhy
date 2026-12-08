@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { formatQuantity, pieceStep } from '../../src/lib/recipe-engine/format';
-import { ingredientLine } from '../../src/ui/components/ux2/ingredientLine';
+import { ingredientAmount, ingredientLine } from '../../src/ui/components/ux2/ingredientLine';
 
 /** Ibrahim via main 2026-12-07: how finely a thing counted by the piece may be cut depends on the thing itself.
  *  Vegetables and fruit are bought in halves («ربع بصلة» is not a quantity anyone buys), eggs are whole, and a bird or
@@ -41,5 +41,28 @@ describe('a counted amount is cut as finely as its own kind allows', () => {
     expect(ingredientLine({ name: 'بصل', quantity: 1.9, unit: 'piece' }, 1)).toBe('اتنين بصل'); // spoken counts up to ten
     expect(ingredientLine({ name: 'بيض', quantity: 2.2, unit: 'piece' }, 1)).toBe('تلاتة بيض');
     expect(ingredientLine({ name: 'فراخ', quantity: 0.3, unit: 'piece' }, 1)).toBe('نص فراخ');
+  });
+});
+
+/** Ibrahim via main 2026-12-08: in the amount column of a table whose next column already names the ingredient, a
+ *  counted thing reads as the plain number - «١٫٧٥» beside «فرخة مقطعة», never «واحد وتلات ارباع فرخة». */
+describe('the amount column of a table shows a counted amount as its number', () => {
+  it('a chicken at seven servings is ١٫٧٥, not words', () => {
+    expect(ingredientAmount({ name: 'فرخة مقطعة', quantity: 1, unit: 'piece' }, 1.75, true)).toBe('١٫٧٥');
+  });
+  it('five and a half stays ٥٫٥', () => {
+    expect(ingredientAmount({ name: 'فرخة', quantity: 1, unit: 'piece' }, 5.5, true)).toBe('٥٫٥');
+  });
+  it('whole counts are digits too, and an onion keeps its half-step', () => {
+    expect(ingredientAmount({ name: 'بصل', quantity: 1, unit: 'piece' }, 2, true)).toBe('٢');
+    expect(ingredientAmount({ name: 'بصل', quantity: 1, unit: 'piece' }, 1.2, true)).toBe('١٫٥');
+  });
+  it('measured amounts are untouched: grams, spoons and kilos read exactly as before', () => {
+    expect(ingredientAmount({ name: 'لحمة', quantity: 800, unit: 'g' }, 8 / 6, true)).toBe('١٠٧٥ جرام');
+    expect(ingredientAmount({ name: 'زيت', quantity: 2, unit: 'tbsp' }, 1, true)).toBe('ملعقتين كبيرتين');
+    expect(ingredientAmount({ name: 'بطاطس', quantity: 1, unit: 'kg' }, 1.5, true)).toBe('كيلو ونص');
+  });
+  it('inline prose keeps the spoken words', () => {
+    expect(ingredientLine({ name: 'فرخة مقطعة', quantity: 1, unit: 'piece' }, 1.75)).toBe('واحد وتلات ارباع فرخة مقطعة');
   });
 });

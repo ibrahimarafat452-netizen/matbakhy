@@ -22,10 +22,12 @@ export function ingredientLine(ing: LineIngredient, factor = 1): string {
   return amount ? `${amount} ${ing.name}` : ing.name;
 }
 
-/** Just the amount, for a row that shows the name and the amount in separate columns. Empty when there is none. */
-export function ingredientAmount(ing: LineIngredient, factor = 1): string {
+/** Just the amount, for a row that shows the name and the amount in separate columns. Empty when there is none.
+ *  `countedDigits` is for those separate-column tables: a counted thing reads as its plain number («١٫٧٥»), since the
+ *  name in the next column already carries the noun. */
+export function ingredientAmount(ing: LineIngredient, factor = 1, countedDigits = false): string {
   const f = factor > 0 ? factor : 1;
   const q = ing.quantity == null ? null : ing.quantity * f;
-  if (q != null && q > 0) return formatQuantity(q, (ing.unit ?? null) as Unit | null, ing.name);
+  if (q != null && q > 0) return formatQuantity(q, (ing.unit ?? null) as Unit | null, ing.name, countedDigits);
   return isByTaste(ing.name, ing.quantity) ? TO_TASTE : '';
 }

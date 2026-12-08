@@ -99,13 +99,16 @@ const AR = '٠١٢٣٤٥٦٧٨٩';
 /** every number a cook reads is Arabic-Indic, and a decimal point is the Arabic one */
 const arDigits = (s: string): string => s.replace(/[0-9]/g, (d) => AR[+d]!).replace('.', '٫');
 
-/** `name` is the ingredient the amount belongs to: it decides how finely a counted thing may be cut. */
-export function formatQuantity(q: number | null, unit: Unit | null, name?: string | null): string {
+/** `name` is the ingredient the amount belongs to: it decides how finely a counted thing may be cut.
+ *  `countedDigits` is for a table column that shows the amount on its own, with the ingredient's name beside it: a
+ *  counted thing reads as the plain number («١٫٧٥», «٥٫٥») instead of words, because the name next to it already carries
+ *  the noun and «واحد وتلات ارباع» beside «فرخة مقطعة» repeats it (Ibrahim via main 2026-12-08). */
+export function formatQuantity(q: number | null, unit: Unit | null, name?: string | null, countedDigits = false): string {
   if (q === null || q <= 0) return TO_TASTE;
-  return arDigits(formatQuantityWords(q, unit, name));
+  return arDigits(formatQuantityWords(q, unit, name, countedDigits));
 }
 
-function formatQuantityWords(q: number, unit: Unit | null, name?: string | null): string {
+function formatQuantityWords(q: number, unit: Unit | null, name?: string | null, countedDigits = false): string {
   const k = kitchen(q, unit, name);
   q = k.q; unit = k.unit;
   // a kilo or a litre is on the 100 g grid now, so most amounts are not on the spoken-fraction grid at all. An amount
@@ -118,8 +121,10 @@ function formatQuantityWords(q: number, unit: Unit | null, name?: string | null)
   if (!s || ((unit === 'kg' || unit === 'l') && rest > 1e-6 && !onFractionGrid(rest)))
     return `${Math.round(q * 100) / 100}${unit && unit !== 'none' && NOUNS[unit] ? ' ' + NOUNS[unit]!.one : ''}`; // far from any fraction: plain number
   const { whole, frac, word, suffix } = s;
-  // bare counts (piece / none): spoken words, e.g. "واحد ونص", "اتنين ونص", "نص"
+  // bare counts (piece / none): spoken words, e.g. "واحد ونص", "اتنين ونص", "نص" - or, in a column beside the name,
+  // the plain number the amount actually is: «١٫٧٥», «٥٫٥», «٢»
   if (!unit || unit === 'none' || unit === 'piece') {
+    if (countedDigits) return String(Math.round(q * 100) / 100);
     if (whole === 0) return word;
     return numWord(whole) + (frac ? ' ' + suffix : '');
   }
