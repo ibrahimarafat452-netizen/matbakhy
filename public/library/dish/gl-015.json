@@ -8,7 +8,7 @@
   "recipe": {
     "name": "جواكامولي بالطماطم",
     "description": "جواكامولي كريمي بالأفوكادو والليمون وقطع الطماطم والبصل، يتغمس بالعيش أو يتحط في ساندوتش.",
-    "mealType": "breakfast",
+    "mealType": "snack",
     "dishType": "dip",
     "servings": 3,
     "prepTimeMinutes": 10,
@@ -89,8 +89,7 @@
   ],
   "dishType": "dip",
   "mealTypes": [
-    "breakfast",
-    "dinner",
-    "snack"
+    "snack",
+    "dinner"
   ]
 }

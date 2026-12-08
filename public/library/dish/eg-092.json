@@ -8,8 +8,8 @@
     "dishType": "pastry",
     "servings": 6,
     "prepTimeMinutes": 30,
-    "cookTimeMinutes": 325,
-    "totalTimeMinutes": 355,
+    "cookTimeMinutes": 20,
+    "totalTimeMinutes": 50,
     "difficulty": "hard",
     "ingredients": [
       {
@@ -79,12 +79,16 @@
       {
         "order": 1,
         "instruction": "للخميرة: اعجن الخميرة مع كوب مية دافية وكوب دقيق من كمية الدقيق وسيبها حوالي 4 ساعات.",
-        "durationMinutes": 240
+        "durationMinutes": 10,
+        "waitMinutes": 240,
+        "waitType": "تخمير"
       },
       {
         "order": 2,
         "instruction": "ضيف نص كوب المية الباقي ونص كوب الدقيق الباقي واعجن وسيب العجينة مغطاة لحد ما تختمر ويتضاعف حجمها.",
-        "durationMinutes": 60
+        "durationMinutes": 5,
+        "waitMinutes": 60,
+        "waitType": "تخمير"
       },
       {
         "order": 3,
@@ -99,7 +103,9 @@
       {
         "order": 5,
         "instruction": "سيب الأقراص في مكان واسع في الشمس حوالي ربع ساعة وقلب كل قرص على الجهة التانية لحد ما ينتفخ.",
-        "durationMinutes": 15
+        "durationMinutes": 2,
+        "waitMinutes": 15,
+        "waitType": "تخمير"
       },
       {
         "order": 6,
@@ -117,7 +123,11 @@
     ],
     "optionalAdditions": [],
     "matchedIngredients": [],
-    "id": "eg-092"
+    "id": "eg-092",
+    "waitMinutes": 315,
+    "waitTypes": [
+      "تخمير"
+    ]
   },
   "reviewed": true,
   "source": "pipeline",

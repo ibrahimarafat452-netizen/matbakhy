@@ -8,8 +8,8 @@
     "dishType": "dessert",
     "servings": 4,
     "prepTimeMinutes": 15,
-    "cookTimeMinutes": 155,
-    "totalTimeMinutes": 170,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
     "difficulty": "easy",
     "ingredients": [
       {
@@ -64,7 +64,7 @@
       },
       {
         "order": 3,
-        "instruction": "ضيف خليط النشا على الحلة وقلب لحد ما يوصل للقوام المناسب (يتقل)."
+        "instruction": "ضيف خليط النشا على الحلة وقلب لحد ما يوصل للقوام المناسب يتقل."
       },
       {
         "order": 4,

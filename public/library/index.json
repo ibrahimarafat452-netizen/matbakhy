@@ -3891,9 +3891,8 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
-   "dinner",
-   "snack"
+   "snack",
+   "dinner"
   ]
  },
  {
@@ -9881,7 +9880,7 @@
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
-   "breakfast"
+   "snack"
   ]
  },
  {
@@ -9901,7 +9900,7 @@
   "hasContent": true,
   "dishType": "pastry",
   "mealTypes": [
-   "breakfast"
+   "snack"
   ]
  },
  {
@@ -10168,7 +10167,7 @@
   "hasContent": true,
   "dishType": "eggs",
   "mealTypes": [
-   "breakfast",
+   "snack",
    "dinner"
   ]
  },

@@ -4,7 +4,7 @@
   "recipe": {
     "name": "تورتيا إسبانية بالبطاطس",
     "description": "بطاطس وبصل شرايح رفيعة يستووا في زيت زيتون هادي 25 دقيقة من غير ما يتلونوا، ويتقلبوا في بيض.",
-    "mealType": "breakfast",
+    "mealType": "snack",
     "dishType": "eggs",
     "servings": 6,
     "prepTimeMinutes": 15,
@@ -112,7 +112,7 @@
   "cuisine": "عالمي",
   "dishType": "eggs",
   "mealTypes": [
-    "breakfast",
+    "snack",
     "dinner"
   ]
 }

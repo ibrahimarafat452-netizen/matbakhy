@@ -8,8 +8,8 @@
     "dishType": "dessert",
     "servings": 6,
     "prepTimeMinutes": 20,
-    "cookTimeMinutes": 290,
-    "totalTimeMinutes": 310,
+    "cookTimeMinutes": 55,
+    "totalTimeMinutes": 75,
     "difficulty": "medium",
     "ingredients": [
       {
@@ -108,7 +108,7 @@
       },
       {
         "order": 8,
-        "instruction": "سيبه يبرد وبعدين دخله التلاجة 4 ساعات على الأقل (وقت سلبي مش محسوب).",
+        "instruction": "سيبه يبرد وبعدين دخله التلاجة 4 ساعات على الأقل.",
         "waitMinutes": 240,
         "waitType": "تبريد"
       },

@@ -8,8 +8,8 @@
     "dishType": "sandwich",
     "servings": 4,
     "prepTimeMinutes": 15,
-    "cookTimeMinutes": 150,
-    "totalTimeMinutes": 165,
+    "cookTimeMinutes": 25,
+    "totalTimeMinutes": 40,
     "difficulty": "easy",
     "ingredients": [
       {

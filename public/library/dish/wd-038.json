@@ -4,7 +4,7 @@
   "recipe": {
     "name": "فرنش توست",
     "description": "شرايح توست تتغمس في بيض ولبن وسكر وقرفة وفانيليا، وتتحمر على الوشين في طاسة مدهونة زيت.",
-    "mealType": "breakfast",
+    "mealType": "snack",
     "dishType": "pastry",
     "servings": 2,
     "prepTimeMinutes": 5,
@@ -80,7 +80,7 @@
       },
       {
         "order": 3,
-        "instruction": "غمس شرايح التوست في الخليط وحطها في الطاسة على الوشين لحد ما تاخد لون دهبي (حوالي دقيقتين للوش)."
+        "instruction": "غمس شرايح التوست في الخليط وحطها في الطاسة على الوشين لحد ما تاخد لون دهبي حوالي دقيقتين للوش."
       },
       {
         "order": 4,
@@ -109,6 +109,6 @@
   "cuisine": "عالمي",
   "dishType": "pastry",
   "mealTypes": [
-    "breakfast"
+    "snack"
   ]
 }

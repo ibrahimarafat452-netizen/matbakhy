@@ -7,9 +7,9 @@
     "mealType": "lunch",
     "dishType": "fried",
     "servings": 4,
-    "prepTimeMinutes": 130,
+    "prepTimeMinutes": 15,
     "cookTimeMinutes": 20,
-    "totalTimeMinutes": 150,
+    "totalTimeMinutes": 35,
     "difficulty": "medium",
     "ingredients": [
       {
@@ -69,11 +69,11 @@
       },
       {
         "order": 4,
-        "instruction": "سخّن الزيت (لحد تلت القلاية بس) على حرارة 140 درجة. نقّي دفعات وقلي كل دفعة 6 دقايق لحد ما تبقى دهبي فاتح، وطلّعها على ورق مطبخ وسيبها تبرد."
+        "instruction": "سخّن الزيت لحد تلت القلاية بس على حرارة 140 درجة. نقّي دفعات وقلي كل دفعة 6 دقايق لحد ما تبقى دهبي فاتح، وطلّعها على ورق مطبخ وسيبها تبرد."
       },
       {
         "order": 5,
-        "instruction": "ارفع الحرارة لـ180 درجة (مكعب العيش يحمّر في 30 ثانية)."
+        "instruction": "ارفع الحرارة لـ180 درجة، ومكعب العيش يحمّر في 30 ثانية."
       },
       {
         "order": 6,

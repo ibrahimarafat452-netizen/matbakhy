@@ -8,8 +8,8 @@
     "dishType": "grill",
     "servings": 4,
     "prepTimeMinutes": 15,
-    "cookTimeMinutes": 270,
-    "totalTimeMinutes": 285,
+    "cookTimeMinutes": 90,
+    "totalTimeMinutes": 105,
     "difficulty": "easy",
     "ingredients": [
       {
@@ -98,14 +98,14 @@
       },
       {
         "order": 3,
-        "instruction": "غطي الفرخة بالتتبيلة كويس وسيبها في التلاجة 3 ساعات على الأقل (أو لحد الصبح).",
+        "instruction": "غطي الفرخة بالتتبيلة كويس وسيبها في التلاجة 3 ساعات على الأقل أو لحد الصبح.",
         "durationMinutes": 180,
         "waitMinutes": 180,
         "waitType": "تتبيل"
       },
       {
         "order": 4,
-        "instruction": "سخن الشواية وحط الفرخة على الشبك، وقلبها كتير لحد ما تستوي خالص: العصير يبقى رايق مش وردي عند الفخذ، والحرارة من جوه 74 درجة (لو معاك ترمومتر).",
+        "instruction": "سخن الشواية وحط الفرخة على الشبك، وقلبها كتير لحد ما تستوي خالص: العصير يبقى رايق مش وردي عند الفخذ.",
         "durationMinutes": 80
       },
       {

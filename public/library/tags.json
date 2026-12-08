@@ -493,7 +493,7 @@
 "economy": true,
 "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
 "quick": false,
-"min": 800,
+"min": 50,
 "pg": 0,
 "essG": {},
 "nonEssG": {}
@@ -1322,7 +1322,7 @@
 "economy": false,
 "economyReason": "فوق الحد للفرد: chicken 125 جم (الحد 100 جم)",
 "quick": false,
-"min": 285,
+"min": 160,
 "pg": 125,
 "essG": {
 "chicken": 125.0
@@ -1337,7 +1337,7 @@
 "economy": false,
 "economyReason": "فوق الحد للفرد: beef 167 جم (الحد 100 جم)",
 "quick": false,
-"min": 440,
+"min": 270,
 "pg": 167,
 "essG": {
 "beef": 166.7
@@ -1352,7 +1352,7 @@
 "economy": false,
 "economyReason": "فوق الحد للفرد: chicken 375 جم (الحد 100 جم)",
 "quick": false,
-"min": 465,
+"min": 285,
 "pg": 225,
 "essG": {
 "chicken": 375.0
@@ -2049,7 +2049,7 @@
 "economy": true,
 "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
 "quick": false,
-"min": 290,
+"min": 160,
 "pg": 0,
 "essG": {},
 "nonEssG": {}
@@ -2133,7 +2133,7 @@
 "economy": true,
 "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
 "quick": false,
-"min": 355,
+"min": 365,
 "pg": 0,
 "essG": {},
 "nonEssG": {}
@@ -2185,7 +2185,7 @@
 "economy": true,
 "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
 "quick": false,
-"min": 105,
+"min": 90,
 "pg": 0,
 "essG": {},
 "nonEssG": {}
@@ -2593,7 +2593,7 @@
 "economy": false,
 "economyReason": "فوق الحد للفرد: chicken_thigh 250 جم (الحد 100 جم)",
 "quick": false,
-"min": 285,
+"min": 180,
 "pg": 250,
 "essG": {
 "chicken_thigh": 250.0
@@ -2691,8 +2691,8 @@
 "healthyReason": "reviewed 2026-12-06: not healthy; rule said: within all limits: 251 kcal, 12.5 g fat, 1.7 g sat, 593 mg sodium, 0.0 g added sugar per serving",
 "economy": true,
 "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
-"quick": false,
-"min": 755,
+"quick": true,
+"min": 35,
 "pg": 0,
 "essG": {},
 "nonEssG": {}
@@ -3595,8 +3595,8 @@
 "healthyReason": "reviewed 2026-12-06: not healthy; rule said: within all limits: 254 kcal, 13.6 g fat, 1.9 g sat, 598 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
 "economyReason": "غالي مش أساسي: sesame",
-"quick": false,
-"min": 755,
+"quick": true,
+"min": 35,
 "pg": 0,
 "nonEssG": {
 "sesame": 4.5
@@ -3931,7 +3931,7 @@
 "economy": true,
 "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
 "quick": false,
-"min": 550,
+"min": 315,
 "pg": 0,
 "essG": {},
 "nonEssG": {}
@@ -8336,8 +8336,8 @@
 "healthyReason": "fried (وقلي), fat 34.8 g, no protein or legume source (0 g)",
 "economy": true,
 "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
-"quick": false,
-"min": 150,
+"quick": true,
+"min": 35,
 "pg": 0,
 "essG": {},
 "nonEssG": {}
@@ -8679,8 +8679,8 @@
 "healthyReason": "within all limits: 167 kcal, 6.4 g fat, 0.9 g sat, 306 mg sodium, 0.0 g added sugar per serving",
 "economy": false,
 "economyReason": "غالي مش أساسي: sesame",
-"quick": false,
-"min": 785,
+"quick": true,
+"min": 35,
 "pg": 0,
 "nonEssG": {
 "sesame": 2.5

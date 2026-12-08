@@ -1,132 +1,132 @@
 {
- "id": "hn-004",
- "name": "برغل بالخضار والحمص",
- "recipe": {
   "id": "hn-004",
   "name": "برغل بالخضار والحمص",
-  "description": "برغل مطهو مع حمص وكوسة وجزر وطماطم، وجبة نباتية واحدة تشبع من غير دسم.",
-  "mealType": "lunch",
+  "recipe": {
+    "id": "hn-004",
+    "name": "برغل بالخضار والحمص",
+    "description": "برغل مطهو مع حمص وكوسة وجزر وطماطم، وجبة نباتية واحدة تشبع من غير دسم.",
+    "mealType": "lunch",
+    "dishType": "legumes",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "totalTimeMinutes": 40,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "برغل",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "حمص مسلوق",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 200,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "طماطم",
+        "quantity": 300,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 150,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 20,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بهارات",
+        "quantity": 3,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 4,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": true,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الزيت وحمّر البصل المفروم 5 دقايق، وضيف الجزر مكعبات صغيرة وقلّب 5 دقايق."
+      },
+      {
+        "order": 2,
+        "instruction": "ضيف الكوسة والطماطم المقطعة والحمص والكمون والملح وقلّب دقيقتين."
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف البرغل وغطّيه بحوالي 2.5 كوب مية ساخنة برغل خشن. وطي النار."
+      },
+      {
+        "order": 4,
+        "instruction": "غطّي وسيبه 15 دقيقة، وبعدين طفّي النار وسيبه 10 دقايق وفُكّه بالشوكة. يتقدم مع زبادي."
+      }
+    ],
+    "tips": [
+      "فُك البرغل بالشوكة بعد الراحة بدل المعلقة، عشان الحبة تفضل مفرطة."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-05T16:20:00.000Z",
+  "sources": [],
+  "coreIds": [
+    "bulgur",
+    "chickpeas",
+    "carrot",
+    "zucchini",
+    "olive_oil",
+    "spices",
+    "salt"
+  ],
+  "cuisine": "مصري",
   "dishType": "legumes",
-  "servings": 4,
-  "prepTimeMinutes": 10,
-  "cookTimeMinutes": 30,
-  "totalTimeMinutes": 40,
-  "difficulty": "easy",
-  "ingredients": [
-   {
-    "name": "برغل",
-    "quantity": 200,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "حمص مسلوق",
-    "quantity": 300,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "جزر",
-    "quantity": 200,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "كوسة",
-    "quantity": 300,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "طماطم",
-    "quantity": 300,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "بصل",
-    "quantity": 150,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "زيت زيتون",
-    "quantity": 20,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "بهارات",
-    "quantity": 3,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "ملح",
-    "quantity": 4,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": true,
-    "optional": false
-   }
-  ],
-  "steps": [
-   {
-    "order": 1,
-    "instruction": "سخّن الزيت وحمّر البصل المفروم 5 دقايق، وضيف الجزر مكعبات صغيرة وقلّب 5 دقايق."
-   },
-   {
-    "order": 2,
-    "instruction": "ضيف الكوسة والطماطم المقطعة والحمص والكمون والملح وقلّب دقيقتين."
-   },
-   {
-    "order": 3,
-    "instruction": "ضيف البرغل وغطّيه بحوالي 2.5 كوب مية ساخنة (برغل خشن). وطي النار."
-   },
-   {
-    "order": 4,
-    "instruction": "غطّي وسيبه 15 دقيقة، وبعدين طفّي النار وسيبه 10 دقايق وفُكّه بالشوكة. يتقدم مع زبادي."
-   }
-  ],
-  "tips": [
-   "فُك البرغل بالشوكة بعد الراحة بدل المعلقة، عشان الحبة تفضل مفرطة."
-  ],
-  "optionalAdditions": [],
-  "matchedIngredients": []
- },
- "reviewed": true,
- "source": "pipeline",
- "addedAt": "2026-12-05T16:20:00.000Z",
- "sources": [],
- "coreIds": [
-  "bulgur",
-  "chickpeas",
-  "carrot",
-  "zucchini",
-  "olive_oil",
-  "spices",
-  "salt"
- ],
- "cuisine": "مصري",
- "dishType": "legumes",
- "mealTypes": [
-  "lunch",
-  "dinner"
- ]
+  "mealTypes": [
+    "lunch",
+    "dinner"
+  ]
 }

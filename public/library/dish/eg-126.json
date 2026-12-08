@@ -7,9 +7,9 @@
     "mealType": "lunch",
     "dishType": "grill",
     "servings": 4,
-    "prepTimeMinutes": 130,
+    "prepTimeMinutes": 25,
     "cookTimeMinutes": 35,
-    "totalTimeMinutes": 165,
+    "totalTimeMinutes": 60,
     "difficulty": "medium",
     "ingredients": [
       {

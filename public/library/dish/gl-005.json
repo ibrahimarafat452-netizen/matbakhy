@@ -6,6 +6,7 @@
     "chickpeas"
   ],
   "recipe": {
+        "buyReady": true,
     "name": "فلافل بالحمص",
     "description": "فلافل شامية من الحمص بدل الفول، مقرمشة من برة وطرية من جوه، وطعمها أخف من الفلافل المصرية.",
     "mealType": "breakfast",

@@ -8,8 +8,8 @@
     "dishType": "sandwich",
     "servings": 6,
     "prepTimeMinutes": 30,
-    "cookTimeMinutes": 210,
-    "totalTimeMinutes": 240,
+    "cookTimeMinutes": 40,
+    "totalTimeMinutes": 70,
     "difficulty": "hard",
     "ingredients": [
       {
@@ -134,14 +134,14 @@
       {
         "order": 2,
         "instruction": "تبّل اللحمة في الخليط وسيبها في التلاجة 3 ساعات على الأقل، أو لحد الصبح لو تقدر.",
-        "durationMinutes": 180,
+        "durationMinutes": 5,
         "waitMinutes": 180,
         "waitType": "تتبيل"
       },
       {
         "order": 3,
         "instruction": "طلع اللحمة من التلاجة حوالي 20 دقيقة قبل الطبخ.",
-        "durationMinutes": 20,
+        "durationMinutes": 1,
         "waitMinutes": 20,
         "waitType": "راحة"
       },
