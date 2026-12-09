@@ -1,0 +1,2992 @@
+{
+"af-001": {
+"breakfast": 0,
+"lunch": 33,
+"dinner": 68
+},
+"af-002": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-003": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-004": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-005": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-006": {
+"breakfast": 0,
+"lunch": 52,
+"dinner": 0
+},
+"af-008": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-009": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-010": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-011": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-012": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-013": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-014": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-015": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-016": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-017": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"af-018": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-001": {
+"breakfast": 66,
+"lunch": 0,
+"dinner": 70
+},
+"ar-002": {
+"breakfast": 54,
+"lunch": 0,
+"dinner": 54
+},
+"ar-003": {
+"breakfast": 72,
+"lunch": 0,
+"dinner": 74
+},
+"ar-004": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"ar-005": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"ar-006": {
+"breakfast": 0,
+"lunch": 57,
+"dinner": 48
+},
+"ar-007": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 44
+},
+"ar-008": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-009": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"ar-010": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"ar-011": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"ar-012": {
+"breakfast": 0,
+"lunch": 74,
+"dinner": 0
+},
+"ar-013": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"ar-014": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-015": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 82
+},
+"ar-016": {
+"breakfast": 88,
+"lunch": 0,
+"dinner": 82
+},
+"ar-017": {
+"breakfast": 58,
+"lunch": 0,
+"dinner": 0
+},
+"ar-018": {
+"breakfast": 66,
+"lunch": 0,
+"dinner": 0
+},
+"ar-019": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"ar-020": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"ar-021": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"ar-022": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"ar-023": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-024": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-025": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-026": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-027": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"ar-028": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"ar-029": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"ar-030": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"ar-031": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-032": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 62
+},
+"ar-033": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"ar-034": {
+"breakfast": 74,
+"lunch": 0,
+"dinner": 70
+},
+"ar-035": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 80
+},
+"ar-037": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-001": {
+"breakfast": 0,
+"lunch": 96,
+"dinner": 0
+},
+"eg-002": {
+"breakfast": 94,
+"lunch": 0,
+"dinner": 88
+},
+"eg-003": {
+"breakfast": 96,
+"lunch": 0,
+"dinner": 92
+},
+"eg-004": {
+"breakfast": 88,
+"lunch": 0,
+"dinner": 86
+},
+"eg-005": {
+"breakfast": 87,
+"lunch": 0,
+"dinner": 84
+},
+"eg-006": {
+"breakfast": 84,
+"lunch": 0,
+"dinner": 82
+},
+"eg-007": {
+"breakfast": 83,
+"lunch": 0,
+"dinner": 82
+},
+"eg-008": {
+"breakfast": 82,
+"lunch": 0,
+"dinner": 80
+},
+"eg-009": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 78
+},
+"eg-010": {
+"breakfast": 85,
+"lunch": 0,
+"dinner": 84
+},
+"eg-011": {
+"breakfast": 0,
+"lunch": 95,
+"dinner": 0
+},
+"eg-012": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-013": {
+"breakfast": 0,
+"lunch": 94,
+"dinner": 0
+},
+"eg-014": {
+"breakfast": 0,
+"lunch": 87,
+"dinner": 0
+},
+"eg-015": {
+"breakfast": 0,
+"lunch": 87,
+"dinner": 0
+},
+"eg-016": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 0
+},
+"eg-017": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-018": {
+"breakfast": 0,
+"lunch": 93,
+"dinner": 0
+},
+"eg-019": {
+"breakfast": 0,
+"lunch": 92,
+"dinner": 0
+},
+"eg-020": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-021": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"eg-022": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"eg-023": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 74
+},
+"eg-024": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"eg-025": {
+"breakfast": 0,
+"lunch": 87,
+"dinner": 44
+},
+"eg-027": {
+"breakfast": 0,
+"lunch": 83,
+"dinner": 84
+},
+"eg-028": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-029": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-030": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-031": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"eg-032": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-033": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-034": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 0
+},
+"eg-035": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 80
+},
+"eg-036": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 78
+},
+"eg-037": {
+"breakfast": 0,
+"lunch": 91,
+"dinner": 64
+},
+"eg-038": {
+"breakfast": 0,
+"lunch": 57,
+"dinner": 52
+},
+"eg-039": {
+"breakfast": 0,
+"lunch": 74,
+"dinner": 0
+},
+"eg-040": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 0
+},
+"eg-041": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 0
+},
+"eg-042": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"eg-043": {
+"breakfast": 0,
+"lunch": 85,
+"dinner": 0
+},
+"eg-044": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"eg-045": {
+"breakfast": 0,
+"lunch": 92,
+"dinner": 85
+},
+"eg-046": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 82
+},
+"eg-047": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 58
+},
+"eg-048": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-049": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 0
+},
+"eg-050": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 48
+},
+"eg-051": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"eg-052": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-053": {
+"breakfast": 0,
+"lunch": 89,
+"dinner": 44
+},
+"eg-054": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-055": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 0
+},
+"eg-056": {
+"breakfast": 80,
+"lunch": 66,
+"dinner": 0
+},
+"eg-057": {
+"breakfast": 89,
+"lunch": 0,
+"dinner": 87
+},
+"eg-058": {
+"breakfast": 92,
+"lunch": 0,
+"dinner": 86
+},
+"eg-059": {
+"breakfast": 91,
+"lunch": 0,
+"dinner": 87
+},
+"eg-060": {
+"breakfast": 90,
+"lunch": 0,
+"dinner": 84
+},
+"eg-061": {
+"breakfast": 86,
+"lunch": 0,
+"dinner": 86
+},
+"eg-062": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 80
+},
+"eg-063": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 76
+},
+"eg-064": {
+"breakfast": 0,
+"lunch": 89,
+"dinner": 0
+},
+"eg-065": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"eg-066": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-067": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 86
+},
+"eg-068": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"eg-069": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 85
+},
+"eg-070": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 85
+},
+"eg-071": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 80
+},
+"eg-072": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 74
+},
+"eg-073": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 0
+},
+"eg-074": {
+"breakfast": 82,
+"lunch": 0,
+"dinner": 0
+},
+"eg-091": {
+"breakfast": 88,
+"lunch": 0,
+"dinner": 0
+},
+"eg-092": {
+"breakfast": 82,
+"lunch": 0,
+"dinner": 0
+},
+"eg-093": {
+"breakfast": 86,
+"lunch": 0,
+"dinner": 0
+},
+"eg-094": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 54
+},
+"eg-095": {
+"breakfast": 0,
+"lunch": 57,
+"dinner": 78
+},
+"eg-096": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 76
+},
+"eg-097": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 52
+},
+"eg-098": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 52
+},
+"eg-099": {
+"breakfast": 84,
+"lunch": 0,
+"dinner": 0
+},
+"eg-100": {
+"breakfast": 0,
+"lunch": 76,
+"dinner": 0
+},
+"eg-101": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-102": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"eg-104": {
+"breakfast": 0,
+"lunch": 89,
+"dinner": 0
+},
+"eg-105": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"eg-106": {
+"breakfast": 0,
+"lunch": 89,
+"dinner": 0
+},
+"eg-107": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"eg-108": {
+"breakfast": 0,
+"lunch": 87,
+"dinner": 0
+},
+"eg-109": {
+"breakfast": 0,
+"lunch": 76,
+"dinner": 0
+},
+"eg-110": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"eg-111": {
+"breakfast": 0,
+"lunch": 76,
+"dinner": 0
+},
+"eg-112": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"eg-113": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-114": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"eg-115": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-116": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"eg-117": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-118": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 0
+},
+"eg-122": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 48
+},
+"eg-124": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 86
+},
+"eg-125": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 48
+},
+"eg-126": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 38
+},
+"eg-127": {
+"breakfast": 0,
+"lunch": 43,
+"dinner": 78
+},
+"eg-128": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 80
+},
+"eg-130": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-534": {
+"breakfast": 0,
+"lunch": 46,
+"dinner": 72
+},
+"eg-535": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 76
+},
+"eg-536": {
+"breakfast": 0,
+"lunch": 60,
+"dinner": 46
+},
+"eg-537": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 48
+},
+"eg-538": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 38
+},
+"eg-539": {
+"breakfast": 0,
+"lunch": 83,
+"dinner": 36
+},
+"eg-540": {
+"breakfast": 0,
+"lunch": 74,
+"dinner": 0
+},
+"eg-541": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"eg-542": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 40
+},
+"eg-543": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 48
+},
+"eg-544": {
+"breakfast": 0,
+"lunch": 53,
+"dinner": 52
+},
+"eg-545": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 48
+},
+"eg-546": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"eg-547": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"eg-548": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 42
+},
+"eg-549": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 38
+},
+"eg-550": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 48
+},
+"eg-551": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 48
+},
+"eg-553": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"eg-554": {
+"breakfast": 0,
+"lunch": 52,
+"dinner": 54
+},
+"eg-555": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"eg-556": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-557": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 40
+},
+"eg-558": {
+"breakfast": 0,
+"lunch": 67,
+"dinner": 44
+},
+"eg-559": {
+"breakfast": 0,
+"lunch": 58,
+"dinner": 48
+},
+"eg-560": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 52
+},
+"eg-561": {
+"breakfast": 80,
+"lunch": 66,
+"dinner": 0
+},
+"eg-562": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 46
+},
+"eg-563": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"eg-565": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 78
+},
+"eg-566": {
+"breakfast": 0,
+"lunch": 52,
+"dinner": 54
+},
+"eg-567": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 56
+},
+"eg-568": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 76
+},
+"eg-569": {
+"breakfast": 0,
+"lunch": 43,
+"dinner": 52
+},
+"eg-570": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 80
+},
+"eg-571": {
+"breakfast": 0,
+"lunch": 44,
+"dinner": 48
+},
+"eg-576": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 0
+},
+"eg-577": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 0
+},
+"eg-579": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 80
+},
+"eg-580": {
+"breakfast": 0,
+"lunch": 54,
+"dinner": 66
+},
+"eg-581": {
+"breakfast": 0,
+"lunch": 58,
+"dinner": 80
+},
+"eg-582": {
+"breakfast": 72,
+"lunch": 0,
+"dinner": 68
+},
+"eg-583": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-584": {
+"breakfast": 78,
+"lunch": 0,
+"dinner": 76
+},
+"eg-585": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"eg-586": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"eg-587": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"eg-588": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 52
+},
+"eg-589": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"eg-590": {
+"breakfast": 54,
+"lunch": 0,
+"dinner": 54
+},
+"eg-591": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 48
+},
+"eg-592": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-593": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 76
+},
+"eg-594": {
+"breakfast": 72,
+"lunch": 0,
+"dinner": 68
+},
+"eg-598": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"eg-600": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"eg-601": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 54
+},
+"eg-602": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"eg-603": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 0
+},
+"eg-604": {
+"breakfast": 0,
+"lunch": 74,
+"dinner": 0
+},
+"eg-605": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-606": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-607": {
+"breakfast": 54,
+"lunch": 0,
+"dinner": 54
+},
+"eg-608": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 52
+},
+"eg-609": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"eg-610": {
+"breakfast": 0,
+"lunch": 43,
+"dinner": 48
+},
+"eg-611": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-612": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 72
+},
+"eg-613": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"eg-614": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"eg-615": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"eg-616": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"eg-617": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"eg-618": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"eg-620": {
+"breakfast": 0,
+"lunch": 74,
+"dinner": 0
+},
+"eg-621": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"gl-001": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 52
+},
+"gl-002": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"gl-005": {
+"breakfast": 86,
+"lunch": 0,
+"dinner": 80
+},
+"gl-006": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"gl-007": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"gl-008": {
+"breakfast": 82,
+"lunch": 0,
+"dinner": 80
+},
+"gl-013": {
+"breakfast": 0,
+"lunch": 46,
+"dinner": 72
+},
+"gl-014": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"gl-015": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"gl-016": {
+"breakfast": 0,
+"lunch": 50,
+"dinner": 0
+},
+"gl-017": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"gl-018": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 78
+},
+"gl-020": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"gl-022": {
+"breakfast": 0,
+"lunch": 43,
+"dinner": 0
+},
+"gl-024": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 82
+},
+"gl-025": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 76
+},
+"gl-026": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 78
+},
+"gl-027": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 76
+},
+"gl-028": {
+"breakfast": 70,
+"lunch": 0,
+"dinner": 72
+},
+"gl-029": {
+"breakfast": 70,
+"lunch": 0,
+"dinner": 72
+},
+"gl-030": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 76
+},
+"gl-031": {
+"breakfast": 84,
+"lunch": 0,
+"dinner": 80
+},
+"gl-032": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 72
+},
+"gl-033": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"gl-034": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"gl-035": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 66
+},
+"gl-036": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"gl-037": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"gl-038": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"gl-039": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"gl-040": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"gl-044": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"gl-045": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"gl-046": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 76
+},
+"hm-002": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 74
+},
+"hm-003": {
+"breakfast": 90,
+"lunch": 0,
+"dinner": 84
+},
+"hm-004": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"hm-007": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"hm-008": {
+"breakfast": 84,
+"lunch": 0,
+"dinner": 80
+},
+"hm-009": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 76
+},
+"hm-010": {
+"breakfast": 88,
+"lunch": 0,
+"dinner": 82
+},
+"hm-011": {
+"breakfast": 88,
+"lunch": 0,
+"dinner": 84
+},
+"hm-012": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 0
+},
+"hm-013": {
+"breakfast": 70,
+"lunch": 0,
+"dinner": 0
+},
+"hm-014": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"hm-015": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"hm-017": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 0
+},
+"hm-018": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 0
+},
+"hm-019": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 84
+},
+"hm-022": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 50
+},
+"hm-024": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"hm-025": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 70
+},
+"hm-026": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"hm-027": {
+"breakfast": 68,
+"lunch": 0,
+"dinner": 68
+},
+"hm-032": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 74
+},
+"hm-033": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 74
+},
+"hm-034": {
+"breakfast": 72,
+"lunch": 0,
+"dinner": 76
+},
+"hm-037": {
+"breakfast": 74,
+"lunch": 0,
+"dinner": 72
+},
+"hm-039": {
+"breakfast": 81,
+"lunch": 0,
+"dinner": 80
+},
+"hm-041": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 48
+},
+"hm-042": {
+"breakfast": 0,
+"lunch": 93,
+"dinner": 0
+},
+"hm-043": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 50
+},
+"hm-044": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 0
+},
+"hm-045": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"hm-046": {
+"breakfast": 0,
+"lunch": 43,
+"dinner": 48
+},
+"hm-047": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"hm-048": {
+"breakfast": 86,
+"lunch": 0,
+"dinner": 84
+},
+"hm-049": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 80
+},
+"hm-050": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 82
+},
+"hm-051": {
+"breakfast": 0,
+"lunch": 76,
+"dinner": 0
+},
+"hm-052": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 0
+},
+"hm-053": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 76
+},
+"hm-054": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 78
+},
+"hm-055": {
+"breakfast": 82,
+"lunch": 0,
+"dinner": 78
+},
+"hm-057": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 66
+},
+"hm-058": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"hm-059": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 76
+},
+"hm-060": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 78
+},
+"hn-001": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 46
+},
+"hn-002": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 42
+},
+"hn-003": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 74
+},
+"hn-004": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 74
+},
+"hn-005": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 52
+},
+"hn-006": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"hn-007": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 52
+},
+"hn-008": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 44
+},
+"hn-009": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 46
+},
+"hn-010": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 40
+},
+"lt-001": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-002": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-003": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-004": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-005": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-006": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-007": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-008": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-009": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"lt-010": {
+"breakfast": 0,
+"lunch": 67,
+"dinner": 0
+},
+"mt-001": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"mt-002": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 0
+},
+"mt-003": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"mt-004": {
+"breakfast": 0,
+"lunch": 92,
+"dinner": 0
+},
+"mt-005": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"mt-006": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 84
+},
+"mt-007": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 38
+},
+"mt-008": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"mt-009": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-010": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-011": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 0
+},
+"mt-012": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"mt-013": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"mt-014": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"mt-015": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 0
+},
+"mt-016": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 80
+},
+"mt-017": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 66
+},
+"mt-018": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-019": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"mt-020": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"mt-021": {
+"breakfast": 0,
+"lunch": 67,
+"dinner": 0
+},
+"mt-022": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 40
+},
+"mt-026": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 0
+},
+"mt-027": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"mt-028": {
+"breakfast": 0,
+"lunch": 65,
+"dinner": 58
+},
+"mt-029": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 84
+},
+"mt-030": {
+"breakfast": 0,
+"lunch": 93,
+"dinner": 0
+},
+"mt-031": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 0
+},
+"mt-032": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-033": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-034": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 48
+},
+"mt-035": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-036": {
+"breakfast": 0,
+"lunch": 88,
+"dinner": 0
+},
+"mt-037": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"mt-038": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-039": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"mt-040": {
+"breakfast": 0,
+"lunch": 92,
+"dinner": 0
+},
+"mt-041": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"mt-042": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"mt-043": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 62
+},
+"mt-044": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 56
+},
+"mt-045": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 80
+},
+"mt-046": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"mt-047": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-048": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"mt-049": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-050": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"mt-051": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"mt-052": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 38
+},
+"mt-053": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-054": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 72
+},
+"mt-055": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 72
+},
+"mt-056": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 0
+},
+"mt-057": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 0
+},
+"mt-058": {
+"breakfast": 68,
+"lunch": 0,
+"dinner": 72
+},
+"mt-059": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-060": {
+"breakfast": 0,
+"lunch": 67,
+"dinner": 0
+},
+"mt-061": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 80
+},
+"mt-062": {
+"breakfast": 74,
+"lunch": 0,
+"dinner": 70
+},
+"mt-063": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-064": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"mt-065": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-066": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"mt-067": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"mt-068": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-069": {
+"breakfast": 0,
+"lunch": 90,
+"dinner": 80
+},
+"mt-070": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 48
+},
+"mt-071": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 38
+},
+"mt-072": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-073": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"mt-074": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 66
+},
+"mt-075": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-076": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-077": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-078": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-079": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-080": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-082": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 54
+},
+"mt-083": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-084": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-085": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 46
+},
+"mt-086": {
+"breakfast": 0,
+"lunch": 67,
+"dinner": 44
+},
+"mt-088": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 58
+},
+"mt-089": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 54
+},
+"mt-090": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 52
+},
+"mt-091": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"mt-092": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-093": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"mt-094": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 0
+},
+"mt-095": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"mt-096": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-097": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-098": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 54
+},
+"mt-099": {
+"breakfast": 0,
+"lunch": 46,
+"dinner": 70
+},
+"mt-100": {
+"breakfast": 0,
+"lunch": 65,
+"dinner": 58
+},
+"mt-101": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-102": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"mt-103": {
+"breakfast": 0,
+"lunch": 85,
+"dinner": 0
+},
+"mt-104": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-105": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"mt-106": {
+"breakfast": 0,
+"lunch": 65,
+"dinner": 62
+},
+"mt-107": {
+"breakfast": 0,
+"lunch": 67,
+"dinner": 0
+},
+"mt-108": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"mt-109": {
+"breakfast": 0,
+"lunch": 52,
+"dinner": 54
+},
+"mt-110": {
+"breakfast": 68,
+"lunch": 0,
+"dinner": 70
+},
+"mt-111": {
+"breakfast": 0,
+"lunch": 67,
+"dinner": 0
+},
+"mt-112": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 66
+},
+"mt-113": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-114": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"mt-115": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"mt-116": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"mt-117": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 44
+},
+"mt-118": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"mt-119": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 40
+},
+"mt-120": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"mt-121": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 40
+},
+"mt-122": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 48
+},
+"mt-123": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 44
+},
+"mt-124": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 40
+},
+"mt-125": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 44
+},
+"mt-126": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 36
+},
+"mt-127": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"mt-128": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 48
+},
+"tb-001": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 48
+},
+"tb-002": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 76
+},
+"tb-003": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"tb-004": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 56
+},
+"tb-005": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-006": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"tb-007": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-008": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"tb-010": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-011": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"tb-012": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 72
+},
+"tb-013": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"tb-014": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 72
+},
+"tb-015": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"tb-016": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"tb-017": {
+"breakfast": 0,
+"lunch": 86,
+"dinner": 0
+},
+"tb-018": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 84
+},
+"tb-019": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"tb-020": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-021": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 72
+},
+"tb-022": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 80
+},
+"tb-024": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-025": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 48
+},
+"tb-026": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"tb-027": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 0
+},
+"tb-029": {
+"breakfast": 0,
+"lunch": 84,
+"dinner": 0
+},
+"tb-030": {
+"breakfast": 72,
+"lunch": 0,
+"dinner": 70
+},
+"tb-031": {
+"breakfast": 0,
+"lunch": 57,
+"dinner": 0
+},
+"tb-032": {
+"breakfast": 0,
+"lunch": 78,
+"dinner": 0
+},
+"tb-033": {
+"breakfast": 0,
+"lunch": 76,
+"dinner": 0
+},
+"tb-034": {
+"breakfast": 0,
+"lunch": 44,
+"dinner": 44
+},
+"tb-035": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 76
+},
+"tb-036": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"tb-037": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 72
+},
+"tb-038": {
+"breakfast": 80,
+"lunch": 0,
+"dinner": 78
+},
+"tb-039": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-040": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-042": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 50
+},
+"tb-043": {
+"breakfast": 79,
+"lunch": 0,
+"dinner": 0
+},
+"tb-044": {
+"breakfast": 0,
+"lunch": 32,
+"dinner": 70
+},
+"tb-045": {
+"breakfast": 0,
+"lunch": 76,
+"dinner": 0
+},
+"tb-101": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"tb-102": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"tb-103": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"tb-104": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 72
+},
+"tb-105": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"tb-106": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 70
+},
+"tb-107": {
+"breakfast": 74,
+"lunch": 0,
+"dinner": 70
+},
+"tb-108": {
+"breakfast": 0,
+"lunch": 80,
+"dinner": 0
+},
+"tb-109": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"tb-110": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"tb-112": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"tb-113": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"tb-114": {
+"breakfast": 0,
+"lunch": 50,
+"dinner": 0
+},
+"tb-115": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 0
+},
+"tb-116": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"tb-117": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"tb-118": {
+"breakfast": 0,
+"lunch": 82,
+"dinner": 0
+},
+"tb-119": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 48
+},
+"tb-120": {
+"breakfast": 0,
+"lunch": 43,
+"dinner": 44
+},
+"tb-121": {
+"breakfast": 0,
+"lunch": 73,
+"dinner": 0
+},
+"tb-122": {
+"breakfast": 0,
+"lunch": 73,
+"dinner": 0
+},
+"tb-123": {
+"breakfast": 0,
+"lunch": 74,
+"dinner": 0
+},
+"tb-124": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 48
+},
+"tb-125": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"tb-126": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 48
+},
+"wd-001": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"wd-002": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 66
+},
+"wd-003": {
+"breakfast": 0,
+"lunch": 65,
+"dinner": 62
+},
+"wd-004": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"wd-005": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 58
+},
+"wd-006": {
+"breakfast": 0,
+"lunch": 48,
+"dinner": 60
+},
+"wd-007": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-008": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-009": {
+"breakfast": 0,
+"lunch": 48,
+"dinner": 60
+},
+"wd-010": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-011": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-012": {
+"breakfast": 0,
+"lunch": 46,
+"dinner": 70
+},
+"wd-013": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-014": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-015": {
+"breakfast": 0,
+"lunch": 46,
+"dinner": 70
+},
+"wd-016": {
+"breakfast": 0,
+"lunch": 48,
+"dinner": 64
+},
+"wd-017": {
+"breakfast": 0,
+"lunch": 57,
+"dinner": 48
+},
+"wd-018": {
+"breakfast": 0,
+"lunch": 58,
+"dinner": 44
+},
+"wd-019": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"wd-020": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"wd-021": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 54
+},
+"wd-022": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 0
+},
+"wd-023": {
+"breakfast": 0,
+"lunch": 69,
+"dinner": 52
+},
+"wd-024": {
+"breakfast": 0,
+"lunch": 72,
+"dinner": 0
+},
+"wd-025": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-026": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"wd-027": {
+"breakfast": 0,
+"lunch": 68,
+"dinner": 0
+},
+"wd-028": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-029": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-030": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-031": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-032": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-033": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-034": {
+"breakfast": 0,
+"lunch": 70,
+"dinner": 0
+},
+"wd-035": {
+"breakfast": 76,
+"lunch": 0,
+"dinner": 72
+},
+"wd-040": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-041": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-042": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-043": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-044": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-045": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-046": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-047": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-048": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-049": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-050": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-051": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 0
+},
+"wd-052": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-053": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-054": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"wd-055": {
+"breakfast": 0,
+"lunch": 35,
+"dinner": 40
+},
+"wd-056": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 44
+},
+"wd-057": {
+"breakfast": 58,
+"lunch": 0,
+"dinner": 0
+},
+"wd-058": {
+"breakfast": 0,
+"lunch": 43,
+"dinner": 44
+},
+"wd-059": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 50
+},
+"wd-060": {
+"breakfast": 0,
+"lunch": 52,
+"dinner": 54
+},
+"wd-061": {
+"breakfast": 0,
+"lunch": 53,
+"dinner": 48
+},
+"wd-062": {
+"breakfast": 0,
+"lunch": 53,
+"dinner": 48
+},
+"wd-063": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"wd-064": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 62
+},
+"wd-065": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 64
+},
+"wd-066": {
+"breakfast": 0,
+"lunch": 64,
+"dinner": 62
+},
+"wd-067": {
+"breakfast": 0,
+"lunch": 58,
+"dinner": 48
+},
+"wd-068": {
+"breakfast": 0,
+"lunch": 46,
+"dinner": 68
+},
+"wd-069": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 54
+},
+"wd-070": {
+"breakfast": 0,
+"lunch": 71,
+"dinner": 46
+},
+"wd-071": {
+"breakfast": 0,
+"lunch": 56,
+"dinner": 54
+},
+"wd-072": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-073": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-074": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-075": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+},
+"wd-076": {
+"breakfast": 0,
+"lunch": 42,
+"dinner": 54
+},
+"wd-077": {
+"breakfast": 0,
+"lunch": 66,
+"dinner": 44
+},
+"wd-078": {
+"breakfast": 0,
+"lunch": 54,
+"dinner": 44
+},
+"wd-079": {
+"breakfast": 0,
+"lunch": 0,
+"dinner": 0
+}
+}
