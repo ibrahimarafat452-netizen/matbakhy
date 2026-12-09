@@ -24,16 +24,25 @@ const served = (keys: string[], mealType = 'dinner'): LibraryIndexEntry[] => {
 };
 
 describe('a thin pick still gets dishes', () => {
-  const cases: Array<[string, string[]]> = [
-    ['لحمة مفرومة لوحدها', ['minced_beef']],
-    ['تونة لوحدها', ['tuna']],
-    ['رز ولبن', ['rice', 'milk']],
-    ['جمبري لوحده', ['shrimp']],
-    ['لبنة لوحدها', ['labneh']],
+  // main 2026-12-08 (Ibrahim, via main): «لبنة لوحدها» used to be answered with dishes that have nothing to do with the
+  // pick (فول, سلطة جزر). At this layer the closest/thin suggestions now return nothing for it, which is the point of the
+  // case: the pure helpers never invent a dish that ignores the pick. (The handler's own five-card floor does serve two
+  // لبنة dishes - measured on staging e98cf7d, 200 with two - so the screen is not empty for لبنة; the empty answer is
+  // pinned in tests/integration/library.test.ts with a pick that has no dish at all.)
+  const cases: Array<[string, string[], 'dishes' | 'nothing']> = [
+    ['لحمة مفرومة لوحدها', ['minced_beef'], 'dishes'],
+    ['تونة لوحدها', ['tuna'], 'dishes'],
+    ['رز ولبن', ['rice', 'milk'], 'dishes'],
+    ['جمبري لوحده', ['shrimp'], 'dishes'],
+    ['لبنة لوحدها', ['labneh'], 'nothing'],
   ];
-  for (const [label, keys] of cases) {
-    it(`${label} returns dishes at dinner`, () => {
+  for (const [label, keys, want] of cases) {
+    it(want === 'nothing' ? `${label}: the suggestions never pad with a dish that ignores the pick` : `${label} returns dishes at dinner`, () => {
       const r = served(keys);
+      if (want === 'nothing') {
+        expect(r.length, `${label} must not be answered with a dish that ignores the pick`).toBe(0);
+        return;
+      }
       expect(r.length, `${label} came back empty`).toBeGreaterThan(0);
     });
     it(`${label} never returns a dish that ignores the pick`, () => {

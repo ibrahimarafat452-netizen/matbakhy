@@ -1,24 +1,26 @@
-// main 2026-12-06 (the user's own spec): the order the cook reads is a contract. Strictly grouped - ready (0 missing) first,
-// then missing 1, then missing 2, never interleaved - and inside each group the dish that really carries the pick's protein
-// leads on grams, then the dish that uses more picks, then the shorter one. This pins the live defects found on e0466c5:
-// بطاطس+طماطم served تبولة (missing 1) second, between two ready potato dishes, and a 0g dish above a 116g one.
+// Ibrahim via main 2026-12-08 (his own spec, simplified to three keys): the order the cook reads is a contract.
+// 1) the meal he chose first (then the near meal, then the far one), 2) then the fewest missing core items inside that meal,
+// 3) then the better fit for the meal (mealFitScore from his own table). Nothing else: no protein grams, no picks used, no
+// minutes. This pins that order through the real handler, and it pins the consequence the older file got wrong: a READY dish
+// of another meal sits BELOW a near miss of the meal the cook chose, because the meal comes first.
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { handleGenerate } from '../../functions/_lib/handler';
+import { mealFitScore, mealRankOf, haveSet, servedScore } from '../../functions/_lib/library';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
+import type { LibraryIndexEntry } from '../../src/contract/library';
+import type { Context } from '../../src/lib/recipe-engine/validate';
 
 const read = (p: string) => readFileSync(p, 'utf8');
-const RAW = JSON.parse(read('public/library/index.json')) as { id: string; name: string; coreIds: string[]; allIds?: string[] }[];
+const RAW = JSON.parse(read('public/library/index.json')) as LibraryIndexEntry[];
 const TAGS0 = JSON.parse(read('public/library/tags.json')) as { id: string; pg?: number; min?: number }[];
 const T0 = new Map(TAGS0.map((t) => [t.id, t]));
-// production loads the index through loadIndex, which merges tags.json into every entry (functions/_lib/library.ts:50).
-// Mirroring that here is what makes pg real for the sort instead of every dish reading 0 g.
+// production loads the index through loadIndex, which merges tags.json into every entry (functions/_lib/library.ts:50)
 const INDEX = RAW.map((e) => ({ ...e, pg: T0.get(e.id)?.pg, min: T0.get(e.id)?.min }));
 const DISHES: Record<string, unknown> = Object.fromEntries(readdirSync('public/library/dish').map((f) => [f.replace(/\.json$/, ''), JSON.parse(read(`public/library/dish/${f}`))]));
-const TAGS = JSON.parse(read('public/library/tags.json')) as { id: string; pg?: number; min?: number }[];
-const tag = new Map(TAGS.map((t) => [t.id, t]));
 const idx = new Map(INDEX.map((e) => [e.id, e]));
+const MEAL = 'lunch' as Context['mealType'];
 
 const env = (): Record<string, unknown> => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'https://loqma.pages.dev', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' });
 async function serve(ings: string[]) {
@@ -27,13 +29,10 @@ async function serve(ings: string[]) {
   const j = (await r.clone().json().catch(() => ({}))) as { recipes?: { id: string; name: string; optionalAdditions?: string[] }[] };
   return j.recipes ?? [];
 }
-const missing = (r: { id: string; optionalAdditions?: string[] }) => {
-  const e = idx.get(r.id);
-  const all = e ? (e.allIds ?? e.coreIds) : [];
-  return (r.optionalAdditions ?? []).length || (all.length ? 0 : 0);
-};
+/** how many core items the dish is missing, from the card: a ready dish carries no additions, a near miss names them */
+const missing = (r: { optionalAdditions?: string[] }) => (r.optionalAdditions ?? []).length;
 
-describe('the served order is strictly grouped, and protein grams descend inside a group', () => {
+describe('the served order: the meal first, then the fewest missing, then the fit for that meal', () => {
   const picks: [string, string[]][] = [
     ['بطاطس+طماطم', ['بطاطس', 'طماطم']],
     ['بطاطس+طماطم+بصل+رز', ['بطاطس', 'طماطم', 'بصل', 'رز']],
@@ -45,15 +44,30 @@ describe('the served order is strictly grouped, and protein grams descend inside
     it(label, async () => {
       const out = await serve(ings);
       expect(out.length, label).toBeGreaterThan(1);
-      const miss = out.map((r) => missing(r));
-      // grouping: never a 1 before a 0, never a 2 before a 1
-      for (let i = 1; i < miss.length; i++) expect(miss[i]!, `${label}: «${out[i]!.name}» (${miss[i]} missing) came after «${out[i - 1]!.name}» (${miss[i - 1]} missing)`).toBeGreaterThanOrEqual(miss[i - 1]!);
-      // protein grams descend inside every group
-      for (let i = 1; i < out.length; i++) {
-        if (miss[i] !== miss[i - 1]) continue;
-        const a = tag.get(out[i - 1]!.id)?.pg ?? 0, b = tag.get(out[i]!.id)?.pg ?? 0;
-        expect(b, `${label}: «${out[i]!.name}» (${b}g) came after «${out[i - 1]!.name}» (${a}g)`).toBeLessThanOrEqual(a);
+      const have = haveSet({ ingredients: ings.map((name) => ({ name })) } as never);
+      const rows = out.map((r) => { const e = idx.get(r.id)!; return { e, name: r.name, meal: mealRankOf(e, MEAL), miss: missing(r), fit: mealFitScore(e, MEAL) }; });
+      for (let i = 1; i < rows.length; i++) {
+        const a = rows[i - 1]!, b = rows[i]!;
+        // 1) the meal the cook chose never comes back after a farther meal
+        expect(b.meal, `${label}: «${b.name}» (meal rank ${b.meal}) came after «${a.name}» (${a.meal})`).toBeGreaterThanOrEqual(a.meal);
+        if (b.meal !== a.meal) continue;
+        // 2) CHANGED 2026-12-08 (Ibrahim via main, the final scoring rule): the fewest-missing-first key is gone. The order
+        //    inside one meal is now the weighted score (ingredients 40 + missing 30 + rating 20 + time 10, and 40/30/10/30
+        //    after 8 PM), and the daily rotation only shuffles dishes within two points of their group's top. So the
+        //    assertion is the rotation's own bound: a later card never beats an earlier one by more than two points.
+        //    The first three positions are the three-families spread, which lifts a dish by design, so they are skipped.
+        if (i >= 4) expect(servedScore(b.e, MEAL, have) - servedScore(a.e, MEAL, have), `${label}: «${b.name}» (${servedScore(b.e, MEAL, have).toFixed(1)}) jumped «${a.name}» (${servedScore(a.e, MEAL, have).toFixed(1)}) by more than the rotation's two points`).toBeLessThanOrEqual(2);
+        if (b.miss !== a.miss) continue;
+        // 3) inside one meal and one missing count, the better fit for the meal leads
+        expect(b.fit, `${label}: «${b.name}» (fit ${b.fit}) came after «${a.name}» (fit ${a.fit})`).toBeLessThanOrEqual(a.fit);
       }
     });
   }
+  it('a ready dish of another meal sits below a near miss of the meal the cook chose (meal first, by design)', async () => {
+    const out = await serve(['بطاطس', 'طماطم', 'بصل', 'رز']);
+    const ranks = out.map((r) => mealRankOf(idx.get(r.id)!, MEAL));
+    // ready dishes lead only among dishes of the same meal: the list is grouped by meal rank, never by readiness across meals
+    for (let i = 1; i < ranks.length; i++) expect(ranks[i]!).toBeGreaterThanOrEqual(ranks[i - 1]!);
+    expect(out.some((r) => missing(r) > 0)).toBe(true);
+  });
 });

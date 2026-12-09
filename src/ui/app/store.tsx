@@ -1,5 +1,6 @@
 // App state for the new UI. Components never import this directly: they use the hooks in ../hooks.
 // Persistence goes through the versioned stores in src/services/storage (keys stay `loqma.*`).
+import { fridgeKey, refreshRecentSnapshot } from '../hooks/recentDishes';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { splashSeen } from '../lib/splashFlag';
 import type { MealType, QuotaInfo, Recipe } from '../contract';
@@ -131,6 +132,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       healthy: s.prefs.healthy, quick: s.prefs.quick, economy: !!s.prefs.economy });
   }, [s.lastSelection, s.mealType, s.servings, s.prefs]);
   useEffect(() => { try { sessionStorage.setItem(SELECTION_KEY, JSON.stringify(s.selection)); } catch { /* private mode: memory only */ } }, [s.selection]);
+  // main 2026-12-08: the recent list the request carries is frozen for as long as this fridge is (see recentDishes.ts)
+  const recentKey = fridgeKey(s.selection, s.mealType);
+  useEffect(() => { refreshRecentSnapshot(recentKey); }, [recentKey]); // no-op unless the fridge actually changed
   useEffect(() => {
     try {
       const kept: SavedResults = { results: s.results, resultsHead: s.resultsHead, prefsDropped: s.prefsDropped, aiNames: s.aiNames, libraryDry: s.libraryDry, shownNames: s.shownNames };

@@ -27,7 +27,8 @@ const phoneIds = (picks: string[], chip: string | null): string[] => {
   return [...m.strong, ...m.near].map((e) => e.id);
 };
 const serverIds = (picks: string[], chip: string | null): string[] => {
-  const m = multiLibrary(ctx(picks), list as never, true, 8, 6, (chip ? { [chip]: true } : undefined) as never);
+  // the server's first-round strong limit is 9 since 2026-12-08 (9 + 6 = SERVED_MAX), so the parity check uses it too
+  const m = multiLibrary(ctx(picks), list as never, true, 9, 6, (chip ? { [chip]: true } : undefined) as never);
   return [...m.strong, ...m.near].map((e) => e.id);
 };
 

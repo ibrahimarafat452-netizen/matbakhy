@@ -79,10 +79,15 @@
 .fridge-stage.zoom.has .next{opacity:1;transform:translateY(0);pointer-events:auto}
 
 /* phase 2: servings + prefs sheet */
-.fridge-stage .sheet{z-index:8;position:absolute;left:0;right:0;bottom:0;background:#FFF8EC;
-  border-top:3.5px solid #E3B96B;border-radius:26px 26px 0 0;padding:18px 20px 22px;
+/* main 2026-12-08 (blocker): fixed to the viewport, not to the art stage. A column: the question and chips scroll
+   inside .sheet-body, the go button sits outside it, so «يلا نشوف هنعمل إيه» is on screen at 320, 390 and 430 without
+   any scrolling (measured at all three widths, see the report). */
+.fridge-stage .sheet{z-index:8;position:fixed;left:0;right:0;bottom:0;background:#FFF8EC;
+  border-top:3.5px solid #E3B96B;border-radius:26px 26px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom, 0px));
   box-shadow:0 -14px 40px rgba(90,45,8,.35);transform:translateY(105%);
+  max-height:min(88dvh, 620px);display:flex;flex-direction:column;overflow:hidden;
   transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.fridge-stage .sheet .sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .fridge-stage.sheetup .sheet{transform:translateY(0)}
 .fridge-stage .sheet h2{margin:0 0 4px;padding-inline-end:46px;font-size:19px;color:#7a3d12}
 .fridge-stage .sheet .sheet-x{position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;display:grid;place-items:center;
@@ -102,6 +107,7 @@
 .fridge-stage .pref{border:2px solid #E3B96B;background:#fffdf7;border-radius:999px;text-align:center;white-space:nowrap;
   padding:9px 4px;font-size:13.5px;font-weight:700;color:#7a3d12;cursor:pointer;min-height:44px}
 .fridge-stage .pref.on{background:#E8A33D;border-color:#B4781F;color:#5a3410}
+.fridge-stage .sheet .go{flex:0 0 auto}
 .fridge-stage .go{margin-top:16px;width:100%;border:0;border-radius:16px;background:#9A5224;
   color:#FFF8EC;font:inherit;font-size:17.5px;font-weight:800;padding:15px;cursor:pointer;
   box-shadow:0 8px 20px -6px rgba(120,60,10,.55)}

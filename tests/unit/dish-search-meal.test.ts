@@ -26,13 +26,13 @@ describe('a meal word answers with the meal', () => {
   });
 
   it('counts the dishes of each meal (the number the sheet prints)', () => {
-    expect(mealDishes(index, 'breakfast').length).toBe(110); // 2026-12-06 meal ordering: ar-037, eg-056, gl-008, hm-049, hm-050, eg-584 joined breakfast, hm-002/hm-025/af-001/tb-044 left it
+    expect(mealDishes(index, 'breakfast').length).toBe(106); // 2026-12-08: gl-015 جواكامولي, wd-038 فرنش توست, wd-039 كريب حلو and wd-052 تورتيا left breakfast for snack (110 -> 106). 2026-12-06 meal ordering: ar-037, eg-056, gl-008, hm-049, hm-050, eg-584 joined breakfast, hm-002/hm-025/af-001/tb-044 left it
     const bf = index.filter((e) => e.hasContent !== false && (e.mealTypes ?? []).includes('breakfast') && e.dishType !== 'dessert').length;
     expect(mealDishes(index, 'breakfast').length).toBe(bf); // breakfast tags minus the dessert-typed
     expect(mealDishes(index, 'breakfast').some((e) => e.dishType === 'dessert')).toBe(false);
     expect(mealDishes(index, 'lunch').length).toBe(454);
     expect(mealDishes(index, 'dinner').length).toBe(314); // 2026-12-06: the six feast dishes and four breakfast movers left dinner
-    expect(mealDishes(index, 'snack').length).toBe(24); // 2026-12-06 desserts item: the 36 desserts left snack (60 -> 24) and carry 'dessert'
+    expect(mealDishes(index, 'snack').length).toBe(27); // 2026-12-08: + the four breakfast movers, minus كريب حلو which was already a dessert-typed dish // 2026-12-06 desserts item: the 36 desserts left snack (60 -> 24) and carry 'dessert'
     expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
   });
@@ -58,7 +58,7 @@ describe('a meal word answers with the meal', () => {
     // Ibrahim (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, in turn, and a dessert never shows.
     // 2026-12-06: the fame tiers now pick WHICH dish of each family leads (فول مدمس، بيض بالبسطرمة).
     expect(names('فطار').slice(0, 5)).toEqual(['فول مدمس', 'طعمية', 'بيض بالبسطرمة', 'جبنة قديمة بالطماطم', 'فطير مشلتت']);
-    expect(total('فطار')).toBe(110);
+    expect(total('فطار')).toBe(106);
   });
 
   it('a meal word plus a word narrows inside the meal', () => {

@@ -11,7 +11,7 @@ interface PagesContext<E> {
 
 export const onRequestGet = async ({ request, env }: PagesContext<Env>) => {
   const device = await ensureDevice(request, env);
-  const quota = await quotaInfo(env.QUOTA_KV, device.id, env);
+  const quota = await quotaInfo((globalThis as any).__wrapKV(env.QUOTA_KV), device.id, env);
   return json(quota, 200, {
     ...corsHeaders(env, request),
     ...(device.isNew ? { 'set-cookie': deviceCookie(device, env, await signDevice(device.id, env)) } : {}),

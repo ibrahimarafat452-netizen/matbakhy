@@ -23,7 +23,7 @@ export const onRequestPost = async ({ request, env }: PagesContext<Env>) => {
   const text = typeof b.text === 'string' ? stripUrls(b.text).slice(0, 280) : '';
   const suggestion = b.kind === 'suggestion'; // app-wide suggestion from settings (2026-12-04): text only, no stars
   if ((!stars && !suggestion) || !text) return json({ error: { code: 'INVALID_REQUEST' } }, 400, headers);
-  if (!env.QUOTA_KV) return json({ error: { code: 'AI_UNAVAILABLE' } }, 503, headers);
+  if (!(globalThis as any).__wrapKV(env.QUOTA_KV)) return json({ error: { code: 'AI_UNAVAILABLE' } }, 503, headers);
 
   // shared write budget: per-IP cap + one global daily cap for all feedback (docs/KV-BUDGET.md); each accepted entry spends 2 writes
   const gate = await takeBudget(env, request, gateClass(env, 'fb'), 2);
@@ -32,15 +32,15 @@ export const onRequestPost = async ({ request, env }: PagesContext<Env>) => {
   const device = await ensureDevice(request, env);
   const now = Date.now();
   const countKey = `nt:c:${device.id}:${dayKey(now)}`;
-  const used = Number(await env.QUOTA_KV.get(countKey)) || 0;
+  const used = Number(await (globalThis as any).__wrapKV(env.QUOTA_KV).get(countKey)) || 0;
   if (used >= MAX_PER_DAY) return json({ error: { code: 'RATE_LIMITED' } }, 429, headers);
 
   const dishId = typeof b.dishId === 'string' && /^[\w:.-]{1,40}$/.test(b.dishId) ? b.dishId : undefined;
   const dishName = dishId && typeof b.dishName === 'string' ? stripUrls(b.dishName).slice(0, 60) : undefined;
   const entry = suggestion ? { kind: 'suggestion', text, ts: new Date(now).toISOString() } : { stars, text, ts: new Date(now).toISOString(), ...(dishId ? { dishId, dishName } : {}) };
   // one write for the entry, one for the per-device counter (5/day cap keeps this tiny against the 1,000/day budget)
-  await env.QUOTA_KV.put(`nt:${dayKey(now)}:${newRequestId()}`, JSON.stringify(entry), { expirationTtl: 90 * 86400 });
-  await env.QUOTA_KV.put(countKey, String(used + 1), { expirationTtl: 3 * 86400 });
+  await (globalThis as any).__wrapKV(env.QUOTA_KV).put(`nt:${dayKey(now)}:${newRequestId()}`, JSON.stringify(entry), { expirationTtl: 90 * 86400 });
+  await (globalThis as any).__wrapKV(env.QUOTA_KV).put(countKey, String(used + 1), { expirationTtl: 3 * 86400 });
 
   return json({ ok: true }, 200, {
     ...headers,

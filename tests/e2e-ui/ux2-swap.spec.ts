@@ -172,8 +172,8 @@ test('«غيّرهم» against the real handler and library: chicken lunch, tap 
     const pg = await names(p); pageSizes.push(pg.length);
     for (const n of pg) { expect(seen, `tap ${tap}: «${n}» repeated`).not.toContain(n); seen.push(n); }
     // Ibrahim 2026-12-07: the same arrow changes its own words once the library is done, so both names are the same button
-    const btn = p.getByRole('button', { name: /غيّرها|مفيش عاجبك/ });
-    const sundus = p.getByRole('button', { name: 'مفيش عاجبك؟ نعمل لك أكلة جديدة' });
+    const btn = p.getByRole('button', { name: /غيّرها|لو دول مش عاجبينك/ });
+    const sundus = p.getByRole('button', { name: 'لو دول مش عاجبينك، سندس هتعمل لك حاجة' });
     if (await sundus.count()) {
       sawSundusLabel = true;
       // the longer wording must fit the phone: the button stays inside the 390px screen
@@ -191,7 +191,7 @@ test('«غيّرهم» against the real handler and library: chicken lunch, tap 
   }
   expect(ended, 'the end state «مفيش غير دول» must appear').toBe(true);
   // the press that reached the dry library relabelled the arrow itself before the end line appeared
-  expect(sawSundusLabel, 'the arrow must say «مفيش عاجبك؟ نعمل لك أكلة جديدة» once the library is done').toBe(true);
+  expect(sawSundusLabel, 'the arrow must say «لو دول مش عاجبينك، سندس هتعمل لك حاجة» once the library is done').toBe(true);
   expect(sundusWidth, `the arrow is ${sundusWidth}px wide on a 390px screen`).toBeLessThanOrEqual(390);
   // every page except the very last holds exactly 3 cards, including the boundary between the first pool and the fetched ones
   expect(pageSizes.slice(0, -1).every((c) => c === 3), `page sizes ${pageSizes.join(',')}`).toBe(true);

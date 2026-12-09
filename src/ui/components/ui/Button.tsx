@@ -18,8 +18,8 @@ export function Button({ children, onClick, variant = 'olive', className = '', d
       className={`touch inline-flex items-center justify-center gap-2 font-bold transition-colors ${sz} ${VARIANT[variant]} ${className}`} {...a}>{children}</motion.button>
   );
 }
-export function IconButton({ children, label, onClick, className = '', pressed }: { children: ReactNode; label: string; onClick?: () => void; className?: string; pressed?: boolean }) {
+export function IconButton({ children, label, onClick, className = '', pressed, disabled = false }: { children: ReactNode; label: string; onClick?: () => void; className?: string; pressed?: boolean; disabled?: boolean }) {
   return (
-    <motion.button type="button" aria-label={label} aria-pressed={pressed} onClick={onClick} whileTap={{ scale: 0.92 }} className={`touch flex h-12 w-12 items-center justify-center rounded-full transition-colors ${className}`}>{children}</motion.button>
+    <motion.button type="button" aria-label={label} aria-pressed={pressed} aria-disabled={disabled || undefined} disabled={disabled} onClick={onClick} whileTap={disabled ? undefined : { scale: 0.92 }} className={`touch flex h-12 w-12 items-center justify-center rounded-full transition-colors ${className}`}>{children}</motion.button>
   );
 }

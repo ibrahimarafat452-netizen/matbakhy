@@ -23,7 +23,7 @@ type Meta = { e?: string; m?: number; t?: number; s?: Partial<Record<Meal, numbe
 
 export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
   const headers = corsHeaders(env, request);
-  if (env.REMINDERS_PUSH !== '1' || !env.QUOTA_KV) return json({ error: { code: 'NOT_FOUND' } }, 404, headers);
+  if (env.REMINDERS_PUSH !== '1' || !(globalThis as any).__wrapKV(env.QUOTA_KV)) return json({ error: { code: 'NOT_FOUND' } }, 404, headers);
   let b: { endpoint?: unknown; meals?: unknown; times?: unknown };
   try { b = (await request.json()) as typeof b; } catch { return json({ error: { code: 'INVALID_REQUEST' } }, 400, headers); }
   if (!validEndpoint(b.endpoint)) return json({ error: { code: 'INVALID_REQUEST' } }, 400, headers);
@@ -37,7 +37,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   const key = subKey(bucketOf(id), id);
   const now = Date.now();
   let cur: Meta | null;
-  try { const raw = await env.QUOTA_KV.get(key); cur = raw ? JSON.parse(raw) : null; } catch { return json({ error: { code: 'AI_UNAVAILABLE' } }, 503, headers); }
+  try { const raw = await (globalThis as any).__wrapKV(env.QUOTA_KV).get(key); cur = raw ? JSON.parse(raw) : null; } catch { return json({ error: { code: 'AI_UNAVAILABLE' } }, 503, headers); }
   const same = (a?: Partial<Record<Meal, number>>) => MEALS.every((m) => (a?.[m] ?? null) === (slots[m] ?? null));
   if (cur && cur.m === mask && same(cur.s) && typeof cur.t === 'number' && now - cur.t < REFRESH_MS) return json({ ok: true, unchanged: true }, 200, headers); // 0 writes
 
@@ -55,12 +55,12 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   try {
     for (const m of MEALS) {
       const slot = slots[m];
-      if (slot !== undefined && !(cur && same(cur.s) && cur.s?.[m] === slot && now - (cur.t ?? 0) < REFRESH_MS)) await env.QUOTA_KV.put(timeKey(m, slot, id), '1', { expirationTtl: SUB_TTL_SEC, metadata: { e: b.endpoint } });
+      if (slot !== undefined && !(cur && same(cur.s) && cur.s?.[m] === slot && now - (cur.t ?? 0) < REFRESH_MS)) await (globalThis as any).__wrapKV(env.QUOTA_KV).put(timeKey(m, slot, id), '1', { expirationTtl: SUB_TTL_SEC, metadata: { e: b.endpoint } });
       const old = cur?.s?.[m];
-      if (old !== undefined && old !== slot) await env.QUOTA_KV.delete(timeKey(m, old, id)); // a moved or switched-off meal must not fire at its old minute
+      if (old !== undefined && old !== slot) await (globalThis as any).__wrapKV(env.QUOTA_KV).delete(timeKey(m, old, id)); // a moved or switched-off meal must not fire at its old minute
     }
     const meta: Meta = { e: b.endpoint, m: mask, t: now, s: slots };
-    await env.QUOTA_KV.put(key, JSON.stringify(meta), { expirationTtl: SUB_TTL_SEC });
+    await (globalThis as any).__wrapKV(env.QUOTA_KV).put(key, JSON.stringify(meta), { expirationTtl: SUB_TTL_SEC });
   } catch { return json({ error: { code: 'AI_UNAVAILABLE' } }, 503, headers); }
   return json({ ok: true, slots }, 200, headers);
 };
@@ -70,7 +70,7 @@ export const onRequestOptions = ({ request, env }: { request: Request; env: Env 
 
 /** One line per account-cap trip: the Cairo day, how many devices changed a time that day, and the running trip count. Never throws. */
 async function logCapTrip(env: Env, now: number, id: string): Promise<void> {
-  const kv = env.QUOTA_KV;
+  const kv = (globalThis as any).__wrapKV(env.QUOTA_KV);
   const day = dayKey(now);
   let trips = 1;
   let devices = 0;
@@ -81,7 +81,7 @@ async function logCapTrip(env: Env, now: number, id: string): Promise<void> {
     } catch { /* the log line still carries the day */ }
     try {
       const list = await kv.list?.({ prefix: 'wb:sub:ps:' });
-      devices = (list?.keys ?? []).filter((k) => k.name.endsWith(`:${day}`)).length;
+      devices = (list?.keys ?? []).filter((k: { name: string }) => k.name.endsWith(`:${day}`)).length;
     } catch { /* a missing device count must not hide the trip */ }
   }
   console.error(JSON.stringify({ event: 'push_cap_tripped', day, trips, devices, device: id.slice(0, 8) }));

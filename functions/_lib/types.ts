@@ -22,6 +22,7 @@ export interface Env {
   TURNSTILE_SECRET?: string;
   EV_ENABLED?: string; // "1" = usage counters on (default off)
   EV_DAILY_WRITE_CAP?: string;
+  FAIL_DAILY_CAP?: string; // failed generations allowed per UTC day before providers are skipped (default 30)
   EV_VIEW_KEY?: string; // secret gating GET /api/ev (unset = dark)
   NOTES_VIEW_KEY?: string; // secret gating GET /internal/notes (unset = the page stays dark)
   TURNSTILE_SITEKEY?: string;

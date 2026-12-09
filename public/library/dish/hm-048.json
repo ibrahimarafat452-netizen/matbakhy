@@ -1,143 +1,144 @@
 {
-  "id": "hm-048",
+ "id": "hm-048",
+ "name": "طعمية بالبقدونس والكزبرة",
+ "cuisine": "مصري",
+ "coreIds": [
+  "fava"
+ ],
+ "recipe": {
+    "buyReady": true,
+  "buyReady": true,
   "name": "طعمية بالبقدونس والكزبرة",
-  "cuisine": "مصري",
-  "coreIds": [
-    "fava"
-  ],
-  "recipe": {
-        "buyReady": true,
-    "name": "طعمية بالبقدونس والكزبرة",
-    "description": "فول مدشوش منقوع 12 ساعة يتفرم بالبقدونس والكزبرة والبصل، أقراص بالسمسم تتقلي 3 دقايق للجهة.",
-    "mealType": "breakfast",
-    "dishType": "fried",
-    "servings": 4,
-    "prepTimeMinutes": 20,
-    "cookTimeMinutes": 15,
-    "totalTimeMinutes": 35,
-    "difficulty": "medium",
-    "ingredients": [
-      {
-        "name": "فول مدشوش",
-        "quantity": 2,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بقدونس",
-        "quantity": 1,
-        "unit": "bunch",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "كزبرة خضرا",
-        "quantity": 1,
-        "unit": "bunch",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "بصل",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "ثوم",
-        "quantity": 4,
-        "unit": "clove",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "كمون",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "سمسم",
-        "quantity": 2,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "زيت",
-        "quantity": 3,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "انقع الفول 12 ساعة وصفّيه.",
-        "waitMinutes": 720,
-        "waitType": "نقع"
-      },
-      {
-        "order": 2,
-        "instruction": "فرم الفول مع البقدونس والكزبرة والبصل والثوم.",
-        "durationMinutes": 10
-      },
-      {
-        "order": 3,
-        "instruction": "ضيف الكمون والملح وسيب الخليط 10 دقايق.",
-        "durationMinutes": 10
-      },
-      {
-        "order": 4,
-        "instruction": "شكّل أقراص وحط عليها السمسم.",
-        "durationMinutes": 8
-      },
-      {
-        "order": 5,
-        "instruction": "سخّن الزيت وحمّر الأقراص 3 دقايق من كل ناحية لحد ما تتحمّر.",
-        "durationMinutes": 7
-      }
-    ],
-    "tips": [
-      "الطعمية بالفول المدشوش لازم الخليط يتفرم خشن ويرتاح، والزيت يتجرب بقطعة صغيرة قبل ما تشكّل الباقي."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "hm-048",
-    "waitMinutes": 720,
-    "waitTypes": [
-      "نقع"
-    ]
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-03",
-  "sources": [
-    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
-  ],
+  "description": "فول مدشوش منقوع 12 ساعة يتفرم بالبقدونس والكزبرة والبصل، أقراص بالسمسم تتقلي 3 دقايق للجهة.",
+  "mealType": "breakfast",
   "dishType": "fried",
-  "mealTypes": [
-    "breakfast",
-    "dinner"
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 15,
+  "totalTimeMinutes": 35,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "فول مدشوش",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بقدونس",
+    "quantity": 1,
+    "unit": "bunch",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كزبرة خضرا",
+    "quantity": 1,
+    "unit": "bunch",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم",
+    "quantity": 4,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "سمسم",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "انقع الفول 12 ساعة وصفّيه.",
+    "waitMinutes": 720,
+    "waitType": "نقع"
+   },
+   {
+    "order": 2,
+    "instruction": "فرم الفول مع البقدونس والكزبرة والبصل والثوم.",
+    "durationMinutes": 10
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الكمون والملح وسيب الخليط 10 دقايق.",
+    "durationMinutes": 10
+   },
+   {
+    "order": 4,
+    "instruction": "شكّل أقراص وحط عليها السمسم.",
+    "durationMinutes": 8
+   },
+   {
+    "order": 5,
+    "instruction": "سخّن الزيت وحمّر الأقراص 3 دقايق من كل ناحية لحد ما تتحمّر.",
+    "durationMinutes": 7
+   }
+  ],
+  "tips": [
+   "الطعمية بالفول المدشوش لازم الخليط يتفرم خشن ويرتاح، والزيت يتجرب بقطعة صغيرة قبل ما تشكّل الباقي."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "hm-048",
+  "waitMinutes": 720,
+  "waitTypes": [
+   "نقع"
   ]
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-03",
+ "sources": [
+  "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+ ],
+ "dishType": "fried",
+ "mealTypes": [
+  "breakfast",
+  "dinner"
+ ]
 }

@@ -76,7 +76,7 @@ export const S = {
     progress: 'تقدم الخطوات',
     next: 'اللي بعدها', finishCta: 'خلّصت', prev: 'اللي قبلها', timerBelow: 'المؤقت تحت', exit: 'خروج', exitTitle: 'تخرج من الطبخ؟', exitText: 'هترجع للوصفة وتكمل وقت ما تحب.', stay: 'كمّل طبخ',
     leave: 'اخرج', step: (a: number, b: number) => `خطوة ${a} من ${b}`, rate: 'قيّم الأكلة', done: 'بالهنا والشفا', doneText: 'تسلم إيدك، أكلتك النهارده جاهزة.', save: 'ضيفها للمفضلة', daftarSave: 'احفظها في أكلاتي', daftarSaved: 'اتحفظت في أكلاتي', cont: 'كمّل',
-    home: 'الرئيسية', timerDone: 'المؤقت خلص', pause: 'وقّف', resume: 'كمّل', start: 'ابدأ المؤقت', reset: 'من الأول',
+    timerDone: 'المؤقت خلص', pause: 'وقّف', resume: 'كمّل', start: 'ابدأ المؤقت', reset: 'من الأول',
   },
   daftar: {
     title: 'أكلاتي', hint: 'كل أكلة بتعملها بتتسجل هنا!', saved: 'اتسجلت في أكلاتي!', stamp: 'اتعملت', week: 'أكلة الأسبوع', fresh: 'جديدة!',
@@ -100,8 +100,6 @@ export const S = {
     bubblePick: 'اختار حلتك!', bubbleOne: 'دوس على الكارت وابدأ!', okAll: 'كل مكوناتك موجودة', missOne: 'ناقصك مكون واحد',
     summary: (steps: number, full: boolean | null) => { const ar = steps.toLocaleString('ar-EG'); return full === null ? `${ar} خطوات` : `${ar} خطوات · ${full ? 'كل مكوناتك موجودة' : 'ناقصك مكون واحد'}`; },
     showSteps: 'شوف الخطوات', cook: 'يلا نطبخها',
-    step: (i: number, m: number) => `الخطوة ${i} من ${m}`, prev: 'اللي قبلها', next: 'الخطوة اللي بعدها ⬅',
-    finish: 'خلّصنا، بالهنا والشفا',
   },
   rating: {
     title: `إيه رأيك في ${APP_NAME}؟`, sub: 'تقييمك بياخد ثانية، وبيساعدنا نعمل التطبيق أحسن',

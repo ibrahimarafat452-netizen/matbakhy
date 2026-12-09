@@ -33,6 +33,30 @@ export const dayKey = (now: number) => {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${p.year}${pad(p.month)}${pad(p.day)}`;
 };
+/** The global generation counter is sharded and keyed on the UTC day (main 2026-12-08, Ibrahim):
+ *  - sharded: KV allows ONE write per second per key, so a single q:g:<day> key made two generations in the same second
+ *    fail as unmetered. Each device always writes its own shard; the cap reads the sum of every shard.
+ *  - UTC day: the free KV budget resets at 00:00 UTC, so a counter that rolls at Cairo midnight (+2) can spend two hours
+ *    of a fresh day's budget on the previous day's cap. The device and IP counters stay on the Cairo day, because that is
+ *    the day the cook sees.
+ *  The legacy single key is still read (never written) so the day of the change loses nothing. */
+const GLOBAL_SHARDS = 8;
+const shardOf = (deviceId: string): number => {
+  let h = 0;
+  for (let i = 0; i < deviceId.length; i++) h = (h * 31 + deviceId.charCodeAt(i)) >>> 0;
+  return h % GLOBAL_SHARDS;
+};
+export const utcDayKey = (now: number): string => new Date(now).toISOString().slice(0, 10).replace(/-/g, '');
+const globalReadKeys = (now: number): string[] => {
+  const d = utcDayKey(now);
+  return [`q:g:${d}`, ...Array.from({ length: GLOBAL_SHARDS }, (_, i) => `q:g:${d}:${i}`)];
+};
+const globalWriteKey = (deviceId: string, now: number): string => `q:g:${utcDayKey(now)}:${shardOf(deviceId)}`;
+async function readGlobal(kv: KV | undefined, now: number): Promise<{ n: number; failed: boolean }> {
+  const rows = await Promise.all(globalReadKeys(now).map((k) => readCount(kv, k)));
+  return { n: rows.reduce((a, r) => a + r.n, 0), failed: rows.some((r) => r.failed) };
+}
+
 /** Epoch seconds of the next midnight in Africa/Cairo. Fixed-point on the offset: constant within an hour, so it converges in <=2 steps even across a DST switch. */
 export const resetAtSec = (now: number) => {
   const p = cairoParts(now);
@@ -184,6 +208,9 @@ const memIpBurst = new Map<string, number>();
  *  device cookie mints a NEW device id on every call, so the device burst gate never trips; this one is keyed on the
  *  hashed IP and lives in isolate memory (zero KV writes). 5x the device burst: a home NAT may hold a few devices. */
 export const resetIpBurst = () => memIpBurst.clear();
+
+/** Test helper: forget every in-memory burst and quota count (the fuzz harness makes thousands of calls from one address). */
+export const resetAllGateMemory = () => { memCounts.clear(); memBurst.clear(); memServed.clear(); memLibBurst.clear(); memIpBurst.clear(); };
 export function ipBurstGate(ip: string, env: Env, now = Date.now()): boolean {
   const cap = limits(env).burstPerMin * 5;
   const key = `${ip}:${Math.floor(now / 60_000)}`;
@@ -201,9 +228,9 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
   // A production deploy with no QUOTA_KV binding cannot meter anything across isolates: treat it like a missing secret and
   // refuse the AI path (the handler answers 503 AI_UNAVAILABLE; the library path never reaches reserve() and still serves).
   if (env.APP_ENV === 'production' && !kv) return { ok: false, quota: { limit: L.perDay, used: 0, remaining: L.perDay, resetAt: resetAtSec(now) }, reason: 'unmetered', refund: async () => {} };
-  const gk = L.globalCap ? `q:g:${dayKey(now)}` : undefined;
+  const gk = L.globalCap ? globalWriteKey(deviceId, now) : undefined;
   const burstKey = `${deviceId}:${Math.floor(now / 60_000)}`;
-  const [dr, ir, kbr, gr] = await Promise.all([readCount(kv, k.device), readCount(kv, k.ip), L.lean ? Promise.resolve({ n: 0, failed: false }) : readCount(kv, k.burst), gk ? readCount(kv, gk) : Promise.resolve({ n: 0, failed: false })]);
+  const [dr, ir, kbr, gr] = await Promise.all([readCount(kv, k.device), readCount(kv, k.ip), L.lean ? Promise.resolve({ n: 0, failed: false }) : readCount(kv, k.burst), gk ? readGlobal(kv, now) : Promise.resolve({ n: 0, failed: false })]);
   const [d, i, kb, g] = [dr.n, ir.n, kbr.n, gr.n];
   const readFailed = dr.failed || ir.failed || kbr.failed || gr.failed; // counters could not be read: NEVER treat this request as a first-of-day one
   const b = L.lean ? memBurst.get(burstKey) ?? 0 : kb; // lean: burst is per isolate memory (0 KV writes); best effort
@@ -284,7 +311,7 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
       putCount(kv, k.device, dc - 1, ttl),
       countIp ? putCount(kv, k.ip, ic - 1, ttl) : Promise.resolve(),
       L.lean ? Promise.resolve() : putCount(kv, k.burst, bc - 1, 120),
-      gk ? putCount(kv, gk, gc - 1, ttl) : Promise.resolve(),
+      gk ? putCount(kv, gk, Math.max(0, gc - 1), ttl) : Promise.resolve(),
     ]);
   };
   const pressure = !!(gk && L.globalCap && L.extrasCap && g + 1 >= L.extrasCap);
@@ -295,6 +322,6 @@ export async function reserve(kv: KV | undefined, deviceId: string, ip: string, 
 export async function quotaInfo(kv: KV | undefined, deviceId: string, env: Env, now = Date.now()): Promise<QuotaInfo> {
   const L = limits(env);
   const used = Math.max(await getCount(kv, `q:d:${deviceId}:${dayKey(now)}`), memServed.get(`q:d:${deviceId}:${dayKey(now)}`) ?? 0);
-  const g = L.globalCap && L.extrasCap ? await getCount(kv, `q:g:${dayKey(now)}`) : 0;
+  const g = L.globalCap && L.extrasCap ? (await readGlobal(kv, now)).n : 0;
   return { limit: L.perDay, used: Math.min(used, L.perDay), remaining: Math.max(0, L.perDay - used), resetAt: resetAtSec(now), ...(L.globalCap && L.extrasCap && g >= L.extrasCap ? { pressure: true } : {}) };
 }

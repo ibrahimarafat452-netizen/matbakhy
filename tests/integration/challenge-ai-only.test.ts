@@ -104,3 +104,20 @@ describe('R6/R8 production guards', () => {
     expect(c.n).toBe(0);
   });
 });
+
+// main 2026-12-08 (Ibrahim, via main): a failed check buys nothing. With the dish AI off this request used to walk past the
+// challenge (handler returned null) and reserve a generation, then call the provider. It is a 403 now, with zero KV writes.
+describe('a failed check costs no generation and no writes', () => {
+  it('wrong token, dish AI off, library cannot answer: 403 CHALLENGE_REQUIRED, no provider, no KV write', async () => {
+    const inner = memKv();
+    const w = { puts: 0 };
+    const kv = { get: (k: string) => inner.get(k), put: async (k: string, v: string, o?: { expirationTtl?: number }) => { w.puts++; return inner.put(k, v, o); }, delete: (k: string) => inner.delete(k) };
+    const { c, p } = spy();
+    const env = prod({ DISH_AI_ENABLED: '0', QUOTA_KV: kv as never });
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'زعفران' }], mealType: 'dinner', count: 3 }), { 'x-turnstile-token': 'wrong' }), env, { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(403);
+    expect(((await res.json()) as ApiError).error.code).toBe('CHALLENGE_REQUIRED');
+    expect(c.n).toBe(0);
+    expect(w.puts).toBe(0);
+  });
+});

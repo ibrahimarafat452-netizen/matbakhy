@@ -29,6 +29,8 @@
   padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;color:#7a3d12;
   box-shadow:0 3px 10px rgba(90,45,8,.25);cursor:pointer;min-height:44px}
 .stove-stage .tag.plain{cursor:default}
+/* Ibrahim via main 2026-12-08: with no filter running the chip holds the funnel alone - a square target, no word */
+.stove-stage .tag.icononly{display:grid;place-items:center;width:44px;padding:0}
 
 /* dish cards floating above pots */
 .stove-stage .pots{position:absolute;inset:0;transition:opacity .4s}
@@ -84,6 +86,9 @@
    to its tallest card so a two-line time never cuts a neighbour. */
 .stove-stage .dish .time{font-size:10.5px;font-weight:700;color:#8a5a2e;line-height:1.35;margin-top:2px;max-width:96px}
 /* item 6.3 (Ibrahim, via main 2026-12-06): the wait, small and quiet under the active time - one badge, never a second number */
+.stove-stage .dish .sundusbadge{position:absolute;top:5px;left:5px;z-index:2;pointer-events:none;
+  font-size:8.5px;font-weight:800;line-height:1.2;padding:1.5px 7px;border-radius:999px;
+  background:#E9F3E2;color:#4a6b33;border:1px solid #cfdfc2;box-shadow:0 1px 3px rgba(90,45,8,.18);white-space:nowrap}
 .stove-stage .dish .waitbadge{font-size:9.5px;font-weight:700;color:#7a5a34;line-height:1.3;margin-top:1px;max-width:96px;opacity:.9}
 .stove-stage .dish .fant{display:inline-block;margin-top:4px;margin-inline-end:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#5a3410;color:#FFF8EC}
 .stove-stage .dish .st{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;
@@ -142,23 +147,6 @@
   display:inline-flex;align-items:center;justify-content:center;
   box-shadow:0 8px 20px -6px rgba(120,60,10,.45)}
 
-/* cooking mode */
-.stove-stage .cook{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
-  padding:0 18px 26px;opacity:0;pointer-events:none;transition:opacity .4s;z-index:9}
-.stove-stage.cooking .cook{opacity:1}
-/* the card only receives taps while cooking is visible - an invisible tappable card over the sheet was the dc7fc41 bug all over again */
-.stove-stage .stepcard{pointer-events:none}
-.stove-stage.cooking .stepcard{pointer-events:auto}
-.stove-stage.cooking .sheet{transform:translateY(105%)}
-.stove-stage .stepcard{position:relative;background:rgba(255,253,247,.98);border:3px solid #E3B96B;border-radius:22px;
-  padding:18px 18px 16px;box-shadow:0 10px 30px rgba(60,30,8,.35)}
-.stove-stage .stepcard .cnt{font-size:13px;font-weight:800;color:#9A6B24}
-.stove-stage .stepcard .txt{font-size:19px;font-weight:800;color:#5a3410;line-height:1.7;margin:8px 0 14px}
-.stove-stage .stepnav{display:flex;gap:10px}
-.stove-stage .stepnav button{flex:1;border:2.5px solid #B4781F;border-radius:14px;background:#fffdf7;
-  font:inherit;font-size:15px;font-weight:800;color:#9A5224;padding:12px;cursor:pointer;min-height:44px}
-.stove-stage .stepnav button.primary{background:#9A5224;color:#FFF8EC}
-
 /* shamsoon - same fixed spot as the fridge scene, clear of the pots */
 .stove-stage .shamsoon{position:absolute;right:4px;bottom:132px;width:134px;pointer-events:none;
   transform-origin:50% 96%;animation:stove-rock-flip 2.4s ease-in-out infinite;z-index:5;
@@ -180,8 +168,6 @@
 .stove-stage .bubble::before{right:54px;bottom:-7px;border-width:8px 8px 0 8px;border-color:#fffdf7 transparent transparent transparent;z-index:1}
 
 .stove-stage.zoom .bubble,.stove-stage.zoom .shamsoon{opacity:0;pointer-events:none}
-.stove-stage .cookSham{position:absolute;top:-38px;left:12px;width:66px;pointer-events:none;
-  transform-origin:50% 96%;animation:stove-rock 2.4s ease-in-out infinite}
 .stove-stage .plate{z-index:6;position:fixed;bottom:8px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:#8a5a2e;letter-spacing:.2px;opacity:.9;pointer-events:none;white-space:nowrap;text-align:center}
 
 @media (prefers-reduced-motion:reduce){
@@ -264,3 +250,12 @@
    shows whatever صحي says, and it never depends on a filter being on. */
 .stove-stage .dish .safety{width:100%;margin-top:3px;font-size:10.5px;font-weight:800;line-height:1.35;color:#8A5A00;background:#FFF3D6;border-radius:6px;padding:2px 4px;overflow-wrap:break-word;text-align:center;}
 .sheet .sheetsafety{margin:6px 0 4px;font-size:15px;font-weight:800;line-height:1.5;color:#8A5A00;background:#FFF3D6;border-radius:8px;padding:8px 10px}
+
+/* main 2026-12-08 (Ibrahim): the health word and its conditions. One small strip on the card («بشروط» only), the full
+   sentences in the sheet, the quantity condition on its ingredient line, the method condition above the steps. The app's
+   own calm colours, no red, no count, no icon. */
+.stove-stage .dish .healthbadge{position:absolute;inset-inline-start:6px;top:6px;z-index:3;background:rgba(74,50,24,.86);color:#fff8e8;font-size:11.5px;font-weight:700;line-height:1;padding:4px 7px;border-radius:999px;pointer-events:none}
+.sheet .condlist{margin:10px 0 4px;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.sheet .condlist li{position:relative;padding-inline-start:14px;font-size:14px;line-height:1.5;color:#4a3218}
+.sheet .condlist li::before{content:'';position:absolute;inset-inline-start:0;top:8px;width:6px;height:6px;border-radius:999px;background:#b98a3c}
+.sheet .ingList .ingcond{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.4;color:#8a6a3a}

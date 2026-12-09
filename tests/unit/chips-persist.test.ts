@@ -57,7 +57,10 @@ describe('the screen never renders a dish that fails an active chip', () => {
     expect(chipFit(recipes, { quick: true }, tags).map((r) => r.id)).toEqual(['eg-029', 'wd-051', 'ai-untagged']);
   });
   it('keeps what fits every chip that is on, and keeps an untagged dish it cannot judge', () => {
-    expect(chipFit(recipes, { healthy: true, quick: true }, tags).map((r) => r.id)).toEqual(['wd-051', 'ai-untagged']);
+    // main 2026-12-08 (Ibrahim): «صحي» is the reviewed classification now, so chipFit no longer judges health from the old
+    // tags - eg-029 is tagged not-healthy and stays here; the classification filter hides an unhealthy dish where the list
+    // is built (tests/unit/health-conditions.test.ts). quick and economy still come from the tags.
+    expect(chipFit(recipes, { healthy: true, quick: true }, tags).map((r) => r.id)).toEqual(['eg-029', 'wd-051', 'ai-untagged']);
     expect(chipFit(recipes, { healthy: true, quick: true, economy: true }, tags).map((r) => r.id)).toEqual(['ai-untagged']);
   });
   it('with no chip on, every dish is left alone', () => {

@@ -4,42 +4,42 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from '../app/store';
 import { stoveCardImage, stoveCardImages } from '../mock/images';
 import { STOVE_SCENE } from '../components/stove/stoveFlag';
-import { RatingScreen } from '../components/rating/RatingScreen';
-import { RATING_SCREEN } from '../components/rating/ratingFlag';
 import { S } from '../strings/ar';
 import { DAFTAR } from '../components/daftar/daftarFlag';
 import { recordCooked } from '../components/daftar/daftarStore';
 import { recordHistory } from '../../services/storage';
+import { SERVED_MAX } from '../../../functions/_lib/library';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
-import { nextPress, swapArrow, swapState, type SwapFail } from './swapRow';
+import { swapArrow, swapState, type SwapFail } from './swapRow';
 import { back as trailBack, canBack, forward, pageOf, startTrail } from './swapTrail';
 import { useQuota } from '../hooks/useQuota';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
 import { useFavorites } from '../hooks/useFavorites';
-import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
+import { readyRank, stoveOrder } from '../lib/stoveOrder';
 import { challengeBlocked, noteChallengeFail } from '../lib/challengeSession';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
 import { loadTags } from '@/lib/library/tags';
 import { t } from '@/lib/strings';
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { useRecipes } from '../hooks/useRecipes';
-import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
 import { activeShown, timeLines, waitBadge } from '../components/ux2/cookTime';
 import { loadServings } from '../components/ux2/servings';
 import { HEALTHY_UI } from '@/lib/library/healthyGate';
+import { conditionBadge, conditionsForIngredient, conditionsOf } from '../components/recipe/healthConditions';
 import { dishTip } from '../components/ux2/dishTip';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { U } from '../components/ux2/copy';
 import '../components/stove/stove-scene.css';
+import { goCook } from '../components/ux2/goCook';
 
 /** Stove scene - designer spec stove-scene-spec (2026-12-02): the results are 3 steaming pots, each with a
  *  floating dish card; tap a card -> camera zooms onto that exact pot (per-pot transform-origin) + recipe
- *  sheet; «يلا نطبخها» -> cooking mode in the same scene; last step -> the approved rating screen.
+ *  sheet; «يلا نطبخ» -> the cook screen (/cook/<id>). The scene itself has no steps and no rating screen.
  *  No nav, no page hops, every life layer pointer-events:none (dc7fc41 lesson). Behind VITE_STOVE_SCENE.
  *  Pan from the fridge scene is deferred to the unified-world frame (reported to main). */
 const POT_FX = [0.274, 0.499, 0.72] as const;
@@ -70,7 +70,6 @@ export default function Stove() {
   // Old finding 29: a cold load with nothing picked has no dishes to blame, so it goes back to the kitchen
   useEffect(() => { if (isColdLoad(st.selection.length, st.results.length)) nav('/', { replace: true }); }, [nav, st.selection.length, st.results.length]);
   // UX2: the server's first answer keeps its order (one dish per pick); a later batch is ordered ready-first
-  const byMissing = readyFirst;
   const missing = readyRank;
   // UX2: the pot sheet and the cooking mode live in the history entry, so the phone back button steps out of them inside the app
   const ls = useLocation().state as { sel?: number; cooking?: boolean } | null;
@@ -117,7 +116,7 @@ export default function Stove() {
       if (back && document.contains(back)) back.focus({ preventScroll: true });
     };
   }, [sel]);
-  const [stepIdx, setStepIdx] = useState(0);
+  const [, setStepIdx] = useState(0);
   const [done, setDone] = useState(false);
   // UX2: three dishes at a time; «غيّرهم» pages to the next three (wrapping). sel is an index into the full list.
   // Never wraps: pages run forward only; past the last page it asks for fresh dishes (shown names excluded) and, when none
@@ -125,14 +124,32 @@ export default function Stove() {
   const rec = useRecipes();
   const quota = useQuota();
   // main 2026-12-06: the pages already seen, so a left arrow can walk back through them (five groups, no counter)
-  const [trail, setTrail] = useState(startTrail);
+  const [trail, setTrail] = useState(() => {
+    // main 2026-12-08: a reload lands on the page the cook was reading, not back on page one. Session-scoped, and only
+    // when it is the same round (same first dish) - a new round always opens on page one.
+    try {
+      const raw = sessionStorage.getItem('matbakhy:stove:page');
+      if (raw) {
+        const saved = JSON.parse(raw) as { first?: string; off?: number };
+        let t = startTrail();
+        if (typeof saved.off === 'number' && saved.first && saved.first === (st.results[0]?.name ?? '')) {
+          for (let n = 3; n <= saved.off; n += 3) t = forward(t, n);
+        }
+        return t;
+      }
+    } catch { /* private mode or bad value: page one */ }
+    return startTrail();
+  });
   const off = pageOf(trail);
+  useEffect(() => {
+    try { sessionStorage.setItem('matbakhy:stove:page', JSON.stringify({ first: st.results[0]?.name ?? '', off })); } catch { /* private mode */ }
+  }, [off, st.results]);
   // Dishes already served keep their place (nothing the cook has seen moves), and everything from the current page onward is
   // ordered ready -> missing 1 -> missing 2 across ALL batches, not just inside the batch that arrived (QA 3 2026-12-05: a
   // «غيّرهم» batch restarted at ready dishes).
-  // how many dishes the server's first answer held: those keep the server's spread order (main 2026-12-05)
-  const [spreadEnd, setSpreadEnd] = useState(0);
-  useEffect(() => { if (st.round === 0) setSpreadEnd(st.results.length); }, [st.round, st.results.length]);
+  // how many dishes the server's first answer held: those keep the server's order (main 2026-12-05). Ibrahim via main
+  // 2026-12-08: that has to hold on a restored session too, where round is no longer 0 and results are already in the store,
+  // so the count starts from what is already there instead of from 0.
   // Ibrahim 2026-12-07 (approved mock-up): one name size on every card - 12.5px, two lines, then an ellipsis. The old
   // per-card step-down (15.5px down to 14px until the name fit) is gone on purpose: it gave three cards three type sizes,
   // which is what made the row look uneven. Nothing else changed.
@@ -167,7 +184,7 @@ export default function Stove() {
   // in the filter's own words and offers the way back, instead of a blank stage (main 2026-12-05).
   const allowed = !chipsOn ? st.results : chipOk ? st.results.filter((r) => chipOk.has(r.id)) : [];
   const chipsEmpty = chipsOn && !!chipOk && chipOk.size === 0;
-  const sorted = UX2 ? stoveOrder(allowed, off, spreadEnd) : allowed.slice(0, 3);
+  const sorted = UX2 ? stoveOrder(allowed) : allowed.slice(0, 3);
   const recipes = sorted;
   const [swapBusy, setSwapBusy] = useState(false);
   const [exhausted, setExhausted] = useState(false);
@@ -191,19 +208,33 @@ export default function Stove() {
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
   // a short library no longer brings Sundus forward (owner voice 2026-12-04 4:29): the quiet «غيّرهم» shows first, and
   // Sundus appears only after a press that came back with nothing new
-  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended });
+  // the last page of a full round is the end of the round: no arrow that presses and re-serves the same three cards
+  // (main 2026-12-08: page 6 came back identical to page 5)
+  // the last page is the end of the round in two cases: the list reached the 15 cap, or the library is dry and there is
+  // nothing more to fetch (a one-pick breakfast holds three dishes - pressing then re-showed the same three cards).
+  const lastPage = UX2 && off + 3 >= st.results.length && (st.results.length >= SERVED_MAX || st.libraryDry || exhausted);
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended: ended || lastPage });
   const arrowUi = swapArrow({ state: sw, fail: swapFail });
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
   const sharedMiss = missList.length > 0 && missList.every((m) => m && m.join('|') === missList[0]!.join('|')) ? missList[0] : null;
+  // Ibrahim via main 2026-12-08: when the page holds fewer than three dishes, or every dish on it is missing a core item,
+  // one line above the row says what is missing. Same «ناقصك …» wording the row already uses, capped by missCopy.
+  const pageMiss = missList.filter((m): m is string[] => !!m);
+  const unionMiss = [...new Set(pageMiss.flat())];
+  const shortMiss = !sharedMiss && unionMiss.length > 0 && (missList.length < 3 || pageMiss.length === missList.length);
+  const missLine = sharedMiss ?? (shortMiss ? unionMiss : null);
   const swapNext = async () => {
     if (busyRef.current) return;
     if (challengeOut || challengeBlocked()) { setChallengeOut(true); setSwapFail(null); return; }
-    const next = off + 3;
-    // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
-    // turning pages of dishes the cook has already seen instead of asking Sundus (Ibrahim, 2026-12-07)
-    if (nextPress({ n, off, libraryDry: st.libraryDry, exhausted }) === 'page') { setTrail((t) => forward(t, next)); return; }
+    // one shape for every meal (main 2026-12-08): 15 dishes, 5 pages of three.
+      // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
+    // turning pages of dishes the cook has already seen instead of asking Sundus (Ibrahim, 2026-12-07).
+    // `n` is the visible row (three cards); the paging decision needs the whole served list, or a full 15-dish round looks
+    // like a single page and the first press ends it (main 2026-12-08: press 2 returned the same three cards).
+    // only now, with no page left in the list, does the cap end the round instead of fetching a sixteenth dish the screen drops
+    if (st.results.length >= SERVED_MAX) { setEnded(true); setExhausted(true); return; }
     // one request per press. The server answers a library round with every dish it still holds and an AI round with a full
     // page, so there is nothing to top up here - the old loop fired up to 3 requests and then slept 1.5s before letting
     // go of the button (that sleep is what read as a hang and as a dead second tap; main 2026-12-04).
@@ -235,8 +266,7 @@ export default function Stove() {
         dryNow = dryNow || (again.ok && again.libraryExhausted === true);
       }
       if (got.length) {
-        st.set({ results: [...st.results, ...byMissing(got)], resultsHead: st.results.length + got.length }); // the list is ordered from the current page on, so no batch is pinned in place
-        setTrail((t) => forward(t, next));
+        st.set({ results: [...st.results, ...got], resultsHead: st.results.length + got.length }); // the list is ordered from the current page on, so no batch is pinned in place
         setExhausted(false);
         setEnded(false);
       } else if (!out.ok) {
@@ -255,8 +285,6 @@ export default function Stove() {
     }
   };
   const immersive = false;
-  const [ratingDismissed, setRatingDismissed] = useState(false);
-  const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04)
   const [geom, setGeom] = useState({ s: 1, ox: 0, oy: 0 });
   const [arrow, setArrow] = useState({ left: 25, right: 25 });
   const stageRef = useRef<HTMLDivElement>(null);
@@ -280,7 +308,6 @@ export default function Stove() {
   }, []);
 
   const recipe = sel !== null ? recipes[sel] : undefined;
-  const total = recipe?.steps.length ?? 0;
   const recorded = useRef<string | null>(null);
   // a finished cook goes into the notebook once (the daftar had no writer before this)
   useEffect(() => {
@@ -299,17 +326,12 @@ export default function Stove() {
     else nav('/fridge', WORLD ? { state: { from: 'world' } } : undefined);
   };
 
-  const next = () => {
-    if (stepIdx < total - 1) setStepIdx((i) => i + 1);
-    else setDone(true);
-    if ('vibrate' in navigator) navigator.vibrate(10);
-  };
 
   const potX = (i: number) => POT_FX[i]! * IW * geom.s - geom.ox;
   // QA round 9 (via main 2026-12-05): the «مفيش سفرة…» / chip strip used to float at top:62 over the cards and covered their
   // images and titles. When the strip is there the whole pot row moves down by its band, so the strip owns the space above
   // the cards and nothing of a card sits under it.
-  const stripOn = UX2 && (st.prefsDropped.length > 0 || !!sharedMiss);
+  const stripOn = UX2 && (st.prefsDropped.length > 0 || !!missLine);
   const potY = POT_FY * IH * geom.s - geom.oy + (stripOn ? 34 : 0);
   // The stage scales by max(vw/IW, vh/IH), so on tall phones the art is wider than the screen and the side pots ride
   // past the edge; the stage clips them. Measured at 360 wide: the third card crosses the right edge above ~855 tall
@@ -325,7 +347,6 @@ export default function Stove() {
   const groupW = shownN * CARD_W + Math.max(0, shownN - 1) * CARD_GAP;
   const slotLeft = (i: number) => Math.round((stageW - groupW) / 2 + i * (CARD_W + CARD_GAP));
   const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}`;
-  const showRating = done && ratingEligible && !ratingDismissed;
   // owner 2026-12-05: the cards sit in their own absolutely positioned slots, so nothing makes them equal by itself.
   // Measure the tallest card in the row and give every card that height: a level row with no name cut and no fixed number.
   useLayoutEffect(() => {
@@ -360,6 +381,9 @@ export default function Stove() {
   if (!STOVE_SCENE || !st.results.length) return null;
 
   const status = (r: (typeof recipes)[number]) => r.matchStatus === 'fully_matched' ? S.stove.okAll : S.stove.missOne;
+  // Ibrahim via main 2026-12-08: the chip names the filter that is actually running, and says nothing at all when none is.
+  const activeChips = CHIP_KEYS.filter((k) => st.prefs[k]);
+  const chipText = activeChips.map((k) => U.stove.filterOn[k]).join(' + ');
   return (
     <div ref={stageRef} className={cls} role="region" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
       <div className="artwrap">
@@ -375,8 +399,13 @@ export default function Stove() {
           own count now, so a number here said nothing true about the dishes below it. */}
       <div className="topbar">
         <span className="tag plain">{S.meals[st.mealType]}</span>
-        <button type="button" className={`tag${filtersOpen ? ' on' : ''}`} aria-expanded={filtersOpen} aria-controls="stove-filters"
-          onClick={() => setFiltersOpen((o) => !o)}>{U.stove.filter}</button>
+        {/* Ibrahim via main 2026-12-08: no static word here. A running filter writes its own name in the chip; with none
+            running the chip is the funnel icon alone (its accessible name stays «الفلتر»), so the way in never disappears
+            and nothing empty is left standing in the row. */}
+        <button type="button" className={`tag${filtersOpen ? ' on' : ''}${chipText ? '' : ' icononly'}`} aria-expanded={filtersOpen} aria-controls="stove-filters"
+          aria-label={U.stove.filter} onClick={() => setFiltersOpen((o) => !o)}>
+          {chipText || <svg aria-hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z" /></svg>}
+        </button>
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
       {/* item 7 (Ibrahim via main 2026-12-07): the filters are reachable from the stove itself, not only from the fridge. */}
@@ -389,10 +418,10 @@ export default function Stove() {
         </div>
       )}
 
-      {UX2 && (st.prefsDropped.length > 0 || sharedMiss) && (
+      {UX2 && (st.prefsDropped.length > 0 || missLine) && (
         <div className="lines">
           {st.prefsDropped.map((k) => <div key={k} className={`filterline${k === 'hearty' ? ' calm' : ''}`} role="note">{k === 'hearty' ? U.results.noSpread : U.results.chipUnavailable(k as 'healthy' | 'quick' | 'economy', (['healthy', 'quick', 'economy'] as const).filter((c) => st.prefs[c] && !st.prefsDropped.includes(c)))}</div>)}
-          {sharedMiss && <div className="missline" role="note">{`ناقصك ${sharedMiss.join(' و')}`}</div>}
+          {missLine && <div className="missline" role="note">{`ناقصك ${missCopy(missLine)}`}</div>}
         </div>
       )}
       {chipsEmpty && (
@@ -411,6 +440,12 @@ export default function Stove() {
             <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <CardArt key={r.id} src={rowImgs[i] ?? ""} />
+              {/* Ibrahim via main 2026-12-08: one small strip in the drawing's corner, in the app's own calm colours - her voice,
+                  nothing about how the dish was made, and nothing else on the card for it. */}
+              {UX2 && r.inventedBy ? <span className="sundusbadge" data-testid="card-sundus">{U.results.sundusBadge}</span> : null}
+              {/* main 2026-12-08 (Ibrahim): the card carries the one word «بشروط» - no count and no detail. The conditions are
+                  written out in the sheet the card opens, and again where each one belongs: the ingredient line and the steps. */}
+              {UX2 && conditionBadge(r.id) ? <span className="healthbadge" data-testid="card-health">{conditionBadge(r.id)}</span> : null}
               {/* main 2026-12-05: a saved dish shows a badge on the drawing's top corner - the corner the «ناقصك»
                   chip at the card's floor never reaches - so the heart is visible while scrolling past the stove,
                   not only inside the opened sheet. Decoration: px, never rem, so the phone's text size cannot grow it. */}
@@ -422,6 +457,7 @@ export default function Stove() {
               {/* item 6.3 (Ibrahim, via main 2026-12-06): the number on the card is the active time; a dish that also waits
                   says how long, and what kind of wait, in one small badge under it. No wait = one clean number, no badge. */}
               {UX2 && waitBadge(r) ? <div className="waitbadge" data-testid="card-wait">{waitBadge(r)}</div> : null}
+              {/* Ibrahim via main 2026-12-08: a dish Sundus made carries her badge - her voice, nothing about how it was made */}
               {/* main 2026-12-05 (Ibrahim): with the صحي filter on, a dish that is healthy only with a catch says the catch under its name,
                   so nobody presses صحي and gets a dish that is not healthy as it stands. Full text, never cut. */}
               {/* Ibrahim via main 2026-12-06: the condition note is shown nowhere, the card included */}
@@ -431,7 +467,7 @@ export default function Stove() {
               {/* owner 2026-12-05: the chip row keeps its height whether or not a card has a chip, so a dish with nothing
                   missing lines up with one that is missing something. The slot is always there; only its contents vary. */}
               <div className="meta">
-                {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{missCopy(r.optionalAdditions ?? [])}</span>}
+                {UX2 && missing(r) > 0 && !missLine && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{missCopy(r.optionalAdditions ?? [])}</span>}
                 {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
               </div>
             </button>
@@ -463,6 +499,13 @@ export default function Stove() {
           <div className="sum">{[S.stove.summary(recipe.steps.length, UX2 || recipe.matchStatus === 'unknown' ? null : recipe.matchStatus === 'fully_matched'), ...(UX2 ? timeLines(recipe) : [])].filter(Boolean).map((seg, k, all) => <span key={k}>{seg}{k < all.length - 1 ? ' · ' : ''}</span>)}</div>
           {/* Ibrahim via main 2026-12-06: no healthyCondition note on the dish page */}
           {safMap.get(recipe.id ?? '') ? <p className="sheetsafety" data-testid="sheet-safety">{safMap.get(recipe.id ?? '')}</p> : null}
+          {/* main 2026-12-08 (Ibrahim): a tap on the card writes every condition of the dish, in the reviewed words, above
+              the ingredients it changes. No count, no heading, no rewriting - the sentences are the review's own. */}
+          {UX2 && conditionsOf(recipe.id).length > 0 && (
+            <ul className="condlist" data-testid="dish-conditions" aria-label={conditionBadge(recipe.id) ?? undefined}>
+              {conditionsOf(recipe.id).map((c) => <li key={c.code + c.text}>{c.text}</li>)}
+            </ul>
+          )}
           {UX2 && dishTip(recipe)
             ? <div className="tipbox"><b>{RECIPE_COPY.tipPrefix.trim()}</b> {dishTip(recipe)}</div>
             : UX2 ? null : (
@@ -512,44 +555,23 @@ export default function Stove() {
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
               {/* Ibrahim via main 2026-12-07 (9:07pm): the sheet is one plain list again - the موجود/ناقص split is gone. */}
               {recipe.ingredients.map((ing, k) => (
-                <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b></li>
+                <li key={k}>
+                  <span>{ing.name}
+                    {/* main 2026-12-08 (Ibrahim): a quantity/serving condition (الرز: نصف الكمية, المخلل: ملعقتين) sits
+                        on the ingredient it names, so the cook reads it where the amount is, not in a block far away. */}
+                    {conditionsForIngredient(recipe.id, ing.name).map((c) => <i key={c.code} className="ingcond" data-testid="ing-condition">{c.text}</i>)}
+                  </span>
+                  <b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b>
+                </li>
               ))}
             </ul>
           )}
           </div>
           <div className="sheetfoot">
-            <button type="button" className="go" onClick={() => { if (UX2) { goCook(nav, recipe, st.servings); return; } setCooking(true); setStepIdx(0); setDone(false); }}>{U.cook.start}</button>
+            <button type="button" className="go" onClick={() => goCook(nav, recipe, st.servings)}>{U.cook.start}</button>
           </div>
         </div>
       )}
-
-      <div className="cook">
-        {recipe && (
-          <div className="stepcard">
-            <img className="cookSham" src={done || stepIdx === total - 1 ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/cooking.webp'} alt="" draggable={false} />
-            {showRating ? (
-              <RatingScreen onClose={() => setRatingDismissed(true)} dishId={recipe?.id} dishName={recipe?.name} />
-            ) : done ? (
-              <>
-                <div className="cnt">{recipe.name}</div>
-                <div className="txt">{S.stove.finish}</div>
-                <div className="stepnav">
-                  <button type="button" className="primary" onClick={() => nav('/')}>{S.cook.home}</button>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="cnt" aria-live="polite">{S.stove.step(stepIdx + 1, total)}</div>
-                <div className="txt">{recipe.steps[stepIdx]?.instruction}</div>
-                <div className="stepnav">
-                  {stepIdx > 0 && <button type="button" onClick={() => setStepIdx((i) => Math.max(0, i - 1))}>{S.stove.prev}</button>}
-                  <button type="button" className="primary" onClick={next}>{stepIdx === total - 1 ? S.stove.finish : S.stove.next}</button>
-                </div>
-              </>
-            )}
-          </div>
-        )}
-      </div>
 
       {/* main 2026-12-06 (Ibrahim's call, via main): one quiet arrow on the right of the cards, and nothing else. No
           «غيّرها» button, no line announcing Sundus, no separate AI offer. The same arrow pages the library while it has
@@ -569,7 +591,7 @@ export default function Stove() {
               style={{ left: arrow.left }}
               disabled={swapBusy} aria-busy={swapBusy || undefined}
               onClick={() => void swapNext()}>
-              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden data-testid="swap-busy" /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
+              {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden data-testid="swap-busy" /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{swapBusy && arrowUi.label === 'sundus' ? U.results.thinking : arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
             </button>
           )}
         </>

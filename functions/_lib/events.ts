@@ -17,7 +17,7 @@ export const cleanSrc = (s: unknown): string => {
   return SRC_RE.test(v) ? v : 'direct';
 };
 export const dayKey = (d = new Date()): string => `ev:${d.toISOString().slice(0, 10)}`;
-export const evEnabled = (env: Env): boolean => env.EV_ENABLED === '1' && !!env.QUOTA_KV;
+export const evEnabled = (env: Env): boolean => env.EV_ENABLED === '1' && !!(globalThis as any).__wrapKV(env.QUOTA_KV);
 const cap = (env: Env): number => Math.max(0, Number(env.EV_DAILY_WRITE_CAP ?? 300) || 300);
 
 /** Parse and whitelist a beacon body. Unknown names are dropped; at most 5 events, count 1 each. */
@@ -34,7 +34,7 @@ export function parseBeacon(raw: string): { events: EventName[]; src: string } |
 
 export async function recordEvents(env: Env, events: EventName[], src: string, now = new Date()): Promise<'ok' | 'capped' | 'off'> {
   if (!evEnabled(env)) return 'off';
-  const kv = env.QUOTA_KV!;
+  const kv = (globalThis as any).__wrapKV(env.QUOTA_KV)!;
   const key = dayKey(now);
   const cur = parseDay(await kv.get(key));
   if (cur.w >= cap(env)) return 'capped';
@@ -48,7 +48,7 @@ export async function readDays(env: Env, days: number, now = new Date()): Promis
   const out: Array<{ day: string } & DayCounters> = [];
   for (let i = 0; i < days; i++) {
     const d = new Date(now.getTime() - i * 86400000);
-    const v = parseDay(await env.QUOTA_KV!.get(dayKey(d)));
+    const v = parseDay(await (globalThis as any).__wrapKV(env.QUOTA_KV)!.get(dayKey(d)));
     out.push({ day: dayKey(d).slice(3), ...v });
   }
   return out;

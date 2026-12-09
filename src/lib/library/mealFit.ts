@@ -50,3 +50,9 @@ export const MEAL_COURSE: Record<string, Record<string, number>> = {
 
 /** Where the dish sits in this meal. Unknown meal or type sits in the middle, never first and never last. */
 export const courseRank = (meal: string, dishType?: string): number => MEAL_COURSE[meal]?.[dishType ?? ''] ?? 1;
+
+/** The served order keeps two blocks in every meal (main 2026-12-08, QA): the main dishes read first, and a soup, a salad,
+ *  a dip or a side reads below them - at dinner too, where soups used to lead by design. Inside each block nothing changes:
+ *  fame, then course, then readiness. */
+const STARTER_TYPES = new Set(['soup', 'salad', 'dip', 'side']);
+export const starterClass = (dishType?: string): number => (STARTER_TYPES.has(dishType ?? '') ? 1 : 0);

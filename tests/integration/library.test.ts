@@ -230,6 +230,33 @@ describe('library burst (lib burst): library serves do not hit the strict AI bur
   });
 });
 
+describe('an empty library is «no dish», a down provider is «busy» (main 2026-12-08)', () => {
+  // بطاطس is not in this index at all: the library really did look and found nothing for the pick.
+  const potatoOnly = () => validBody({ ingredients: [{ name: 'بطاطس' }], count: 1 });
+  const deps = (providers: StubProvider[]) => ({ providers, libraryIndex: [kosharyEntry], libraryDishes: { 'eg-001': dish('eg-001') } });
+  it('لبنة لوحدها: the answer holds the لبنة dish, never the unrelated one', async () => {
+    const labneh: LibraryIndexEntry = { id: 'lb-001', name: 'لبنة بالخيار', coreIds: ['labneh'], reviewed: true, hasContent: true };
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لبنة' }], mealType: 'dinner', count: 3 })), makeEnv({ LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' }), { providers: [], libraryIndex: [kosharyEntry, labneh], libraryDishes: { 'eg-001': dish('eg-001'), 'lb-001': dish('lb-001') } } as never);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as GenerateResponse;
+    const ids = body.recipes.map((r) => r.id);
+    expect(ids, 'the لبنة dish must be served').toContain('lb-001');
+    expect(ids, 'the unrelated dish must never pad the page').not.toContain('eg-001');
+  });
+  it('no dish in the library and no provider to try: 422 NO_VALID_RECIPES, never a 503', async () => {
+    const res = await handleGenerate(postGenerate(potatoOnly()), makeEnv({ LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' }), deps([]) as never);
+    expect(res.status).toBe(422);
+    expect(((await res.json()) as ApiError).error.code).toBe('NO_VALID_RECIPES');
+  });
+  it('a provider that was really tried and failed: 503 AI_UNAVAILABLE', async () => {
+    const p = failingProvider();
+    const res = await handleGenerate(postGenerate(potatoOnly()), makeEnv({ LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' }), deps([p]) as never);
+    expect(res.status).toBe(503);
+    expect(((await res.json()) as ApiError).error.code).toBe('AI_UNAVAILABLE');
+    expect(p.calls).toBeGreaterThan(0);
+  });
+});
+
 describe('production without a QUOTA_KV binding', () => {
   const prodNoKv = (over: Record<string, string> = {}) => ({ APP_ENV: 'production', DEVICE_SECRET: 'test-secret', IP_SALT: 'test-salt', ALLOWED_ORIGIN: 'https://loqma.pages.dev', LIBRARY_ENABLED: '1', TURNSTILE_SECRET: 'ts', ...over }) as unknown as Env;
   it('refuses the AI path with 503 AI_UNAVAILABLE and never calls a provider', async () => {

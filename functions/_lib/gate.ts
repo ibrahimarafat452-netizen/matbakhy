@@ -29,7 +29,7 @@ export type GateResult = { ok: true } | { ok: false; reason: 'ip' | 'global' | '
 
 /** Takes one unit of budget for `cls`. `units` is how many KV writes the caller is about to spend. */
 export async function takeBudget(env: Env, request: Request, cls: GateClass, units = 1, now = Date.now(), subject?: string): Promise<GateResult> {
-  const kv = env.QUOTA_KV;
+  const kv = (globalThis as any).__wrapKV(env.QUOTA_KV);
   if (!kv) return { ok: false, reason: 'unavailable' };
   const day = dayKey(now);
   // main 2026-12-04: mobile carriers in Egypt put thousands of people behind one NAT address, so a per-IP cap

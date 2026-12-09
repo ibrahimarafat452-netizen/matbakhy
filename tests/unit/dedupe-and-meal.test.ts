@@ -23,7 +23,10 @@ describe('near-duplicates: the better-matching dish wins (bug 2, béchamel pair)
   });
   it('and it is the one served when the cook has everything for it', () => {
     const r = ids(['pasta', 'minced_beef', 'milk', 'flour']);
-    expect(r.filter((x) => BECHAMEL.includes(x))).toEqual(['hm-019']);
+    // main 2026-12-08: the Cairo day rotation is gone from the served list, and with flour in the kitchen the two béchamel
+    // dishes are equal on every key the pair rule reads (both ready, neither named after a pick), so the pair now resolves on
+    // index order - eg-045 leads instead of hm-019. The rule is unchanged: exactly one of the pair is served.
+    expect(r.filter((x) => BECHAMEL.includes(x))).toEqual(['eg-045']);
   });
 });
 

@@ -87,7 +87,7 @@ test('a failed Sundus round keeps the arrow on the stove and offers «حاول �
   await p.getByRole('button', { name: /كمّل/ }).click();
   await p.getByRole('button', { name: /يلا نشوف/ }).click();
   await expect(p.locator('.dish').first()).toBeVisible({ timeout: 20_000 });
-  const sundus = p.getByRole('button', { name: 'مفيش عاجبك؟ نعمل لك أكلة جديدة' });
+  const sundus = p.getByRole('button', { name: 'لو دول مش عاجبينك، سندس هتعمل لك حاجة' });
   await expect(sundus).toBeVisible({ timeout: 20_000 });
   // the round hits the human check: the arrow stays, says «حاول تاني», and the line above it says why
   await sundus.click();
@@ -140,7 +140,7 @@ test('the daily allowance on the stove keeps the arrow and says the allowance is
   await p.getByRole('button', { name: /كمّل/ }).click();
   await p.getByRole('button', { name: /يلا نشوف/ }).click();
   await expect(p.locator('.dish').first()).toBeVisible({ timeout: 20_000 });
-  await p.getByRole('button', { name: 'مفيش عاجبك؟ نعمل لك أكلة جديدة' }).click();
+  await p.getByRole('button', { name: 'لو دول مش عاجبينك، سندس هتعمل لك حاجة' }).click();
   // a visible loading indicator while the round runs, not only a text change
   await expect(p.getByTestId('swap-busy')).toBeVisible({ timeout: 5_000 });
   // then the allowance's own line, never the check's words, and the arrow stays

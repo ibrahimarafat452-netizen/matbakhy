@@ -1,5 +1,4 @@
-/** main 2026-12-06: صحي is closed until the dish-by-dish review is done and independently checked (Ibrahim's call).
- *  Nothing in the UI offers it, no request asks for it, and no old tag is shown as a verified verdict - the tags.json
- *  numbers are still there as evidence for the reviewers, they are just not presented as health advice. One switch, so
- *  turning it back on after the review is a one-line change instead of a hunt through the screens. */
-export const HEALTHY_UI = false;
+/** main 2026-12-08 (Ibrahim): صحي is open again. The dish-by-dish review is done and the classification ships as data
+ *  (src/data/health.json: 640 dishes, 181 healthy / 388 conditional / 71 unhealthy, 21 condition codes). The switch stays
+ *  one line so it can still be closed in one place, but the verdict shown is the reviewed one, never the old tag numbers. */
+export const HEALTHY_UI = true;

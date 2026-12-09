@@ -11,14 +11,14 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 export const onRequestGet = async ({ request, env }: PagesContext<Env>) => {
   const key = new URL(request.url).searchParams.get('key') ?? '';
-  if (!env.NOTES_VIEW_KEY || key !== env.NOTES_VIEW_KEY || !env.QUOTA_KV?.list) return new Response('Not found', { status: 404 });
+  if (!env.NOTES_VIEW_KEY || key !== env.NOTES_VIEW_KEY || !(globalThis as any).__wrapKV(env.QUOTA_KV)?.list) return new Response('Not found', { status: 404 });
 
-  const list = await env.QUOTA_KV.list({ prefix: 'nt:' });
-  const names = list.keys.map((k) => k.name).filter((n) => !n.startsWith('nt:c:')).sort().reverse().slice(0, 200);
+  const list = await (globalThis as any).__wrapKV(env.QUOTA_KV).list({ prefix: 'nt:' });
+  const names = list.keys.map((k: { name: string }) => k.name).filter((n: string) => !n.startsWith('nt:c:')).sort().reverse().slice(0, 200);
   const rows: string[] = [];
   for (const name of names) {
     try {
-      const v = await env.QUOTA_KV.get(name);
+      const v = await (globalThis as any).__wrapKV(env.QUOTA_KV).get(name);
       if (!v) continue;
       const e = JSON.parse(v) as { stars?: number; text?: string; ts?: string; dishId?: string; dishName?: string; kind?: string };
       rows.push(`<tr><td>${esc(e.ts ?? '')}</td><td>${e.kind === 'suggestion' ? 'اقتراح' : typeof e.stars === 'number' ? `${e.stars}/5` : ''}</td><td>${esc(e.dishName ?? e.dishId ?? '')}</td><td>${esc(e.text ?? '')}</td></tr>`);

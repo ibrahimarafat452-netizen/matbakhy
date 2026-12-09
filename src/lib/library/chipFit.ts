@@ -1,9 +1,13 @@
 import { fitsPrefs, type PrefFlags } from '@/contract/library';
 import { economyOk } from './economy';
 
-/** The chips the cook has on, as one filter object. «سفرة»/complete are not chips and stay out of it. */
+/** The chips the cook has on, as one filter object. «سفرة»/complete are not chips and stay out of it.
+ *  main 2026-12-08 (Ibrahim): the healthy dimension is NOT here any more. The verdict is the reviewed classification
+ *  (src/data/health.json, applied in src/ui/components/recipe/healthConditions.ts where the stove builds its list), so a
+ *  dish the review calls healthy is never dropped by an old tag number, and a dish it calls unhealthy never slips through
+ *  a tag that says otherwise. «سريعة» and «اقتصادية» keep their tags. */
 export const chipFilter = (prefs: { healthy?: boolean; quick?: boolean; economy?: boolean }): PrefFlags => ({
-  ...(prefs.healthy ? { healthy: true } : {}), ...(prefs.quick ? { quick: true } : {}), ...(prefs.economy ? { economy: true } : {}),
+  ...(prefs.quick ? { quick: true } : {}), ...(prefs.economy ? { economy: true } : {}),
 });
 export const anyChip = (prefs: { healthy?: boolean; quick?: boolean; economy?: boolean }): boolean => !!(prefs.healthy || prefs.quick || prefs.economy);
 

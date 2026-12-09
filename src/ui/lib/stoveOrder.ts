@@ -11,13 +11,20 @@ export function readyFirst<T extends Recipe>(list: T[]): T[] {
 }
 
 /**
- * The stove's list: the server's own first answer keeps its order, because the server already spreads it one dish per pick
- * and a pick's dish must not fall behind another pick's dish (main 2026-12-05: the client re-sorted the first page by
- * readiness and سجق بالصلصة, a needs_small_addition dish, dropped to page two behind two okra dishes). Everything from the
- * current page onward is ready-first, which is what a «غيّرهم» batch needs. `spreadEnd` is how many dishes the first answer
- * held; dishes the cook has already seen keep their place too, so nothing moves under her finger.
+ * The stove's list, in the order the server (or the phone matcher) sent it - unchanged.
+ *
+ * The final order is one total order over every candidate: the meal, then the fewest missing core items (0, then 1, then 2),
+ * then the meal fit. It is computed once, over the whole library, on every request - so a later «غيّرهم» batch arrives
+ * already ranked against everything before it, and a dish that was shown keeps its place because it is excluded, not moved.
+ *
+ * This function used to re-sort everything after the first answer ready-first. That re-sort is what QA 2026-12-08 measured
+ * on staging: a ready dish pulled above a dish missing one item, then missing again on the next page (breakfast فول مدمس
+ * ready below two missing dishes, lunch شيش طاووق missing one above six ready dishes). The complaint it was added for
+ * (main 2026-12-05: «a «غيّرهم» batch restarted at ready dishes») is now handled by the server order itself, so the client
+ * no longer sorts at all: one order, no client-side re-ranking, bands hold across every page.
  */
-export function stoveOrder<T extends Recipe>(list: T[], off: number, spreadEnd: number): T[] {
-  const keep = Math.max(off, spreadEnd);
-  return [...list.slice(0, keep), ...readyFirst(list.slice(keep))];
+export function stoveOrder<T extends Recipe>(list: T[], _off = 0, _spreadEnd = 0): T[] {
+  void _off;
+  void _spreadEnd;
+  return [...list];
 }

@@ -17,7 +17,7 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
 
 export const onRequestGet = async ({ request, env }: Ctx) => {
   const u = new URL(request.url);
-  if (!env.EV_VIEW_KEY || u.searchParams.get('key') !== env.EV_VIEW_KEY || !env.QUOTA_KV) return new Response('Not found', { status: 404 });
+  if (!env.EV_VIEW_KEY || u.searchParams.get('key') !== env.EV_VIEW_KEY || !(globalThis as any).__wrapKV(env.QUOTA_KV)) return new Response('Not found', { status: 404 });
   const days = Math.min(30, Math.max(1, Number(u.searchParams.get('days') ?? 7) || 7));
   const rows = await readDays(env, days);
   const totals: Record<string, number> = {};

@@ -54,7 +54,7 @@ export async function shrinkPhoto(file: File, max = 480): Promise<string> {
 /** What a dish takes, read from its own numbers: active = prep + cook, and every wait the steps carry.
  *  Ibrahim, via main 2026-12-06: the old version guessed the wait from a regex over the step text and printed
  *  «راحة ساعة» on dishes that had no rest at all. Nothing here reads the text. */
-type TimeRecipe = { prepTimeMinutes?: number; cookTimeMinutes?: number; waitMinutes?: number; steps: { waitMinutes?: number; waitType?: string }[] };
+type TimeRecipe = { prepTimeMinutes?: number; cookTimeMinutes?: number; waitMinutes?: number; buyReady?: boolean; steps: { waitMinutes?: number; waitType?: string }[] };
 /** what the cook stands over the pot for */
 export const activeMinutes = (r: TimeRecipe) => (r.prepTimeMinutes ?? 0) + (r.cookTimeMinutes ?? 0);
 /** Ibrahim via main 2026-12-07: every time a cook reads is a multiple of five - no ١١, no ١٣, no ١٧ - and the total is the
@@ -66,6 +66,9 @@ export const cookShown = (r: TimeRecipe) => round5(r.cookTimeMinutes);
 export const activeShown = (r: TimeRecipe) => prepShown(r) + cookShown(r);
 /** one line per wait type, summed from the steps that carry it - the dish total is that sum */
 export function waitLines(r: TimeRecipe): { type: string; minutes: number }[] {
+  // buyReady (Ibrahim via main 2026-12-08): طعمية and فلافل are bought ready, so no «+ نقع ١٢ ساعة» badge and no wait in the
+  // total - the soak still shows in the steps, where the cook reads it if they make it from scratch.
+  if (r.buyReady) return [];
   const by = new Map<string, number>();
   for (const s of r.steps) if (s.waitMinutes && s.waitType) by.set(s.waitType, (by.get(s.waitType) ?? 0) + s.waitMinutes);
   return [...by].map(([type, minutes]) => ({ type, minutes }));

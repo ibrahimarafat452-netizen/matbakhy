@@ -11,7 +11,7 @@ import { DemoBadge, Pill } from '../components/ui/Chip';
 import { RollingNumber } from '../components/ui/RollingNumber';
 import { Skeleton } from '../components/ui/Skeleton';
 import { dishTip } from '../components/ux2/dishTip';
-import { loadServings, saveServings } from '../components/ux2/servings';
+import { PIECES_MAX, SERVINGS_MAX, loadServings, saveServings } from '../components/ux2/servings';
 import { UX2 } from '../components/world/worldFlag';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
@@ -166,7 +166,7 @@ function RecipeDetailInner() {
             <div className="flex items-center gap-3">
               <IconButton label={S.common.fewer} onClick={() => setServings((s) => Math.max(1, s - 1))} className="border-2 border-line text-olive"><Minus size={20} aria-hidden /></IconButton>
               <span className="w-10 text-center text-3xl font-bold text-olive" role="status"><RollingNumber value={servings} /></span>
-              <IconButton label={S.common.more} onClick={() => setServings((s) => Math.min(12, s + 1))} className="bg-olive text-cream"><Plus size={20} aria-hidden /></IconButton>
+              <IconButton label={S.common.more} onClick={() => setServings((s) => Math.min(recipe.pieces ? PIECES_MAX : SERVINGS_MAX, s + 1))} className="bg-olive text-cream disabled:opacity-40" disabled={servings >= (recipe.pieces ? PIECES_MAX : SERVINGS_MAX)}><Plus size={20} aria-hidden /></IconButton>
             </div>
           </div>
         </section>

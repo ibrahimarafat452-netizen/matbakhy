@@ -22,10 +22,12 @@ import { useFavorites } from '../hooks/useFavorites';
 import { useRecipes } from '../hooks/useRecipes';
 import NotFound from './NotFound';
 import { RatingScreen } from '../components/rating/RatingScreen';
+import { PIECES_MAX, SERVINGS_MAX } from '../components/ux2/servings';
 import { RATING_SCREEN } from '../components/rating/ratingFlag';
 import { arNum, S, servingsFor } from '../strings/ar';
 import { UX2 } from '../components/world/worldFlag';
-import { loadServings, loadStep, saveServings, saveStep } from '../components/ux2/servings';
+import { loadServings, saveServings } from '../components/ux2/servings';
+import { fridgeKey, refreshRecentSnapshot } from '../hooks/recentDishes';
 import { usePrefs, setPrefs } from '../components/ux2/prefs';
 import { U } from '../components/ux2/copy';
 import { timeLines, totalLine } from '../components/ux2/cookTime';
@@ -38,6 +40,7 @@ import { isMissing } from '../components/ux2/ingredientStatus';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { pickHandArt } from '../components/cook/hands';
 import '../components/cook/cook-fx.css';
+import { useLocation } from 'react-router-dom';
 
 /** One step: spot art on a cream tile (steam above it, a saffron glow under it while the step timer runs), the instruction, the timer. The art is decoration and never blocks cooking. */
 function StepBlock({ text, seconds, cueSlot, timer }: { text: string; seconds?: number; cueSlot?: React.ReactNode; timer: ReturnType<typeof useStepTimer> }) {
@@ -105,18 +108,23 @@ export default function Cooking() {
   // the reviewed condition, from tags.json - never from a copy inside the app (main 2026-12-06)
   // main 2026-12-06: the safety note shows here too, whatever the verdict says
   const cookSafety = useDishSafetyNote(recipe?.id);
-  // the step the cook was on, restored from this session (Ibrahim via main 2026-12-08): a refresh used to drop them
-  // back to step one while the timer kept counting
-  const [i, setI] = useState(() => { const s = loadStep(recipe?.id); return s ? Math.min(s.i, recipe?.steps.length ?? 0) : 0; });
+  // Ibrahim via main 2026-12-08 (his live test): a dish always opens on step one. No resume, no jumping back into the
+  // middle of the steps - a finished dish used to reopen parked on the rating screen.
+  const [i, setI] = useState(0);
   /** main 2026-12-04: cook mode opens on a preview step (photo, time, difficulty, servings, ingredients) instead of step 1.
    *  Same screen, one step earlier: no new route and no modal. «يلا نطبخ» advances to step 1. */
-  const [started, setStarted] = useState(() => loadStep(recipe?.id)?.started ?? false);
+  // main 2026-12-08 (Ibrahim): a dish that comes from the stove's «يلا نطبخ» is already started - that tap IS the start, so
+  // the cook screen opens on step one instead of asking for a second «يلا نطبخ».
+  const loc = useLocation();
+  const [started, setStarted] = useState(() => Boolean((loc.state as { start?: boolean } | null)?.start));
   const [servPick, setServPick] = useState<number | null>(null);
   const [dir, setDir] = useState(1);
   const [exit, setExit] = useState(false);
   const total = recipe?.steps.length ?? 0;
-  const done = i >= total;
-  useEffect(() => { if (recipe?.id) saveStep(recipe.id, { i, started }); }, [recipe?.id, i, started]);
+  // main 2026-12-08 (owner, QA): a dish opened again was landing on the rating screen and could not be cooked. Cause:
+  // `total` is 0 until the recipe is loaded (a cold open, or a dish not in the store yet), so i >= total was true on the
+  // first render. A cook is only done when there are steps and he passed the last one.
+  const done = total > 0 && i >= total;
   const [ratingDismissed, setRatingDismissed] = useState(false);
   const [ratingEligible] = useState(() => RATING_SCREEN); // every finished dish (2026-12-04); was once per 7 days
   // Owner 2026-12-05 (voice note): the stars open by themselves the moment the finish screen is reached - there is no
@@ -145,6 +153,8 @@ export default function Cooking() {
     recorded.current = recipe.id;
     st.set({ selection: [], lastSelection: st.selection.length ? st.selection : st.lastSelection });
     recordHistory(recipe);
+    // main 2026-12-08: a finished cook re-freezes the list (forced), so the dish he just cooked cannot come back
+    refreshRecentSnapshot(fridgeKey(st.selection, st.mealType), true);
     recordCooked({ id: recipe.id, name: recipe.name, img: stoveCardImage({ inventedBy: recipe.inventedBy, name: recipe.name, dishType: recipe.dishType, id: recipe.id, ingredients: recipe.ingredients.map((x) => ({ name: x.name })) }) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [done, recipe?.id]);
@@ -240,7 +250,7 @@ export default function Cooking() {
               <div className="mt-4 flex items-center justify-between rounded-full border border-cream/25 ps-4 pe-1 py-1">
                 <span className="text-base text-cream/90">{servingsFor(recipe, shownServings)}</span>
                 <span className="flex items-center gap-1">
-                  <button type="button" aria-label={S.common.more} onClick={() => { const x = Math.min(12, shownServings + 1); setServPick(x); saveServings(recipe.id ?? '', x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">+</button>
+                  <button type="button" aria-label={S.common.more} disabled={shownServings >= (recipe.pieces ? PIECES_MAX : SERVINGS_MAX)} onClick={() => { const x = Math.min(recipe.pieces ? PIECES_MAX : SERVINGS_MAX, shownServings + 1); setServPick(x); saveServings(recipe.id ?? '', x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden disabled:opacity-40">+</button>
                   <button type="button" aria-label={S.common.fewer} onClick={() => { const x = Math.max(1, shownServings - 1); setServPick(x); saveServings(recipe.id ?? '', x); st.set({ servings: x }); }} className="touch flex h-11 w-11 items-center justify-center rounded-full border-2 border-golden/70 text-xl font-bold text-golden">−</button>
                 </span>
               </div>
@@ -316,6 +326,9 @@ export default function Cooking() {
                   </div>
                 )}
                 {photoState === 'fail' && <p className="text-base text-cream/80" role="status">مقدرناش نحفظ الصورة. جرّب تاني.</p>}
+                {/* Ibrahim via main 2026-12-08: once the stars closed, this screen was a dead end - nothing but the photo
+                    button and a header X. One plain way back to the pots, so a finished cook always leads to the next dish. */}
+                <Button variant="outlineLight" size="lg" className="w-full" onClick={() => nav('/stove')}>اطبخ حاجة تانية</Button>
               </div>
             </motion.div>
           ) : (

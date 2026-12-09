@@ -63,7 +63,7 @@ describe('one press of the quiet arrow: page cached results or ask the server', 
     expect(nextPress({ n: 99, off: 0, libraryDry: false, exhausted: true })).toBe('request');
   });
   it('the arrow says what the press will do once the library is done', () => {
-    expect(U.results.sundusOffer).toBe('مفيش عاجبك؟ نعمل لك أكلة جديدة');
+    expect(U.results.sundusOffer).toBe('لو دول مش عاجبينك، سندس هتعمل لك حاجة');
     expect(U.results.swap).toBe('غيّرها');
     expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true }).offer).toBe('sundus');
   });

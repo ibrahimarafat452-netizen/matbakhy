@@ -19,7 +19,6 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 .addlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .addlist .chip{min-height:48px;padding:0 16px;border-radius:999px;border:2.5px solid #E3B96B;background:#fffdf7;font:inherit;font-size:15px;font-weight:700;color:#7a3d12;cursor:pointer}
 .addlist .chip.on{background:#9A5224;border-color:#9A5224;color:#FFF8EC}
-.ux2 .stove-stage.imm-on .cook{display:none}
 /* all matching dishes: a scrollable list under the pots */
 .alllist{position:absolute;left:0;right:0;bottom:0;z-index:30;max-height:46%;overflow-y:auto;padding:12px 14px 56px;border-radius:22px 22px 0 0;background:#FFF8EC;border-top:3px solid #E3B96B;direction:rtl}
 .alllist h3{margin:6px 0;font-size:16px;font-weight:800;color:#7a3d12}

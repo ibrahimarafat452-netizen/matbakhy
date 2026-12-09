@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { HEALTHY_UI } from '@/lib/library/healthyGate';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CATALOG, useStore } from '../app/store';
+import { fridgeKey, refreshRecentSnapshot } from '../hooks/recentDishes';
 import type { MealType } from '../contract';
 import type { TaxonomyCategory } from '../../contract/taxonomy';
 import { OPENING_SCENE } from '../components/home/sceneFlag';
@@ -77,7 +78,13 @@ export default function Fridge() {
   const [prefSet, setPrefSet] = useState<PrefId[]>(() => [
     ...(HEALTHY_UI && storePrefs.healthy ? ['healthy' as const] : []), ...(storePrefs.quick ? ['quick' as const] : []), ...(UX2 && storePrefs.economy ? ['budget' as const] : []),
   ]);
-  const togglePref = (p: PrefId) => setPrefSet((cur) => (p === 'any' ? [] : !UX2 ? [p] : cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
+  // main 2026-12-08 (QA 1): the chips only reached the request store inside go(), so «سريعة» came back off after a reload
+  // while the meal and the picks survived. Each tap is written to the store now, the way the meal is.
+  const togglePref = (p: PrefId) => {
+    const next: PrefId[] = p === 'any' ? [] : !UX2 ? [p] : prefSet.includes(p) ? prefSet.filter((x) => x !== p) : [...prefSet, p];
+    setPrefSet(next);
+    set({ prefs: { healthy: next.includes('healthy'), quick: next.includes('quick'), economy: UX2 && next.includes('budget') } });
+  };
   const isOn = (p: PrefId) => (p === 'any' ? prefSet.length === 0 : prefSet.includes(p));
   const [pose, setPose] = useState<'wave' | 'cheer'>('wave');
   const [cat, setCat] = useState<'all' | TaxonomyCategory>('all');
@@ -107,6 +114,9 @@ export default function Fridge() {
 
   const pickMeal = useCallback((m: MealType) => {
     setMeal(m);
+    // main 2026-12-08 (QA 4): the chip only lived in this page's state until the cook went on, so a reload brought back
+    // «غداء» while the picks survived. It is written to the store (and so to the request store) the moment it is tapped.
+    set({ mealType: m });
     setOpen((was) => {
       if (was) return was;
       setPose('cheer');
@@ -114,7 +124,7 @@ export default function Fridge() {
       if ('vibrate' in navigator) navigator.vibrate(10);
       return true;
     });
-  }, []);
+  }, [set]);
 
   const toggle = useCallback((id: string) => {
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
@@ -129,7 +139,9 @@ export default function Fridge() {
 
   const [needOne, setNeedOne] = useState(false);
   const go = useCallback(() => {
-    if (picked.length === 0) { setNeedOne(true); return; }
+    // main 2026-12-08 (QA): with an empty fridge the button looked live and the tap did nothing visible. It now opens the
+    // fridge and says what is missing, so the tap always has an answer on screen.
+    if (picked.length === 0) { setNeedOne(true); setOpen(true); return; }
     const chosen = [...tiles.filter((t) => picked.includes(t.id)).map((t) => ({ id: t.id, nameAr: t.nameAr })), ...(UX2 ? getCustom().filter((c) => picked.includes(c.id)) : [])];
     set({
       selection: chosen, // Loading guards on selection; lastSelection is the restore copy
@@ -140,6 +152,10 @@ export default function Fridge() {
       // complete is left alone: it is the dish sheet's spread panel, not a filter, and it starts closed.
       prefs: { healthy: prefSet.includes('healthy'), quick: prefSet.includes('quick'), economy: UX2 && prefSet.includes('budget') },
     });
+    // main 2026-12-08 (QA): a SECOND «يلا نشوف» from the same fridge sent the identical request, because the recent list
+    // is frozen per fridge and only a finished cook re-froze it. Entering from the fridge re-freezes it with the dishes the
+    // last round showed, so the next round ranks those back; a reload never passes through here, so it stays stable.
+    refreshRecentSnapshot(fridgeKey(chosen, meal), true);
     ev('ingredients_pick');
     nav('/loading');
   }, [tiles, picked, meal, servings, prefSet, set, nav]);
@@ -265,17 +281,23 @@ export default function Fridge() {
         {/* owner ruling 2026-12-04 (via main): no title on this step - it opens straight to the question. Servings does
             not appear in the fridge path at all (it is asked where the dish is chosen); this step is the five filters
             and the go button, nothing else. */}
-        <div className="q q-first">{S.fridge.prefQ}</div>
-        <div className="prefs">
-          {PREFS.map((p) => (
-            <button key={p} type="button" className={`pref${isOn(p) ? ' on' : ''}`} aria-pressed={isOn(p)}
-              onClick={() => togglePref(p)}>
-              {p === 'any' ? S.fridge.prefAny : p === 'budget' ? S.fridge.prefBudget : S.prefs[p]}
-            </button>
-          ))}
+        {/* main 2026-12-08 (blocker): the sheet was anchored to the bottom of the 1461px art stage, not to the screen, so
+            «يلا نشوف هنعمل إيه» sat ~150px below a 390x844 viewport in a page that does not scroll - the cook could not
+            reach the only button that moves on. The sheet is fixed to the viewport now, the question and chips scroll
+            inside it, and the go button is outside that scroll area so it is always on screen. */}
+        <div className="sheet-body">
+          <div className="q q-first">{S.fridge.prefQ}</div>
+          <div className="prefs">
+            {PREFS.map((p) => (
+              <button key={p} type="button" className={`pref${isOn(p) ? ' on' : ''}`} aria-pressed={isOn(p)}
+                onClick={() => togglePref(p)}>
+                {p === 'any' ? S.fridge.prefAny : p === 'budget' ? S.fridge.prefBudget : S.prefs[p]}
+              </button>
+            ))}
+          </div>
+          {needOne && picked.length === 0 && <div className="addmsg" role="alert">اختار مكون واحد على الأقل</div>}
         </div>
-        {needOne && picked.length === 0 && <div className="addmsg" role="alert">اختار مكون واحد على الأقل</div>}
-        <button type="button" className="go" onClick={go}>{S.fridge.go}</button>
+        <button type="button" className="go" onClick={go} aria-disabled={picked.length === 0}>{S.fridge.go}</button>
       </div>
 
       {bubble && <div className={`bubble${kitchenAsk ? ' kitchen' : ''}`}>{bubble}</div>}

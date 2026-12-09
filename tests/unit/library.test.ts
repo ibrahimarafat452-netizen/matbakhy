@@ -68,9 +68,16 @@ describe('matchLibrary (strong core match)', () => {
     expect(matchLibrary(ctx(['rice', 'lentils']), [entry({ id: 'u1', reviewed: false })], false)?.id).toBe('u1');
     expect(matchLibrary(ctx(['rice', 'lentils']), [entry({ id: 'live:u1', reviewed: false })], false)).toBeUndefined();
   });
-  it('honours excluded dish names', () => {
+  // main 2026-12-08 (Ibrahim): excludedRecipeNames is NOT a filter any more - «الرجوع يوريه أطباق مختلفة من غير ما يخفي
+  // أطباق خالص». A dish the cook already saw still comes back when it is the only thing that fits; when there is an
+  // alternative, the alternative takes the top and the seen dish ranks below it.
+  it('the exclusion is a variety tie-break, not a filter: the only fitting dish still comes back', () => {
     const idx = [entry({})];
-    expect(matchLibrary(ctx(['rice', 'lentils'], ['كشري']), idx, false)).toBeUndefined();
+    expect(matchLibrary(ctx(['rice', 'lentils'], ['كشري']), idx, false)?.id).toBe('d1');
+  });
+  it('an excluded dish ranks below an equally good one the cook has not seen', () => {
+    const idx = [entry({ id: 'seen', name: 'كشري' }), entry({ id: 'fresh', name: 'كشري بالشعرية' })];
+    expect(matchLibrary(ctx(['rice', 'lentils'], ['كشري']), idx, false)?.id).toBe('fresh');
   });
 });
 

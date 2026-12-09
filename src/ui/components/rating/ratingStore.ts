@@ -47,13 +47,32 @@ export function readDishRatings(s?: Store): Record<string, number> {
   try {
     const p = JSON.parse(store(s).getItem(DISH_KEY) ?? '{}') as Record<string, unknown>;
     const out: Record<string, number> = {};
-    for (const [k, v] of Object.entries(p)) if (typeof v === 'number' && v >= 1 && v <= 5) out[k] = v;
+    for (const [k, v] of Object.entries(p)) {
+      const stars = typeof v === 'number' ? v : (v as { stars?: unknown })?.stars;
+      if (typeof stars === 'number' && stars >= 1 && stars <= 5) out[k] = stars;
+    }
     return out;
   } catch { return {}; }
 }
-export function saveDishRating(dishId: string, stars: number, s?: Store): void {
+
+/** When each dish was rated (device only). A rating written before the timestamp existed has no time, so it is left out:
+ *  the 4-day exclusion cannot date it, and guessing a date would hide a dish the cook never rated today (Ibrahim via main
+ *  2026-12-08: the rating needs a date for the exclusion). */
+export function readDishRatingTimes(s?: Store): Record<string, number> {
+  try {
+    const p = JSON.parse(store(s).getItem(DISH_KEY) ?? '{}') as Record<string, unknown>;
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(p)) {
+      const at = typeof v === 'object' && v ? (v as { at?: unknown }).at : undefined;
+      if (typeof at === 'number' && at > 0) out[k] = at;
+    }
+    return out;
+  } catch { return {}; }
+}
+export function saveDishRating(dishId: string, stars: number, s?: Store, now = Date.now()): void {
   if (!dishId || !Number.isInteger(stars) || stars < 1 || stars > 5) return;
   const all = readDishRatings(s); delete all[dishId]; all[dishId] = stars; // re-insert so the newest is last
-  const keep = Object.fromEntries(Object.entries(all).slice(-60));
+  const times = readDishRatingTimes(s);
+  const keep = Object.fromEntries(Object.entries(all).slice(-60).map(([k, v]) => [k, { stars: v, at: k === dishId ? now : (times[k] ?? 0) }]));
   try { store(s).setItem(DISH_KEY, JSON.stringify(keep)); } catch { /* full/blocked */ }
 }

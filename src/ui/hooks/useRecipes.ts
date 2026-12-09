@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { UX2 } from '../components/world/worldFlag';
-import { pushRecent, readRecent } from './recentDishes';
+import { fridgeKey, pushRecent, readRecentSnapshot } from './recentDishes';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { generateOnPhone } from '@/lib/library/localMatch';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
@@ -39,6 +39,10 @@ function toError(e: unknown): { error: GenError | 'ABORTED'; quota?: QuotaInfo }
 const asItem = (s: SelectedIngredient) => (s.custom ? { name: s.nameAr } : { name: s.nameAr, id: s.id });
 
 let inflight: AbortController | null = null;
+/** The stove draws three pots, so three dishes reach the cook. The library path answers with up to 14 in one response
+ *  (main 2026-12-08, QA): recording all of them as «shown» excluded eleven dishes the cook never saw from «غيّرهم».
+ *  Only the cards that were actually drawn are recorded. count and the library path are untouched. */
+const SHOWN_CARDS = 3;
 
 export function useRecipes() {
   const st = useStore();
@@ -51,8 +55,11 @@ export function useRecipes() {
     const body: GenerateRequest = {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
       // owner ruling 2026-12-05: a spread is the default for every meal, always on - hearty is not a chip any more
+      // main 2026-12-08 (Ibrahim): the request mirrors the «صحي» chip exactly - off sends healthy:false, on sends
+      // healthy:true - so no gate decides behind the cook's back. The server reads the same reviewed verdict the screen
+      // does (src/lib/library/healthVerdict.ts), so the chip never hides a dish the review calls «بشروط».
       preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 ? { hearty: true } : {}) },
-      excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count,
+      excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecentSnapshot(fridgeKey(c.selection, c.mealType)), count,
     };
     // QA 2026-12-05: with a chip on, a dish that fails it is never allowed into the store, whatever path served it (the stove
     // showed eg-044 طاجن كبدة, quick=false, under «سريعة»). The matcher already filters; this is the screen's own guarantee.
@@ -105,14 +112,12 @@ export function useRecipes() {
     set({ softError: null });
     // Main decision 2026-12-05: ask for three, not one. The stove has three pots and one request filled one of them, so a
     // multi-pick dinner (بامية+كبد+سجق+ملوخية) came back as a single card while the library held four ready dishes.
-    let out = await run(3, fresh ? [] : c.shownNames);
-    if (!fresh && out.ok) { // never re-show a served dish, whatever the server sent back
-      const seen = new Set(c.shownNames.map((n) => n.trim()));
-      const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));
-      out = novel.length ? { ...out, recipes: novel } : { ok: false, error: 'NO_RECIPES' };
-    }
+    // main 2026-12-08 (QA): the client never trims the server's answer any more. It used to drop every dish whose name was in
+    // shownNames, so the screen kept shrinking (15 -> 6 -> 3 -> «مفيش غير دول») while the server was still returning fifteen.
+    // The server already orders dishes the cook has not seen first; showing everything it sent is the honest page.
+    const out = await run(3, fresh ? [] : c.shownNames);
     if (out.ok) pushRecent(out.recipes.map((r) => r.name));
-    if (out.ok) set((s) => ({ results: out.recipes, resultsHead: out.recipes.length, resultsModel: out.model ?? null, libraryDry: out.libraryExhausted ?? false, challengeFallback: out.challengeFallback === true, aiNames: (out.model ?? '').startsWith('library') ? [] : out.recipes.map((r) => r.name), round: fresh ? 0 : s.round + 1, genError: null, softError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.map((r) => r.name)].slice(-MAX_EXCLUDED) }));
+    if (out.ok) set((s) => ({ results: out.recipes, resultsHead: out.recipes.length, resultsModel: out.model ?? null, libraryDry: out.libraryExhausted ?? false, challengeFallback: out.challengeFallback === true, aiNames: (out.model ?? '').startsWith('library') ? [] : out.recipes.map((r) => r.name), round: fresh ? 0 : s.round + 1, genError: null, softError: null, shownNames: [...(fresh ? [] : s.shownNames), ...out.recipes.slice(0, SHOWN_CARDS).map((r) => r.name)].slice(-MAX_EXCLUDED) }));
     else if (out.error !== 'ABORTED' && !quiet) {
       // a failed "another" keeps the recipes already on screen
       if (!fresh && c.results.length) { const msg = out.error === 'RATE_DEVICE' ? S.toast.quotaDone : out.error === 'CHALLENGE' ? S.toast.challenge : S.toast.genFailed; set({ softError: msg }); pushToast(msg); }
@@ -127,13 +132,10 @@ export function useRecipes() {
    *  that was already served is dropped, so an empty list comes back as NO_RECIPES. */
   const more = useCallback(async (alsoSeen: string[], count: 1 | 3 = 1): Promise<GenOutcome> => {
     const c = ref.current;
-    const seen = new Set([...c.shownNames, ...alsoSeen].map((n) => n.trim()));
     const out = await run(count, [...c.shownNames, ...alsoSeen]);
     if (!out.ok) return out;
-    const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));
-    // nothing new only because the human check sent this press to the phone: say the check failed, so the stove keeps the
-    // arrow and offers «حاول تاني» instead of ending the screen with «مفيش غير دول» (Ibrahim 2026-12-07)
-    if (!novel.length) return { ok: false, error: out.challengeFallback ? 'CHALLENGE' : 'NO_RECIPES' };
+    // main 2026-12-08 (QA): no client-side trimming. An empty answer from the server is the only honest «مفيش غير دول».
+    const novel = out.recipes;
     pushRecent(novel.map((r) => r.name));
     const fromAi = !(out.model ?? '').startsWith('library');
     set((s) => ({ shownNames: [...s.shownNames, ...novel.map((r) => r.name)].slice(-MAX_EXCLUDED), libraryDry: out.libraryExhausted ?? s.libraryDry, aiNames: fromAi ? [...s.aiNames, ...novel.map((r) => r.name)].slice(-120) : s.aiNames }));

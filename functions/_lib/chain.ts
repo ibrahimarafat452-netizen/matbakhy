@@ -58,8 +58,8 @@ const asProviderError = (e: unknown): ProviderError => {
 async function bumpDaily(env: Env, ts: number, kind: string): Promise<void> {
   try {
     const key = `m:${kind}:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
-    const n = Number(await env.QUOTA_KV?.get(key)) || 0;
-    await env.QUOTA_KV?.put(key, String(n + 1), { expirationTtl: 3 * 86400 });
+    const n = Number(await (globalThis as any).__wrapKV(env.QUOTA_KV)?.get(key)) || 0;
+    await (globalThis as any).__wrapKV(env.QUOTA_KV)?.put(key, String(n + 1), { expirationTtl: 3 * 86400 });
   } catch { /* metric must never break the chain */ }
 }
 

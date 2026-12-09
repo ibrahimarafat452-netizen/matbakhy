@@ -4,12 +4,13 @@
 //   2. dishes already saved on the phone (recipe cache, favorites, history) - only when the index itself cannot be read
 import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
+import { isUnhealthy } from './healthVerdict';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
 import { closestLibrary, haveSet, missingLabels, multiLibrary, thinLibrary, zoneSort } from '../../../functions/_lib/library';
+import { rankDishes } from '../../../functions/_lib/scoring';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { allowedOnMealRoute } from './dessertRule';
-import { rankDishes } from '../../../functions/_lib/scoring';
 
 let indexCache: Promise<LibraryIndexEntry[]> | null = null;
 /** The reviewed static index with preference tags merged in. Empty list when it cannot be loaded (and not cached, so the next call retries). */
@@ -24,7 +25,7 @@ export function loadLocalIndex(): Promise<LibraryIndexEntry[]> {
       try {
         const t = await fetch('/library/tags.json');
         const tags = t.ok ? dishTagsSchema.safeParse(await t.json()) : null;
-        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.healthyCondition ? { healthyCondition: g.healthyCondition } : {}), ...(g.safetyNote ? { safetyNote: g.safetyNote } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e; }); }
+        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: !isUnhealthy(e.id), quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.healthyCondition ? { healthyCondition: g.healthyCondition } : {}), ...(g.safetyNote ? { safetyNote: g.safetyNote } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e; }); }
       } catch { /* untagged */ }
       return list;
     })().catch((e) => { indexCache = null; throw e; });
@@ -55,7 +56,8 @@ export async function loadLocalDish(e: LibraryIndexEntry): Promise<Recipe | null
 export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context; dropped: string[] } {
   const ctx = buildContext(req);
   if (!ctx.selected.length || ctx.selected.every((s) => s.role === 'pantry')) return { strong: [], near: [], ctx, dropped: [] };
-  const m = multiLibrary(ctx, index, false, 8, 6, req.preferences);
+  // 9 + 6 = SERVED_MAX: the phone can reach the same 15 dishes the server serves (was 8 + 6 = 14, one short of the cap)
+  const m = multiLibrary(ctx, index, false, 9, 6, req.preferences);
   const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
   const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
