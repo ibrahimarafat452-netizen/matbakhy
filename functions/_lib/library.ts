@@ -6,6 +6,16 @@
 import { normalizeText, stripArticle } from '../../src/lib/ingredients/normalize';
 import { admitDraft } from './dish-gate';
 import { CATALOG, customId, getById, matchCatalog } from '../../src/lib/ingredients/taxonomy';
+import healthData from '../../src/data/health.json';
+
+/** main 2026-12-08 (Ibrahim, via main): «بشروط» - the reviewed health verdict `conditional` - is a defect in the order, not
+ *  a label added afterwards: a dish that carries a condition never reads above a dish that is ready and needs nothing said.
+ *  QA case: dinner with بصل، طماطم، بطاطس، بيض، فراخ، مكرونة led with «شوربة فو بالدجاج» «بشروط» over ready mains.
+ *  One key, right after the missing count, on every list the cook reads. */
+const CONDITIONAL: ReadonlySet<string> = new Set(
+  Object.entries((healthData as { dishes?: Record<string, { v?: string }> }).dishes ?? {}).filter(([, d]) => d.v === 'conditional').map(([id]) => id),
+);
+export const conditionalDish = (id?: string): number => (id && CONDITIONAL.has(id) ? 1 : 0);
 import type { Recipe } from '../../src/lib/recipe-engine/schema';
 import { defOf, scoreDish } from './scoring';
 import type { Context } from '../../src/lib/recipe-engine/validate';
@@ -14,6 +24,7 @@ import { dishTagsSchema, fitsPrefs, widenByPrefs, PREF_KEYS, type PrefFlags, typ
 import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertRule';
 import { courseRank, iconRank } from '../../src/lib/library/mealFit';
 import { economyOk } from '../../src/lib/library/economy';
+import { isUnhealthy } from '../../src/lib/library/healthVerdict';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -34,7 +45,7 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
   let extra: LibraryIndexEntry[] = [];
   try {
     // LIBRARY_MULTI: only the static library is served; dishes auto-added from earlier generations stay out of every result
-    const raw = env.LIBRARY_MULTI === '1' ? null : await env.QUOTA_KV?.get(LIBRARY_KV_INDEX_KEY);
+    const raw = env.LIBRARY_MULTI === '1' ? null : await (globalThis as any).__wrapKV(env.QUOTA_KV)?.get(LIBRARY_KV_INDEX_KEY);
     if (raw) {
       const parsed = libraryIndexSchema.safeParse(JSON.parse(raw));
       if (parsed.success) extra = parsed.data;
@@ -47,7 +58,7 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
   try {
     const res = await env.ASSETS.fetch(new Request('https://assets.library/library/tags.json'));
     const tags = res.ok ? dishTagsSchema.safeParse(await res.json()) : null;
-    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}), ...(t.economyReason !== undefined ? { economyReason: t.economyReason } : {}), ...(t.healthyCondition ? { healthyCondition: t.healthyCondition } : {}), ...(t.safetyNote ? { safetyNote: t.safetyNote } : {}), ...(t.essG !== undefined ? { essG: t.essG } : {}), ...(t.nonEssG !== undefined ? { nonEssG: t.nonEssG } : {}) } : e; }); }
+    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: !isUnhealthy(e.id), quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}), ...(t.economyReason !== undefined ? { economyReason: t.economyReason } : {}), ...(t.healthyCondition ? { healthyCondition: t.healthyCondition } : {}), ...(t.safetyNote ? { safetyNote: t.safetyNote } : {}), ...(t.essG !== undefined ? { essG: t.essG } : {}), ...(t.nonEssG !== undefined ? { nonEssG: t.nonEssG } : {}) } : e; }); }
   } catch { /* untagged */ }
   return merged;
 }
@@ -236,8 +247,7 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
   const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
   const idx = new Map(cands.map((c, n) => [c.e.id, n]));
   // R10 (auditor 2026-12-04): a cold starter led a fish pick - سيفيتشي came back as the first suggestion for سمك.
-  // When the cook picks a protein, a salad or a dip is never the dish to lead with; it stays in the list, below the
-  // cooked dishes. With no protein in the pick (a salad of vegetables) nothing is demoted.
+  // main 2026-12-08: that protein-only demotion is the general rule now, and it holds in every meal - see the first key below.
   const proteinPicked = pickedProteins(new Set(ctx.selected.map((s) => s.key))).length > 0;
   const starter = (e: LibraryIndexEntry): number => Number(proteinPicked && (e.dishType === 'salad' || e.dishType === 'dip'));
   return [...cands].sort((a, b) =>
@@ -245,6 +255,7 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
     || Number(!mealOk(a.e, ctx.mealType)) - Number(!mealOk(b.e, ctx.mealType)) // a dish of the meal the cook chose leads
     || starter(a.e) - starter(b.e)
     || a.missing - b.missing
+    || conditionalDish(a.e.id) - conditionalDish(b.e.id)
     || b.coverage - a.coverage
     || Number(recent.has(normalizeText(a.e.name))) - Number(recent.has(normalizeText(b.e.name)))
     || b.used - a.used
@@ -252,20 +263,174 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
     || idx.get(a.e.id)! - idx.get(b.e.id)!);
 }
 const typeOf = (e: LibraryIndexEntry): string => e.dishType ?? 'generic';
+/** Ibrahim via main 2026-12-08: how much a dish belongs to the meal the cook chose, for HIS table. One function on
+ *  purpose: the list he sends replaces this body and the comparator never changes. Until that file arrives, an Egyptian
+ *  dish is the better fit for the meal and a foreign one is not. */
+export const mealFitScore = (e: LibraryIndexEntry, meal: Context['mealType']): number => {
+  void meal;
+  return e.cuisine === 'مصري' ? 1 : 0;
+};
 /** How far a dish sits from the meal the cook chose: 0 = this meal (or unclassified), 1 = the nearest meal, 2 = another one. */
-const NEAR_MEAL: Record<string, string[]> = { dinner: ['lunch', 'snack'], lunch: ['dinner', 'snack'], breakfast: ['snack'], snack: ['breakfast', 'dinner', 'lunch'] };
-const mealRankOf = (e: LibraryIndexEntry, meal: Context['mealType']): number => {
+const NEAR_MEAL: Record<string, string[]> = { breakfast: ['dinner', 'lunch'], lunch: ['dinner', 'breakfast'], dinner: ['lunch', 'breakfast'], snack: ['breakfast', 'dinner', 'lunch'] };
+/** How far a dish sits from the meal the cook chose, as a RANK not a yes/no (Ibrahim via main 2026-12-08): a breakfast
+ *  list reads فطار then عشاء then غداء; lunch reads غداء then عشاء then فطار; dinner reads عشاء then غداء then فطار.
+ *  Unclassified dishes keep the old allowance (rank 0, they are not claimed by any meal). */
+export const mealRankOf = (e: LibraryIndexEntry, meal: Context['mealType']): number => {
   const ms = (e.mealTypes ?? []).filter((m) => (m as string) !== 'pickles');
   if (!ms.length || ms.includes(meal as never)) return 0;
-  return (NEAR_MEAL[meal ?? ''] ?? []).some((m) => ms.includes(m as never)) ? 1 : 2;
+  const near = NEAR_MEAL[meal ?? ''] ?? [];
+  const at = near.findIndex((m) => ms.includes(m as never));
+  return at === -1 ? near.length + 1 : at + 1;
 };
 /** Main ruling 2026-12-05 (QA 4): a dish of another meal never sits in the served list while a dish of this meal (or the
  *  nearest one) is there. When neither has anything, the answer stands rather than emptying the screen. */
-const narrowToMeal = <T extends { e: LibraryIndexEntry }>(list: T[], meal: Context['mealType']): T[] => {
+export const narrowToMeal = <T extends { e: LibraryIndexEntry }>(list: T[], meal: Context['mealType']): T[] => {
   if (!meal || meal === 'any') return list;
+  // Ibrahim via main 2026-12-08 (rule 3): the meal is a FILTER, not a rank - only dishes of the chosen meal are candidates,
+  // and the order runs over them. Two rescues stay, because emptying the screen is worse than a dish one meal over: the
+  // near meal answers when the chosen one cannot fill a page (3 cards), and the whole list stands when neither has anything
+  // (main ruling 2026-12-05).
+  const exact = list.filter((c) => mealRankOf(c.e, meal) === 0);
+  if (exact.length >= 3) return exact;
   if (!list.some((c) => mealRankOf(c.e, meal) <= 1)) return list;
   return list.filter((c) => mealRankOf(c.e, meal) <= 1);
 };
+/** One shape for every meal, on both paths (main 2026-12-08, QA measured lunch at 24 dishes over 8 pages while breakfast and
+ *  dinner stopped at 15 over 5): 3 cards a page, 15 dishes, 5 pages. The server never answers with more than this, and the
+ *  stove never holds more than this. */
+export const SERVED_MAX = 15;
+export const PAGE_SIZE = 3;
+
+/** The day's seed for the gentle rotation at the top of each band (Ibrahim via main 2026-12-08: the same ingredients must not
+ *  open with the same dish every day - «تحسسه ان البرنامج كل يوم فيه جديد» - while the bands, the family spread and
+ *  «غيّرهم» all still hold). Seed source is one line: the Cairo day plus the cook's own picks, so two visits an hour apart
+ *  look the same and tomorrow looks different. Swap this line if the owner ever asks for a per-session change instead. */
+export function serveSeed(meal: string | undefined, picks: readonly string[], now: Date = new Date(), open = 0): number {
+  const base = daySeed(now);
+  let h = base % 1000003;
+  // `open` is the phone's per-launch nonce (main 2026-12-08): a new open takes a new seed, a reload inside the same
+  // session keeps the one it started with, so the same open never re-shuffles under the cook.
+  const text = `${meal ?? 'any'}|${[...picks].sort().join(',')}|o${open}`;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) % 1000003;
+  return h;
+}
+
+/** Rotates the TOP of each band only (same meal rank, same missing count), never across a band boundary. A band's top `top`
+ *  dishes are shuffled by the day's seed, so the leader moves back a few places and the first three cards really differ from
+ *  yesterday; the rest of the band keeps the fit order. Deterministic: the same seed always gives the same order. */
+export function rotateBandTops<T>(list: T[], bandOf: (e: T) => string, seed: number, window = 8, slots = 2, recent?: ReadonlySet<string>): T[] {
+  const out = [...list];
+  let i = 0;
+  while (i < out.length) {
+    const band = bandOf(out[i]!);
+    let j = i;
+    while (j < out.length && bandOf(out[j]!) === band) j++;
+    if (recent) {
+      // whole-band rotation: every dish of the band gets a seeded key, recently served dishes sort last, nothing is
+      // pinned to a slot. Same seed = same order, so one open reads the same on every page and on a reload.
+      const seg = out.slice(i, j) as Array<T & { id?: string }>;
+      const key = (e: T & { id?: string }): number => {
+        let h = seed >>> 0;
+        const t = String(e.id ?? '');
+        for (let k = 0; k < t.length; k++) h = (h * 31 + t.charCodeAt(k)) >>> 0;
+        h = (h * 1664525 + 1013904223) >>> 0;
+        return (recent.has(String((e as { name?: string }).name ?? '')) ? 1 : 0) * 4294967296 + h;
+      };
+      seg.sort((a, b) => key(a) - key(b));
+      out.splice(i, j - i, ...seg);
+      i = j;
+      continue;
+    }
+    const len = Math.min(window, j - i);
+    if (len > 1 + slots) {
+      const head = out.slice(i, i + len);
+      // The best-fit dish of the band keeps its place (Ibrahim's approved design): only the two slots after it rotate, and
+      // only among the band's top `window`. Deterministic for one seed, so the same open looks the same on a reload.
+      let s0 = (seed ^ (band.length * 2654435761)) >>> 0;
+      const rest = head.slice(1);
+      const picked: T[] = [];
+      for (let k = 0; k < slots && rest.length; k++) {
+        s0 = (s0 * 1664525 + 1013904223) >>> 0;
+        picked.push(rest.splice(s0 % rest.length, 1)[0]!);
+      }
+      out.splice(i, len, head[0]!, ...picked, ...rest);
+    }
+    i = j;
+  }
+  return out;
+}
+
+/** The score the day's rotation groups by (Ibrahim via main 2026-12-08): the meal it belongs to, the missing items, the meal
+ *  fit, and - after 8 PM only - the speed of the dish. One number, so "similar dishes" is a real comparison. */
+export function servedScore(e: LibraryIndexEntry, meal: Context['mealType'], have: ReadonlySet<string>, fastFirst = false): number {
+  const missing = e.coreIds.filter((id) => !have.has(id)).length;
+  const speed = fastFirst ? Math.max(0, 60 - (e.min ?? 60)) / 10 : 0;
+  return 100 - mealRankOf(e, meal) * 30 - missing * 10 + mealFitScore(e, meal) + speed;
+}
+
+/** The served order both paths read: the final order, then the day's rotation inside each band, then the family spread inside
+ *  the first band. One function so the API and the phone cannot disagree. */
+export function serveOrder<T extends LibraryIndexEntry>(list: T[], meal: Context['mealType'], have: ReadonlySet<string>, seed: number, recent: readonly string[] = []): T[] {
+  // main 2026-12-08 (QA 7): at lunch and dinner the mains lead the page; a soup, a salad, a dip or a side forms its own band
+  // after them, so the rotation can no longer lift one above a main (a twelve-item fridge led with كوسة بالطماطم then شوربة).
+  const lightOf = (e: T): number => Number((meal === 'lunch' || meal === 'dinner') && ['soup', 'salad', 'dip', 'side'].includes(e.dishType ?? ''));
+  const bandOf = (e: T) => `${mealRankOf(e, meal)}|${e.coreIds.filter((id) => !have.has(id)).length}|${lightOf(e)}`;
+  const ordered = finalOrder(list, meal, have) as T[];
+  // Page one is the best three in the served order and never moves (Ibrahim via main 2026-12-08): the app has to look
+  // like it knows him. The only thing that touches it is the page-one family spread, which re-arranges those same three.
+  const head = spreadFamilies(ordered.slice(0, PAGE_ONE), (e) => e.coreIds.filter((id) => !have.has(id)).length);
+  // From the fourth dish on, every open draws a fresh order from the WHOLE band - not the band's top eight - and dishes
+  // this device was served recently go last (main 2026-12-08).
+  const tail = rotateBandTops(ordered.slice(PAGE_ONE), bandOf, seed, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, new Set(recent));
+  return [...head, ...tail];
+}
+
+/** The final order the cook reads (Ibrahim via main 2026-12-08, then simplified to three keys the same day): the meal he
+ *  chose first (then the near meal, then the far one), then the fewest missing core items (0, then 1, then 2), then the
+ *  better fit for that meal (mealFitScore). Nothing else - no picks used, no minutes, no icon rank. Ties keep the order
+ *  they arrived in (Array#sort is stable), so the same fridge reads the same way every time. */
+export function finalOrder(list: LibraryIndexEntry[], meal: Context['mealType'], have: ReadonlySet<string>): LibraryIndexEntry[] {
+  const key = (e: LibraryIndexEntry) => ({
+    meal: mealRankOf(e, meal),
+    missing: e.coreIds.filter((id) => !have.has(id)).length,
+    fit: mealFitScore(e, meal),
+  });
+  const ks = new Map(list.map((e) => [e, key(e)] as const));
+  return [...list].sort((a, b) => {
+    const x = ks.get(a)!, y = ks.get(b)!;
+    return x.meal - y.meal || x.missing - y.missing || y.fit - x.fit;
+  });
+}
+/** item 4 (Ibrahim via main 2026-12-08): the first three cards come from three different dish families (dishType), so the
+ *  row never shows three stews. When the list holds fewer than three families the rest keeps its order and the row fills
+ *  the usual way - nothing is invented and nothing is dropped. */
+/** Ingredients that are in everything, so they never name a dish's family (main 2026-12-08, Ibrahim's rule): بطاطس بالصلصة
+ *  is a بطاطس dish, not a طماطم one, and فول بالطماطم والكزبرة is a فول dish. Core ids, from the taxonomy. */
+const PAGE_ONE = 3;
+const COMMON_CORE_IDS: ReadonlySet<string> = new Set(['onion', 'garlic', 'tomato', 'oil', 'ghee', 'salt', 'spices', 'water']);
+/** The ingredients a dish is actually built from: its core without the ones that are in everything. */
+const mainCores = (e: LibraryIndexEntry): Set<string> => new Set((e.coreIds ?? []).filter((id) => !COMMON_CORE_IDS.has(id)));
+
+export function spreadFamilies<T extends LibraryIndexEntry>(list: T[], _tierOf: (e: T) => number = () => 0, n = 3): T[] {
+  if (list.length < 2) return list;
+  // Ibrahim's rule (via main 2026-12-08): the family spread is page one only. «تكرار العيلة يكون في أول صفحة بس.
+  // يعني أول صفحة بس ما يكونش فيها تكرار لنفس الطبق اللي بعد كده عادي.» So the first page's cards are re-arranged so no
+  // main ingredient repeats inside it, and every later page keeps the served order untouched.
+  const head = list.slice(0, n);
+  const rest = list.slice(n);
+  const out: T[] = [];
+  const first = head.shift()!;
+  out.push(first);
+  const seen = new Set(mainCores(first));
+  while (head.length) {
+    let at = head.findIndex((e) => { const m = mainCores(e); return ![...m].some((id) => seen.has(id)); });
+    if (at === -1) at = 0;
+    const next = head.splice(at, 1)[0]!;
+    for (const id of mainCores(next)) seen.add(id);
+    out.push(next);
+  }
+  return [...out, ...rest];
+}
 /** Exclusion key: the name with punctuation and brackets dropped. The client sends back the names it was served, and
  *  sanitizeName strips brackets, so «أرز كون بويو (أرز أصفر بالفراخ)» came back as «أرز كون بويو أرز أصفر بالفراخ» and the
  *  dish was served again on the next «غيرهم» (QA step 3, exhaustion). */
@@ -324,7 +489,6 @@ export function diversify(ranked: Cand[], limit: number, avoidTypes: Set<string>
  *  dishes and none of them is tagged dinner). The ranking still prefers dishes that fit the meal. */
 const MIN_POOL = 1;
 const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, hearty = false): LibraryIndexEntry[] => {
-  const excluded = new Set(ctx.excluded.map(exclusionKey));
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   // A sweet is never offered for غدا or عشا, not even when the pool widens to other meals: «دقيق» for lunch used to come
   // back with شباكية. A pick that NAMES the sweet is an explicit ask and is honoured (the cook typed كنافة).
@@ -336,6 +500,7 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   // brings it into a meal pool or the fridge flow (namesSweet/typed stay for reference, they decide nothing now).
   const namedSweet = (_e: LibraryIndexEntry): boolean => false;
   const have = haveSet(ctx);
+  const excluded = new Set(ctx.excluded.map(exclusionKey));
   // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
   const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!sweetLike(e) || sweetOk || namedSweet(e)));
   // a named sweet also overrides the meal tag: كنافة typed at lunch is the cook's ask, not a lunch idea
@@ -585,7 +750,7 @@ const namedPicks = (name: string, sel: ReadonlySet<string>): number => {
 
 /** LIBRARY_MULTI=1 (default off): every strong match (diversified, best first) followed by the near misses (1-2 core items missing,
  *  fewest missing first). Same pool, ranking and meal fit as matchLibrary/closestLibrary. */
-export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, strongLimit = 8, nearLimit = 6, prefs?: PrefFlags): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; dropped: string[] } {
+export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, strongLimit = 8, nearLimit = 6, prefs?: PrefFlags, exactOrder = false): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; dropped: string[] } {
   const have = haveSet(ctx);
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const makeCands = (hearty: boolean): Cand[] => pool(ctx, index, serveUnreviewed, hearty)
@@ -597,8 +762,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // Owner-approved 2026-12-05: «سفرة» holds on every list, but when nothing fits it is dropped out loud (the screen says
   // «مفيش سفرة بالمكونات دي، دي أقرب حاجة») instead of answering with an empty screen.
   // main 2026-12-06: the heartyDropped fallback is gone with the filter that needed it.
-  const seed = daySeed();
-  // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
+  // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds)
   const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
   const proteins = pickedProteins(sel);
   // main 2026-12-06: the block is about the protein the cook NAMED. `sel` also carries the swap family (minced_beef brings
@@ -613,7 +777,9 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     const has = (c: Cand): number => Number((c.e.allIds ?? c.e.coreIds).some((id) => blockProteins.includes(id)));
     return [...list].sort((a, b) => has(b) - has(a));
   };
-  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e)).sort((a, b) => (sel.size >= 2 ? b.used - a.used : 0));
+  // main 2026-12-08: no day rotation on the served list any more - variety is what «غيّرهم»'s excludedRecipeNames is for,
+  // and a rotation made the same fridge read differently on two days for no reason the cook could see.
+  let strong = rank(cands.filter((c) => c.missing === 0), ctx).sort((a, b) => starterFirst(a.e) - starterFirst(b.e)).sort((a, b) => (sel.size >= 2 ? b.used - a.used : 0));
   // Near misses: fewest missing first, then the dish that actually uses this cook's picks (scoreDish), so a
   // big pick is never answered with a dish that ignores it just because that dish is long (main 2026-12-03).
   const scoreOf = (e: LibraryIndexEntry) => scoreDish(e, have, sel).score;
@@ -625,9 +791,12 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // owner 2026-12-05, via main: the ladder stays exactly as it is - ready, then one missing, then two - and meal fit is
   // only the tiebreaker inside each step: the famous dish of this meal first, then the course order, then the coverage
   // score the screen already showed. A famous dish never jumps a step, and the AI suggestions are untouched.
-  const byZone = (a: Cand, b: Cand): number => zoneOf(a.missing) - zoneOf(b.missing) || Number(!spreadFit(a.e, ctx.mealType)) - Number(!spreadFit(b.e, ctx.mealType)) || iconRank(b.e.id) - iconRank(a.e.id) || courseRank(ctx.mealType ?? 'any', a.e.dishType) - courseRank(ctx.mealType ?? 'any', b.e.dishType) || b.coverage - a.coverage || (sel.size >= 2 ? b.used - a.used : 0) || (zoneOf(a.missing) === 2 ? a.missing - b.missing : 0);
+  // main 2026-12-08: the first key is the missing COUNT, not the zone - a dish missing one item always reads before a
+  // dish missing two, whatever else it scores. zoneOf stays for the label the screen shows. The old tail
+  // `zoneOf(a.missing) === 2 ? a.missing - b.missing : 0` was dead (inside a zone the counts were already equal).
+  const byZone = (a: Cand, b: Cand): number => a.missing - b.missing || conditionalDish(a.e.id) - conditionalDish(b.e.id) || Number(!spreadFit(a.e, ctx.mealType)) - Number(!spreadFit(b.e, ctx.mealType)) || iconRank(b.e.id) - iconRank(a.e.id) || courseRank(ctx.mealType ?? 'any', a.e.dishType) - courseRank(ctx.mealType ?? 'any', b.e.dishType) || b.coverage - a.coverage || (sel.size >= 2 ? b.used - a.used : 0);
   // missing 1-2 only: a dish missing 3+ is never served from the library (owner ruling 2026-12-04: «شلت منطقة ٣+»)
-  let near = rankForDay(cands.filter((c) => c.missing > 0 && c.missing <= 2), ctx, seed)
+  let near = rank(cands.filter((c) => c.missing > 0 && c.missing <= 2), ctx)
     .sort((a, b) => starterNear(a.e) - starterNear(b.e) || scoreOf(b.e) - scoreOf(a.e) || proteinOf(b.e) - proteinOf(a.e) || a.missing - b.missing)
     .sort(byZone); // zones first (stable): 1 missing, then 2; the order above holds inside each zone
   strong = narrowToMeal(strong, ctx.mealType);
@@ -734,7 +903,12 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // first page: one of each near-duplicate group. Later pages: a dish that duplicates one ALREADY SHOWN stays suppressed, but dishes that only
   // resemble each other are all served in zone order, so a sibling can never return one per page (a «ready» dish after near ones).
   const paged = shownBefore.length > 0;
-  const notShown = (c: Cand): boolean => !shownBefore.some((x) => x.id === c.e.id || sameDish(x, c.e));
+  // main 2026-12-08 (Ibrahim, via main): a dish already shown is never HIDDEN, only pushed below the ones he has not seen
+  // («الرجوع يوريه أطباق مختلفة من غير ما يخفي أطباق خالص»). This is what emptied the fridge: a four-item fridge has a pool of
+  // fifteen dishes, the client sends every shown name back, and the paged path filtered them out (live: 15 with an empty
+  // exclusion list, 5 with the fifteen shown names in it).
+  const isShown = (c: Cand): boolean => shownBefore.some((x) => x.id === c.e.id || sameDish(x, c.e));
+  const shownLast = (list: Cand[]): Cand[] => [...list].sort((a, b) => Number(isShown(a)) - Number(isShown(b)));
   // the protein block is applied last, and again after diversify: diversify spreads dish families, which would otherwise put
   // a beef kفتة below a soup just because the beef family was already represented (owner: never interleaved).
   const proteinBlockE = <T extends LibraryIndexEntry>(list: T[]): T[] => {
@@ -743,9 +917,13 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
     return [...list].sort((a, b) => has(b) - has(a));
   };
   strong = proteinBlock(strong); near = proteinBlock(near);
-  const strongOut = proteinBlockE(paged ? diversify(strong.filter(notShown), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit));
+  const strongOut = proteinBlockE(paged ? diversify(shownLast(strong), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit));
   seen.length = 0; shownBefore.forEach((e) => seen.push(e)); strongOut.forEach((e) => seen.push(e));
-  const nearOut = proteinBlockE(paged ? near.filter(notShown).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e));
+  // main 2026-12-08: the near cut belongs AFTER the final order, not before it (a dish cut here could never rise).
+  // exactOrder hands the caller the whole deduped set; the caller slices once the comparator has run.
+  const nearOut = exactOrder
+    ? proteinBlockE((paged ? shownLast(near) : dedupeSimilar(near, (c) => c.e, seen, better)).map((c) => c.e))
+    : proteinBlockE(paged ? shownLast(near).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e));
   return { strong: strongOut, near: nearOut, dropped };
 }
 
@@ -772,8 +950,8 @@ export async function loadLibraryDish(env: Env, id: string, hook?: Record<string
     let raw: string | null | undefined;
     if (hook && id in hook) raw = JSON.stringify(hook[id]);
     else {
-      if (meta?.batch) { const b = await readBatch(env.QUOTA_KV, meta.batch); if (b && id in b) raw = JSON.stringify(b[id]); }
-      if (!raw) raw = await env.QUOTA_KV?.get(libraryKvKey(id));
+      if (meta?.batch) { const b = await readBatch((globalThis as any).__wrapKV(env.QUOTA_KV), meta.batch); if (b && id in b) raw = JSON.stringify(b[id]); }
+      if (!raw) raw = await (globalThis as any).__wrapKV(env.QUOTA_KV)?.get(libraryKvKey(id));
       if (!raw && env.ASSETS) {
         const res = await env.ASSETS.fetch(new Request(`https://assets.library/library/dish/${encodeURIComponent(id)}.json`));
         if (res.ok) raw = await res.text();
@@ -831,12 +1009,13 @@ export async function loadClosestDishes(env: Env, entries: LibraryIndexEntry[], 
   const out: Recipe[] = [];
   for (const e of entries) {
     const r = await loadLibraryDish(env, e.id, hook, e);
+    const mine = have;
     if (r) {
       out.push({
         ...r,
         matchStatus: 'needs_small_addition',
-        matchedIngredients: e.coreIds.filter((id) => have.has(id)),
-        optionalAdditions: missingLabels(e, have),
+        matchedIngredients: e.coreIds.filter((id) => mine.has(id)),
+        optionalAdditions: missingLabels(e, mine),
       });
     }
   }
@@ -910,7 +1089,7 @@ export function libraryHasMore(ctx: Context, index: LibraryIndexEntry[], serveUn
   const seen = alsoSeen.filter((n) => !!n && !!n.trim());
   const c2: Context = { ...ctx, excluded: [...ctx.excluded, ...seen] };
   try {
-    const m = multiLibrary(c2, index, serveUnreviewed, 8, 6, prefs);
+    const m = multiLibrary(c2, index, serveUnreviewed, 9, 6, prefs); // 9 + 6 = SERVED_MAX (15): a first round is never one dish short of the cap
     if (m.strong.length || m.near.length) return true;
     if (dishNameLibrary(c2, index, serveUnreviewed, 1).length) return true;
     // closest/thin dishes (3+ missing) no longer count as «more»: past ready and missing 1-2 the next press is a

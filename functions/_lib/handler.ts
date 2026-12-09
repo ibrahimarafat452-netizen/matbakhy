@@ -5,9 +5,8 @@ import { runChain } from './chain';
 import { generateRequestSchema, buildContext, type GenerateResponse, type Context, type Recipe } from './engine';
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
-import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore } from './library';
-import { rankDishes } from './scoring';
+import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve, utcDayKey } from './quota';
+import { finalOrder, spreadFamilies, serveSeed, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore } from './library';
 import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
 import { ProviderHealth } from './state';
@@ -78,8 +77,8 @@ async function bumpChallengeFailure(env: Env, ts: number, kind: string): Promise
     chalPending.clear();
     for (const [kind2, n] of entries) {
       const key = `m:chal:${kind2}:${day}`;
-      const cur = Number(await env.QUOTA_KV?.get(key)) || 0;
-      await env.QUOTA_KV?.put(key, String(cur + n), { expirationTtl: 3 * 86400 });
+      const cur = Number(await (globalThis as any).__wrapKV(env.QUOTA_KV)?.get(key)) || 0;
+      await (globalThis as any).__wrapKV(env.QUOTA_KV)?.put(key, String(cur + n), { expirationTtl: 3 * 86400 });
     }
   } catch {
     /* metric must never break the response */
@@ -92,12 +91,13 @@ async function bumpChallengeFailure(env: Env, ts: number, kind: string): Promise
 // An isolate that is recycled can lose up to 19 counts: treat the figure as a slight undercount.
 let kvwPending = 0;
 function countKvWrites(env: Env, ts: number): Env {
-  const kv = env.QUOTA_KV;
+  const kv = (globalThis as any).__wrapKV(env.QUOTA_KV);
   if (!kv) return env;
   const key = `m:kvw:${new Date(ts + 2 * 3600_000).toISOString().slice(0, 10)}`;
   return {
     ...env,
     QUOTA_KV: {
+      __kvwrapped: true,
       get: (k: string) => kv.get(k),
       delete: (k: string) => kv.delete(k),
       put: async (k: string, v: string, o?: { expirationTtl?: number }) => {
@@ -109,7 +109,7 @@ function countKvWrites(env: Env, ts: number): Env {
         return kv.put(k, v, o);
       },
     },
-  };
+  } as unknown as Env;
 }
 
 export async function handleGenerate(request: Request, rawEnv: Env, deps: HandleDeps = {}): Promise<Response> {
@@ -217,59 +217,45 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         // first page: 8 ready + 6 near (unchanged). A «غيّرهم» press (names already shown are excluded) walks the REST of the ordered list:
         // whatever is still ready first, then missing 1-2. The 3+ tier is cancelled (owner ruling 2026-12-04): past that, the next press is Sundus.
         const paging = (clean.excludedRecipeNames?.length ?? 0) > 0;
-        const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', paging ? 14 : 8, paging ? 14 : 6, clean.preferences);
+        const nearLimit = paging ? 14 : 6;
+        // exactOrder (main 2026-12-08): the whole deduped near set comes back, because the cut belongs AFTER the final order,
+        // not before it - a dish cut inside the library could never rise to the place the comparator gives it.
+        const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', paging ? 14 : 9, nearLimit, clean.preferences, true);
         if (m.dropped.length) prefsDropped = m.dropped;
-        // Order the served set the way a cook reads it (main 2026-12-03): dishes that use the most of this pick
-        // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
-        const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
-        const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
-        const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
-        // Main decision 2026-12-05 (QA): one dish per pick wins over a second dish of the same pick. The first dish stays
-        // first; for every pick it does not already answer, the best READY dish of that pick moves up. Ready only, so a near
-        // miss never displaces a dish the cook can cook now, and the zone order above still decides which dish is best.
-        const spreadReady = (list: typeof ordered): typeof ordered => {
-          if (picks.size < 2 || list.length < 2) return list;
-          const idsOf = (e: (typeof ordered)[number]) => e.allIds ?? e.coreIds;
-          const readyIds = new Set(m.strong.map((e) => e.id));
-          const out: typeof ordered = [list[0]!];
-          const used = new Set<string>([list[0]!.id]);
-          const covered = new Set(idsOf(list[0]!).filter((id) => picks.has(id)));
-          for (const p of [...picks]) {
-            if (covered.has(p)) continue;
-            // the best ready dish of the pick; when the pick has no ready dish at all, its best near miss still gets a place
-            const readyOne = list.find((e) => !used.has(e.id) && readyIds.has(e.id) && idsOf(e).includes(p));
-            const next = readyOne ?? list.find((e) => !used.has(e.id) && idsOf(e).includes(p));
-            if (next) { out.push(next); used.add(next.id); for (const id of idsOf(next)) if (picks.has(id)) covered.add(id); }
-          }
-          return out.concat(list.filter((e) => !used.has(e.id)));
-        };
-        // main 2026-12-06 (the user's own spec, via main): one stable sort on the FINISHED list, so the spread above can never
-        // leave the groups interleaved (a near miss hoisted into the ready block) and a dish that really carries the pick's
-        // protein leads its group on grams, not on a yes/no. Grouping first (missing ascending), then protein grams descending,
-        // then picks used descending, then minutes ascending. Equal keys keep the spread's order (Array#sort is stable).
+        // Ibrahim via main 2026-12-08: ONE comparator for the final order, replacing the zoneSort assembly and settle():
+        // mealRankOf, then the missing count (0, then 1, then 2), then mealFitScore (finalOrder, library.ts): three keys.
+        // No day rotation: «غيّرهم» is what variety is for.
         const have = haveSet(ctx);
-        const settle = (list: typeof ordered): typeof ordered => {
-          const key = (e: (typeof ordered)[number]) => {
-            const m = e.coreIds.filter((id) => !have.has(id)).length;
-            const u = (e.allIds ?? e.coreIds).filter((id) => picks.has(id)).length;
-            return { m, u, pg: e.pg ?? 0, min: e.min ?? 0 };
-          };
-          const ks = new Map(list.map((e) => [e, key(e)]));
-          return [...list].sort((a, b) => {
-            const x = ks.get(a)!, y = ks.get(b)!;
-            return x.m - y.m || y.pg - x.pg || y.u - x.u || x.min - y.min;
-          });
-        };
-        const servedOrder = settle(spreadReady(ordered));
+        // the day's seed for the gentle rotation (serveSeed, library.ts): same day + same picks = same order
+        const seedToday = serveSeed(ctx.mealType, ctx.selected.map((s) => s.key), new Date(now()));
+        const missOf = (e: LibraryIndexEntry): number => e.coreIds.filter((id) => !have.has(id)).length;
         const strongIds = new Set(m.strong.map((e) => e.id));
+        const served: LibraryIndexEntry[] = [];
+        let nearKept = 0;
+        for (const e of finalOrder([...m.strong, ...m.near], ctx.mealType, have)) {
+          if (strongIds.has(e.id)) { served.push(e); continue; }
+          if (nearKept < nearLimit) { served.push(e); nearKept++; }
+        }
+        // main 2026-12-08 (Ibrahim, via main): on a thin ready level (under ten ready dishes) ONE near miss joins the first
+        // five, picked by the day's seed, so a fixed fridge is not stuck with the same ready dishes for ever. Exactly one,
+        // and the level order resumes after it. A full lift of the level was the wrong design (it broke the level order).
+        const readyOnPage = served.filter((e) => missOf(e) === 0).length;
+        if (readyOnPage < 10) {
+          const nearIdx = served.findIndex((e) => missOf(e) === 1);
+          if (nearIdx >= 5) {
+            const [near] = served.splice(nearIdx, 1);
+            served.splice(Math.min(1 + (seedToday % 4), 4), 0, near!);
+          }
+        }
+        // item 4: the first three cards come from three different families; everything after them keeps the order above
+        const servedOrder = spreadFamilies(served);
         const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);
-        // the served order is the order the cook reads: a near miss that answers an uncovered pick sits where the spread
-        // put it, not after every ready dish (main 2026-12-05)
+        // the served order is the order the cook reads: the first page and the «غيّرهم» pages alike
         const byId = new Map([...strongDishes, ...nearDishes].map((r) => [r.id, r] as const));
         const orderedAll = servedOrder.map((e) => byId.get(e.id)).filter((r): r is Recipe => !!r);
-        const all = !paging && orderedAll.length ? orderedAll : [...strongDishes, ...nearDishes]; // paging keeps the ready-first zone order
-        if (all.length) { libraryHit = all[0]!; libraryMore = all.slice(1); } else libraryHit = null; // nothing fits the chips (or «سفرة»): no lighter or unfit dish sneaks in
+        const all = orderedAll.length ? orderedAll : [...strongDishes, ...nearDishes];
+        if (all.length) { libraryHit = all[0]!; libraryMore = all.slice(1); } else libraryHit = null; // nothing fits the chips (or «سفرة»): no lighter or unfit dish sneaks in // nothing fits the chips (or «سفرة»): no lighter or unfit dish sneaks in
       }
       // Nothing matched on ingredients: the cook may have typed a DISH name («سمبوسه», «سمبوسك», «محشى»). Answer with
       // the reviewed dish of that name before any provider is asked, so a typo can never become a fabricated plate.
@@ -351,7 +337,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       }
       if (!dishes || !dishes.length) return null;
       if (!libraryBurstGate(device.id, env, now())) return fail('RATE_LIMITED', 429, { reason: 'BURST', hint: t.api.burstHint });
-      const body: GenerateResponse = { recipes: dishes, metadata: { model, attempts: 0, requestId, challengeFallback: true, ...(dishNotInLibrary ? { dishNotInLibrary: true } : {}) }, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()) };
+      const body: GenerateResponse = { recipes: dishes, metadata: { model, attempts: 0, requestId, challengeFallback: true, ...(dishNotInLibrary ? { dishNotInLibrary: true } : {}) }, quota: await quotaInfo((globalThis as any).__wrapKV(env.QUOTA_KV), device.id, env, now()) };
       log('generate', { requestId, outcome: 'ok', provider: model, reason: 'challenge-fallback', ms: now() - started });
       return json(body, 200, headers);
     } catch (e) {
@@ -391,9 +377,10 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       if (diag) await bumpChallengeFailure(env, now(), `code-${diag}`);
       const local = await challengeFallback();
       if (local) return local;
-      // With the dish AI off the check guards nothing that can spend: answer through the normal "nothing fits" path instead of
-      // sending the cook to a human-check error they can never clear (owner/QA 2026-12-05). With the AI on this stays a 403.
-      if (env.DISH_AI_ENABLED !== '1') return null;
+      // main 2026-12-08 (Ibrahim, via main): a failed check buys nothing - no generation, no write. This used to return null
+      // when DISH_AI_ENABLED !== '1', so a request with a wrong or missing token walked on to reserve() (3 KV writes, one of
+      // the device's day) and then to the provider chain. It is a 403 in every configuration now; the library fallback above
+      // is still tried first, and that path costs no quota and no writes.
       return fail('CHALLENGE_REQUIRED', 403, { hint: t.api.turnstileHint });
     }
   }
@@ -401,8 +388,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   };
   if (!(libraryHit && !libraryCountsQuota)) { const denied = await challenge(); if (denied) return denied; }
   const r = libraryHit && !libraryCountsQuota
-    ? { ok: true as const, quota: await quotaInfo(env.QUOTA_KV, device.id, env, now()), refund: async () => {} }
-    : await reserve(env.QUOTA_KV, device.id, ip, env, now(), { burstCounted: true });
+    ? { ok: true as const, quota: await quotaInfo((globalThis as any).__wrapKV(env.QUOTA_KV), device.id, env, now()), refund: async () => {} }
+    : await reserve((globalThis as any).__wrapKV(env.QUOTA_KV), device.id, ip, env, now(), { burstCounted: true });
   if (!r.ok) {
     const closest = invent ? null : await serveClosest();
     if (closest) {
@@ -457,9 +444,23 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   }
 
   const providers = deps.providers ?? buildProviders(env);
-  const health = deps.health ?? new ProviderHealth(env.QUOTA_KV, now);
+  const health = deps.health ?? new ProviderHealth((globalThis as any).__wrapKV(env.QUOTA_KV), now);
   const chainEvents: Record<string, unknown>[] = [];
-  const chainResult = await runChain(providers, { request: clean, ctx, count: invent ? 1 : clean.count, env, health, now, budgets: deps.budgets ?? (dishMode ? { perProviderMs: 7_000, overallMs: 14_000 } : undefined), maxAttempts: deps.maxAttempts, onEvent: (e) => chainEvents.push(e) });
+  // main 2026-12-08 (Ibrahim, via main): a failed generation costs 9 KV writes and is NOT charged to the generation cap,
+  // so a provider outage can spend the day's budget on failures alone. After FAIL_DAILY_CAP failures in a UTC day the app
+  // stops calling providers and answers from the library only (the closest path below); the counter is bumped on every
+  // chain failure. Default 30: at 9 writes each that is 270 of the 1,000, which keeps a bad day inside the budget.
+  const failKey = `f:g:${utcDayKey(now())}`;
+  const failCap = Math.max(0, Number(env.FAIL_DAILY_CAP ?? 30) || 30);
+  const failsToday = Number((await env.QUOTA_KV?.get(failKey)) ?? 0) || 0;
+  const failCapped = !invent && failsToday >= failCap;
+  if (failCapped) console.warn(JSON.stringify({ event: 'generate_fail_cap', requestId, fails: failsToday, cap: failCap }));
+  const chainResult = failCapped
+    ? { ok: false as const, code: 'AI_UNAVAILABLE' as const, attempts: 0 }
+    : await runChain(providers, { request: clean, ctx, count: invent ? 1 : clean.count, env, health, now, budgets: deps.budgets ?? (dishMode ? { perProviderMs: 7_000, overallMs: 14_000 } : undefined), maxAttempts: deps.maxAttempts, onEvent: (e) => chainEvents.push(e) });
+  if (!chainResult.ok && !failCapped && !invent) {
+    try { await env.QUOTA_KV?.put(failKey, String(failsToday + 1), { expirationTtl: 2 * 86400 }); } catch { /* counting must never break a request */ }
+  }
   // Belt and braces for the mock: even if some path built one, a fabricated dish never reaches a cook outside test/dev.
   const mockLeak = chainResult.ok && chainResult.model === 'mock-fixtures' && env.APP_ENV !== 'test' && env.APP_ENV !== 'dev';
   if (mockLeak) console.error('refusing mock recipes outside test/dev: library only');
@@ -472,7 +473,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   try {
     // lean KV mode: a successful single-attempt run is logged about 1 time in 20 (free KV: 1,000 writes/day); failures and retries always
     const skipLog = env.QUOTA_LEAN === '1' && result.ok && result.attempts <= 1 && Math.random() > 0.05;
-    if (!skipLog) await env.QUOTA_KV?.put(result.ok ? 'chainlog:lastok' : 'chainlog:lastfail', JSON.stringify(chainEvidence), { expirationTtl: 86400 });
+    if (!skipLog) await (globalThis as any).__wrapKV(env.QUOTA_KV)?.put(result.ok ? 'chainlog:lastok' : 'chainlog:lastfail', JSON.stringify(chainEvidence), { expirationTtl: 86400 });
   } catch {
     // KV out of daily writes or unbound: the evidence still has to reach the logs. Staging hit 1,428 writes on
     // 2026-12-03 (free tier: 1,000/day) and every chainlog put failed silently, so two live chain failures left no
@@ -495,6 +496,12 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     // End of a swap session (the cook already holds dishes, the library is dry and the AI cannot add one): an expected
     // "nothing left", a 422 like every other empty answer, so monitoring does not count the end of the pool as a 5xx.
     if (!invent && (clean.excludedRecipeNames?.length ?? 0) > 0 && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') return fail('NO_VALID_RECIPES', 422, { hint: t.api.noValidHint });
+    // main 2026-12-08 (Ibrahim, via main): two different problems, two different messages. A library that holds nothing for
+    // these ingredients is «مفيش أكلة بالمكونات دي» (NO_VALID_RECIPES, 422) - even when there is no provider around to try,
+    // because the emptiness is the library's answer, not a failure. A provider that was really TRIED and failed is a busy
+    // service (AI_UNAVAILABLE, 503). The cook must not read "no dish" as a server error, nor a down service as "no dish".
+    const libraryAnswered = env.LIBRARY_ENABLED === '1' && libraryIndex.length > 0;
+    if (libraryAnswered && result.attempts === 0) return fail('NO_VALID_RECIPES', 422, { hint: t.api.noValidHint });
     const status = result.code === 'NO_VALID_RECIPES' ? 422 : result.code === 'AI_TIMEOUT' ? 504 : 503;
     return fail(result.code, status, { hint: result.code === 'NO_VALID_RECIPES' ? t.api.noValidHint : t.api.retryHint });
   }
@@ -506,7 +513,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // with LIBRARY_MULTI=1 writes nothing; "1" forces it on, "0" forces it off. Each stored dish costs 1 KV write plus 1 for the index.
   const intakeOn = env.LIBRARY_INTAKE !== undefined ? env.LIBRARY_INTAKE === '1' : env.LIBRARY_MULTI !== '1';
   if (!dishMode && env.LIBRARY_ENABLED === '1' && intakeOn) {
-    try { await intakeLibrary(env.QUOTA_KV, libraryIndex, result.recipes, now()); } catch { /* intake is best-effort */ }
+    try { await intakeLibrary((globalThis as any).__wrapKV(env.QUOTA_KV), libraryIndex, result.recipes, now()); } catch { /* intake is best-effort */ }
   }
 
   const quota = { ...r.quota };
