@@ -204,13 +204,13 @@ export default function Cooking() {
     <div className="relative flex h-dvh flex-col overflow-hidden bg-olive text-cream">
       {UX2 && <><img src="/art/scene/scene-stove-2x.webp" alt="" aria-hidden draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" /><div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'linear-gradient(rgba(38,18,4,.78), rgba(38,18,4,.7) 55%, rgba(38,18,4,.82))' }} /></>}
       <div className="pointer-events-none absolute inset-y-0 start-0 w-12 overflow-hidden" style={{ maskImage: 'linear-gradient(to right, black, transparent)', WebkitMaskImage: 'linear-gradient(to right, black, transparent)' }} aria-hidden><TilePattern id="cook-tile" opacity={0.06} size={64} /></div>
-      <header className="relative z-10 px-4 pt-3">
+      <header className={`relative z-10 px-4 pt-3${done && showRating ? ' hidden' : ''}`}>
         {/* interface review 2026-12-04: the dish name was truncated to «فلفل ش…» between the counter and «المكونات».
             Two rows now: the title owns its line at 17/700, then the step counter and the ingredients pill. */}
         <div className="flex items-center gap-2">
           {/* QA round 9 (via main 2026-12-05): cooking is over on the rating and summary screens and the dish is already in
               the notebook, so X leaves straight away - «تخرج من الطبخ؟» only makes sense mid-cook. */}
-          <IconButton label={S.cook.exit} onClick={() => (done ? (UX2 ? nav(-1) : nav(`/recipe/${recipe.id}`, { replace: true })) : setExit(true))} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
+          <IconButton label={S.cook.exit} onClick={() => (done ? (UX2 ? nav('/stove', { replace: true }) : nav(`/recipe/${recipe.id}`, { replace: true })) : setExit(true))} className="text-cream hover:bg-cream/10"><X size={24} aria-hidden /></IconButton>
           {/* one share control, right beside close in the top bar (QA 2026-12-04: the one beside the preview title read as a stray glyph on the name) */}
           {isDishLinkId(recipe.id) && <IconButton label={S.common.share} onClick={() => void shareDish()} className="text-cream hover:bg-cream/10"><Share2 size={22} aria-hidden /></IconButton>}
           {/* main 2026-12-05: a dish opened from المفضلة or from a /d/<id> link lands on this page, so it has to be
