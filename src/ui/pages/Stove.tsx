@@ -348,6 +348,25 @@ export default function Stove() {
       cards.forEach((c) => { c.style.minHeight = ''; });
       const max = Math.max(...cards.map((c) => c.offsetHeight));
       cards.forEach((c) => { c.style.minHeight = `${max}px`; });
+      // main 2026-12-10 (Ibrahim): a card contains its own text, always. Measure the deepest thing inside each card against
+      // the card's inner floor (its bottom padding edge); a card whose content reaches past that floor grows by the
+      // overflow, and the row re-equalises to the new tallest. So no copy, font or screen size can print text outside a
+      // card's border - not by a line and not by a pixel.
+      let grown = 0;
+      cards.forEach((c) => {
+        const cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+        const floor = cr.bottom - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth);
+        let deepest = 0;
+        c.querySelectorAll<HTMLElement>('*').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.height > 0 && r.width > 0) deepest = Math.max(deepest, r.bottom);
+        });
+        if (deepest > floor) {
+          c.style.minHeight = `${Math.round(c.offsetHeight + Math.ceil(deepest - floor))}px`;
+          grown = Math.max(grown, c.offsetHeight);
+        }
+      });
+      if (grown) cards.forEach((c) => { c.style.minHeight = `${grown}px`; });
       // main 2026-12-10 (Ibrahim): the note strips - the «صحي» chip row, «ناقصك …» and the empty-chips line - own a band at
       // the top of the stage. The cards are anchored to the pots from below, so a taller card (or a smaller screen) pushes a
       // card's top up into that band. Measure the band's floor and the row's ceiling here, and drop the cards by the overlap:

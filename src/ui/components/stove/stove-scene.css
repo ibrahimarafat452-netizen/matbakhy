@@ -43,7 +43,7 @@
   /* owner 2026-12-05: no fixed height and no line clamp. The name takes every line it needs and the row is equalised
      to its tallest card in JS, so the cards stay level without cutting a single name. */
   box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
-  border:2.5px solid #E3B96B;border-radius:16px;padding:7px 7px 8px;text-align:center;
+  border:2.5px solid #E3B96B;border-radius:16px;padding:7px 7px 12px;text-align:center;
   box-shadow:0 6px 16px rgba(60,30,8,.3);cursor:pointer;font:inherit;
   transition:border-color .15s;animation:stove-bob2 3.2s ease-in-out infinite}
 .stove-stage .dish-pos:nth-child(2) .dish{animation-delay:.5s}
