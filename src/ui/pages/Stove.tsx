@@ -325,7 +325,7 @@ export default function Stove() {
   const shownN = shownIdx.length;
   const groupW = shownN * CARD_W + Math.max(0, shownN - 1) * CARD_GAP;
   const slotLeft = (i: number) => Math.round((stageW - groupW) / 2 + i * (CARD_W + CARD_GAP));
-  const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}`;
+  const cls = `stove-stage${immersive ? ' imm-on' : ''}${sel !== null ? ' zoom' : ''}${cooking ? ' cooking' : ''}${filtersOpen ? ' filters-on' : ''}`;
   const showRating = done && ratingEligible && !ratingDismissed;
   // owner 2026-12-05: the cards sit in their own absolutely positioned slots, so nothing makes them equal by itself.
   // Measure the tallest card in the row and give every card that height: a level row with no name cut and no fixed number.
@@ -348,12 +348,25 @@ export default function Stove() {
       cards.forEach((c) => { c.style.minHeight = ''; });
       const max = Math.max(...cards.map((c) => c.offsetHeight));
       cards.forEach((c) => { c.style.minHeight = `${max}px`; });
+      // main 2026-12-10 (Ibrahim): the note strips - the «صحي» chip row, «ناقصك …» and the empty-chips line - own a band at
+      // the top of the stage. The cards are anchored to the pots from below, so a taller card (or a smaller screen) pushes a
+      // card's top up into that band. Measure the band's floor and the row's ceiling here, and drop the cards by the overlap:
+      // no strip ever crosses a card, at any screen size, whatever the card's own height is. The offset lives in a custom
+      // property, so the bob animation on the card itself still composes with it.
+      if (stage) {
+        stage.style.setProperty('--cardshift', '0px');
+        const strips = [...stage.querySelectorAll<HTMLElement>('.lines')];
+        const floor = strips.reduce((m, el) => Math.max(m, el.getBoundingClientRect().bottom), 0);
+        const top = Math.min(...cards.map((c) => c.getBoundingClientRect().top));
+        // 6px covers the card's own 5px bob, so the row never touches the band at the top of its float
+        stage.style.setProperty('--cardshift', `${Math.max(0, Math.round(floor + 6 - top))}px`);
+      }
     };
     fit();
     window.addEventListener('resize', fit);
     document.fonts?.ready.then(fit).catch(() => {});
     return () => window.removeEventListener('resize', fit);
-  }, [shownIdx, sel]);
+  }, [shownIdx, sel, filtersOpen]);
 
   // Every hook above runs on every render. This guard used to sit before the useLayoutEffect, so the moment the results
   // emptied while the stove was still mounted (leaving it for the home camera) React saw one hook fewer and the whole app
@@ -416,6 +429,10 @@ export default function Stove() {
                   chip at the card's floor never reaches - so the heart is visible while scrolling past the stove,
                   not only inside the opened sheet. Decoration: px, never rem, so the phone's text size cannot grow it. */}
               {isFav(r.id) && <><span className="fav" aria-hidden>♥</span><span className="sr-only">{S.favorites.title}</span></>}
+              {/* main 2026-12-10 (Ibrahim, on a real phone): the «بشروط» badge has its own line above the name. Inside the
+                  chip row it took 66 of the row's 86px and squeezed «ناقصك …» into a one-letter column, which grew the card
+                  past the top of the screen. Its own line leaves the chip row its full width. */}
+              <HealthBadge id={r.id ?? ''} className="stove-badge" />
               <CardName text={cardTitle(r)} />
               {/* QA round 9 (via main 2026-12-05): the time the dish takes is on the card, not only inside the sheet. The
                   numbers already exist (totalTimeMinutes); no cost is shown - there is no price in the library. */}
@@ -432,9 +449,6 @@ export default function Stove() {
               {/* owner 2026-12-05: the chip row keeps its height whether or not a card has a chip, so a dish with nothing
                   missing lines up with one that is missing something. The slot is always there; only its contents vary. */}
               <div className="meta">
-                {/* main 2026-12-10 (Ibrahim): the card badge exists on every screen the world build shows - «بشروط» on a
-                    conditional dish while the «صحي» filter is on, and nothing at all while it is off (HealthBadge reads the prefs). */}
-                <HealthBadge id={r.id ?? ''} />
                 {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{missCopy(r.optionalAdditions ?? [])}</span>}
                 {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
               </div>
