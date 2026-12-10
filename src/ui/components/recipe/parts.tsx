@@ -8,6 +8,18 @@ import { S, servingsFor } from '../../strings/ar';
 import { timeLines } from '../ux2/cookTime';
 import { Pill } from '../ui/Chip';
 import { IconButton } from '../ui/Button';
+import { useStore } from '../../app/store';
+import { conditionBadge } from '@/lib/library/healthConditions';
+import { HEALTHY_UI } from '@/lib/library/healthyGate';
+
+/** «بشروط» on a card, and nothing else: no count, no detail (the shape agreed with Ibrahim). It appears only while the
+ *  «صحي» filter is on - with the filter off the card says nothing about health at all (owner rule 2026-12-08). */
+export function HealthBadge({ id, className = '' }: { id: string; className?: string }) {
+  const { prefs } = useStore();
+  const badge = HEALTHY_UI && prefs.healthy ? conditionBadge(id) : null;
+  if (!badge) return null;
+  return <Pill className={`bg-golden-100 text-ink ${className}`}>{badge}</Pill>;
+}
 
 export function MatchBadge({ recipe, ingredientNames }: { recipe: Recipe; ingredientNames?: string[] }) {
   const full = recipe.matchStatus === 'fully_matched';

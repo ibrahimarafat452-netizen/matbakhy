@@ -6,10 +6,21 @@ import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
-import { closestLibrary, haveSet, missingLabels, multiLibrary, thinLibrary, zoneSort } from '../../../functions/_lib/library';
+import { closestLibrary, haveSet, missingLabels, multiLibrary, rotateForDay, thinLibrary, zoneSort } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { allowedOnMealRoute } from './dessertRule';
 import { rankDishes } from '../../../functions/_lib/scoring';
+import { healthConditionText, healthVerdict, healthyEnough } from './healthVerdict';
+
+/** Health comes from the reviewed classification v3, the same data the server reads (src/data/health.json): the verdict
+ *  decides the «صحي» filter on the phone exactly as it does on the server, and a dish the review does not know keeps its
+ *  tags untouched (never hidden by a verdict it does not have). */
+const withVerdict = (e: LibraryIndexEntry): LibraryIndexEntry => {
+  if (!healthVerdict(e.id)) return e;
+  const { healthyCondition: _reviewed, ...rest } = e;
+  const condition = healthConditionText(e.id);
+  return { ...rest, healthy: healthyEnough(e.id), ...(condition ? { healthyCondition: condition } : {}) };
+};
 
 let indexCache: Promise<LibraryIndexEntry[]> | null = null;
 /** The reviewed static index with preference tags merged in. Empty list when it cannot be loaded (and not cached, so the next call retries). */
@@ -24,7 +35,7 @@ export function loadLocalIndex(): Promise<LibraryIndexEntry[]> {
       try {
         const t = await fetch('/library/tags.json');
         const tags = t.ok ? dishTagsSchema.safeParse(await t.json()) : null;
-        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.healthyCondition ? { healthyCondition: g.healthyCondition } : {}), ...(g.safetyNote ? { safetyNote: g.safetyNote } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e; }); }
+        if (tags?.success) { const by = new Map(tags.data.map((x) => [x.id, x])); list = list.map((e) => { const g = by.get(e.id); return withVerdict(g ? { ...e, healthy: g.healthy, quick: g.quick, economy: g.economy, ...(g.pg !== undefined ? { pg: g.pg } : {}), ...(g.min !== undefined ? { min: g.min } : {}), ...(g.economyReason !== undefined ? { economyReason: g.economyReason } : {}), ...(g.healthyCondition ? { healthyCondition: g.healthyCondition } : {}), ...(g.safetyNote ? { safetyNote: g.safetyNote } : {}), ...(g.essG !== undefined ? { essG: g.essG } : {}), ...(g.nonEssG !== undefined ? { nonEssG: g.nonEssG } : {}) } : e); }); }
       } catch { /* untagged */ }
       return list;
     })().catch((e) => { indexCache = null; throw e; });
@@ -94,8 +105,9 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
     const have = haveSet(ctx);
     const out: Recipe[] = [];
     const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
-    // one list in tier order (ready, missing one, missing two), more of the cook's real picks first inside a tier
-    for (const e of zoneSort([...strong, ...near], have, picks)) {
+    // one list in tier order (ready, missing one, missing two), more of the cook's real picks first inside a tier, and the
+    // same day rotation the server applies, so the phone offline answers match what the server would have served
+    for (const e of rotateForDay(zoneSort([...strong, ...near], have, picks), ctx, have)) {
       const r = await loadLocalDish(e);
       if (!r) continue;
       // the reviewed condition travels with the dish on the phone path too, from the same tags.json (main 2026-12-06)

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dishTagsSchema } from '../../src/contract/library';
-import golden from '../../scripts/healthy-golden.json';
+import health from '../../src/data/health.json';
 import { conditionFor } from '../../src/ui/components/recipe/healthyConditions';
 
 // The reviewers are the only judge. Current source: the nutritionist re-review of 2026-12-06 (via main), 365 healthy of 640,
@@ -11,10 +11,14 @@ import { conditionFor } from '../../src/ui/components/recipe/healthyConditions';
 describe('healthy flags = the reviewed list', () => {
   const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
   const fromTags = tags.filter((t) => t.healthy).map((t) => t.id).sort();
-  it('tags.json healthy flags equal the golden list', () => {
-    expect(tags).toHaveLength(golden.total);
-    expect(golden.total).toBe(640);
-    expect(fromTags).toEqual([...golden.healthy].sort());
+  // Owner rule 2026-12-08 (Ibrahim, via main): the judge is the classification workbook v3, shipped as
+  // src/data/health.json - 181 healthy / 388 conditional / 71 unhealthy over all 640 dishes. «صحي» hides only the
+  // unhealthy ones, so tags.json must carry healthy = (verdict !== 'unhealthy') for every dish, and nothing else.
+  it('tags.json healthy flags equal the reviewed classification v3', () => {
+    const dishes = (health as unknown as { dishes: Record<string, { v: string }> }).dishes;
+    expect(Object.keys(dishes)).toHaveLength(640);
+    expect(fromTags).toEqual(Object.keys(dishes).filter((id) => dishes[id]!.v !== 'unhealthy').sort());
+    expect(tags.filter((t) => !t.healthy)).toHaveLength(71);
   });
   // main 2026-12-06: the sentences live in the data now, and the old UI map is the fallback only. So: every dish the data
   // marks as healthy-with-a-catch carries its own sentence (the data wins over the map), and the map is still whole, so no
@@ -45,8 +49,8 @@ describe('healthy flags = the reviewed list', () => {
       const t = byId.get(id);
       expect(t?.safetyNote ?? '', id).toContain(needle);
     }
-    // af-010 is the one that is not صحي, and its warning is still there
-    expect(byId.get('af-010')?.healthy).toBe(false);
+    // af-010 is «بشروط» in v3 (a rice-quantity condition) and its nut warning is still there, untouched by the verdict
+    expect(byId.get('af-010')?.healthy).toBe(true);
   });
   it('the safety notes are the whole file and never repeat inside a condition', () => {
     const source = JSON.parse(readFileSync('scripts/library-safety-notes.json', 'utf8')) as Record<string, string>;

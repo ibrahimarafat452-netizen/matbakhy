@@ -26,6 +26,9 @@ export const S = {
   },
   meals: { breakfast: 'فطار', lunch: 'غداء', dinner: 'عشاء', snack: 'لقمة خفيفة', dessert: 'حلويات', pickles: 'مخللات', any: 'أي وقت' },
   prefs: { healthy: 'صحي', quick: 'سريعة', complete: 'سفرة كاملة' },
+  /** The reviewed health word (owner rule, Ibrahim via main 2026-12-08): «بشروط» on the card, the same word and the
+   *  reviewed sentences on the dish page. None of it is shown while the «صحي» filter is off. */
+  health: { badge: 'بشروط', conditions: 'الأكلة دي بشروط', beforeSteps: 'اعملها كده', onIngredient: 'بشروط' },
   ingredients: {
     title: 'اختار المكونات', search: 'دوّر على مكون', usual: 'مكوناتي المعتادة', restore: 'رجّع آخر اختيار',
     restored: 'رجّعنالك آخر اختيار', usualAdded: 'ضفنا مكوناتك المعتادة', usualEmpty: 'لسه مفيش مكونات معتادة. حدّدها من الإعدادات.',

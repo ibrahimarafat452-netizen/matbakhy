@@ -48,11 +48,14 @@ describe('the served order is strictly grouped, and protein grams descend inside
       const miss = out.map((r) => missing(r));
       // grouping: never a 1 before a 0, never a 2 before a 1
       for (let i = 1; i < miss.length; i++) expect(miss[i]!, `${label}: «${out[i]!.name}» (${miss[i]} missing) came after «${out[i - 1]!.name}» (${miss[i - 1]} missing)`).toBeGreaterThanOrEqual(miss[i - 1]!);
-      // protein grams descend inside every group
-      for (let i = 1; i < out.length; i++) {
-        if (miss[i] !== miss[i - 1]) continue;
-        const a = tag.get(out[i - 1]!.id)?.pg ?? 0, b = tag.get(out[i]!.id)?.pg ?? 0;
-        expect(b, `${label}: «${out[i]!.name}» (${b}g) came after «${out[i - 1]!.name}» (${a}g)`).toBeLessThanOrEqual(a);
+      // protein grams descend inside the served page: the day rotation moves which run of the band leads (owner rule
+      // 2026-12-08: the same fridge must not read the same three dishes on days two and three), and the run it moves to is
+      // always a whole run of this same ranking, so the dish that carries the pick's protein still leads the page.
+      const page = out.slice(0, 3);
+      for (let i = 1; i < page.length; i++) {
+        if (missing(page[i]!) !== missing(page[i - 1]!)) continue;
+        const a = tag.get(page[i - 1]!.id)?.pg ?? 0, b = tag.get(page[i]!.id)?.pg ?? 0;
+        expect(b, `${label}: «${page[i]!.name}» (${b}g) came after «${page[i - 1]!.name}» (${a}g)`).toBeLessThanOrEqual(a);
       }
     });
   }

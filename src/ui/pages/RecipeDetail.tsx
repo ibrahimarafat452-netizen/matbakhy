@@ -3,7 +3,7 @@ import { Check, ChevronRight, Flag, Minus, Plus, Share2, TriangleAlert, Timer } 
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { FavButton, MetaRow, qtyText } from '../components/recipe/parts';
+import { FavButton, HealthBadge, MetaRow, qtyText } from '../components/recipe/parts';
 import { scaleIngredientText, scaleStepText } from '@/lib/recipe-engine/scaleQty';
 import { Button, IconButton } from '../components/ui/Button';
 import { Photo } from '../components/ui/Photo';
@@ -31,6 +31,8 @@ import { RECIPE_COPY } from '../components/recipe/recipeCopy';
 import { catalogByName } from '../components/play/catalog';
 import { IngredientCircle } from '../components/ui/IngredientCircle';
 import { useQuota } from '../hooks/useQuota';
+import { conditionsForIngredient, conditionsForSheet, conditionsOf, methodConditions } from '@/lib/library/healthConditions';
+import { HEALTHY_UI } from '@/lib/library/healthyGate';
 import type { Recipe } from '../contract';
 import { S } from '../strings/ar';
 
@@ -44,7 +46,7 @@ function StepTimer({ seconds }: { seconds: number }) {
     </div>
   );
 }
-function Group({ title, items, checked, toggle, optional, factor = 1 }: { factor?: number; title: string; items: { i: number; ing: Recipe['ingredients'][number] }[]; checked: Set<number>; toggle: (i: number) => void; optional?: boolean }) {
+function Group({ title, items, checked, toggle, optional, factor = 1, condOf }: { factor?: number; title: string; items: { i: number; ing: Recipe['ingredients'][number] }[]; checked: Set<number>; toggle: (i: number) => void; optional?: boolean; condOf?: (name: string) => string[] }) {
   if (!items.length) return null;
   return (
     <div className="mt-4">
@@ -57,7 +59,9 @@ function Group({ title, items, checked, toggle, optional, factor = 1 }: { factor
               <button type="button" aria-pressed={on} onClick={() => toggle(i)} className="touch flex min-h-14 w-full items-center gap-3 px-4 py-2 text-start">
                 <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${on ? 'border-olive bg-olive text-cream' : 'border-line'}`}>{on && <Check size={16} aria-hidden />}</span>
                 <IngredientCircle name={ing.name} image={catalogByName(ing.name)?.image} tint={catalogByName(ing.name)?.tint} size={40} />
-                <span className={`flex-1 text-base ${on ? 'text-ink-soft line-through decoration-2' : 'font-medium'}`}>{UX2 ? scaleIngredientText(ing.name, factor) : ing.name}</span>
+                <span className={`flex-1 text-base ${on ? 'text-ink-soft line-through decoration-2' : 'font-medium'}`}>{UX2 ? scaleIngredientText(ing.name, factor) : ing.name}
+                  {condOf?.(ing.name).map((c) => <span key={c} className="mt-0.5 block text-[13.5px] font-bold leading-snug text-golden-600">{c}</span>)}
+                </span>
                 <span className={`text-base ${on ? 'text-ink-soft line-through' : 'text-ink-soft'}`}>{qtyText(ing.quantity, ing.unit)}</span>
               </button>
             </li>
@@ -74,7 +78,7 @@ function RecipeDetailInner() {
   const rec = useRecipes();
   const fav = useFavorites();
   const hist = useHistory();
-  const { pushToast } = useStore();
+  const { pushToast, prefs } = useStore();
   const recipe = rec.getById(id);
   // Ibrahim via main 2026-12-07: every dish opens on the count it is written for, and keeps its own count. It used to open
   // on the app-wide default («فردين»), and the choice made here was written into that global count, so the next dish opened
@@ -117,6 +121,14 @@ function RecipeDetailInner() {
     if (out.ok && out.recipes[0]) nav(`/recipe/${out.recipes[0].id}`, { replace: true });
   };
   const factor = servings / (recipe.servings || servings);
+  // «بشروط» (owner rule, Ibrahim via main 2026-12-08): the reviewed conditions are shown only while the «صحي» filter is
+  // on. With it off the dish page says nothing about health at all - not on the card, not in the ingredient list, not
+  // above the steps. The words are the reviewed words, one for one; nothing is invented or summarised.
+  const healthOn = HEALTHY_UI && prefs.healthy;
+  const allConditions = healthOn ? conditionsOf(recipe.id) : [];
+  const sheetConditions = healthOn ? conditionsForSheet(recipe.id, recipe.ingredients.map((i) => i.name)) : [];
+  const stepConditions = healthOn ? methodConditions(recipe.id) : [];
+  const condForIngredient = (name: string): string[] => (healthOn ? conditionsForIngredient(recipe.id, name).map((c) => c.text) : []);
   const groups = (t: string) => recipe.ingredients.map((ing, i) => ({ i, ing })).filter((x) => x.ing.ingredientType === t);
   const toggle = (i: number) => setChecked((c) => { const n = new Set(c); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const share = async () => {
@@ -160,6 +172,13 @@ function RecipeDetailInner() {
         {recipe.description ? <p className="mt-3 text-base leading-relaxed text-ink-soft">{recipe.description}</p> : null}
         <MetaRow recipe={recipe} servings={servings} className="mt-4 text-ink" />
 
+        {allConditions.length > 0 && (
+          <section className="mt-4 rounded-card border border-golden/40 bg-golden-100/60 p-4" aria-label={S.health.conditions}>
+            <div className="flex items-center gap-2"><HealthBadge id={recipe.id} /><span className="text-base font-bold text-olive">{S.health.conditions}</span></div>
+            {sheetConditions.length > 0 && <ul className="mt-2 space-y-1 text-base leading-relaxed text-ink">{sheetConditions.map((c) => <li key={`${c.code}-${c.text}`}>{c.text}</li>)}</ul>}
+          </section>
+        )}
+
         <section className="mt-8" aria-labelledby="sv"><h2 id="sv" className="sr-only">{S.detail.servings}</h2>
           <div className="flex items-center justify-between rounded-card border border-line bg-surface p-4">
             <div><p className="text-base font-bold">{recipe.pieces ? 'عدد القطع' : S.detail.servings}</p><p className="text-[15px] text-ink-soft">{UX2 ? 'الكميات بتتظبط على العدد' : S.detail.servingsNote}</p></div>
@@ -174,13 +193,19 @@ function RecipeDetailInner() {
         <section className="mt-12" aria-labelledby="ig">
           <div className="flex items-end justify-between"><h2 id="ig" className="section-title">{S.detail.ingredients}</h2><span className="text-base font-medium text-olive" aria-live="polite">{S.detail.ready(checked.size, recipe.ingredients.length)}</span></div>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream-300"><motion.div className="h-full rounded-full bg-olive" animate={{ width: `${(checked.size / recipe.ingredients.length) * 100}%` }} /></div>
-          <Group title={S.detail.have} items={groups('selected')} checked={checked} toggle={toggle} factor={factor} />
-          <Group title={S.detail.pantry} items={groups('pantry')} checked={checked} toggle={toggle} factor={factor} />
-          <Group title={S.detail.optional} items={groups('optional')} checked={checked} toggle={toggle} optional factor={factor} />
+          <Group title={S.detail.have} items={groups('selected')} checked={checked} toggle={toggle} factor={factor} condOf={condForIngredient} />
+          <Group title={S.detail.pantry} items={groups('pantry')} checked={checked} toggle={toggle} factor={factor} condOf={condForIngredient} />
+          <Group title={S.detail.optional} items={groups('optional')} checked={checked} toggle={toggle} optional factor={factor} condOf={condForIngredient} />
         </section>
 
         <section className="mt-8" aria-labelledby="st">
           <h2 id="st" className="section-title mb-4">{S.detail.steps}</h2>
+          {stepConditions.length > 0 && (
+            <ul className="mb-4 rounded-card border border-golden/40 bg-golden-100/60 p-4 text-base leading-relaxed text-ink" aria-label={S.health.beforeSteps}>
+              <li className="mb-1 font-bold text-olive">{S.health.beforeSteps}</li>
+              {stepConditions.map((c) => <li key={`${c.code}-${c.text}`}>{c.text}</li>)}
+            </ul>
+          )}
           <ol className="space-y-6">
             {recipe.steps.map((s) => (
               <li key={s.order} className="flex gap-4">

@@ -14,6 +14,7 @@ import { dishTagsSchema, fitsPrefs, widenByPrefs, PREF_KEYS, type PrefFlags, typ
 import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertRule';
 import { courseRank, iconRank } from '../../src/lib/library/mealFit';
 import { economyOk } from '../../src/lib/library/economy';
+import { healthConditionText, healthVerdict, healthyEnough } from '../../src/lib/library/healthVerdict';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -43,13 +44,23 @@ export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry
   const seen = new Set(extra.map((e) => e.id));
   const merged = [...extra, ...base.filter((e) => !seen.has(e.id))];
   if (staticIndex || !env.ASSETS) return merged;
+  // Health is the reviewed classification v3 (src/data/health.json), not the old tag numbers: the verdict decides the
+  // «صحي» filter and the condition words are the reviewed words, one for one (owner rule, Ibrahim 2026-12-08 via main).
+  // tags.json carries the same verdicts (scripts/apply-health-v3.py), so the file on disk and this read cannot disagree;
+  // a dish the review does not know (a generated dish) keeps whatever the tags say and is never hidden by the filter.
+  const withVerdict = (e: LibraryIndexEntry): LibraryIndexEntry => {
+    if (!healthVerdict(e.id)) return e;
+    const { healthyCondition: _reviewed, ...rest } = e;
+    const condition = healthConditionText(e.id);
+    return { ...rest, healthy: healthyEnough(e.id), ...(condition ? { healthyCondition: condition } : {}) };
+  };
   // preference tags: a separate data file merged by dish id; a missing/broken file just leaves dishes untagged
   try {
     const res = await env.ASSETS.fetch(new Request('https://assets.library/library/tags.json'));
     const tags = res.ok ? dishTagsSchema.safeParse(await res.json()) : null;
-    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}), ...(t.economyReason !== undefined ? { economyReason: t.economyReason } : {}), ...(t.healthyCondition ? { healthyCondition: t.healthyCondition } : {}), ...(t.safetyNote ? { safetyNote: t.safetyNote } : {}), ...(t.essG !== undefined ? { essG: t.essG } : {}), ...(t.nonEssG !== undefined ? { nonEssG: t.nonEssG } : {}) } : e; }); }
+    if (tags?.success) { const by = new Map(tags.data.map((t) => [t.id, t])); return merged.map((e) => { const t = by.get(e.id); return withVerdict(t ? { ...e, healthy: t.healthy, quick: t.quick, economy: t.economy, ...(t.pg !== undefined ? { pg: t.pg } : {}), ...(t.min !== undefined ? { min: t.min } : {}), ...(t.economyReason !== undefined ? { economyReason: t.economyReason } : {}), ...(t.healthyCondition ? { healthyCondition: t.healthyCondition } : {}), ...(t.safetyNote ? { safetyNote: t.safetyNote } : {}), ...(t.essG !== undefined ? { essG: t.essG } : {}), ...(t.nonEssG !== undefined ? { nonEssG: t.nonEssG } : {}) } : e); }); }
   } catch { /* untagged */ }
-  return merged;
+  return merged.map(withVerdict);
 }
 
 /** An entry is serveable only when its full dish exists: static entries ship content under public/library/dish/,
@@ -254,7 +265,7 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
 const typeOf = (e: LibraryIndexEntry): string => e.dishType ?? 'generic';
 /** How far a dish sits from the meal the cook chose: 0 = this meal (or unclassified), 1 = the nearest meal, 2 = another one. */
 const NEAR_MEAL: Record<string, string[]> = { dinner: ['lunch', 'snack'], lunch: ['dinner', 'snack'], breakfast: ['snack'], snack: ['breakfast', 'dinner', 'lunch'] };
-const mealRankOf = (e: LibraryIndexEntry, meal: Context['mealType']): number => {
+export const mealRankOf = (e: LibraryIndexEntry, meal: Context['mealType']): number => {
   const ms = (e.mealTypes ?? []).filter((m) => (m as string) !== 'pickles');
   if (!ms.length || ms.includes(meal as never)) return 0;
   return (NEAR_MEAL[meal ?? ''] ?? []).some((m) => ms.includes(m as never)) ? 1 : 2;
@@ -309,6 +320,57 @@ function rotateBands(ranked: Cand[], seed: number, recent: ReadonlySet<string>):
 export function rankForDay(cands: Cand[], ctx: Context, seed: number = daySeed()): Cand[] {
   const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
   return rotateBands(rank(cands, ctx), seed, recent);
+}
+
+/** The Cairo day NUMBER (days since 1970-01-01, Cairo's own date), so the served rotation advances exactly one step per
+ *  day instead of jumping at random. */
+export function cairoDayNumber(now: Date = new Date()): number {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  return Math.floor(Date.UTC(get('year'), get('month') - 1, get('day')) / 86_400_000);
+}
+
+/** How many dishes of a group the day rotation draws from (owner rule 2026-12-08, via main). */
+export const ROTATION_WINDOW = 12;
+
+/** The day's served order (owner rule, Ibrahim via main 2026-12-08):
+ *   - a band is a completeness band - ready, then missing one, then missing two - and a dish NEVER leaves its band;
+ *   - inside a band the meal fit leads (breakfast dishes first for breakfast), and the rotation never crosses it either;
+ *   - inside one (band, meal fit) group the top ROTATION_WINDOW dishes take turns: the day's three start at a position
+ *     that moves by a step coprime with the group, so the same fridge does not read the same three dishes on days two
+ *     and three, every dish of the group gets its turn (nothing is buried for ever), and the three are put back in the
+ *     group's own order (protein grams, then picks used, then the shorter dish) before they are served.
+ *  A group of three or fewer has nothing to rotate: it is left exactly as it is. */
+export function rotateForDay<T extends LibraryIndexEntry>(list: T[], ctx: Context, have: ReadonlySet<string>, now: Date = new Date()): T[] {
+  if (list.length < 4) return list;
+  const keyOf = (e: LibraryIndexEntry): string => `${e.coreIds.filter((id) => !have.has(id)).length}|${mealRankOf(e, ctx.mealType)}`;
+  const groups: T[][] = [];
+  const byKey = new Map<string, T[]>();
+  for (const e of list) {
+    const k = keyOf(e);
+    let g = byKey.get(k);
+    if (!g) { g = []; byKey.set(k, g); groups.push(g); }
+    g.push(e);
+  }
+  const day = cairoDayNumber(now);
+  const out: T[] = [];
+  for (const g of groups) {
+    const size = Math.min(ROTATION_WINDOW, g.length);
+    if (size < 4) { out.push(...g); continue; }
+    // The day's three are one whole run of three inside the group's own order, so the served page is always a contiguous
+    // run of the ranking (protein grams still descend inside it) and the run moves one place every day. When the runs of
+    // the window are used up, the window itself slides one place, so a small group does not fall back to two alternating
+    // pages (the defect the old 6-of-12 window had) and no dish of the group stays buried.
+    const runs = Math.max(1, Math.floor(size / 3));
+    const run = ((day % runs) + runs) % runs;
+    const cycle = Math.floor(day / runs);
+    const slide = ((cycle % Math.max(1, size - 2)) + Math.max(1, size - 2)) % Math.max(1, size - 2);
+    const start = (slide + run * 3) % Math.max(1, size - 2); // every start keeps a whole run of three inside the group
+    const page = g.slice(start, start + 3);
+    const taken = new Set(page);
+    out.push(...page, ...g.filter((e) => !taken.has(e)));
+  }
+  return out;
 }
 /** Greedy diversity: take the best-ranked dish of each not-yet-used dish family first; only when families run out repeat one. */
 export function diversify(ranked: Cand[], limit: number, avoidTypes: Set<string> = new Set()): LibraryIndexEntry[] {

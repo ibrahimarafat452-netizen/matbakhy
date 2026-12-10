@@ -45,9 +45,11 @@ describe('derived preference tags', () => {
     expect(missing).toEqual([]);
   });
 
-  it('a dish the generator could not price says so instead of being called healthy', () => {
+  // Owner rule 2026-12-08 (Ibrahim, via main): `healthy` is the dish-by-dish review (src/data/health.json v3), not a
+  // number the generator derived, so a dish the generator could not price can be healthy - the review is the judge.
+  // `economy` is still generated from the grams, so it still says so when it has nothing to price.
+  it('a dish the generator could not price is never called economical, and health comes from the review', () => {
     for (const t of tags) {
-      if (String(t.healthyReason).startsWith('unknown data')) expect(t.healthy).toBe(false);
       if (String(t.economyReason).startsWith('unknown data')) expect(t.economy).toBe(false);
     }
   });

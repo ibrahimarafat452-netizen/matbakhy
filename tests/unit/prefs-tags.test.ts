@@ -41,16 +41,19 @@ describe('multiLibrary with real index + tags (same fridge, prefs on vs off)', (
     .map((d) => ({ ...d, ...(by.get(d.id) ?? {}) })) as never;
   const ctx = (keys: string[]): Context => ({ selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantryKeys: new Set(), servings: 2, quick: false, excluded: [] });
   const names = (r: { strong: Array<{ name: string }> }) => r.strong.map((e) => e.name);
-  it('healthy selection removes non-healthy dishes and changes the list', () => {
-    // Fridge chosen to hold healthy dishes: the old chicken/rice/potato set has
-    // none in the published 65, so the filter would be asserted against an empty list.
+  // Owner rule 2026-12-08 (Ibrahim, via main): «صحي» hides what the review calls «مش صحي» (71 dishes of 640) and keeps
+  // everything else - healthy, «بشروط», and a dish the review does not know. It is a filter, never a widener: it can only
+  // remove dishes from the list the same request would have got without it.
+  it('healthy keeps only dishes the review did not call unhealthy, and never invents one', () => {
     const c = ctx(['lentils', 'rice', 'onion', 'tomato', 'garlic']);
     const off = multiLibrary(c, full, true, 20, 0);
     const on = multiLibrary(c, full, true, 20, 0, { healthy: true });
     console.log('OFF', JSON.stringify(names(off)), '\nHEALTHY', JSON.stringify(names(on)), 'dropped', on.dropped);
     expect(on.strong.length).toBeGreaterThan(0);
-    expect(on.strong.length).toBeLessThan(off.strong.length);
     for (const e of on.strong) expect(by.get(e.id)?.healthy).toBe(true);
+    const offIds = new Set([...off.strong, ...off.near].map((e) => e.id));
+    for (const e of [...on.strong, ...on.near]) expect(offIds.has(e.id)).toBe(true);
+    expect(tags.filter((t) => !t.healthy)).toHaveLength(71);
   });
   it('quick selection keeps only quick dishes when enough fit', () => {
     const c = ctx(['egg', 'tomato', 'onion', 'cheese', 'bread']);

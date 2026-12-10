@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore } from './library';
+import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, mealRankOf, rotateForDay } from './library';
 import { rankDishes } from './scoring';
 import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -252,15 +252,21 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
           const key = (e: (typeof ordered)[number]) => {
             const m = e.coreIds.filter((id) => !have.has(id)).length;
             const u = (e.allIds ?? e.coreIds).filter((id) => picks.has(id)).length;
-            return { m, u, pg: e.pg ?? 0, min: e.min ?? 0 };
+            // Owner rule 2026-12-08 (Ibrahim, via main): the bands are the completeness bands - ready, then missing one,
+            // then missing two - and inside a band the meal fit leads. A dish never crosses a band to fit the meal, and the
+            // filters (chips, meal) have already been applied above: filter first, then order.
+            const mr = mealRankOf(e, ctx.mealType);
+            return { m, mr, u, pg: e.pg ?? 0, min: e.min ?? 0 };
           };
           const ks = new Map(list.map((e) => [e, key(e)]));
           return [...list].sort((a, b) => {
             const x = ks.get(a)!, y = ks.get(b)!;
-            return x.m - y.m || y.pg - x.pg || y.u - x.u || x.min - y.min;
+            return x.m - y.m || x.mr - y.mr || y.pg - x.pg || y.u - x.u || x.min - y.min;
           });
         };
-        const servedOrder = settle(spreadReady(ordered));
+        // The day's turn, inside each (band, meal fit) group only: the same fridge does not read the same three dishes on
+        // days two and three, and no dish leaves its band or its meal fit to make that happen (owner rule 2026-12-08).
+        const servedOrder = rotateForDay(settle(spreadReady(ordered)), ctx, have, new Date(deps.now?.() ?? Date.now()));
         const strongIds = new Set(m.strong.map((e) => e.id));
         const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);

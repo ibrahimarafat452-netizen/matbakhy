@@ -6,7 +6,7 @@ import { recipeImage } from '../../mock/images';
 import { S } from '../../strings/ar';
 import { Photo } from '../ui/Photo';
 import { Skeleton } from '../ui/Skeleton';
-import { FavButton, MatchBadge, MetaRow } from './parts';
+import { FavButton, HealthBadge, MatchBadge, MetaRow } from './parts';
 
 interface CardProps { recipe: Recipe; servings: number; fav: boolean; onFav: () => void; onSwap: () => void; swapping: boolean; onOpen?: () => void; index?: number }
 
@@ -27,6 +27,7 @@ export function HeroRecipeCard({ recipe, servings, fav, onFav, onSwap, swapping,
         <Link to={`/recipe/${recipe.id}`} onClick={onOpen} className="absolute inset-0 z-0" aria-label={recipe.name} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-start gap-2 p-6 text-white">
           <div className="pointer-events-auto"><MatchBadge recipe={recipe} /></div>
+          <HealthBadge id={recipe.id} />
           <h2 className="text-[34px] font-bold leading-[1.15] tracking-tight">{recipe.name}</h2>
           <p className="line-clamp-1 text-base text-white/85">{recipe.description}</p>
           <MetaRow recipe={recipe} servings={servings} className="text-white/90" />
@@ -53,6 +54,7 @@ export function CompactRecipeCard({ recipe, servings, fav, onFav, onSwap, swappi
       <MetaRow recipe={recipe} servings={servings} className="mt-3 text-ink-soft" />
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0 text-ink"><MatchBadge recipe={recipe} /></div>
+        <HealthBadge id={recipe.id} />
         <SwapButton onClick={onSwap} />
       </div>
       <div className="absolute end-2 top-2"><FavButton active={fav} onClick={onFav} className="bg-transparent" /></div>
