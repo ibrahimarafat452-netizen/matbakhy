@@ -36,6 +36,8 @@ import { scaleStepText } from '@/lib/recipe-engine/scaleQty';
 import { cleanStep, splitStepSentences } from '../components/ux2/stepText';
 import { isMissing } from '../components/ux2/ingredientStatus';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
+import { conditionsForIngredient, conditionsForSheet, conditionsOf, methodConditions } from '@/lib/library/healthConditions';
+import { HEALTHY_UI } from '@/lib/library/healthyGate';
 import { pickHandArt } from '../components/cook/hands';
 import '../components/cook/cook-fx.css';
 
@@ -187,6 +189,15 @@ export default function Cooking() {
     if (out === 'copied') st.pushToast(S.common.shareCopied);
     else if (out === 'failed') st.pushToast(S.toast.genFailed);
   };
+  // main 2026-12-10 (Ibrahim): one world on every screen - the cook screen shows the same health block as the classic dish
+  // page: the verdict, the condition lines under the ingredients, and the method conditions above the steps. Gated on the
+  // «صحي» filter exactly as the classic page is (owner rule 2026-12-08: with the filter off a dish page says nothing about
+  // health at all - not the badge, not the ingredient lines, not the steps).
+  const healthOn = HEALTHY_UI && !!st.prefs?.healthy;
+  const dishConditions = healthOn && recipe ? conditionsOf(recipe.id) : [];
+  const sheetConditions = healthOn && recipe ? conditionsForSheet(recipe.id, recipe.ingredients.map((x) => x.name)) : [];
+  const stepConditions = healthOn && recipe ? methodConditions(recipe.id) : [];
+  const condForIngredient = (name: string) => (healthOn && recipe ? conditionsForIngredient(recipe.id, name).map((c) => c.text) : []);
   if (!recipe) return <NotFound />; // one 404 screen everywhere (QA round 9): a missing dish is a missing page
   if (!step && !done) return null; // done: last step passed, step is undefined but the finish screen must still render
   return (
@@ -258,6 +269,12 @@ export default function Cooking() {
               <button type="button" aria-expanded={prevIngOpen} data-testid="preview-ing-pill" onClick={() => setPrevIngOpen((o) => !o)} className="touch mt-4 flex min-h-14 w-full shrink-0 items-center justify-between gap-3 rounded-2xl border border-cream/50 bg-cream/15 px-4 text-lg font-bold text-cream active:bg-cream/25">
                 <span>{prevIngOpen ? 'إخفاء المكونات' : `اعرض المكونات (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
                 <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 text-golden transition-transform ${prevIngOpen ? 'rotate-180' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
+              {dishConditions.length > 0 && (
+                <section className="mt-3 rounded-2xl border border-golden/50 bg-cream/10 p-3" aria-label={S.health.conditions} data-testid="cook-health">
+                  <div className="flex items-center gap-2"><span className="rounded-full bg-golden-100 px-2 py-0.5 text-sm font-black text-ink">{S.health.badge}</span><span className="text-base font-bold text-golden">{S.health.conditions}</span></div>
+                  {sheetConditions.length > 0 && <ul className="mt-2 space-y-1 text-base leading-relaxed text-cream/90">{sheetConditions.map((c) => <li key={`${c.code}-${c.text}`}>{c.text}</li>)}</ul>}
+                </section>
+              )}
               </button>
               {prevIngOpen && (
                 <div data-testid="preview-ing-list" className="shrink-0">
@@ -272,7 +289,7 @@ export default function Cooking() {
                     const have = rows.filter((r) => !miss.includes(r));
                     const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                       <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
-                        <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
+                        <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}{condForIngredient(r.ing.name).map((t) => <span key={t} className="mt-1 block text-sm font-bold text-golden" data-testid="ing-condition">{t}</span>)}</span>
                         <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
                       </li>
                     );
@@ -322,6 +339,12 @@ export default function Cooking() {
             <motion.div key={i} drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.25} onDragEnd={(_, info) => { if (info.offset.x < -70) go(1); else if (info.offset.x > 70) go(-1); }}
               custom={dir} initial={{ opacity: 0, x: dir * -60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * 60 }} transition={{ duration: 0.22 }} className={`relative flex min-h-0 flex-1 touch-pan-y flex-col ${cookStepText.length <= 120 && !timerSeconds ? 'justify-center' : 'justify-start'} pb-2 pt-2`}>
               <span aria-hidden className="pointer-events-none absolute -end-4 top-4 select-none text-[260px] font-bold leading-none text-cream/[0.07]">{step?.order}</span>
+              {stepConditions.length > 0 && (
+                <ul className="mb-3 rounded-2xl border border-golden/50 bg-cream/10 p-3 text-base leading-relaxed text-cream/90" aria-label={S.health.beforeSteps} data-testid="cook-method-conditions">
+                  <li className="mb-1 font-bold text-golden">{S.health.beforeSteps}</li>
+                  {stepConditions.map((c) => <li key={`${c.code}-${c.text}`}>{c.text}</li>)}
+                </ul>
+              )}
               <StepBlock key={i} text={cookStepText} seconds={timerSeconds} timer={timer} cueSlot={UX2 ? <MascotCue key={i} moment="cookStep" /> : undefined} />
             </motion.div>
           )}
@@ -344,7 +367,7 @@ export default function Cooking() {
               const have = rows.filter((r) => !miss.includes(r));
               const row = (r: { ing: (typeof recipe.ingredients)[number]; k: number }) => (
                 <li key={r.k} className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-cream/10 px-4 py-2 text-cream last:border-0">
-                  <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}</span>
+                  <span className="text-base">{r.ing.name}{r.ing.optional ? <span className="ms-2 text-sm text-cream/60">· {S.detail.optionalBadge}</span> : null}{condForIngredient(r.ing.name).map((t) => <span key={t} className="mt-1 block text-sm font-bold text-golden" data-testid="ing-condition">{t}</span>)}</span>
                   <span className="shrink-0 text-base font-bold text-golden">{ingredientAmount(r.ing, factorC)}</span>
                 </li>
               );

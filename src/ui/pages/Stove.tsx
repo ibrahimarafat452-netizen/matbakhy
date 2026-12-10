@@ -23,6 +23,7 @@ import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
 import { challengeBlocked, noteChallengeFail } from '../lib/challengeSession';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
+import { HealthBadge } from '../components/recipe/parts';
 import { loadTags } from '@/lib/library/tags';
 import { t } from '@/lib/strings';
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
@@ -431,6 +432,9 @@ export default function Stove() {
               {/* owner 2026-12-05: the chip row keeps its height whether or not a card has a chip, so a dish with nothing
                   missing lines up with one that is missing something. The slot is always there; only its contents vary. */}
               <div className="meta">
+                {/* main 2026-12-10 (Ibrahim): the card badge exists on every screen the world build shows - «بشروط» on a
+                    conditional dish while the «صحي» filter is on, and nothing at all while it is off (HealthBadge reads the prefs). */}
+                <HealthBadge id={r.id ?? ''} />
                 {UX2 && missing(r) > 0 && !sharedMiss && <span className="miss">{missing(r) >= 3 ? `${S.results.shopping}: ` : 'ناقصك '}{missCopy(r.optionalAdditions ?? [])}</span>}
                 {!UX2 && r.matchStatus !== 'unknown' && <span className={`st${r.matchStatus === 'fully_matched' ? '' : ' miss'}`}>{status(r)}</span>}
               </div>
