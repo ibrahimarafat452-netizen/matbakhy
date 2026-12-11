@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { SAUCE_BASES } from '../../src/contract/sauceBases';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
 /** Ibrahim 2026-12-11 (via main): the essentials are data, reviewed dish by dish. public/library/essential.json is the
@@ -30,7 +31,7 @@ describe('the essentials are one data file, and the index carries it verbatim', 
   it('an essential is a core id of the dish, or a base of a sauce the dish carries', () => {
     // Ibrahim 2026-12-11 (via main): a home-made sauce is derived from its bases (public/library/sauce-bases.json), so a
     // dish whose core lists the sauce can have one of that sauce base ingredients as its essential.
-    const BASES = JSON.parse(readFileSync('public/library/sauce-bases.json', 'utf8')) as Record<string, string[]>;
+    const BASES = SAUCE_BASES as Record<string, readonly string[]>;
     const bad: string[] = [];
     for (const [id, list] of Object.entries(ESSENTIAL)) {
       const e = byId.get(id);

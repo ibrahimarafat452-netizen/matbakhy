@@ -15,6 +15,7 @@ import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertR
 import { courseRank, iconRank } from '../../src/lib/library/mealFit';
 import { economyOk } from '../../src/lib/library/economy';
 import { healthConditionText, healthVerdict, healthyEnough } from '../../src/lib/library/healthVerdict';
+import { SAUCE_BASES } from '../../src/contract/sauceBases';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -142,6 +143,13 @@ export const haveFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): Readon
     if (have.has(id) || inHead(e.name, id)) continue;
     out = out ?? new Set(have);
     out.add(id);
+  }
+  // A home-made sauce the dish carries is here when its bases are (Ibrahim 2026-12-11, via main): the cook who has milk and
+  // flour can make the بشاميل, so the dish is not missing it. One map in src/contract/sauceBases.ts, data only.
+  for (const id of e.coreIds) {
+    const bases = SAUCE_BASES[id];
+    if (!bases || (out ?? have).has(id)) continue;
+    if (bases.every((b) => (out ?? have).has(b))) { out = out ?? new Set(have); out.add(id); }
   }
   return out ?? have;
 };
