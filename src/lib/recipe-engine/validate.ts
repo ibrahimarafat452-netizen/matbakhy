@@ -3,6 +3,7 @@ import { CATALOG, customId, getById, matchCatalog, resolveInput, type Role } fro
 import { normalizeText } from '../ingredients/normalize';
 import { aiRecipeSchema, type AiRecipe, type GenerateRequest, type MatchStatus, type Recipe } from './schema';
 import { QUICK_MAX_MINUTES, totalWithWait } from '../../contract/library';
+import { productFor, PRODUCT_NAMES } from '../../contract/productAliases';
 
 export type RejectReason =
   | 'SCHEMA_INVALID' | 'SELECTED_NOT_PROVIDED' | 'FORBIDDEN_MAIN' | 'OPTIONAL_NOT_FLAGGED' | 'NO_SELECTED_USED'
@@ -31,6 +32,11 @@ export function buildContext(req: GenerateRequest): Context {
   const selected: Selected[] = [];
   const seen = new Set<string>();
   for (const i of req.ingredients) {
+    // A typed product the library names («تيرياكي»، «كيمتشي»، «حليب جوز هند»…) is that product, whether the client sent its id
+    // or only its text (src/contract/productAliases.ts). It is a real ingredient the dishes carry, so it is selected as main
+    // exactly like a catalog item.
+    const product = productFor(i.name) ?? (i.id && i.id.startsWith('custom:') ? i.id : undefined);
+    if (product) { if (!seen.has(product)) { seen.add(product); selected.push({ key: product, role: 'main', nameAr: PRODUCT_NAMES[product] ?? i.name }); } continue; }
     const byId = i.id ? getById(i.id) : undefined; // contract v1.1: a known catalog id wins over the name
     const r = byId ? { kind: 'catalog' as const, ingredient: byId } : resolveInput(i.name, { strict: true }); // server side: never guess a catalog item from a typo (سلمون->ليمون, كينوا->فينو measured); the client resolves typos before sending
     if (r.kind === 'invalid') continue;
@@ -51,6 +57,8 @@ function containedId(norm: string): string | undefined {
 export function resolveName(name: string): { key: string; role: Role } {
   const hit = matchCatalog(name);
   if (hit) return { key: hit.id, role: hit.role };
+  const product = productFor(name);
+  if (product) return { key: product, role: 'main' }; // the typed product the cook actually selected
   const id = containedId(normalizeText(name));
   if (id) return { key: id, role: getById(id)!.role };
   return { key: customId(name), role: 'main' }; // unknown names are main (strict)

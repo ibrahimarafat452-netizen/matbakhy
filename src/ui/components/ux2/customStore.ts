@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { productFor, PRODUCT_NAMES } from '../../../contract/productAliases';
 import { resolveInput, CATALOG } from '@/lib/ingredients/taxonomy';
 import { normalizeText, stripArticle } from '@/lib/ingredients/normalize';
 import { FOOD_WORDS } from '@/lib/ingredients/vocab';
@@ -44,9 +45,12 @@ export function addCustom(raw: string): AddResult {
   const name = raw.replace(/\s+/g, ' ').trim();
   if (!name) return { ok: false, reason: 'empty' };
   if (name.length > 40) return { ok: false, reason: 'long' };
-  const r = resolveInput(name, {});
+  // A typed product the library names («تيرياكي»، «كيمتشي»، «حليب جوز هند»…) is a real ingredient the dishes carry, so the
+  // entry accepts it and shows the product's own name (Ibrahim via main, 2026-12-11: src/contract/productAliases.ts).
+  const product = productFor(name);
+  const r = product ? ({ kind: 'catalog' as const, ingredient: { id: product, nameAr: PRODUCT_NAMES[product] ?? name } } as const) : resolveInput(name, {});
   if (r.kind === 'invalid') return { ok: false, reason: 'empty' };
-  if (r.kind !== 'catalog') { const p = plausibleFood(name); if (!p.ok) return { ok: false, reason: 'unknown', suggestion: p.suggestion }; }
+  if (r.kind !== 'catalog' && !product) { const p = plausibleFood(name); if (!p.ok) return { ok: false, reason: 'unknown', suggestion: p.suggestion }; }
   const ing: CustomIng = r.kind === 'catalog' ? { id: r.ingredient.id, nameAr: r.ingredient.nameAr } : { id: r.id, nameAr: r.nameAr };
   const cur = get();
   if (cur.some((c) => c.id === ing.id)) return { ok: false, reason: 'exists' };

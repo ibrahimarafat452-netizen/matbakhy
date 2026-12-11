@@ -65,11 +65,16 @@ describe('typed ingredients are matched to the library first', () => {
       if (r.ok) { expect(r.known).toBe(true); expect(r.ing.id).not.toMatch(/^custom:/); removeCustom(r.ing.id); }
     });
   }
-  it('a food word the catalog has no tile for stays custom; gibberish is turned away (QA 3 item 2)', () => {
+  it('a food word the catalog has no tile for stays custom; a typed product is known; gibberish is turned away (QA 3 item 2)', () => {
     expect(addCustom('زززقق')).toMatchObject({ ok: false, reason: 'unknown' });
-    const r = addCustom('ذرة');
+    const r = addCustom('ارابياتا');
     expect(r.ok && r.known === false && r.ing.id.startsWith('custom:')).toBe(true);
     if (r.ok) removeCustom(r.ing.id);
+    // 2026-12-11 (Ibrahim via main): «ذرة» is a product the library carries (custom:corn, أرز بالتونة والخضار), so typing it
+    // now comes back known instead of as a dead custom name. src/contract/productAliases.ts.
+    const p = addCustom('ذرة');
+    expect(p.ok && p.known === true && p.ing.id === 'custom:corn').toBe(true);
+    if (p.ok) removeCustom(p.ing.id);
   });
 });
 
