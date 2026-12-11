@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { DERIVED_BASES } from '../../src/contract/derivations';
+import { CATALOG } from '../../src/lib/ingredients/taxonomy';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
 /** Ibrahim 2026-12-11 (via main): the essentials are data, reviewed dish by dish. public/library/essential.json is the
@@ -38,6 +39,13 @@ describe('the essentials are one data file, and the index carries it verbatim', 
     expect(Object.keys(ESSENTIAL).length).toBeGreaterThan(600);
     const empty = Object.entries(ESSENTIAL).filter(([, v]) => v.length === 0).map(([k]) => k).sort();
     expect(empty).toEqual(['eg-071', 'eg-570', 'eg-575', 'eg-614', 'hm-034', 'tb-034', 'tb-116', 'wd-022']);
+  });
+
+  it('no essential is a pantry item (main 2026-12-11: a pantry item is assumed present, never an essential)', () => {
+    const PANTRY = new Set(CATALOG.filter((i) => i.role === 'pantry').map((i) => i.id));
+    const bad: string[] = [];
+    for (const [id, list] of Object.entries(ESSENTIAL)) for (const i of list) if (PANTRY.has(i)) bad.push(`${id}: ${i}`);
+    expect(bad).toEqual([]);
   });
 
   it('an essential is a core id of the dish, or a base of a sauce the dish carries', () => {

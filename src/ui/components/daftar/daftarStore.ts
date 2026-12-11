@@ -24,6 +24,13 @@ const valid = (e: unknown): e is DaftarEntry => {
   return !!x && typeof x.id === 'string' && typeof x.name === 'string' && typeof x.img === 'string' && typeof x.count === 'number'
     && typeof x.firstAt === 'number' && typeof x.lastAt === 'number' && Array.isArray(x.log) && (x.thumb === 0 || x.thumb === 1 || x.thumb === -1);
 };
+/** The only dishes the rotation holds (Ibrahim 2026-12-08, via main 2026-12-11): a dish the cook actually COOKED and RATED,
+ *  for two days. A dish that merely appeared is never held, so this reads the notebook, not the screen. */
+export function heldDishNames(now = Date.now(), s?: Store): string[] {
+  const TWO_DAYS = 2 * DAY;
+  return readDaftar(s).filter((e) => e.thumb !== 0 && now - e.lastAt < TWO_DAYS).map((e) => e.name);
+}
+
 export function readDaftar(s?: Store): DaftarEntry[] {
   try {
     const raw = store(s).getItem(KEY);

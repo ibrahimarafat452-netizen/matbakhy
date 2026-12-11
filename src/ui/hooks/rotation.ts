@@ -58,3 +58,51 @@ export function rotationStep(key: string, now: Date = new Date()): number {
 /** Test/debug helper: forget every counter. */
 export function resetRotation(): void { try { localStorage.removeItem(KEY); } catch { /* nothing to clear */ } }
 
+
+/** Per-dish freshness (Ibrahim 2026-12-08; per-dish instead of a carried page, main 2026-12-11). One map on the device:
+ *    { "eg-037": { "step": 3, "count": 2 }, ... }   (localStorage `matbakhy:freshness:v1`)
+ *  It survives a changed fridge, an added or removed ingredient, a skipped day and a meal switch, because it is keyed on the
+ *  dish, not on the ingredient set. Only the last SHOWN_WINDOW steps are kept: the page carries the previous step and the
+ *  rest is a ranking hint. */
+const SHOWN_KEY = 'matbakhy:freshness:v1';
+const SHOWN_WINDOW = 5;
+const SHOWN_MAX = 400;
+export type ShownRow = { step: number; count: number };
+
+export function readShown(): Record<string, ShownRow> {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(SHOWN_KEY) : null;
+    const j = raw ? (JSON.parse(raw) as Record<string, unknown>) : null;
+    const out: Record<string, ShownRow> = {};
+    if (!j || typeof j !== 'object') return out;
+    for (const [id, v] of Object.entries(j)) {
+      const row = v as ShownRow | null;
+      if (row && typeof row.step === 'number' && typeof row.count === 'number') out[id] = { step: row.step, count: row.count };
+    }
+    return out;
+  } catch { return {}; }
+}
+
+/** The rows worth sending: what was shown on EARLIER steps, inside the window. The rows of the current step are left out on
+ *  purpose - they are the page the cook is looking at, and sending them would make a second generate in the same step
+ *  rebuild a different page (the same day must keep the same page). */
+export function shownForRequest(step: number): { id: string; step: number; count: number }[] {
+  return Object.entries(readShown())
+    .filter(([, r]) => r.step < step && step - r.step <= SHOWN_WINDOW)
+    .map(([id, r]) => ({ id, step: r.step, count: r.count }))
+    .slice(0, 120);
+}
+
+/** Remember that these dishes reached the screen on this step. Only called after a full page actually rendered. */
+export function recordShown(step: number, ids: readonly string[]): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    const store = readShown();
+    for (const id of ids) { const old = store[id]; store[id] = { step, count: (old?.count ?? 0) + 1 }; }
+    const kept = Object.entries(store).filter(([, r]) => step - r.step <= SHOWN_WINDOW).slice(-SHOWN_MAX);
+    localStorage.setItem(SHOWN_KEY, JSON.stringify(Object.fromEntries(kept)));
+  } catch { /* private mode: the page is simply not carried */ }
+}
+
+/** Test/debug helper: forget the freshness map. */
+export function resetShown(): void { try { localStorage.removeItem(SHOWN_KEY); } catch { /* nothing to clear */ } }

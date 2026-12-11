@@ -564,6 +564,54 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
 /** Strong core match (owner rule): every core ingredient of the dish is available (selected or pantry); secondary differences tolerated.
  *  Fits the requested meal, avoids dish families already shown this round (excluded names) and dishes served recently, reviewed first.
  *  Excluded names are honoured. Deterministic. */
+/** The served page: 15 dishes, five pages of three (Ibrahim 2026-12-08; per-dish freshness, main 2026-12-11).
+ *
+ *  The invariants never bend: a dish never leaves its band (every ready dish before any missing-1, every missing-1 before
+ *  any missing-2, a dish missing 3+ is never served), and freshness never hides anything - it only moves a dish inside its
+ *  band. Two thirds of the page are carried from what the cook saw on the previous step; of those carried dishes the last
+ *  third drops to the back pages and new candidates fill the front. The only dish actually hidden is one the cook COOKED and
+ *  RATED, for two days (ctx.held).
+ *
+ *  State it reads: ctx.rotation (the meal's step, advanced at most once per Cairo day) and ctx.shown (per dish: the step it
+ *  was last shown on and how many times). A dish shown on the previous step is "carried"; everything else rises by how long
+ *  it has been out, so a dish that merely appeared does not come back before one that never has.
+ *  Same meal + same fridge + same step gives the same page in the same order. */
+export const SERVE_LIMIT = 15;
+
+export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context): T[] {
+  const step = ctx.rotation ?? 0;
+  const shown = ctx.shown ?? {};
+  const held = new Set((ctx.held ?? []).map(normalizeText));
+  const pool = list.filter((e) => !held.has(normalizeText(e.name)));
+  const have = haveSet(ctx);
+  const zone = (e: LibraryIndexEntry): number => zoneOf(missingIds(e, have).length);
+  const bands: T[][] = [];
+  for (const e of pool) {
+    const last = bands[bands.length - 1];
+    if (last && zone(last[last.length - 1]!) === zone(e)) last.push(e);
+    else bands.push([e]);
+  }
+  const lastStep = (e: LibraryIndexEntry): number => shown[e.id]?.step ?? -1;
+  const count = (e: LibraryIndexEntry): number => shown[e.id]?.count ?? 0;
+  const out: T[] = [];
+  for (const band of bands) {
+    if (out.length >= SERVE_LIMIT) break;
+    // the dishes that were on the previous page and still qualify, in the band's own rank order
+    const carried = band.filter((e) => lastStep(e) === step - 1);
+    const keep = carried.slice(0, Math.ceil((carried.length * 2) / 3));
+    const drop = carried.slice(Math.ceil((carried.length * 2) / 3));
+    // everything else rises by how long it has been out: never shown first, then the longest out, then the least shown
+    const fresh = band.filter((e) => lastStep(e) !== step - 1)
+      .sort((a, b) => lastStep(a) - lastStep(b) || count(a) - count(b));
+    // the proportions he asked for: a third of the page is new and fills the front, two thirds are carried, and the last
+    // third of the carried dishes drops to the back pages. Inside a band only, so nothing ever changes band.
+    const wantNew = Math.ceil(SERVE_LIMIT / 3);
+    const wantKeep = SERVE_LIMIT - wantNew;
+    out.push(...fresh.slice(0, wantNew), ...keep.slice(0, wantKeep), ...drop, ...fresh.slice(wantNew), ...keep.slice(wantKeep));
+  }
+  return out.slice(0, SERVE_LIMIT);
+}
+
 export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean): LibraryIndexEntry | undefined {
   const have = haveSet(ctx);
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // a pantry item alone never makes a match

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { UX2 } from '../components/world/worldFlag';
 import { pushRecent, readRecent } from './recentDishes';
-import { fridgeKey, rotationStep } from './rotation';
+import { recordShown, rotationStep, shownForRequest } from './rotation';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { generateOnPhone } from '@/lib/library/localMatch';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
 import { loadTags } from '@/lib/library/tags';
+import { heldDishNames } from '../components/daftar/daftarStore';
 import { cacheRecipes, cachedRecipe, type StoredRecipe } from '@/services/storage';
 import { useStore, type GenError, type SelectedIngredient } from '../app/store';
 import type { GenerateRequest, QuotaInfo, Recipe } from '../contract';
@@ -49,14 +50,23 @@ export function useRecipes() {
 
   const run = useCallback(async (count: 1 | 3, exclude: string[]): Promise<GenOutcome & { quota?: QuotaInfo }> => {
     const c = ref.current;
+    // one step per MEAL, advanced at most once per Cairo day, plus a per-dish freshness map (Ibrahim 2026-12-08, per-dish
+    // state main 2026-12-11): the page carries two thirds of what this cook saw last step and fills a third with dishes that
+    // have been out longest. Keyed on the dish, so a changed fridge, an added ingredient or a skipped day need no reset.
+    const step = rotationStep(c.mealType);
     const body: GenerateRequest = {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
       // owner ruling 2026-12-05: a spread is the default for every meal, always on - hearty is not a chip any more
       preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 ? { hearty: true } : {}) },
       excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count,
       // the device's own rotation counter (Ibrahim 11 Dec 2026, via main): the day rotation moves with the cook's use
-      rotationStep: rotationStep(fridgeKey(c.mealType, c.selection.map((s) => s.id ?? s.nameAr))),
+      rotationStep: step,
+      ...(() => { const r = shownForRequest(step); return r.length ? { shownRecently: r } : {}; })(),
+      ...(() => { const h = heldDishNames(); return h.length ? { heldDishNames: h } : {}; })(),
     };
+    /** Only a full page that actually reached the screen is recorded: a failed or partial load must not age the dishes the
+     *  cook never saw (main 2026-12-11). A «غيّرها» press is a walk past the page, not a new page. */
+    const remember = (recipes: readonly Recipe[]) => { if (!exclude.length && recipes.length >= 15) recordShown(step, recipes.map((r) => r.id)); };
     // QA 2026-12-05: with a chip on, a dish that fails it is never allowed into the store, whatever path served it (the stove
     // showed eg-044 طاجن كبدة, quick=false, under «سريعة»). The matcher already filters; this is the screen's own guarantee.
     const onChips = anyChip(c.prefs);
@@ -74,6 +84,7 @@ export function useRecipes() {
       const served = await chipsFit(res.recipes as Recipe[]);
       if (!served.length && onChips) { set({ quota: res.quota, prefsDropped: res.metadata?.prefsDropped ?? [] }); return { ok: false, error: 'NO_RECIPES', quota: res.quota }; }
       cacheRecipes(served as StoredRecipe[]);
+      remember(served);
       set({ quota: res.quota, prefsDropped: res.metadata?.prefsDropped ?? [] });
       return { ok: true, recipes: served, quota: res.quota, model: res.metadata?.model, libraryExhausted: res.metadata?.libraryExhausted, challengeFallback: res.metadata?.challengeFallback === true };
     } catch (e) {
@@ -87,6 +98,7 @@ export function useRecipes() {
           const servedLocal = await chipsFit(local.recipes as Recipe[]);
           if (!servedLocal.length && onChips) return { ok: false, error: 'NO_RECIPES' };
           cacheRecipes(servedLocal as StoredRecipe[]);
+          remember(servedLocal);
           // the phone names a chip it had no dish for exactly like the server does (owner 2026-12-05: never dropped in silence)
           set({ prefsDropped: local.prefsDropped ?? [] });
           // a press that fell back here because the check failed keeps that fact: when the phone has only dishes already on

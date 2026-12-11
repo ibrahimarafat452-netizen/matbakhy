@@ -122,6 +122,11 @@ export const generateRequestSchema = z.strictObject({
   excludedRecipeNames: z.array(txt(80)).max(200).default([]),
   /** dishes this device was served in earlier sessions/days: a soft preference for the library (avoid when alternatives exist), never a hard exclusion */
   recentRecipeNames: z.array(txt(80)).max(40).optional(),
+  /** dish names the cook cooked AND rated in the last two days (device daftar): held, never served (Ibrahim 2026-12-08). */
+  heldDishNames: z.array(txt(120)).max(60).optional(),
+  /** per-dish freshness from the device (Ibrahim 2026-12-08 via main): which step each dish was last shown on, and how
+   *  many times. The last five steps are enough - the page only carries the previous one. */
+  shownRecently: z.array(z.object({ id: txt(40), step: z.number().int().min(0).max(100000), count: z.number().int().min(0).max(999) })).max(120).optional(),
   /** the device's own rotation counter for this fridge (Ibrahim 11 Dec 2026, via main): the day rotation advances when the
    *  cook uses the app, not when the clock turns. Absent = the old behaviour, the Cairo calendar day. */
   rotationStep: z.number().int().min(0).max(100000).optional(),

@@ -25,6 +25,12 @@ export interface Context {
   recent?: string[];
   /** the device's rotation counter for this fridge; absent = the Cairo calendar day */
   rotation?: number;
+  /** the page this device was served last time for the same fridge, in order: the nine guaranteed dishes of the next step
+   *  (Ibrahim 2026-12-08 via main). Absent on a fresh install - then the first page is the plain ranked fifteen. */
+  /** per dish: the step it was last shown on, and how many times it has been shown (device state, never stored server-side) */
+  shown?: Record<string, { step: number; count: number }>;
+  /** dish names the cook actually cooked AND rated in the last two Cairo days (device daftar): never served (Ibrahim 2026-12-08). */
+  held?: string[];
 }
 
 /** Builds the validation context from a (schema-valid) request. Custom names are sanitised the same way as in the UI. */
@@ -45,7 +51,7 @@ export function buildContext(req: GenerateRequest): Context {
   }
   const pantryKeys = new Set<string>();
   for (const p of req.pantryIngredients) { const c = matchCatalog(p); pantryKeys.add(c ? c.id : customId(p)); }
-  return { invent: req.mode === 'invent' || req.mode === 'dish', selected, pantryKeys, servings: req.servings, quick: req.preferences.quick, excluded: req.excludedRecipeNames, mealType: req.mealType, recent: req.recentRecipeNames, ...(req.rotationStep !== undefined ? { rotation: req.rotationStep } : {}) };
+  return { invent: req.mode === 'invent' || req.mode === 'dish', selected, pantryKeys, servings: req.servings, quick: req.preferences.quick, excluded: req.excludedRecipeNames, mealType: req.mealType, recent: req.recentRecipeNames, ...(req.rotationStep !== undefined ? { rotation: req.rotationStep } : {}), ...(() => { const s: Record<string, { step: number; count: number }> = {}; for (const r of req.shownRecently ?? []) s[r.id] = { step: r.step, count: r.count }; return Object.keys(s).length ? { shown: s } : {}; })(), ...(req.heldDishNames?.length ? { held: req.heldDishNames } : {}) };
 }
 
 // Longest catalog name/alias that appears as whole words inside the AI's ingredient name ("فراخ مسلوقة" -> chicken).

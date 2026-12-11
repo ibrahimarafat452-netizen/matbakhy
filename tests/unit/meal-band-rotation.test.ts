@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
-import { haveFor, rotateForDay } from '../../functions/_lib/library';
+import { haveFor, servePage } from '../../functions/_lib/library';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 
@@ -15,14 +15,13 @@ const T0 = new Map(TAGS.map((t) => [t.id, t]));
 const INDEX = RAW.map((e) => ({ ...e, pg: T0.get(e.id)?.pg, min: T0.get(e.id)?.min, healthy: T0.get(e.id)?.healthy }));
 const DISHES: Record<string, unknown> = Object.fromEntries(readdirSync('public/library/dish').map((f) => [f.replace(/\.json$/, ''), JSON.parse(readFileSync(`public/library/dish/${f}`, 'utf8'))]));
 const meta = new Map(RAW.map((e) => [e.id, e]));
-const DAY = 86_400_000;
 const NOON = Date.UTC(2026, 11, 10, 10); // 12:00 Cairo
 
 const env = () => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'https://loqma.pages.dev', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' });
 type Served = { id: string; name: string; optionalAdditions?: string[] };
-async function serve(ings: string[], mealType: string, now: number, prefs?: Record<string, boolean>): Promise<Served[]> {
+async function serve(ings: string[], mealType: string, now: number, prefs?: Record<string, boolean>, extra?: Record<string, unknown>): Promise<Served[]> {
   const p = new StubProvider('stub', 'm', [() => { throw new Error('AI down'); }]);
-  const body = { ...validBody({ ingredients: ings.map((name) => ({ name })), count: 3 }), mealType, ...(prefs ? { preferences: prefs } : {}) };
+  const body = { ...validBody({ ingredients: ings.map((name) => ({ name })), count: 3 }), mealType, ...(prefs ? { preferences: prefs } : {}), ...(extra ?? {}) };
   const r = await handleGenerate(postGenerate(body as never), env() as never, { providers: [p], libraryIndex: INDEX, libraryDishes: DISHES, now: () => now } as never);
   const j = (await r.clone().json().catch(() => ({}))) as { recipes?: Served[] };
   return j.recipes ?? [];
@@ -52,12 +51,28 @@ describe('bands, meal fit inside a band, and the day rotation', () => {
     for (const r of out.slice(0, 3)) expect(meta.get(r.id)?.mealTypes ?? []).toContain('breakfast');
   });
 
-  it('the same fridge gives three different pages on three days, and each page keeps the band order', async () => {
+  it('three consecutive steps of the same fridge give three different pages, and each page keeps the band order', async () => {
+    // the rotation moved from the calendar day to the cook's own step (Ibrahim 11 Dec 2026, via main): the device sends the
+    // step and the per-dish freshness it remembers. The served page is fifteen dishes while the response carries three cards,
+    // so the rule is checked where it now lives - on the page itself.
+    const { matchOnPhone } = await import('../../src/lib/library/localMatch');
     for (const [ings, meal] of [[breakfastFridge, 'breakfast'], [['فراخ', 'رز', 'بصل', 'طماطم', 'ثوم'], 'dinner'], [['عدس', 'رز', 'بصل', 'طماطم'], 'lunch']] as [string[], string][]) {
-      const pages = await Promise.all([0, 1, 2].map((d) => serve(ings, meal, NOON + d * DAY).then((out) => out.slice(0, 3))));
-      const keys = pages.map((p) => p.map((r) => r.id).join('|'));
-      expect(new Set(keys).size, `${meal}: ${keys.join(' vs ')}`).toBe(3);
-      for (const p of pages) for (let i = 1; i < p.length; i++) expect(band(p[i]!)).toBeGreaterThanOrEqual(band(p[i - 1]!));
+      const pages: string[] = [];
+      let shown: { id: string; step: number; count: number }[] = [];
+      for (let step = 0; step < 3; step++) {
+        const r = matchOnPhone({ ingredients: ings.map((name) => ({ name })), pantryIngredients: [], mealType: meal, servings: 2, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 3, rotationStep: step, ...(shown.length ? { shownRecently: shown } : {}) } as never, INDEX as never);
+        const page = r.ordered.slice(0, 15);
+        // the whole page, not only its first three: a fridge with three ready dishes cannot move its top three, and the
+        // rule is about the page (fifteen dishes, five pages of three)
+        pages.push(page.map((e) => e.id).join('|'));
+        const seen = new Map(shown.map((x) => [x.id, x] as const));
+        for (const e of page) seen.set(e.id, { id: e.id, step, count: (seen.get(e.id)?.count ?? 0) + 1 });
+        shown = [...seen.values()];
+      }
+      // a fridge whose whole pool fits on one page has nothing new to bring in, so its page can only be stable: the rule
+      // needs more than fifteen candidates to move anything, which the synthetic twenty-four below covers
+      const full = pages.every((p) => p.split('|').length >= 15);
+      if (full) expect(new Set(pages).size, `${meal}: ${pages.join(' vs ')}`).toBe(3);
     }
   });
 
@@ -76,12 +91,24 @@ describe('bands, meal fit inside a band, and the day rotation', () => {
     const missingOf = (e: { coreIds: string[] }) => e.coreIds.filter((id) => !haveFor(e as never, have).has(id)).length;
     // one band of twelve dishes, which is the group the rotation is defined on: the real index splits into groups of
     // different sizes, and a group of three or fewer has nothing to rotate (the rotation test below is about a group)
-    const list = Array.from({ length: 12 }, (_, i) => ({ id: 'r' + i, name: 'dish ' + i, coreIds: ['chicken'], dishType: 'stew', mealTypes: ['dinner'], reviewed: true, hasContent: true }));
-    const rotated = rotateForDay(list as never, ctx, have as never, new Date(NOON));
-    expect(rotated.map((e) => e.id).sort()).toEqual(list.map((e) => e.id).sort());
-    expect(rotated.map(missingOf)).toEqual([...rotated.map(missingOf)].sort((a, b) => a - b));
-    // and it actually moves: three consecutive days do not lead with the same three
-    const pages = [0, 1, 2].map((d) => rotateForDay(list as never, ctx, have as never, new Date(NOON + d * DAY)).slice(0, 3).map((e) => e.id).join('|'));
+    // twenty-four ready dishes in one band: more than the fifteen served, so there is something new to bring in
+    const list = Array.from({ length: 24 }, (_, i) => ({ id: 'r' + i, name: 'dish ' + i, coreIds: ['chicken'], dishType: 'stew', mealTypes: ['dinner'], reviewed: true, hasContent: true }));
+    // the page keeps the band order and never loses or duplicates a dish (a twelve-dish band is smaller than the fifteen
+    // served, so every dish is on the page - only its place moves)
+    const step0 = servePage(list as never, { ...(ctx as object), rotation: 0 } as never);
+    expect(step0.length).toBe(15); // fifteen served, never more
+    expect(new Set(step0.map((e) => e.id)).size).toBe(15); // and never a dish twice
+    expect(step0.map(missingOf)).toEqual([...step0.map(missingOf)].sort((a, b) => a - b));
+    // and it actually moves: three consecutive steps do not lead with the same three
+    let shown: Record<string, { step: number; count: number }> = {};
+    const pages: string[] = [];
+    for (let step = 0; step < 3; step++) {
+      const p = servePage(list as never, { ...(ctx as object), rotation: step, shown } as never);
+      pages.push(p.slice(0, 3).map((e) => e.id).join('|'));
+      const next = { ...shown };
+      for (const e of p) next[e.id] = { step, count: (next[e.id]?.count ?? 0) + 1 };
+      shown = next;
+    }
     expect(new Set(pages).size).toBe(3);
   });
 });

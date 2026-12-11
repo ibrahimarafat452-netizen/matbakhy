@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { libraryIndexSchema, dishTagsSchema } from '../../src/contract/library';
-import { multiLibrary } from '../../functions/_lib/library';
+import { haveSet, multiLibrary, servePage, settle, spreadReady, zoneSort } from '../../functions/_lib/library';
+import { rankDishes } from '../../functions/_lib/scoring';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 
@@ -27,8 +28,18 @@ const phoneIds = (picks: string[], chip: string | null): string[] => {
   return [...m.strong, ...m.near].map((e) => e.id);
 };
 const serverIds = (picks: string[], chip: string | null): string[] => {
-  const m = multiLibrary(ctx(picks), list as never, true, 8, 6, (chip ? { [chip]: true } : undefined) as never);
-  return [...m.strong, ...m.near].map((e) => e.id);
+  // the server now asks for a pool wide enough to carry nine dishes and add six (Ibrahim 2026-12-08 via main), so the
+  // stand-in asks for the same width: 8/6 was the old served-page cap, and comparing it with the wider phone pool is
+  // comparing two different questions (measured 2026-12-11: chip=any, 15 vs 14 dishes, entirely different sets).
+  // the server's own pipeline, in its order: a wide pool, then zones, one dish per pick, one stable sort, then the page
+  // (Ibrahim 2026-12-08 via main). The old stand-in stopped at the pool, which is no longer what is served.
+  const c = ctx(picks);
+  const have = haveSet(c);
+  const p = new Set(c.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const m = multiLibrary(c, list as never, true, 30, 30, (chip ? { [chip]: true } : undefined) as never);
+  const g = rankDishes([...m.strong, ...m.near], have, p);
+  const ordered = servePage(settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, p), new Set(m.strong.map((e) => e.id)), p), have, p, c.mealType), c);
+  return ordered.map((e) => e.id);
 };
 
 describe('phone matcher answers exactly like the server', () => {

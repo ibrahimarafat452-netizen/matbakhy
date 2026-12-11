@@ -6,7 +6,7 @@ import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
-import { closestLibrary, haveSet, missingLabels, multiLibrary, rotateForDay, settle, spreadReady, thinLibrary, zoneSort } from '../../../functions/_lib/library';
+import { closestLibrary, haveSet, missingLabels, multiLibrary, servePage, settle, spreadReady, thinLibrary, zoneSort } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { allowedOnMealRoute } from './dessertRule';
 import { rankDishes } from '../../../functions/_lib/scoring';
@@ -66,7 +66,8 @@ export async function loadLocalDish(e: LibraryIndexEntry): Promise<Recipe | null
 export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context; dropped: string[]; ordered: LibraryIndexEntry[]; strongIds: Set<string> } {
   const ctx = buildContext(req);
   if (!ctx.selected.length || ctx.selected.every((s) => s.role === 'pantry')) return { strong: [], near: [], ctx, dropped: [], ordered: [], strongIds: new Set<string>() };
-  const m = multiLibrary(ctx, index, false, 8, 6, req.preferences);
+  // the same pool width the server uses, so both paths can carry nine and add six
+  const m = multiLibrary(ctx, index, false, 30, 30, req.preferences);
   const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const have = haveSet(ctx);
   const g = rankDishes([...m.strong, ...m.near], have, picks);
@@ -74,7 +75,7 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   // list. Without them the phone served a different page for the same fridge (measured 2026-12-11: lunch فراخ+رز+بصل led
   // with طاجن رز بالفراخ offline and فراخ مشوية online). Shared functions, so the two paths cannot drift apart again.
   const strongIds = new Set(m.strong.map((e) => e.id));
-  const ordered = settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, picks), strongIds, picks), have, picks, ctx.mealType);
+  const ordered = servePage(settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, picks), strongIds, picks), have, picks, ctx.mealType), ctx);
   let strong = ordered.filter((e) => strongIds.has(e.id));
   let near = ordered.filter((e) => !strongIds.has(e.id));
   // A chip is a filter here too (main 2026-12-05): the server answers an empty chip with «مفيش أكلة … بالمكونات دي» and no
@@ -84,11 +85,11 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
     const seen = new Set<string>();
     near = [...closestLibrary(ctx, index, false, 3, undefined, req.preferences), ...thinLibrary(ctx, index, false, 3, req.preferences)].filter((e) => !seen.has(e.id) && !!seen.add(e.id)).slice(0, 3);
   }
-  strong = strong.slice(0, 8);
+  strong = strong.slice(0, 30);
   // a chip the three-way combination had no dish for, so the screen can name it (owner 2026-12-05: never dropped in silence)
   // the whole served list in the server's own order: the phone rotates this, never a re-split of it (a near miss the
   // spread hoisted above a ready dish keeps its place, exactly as the server serves it)
-  return { strong, near: near.slice(0, 6), ctx, dropped: m.dropped, ordered, strongIds };
+  return { strong, near: near.slice(0, 30), ctx, dropped: m.dropped, ordered, strongIds };
 }
 
 /** Dishes already on the phone, newest first, that fit the meal when possible. `exclude` is the names already shown:
@@ -112,7 +113,7 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
     const out: Recipe[] = [];
     // one list in tier order (ready, missing one, missing two), more of the cook's real picks first inside a tier, and the
     // same day rotation the server applies, so the phone offline answers match what the server would have served
-    for (const e of rotateForDay(ordered, ctx, have)) {
+    for (const e of ordered) {
       const r = await loadLocalDish(e);
       if (!r) continue;
       // the reviewed condition travels with the dish on the phone path too, from the same tags.json (main 2026-12-06)

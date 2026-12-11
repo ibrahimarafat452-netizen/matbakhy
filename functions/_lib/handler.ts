@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, rotateForDay, settle, spreadReady } from './library';
+import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, servePage, settle, spreadReady } from './library';
 import { rankDishes } from './scoring';
 import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -217,7 +217,8 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         // first page: 8 ready + 6 near (unchanged). A «غيّرهم» press (names already shown are excluded) walks the REST of the ordered list:
         // whatever is still ready first, then missing 1-2. The 3+ tier is cancelled (owner ruling 2026-12-04): past that, the next press is Sundus.
         const paging = (clean.excludedRecipeNames?.length ?? 0) > 0;
-        const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', paging ? 14 : 8, paging ? 14 : 6, clean.preferences);
+        // the pool must hold the nine carried dishes AND six new candidates, so it is wider than the fifteen served
+        const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 30, 30, clean.preferences);
         if (m.dropped.length) prefsDropped = m.dropped;
         // Order the served set the way a cook reads it (main 2026-12-03): dishes that use the most of this pick
         // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
@@ -227,7 +228,9 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         const have = haveSet(ctx);
         // One dish per pick (spreadReady), one stable sort on the finished list (settle), then the day's turn - the same
         // three steps the phone runs offline, from the same shared functions in ./library.
-        const servedOrder = rotateForDay(settle(spreadReady(ordered, new Set(m.strong.map((e) => e.id)), picks), have, picks, ctx.mealType), ctx, have, new Date(deps.now?.() ?? Date.now()));
+        // the page itself (Ibrahim 2026-12-08 via main): fifteen, five pages of three, the nine guaranteed dishes carried
+        // in the order the device actually showed them, four of six new on pages 1-3, the last four carried on pages 4-5
+        const servedOrder = servePage(settle(spreadReady(ordered, new Set(m.strong.map((e) => e.id)), picks), have, picks, ctx.mealType), ctx);
         const strongIds = new Set(m.strong.map((e) => e.id));
         const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);

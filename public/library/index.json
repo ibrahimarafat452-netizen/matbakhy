@@ -479,7 +479,6 @@
    "tomato"
   ],
   "defIds": [
-   "parsley",
    "bulgur",
    "tomato"
   ],
@@ -4115,8 +4114,7 @@
   ],
   "defIds": [
    "tomato",
-   "onion",
-   "lemon"
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,

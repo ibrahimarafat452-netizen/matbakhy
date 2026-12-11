@@ -49,7 +49,9 @@ describe('the defining ids are the reviewed list, not a rule', () => {
     expect(defOf(byId.get('tb-032')!)).toEqual(['tomato', 'rice']);
     expect(defOf(byId.get('mt-001')!)).toEqual(['beef', 'okra']);
     // gl-015 is «سلطة طماطم بالليمون» since 2026-12-11: the reviewed list names all three
-    expect(defOf(byId.get('gl-015')!)).toEqual(['tomato', 'onion', 'lemon']);
+    // lemon left the essentials (main 2026-12-11): a pantry item is never an essential, zero exceptions, and the data must
+    // not read as if pantry essentials were allowed
+    expect(defOf(byId.get('gl-015')!)).toEqual(['tomato', 'onion']);
     // and the dishes the review left empty really are empty - no rule fills them
     expect(byId.get('wd-022')?.defIds ?? []).toEqual([]);
     expect(byId.get('hm-034')?.defIds ?? []).toEqual([]);

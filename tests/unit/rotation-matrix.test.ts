@@ -3,10 +3,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
-import { fridgeKey, rotationStep, resetRotation } from '../../src/ui/hooks/rotation';
+import { recordShown, rotationStep, resetRotation, resetShown, shownForRequest } from '../../src/ui/hooks/rotation';
 
 /** The rotation matrix Ibrahim asked for (11 Dec 2026, via main): the same fridge, day by day, with the device counter.
- *  Every row is the first three dishes the server actually serves for that counter. */
+ *  Every row is the first three dishes the server actually serves for that counter. Since the per-dish freshness change
+ *  (main, 11 Dec) the device also sends what it showed on the previous step, so this drives both the counter and that map -
+ *  exactly what the app does after a full page renders. */
 const store = new Map<string, string>();
 vi.stubGlobal('localStorage', {
   getItem: (k: string) => store.get(k) ?? null,
@@ -25,31 +27,34 @@ const env = () => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_
 const MEAL = 'lunch';
 const PICKS = ['فراخ', 'رز', 'بصل'];
 
-async function serve(step: number | undefined): Promise<string[]> {
+async function serve(step: number | undefined, shown: { id: string; step: number; count: number }[] = []): Promise<string[]> {
   const p = new StubProvider('stub', 'm', [() => { throw new Error('AI down'); }]);
-  const body = { ...validBody({ ingredients: PICKS.map((name) => ({ name })), count: 3 }), mealType: MEAL, ...(step !== undefined ? { rotationStep: step } : {}) };
+  const body = { ...validBody({ ingredients: PICKS.map((name) => ({ name })), count: 3 }), mealType: MEAL, ...(step !== undefined ? { rotationStep: step } : {}), ...(shown.length ? { shownRecently: shown } : {}) };
   const r = await handleGenerate(postGenerate(body as never), env() as never, { providers: [p], libraryIndex: INDEX, libraryDishes: DISHES } as never);
-  const j = (await r.clone().json().catch(() => ({}))) as { recipes?: { name: string }[] };
-  return (j.recipes ?? []).slice(0, 3).map((x) => x.name);
+  const j = (await r.clone().json().catch(() => ({}))) as { recipes?: { id: string; name: string }[] };
+  const out = (j.recipes ?? []).slice(0, 3);
+  // what the app does after a full page reached the screen
+  if (step !== undefined) recordShown(step, out.map((x) => x.id));
+  return out.map((x) => x.name);
 }
 
 describe('rotation matrix: one fridge, day by day', () => {
   it('the counter and the served page per day', async () => {
     store.clear();
     resetRotation();
-    const key = fridgeKey(MEAL, ['chicken', 'rice', 'onion']);
     const rows: string[] = [];
-    const push = async (label: string, step: number) => { const page = await serve(step); rows.push(`${label} | step=${step} | ${page.join(' / ')}`); return page.join('|'); };
+    const push = async (label: string, step: number) => { const page = await serve(step, shownForRequest(step)); rows.push(`${label} | step=${step} | ${page.join(' / ')}`); return page.join('|'); };
 
-    const d1 = await push('day 1 (first generate)', rotationStep(key, new Date('2026-12-11T09:00:00+02:00')));
-    const d1b = await push('day 1 (second generate)', rotationStep(key, new Date('2026-12-11T20:00:00+02:00')));
+    const d1 = await push('day 1 (first generate)', rotationStep(MEAL, new Date('2026-12-11T09:00:00+02:00')));
+    const d1b = await push('day 1 (second generate)', rotationStep(MEAL, new Date('2026-12-11T20:00:00+02:00')));
     // day 2: the app is never opened, so rotationStep is never called (calling it IS the use). Read the stored row instead.
     const stored = JSON.parse(store.get('matbakhy:rotation:v1') ?? '{}') as Record<string, { step: number; day: string }>;
-    const d2 = stored[key]!.step;
-    const d3 = await push('day 3 (first generate)', rotationStep(key, new Date('2026-12-13T09:00:00+02:00')));
-    const d3b = await push('day 3 (second generate)', rotationStep(key, new Date('2026-12-13T21:00:00+02:00')));
+    const d2 = stored[MEAL]!.step;
+    const d3 = await push('day 3 (first generate)', rotationStep(MEAL, new Date('2026-12-13T09:00:00+02:00')));
+    const d3b = await push('day 3 (second generate)', rotationStep(MEAL, new Date('2026-12-13T21:00:00+02:00')));
     resetRotation();
-    const cleared = await push('localStorage cleared', rotationStep(key, new Date('2026-12-14T09:00:00+02:00')));
+    resetShown();
+    const cleared = await push('localStorage cleared', rotationStep(MEAL, new Date('2026-12-14T09:00:00+02:00')));
 
     console.log('\n' + rows.join('\n') + `\n(day 2 was never used: step would have been ${d2})\n`);
     expect(d1b).toBe(d1);       // same day, same page
