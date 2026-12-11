@@ -1,0 +1,7 @@
+{
+  "custom:bechamel": ["milk", "flour"],
+  "custom:pesto": ["basil", "walnuts", "garlic"],
+  "custom:pickled_carrot": ["carrot", "vinegar"],
+  "custom:teriyaki_sauce": ["soy_sauce", "sugar"],
+  "custom:peanut_butter": ["peanuts", "oil"]
+}

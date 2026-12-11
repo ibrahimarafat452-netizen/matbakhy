@@ -52,8 +52,7 @@
   ],
   "defIds": [
    "freekeh",
-   "beef",
-   "chickpeas"
+   "beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -176,7 +175,8 @@
    "mustard"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -215,7 +215,8 @@
    "peanuts"
   ],
   "defIds": [
-   "beef"
+   "beef",
+   "peanuts"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -250,10 +251,12 @@
   "coreIds": [
    "lentils",
    "garlic",
-   "oil"
+   "oil",
+   "onion"
   ],
   "defIds": [
-   "lentils"
+   "lentils",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -274,6 +277,7 @@
   ],
   "defIds": [
    "chicken",
+   "onion",
    "eggs"
   ],
   "reviewed": true,
@@ -317,8 +321,9 @@
   ],
   "defIds": [
    "minced_beef",
-   "eggs",
-   "bread"
+   "milk",
+   "bread",
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -359,7 +364,9 @@
    "white_beans"
   ],
   "defIds": [
-   "white_beans"
+   "white_beans",
+   "pepper",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -403,7 +410,8 @@
    "garlic"
   ],
   "defIds": [
-   "eggplant"
+   "eggplant",
+   "tahini"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -430,6 +438,10 @@
    "breakfast",
    "dinner",
    "snack"
+  ],
+  "defIds": [
+   "eggplant",
+   "tahini"
   ]
  },
  {
@@ -440,10 +452,14 @@
    "lettuce",
    "cucumber",
    "bread",
-   "sumac"
+   "sumac",
+   "tomato"
   ],
   "defIds": [
-   "bread"
+   "bread",
+   "cucumber",
+   "lettuce",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -463,7 +479,9 @@
    "tomato"
   ],
   "defIds": [
-   "bulgur"
+   "parsley",
+   "bulgur",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -505,7 +523,8 @@
   ],
   "defIds": [
    "bulgur",
-   "minced_beef"
+   "minced_beef",
+   "yogurt"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -527,7 +546,8 @@
   ],
   "defIds": [
    "beef",
-   "rice"
+   "rice",
+   "jameed"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -549,7 +569,8 @@
   ],
   "defIds": [
    "rice",
-   "chicken"
+   "chicken",
+   "eggplant"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -566,11 +587,13 @@
   "coreIds": [
    "chicken",
    "sumac",
-   "bread"
+   "bread",
+   "onion"
   ],
   "defIds": [
    "chicken",
-   "bread"
+   "bread",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -591,6 +614,7 @@
   ],
   "defIds": [
    "zucchini",
+   "yogurt",
    "minced_beef"
   ],
   "reviewed": true,
@@ -627,11 +651,13 @@
   "cuisine": "عالمي",
   "coreIds": [
    "lentils",
-   "rice"
+   "rice",
+   "onion"
   ],
   "defIds": [
    "lentils",
-   "rice"
+   "rice",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -652,7 +678,9 @@
    "garlic"
   ],
   "defIds": [
-   "eggplant"
+   "eggplant",
+   "walnuts",
+   "pepper"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -673,7 +701,8 @@
    "yogurt"
   ],
   "defIds": [
-   "fava"
+   "fava",
+   "tahini"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -797,8 +826,7 @@
   ],
   "defIds": [
    "chicken",
-   "rice",
-   "custom:dried_lime"
+   "rice"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -840,8 +868,7 @@
   ],
   "defIds": [
    "lamb",
-   "rice",
-   "custom:dried_lime"
+   "rice"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -862,7 +889,8 @@
   ],
   "defIds": [
    "wheat",
-   "chicken"
+   "chicken",
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -907,7 +935,9 @@
   ],
   "defIds": [
    "beef",
-   "flour"
+   "flour",
+   "tomato",
+   "zucchini"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -951,8 +981,7 @@
   ],
   "defIds": [
    "beef",
-   "prunes",
-   "chickpeas"
+   "prunes"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -967,10 +996,12 @@
   "name": "طاجن دجاج بالزيتون والليمون المخلل",
   "cuisine": "عالمي",
   "coreIds": [
-   "chicken"
+   "chicken",
+   "olives"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "olives"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -991,7 +1022,9 @@
    "pepper"
   ],
   "defIds": [
-   "couscous"
+   "couscous",
+   "zucchini",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1014,7 +1047,8 @@
   "defIds": [
    "chicken",
    "phyllo",
-   "eggs"
+   "eggs",
+   "almonds"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1037,7 +1071,7 @@
   "defIds": [
    "lentils",
    "chickpeas",
-   "pasta"
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1063,6 +1097,10 @@
    "breakfast",
    "dinner",
    "snack"
+  ],
+  "defIds": [
+   "eggplant",
+   "tomato"
   ]
  },
  {
@@ -1077,7 +1115,8 @@
   ],
   "defIds": [
    "sujuk",
-   "eggs"
+   "eggs",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1577,7 +1616,8 @@
    "eggplant",
    "pepper",
    "garlic",
-   "potato"
+   "potato",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1585,6 +1625,10 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "defIds": [
+   "eggplant",
+   "tomato"
   ]
  },
  {
@@ -1782,7 +1826,8 @@
    "pepper"
   ],
   "defIds": [
-   "liver"
+   "liver",
+   "pepper"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1818,10 +1863,12 @@
   "cuisine": "مصري",
   "coreIds": [
    "sujuk",
-   "pepper"
+   "pepper",
+   "tomato"
   ],
   "defIds": [
-   "sujuk"
+   "sujuk",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1986,8 +2033,8 @@
   ],
   "defIds": [
    "chicken",
-   "eggs",
-   "flour"
+   "breadcrumbs",
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2104,7 +2151,8 @@
    "onion"
   ],
   "defIds": [
-   "liver"
+   "liver",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2127,6 +2175,7 @@
   "defIds": [
    "pasta",
    "minced_beef",
+   "milk",
    "flour"
   ],
   "reviewed": true,
@@ -2148,7 +2197,8 @@
    "oil"
   ],
   "defIds": [
-   "pasta"
+   "pasta",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2171,6 +2221,7 @@
   "defIds": [
    "pasta",
    "chicken",
+   "milk",
    "flour"
   ],
   "reviewed": true,
@@ -2191,7 +2242,9 @@
    "cream"
   ],
   "defIds": [
-   "rice"
+   "rice",
+   "milk",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2251,8 +2304,7 @@
    "cumin"
   ],
   "defIds": [
-   "fish",
-   "flour"
+   "fish"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2328,10 +2380,12 @@
   "cuisine": "مصري",
   "coreIds": [
    "shrimp",
-   "garlic"
+   "garlic",
+   "tomato"
   ],
   "defIds": [
-   "shrimp"
+   "shrimp",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2371,7 +2425,8 @@
    "pepper"
   ],
   "defIds": [
-   "eggs"
+   "eggs",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2537,8 +2592,9 @@
   ],
   "defIds": [
    "rice",
-   "eggs",
-   "lentils"
+   "lentils",
+   "potato",
+   "eggplant"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2563,7 +2619,6 @@
    "rice",
    "lentils",
    "shrimp",
-   "pasta",
    "pasta"
   ],
   "reviewed": true,
@@ -2620,7 +2675,8 @@
    "carrot"
   ],
   "defIds": [
-   "pasta"
+   "pasta",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2664,7 +2720,8 @@
   "dishType": "soup",
   "mealTypes": [
    "dinner"
-  ]
+  ],
+  "defIds": []
  },
  {
   "id": "eg-072",
@@ -2675,7 +2732,8 @@
    "milk"
   ],
   "defIds": [
-   "flour"
+   "flour",
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3153,7 +3211,8 @@
    "mozzarella"
   ],
   "defIds": [
-   "samosa_dough"
+   "samosa_dough",
+   "white_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3445,6 +3504,9 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "defIds": [
+   "okra"
   ]
  },
  {
@@ -3461,6 +3523,9 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "defIds": [
+   "molokhia"
   ]
  },
  {
@@ -3516,7 +3581,8 @@
   ],
   "defIds": [
    "zucchini",
-   "minced_beef"
+   "minced_beef",
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3579,7 +3645,8 @@
    "white_cheese"
   ],
   "defIds": [
-   "flour"
+   "flour",
+   "white_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3697,7 +3764,8 @@
    "pepper"
   ],
   "defIds": [
-   "minced_beef"
+   "minced_beef",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3801,7 +3869,8 @@
    "mozzarella"
   ],
   "defIds": [
-   "bread"
+   "bread",
+   "cheddar_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3818,10 +3887,12 @@
   "coreIds": [
    "parsley",
    "bulgur",
-   "green_onion"
+   "green_onion",
+   "tomato"
   ],
   "defIds": [
-   "bulgur"
+   "bulgur",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3838,10 +3909,14 @@
   "coreIds": [
    "lettuce",
    "cucumber",
-   "bread"
+   "bread",
+   "tomato"
   ],
   "defIds": [
-   "bread"
+   "bread",
+   "lettuce",
+   "cucumber",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3937,7 +4012,8 @@
    "mozzarella"
   ],
   "defIds": [
-   "fino"
+   "fino",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4117,8 +4193,7 @@
   ],
   "defIds": [
    "pasta",
-   "tuna",
-   "pepper"
+   "tuna"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4141,8 +4216,7 @@
   "defIds": [
    "basturma",
    "romi_cheese",
-   "eggs",
-   "bread"
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4186,7 +4260,8 @@
   ],
   "defIds": [
    "bread",
-   "romi_cheese"
+   "romi_cheese",
+   "pickles"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4456,6 +4531,7 @@
   ],
   "defIds": [
    "cabbage",
+   "carrot",
    "yogurt"
   ],
   "reviewed": true,
@@ -4560,8 +4636,7 @@
    "tahini"
   ],
   "defIds": [
-   "liver",
-   "tahini"
+   "liver"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4621,7 +4696,9 @@
    "tomato"
   ],
   "defIds": [
-   "tuna"
+   "tuna",
+   "cucumber",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4663,7 +4740,8 @@
   ],
   "defIds": [
    "bread",
-   "eggs"
+   "eggs",
+   "white_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4724,7 +4802,8 @@
    "romi_cheese"
   ],
   "defIds": [
-   "bread"
+   "bread",
+   "romi_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4845,6 +4924,7 @@
   "defIds": [
    "pasta",
    "minced_beef",
+   "milk",
    "flour"
   ],
   "reviewed": true,
@@ -5013,6 +5093,10 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "defIds": [
+   "lettuce",
+   "cucumber"
   ]
  },
  {
@@ -5022,9 +5106,7 @@
   "coreIds": [
    "tahini"
   ],
-  "defIds": [
-   "tahini"
-  ],
+  "defIds": [],
   "reviewed": true,
   "hasContent": true,
   "kind": "side",
@@ -5046,7 +5128,8 @@
   ],
   "defIds": [
    "eggs",
-   "tomato"
+   "tomato",
+   "white_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -5238,8 +5321,7 @@
    "lemon"
   ],
   "defIds": [
-   "fava",
-   "tahini"
+   "fava"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -5517,8 +5599,7 @@
   ],
   "defIds": [
    "beef",
-   "potato",
-   "rice"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -5560,8 +5641,7 @@
   ],
   "defIds": [
    "flour",
-   "minced_beef",
-   "eggs"
+   "minced_beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -5664,7 +5744,7 @@
   ],
   "defIds": [
    "chicken",
-   "custom:corn",
+   "tomato",
    "white_beans"
   ],
   "reviewed": true,
@@ -5781,7 +5861,8 @@
   ],
   "defIds": [
    "minced_beef",
-   "tomato"
+   "tomato",
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6001,7 +6082,8 @@
    "tomato"
   ],
   "defIds": [
-   "minced_beef"
+   "minced_beef",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6059,7 +6141,9 @@
    "carrot"
   ],
   "defIds": [
-   "beef"
+   "beef",
+   "potato",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6161,7 +6245,8 @@
   ],
   "defIds": [
    "fish",
-   "rice"
+   "rice",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6378,7 +6463,8 @@
    "pepper"
   ],
   "defIds": [
-   "minced_beef"
+   "minced_beef",
+   "eggplant"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6419,7 +6505,8 @@
   ],
   "defIds": [
    "chicken",
-   "peas"
+   "peas",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6587,8 +6674,7 @@
   ],
   "defIds": [
    "sujuk",
-   "tomato",
-   "pepper"
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6627,7 +6713,8 @@
    "potato"
   ],
   "defIds": [
-   "minced_beef"
+   "minced_beef",
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6668,7 +6755,6 @@
   ],
   "defIds": [
    "minced_beef",
-   "pepper",
    "onion"
   ],
   "reviewed": true,
@@ -6878,7 +6964,8 @@
    "tomato"
   ],
   "defIds": [
-   "fish"
+   "fish",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6919,8 +7006,7 @@
   ],
   "defIds": [
    "eggs",
-   "sujuk",
-   "pepper"
+   "sujuk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6961,7 +7047,8 @@
   ],
   "defIds": [
    "chicken",
-   "potato"
+   "potato",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7148,7 +7235,8 @@
   ],
   "defIds": [
    "chicken",
-   "couscous"
+   "couscous",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7209,7 +7297,8 @@
   ],
   "defIds": [
    "chicken",
-   "rice"
+   "rice",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7230,6 +7319,7 @@
   ],
   "defIds": [
    "chicken",
+   "onion",
    "eggs"
   ],
   "reviewed": true,
@@ -7271,8 +7361,7 @@
   ],
   "defIds": [
    "minced_beef",
-   "tomato",
-   "pepper"
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7312,7 +7401,8 @@
    "carrot"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "pepper"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7374,7 +7464,8 @@
    "lemon"
   ],
   "defIds": [
-   "fish"
+   "fish",
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7393,7 +7484,8 @@
    "potato"
   ],
   "defIds": [
-   "fish"
+   "fish",
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7434,7 +7526,8 @@
   ],
   "defIds": [
    "minced_beef",
-   "pasta"
+   "pasta",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7477,7 +7570,8 @@
   ],
   "defIds": [
    "minced_beef",
-   "bread"
+   "bread",
+   "yogurt"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7518,7 +7612,8 @@
   ],
   "defIds": [
    "chicken",
-   "pasta"
+   "pasta",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7602,8 +7697,7 @@
   ],
   "defIds": [
    "chicken",
-   "potato",
-   "pepper"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7707,7 +7801,9 @@
    "carrot"
   ],
   "defIds": [
-   "beef"
+   "beef",
+   "potato",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7750,8 +7846,7 @@
   ],
   "defIds": [
    "beef",
-   "potato",
-   "pepper"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7856,7 +7951,8 @@
   ],
   "defIds": [
    "chicken",
-   "bread"
+   "bread",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7899,8 +7995,7 @@
   ],
   "defIds": [
    "fish",
-   "potato",
-   "eggs"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7964,7 +8059,8 @@
   ],
   "defIds": [
    "chicken",
-   "cauliflower"
+   "cauliflower",
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7985,8 +8081,7 @@
   ],
   "defIds": [
    "beef",
-   "broccoli",
-   "carrot"
+   "broccoli"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8007,8 +8102,7 @@
   ],
   "defIds": [
    "rice",
-   "sujuk",
-   "pepper"
+   "sujuk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8565,7 +8659,8 @@
   ],
   "defIds": [
    "lentils",
-   "rice"
+   "rice",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8666,7 +8761,8 @@
   "mealTypes": [
    "lunch",
    "dinner"
-  ]
+  ],
+  "defIds": []
  },
  {
   "id": "tb-035",
@@ -8885,7 +8981,8 @@
   ],
   "defIds": [
    "white_beans",
-   "pasta"
+   "pasta",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8941,7 +9038,8 @@
   ],
   "defIds": [
    "mushroom",
-   "flour"
+   "flour",
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8998,6 +9096,7 @@
   ],
   "defIds": [
    "pepper",
+   "tomato",
    "eggs"
   ],
   "reviewed": true,
@@ -9061,8 +9160,7 @@
   ],
   "defIds": [
    "rice",
-   "tomato",
-   "peas"
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9169,7 +9267,8 @@
   "mealTypes": [
    "lunch",
    "dinner"
-  ]
+  ],
+  "defIds": []
  },
  {
   "id": "tb-117",
@@ -9220,7 +9319,8 @@
   ],
   "defIds": [
    "eggplant",
-   "zucchini"
+   "zucchini",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9245,6 +9345,11 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "defIds": [
+   "eggplant",
+   "zucchini",
+   "tomato"
   ]
  },
  {
@@ -9258,7 +9363,8 @@
   ],
   "defIds": [
    "zucchini",
-   "spinach"
+   "spinach",
+   "white_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9422,7 +9528,8 @@
   ],
   "defIds": [
    "pasta",
-   "chicken"
+   "chicken",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9445,6 +9552,7 @@
   "defIds": [
    "pasta",
    "eggs",
+   "romi_cheese",
    "basturma"
   ],
   "reviewed": true,
@@ -9470,7 +9578,9 @@
   "defIds": [
    "pasta",
    "minced_beef",
-   "flour"
+   "milk",
+   "flour",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9491,7 +9601,9 @@
    "basil"
   ],
   "defIds": [
-   "flour"
+   "flour",
+   "mozzarella",
+   "basil"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9512,7 +9624,8 @@
   ],
   "defIds": [
    "rice",
-   "mushroom"
+   "mushroom",
+   "romi_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9533,8 +9646,10 @@
    "cream"
   ],
   "defIds": [
+   "potato",
    "flour",
-   "mushroom"
+   "mushroom",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9555,7 +9670,7 @@
   ],
   "defIds": [
    "chicken",
-   "bread"
+   "pepper"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9600,9 +9715,7 @@
   ],
   "defIds": [
    "chicken",
-   "bread",
-   "red_beans",
-   "rice"
+   "bread"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9623,7 +9736,8 @@
    "pepper"
   ],
   "defIds": [
-   "bread"
+   "bread",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9644,7 +9758,8 @@
    "pepper"
   ],
   "defIds": [
-   "nachos"
+   "nachos",
+   "cheddar_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9685,8 +9800,7 @@
   ],
   "defIds": [
    "minced_beef",
-   "bread",
-   "bulgur"
+   "bread"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9707,6 +9821,7 @@
   ],
   "defIds": [
    "minced_beef",
+   "cheddar_cheese",
    "bread"
   ],
   "reviewed": true,
@@ -9729,7 +9844,7 @@
   ],
   "defIds": [
    "chicken",
-   "flour"
+   "breadcrumbs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9751,6 +9866,7 @@
   ],
   "defIds": [
    "chicken",
+   "mozzarella",
    "basturma"
   ],
   "reviewed": true,
@@ -9810,7 +9926,8 @@
    "cream"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9837,7 +9954,8 @@
   "mealTypes": [
    "lunch",
    "dinner"
-  ]
+  ],
+  "defIds": []
  },
  {
   "id": "wd-023",
@@ -9850,7 +9968,9 @@
    "cream"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "tomato",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9871,7 +9991,9 @@
    "cream"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "yogurt",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9934,7 +10056,8 @@
    "vinegar"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "pineapple"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9954,7 +10077,9 @@
    "cream"
   ],
   "defIds": [
-   "beef"
+   "beef",
+   "mushroom",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9997,8 +10122,10 @@
    "milk"
   ],
   "defIds": [
+   "eggplant",
    "minced_beef",
-   "custom:bechamel"
+   "milk",
+   "flour"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10040,6 +10167,7 @@
   ],
   "defIds": [
    "pasta",
+   "peanuts",
    "eggs"
   ],
   "reviewed": true,
@@ -10062,8 +10190,7 @@
   ],
   "defIds": [
    "chicken",
-   "pasta",
-   "eggs"
+   "pasta"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10169,7 +10296,8 @@
   ],
   "defIds": [
    "bread",
-   "eggs"
+   "eggs",
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10189,6 +10317,7 @@
   ],
   "defIds": [
    "flour",
+   "milk",
    "eggs"
   ],
   "reviewed": true,
@@ -10210,6 +10339,7 @@
   ],
   "defIds": [
    "onion",
+   "romi_cheese",
    "bread"
   ],
   "reviewed": true,
@@ -10321,6 +10451,7 @@
   ],
   "defIds": [
    "chicken",
+   "breadcrumbs",
    "rice"
   ],
   "reviewed": true,
@@ -10411,7 +10542,7 @@
   "defIds": [
    "chicken",
    "bread",
-   "custom:pickled_carrot"
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10494,7 +10625,8 @@
    "bread"
   ],
   "defIds": [
-   "bread"
+   "tomato",
+   "cucumber"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10516,8 +10648,9 @@
   ],
   "defIds": [
    "pasta",
-   "custom:pesto",
-   "custom:sun_dried_tomato"
+   "basil",
+   "walnuts",
+   "romi_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10538,7 +10671,8 @@
   ],
   "defIds": [
    "flour",
-   "basturma"
+   "basturma",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10619,7 +10753,8 @@
    "milk"
   ],
   "defIds": [
-   "potato"
+   "potato",
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10660,8 +10795,7 @@
   ],
   "defIds": [
    "chicken",
-   "rice",
-   "carrot"
+   "rice"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10763,8 +10897,7 @@
   ],
   "defIds": [
    "chicken",
-   "rice",
-   "peas"
+   "rice"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10868,8 +11001,7 @@
    "tahini"
   ],
   "defIds": [
-   "fish",
-   "tahini"
+   "fish"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -11224,7 +11356,8 @@
    "tomato"
   ],
   "defIds": [
-   "green_fava"
+   "green_fava",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -11728,9 +11861,7 @@
    "pine_nuts"
   ],
   "defIds": [
-   "fish",
-   "tahini",
-   "pine_nuts"
+   "fish"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -11978,8 +12109,7 @@
   ],
   "defIds": [
    "rice",
-   "peas",
-   "carrot"
+   "peas"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12154,8 +12284,7 @@
    "tahini"
   ],
   "defIds": [
-   "eggplant",
-   "tahini"
+   "eggplant"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12289,9 +12418,7 @@
   "coreIds": [
    "tahini"
   ],
-  "defIds": [
-   "tahini"
-  ],
+  "defIds": [],
   "reviewed": true,
   "hasContent": true,
   "reqIds": [
@@ -12501,6 +12628,10 @@
   "dishType": "generic",
   "mealTypes": [
    "pickles"
+  ],
+  "defIds": [
+   "carrot",
+   "turnip"
   ]
  },
  {
@@ -12573,6 +12704,7 @@
   ],
   "defIds": [
    "puff_pastry",
+   "mozzarella",
    "olives"
   ],
   "reviewed": true,
@@ -12717,7 +12849,8 @@
    "carrot"
   ],
   "defIds": [
-   "beef"
+   "beef",
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12764,10 +12897,12 @@
   "cuisine": "إيطالي",
   "coreIds": [
    "custom:pizza_dough",
-   "mozzarella"
+   "mozzarella",
+   "flour"
   ],
   "defIds": [
-   "custom:pizza_dough"
+   "flour",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12823,11 +12958,13 @@
   "coreIds": [
    "custom:pizza_dough",
    "mushroom",
-   "mozzarella"
+   "mozzarella",
+   "flour"
   ],
   "defIds": [
-   "custom:pizza_dough",
-   "mushroom"
+   "flour",
+   "mushroom",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12927,7 +13064,8 @@
    "cream"
   ],
   "defIds": [
-   "pasta"
+   "pasta",
+   "cream"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12978,7 +13116,8 @@
    "tomato"
   ],
   "defIds": [
-   "pasta"
+   "pasta",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13025,7 +13164,9 @@
    "milk"
   ],
   "defIds": [
-   "pasta"
+   "pasta",
+   "cheddar_cheese",
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13066,7 +13207,8 @@
    "breadcrumbs"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "breadcrumbs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13235,7 +13377,8 @@
    "breadcrumbs"
   ],
   "defIds": [
-   "chicken"
+   "chicken",
+   "breadcrumbs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13340,7 +13483,8 @@
   ],
   "defIds": [
    "beef",
-   "bread"
+   "bread",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13388,6 +13532,7 @@
    "chicken"
   ],
   "defIds": [
+   "lettuce",
    "chicken"
   ],
   "reviewed": true,
@@ -13484,6 +13629,9 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "defIds": [
+   "cabbage"
   ]
  },
  {
@@ -13536,6 +13684,11 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "defIds": [
+   "tomato",
+   "cucumber",
+   "white_cheese"
   ]
  },
  {
@@ -13589,6 +13742,7 @@
   ],
   "defIds": [
    "sushi_rice",
+   "nori",
    "crab_sticks"
   ],
   "reviewed": true,
@@ -13684,7 +13838,8 @@
   ],
   "defIds": [
    "flour",
-   "sujuk"
+   "sujuk",
+   "mozzarella"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13747,7 +13902,8 @@
   "dishType": "generic",
   "mealTypes": [
    "pickles"
-  ]
+  ],
+  "defIds": []
  },
  {
   "id": "eg-582",
@@ -13762,6 +13918,7 @@
   ],
   "defIds": [
    "eggs",
+   "tomato",
    "zucchini"
   ],
   "reviewed": true,
@@ -13892,7 +14049,9 @@
   ],
   "defIds": [
    "chickpeas",
-   "cucumber"
+   "cucumber",
+   "tomato",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13917,6 +14076,9 @@
   "dishType": "soup",
   "mealTypes": [
    "dinner"
+  ],
+  "defIds": [
+   "carrot"
   ]
  },
  {
@@ -13928,7 +14090,8 @@
    "yogurt"
   ],
   "defIds": [
-   "zucchini"
+   "zucchini",
+   "yogurt"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13988,7 +14151,8 @@
    "onion"
   ],
   "defIds": [
-   "chickpeas"
+   "chickpeas",
+   "onion"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14033,7 +14197,8 @@
   ],
   "defIds": [
    "chicken",
-   "yogurt"
+   "yogurt",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14096,7 +14261,8 @@
    "yogurt"
   ],
   "defIds": [
-   "eggplant"
+   "eggplant",
+   "yogurt"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14139,7 +14305,8 @@
    "pepper"
   ],
   "defIds": [
-   "lentils"
+   "lentils",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14264,7 +14431,8 @@
    "onion"
   ],
   "defIds": [
-   "bulgur"
+   "bulgur",
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14349,7 +14517,8 @@
   "dishType": "grill",
   "mealTypes": [
    "lunch"
-  ]
+  ],
+  "defIds": []
  },
  {
   "id": "eg-615",
@@ -14495,9 +14664,7 @@
   ],
   "defIds": [
    "chicken",
-   "sweet_potato",
-   "zucchini",
-   "thyme"
+   "sweet_potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14670,7 +14837,6 @@
   ],
   "defIds": [
    "fish",
-   "pepper",
    "bulgur"
   ],
   "reviewed": true,
@@ -14700,7 +14866,7 @@
   "defIds": [
    "fish",
    "eggs",
-   "tahini"
+   "yogurt"
   ],
   "reviewed": true,
   "hasContent": true,

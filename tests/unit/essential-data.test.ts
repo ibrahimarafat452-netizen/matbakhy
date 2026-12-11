@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import type { LibraryIndexEntry } from '../../src/contract/library';
+
+/** Ibrahim 2026-12-11 (via main): the essentials are data, reviewed dish by dish. public/library/essential.json is the
+ *  source of truth (id -> essential ingredient ids) and public/library/index.json carries it verbatim. Applying a new
+ *  reviewed list is a data swap: drop the file in, run this test, and the engine follows - no scoring-code change. */
+const ESSENTIAL = JSON.parse(readFileSync('public/library/essential.json', 'utf8')) as Record<string, string[]>;
+const INDEX = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as LibraryIndexEntry[];
+const byId = new Map(INDEX.map((e) => [e.id, e]));
+
+describe('the essentials are one data file, and the index carries it verbatim', () => {
+  it('every dish in the reviewed list has the same essential ids in the index', () => {
+    const bad: string[] = [];
+    for (const [id, list] of Object.entries(ESSENTIAL)) {
+      const e = byId.get(id);
+      if (!e) { bad.push(`${id}: in the list, not in the index`); continue; }
+      if (JSON.stringify(e.defIds ?? []) !== JSON.stringify(list)) bad.push(`${id}: index ${JSON.stringify(e.defIds ?? [])} vs list ${JSON.stringify(list)}`);
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+    expect(bad.length).toBe(0);
+  });
+
+  it('the reviewed list covers the library, and only the eight empty-core dishes are empty', () => {
+    expect(Object.keys(ESSENTIAL).length).toBeGreaterThan(600);
+    const empty = Object.entries(ESSENTIAL).filter(([, v]) => v.length === 0).map(([k]) => k).sort();
+    expect(empty).toEqual(['eg-071', 'eg-570', 'eg-575', 'eg-614', 'hm-034', 'tb-034', 'tb-116', 'wd-022']);
+  });
+
+  it('an essential is a core id of the dish, or a base of a sauce the dish carries', () => {
+    // Ibrahim 2026-12-11 (via main): a home-made sauce is derived from its bases (public/library/sauce-bases.json), so a
+    // dish whose core lists the sauce can have one of that sauce base ingredients as its essential.
+    const BASES = JSON.parse(readFileSync('public/library/sauce-bases.json', 'utf8')) as Record<string, string[]>;
+    const bad: string[] = [];
+    for (const [id, list] of Object.entries(ESSENTIAL)) {
+      const e = byId.get(id);
+      if (!e) continue;
+      const bases = e.coreIds.flatMap((c) => BASES[c] ?? []);
+      for (const i of list) if (!e.coreIds.includes(i) && !bases.includes(i)) bad.push(`${id}: ${i} is not in coreIds`);
+    }
+    expect(bad.slice(0, 8)).toEqual([]);
+    expect(bad.length).toBe(0);
+  });
+});
