@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, mealRankOf, rotateForDay, haveFor } from './library';
+import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, rotateForDay, settle, spreadReady } from './library';
 import { rankDishes } from './scoring';
 import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -224,49 +224,10 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
         const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
         const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
-        // Main decision 2026-12-05 (QA): one dish per pick wins over a second dish of the same pick. The first dish stays
-        // first; for every pick it does not already answer, the best READY dish of that pick moves up. Ready only, so a near
-        // miss never displaces a dish the cook can cook now, and the zone order above still decides which dish is best.
-        const spreadReady = (list: typeof ordered): typeof ordered => {
-          if (picks.size < 2 || list.length < 2) return list;
-          const idsOf = (e: (typeof ordered)[number]) => e.allIds ?? e.coreIds;
-          const readyIds = new Set(m.strong.map((e) => e.id));
-          const out: typeof ordered = [list[0]!];
-          const used = new Set<string>([list[0]!.id]);
-          const covered = new Set(idsOf(list[0]!).filter((id) => picks.has(id)));
-          for (const p of [...picks]) {
-            if (covered.has(p)) continue;
-            // the best ready dish of the pick; when the pick has no ready dish at all, its best near miss still gets a place
-            const readyOne = list.find((e) => !used.has(e.id) && readyIds.has(e.id) && idsOf(e).includes(p));
-            const next = readyOne ?? list.find((e) => !used.has(e.id) && idsOf(e).includes(p));
-            if (next) { out.push(next); used.add(next.id); for (const id of idsOf(next)) if (picks.has(id)) covered.add(id); }
-          }
-          return out.concat(list.filter((e) => !used.has(e.id)));
-        };
-        // main 2026-12-06 (the user's own spec, via main): one stable sort on the FINISHED list, so the spread above can never
-        // leave the groups interleaved (a near miss hoisted into the ready block) and a dish that really carries the pick's
-        // protein leads its group on grams, not on a yes/no. Grouping first (missing ascending), then protein grams descending,
-        // then picks used descending, then minutes ascending. Equal keys keep the spread's order (Array#sort is stable).
         const have = haveSet(ctx);
-        const settle = (list: typeof ordered): typeof ordered => {
-          const key = (e: (typeof ordered)[number]) => {
-            const m = e.coreIds.filter((id) => !haveFor(e, have).has(id)).length;
-            const u = (e.allIds ?? e.coreIds).filter((id) => picks.has(id)).length;
-            // Owner rule 2026-12-08 (Ibrahim, via main): the bands are the completeness bands - ready, then missing one,
-            // then missing two - and inside a band the meal fit leads. A dish never crosses a band to fit the meal, and the
-            // filters (chips, meal) have already been applied above: filter first, then order.
-            const mr = mealRankOf(e, ctx.mealType);
-            return { m, mr, u, pg: e.pg ?? 0, min: e.min ?? 0 };
-          };
-          const ks = new Map(list.map((e) => [e, key(e)]));
-          return [...list].sort((a, b) => {
-            const x = ks.get(a)!, y = ks.get(b)!;
-            return x.m - y.m || x.mr - y.mr || y.pg - x.pg || y.u - x.u || x.min - y.min;
-          });
-        };
-        // The day's turn, inside each (band, meal fit) group only: the same fridge does not read the same three dishes on
-        // days two and three, and no dish leaves its band or its meal fit to make that happen (owner rule 2026-12-08).
-        const servedOrder = rotateForDay(settle(spreadReady(ordered)), ctx, have, new Date(deps.now?.() ?? Date.now()));
+        // One dish per pick (spreadReady), one stable sort on the finished list (settle), then the day's turn - the same
+        // three steps the phone runs offline, from the same shared functions in ./library.
+        const servedOrder = rotateForDay(settle(spreadReady(ordered, new Set(m.strong.map((e) => e.id)), picks), have, picks, ctx.mealType), ctx, have, new Date(deps.now?.() ?? Date.now()));
         const strongIds = new Set(m.strong.map((e) => e.id));
         const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);

@@ -6,7 +6,7 @@ import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
-import { closestLibrary, haveSet, missingLabels, multiLibrary, rotateForDay, thinLibrary, zoneSort } from '../../../functions/_lib/library';
+import { closestLibrary, haveSet, missingLabels, multiLibrary, rotateForDay, settle, spreadReady, thinLibrary, zoneSort } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { allowedOnMealRoute } from './dessertRule';
 import { rankDishes } from '../../../functions/_lib/scoring';
@@ -63,14 +63,18 @@ export async function loadLocalDish(e: LibraryIndexEntry): Promise<Recipe | null
 
 
 /** Library dishes for a request, strong matches first, then near ones marked as needing a small addition. Same functions as the server. */
-export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context; dropped: string[] } {
+export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context; dropped: string[]; ordered: LibraryIndexEntry[]; strongIds: Set<string> } {
   const ctx = buildContext(req);
-  if (!ctx.selected.length || ctx.selected.every((s) => s.role === 'pantry')) return { strong: [], near: [], ctx, dropped: [] };
+  if (!ctx.selected.length || ctx.selected.every((s) => s.role === 'pantry')) return { strong: [], near: [], ctx, dropped: [], ordered: [], strongIds: new Set<string>() };
   const m = multiLibrary(ctx, index, false, 8, 6, req.preferences);
   const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
-  const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
-  const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
+  const have = haveSet(ctx);
+  const g = rankDishes([...m.strong, ...m.near], have, picks);
+  // the server's three steps, in the server's order: zones, then one dish per pick, then one stable sort on the finished
+  // list. Without them the phone served a different page for the same fridge (measured 2026-12-11: lunch فراخ+رز+بصل led
+  // with طاجن رز بالفراخ offline and فراخ مشوية online). Shared functions, so the two paths cannot drift apart again.
   const strongIds = new Set(m.strong.map((e) => e.id));
+  const ordered = settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, picks), strongIds, picks), have, picks, ctx.mealType);
   let strong = ordered.filter((e) => strongIds.has(e.id));
   let near = ordered.filter((e) => !strongIds.has(e.id));
   // A chip is a filter here too (main 2026-12-05): the server answers an empty chip with «مفيش أكلة … بالمكونات دي» and no
@@ -82,7 +86,9 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   }
   strong = strong.slice(0, 8);
   // a chip the three-way combination had no dish for, so the screen can name it (owner 2026-12-05: never dropped in silence)
-  return { strong, near: near.slice(0, 6), ctx, dropped: m.dropped };
+  // the whole served list in the server's own order: the phone rotates this, never a re-split of it (a near miss the
+  // spread hoisted above a ready dish keeps its place, exactly as the server serves it)
+  return { strong, near: near.slice(0, 6), ctx, dropped: m.dropped, ordered, strongIds };
 }
 
 /** Dishes already on the phone, newest first, that fit the meal when possible. `exclude` is the names already shown:
@@ -101,18 +107,17 @@ const chipOn = (req: GenerateRequest): boolean => !!(req.preferences?.healthy ||
 export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: Recipe[]; source: 'library' | 'saved'; prefsDropped?: string[] } | null> {
   try {
     const index = await loadLocalIndex();
-    const { strong, near, ctx, dropped } = matchOnPhone(req, index);
+    const { ctx, dropped, ordered, strongIds } = matchOnPhone(req, index);
     const have = haveSet(ctx);
     const out: Recipe[] = [];
-    const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
     // one list in tier order (ready, missing one, missing two), more of the cook's real picks first inside a tier, and the
     // same day rotation the server applies, so the phone offline answers match what the server would have served
-    for (const e of rotateForDay(zoneSort([...strong, ...near], have, picks), ctx, have)) {
+    for (const e of rotateForDay(ordered, ctx, have)) {
       const r = await loadLocalDish(e);
       if (!r) continue;
       // the reviewed condition travels with the dish on the phone path too, from the same tags.json (main 2026-12-06)
       const withCond = e.healthyCondition || e.safetyNote ? { ...r, ...(e.healthyCondition ? { healthyCondition: e.healthyCondition } : {}), ...(e.safetyNote ? { safetyNote: e.safetyNote } : {}) } : r;
-      if (strong.includes(e)) out.push(withCond);
+      if (strongIds.has(e.id)) out.push(withCond);
       else out.push({ ...withCond, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingLabels(e, have) });
       if (out.length >= 6) break;
     }

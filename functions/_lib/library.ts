@@ -387,6 +387,39 @@ export function rotateForDay<T extends LibraryIndexEntry>(list: T[], ctx: Contex
   }
   return out;
 }
+/** One dish per pick wins over a second dish of the same pick (main decision 2026-12-05, QA): the first dish stays first;
+ *  for every pick it does not already answer, the best READY dish of that pick moves up. Ready only, so a near miss never
+ *  displaces a dish the cook can cook now, and the zone order still decides which dish is best. Shared by the server and by
+ *  the phone's offline path, so both serve the same page (Ibrahim 11 Dec 2026: parity). */
+export function spreadReady<T extends LibraryIndexEntry>(list: T[], readyIds: ReadonlySet<string>, picks: ReadonlySet<string>): T[] {
+  if (picks.size < 2 || list.length < 2) return list;
+  const idsOf = (e: T) => e.allIds ?? e.coreIds;
+  const out: T[] = [list[0]!];
+  const used = new Set<string>([list[0]!.id]);
+  const covered = new Set(idsOf(list[0]!).filter((id) => picks.has(id)));
+  for (const p of [...picks]) {
+    if (covered.has(p)) continue;
+    const readyOne = list.find((e) => !used.has(e.id) && readyIds.has(e.id) && idsOf(e).includes(p));
+    const next = readyOne ?? list.find((e) => !used.has(e.id) && idsOf(e).includes(p));
+    if (next) { out.push(next); used.add(next.id); for (const id of idsOf(next)) if (picks.has(id)) covered.add(id); }
+  }
+  return out.concat(list.filter((e) => !used.has(e.id)));
+}
+/** One stable sort on the FINISHED list (main 2026-12-06, the user's own spec): grouping first (missing ascending), then
+ *  meal fit, then protein grams descending, then picks used descending, then minutes ascending. Equal keys keep the
+ *  spread's order (Array#sort is stable), so the spread can never leave the bands interleaved. Shared with the phone. */
+export function settle<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, picks: ReadonlySet<string>, mealType: Context['mealType']): T[] {
+  const key = (e: T) => {
+    const m = e.coreIds.filter((id) => !haveFor(e, have).has(id)).length;
+    const u = (e.allIds ?? e.coreIds).filter((id) => picks.has(id)).length;
+    return { m, mr: mealRankOf(e, mealType), u, pg: e.pg ?? 0, min: e.min ?? 0 };
+  };
+  const ks = new Map(list.map((e) => [e, key(e)]));
+  return [...list].sort((a, b) => {
+    const x = ks.get(a)!, y = ks.get(b)!;
+    return x.m - y.m || x.mr - y.mr || y.pg - x.pg || y.u - x.u || x.min - y.min;
+  });
+}
 /** Greedy diversity: take the best-ranked dish of each not-yet-used dish family first; only when families run out repeat one. */
 export function diversify(ranked: Cand[], limit: number, avoidTypes: Set<string> = new Set()): LibraryIndexEntry[] {
   const out: LibraryIndexEntry[] = []; const used = new Set(avoidTypes);
