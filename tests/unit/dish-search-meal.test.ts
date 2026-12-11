@@ -30,8 +30,8 @@ describe('a meal word answers with the meal', () => {
     const bf = index.filter((e) => e.hasContent !== false && (e.mealTypes ?? []).includes('breakfast') && e.dishType !== 'dessert').length;
     expect(mealDishes(index, 'breakfast').length).toBe(bf); // breakfast tags minus the dessert-typed
     expect(mealDishes(index, 'breakfast').some((e) => e.dishType === 'dessert')).toBe(false);
-    expect(mealDishes(index, 'lunch').length).toBe(454);
-    expect(mealDishes(index, 'dinner').length).toBe(314); // 2026-12-06: the six feast dishes and four breakfast movers left dinner
+    expect(mealDishes(index, 'lunch').length).toBe(455);
+    expect(mealDishes(index, 'dinner').length).toBe(542); // 2026-12-11: the meal-tag review moved 228 dishes onto their second meal
     expect(mealDishes(index, 'snack').length).toBe(24); // 2026-12-06 desserts item: the 36 desserts left snack (60 -> 24) and carry 'dessert'
     expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
@@ -40,7 +40,7 @@ describe('a meal word answers with the meal', () => {
   it('«عشاء» answers with dinner dishes and says how many there are', () => {
     const hits = searchDishesDetailed(index, 'عشاء', 6);
     expect(hits.hits.length).toBe(6);
-    expect(total('عشاء')).toBe(314);
+    expect(total('عشاء')).toBe(542);
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
   });
@@ -66,7 +66,7 @@ describe('a meal word answers with the meal', () => {
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     expect(hits.hits.length).toBeGreaterThan(0);
     for (const h of hits.hits) { expect(dinner.has(h.id)).toBe(true); expect(h.name).toContain('فراخ'); }
-    expect(hits.meal?.total).toBe(35); // 2026-12-06: dinner lost the feast dishes and the breakfast movers
+    expect(hits.meal?.total).toBe(67); // 2026-12-11: the meal-tag review put 228 dishes on their second meal, so «عشاء فراخ» has more to narrow
   });
 
   it("lunch leads with Ibrahim's own order, then the course order", () => {
@@ -80,7 +80,9 @@ describe('a meal word answers with the meal', () => {
     const firsts = searchDishesDetailed(index, 'عشاء', 5).hits.map((h) => h.name);
     expect(firsts[0]).toBe('شوربة عدس');
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
-    for (const id of ['eg-540', 'eg-541', 'eg-546', 'eg-547', 'eg-553', 'eg-555']) expect(dinner.has(id), id).toBe(false);
+    // 2026-12-11: the meal-tag review tags every dish its fit data supports, so مخاصي (eg-553) is a dinner dish again;
+    // the six feast dishes below stay lunch-only because their families sit last in the dinner course table
+    for (const id of ['eg-540', 'eg-541', 'eg-546', 'eg-547', 'eg-555']) expect(dinner.has(id), id).toBe(false);
   });
   it('«فطور» no longer answers with mushroom dishes (فطر)', () => {
     expect(names('فطور').filter((n) => n.includes('فطر'))).toEqual([]);

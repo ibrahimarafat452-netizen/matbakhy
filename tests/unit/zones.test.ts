@@ -13,8 +13,13 @@ const e = (o: Partial<LibraryIndexEntry> & { id: string; coreIds: string[] }): L
 const all = (keys: string[], idx = index, meal = 'any') => { const c = ctx(keys, meal); const m = multiLibrary(c, idx, false, 500, 500); return { c, strong: m.strong, near: m.near }; };
 
 describe('zone data', () => {
-  it('every dish has 1-3 defining ids and all of them are core ids', () => {
-    for (const d of index) { expect(d.defIds?.length, d.id).toBeGreaterThanOrEqual(1); expect(d.defIds!.length, d.id).toBeLessThanOrEqual(3); expect(d.defIds!.every((i) => d.coreIds.includes(i)), d.id).toBe(true); }
+  it('every dish has defining ids and all of them are core ids', () => {
+    // 2026-12-11 (Ibrahim via main): the defining set is derived by rule (protein + starch + anything the name says), so a
+    // dish can carry more than three. It is still a subset of the dish's own core ids, and a dish with no catalog core has none.
+    for (const d of index) {
+      expect(d.defIds!.every((i) => d.coreIds.includes(i)), d.id).toBe(true);
+      expect(d.defIds!.length, d.id).toBeLessThanOrEqual(12);
+    }
   });
   it('reviewer fixes are in: shrimp is core and defining in mt-094 and mt-095', () => {
     for (const id of ['mt-094', 'mt-095']) { const d = index.find((x) => x.id === id)!; expect(d.coreIds).toContain('shrimp'); expect(d.defIds).toContain('shrimp'); }

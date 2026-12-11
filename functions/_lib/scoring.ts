@@ -43,7 +43,12 @@ export function tasteRank(cuisine?: string): number {
  *  name says it is made of. Ibrahim's rule (11 Dec 2026, via main): the defining part is what the dish cannot be made
  *  without; everything else can be swapped or left out. A curated defIds list used to override this and let a base go
  *  missing - «أرز جولوف» asked for فراخ and «محشي طماطم بالرز» asked for رز - so the rule is the only source now. */
-export const defOf = (e: LibraryIndexEntry): string[] => e.coreIds.filter((i) => isDefining(e, i));
+export const defOf = (e: LibraryIndexEntry): string[] => {
+  const rule = e.coreIds.filter((i) => cat.has(i) && isDefining(e, i));
+  // a hand-written id may add protection (a custom ingredient, a dish the catalog does not know), never remove it
+  const tagged = (e.defIds ?? []).filter((i) => e.coreIds.includes(i) && !rule.includes(i));
+  return [...rule, ...tagged];
+};
 
 export function isDefining(e: LibraryIndexEntry, id: string): boolean {
   const c = cat.get(id);
