@@ -98,6 +98,9 @@ def main() -> int:
     missed = {"protein": 0, "carbs": 0, "title": 0}
     for e in index:
         rule = [i for i in e["coreIds"] if is_defining(e["name"], i)]
+        # a dish of only vegetables and dairy has no protein, starch or name ingredient: its first core id is what it
+        # cannot be made without (scoring.ts defOf does the same at request time)
+        rule = rule or e["coreIds"][:1]
         old = list(e.get("defIds") or [])
         # what the old hand list let through
         for i in e["coreIds"]:

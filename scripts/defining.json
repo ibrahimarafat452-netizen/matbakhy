@@ -265,7 +265,9 @@
    "tahini",
    "pepper"
   ],
-  "def": [],
+  "def": [
+   "eggplant"
+  ],
   "how": "rule"
  },
  "ar-004": {
@@ -662,7 +664,9 @@
    "garlic",
    "olive_oil"
   ],
-  "def": [],
+  "def": [
+   "eggplant"
+  ],
   "how": "rule"
  },
  "ar-034": {
@@ -992,7 +996,9 @@
    "garlic",
    "potato"
   ],
-  "def": [],
+  "def": [
+   "eggplant"
+  ],
   "how": "rule"
  },
  "eg-019": {
@@ -1659,7 +1665,9 @@
    "zucchini",
    "green_beans"
   ],
-  "def": [],
+  "def": [
+   "potato"
+  ],
   "how": "rule"
  },
  "eg-072": {
@@ -1825,7 +1833,9 @@
    "milk",
    "cornstarch"
   ],
-  "def": [],
+  "def": [
+   "milk"
+  ],
   "how": "rule"
  },
  "eg-086": {
@@ -2143,7 +2153,9 @@
    "broth",
    "garlic"
   ],
-  "def": [],
+  "def": [
+   "okra"
+  ],
   "how": "rule"
  },
  "eg-112": {
@@ -2152,7 +2164,9 @@
    "molokhia",
    "broth"
   ],
-  "def": [],
+  "def": [
+   "molokhia"
+  ],
   "how": "rule"
  },
  "eg-113": {
@@ -2795,7 +2809,9 @@
    "carrot",
    "turnip"
   ],
-  "def": [],
+  "def": [
+   "carrot"
+  ],
   "how": "rule"
  },
  "eg-575": {
@@ -2803,7 +2819,9 @@
   "core": [
    "lemon"
   ],
-  "def": [],
+  "def": [
+   "lemon"
+  ],
   "how": "rule"
  },
  "eg-576": {
@@ -3595,7 +3613,9 @@
    "lettuce",
    "cucumber"
   ],
-  "def": [],
+  "def": [
+   "lettuce"
+  ],
   "how": "rule"
  },
  "hm-034": {
@@ -5956,7 +5976,9 @@
    "zucchini",
    "eggplant"
   ],
-  "def": [],
+  "def": [
+   "potato"
+  ],
   "how": "rule"
  },
  "tb-035": {
@@ -6266,7 +6288,9 @@
    "carrot",
    "peas"
   ],
-  "def": [],
+  "def": [
+   "potato"
+  ],
   "how": "rule"
  },
  "tb-117": {
@@ -6311,7 +6335,9 @@
    "zucchini",
    "tomato"
   ],
-  "def": [],
+  "def": [
+   "eggplant"
+  ],
   "how": "rule"
  },
  "tb-121": {
@@ -6684,7 +6710,9 @@
    "zucchini",
    "peas"
   ],
-  "def": [],
+  "def": [
+   "curry"
+  ],
   "how": "rule"
  },
  "wd-023": {
@@ -7371,7 +7399,9 @@
   "core": [
    "cabbage"
   ],
-  "def": [],
+  "def": [
+   "cabbage"
+  ],
   "how": "rule"
  },
  "wd-076": {
@@ -7381,7 +7411,9 @@
    "cucumber",
    "white_cheese"
   ],
-  "def": [],
+  "def": [
+   "tomato"
+  ],
   "how": "rule"
  },
  "wd-077": {
@@ -7518,7 +7550,9 @@
    "onion",
    "tomato"
   ],
-  "def": [],
+  "def": [
+   "carrot"
+  ],
   "how": "rule"
  },
  "eg-590": {
@@ -7784,7 +7818,9 @@
    "carrot",
    "onion"
   ],
-  "def": [],
+  "def": [
+   "zucchini"
+  ],
   "how": "rule"
  },
  "eg-616": {

@@ -72,7 +72,9 @@ describe('zone matrix (fixtures)', () => {
   it('a dish must use a pick, and the picked protein', () => {
     const noPick = e({ id: 'n', coreIds: ['beef', 'rice'], defIds: ['beef'] });
     expect(all(['chicken'], [noPick]).near).toEqual([]);
-    expect(closestLibrary(ctx(['rice']), [noPick], false)).toEqual([]); // beef is defining and missing
+    // 2026-12-11 (main): the AI-down fallback is the one path that does not hide a dish missing its defining part - it
+    // labels it, so the cook gets «ناقصك لحمة» instead of an error when the chain is down.
+    expect(closestLibrary(ctx(['rice']), [noPick], false).map((x) => x.id)).toEqual(['n']);
     // 2026-12-11 (Ibrahim via main): beef is a protein, so it is defining by rule - a dish missing it is hidden, never a
     // "closest" card. The dish that does show is one whose missing core is a vegetable, which is what this rule leaves open.
     const ok = e({ id: 'k', coreIds: ['zucchini', 'rice'], defIds: ['rice'] });

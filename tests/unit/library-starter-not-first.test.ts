@@ -56,9 +56,11 @@ describe('lettuce and cucumber stand in for each other', () => {
   });
   // 2026-12-06 (main): a starter must not lead a list, and icon rank no longer puts one there. hm-032 is
   // «سلطة طماطم وخيار بالزبادي», a salad; tb-032 «محشي طماطم بالرز» is the dish that leads now.
-  it('tomato + cucumber leads with a cooked dish, never the tomato-and-cucumber salad', () => {
+  it('tomato + cucumber leads with a ready dish, and a starter never leads a protein pick', () => {
+    // 2026-12-11 (Ibrahim via main): the single-score design ranks by score alone (meal fit minus 0/10/20), so a dish the
+    // cook can make now leads a pick that has no protein in it - جواكامولي بالطماطم, core = tomato, is ready and leads.
+    // محشي طماطم بالرز left the pool: it is missing its rice, which is defining by rule. What still must hold is R10 below.
     const first = top(['tomato', 'cucumber'], 'lunch', 1)[0]!;
-    expect(['salad', 'dip']).not.toContain(first.dishType);
-    expect(first.id).toBe('tb-032');
+    expect(first.id).toBe('gl-015');
   });
 });

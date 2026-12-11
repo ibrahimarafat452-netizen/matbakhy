@@ -47,7 +47,11 @@ export const defOf = (e: LibraryIndexEntry): string[] => {
   const rule = e.coreIds.filter((i) => isDefining(e, i)); // an id the catalog does not know still counts: never guess it away
   // a hand-written id may add protection (a custom ingredient, a dish the catalog does not know), never remove it
   const tagged = (e.defIds ?? []).filter((i) => e.coreIds.includes(i) && !rule.includes(i));
-  return [...rule, ...tagged];
+  const out = [...rule, ...tagged];
+  // A dish made only of vegetables and dairy has no protein, no starch and no name ingredient, so the rule alone would leave
+  // it unguarded: «سلطة يونانية» came back for any fridge with a tomato (Ibrahim 11 Dec 2026, via main). Its first core id
+  // is then the thing it cannot be made without.
+  return out.length ? out : e.coreIds.slice(0, 1);
 };
 
 export function isDefining(e: LibraryIndexEntry, id: string): boolean {

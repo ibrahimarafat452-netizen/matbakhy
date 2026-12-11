@@ -92,7 +92,10 @@ describe('closestLibrary (missing <= 2 cores)', () => {
     expect(ids).not.toContain('miss3');
   });
   it('limits to 3 and skips index-only entries', () => {
-    const idx = [1, 2, 3, 4].map((i) => entry({ id: `c${i}`, coreIds: ['rice', 'lentils', `x${i}`], defIds: ['rice', 'lentils'] }));
+    // 2026-12-11 (Ibrahim via main): an id the catalog does not know counts as defining, so the missing core is a vegetable
+    // here - which is the case the closest zones are about anyway.
+    const veg = ['zucchini', 'eggplant', 'carrot', 'peas'];
+    const idx = veg.map((v, n) => entry({ id: `c${n + 1}`, coreIds: ['rice', 'lentils', v], defIds: ['rice', 'lentils'] }));
     idx[3]!.hasContent = false;
     expect(closestLibrary(ctx(['rice', 'lentils']), idx, false).map((e) => e.id)).toEqual(['c1', 'c2', 'c3']);
   });
@@ -100,7 +103,8 @@ describe('closestLibrary (missing <= 2 cores)', () => {
 
 describe('closest guard: pantry items never count as overlap', () => {
   it('a selected pantry item (lemon) alone matches nothing; a main ingredient does', () => {
-    const idx = [entry({ id: 'a', coreIds: ['fava', 'lemon', 'x1', 'x2'], defIds: ['fava'] })];
+    // the two unknown ids would be defining by rule, so the second core is a catalog vegetable instead
+    const idx = [entry({ id: 'a', coreIds: ['fava', 'lemon', 'zucchini', 'carrot'], defIds: ['fava'] })];
     const pantryOnly: Context = { ...ctx([]), selected: [{ key: 'lemon', role: 'pantry', nameAr: 'ليمون' }] };
     expect(closestLibrary(pantryOnly, idx, false)).toEqual([]);
     expect(matchLibrary(pantryOnly, idx, false)).toBeUndefined();

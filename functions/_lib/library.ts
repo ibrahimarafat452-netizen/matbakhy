@@ -385,7 +385,7 @@ export function diversify(ranked: Cand[], limit: number, avoidTypes: Set<string>
  *  answer «مفيش أكلة» - either the meal pool is empty, or no dish of that meal uses any of the picks (shrimp has five
  *  dishes and none of them is tagged dinner). The ranking still prefers dishes that fit the meal. */
 const MIN_POOL = 1;
-const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, hearty = false): LibraryIndexEntry[] => {
+const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, hearty = false, includeHidden = false): LibraryIndexEntry[] => {
   const excluded = new Set(ctx.excluded.map(exclusionKey));
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   // A sweet is never offered for غدا or عشا, not even when the pool widens to other meals: «دقيق» for lunch used to come
@@ -399,7 +399,8 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
   const namedSweet = (_e: LibraryIndexEntry): boolean => false;
   const have = haveSet(ctx);
   // a dish hidden for this cook (a defining ingredient missing, no swap) never counts when deciding whether the meal pool is empty
-  const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && !hiddenFor(e, have) && !excluded.has(exclusionKey(e.name)) && (!sweetLike(e) || sweetOk || namedSweet(e)));
+  // includeHidden: only the AI-down fallback asks for it - a dish whose defining part is missing is labelled there, not dropped
+  const base = index.filter((e) => serveable(e) && allowed(e, serveUnreviewed) && (includeHidden || !hiddenFor(e, have)) && !excluded.has(exclusionKey(e.name)) && (!sweetLike(e) || sweetOk || namedSweet(e)));
   // a named sweet also overrides the meal tag: كنافة typed at lunch is the cook's ask, not a lunch idea
   const strict = base.filter((e) => mealOk(e, ctx.mealType) || namedSweet(e));
   if (!ctx.mealType || ctx.mealType === 'any') return strict;
@@ -490,11 +491,14 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
   const literal = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const sel = expandPicks([...literal]); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
   const proteins = pickedProteins(sel);
-  const cands: Cand[] = pool(ctx, index, serveUnreviewed)
+  const cands: Cand[] = pool(ctx, index, serveUnreviewed, false, true)
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     // The pick itself must be in the dish's core: a same-family cousin (a yogurt bowl for a labneh pick) is a stand-in
     // for a missing id, never the reason to serve the dish (QA 3: «لبنة لوحدها» must not come back as an oats bowl).
-    .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && e.coreIds.some((id) => literal.has(id)) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
+    // This is the AI-down fallback: its job is to answer with the closest dishes and an honest «ناقصك» line instead of a 503,
+    // so a missing defining ingredient is labelled, not hidden (Ibrahim 11 Dec 2026, via main: the rule hides it from the
+    // main list; the fallback still has to serve something when the chain is down).
+    .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && e.coreIds.some((id) => literal.has(id)) && sensibleOutside(e, ctx, sel))
     // «سفرة» holds on the fallback list too (QA 3 2026-12-05: the fallback ignored it and served a light dish for a full spread)
     .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05); «سفرة» only ranks now
   // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
@@ -585,7 +589,7 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   if (!sel.size || sel.size > 2) return [];
   const proteins = pickedProteins(sel);
-  const cands: Cand[] = pool(ctx, index, serveUnreviewed)
+  const cands: Cand[] = pool(ctx, index, serveUnreviewed, false, true)
     .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: e.coreIds.filter((id) => !have.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }))
     .filter((c) => c.missing <= MAX_MISSING) // same cap as every other path (owner: no 3+ tier)

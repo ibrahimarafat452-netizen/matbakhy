@@ -423,6 +423,9 @@
    "tahini",
    "pepper"
   ],
+  "defIds": [
+   "eggplant"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "dip",
@@ -1056,6 +1059,9 @@
    "garlic",
    "olive_oil"
   ],
+  "defIds": [
+   "eggplant"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "dip",
@@ -1578,6 +1584,9 @@
    "pepper",
    "garlic",
    "potato"
+  ],
+  "defIds": [
+   "eggplant"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -2659,6 +2668,9 @@
    "zucchini",
    "green_beans"
   ],
+  "defIds": [
+   "potato"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "soup",
@@ -2921,6 +2933,9 @@
   "coreIds": [
    "milk",
    "cornstarch"
+  ],
+  "defIds": [
+   "milk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3439,6 +3454,9 @@
    "broth",
    "garlic"
   ],
+  "defIds": [
+   "okra"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "legumes",
@@ -3454,6 +3472,9 @@
   "coreIds": [
    "molokhia",
    "broth"
+  ],
+  "defIds": [
+   "molokhia"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -5003,6 +5024,9 @@
   "coreIds": [
    "lettuce",
    "cucumber"
+  ],
+  "defIds": [
+   "lettuce"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8658,6 +8682,9 @@
    "zucchini",
    "eggplant"
   ],
+  "defIds": [
+   "potato"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "side",
@@ -9161,6 +9188,9 @@
    "carrot",
    "peas"
   ],
+  "defIds": [
+   "potato"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "stew",
@@ -9236,6 +9266,9 @@
    "eggplant",
    "zucchini",
    "tomato"
+  ],
+  "defIds": [
+   "eggplant"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9828,6 +9861,9 @@
    "carrot",
    "zucchini",
    "peas"
+  ],
+  "defIds": [
+   "curry"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12463,6 +12499,9 @@
    "carrot",
    "turnip"
   ],
+  "defIds": [
+   "carrot"
+  ],
   "reviewed": true,
   "hasContent": true,
   "reqIds": [
@@ -13435,6 +13474,9 @@
   "coreIds": [
    "cabbage"
   ],
+  "defIds": [
+   "cabbage"
+  ],
   "reviewed": true,
   "hasContent": true,
   "reqIds": [
@@ -13492,6 +13534,9 @@
    "tomato",
    "cucumber",
    "white_cheese"
+  ],
+  "defIds": [
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13727,6 +13772,9 @@
   "coreIds": [
    "lemon"
   ],
+  "defIds": [
+   "lemon"
+  ],
   "reviewed": true,
   "hasContent": true,
   "reqIds": [
@@ -13909,6 +13957,9 @@
    "celery",
    "onion",
    "tomato"
+  ],
+  "defIds": [
+   "carrot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14341,6 +14392,9 @@
    "eggplant",
    "carrot",
    "onion"
+  ],
+  "defIds": [
+   "zucchini"
   ],
   "reviewed": true,
   "hasContent": true,
