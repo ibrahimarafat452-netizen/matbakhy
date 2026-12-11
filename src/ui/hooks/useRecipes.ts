@@ -64,9 +64,11 @@ export function useRecipes() {
       ...(() => { const r = shownForRequest(step); return r.length ? { shownRecently: r } : {}; })(),
       ...(() => { const h = heldDishNames(); return h.length ? { heldDishNames: h } : {}; })(),
     };
-    /** Only a full page that actually reached the screen is recorded: a failed or partial load must not age the dishes the
-     *  cook never saw (main 2026-12-11). A «غيّرها» press is a walk past the page, not a new page. */
-    const remember = (recipes: readonly Recipe[]) => { if (!exclude.length && recipes.length >= 15) recordShown(step, recipes.map((r) => r.id)); };
+    /** Record the page that actually reached the screen, whatever its length: a short page is still a page, and a fixed
+     *  15-dish bar left a fridge whose pool is smaller (the documented lunch fridge serves 11) with a freshness map that
+     *  never filled, so the rotation never moved at all (Ibrahim 2026-12-11, via main). A failed or empty load still records
+     *  nothing, and a «غيّرها» press is a walk past the page, not a new page. */
+    const remember = (recipes: readonly Recipe[]) => { if (!exclude.length && recipes.length) recordShown(step, recipes.map((r) => r.id)); };
     // QA 2026-12-05: with a chip on, a dish that fails it is never allowed into the store, whatever path served it (the stove
     // showed eg-044 طاجن كبدة, quick=false, under «سريعة»). The matcher already filters; this is the screen's own guarantee.
     const onChips = anyChip(c.prefs);

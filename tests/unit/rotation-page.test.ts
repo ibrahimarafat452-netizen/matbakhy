@@ -2,7 +2,7 @@ import { describe, expect, it, beforeEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
 import { haveSet, missingIds, servePage, zoneOf } from '../../functions/_lib/library';
-import { resetRotation, resetShown, rotationStep, recordShown } from '../../src/ui/hooks/rotation';
+import { resetRotation, resetShown, rotationStep, recordShown, shownForRequest } from '../../src/ui/hooks/rotation';
 import type { GenerateRequest } from '../../src/lib/recipe-engine/schema';
 
 /** Ibrahim 2026-12-08 (per-dish freshness, main 2026-12-11): the page is fifteen dishes, five pages of three. Two thirds of
@@ -117,5 +117,13 @@ describe('the served page: per-dish freshness', () => {
     // and the same page is what the device records, so the freshness map is the only state involved
     recordShown(0, base.ids);
     expect(JSON.parse(store.get('matbakhy:freshness:v1') ?? '{}')[base.ids[0]!].count).toBe(1);
+  });
+  it('a short page is recorded too, so a thin fridge keeps a live freshness map', () => {
+    // the documented lunch fridge serves 15, but a thin one serves 13, 12, 8 or 4. A fixed fifteen-dish bar left the map
+    // empty for ever on those, so the rotation could never move even after the pool grew (Ibrahim 2026-12-11, via main).
+    recordShown(3, ['a', 'b', 'c', 'd']);
+    expect(shownForRequest(4).length).toBe(4);
+    // the current step's own rows are never sent back: a second generate in the same step keeps the same page
+    expect(shownForRequest(3).length).toBe(0);
   });
 });
