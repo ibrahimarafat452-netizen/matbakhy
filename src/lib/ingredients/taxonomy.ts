@@ -98,7 +98,8 @@ export const CATALOG: readonly Ingredient[] = [
   P('liver', 'كبدة', ['كبد', 'كبدة اسكندراني', 'liver']),
   P('sujuk', 'سجق', ['سجوح', 'سجق بلدي', 'sujuk', 'soujouk', 'نقانق مرقاز']),
   P('basturma', 'بسطرمة', ['بسطرمه', 'basturma', 'pastirma', 'pastrami']),
-  e('cream', 'قشطة', 'dairy', 'typing', ['قشدة', 'كريمة', 'cream']),
+  // Ibrahim 2026-12-11 (via main): cream is essential in 10 dishes, so the fridge screen offers it (was typing)
+  e('cream', 'قشطة', 'dairy', 'secondary', ['قشدة', 'كريمة', 'cream']),
   e('olive_oil', 'زيت زيتون', 'extras', 'pantry', ['زيت الزيتون', 'olive oil']),
   e('cinnamon', 'قرفة', 'extras', 'pantry', ['قرفه', 'cinnamon']),
   e('cardamom', 'حبهان', 'extras', 'pantry', ['هيل', 'هال', 'cardamom']),
@@ -125,7 +126,8 @@ export const CATALOG: readonly Ingredient[] = [
   e('mackerel', 'سمك ماكريل', 'protein', 'typing', ['ماكريل', 'mackerel']),
   e('mixed_nuts', 'مكسرات', 'extras', 'typing', ['مكسرات مشكلة', 'mixed nuts']),
   e('sesame', 'سمسم', 'extras', 'pantry', ['سمسم أبيض', 'sesame']),
-  e('soy_sauce', 'صويا صوص', 'extras', 'typing', ['صويا', 'soy sauce']),
+  // Ibrahim 2026-12-11 (via main): soy sauce is the base of teriyaki and kecap manis, so the picker offers it
+  e('soy_sauce', 'صويا صوص', 'extras', 'secondary', ['صويا', 'soy sauce']),
   e('nutmeg', 'جوزة الطيب', 'extras', 'pantry', ['جوزة الطيب مبشورة', 'nutmeg']),
   e('raisins', 'زبيب', 'extras', 'typing', ['زبيب أصفر', 'زبيب أسود', 'raisins']),
   e('cornstarch', 'نشا', 'extras', 'pantry', ['نشا الذرة', 'نشي', 'cornstarch', 'دقيق ذرة']),

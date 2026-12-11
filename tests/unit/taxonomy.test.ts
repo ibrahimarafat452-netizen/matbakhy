@@ -167,7 +167,10 @@ describe('aliases and roles', () => {
     expect(roleOf('rice')).toBe('main');
     expect(roleOf('pasta')).toBe('main');
     expect(roleOf('flour')).toBe('main');
-    expect(roleOf('cream')).toBe('typing'); // قشطة: typed only since owner 2026-12-04 (no tile)
+    // 2026-12-11 (Ibrahim via main): قشطة is essential in 10 dishes, so it is a fridge chip now (secondary); صويا صوص joined
+    // the picker for the same reason - it is the base of teriyaki and kecap manis.
+    expect(roleOf('cream')).toBe('secondary');
+    expect(roleOf('soy_sauce')).toBe('secondary');
   });
   it('fresh tomato is main; tomato paste is assumed-present pantry (v4)', () => {
     expect(roleOf('tomato')).toBe('main');
