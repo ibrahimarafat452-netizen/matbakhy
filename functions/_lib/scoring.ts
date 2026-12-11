@@ -135,8 +135,12 @@ export function scoreDish(e: LibraryIndexEntry, have: ReadonlySet<string>, picks
   const blocked = defining < 1;
   // Weighted, then a hard penalty for a dish whose defining part is not in the kitchen.
   const raw = coverage * 0.4 + defining * 0.25 + usage * 0.35;
+  // Ibrahim 2026-12-11 (via main, 12:48): a dish that is missing one of its non-defining ingredients loses 10 points of
+  // its score and two lose 20 - the multiplier he asked for (the 15/30 in the earlier proposal became 10/20). A blocked
+  // dish never competes, so every missing id counted here is a non-defining one.
+  const discount = 0.1 * missing;
   // Egyptian taste first: a small bonus on top of the match score, never a filter (Ibrahim via main 2026-12-03)
-  return { coverage, defining, usage, score: (blocked ? raw * 0.25 : raw) + 0.05 * tasteRank(e.cuisine), blocked, missing, usedPicks };
+  return { coverage, defining, usage, score: (blocked ? raw * 0.25 : raw) - discount + 0.05 * tasteRank(e.cuisine), blocked, missing, usedPicks };
 }
 
 export type Group = 'most' | 'some' | 'few';
