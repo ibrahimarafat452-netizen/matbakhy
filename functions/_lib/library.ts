@@ -179,8 +179,15 @@ export const missingIds = (e: LibraryIndexEntry, have: ReadonlySet<string>): str
   const h = haveFor(e, have);
   const g = anyOfOf(e);
   const ok = anyOfOk(e, h);
-  const out = e.coreIds.filter((id) => !h.has(id) && !(ok && g.includes(id)));
+  // A bought sauce is a NOTE, never a missing item (Ibrahim 2026-12-11 via main: if it cannot hide a dish it must not sink it
+  // in the ranking either). It is named on the card by advisoryNotes below and counted nowhere.
+  const out = e.coreIds.filter((id) => !h.has(id) && !ADVISORY_PRODUCTS.has(id) && !(ok && g.includes(id)));
   return ok || !g.length ? out : [...out, ANY_OF_ID];
+};
+/** The bought sauces this dish carries and the fridge does not have: a note on the card, nothing more. */
+export const advisoryNotes = (e: LibraryIndexEntry, have: ReadonlySet<string>): string[] => {
+  const h = haveFor(e, have);
+  return e.coreIds.filter((id) => ADVISORY_PRODUCTS.has(id) && !h.has(id));
 };
 export const missingList = (e: LibraryIndexEntry, have: ReadonlySet<string>): { id: string; standin: Standin }[] =>
   missingIds(e, have).map((id) => ({ id, standin: standinFor(e, id, have) }));
@@ -194,14 +201,17 @@ export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): bool
 /** 0 ready, 1 missing 1-2, 2 missing 3+. */
 export const zoneOf = (n: number): 0 | 1 | 2 => (n === 0 ? 0 : n <= 2 ? 1 : 2);
 /** Labels for the card: «فراخ (ممكن لحمة بدلها)». Names already in the dish title are kept (a swapped title food is still missing). */
-export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): string[] =>
-  missingList(e, have).flatMap(({ id, standin }) => {
+export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): string[] => {
+  const labels = missingList(e, have).flatMap(({ id, standin }) => {
     if (id === ANY_OF_ID) return [ANY_OF_LABEL];
     const nm = nameOfId(id);
     if (!nm) return [];
     if (!standin) return [nm];
     return ['text' in standin ? `${nm} (${standin.text})` : `${nm} (ممكن ${nameOfId(standin.id)} بدلها)`];
   });
+  // the bought sauce is still named, it just never counts (see advisoryNotes)
+  return [...labels, ...advisoryNotes(e, have).map(nameOfId).filter((n) => !!n)];
+};
 /** Stable zone order for a served list: ready, then 1-2 missing, then 3+ (fewest missing first). With 2+ picks the dish using more picks comes first inside its zone. */
 export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>): T[] {
   const key = (e: T) => {

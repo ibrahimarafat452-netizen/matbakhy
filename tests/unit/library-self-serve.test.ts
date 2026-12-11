@@ -50,7 +50,10 @@ describe('library self-serve: every serveable dish is reachable from its own pic
   // product map (تيرياكي، كيمتشي، جوجوتشانج، دبس ليمون…) is still pending on the parent's queue. These ten are the exact
   // gap, listed rather than skipped, so the test fails if a new one appears and also if one of them becomes reachable
   // (then it comes off this list).
-  const TYPED_ONLY = new Set(['ar-021', 'ar-023', 'lt-009', 'wd-041', 'wd-042', 'wd-043', 'wd-047', 'wd-054', 'wd-061', 'wd-062']);
+  // 2026-12-11, later the same day: wd-042 (gochujang) and wd-043 (kimchi) left this list when bought sauces became advisory
+  // notes, and wd-054 (pesto) left it when the sauce derivation made basil + walnuts + garlic enough. The rest still need a
+  // typed product that nothing derives.
+  const TYPED_ONLY = new Set(['ar-021', 'ar-023', 'lt-009', 'wd-041', 'wd-047', 'wd-061', 'wd-062']);
   it('all non-pantry coreIds make the dish strong (except the ten that need a typed product)', () => {
     const misses: string[] = [];
     const nowReachable: string[] = [];

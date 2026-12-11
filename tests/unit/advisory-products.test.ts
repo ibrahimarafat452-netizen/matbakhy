@@ -46,12 +46,12 @@ describe('a bought sauce never hides a dish', () => {
     }
     expect(problems).toEqual([]);
   });
-  it('the score does not mark such a dish blocked, but the missing product still carries the -10 discount', () => {
+  it('the score neither blocks the dish nor counts the product as missing (no -10 for a bottle)', () => {
     const e = by.get('wd-043')!;
     const c = buildContext(req(e.coreIds.filter((i) => i !== 'custom:kimchi').map((i) => getById(i)?.nameAr ?? PRODUCT_NAMES[i]!).filter(Boolean)));
     const s = scoreDish(e, haveSet(c), new Set(c.selected.map((x) => x.key)));
     expect(s.blocked).toBe(false); // advisory: it never blocks the dish
-    expect(s.missing).toBeGreaterThan(0); // and it still counts as missing, so the -10/-20 discount applies (parent's call)
+    expect(s.missing).toBe(0); // and it is out of the missing count, so it carries no -10/-20 either
   });
   it('a home-made sauce still blocks while its bases are absent', () => {
     const e = by.get('wd-030')!; // موزاكا: carries بشاميل

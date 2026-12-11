@@ -91,7 +91,9 @@ export interface DishScore {
 
 /** `have` = picks plus pantry staples. `picks` = only what the cook chose (pantry is not a pick). */
 export function scoreDish(e: LibraryIndexEntry, have: ReadonlySet<string>, picks: ReadonlySet<string>): DishScore {
-  const core = e.coreIds;
+  // a bought sauce the dish carries is a note on the card, not an ingredient to chase: it is out of the coverage, out of the
+  // missing count and out of the defining set (Ibrahim 2026-12-11 via main - it must not sink a dish in the ranking).
+  const core = e.coreIds.filter((i) => !ADVISORY_PRODUCTS.has(i));
   if (!core.length) return { coverage: 0, defining: 0, usage: 0, score: 0, blocked: true, missing: 0, usedPicks: 0 };
   const covered = core.filter((i) => have.has(i));
   // a bought sauce the dish carries is advisory (Ibrahim 2026-12-11): it never marks the dish blocked. It still counts as a
