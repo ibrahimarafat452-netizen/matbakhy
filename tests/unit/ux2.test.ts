@@ -7,15 +7,17 @@ import { addCustom, getCustom, removeCustom } from '../../src/ui/components/ux2/
 const ctx = (keys: string[]): Context => ({
   selected: keys.map((key) => ({ key, role: 'main', nameAr: key })), pantryKeys: new Set(), servings: 2, quick: false, excluded: [],
 });
-const e = (id: string, coreIds: string[]): LibraryIndexEntry => ({ id, name: id, coreIds, reviewed: true, hasContent: true });
+// 2026-12-11 (Ibrahim via main, final): a dish is guarded by its hand-written list, not by a rule, so the fixtures that
+// must be held back carry their list explicitly.
+const e = (id: string, coreIds: string[], defIds?: string[]): LibraryIndexEntry => ({ id, name: id, coreIds, ...(defIds ? { defIds } : {}), reviewed: true, hasContent: true });
 
 describe('multiLibrary (LIBRARY_MULTI)', () => {
   const idx = [
     { ...e('a', ['chicken']), name: 'فراخ مشوية' },
-    { ...e('b', ['chicken', 'rice']), name: 'فراخ بالارز' },
+    { ...e('b', ['chicken', 'rice'], ['rice']), name: 'فراخ بالارز' },
     { ...e('c', ['chicken', 'yogurt']), name: 'شاورما فراخ' },
     { ...e('d', ['chicken', 'cream', 'cumin']), name: 'كاري دجاج' },
-    { ...e('f', ['chicken', 'sujuk']), name: 'فراخ بالسجق' },
+    { ...e('f', ['chicken', 'sujuk'], ['sujuk']), name: 'فراخ بالسجق' },
     { ...e('g', ['sujuk']), name: 'سجق مشوي' },
     { ...e('h', ['chicken', 'tomato', 'zz1', 'zz2', 'zz3']), name: 'طاجن' },
   ];
@@ -26,7 +28,9 @@ describe('multiLibrary (LIBRARY_MULTI)', () => {
   });
   it('drops a dish the pick barely covers, however few items are missing', () => {
     // two of three core ingredients missing from a pick that touches only one: most of the dish is not here
-    const thin = [...idx, { ...e('z', ['chicken', 'zz1', 'zz2']), name: 'طاجن غريب' }];
+    // 2026-12-11 (Ibrahim via main, final): with the rule gone, a dish is dropped when its own list says it cannot be made
+    // without what this pick does not have - z's list names the two ids this fridge is missing.
+    const thin = [...idx, { ...e('z', ['chicken', 'zz1', 'zz2'], ['zz1', 'zz2']), name: 'طاجن غريب' }];
     const all = [...multiLibrary(ctx(['chicken']), thin, false).strong, ...multiLibrary(ctx(['chicken']), thin, false).near].map((x) => x.id);
     expect(all).not.toContain('z');
   });

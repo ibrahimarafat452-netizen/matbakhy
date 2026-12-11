@@ -6,7 +6,8 @@ const e = (id: string, name: string, coreIds: string[]): LibraryIndexEntry => ({
 const PANTRY = new Set(['salt', 'oil', 'cumin', 'garlic']);
 
 describe('dish scoring is size-agnostic', () => {
-  const shakshuka = e('s', 'شكشوكة', ['eggs', 'tomato', 'onion', 'cumin']);
+  // 2026-12-11 (Ibrahim via main, final): the defining ids are the hand-written list now, so the fixture carries its own
+  const shakshuka: LibraryIndexEntry = { ...e('s', 'شكشوكة', ['eggs', 'tomato', 'onion', 'cumin']), defIds: ['eggs'] };
 
   it('rewards a pick that covers the dish, and blocks a dish whose defining part is missing', () => {
     const full = scoreDish(shakshuka, new Set([...PANTRY, 'eggs', 'tomato', 'onion']), new Set(['eggs', 'tomato', 'onion']));

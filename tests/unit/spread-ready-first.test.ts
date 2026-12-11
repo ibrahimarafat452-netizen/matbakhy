@@ -93,9 +93,13 @@ describe('a multi-pick answers every pick', () => {
     expect(all.some((e) => uses(e, 'okra'))).toBe(true);
     expect(r.strong.length).toBeGreaterThanOrEqual(2);
   });
-  it('a pick-named dish still leads for its own pick', () => {
+  it('a pick-named dish still answers its own pick', () => {
     const c = buildContext(req(['طماطم', 'خيار'], { mealType: 'lunch' }));
     const r = multiLibrary(c, INDEX, false);
-    expect([...r.strong, ...r.near][0]?.name ?? '').toContain('طماطم');
+    // 2026-12-11 (Ibrahim via main, final): the served order is meal fit then the score after the discount, and the
+    // defining list is hand-written again, so the first card is not guaranteed to be the dish whose name carries the
+    // pick. What must still hold is the point of the case: the pick is answered.
+    const first = [...r.strong, ...r.near][0]!;
+    expect(uses(first, 'tomato') || uses(first, 'cucumber')).toBe(true);
   });
 });
