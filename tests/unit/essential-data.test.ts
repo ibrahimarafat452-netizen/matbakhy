@@ -6,6 +6,16 @@ import type { LibraryIndexEntry } from '../../src/contract/library';
 /** Ibrahim 2026-12-11 (via main): the essentials are data, reviewed dish by dish. public/library/essential.json is the
  *  source of truth (id -> essential ingredient ids) and public/library/index.json carries it verbatim. Applying a new
  *  reviewed list is a data swap: drop the file in, run this test, and the engine follows - no scoring-code change. */
+/* CHEESE AS AN ESSENTIAL - the test Ibrahim set (2026-12-11, via main), written here so nobody "fixes" a dish later:
+ * the cheese stays essential when the dish's SUBSTANCE is the cheese - either the cheese is what you eat (كيساديا بالجبنة,
+ * جبنة قريش بالطماطم, جبنة قديمة بالطماطم) or the dish would not be itself without it (عيش بالجبنة في الفرن, فطيرة بالجبنة
+ * والزيتون, مكرونة بالجبنة البيضاء والنعناع, ناتشوز بالجبنة, كرات بطاطس بالجبنة الرومي). It goes when another named food is
+ * the substance and the dish still reads as a real dish on its own: بطاطس بالجبنة، بيض بالطماطم والجبنة، أومليت بالجبنة،
+ * صينية باذنجان بالجبنة، شوربة بروكلي بالشيدر، طاجن سبانخ بالجبنة، فراخ بالبطاطس والجبنة، عيش بالبيض والجبنة.
+ * The deliberate asymmetry: ساندوتش بسطرمة بالجبنة الرومي (eg-534) keeps the cheese OUT, while فطار بسطرمة وجبنة رومي
+ * (gl-025) keeps it IN - a ساندوتش بسطرمة is a dish in its own right, while that breakfast is a plate where both are named
+ * as the substance. Same ingredients, two verdicts, both intended.
+ * Mozzarella is not essential in pizza or lasagne: the dough is what the dish is (بيتزا = flour + topping). */
 const ESSENTIAL = JSON.parse(readFileSync('public/library/essential.json', 'utf8')) as Record<string, string[]>;
 const INDEX = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as LibraryIndexEntry[];
 const byId = new Map(INDEX.map((e) => [e.id, e]));
