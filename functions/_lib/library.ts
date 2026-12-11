@@ -596,18 +596,23 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   const out: T[] = [];
   for (const band of bands) {
     if (out.length >= SERVE_LIMIT) break;
+    // his own rule: the single best dish of the band is card 1, whatever its freshness (Ibrahim 2026-12-11, via main).
+    // The band arrives in rank order, so its first entry IS the best it holds.
+    const best = band[0]!;
+    const rest = band.slice(1);
     // the dishes that were on the previous page and still qualify, in the band's own rank order
-    const carried = band.filter((e) => lastStep(e) === step - 1);
+    const carried = rest.filter((e) => lastStep(e) === step - 1);
     const keep = carried.slice(0, Math.ceil((carried.length * 2) / 3));
     const drop = carried.slice(Math.ceil((carried.length * 2) / 3));
     // everything else rises by how long it has been out: never shown first, then the longest out, then the least shown
-    const fresh = band.filter((e) => lastStep(e) !== step - 1)
+    const fresh = rest.filter((e) => lastStep(e) !== step - 1)
       .sort((a, b) => lastStep(a) - lastStep(b) || count(a) - count(b));
-    // the proportions he asked for: a third of the page is new and fills the front, two thirds are carried, and the last
-    // third of the carried dishes drops to the back pages. Inside a band only, so nothing ever changes band.
-    const wantNew = Math.ceil(SERVE_LIMIT / 3);
-    const wantKeep = SERVE_LIMIT - wantNew;
-    out.push(...fresh.slice(0, wantNew), ...keep.slice(0, wantKeep), ...drop, ...fresh.slice(wantNew), ...keep.slice(wantKeep));
+    // card 1 = the best; cards 2-3 = the fresh fill; then the carried block; the rest of the new dishes go BEHIND the carried
+    // block, and the last third of the carried dishes to the back pages. Inside a band only, so nothing changes band.
+    const frontNew = 2;
+    const tailNew = 2;
+    const wantKeep = Math.max(0, SERVE_LIMIT - 1 - frontNew - tailNew);
+    out.push(best, ...fresh.slice(0, frontNew), ...keep.slice(0, wantKeep), ...fresh.slice(frontNew, frontNew + tailNew), ...drop, ...fresh.slice(frontNew + tailNew), ...keep.slice(wantKeep));
   }
   return out.slice(0, SERVE_LIMIT);
 }
