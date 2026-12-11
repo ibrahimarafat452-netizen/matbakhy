@@ -37,7 +37,8 @@ describe('R3: coreIds cover the core ingredients', () => {
       // owner via main 2026-12-04 13:25: onion and tomato are assumed present, so they leave coreIds unless the name has them or they are the base
       for (const id of ids) if (!(d.coreIds ?? []).includes(id) && !(id === 'onion' || id === 'tomato')) bad.push(`${d.id}:${id}`);
     }
-    expect(bad.sort()).toEqual(['mt-026:tilapia', 'wd-049:carrot']);
+    // 2026-12-11: wd-049 (بان مي دجاج) is off the list - its essentials name carrot, so carrot went into its coreIds.
+    expect(bad.sort()).toEqual(['mt-026:tilapia']);
   });
 
   it('lemon and sugar are never core, and the substantive ids are in place', () => {

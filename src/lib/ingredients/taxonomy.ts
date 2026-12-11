@@ -74,7 +74,7 @@ export const CATALOG: readonly Ingredient[] = [
   C('flour', 'دقيق', ['طحين', 'flour']),
   D('milk', 'لبن', ['حليب', 'milk']),
   D('white_cheese', 'جبنة بيضاء', ['جبن ابيض', 'جبنه بيضاء', 'feta', 'جبنة فيتا']),
-  D('romi_cheese', 'جبنة رومي', ['جبن رومي', 'roomy cheese', 'جبنة قديمة']),
+  D('romi_cheese', 'جبنة رومي', ['جبن رومي', 'رومي', 'roomy cheese', 'جبنة قديمة']),
   D('mozzarella', 'جبنة موتزاريلا', ['موتزاريلا', 'mozzarella', 'موزاريلا']),
   D('yogurt', 'زبادي', ['yogurt', 'yoghurt']),
   e('labneh', 'لبنة', 'dairy', 'typing', ['لبنه', 'labneh', 'labne']),

@@ -97,14 +97,12 @@ const usesPickedProtein = (e: LibraryIndexEntry, proteins: readonly string[]): b
  *  (Ibrahim voice 2026-12-04 3:56-3:58, confirmed by main 3:59 «شلت منطقة ٣+» - past 1-2 the cook gets the Sundus AI offer,
  *  a shopping list comes back later as its own feature). No percentages. */
 export const SWAP_FAMILIES: readonly (readonly string[])[] = [
+  // Ibrahim 2026-12-11 (via main): a swap family may only stand in for something that is genuinely the same thing. The
+  // cheese, poultry, fish, bean and yogurt families were removed - رومي and جبنة بيضاء make different dishes, and so do
+  // فراخ and ديك رومي. Red meat keeps its family, and butter/ghee/oil are all pantry anyway.
   ['beef', 'lamb', 'minced_beef'],
-  ['chicken', 'turkey'],
-  ['fish', 'tilapia', 'mullet', 'seabass', 'mackerel', 'sardines'],
-  ['white_beans', 'red_beans', 'black_beans', 'cowpeas'],
   ['butter', 'ghee', 'oil'],
-  ['yogurt', 'labneh'],
   ['lettuce', 'cucumber'],
-  ['white_cheese', 'romi_cheese', 'cheddar_cheese', 'mozzarella_cheese', 'areesh_cheese'],
 ];
 const familyOf = (id: string): readonly string[] => SWAP_FAMILIES.find((f) => f.includes(id)) ?? [];
 /** Arabic names for the library ids the catalog does not carry (custom: ids and a few real foods), so a card never shows a raw id or silently drops a missing item. */

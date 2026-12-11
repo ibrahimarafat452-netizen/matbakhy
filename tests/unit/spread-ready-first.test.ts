@@ -30,10 +30,15 @@ describe('«سفرة» and the meal gate (QA 4)', () => {
     const r = multiLibrary(c, INDEX, false);
     for (const e of [...r.strong, ...r.near]) expect(e.dishType).not.toBe('dessert');
   });
-  it('still answers a pick whose only dishes are of another meal', () => {
+  it('a labneh pick no longer borrows a yogurt dish (family removed 2026-12-11), and its own three dishes all need cucumber', () => {
+    // 2026-12-11 (Ibrahim via main): yogurt/labneh is no longer a swap family. This case only ever passed because the pick
+    // expanded to yogurt and answered with a yogurt dish. Observed now: the three labneh dishes (gl-028, hm-053, wd-057)
+    // carry cucumber as a defining id, so with labneh alone they are hidden by the defining rule, and nothing else is served.
+    // The meal-stepdown rule this case was named for is still covered by the fixture test below («a meal with nothing ready
+    // steps down one meal»), which uses a library where the answer really is one meal over.
     const c = buildContext(req(['لبنة']));
     const r = multiLibrary(c, INDEX, false);
-    expect(r.strong.length + r.near.length).toBeGreaterThan(0);
+    expect(r.strong.length + r.near.length).toBe(0);
   });
 });
 

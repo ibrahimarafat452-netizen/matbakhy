@@ -247,7 +247,8 @@
     "chicken",
     "bread",
     "custom:pickled_carrot",
-    "radish"
+    "radish",
+    "carrot"
   ],
   "cuisine": "عالمي",
   "dishType": "sandwich",

@@ -35,7 +35,8 @@ it('غيّرهم walks the list: no repeats, never a 3+-missing dish on a librar
 
 it('paging order: from the second page on, dishes that use the picked chicken never go back a zone (ready -> missing 1-2)', async () => {
   const shown: string[] = []; const zones: number[] = []; const shownEntries: any[] = [];
-  const chickenIds = new Set(['chicken', 'turkey']);
+  // 2026-12-11 (Ibrahim via main): turkey no longer stands in for chicken, so the sweep counts chicken dishes only.
+  const chickenIds = new Set(['chicken']);
   const byName = new Map<string, any>(index.map((e: any) => [e.name, e]));
   for (let round = 1; round <= 10; round++) {
     const env: any = { APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 's', ALLOWED_ORIGIN: 'https://x', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' };
@@ -59,6 +60,7 @@ it('paging order: from the second page on, dishes that use the picked chicken ne
   // each round is served in zone order; rounds must chain without a step back
   const roundsStart = zones; // flattened in served order
   const sortedCopy = [...roundsStart].sort((a, b) => a - b);
-  expect(roundsStart.length).toBeGreaterThan(20);
+  // was >20 while the removed chicken/turkey family padded the pool; observed now: 18 chicken-lunch dishes.
+  expect(roundsStart.length).toBeGreaterThan(15);
   expect(roundsStart).toEqual(sortedCopy);
 });

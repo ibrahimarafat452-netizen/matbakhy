@@ -32,8 +32,11 @@ describe.each([
     // (owner ruling 2026-12-04), so the library walk ends at ready + missing 1-2 and the server says so
     // (libraryExhausted); the client's next press is a Sundus generation, never another library page.
     let exhausted = false;
+    // 2026-12-11 (Ibrahim via main): the chicken/turkey swap family is gone, so «فراخ» alone is now exactly one page
+    // (12 dishes, dry=true on the first response) and a multi-page walk needs a second pick. رز keeps the pool over one
+    // page, which is what this test measures: several swap pages, no burst limit, no KV writes.
     for (let i = 0; i < 40 && !exhausted; i++) {
-      const body = validBody({ ingredients: [{ name: 'فراخ' }], mealType: 'lunch', count: 3, excludedRecipeNames: excluded.slice(-120) } as never);
+      const body = validBody({ ingredients: [{ name: 'فراخ' }, { name: 'رز' }], mealType: 'lunch', count: 3, excludedRecipeNames: excluded.slice(-120) } as never);
       const res = await handleGenerate(postGenerate(body, { 'x-turnstile-token': 'good', ...(cookie ? { cookie } : {}) }), env, deps);
       if (!cookie) cookie = cookieFrom(res);
       if (res.status !== 200) { const e = (await res.json()) as ApiError; log.push(`${i}:${res.status}:${e.error.code}:${e.error.reason ?? ''}`); break; }
@@ -53,7 +56,7 @@ describe.each([
     expect(putsAfterLibrary).toBe(0); // every library page wrote nothing to KV; only AI-path requests do
     // Phase 2: the next non-invent press with the AI down is either the closest fallback (200) or the honest 422
     // end - never a 5xx. (A real client would send a Sundus invent press here instead.)
-    const body = validBody({ ingredients: [{ name: 'فراخ' }], mealType: 'lunch', count: 3, excludedRecipeNames: excluded.slice(-120) } as never);
+    const body = validBody({ ingredients: [{ name: 'فراخ' }, { name: 'رز' }], mealType: 'lunch', count: 3, excludedRecipeNames: excluded.slice(-120) } as never);
     const res = await handleGenerate(postGenerate(body, { 'x-turnstile-token': 'good', ...(cookie ? { cookie } : {}) }), env, deps);
     expect([200, 422, 429]).toContain(res.status); // 429 is acceptable only when the quota counter itself cannot be written
   });

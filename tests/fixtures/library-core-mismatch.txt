@@ -4,3 +4,5 @@ eg-053|صيادية|spices
 eg-076|أم علي|mixed_nuts
 wd-048|شوربة فو بالدجاج|spices
 ar-039|كعك تمر|spices
+wd-030|موزاكا|flour
+wd-054|مكرونة بصلصة البستو|basil,walnuts

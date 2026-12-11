@@ -48,17 +48,24 @@ describe('zone matrix (fixtures)', () => {
     expect(hiddenFor(dish, haveSet(ctx(['chicken', 'peas'])))).toBe(true);
     expect(hiddenFor(dish, haveSet(ctx(['chicken', 'rice'])))).toBe(false);
   });
-  it('a swap family stands in: beef for lamb, tilapia for fish, ghee for butter, white for romi cheese', () => {
+  it('a swap family stands in only for the same thing: beef for lamb, ghee for butter, lettuce for cucumber', () => {
+    // 2026-12-11 (Ibrahim via main): the cheese, poultry, fish, bean and yogurt families were removed, so the two swap
+    // assertions that used them (tilapia for fish, white cheese for رومي) now assert the opposite: no stand-in at all.
     const lamb = e({ id: 'l', coreIds: ['lamb', 'rice'], defIds: ['lamb', 'rice'] });
     const fish = e({ id: 'f', coreIds: ['tilapia', 'rice'], defIds: ['tilapia', 'rice'] });
     const fry = e({ id: 'g', coreIds: ['flour', 'butter'], defIds: ['flour', 'butter'] });
     const om = e({ id: 'o', coreIds: ['eggs', 'romi_cheese'], defIds: ['eggs', 'romi_cheese'] });
+    const beans = e({ id: 'b', coreIds: ['red_beans', 'rice'], defIds: ['red_beans', 'rice'] });
+    const sal = e({ id: 's', coreIds: ['lettuce', 'tomato'], defIds: ['lettuce'] });
     const have = (keys: string[]) => haveSet(ctx(keys));
     expect(hiddenFor(lamb, have(['beef', 'rice']))).toBe(false); expect(missingLabels(lamb, have(['beef', 'rice']))[0]).toContain('بدلها');
-    expect(hiddenFor(fish, have(['fish', 'rice']))).toBe(false);
     expect(hiddenFor(fry, have(['flour', 'ghee']))).toBe(false);
-    expect(hiddenFor(om, have(['eggs', 'white_cheese']))).toBe(false);
+    expect(hiddenFor(sal, have(['cucumber', 'tomato']))).toBe(false);
+    // removed families: a different cheese, a different fish, a different bean are missing ingredients, not stand-ins
+    expect(hiddenFor(fish, have(['fish', 'rice']))).toBe(true);
+    expect(hiddenFor(om, have(['eggs', 'white_cheese']))).toBe(true);
     expect(hiddenFor(om, have(['eggs']))).toBe(true);
+    expect(hiddenFor(beans, have(['white_beans', 'rice']))).toBe(true);
     // 2026-12-11 (main, final): the hand-written list is the authority again, so a dish whose list says lamb still needs
     // lamb - a chicken kitchen hides it, exactly as before the mechanical rule. The swap family above still lets beef stand in.
     expect(hiddenFor(lamb, have(['chicken', 'rice']))).toBe(true); // poultry is not red meat
