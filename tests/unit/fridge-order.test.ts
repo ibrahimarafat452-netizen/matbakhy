@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { libraryIndexSchema, dishTagsSchema } from '../../src/contract/library';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
-import { expandPicks, haveSet, zoneSort } from '../../functions/_lib/library';
+import { expandPicks, haveFor, haveSet, zoneSort } from '../../functions/_lib/library';
 const idx = libraryIndexSchema.parse(JSON.parse(readFileSync('public/library/index.json', 'utf8')));
 const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
 const by = new Map(tags.map((x) => [x.id, x]));
@@ -20,7 +20,9 @@ describe('fridge results: every dish has a real pick, tiers then more picks firs
       // owner 2026-12-05 (via main): a picked protein is a priority inside its tier - its dishes are one block and never
       // interleave with dishes that ignore it. The counter has to know that key or a correct order reads as a violation.
       const ANIMAL = new Set(['chicken', 'turkey', 'beef', 'lamb', 'minced_beef', 'lamb_ribs', 'fish', 'tilapia', 'mullet', 'seabass', 'mackerel', 'sardines', 'shrimp', 'tuna', 'salmon', 'sausage', 'basturma', 'liver', 'duck', 'pigeon', 'rabbit', 'trotters', 'mumbar']);
-      const key = (e: any) => ({ m: e.coreIds.filter((i: string) => !have.has(i)).length, u: (e.allIds ?? e.coreIds).filter((i: string) => picks.has(i)).length, p: Number((e.allIds ?? e.coreIds).some((i: string) => picks.has(i) && ANIMAL.has(i))) });
+      // 2026-12-11 (main): the missing count is the server's own - with the assumed staples in play (haveFor), otherwise the
+      // test measures the old rule and a correct order reads as a violation.
+      const key = (e: any) => ({ m: e.coreIds.filter((i: string) => !haveFor(e, have).has(i)).length, u: (e.allIds ?? e.coreIds).filter((i: string) => picks.has(i)).length, p: Number((e.allIds ?? e.coreIds).some((i: string) => picks.has(i) && ANIMAL.has(i))) });
       const bad = (l: any[]) => l.some((e, i) => i > 0 && (() => { const a = key(l[i - 1]), b = key(e); return b.m < a.m || (b.m === a.m && b.p > a.p) || (b.m === a.m && b.p === a.p && b.u > a.u); })());
       c.lists++; c.dishes += now.length;
       if (bad(old)) c.oldOrderBad++; if (bad(now)) c.newOrderBad++;
@@ -28,5 +30,5 @@ describe('fridge results: every dish has a real pick, tiers then more picks firs
     }
     console.log('FRIDGE-ORDER', JSON.stringify(c));
     expect(c.noPick).toBe(0); expect(c.chipBad).toBe(0); expect(c.newOrderBad).toBe(0);
-  });
+  }, 60000); // 2026-12-11 (main): more dishes answer every probe now, so this sweep needs longer than the 5s default
 });

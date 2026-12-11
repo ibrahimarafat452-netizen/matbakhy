@@ -122,6 +122,9 @@ export const generateRequestSchema = z.strictObject({
   excludedRecipeNames: z.array(txt(80)).max(200).default([]),
   /** dishes this device was served in earlier sessions/days: a soft preference for the library (avoid when alternatives exist), never a hard exclusion */
   recentRecipeNames: z.array(txt(80)).max(40).optional(),
+  /** the device's own rotation counter for this fridge (Ibrahim 11 Dec 2026, via main): the day rotation advances when the
+   *  cook uses the app, not when the clock turns. Absent = the old behaviour, the Cairo calendar day. */
+  rotationStep: z.number().int().min(0).max(100000).optional(),
   count: z.union([z.literal(1), z.literal(3)]),
   /** «فاجئني» invent mode (owner 2026-12-02): shamshon invents a new dish. Only honoured when the server flag INVENT_ENABLED=1. */
   mode: z.enum(['invent', 'dish']).optional(),

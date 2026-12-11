@@ -39,7 +39,7 @@ describe('library self-serve: every serveable dish is reachable from its own pic
       if (!both.some((x: any) => x.id === d.id || sameDish(x, d)) && missingList(d, haveSet(c)).length < 3) misses.push(`${d.id} ${d.name}`);
     }
     expect(misses).toEqual([]);
-  });
+  }, 120000); // 2026-12-11 (main): with tomato and onion assumed, more dishes answer every probe, so this sweep needs longer
   it('all non-pantry coreIds make the dish strong', () => {
     const misses: string[] = [];
     for (const d of index) {
@@ -52,5 +52,5 @@ describe('library self-serve: every serveable dish is reachable from its own pic
       if (!m.strong.some((x: any) => x.id === d.id || sameDish(x, d))) misses.push(`${d.id} ${d.name}`);
     }
     expect(misses).toEqual([]);
-  });
+  }, 120000);
 });

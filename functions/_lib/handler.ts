@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, mealRankOf, rotateForDay } from './library';
+import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, mealRankOf, rotateForDay, haveFor } from './library';
 import { rankDishes } from './scoring';
 import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -250,7 +250,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         const have = haveSet(ctx);
         const settle = (list: typeof ordered): typeof ordered => {
           const key = (e: (typeof ordered)[number]) => {
-            const m = e.coreIds.filter((id) => !have.has(id)).length;
+            const m = e.coreIds.filter((id) => !haveFor(e, have).has(id)).length;
             const u = (e.allIds ?? e.coreIds).filter((id) => picks.has(id)).length;
             // Owner rule 2026-12-08 (Ibrahim, via main): the bands are the completeness bands - ready, then missing one,
             // then missing two - and inside a band the meal fit leads. A dish never crosses a band to fit the meal, and the

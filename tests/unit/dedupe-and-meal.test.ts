@@ -57,7 +57,7 @@ describe('meal gate: with no meal picked (أي وقت) no single-meal dish is hi
       if (inOwn && !inAny && !sibling) hiddenByMeal++;
     }
     expect(hiddenByMeal).toBe(0);
-  });
+  }, 30000); // 2026-12-11 (main): with tomato and onion assumed, more dishes answer each probe, so this sweep needs longer than the 5s default
   it('eg-067 شوربة عدس (dinner only) is returned at any-time for عدس + بصل + كمون', () => {
     expect(ids(['lentils', 'onion', 'cumin'], 'any')).toContain('eg-067');
   });

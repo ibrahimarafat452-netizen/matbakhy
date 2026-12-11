@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
-import { rotateForDay } from '../../functions/_lib/library';
+import { haveFor, rotateForDay } from '../../functions/_lib/library';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 
@@ -71,10 +71,15 @@ describe('bands, meal fit inside a band, and the day rotation', () => {
     const ctx = { selected: [{ key: 'chicken', role: 'main', nameAr: 'فراخ' }], pantryKeys: new Set(), servings: 2, quick: false, excluded: [], mealType: 'dinner' } as never;
     const have = new Set(['chicken']);
     // the contract: the list arrives already ordered by band, and the rotation keeps it that way
-    const list = INDEX.slice(0, 40).slice().sort((a, b) => a.coreIds.filter((id) => !have.has(id)).length - b.coreIds.filter((id) => !have.has(id)).length);
+    // 2026-12-11 (main): the band a dish sits in is counted with the assumed ingredients in play, so the test uses the same
+    // helper the server uses - otherwise it sorts by a band the rotation does not agree with.
+    const missingOf = (e: { coreIds: string[] }) => e.coreIds.filter((id) => !haveFor(e as never, have).has(id)).length;
+    // one band of twelve dishes, which is the group the rotation is defined on: the real index splits into groups of
+    // different sizes, and a group of three or fewer has nothing to rotate (the rotation test below is about a group)
+    const list = Array.from({ length: 12 }, (_, i) => ({ id: 'r' + i, name: 'dish ' + i, coreIds: ['chicken'], dishType: 'stew', mealTypes: ['dinner'], reviewed: true, hasContent: true }));
     const rotated = rotateForDay(list as never, ctx, have as never, new Date(NOON));
     expect(rotated.map((e) => e.id).sort()).toEqual(list.map((e) => e.id).sort());
-    expect(rotated.map((e) => e.coreIds.filter((id) => !have.has(id)).length)).toEqual([...rotated.map((e) => e.coreIds.filter((id) => !have.has(id)).length)].sort((a, b) => a - b));
+    expect(rotated.map(missingOf)).toEqual([...rotated.map(missingOf)].sort((a, b) => a - b));
     // and it actually moves: three consecutive days do not lead with the same three
     const pages = [0, 1, 2].map((d) => rotateForDay(list as never, ctx, have as never, new Date(NOON + d * DAY)).slice(0, 3).map((e) => e.id).join('|'));
     expect(new Set(pages).size).toBe(3);

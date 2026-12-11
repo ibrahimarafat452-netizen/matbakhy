@@ -31,8 +31,12 @@ describe('library exhaustion signal', () => {
     expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ'], true)).toBe(true); // c-4 مكرونة بالفراخ misses 1
   });
   it('a leftover dish missing 3+ is not «more»: past 1-2 the next press is Sundus (owner ruling 2026-12-04)', () => {
-    // c-3 (a same-dish sibling of the shown c-1/c-2) and c-5 (missing 3: onion, tomato, cream) are all that remain
-    expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ', 'مكرونة بالفراخ'], true)).toBe(false);
+    // 2026-12-11 (main): the old case missed onion, tomato and cream - and onion and tomato are assumed now, so it is a
+    // 1-missing dish and correctly counts as «more». The rule is about three or more really missing ingredients: this
+    // fixture misses three the kitchen does not have.
+    const dish = (id: string, coreIds: string[]) => ({ id, name: 'طبق ' + id, coreIds, reviewed: true, hasContent: true, dishType: 'rice', mealTypes: ['lunch'] } as LibraryIndexEntry);
+    const idx = [dish('far', ['chicken', 'rice', 'cucumber', 'pepper', 'eggplant'])];
+    expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), idx, false, [], true)).toBe(false);
   });
   it('says dry once every library dish has been shown', () => {
     expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ', 'طاجن رز بالفراخ', 'مكرونة بالفراخ', 'صينية فراخ بالخضار'], true)).toBe(false);

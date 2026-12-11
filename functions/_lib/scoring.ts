@@ -17,7 +17,26 @@ const cat = new Map(CATALOG.map((c) => [c.id, c]));
 /** The name with the definite article dropped from every word, so «الفول السوداني» still matches «فول سوداني».
  *  Comparing the raw strings missed every title written with «ال» on each word (Ibrahim 11 Dec 2026 via main). */
 const bare = (s: string): string => normalizeText(s).split(' ').map((w) => (w.length > 3 && w.startsWith('ال') ? w.slice(2) : w)).join(' ');
-const inTitle = (name: string, id: string): boolean => {
+/** The head of a dish name: the first two words. «محشي طماطم بالرز» is built on tomato; «باذنجان صغير محشي بصلصة الطماطم»
+ *  and «فول بالطماطم والكزبرة» only carry it as a flavour or a sauce, which is the difference the assumed-ingredient rule
+ *  turns on. Two words, because an Arabic dish name leads with its form and its subject (شوربة طماطم، سلطة طماطم، محشي طماطم). */
+export const inHead = (name: string, id: string): boolean => {
+  const c = cat.get(id);
+  if (!c) return false;
+  const words: string[] = [];
+  for (const w of bare(name).split(' ')) {
+    if (w.startsWith('بال') || w.startsWith('وال') || w.startsWith('كال') || w.startsWith('فال')) break; // «فول بالطماطم» is not built on tomato
+    if (words.length === 2) break;
+    words.push(w);
+  }
+  const head = words.join(' ');
+  return [c.nameAr, ...c.aliases].some((w) => {
+    const n = bare(w);
+    return n.length >= 3 && head.includes(n);
+  });
+};
+
+export const inTitle = (name: string, id: string): boolean => {
   const c = cat.get(id);
   if (!c) return false;
   const t = bare(name);
@@ -57,8 +76,11 @@ export const defOf = (e: LibraryIndexEntry): string[] => {
 export function isDefining(e: LibraryIndexEntry, id: string): boolean {
   const c = cat.get(id);
   if (!c) return true; // unknown/custom: assume it matters, never guess it away
+  // The dish's own name comes first (Ibrahim 11 Dec 2026, via main): a dish built on a staple still needs it - محشي طماطم
+  // needs tomato even once tomato is assumed in every kitchen, and شوربة بصل فرنسية needs the onion.
+  if (inTitle(e.name, id)) return true;
   if (c.role === 'pantry') return false;
-  return c.category === 'protein' || c.category === 'carbs' || inTitle(e.name, id);
+  return c.category === 'protein' || c.category === 'carbs';
 }
 
 export interface DishScore {

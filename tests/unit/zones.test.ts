@@ -100,7 +100,10 @@ describe('real library: whole-library simulation', () => {
 describe('missing labels are always Arabic words, never a raw id', () => {
   it('every core id of every dish resolves to an Arabic name', () => {
     const bad: string[] = [];
-    for (const d of index) for (const id of d.coreIds) { const probe = e({ id: 'p', coreIds: [id], defIds: [id] }); const l = missingLabels(probe, new Set()); if (!l.length || !/[\u0600-\u06FF]/.test(l[0]!)) bad.push(d.id + ':' + id); }
+    // 2026-12-11 (main): tomato and onion are assumed in every kitchen, so they never come back as a missing label - the probe
+    // skips them; every other core id must still resolve to an Arabic word.
+    const assumed = new Set(['tomato', 'onion']);
+    for (const d of index) for (const id of d.coreIds) { if (assumed.has(id)) continue; const probe = e({ id: 'p', coreIds: [id], defIds: [id] }); const l = missingLabels(probe, new Set()); if (!l.length || !/[\u0600-\u06FF]/.test(l[0]!)) bad.push(d.id + ':' + id); }
     expect(bad).toEqual([]);
   });
   it('no extra name is empty or contains a Latin letter (allergy/vegan labels stay honest: crab sticks are not crab)', () => {

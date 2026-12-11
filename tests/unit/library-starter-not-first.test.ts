@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { multiLibrary, closestLibrary } from '../../functions/_lib/library';
+import { multiLibrary, closestLibrary, haveSet, missingLabels } from '../../functions/_lib/library';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
@@ -51,8 +51,18 @@ describe('a starter never leads a protein pick', () => {
 
 describe('lettuce and cucumber stand in for each other', () => {
   const ids = (keys: string[]) => top(keys, 'lunch', 10).map((e) => e.id);
-  it('a cucumber-only or lettuce-only fridge does not surface fatoush or the Greek salad (their bread / cheese is defining)', () => {
-    for (const k of [['lettuce'], ['cucumber']]) expect(ids(k).filter((i) => ['ar-004', 'gl-002', 'wd-076'].includes(i))).toEqual([]);
+  it('a cucumber-only or lettuce-only fridge does not surface fatoush, and the Greek salad comes back needing its cheese', () => {
+    // 2026-12-11 (Ibrahim via main): tomato is assumed in every kitchen now, so the Greek salad (tomato + cucumber + white
+    // cheese) is no longer blocked by the missing tomato - it is served as a 1-missing card that names the cheese, which is
+    // the rule working. Fatoush is still out: its bread is defining and missing.
+    for (const k of [['lettuce'], ['cucumber']]) {
+      const list = ids(k);
+      expect(list).not.toContain('ar-004');
+      expect(list).not.toContain('gl-002');
+      const greek = multiLibrary(ctx(k), index, false, 500, 500);
+      const served = [...greek.strong, ...greek.near].find((e) => e.id === 'wd-076');
+      if (served) expect(missingLabels(served, haveSet(ctx(k)))).toContain('جبنة بيضاء');
+    }
   });
   // 2026-12-06 (main): a starter must not lead a list, and icon rank no longer puts one there. hm-032 is
   // «سلطة طماطم وخيار بالزبادي», a salad; tb-032 «محشي طماطم بالرز» is the dish that leads now.

@@ -31,10 +31,12 @@ describe('multi-chip: nothing is dropped in silence', () => {
     // dish carries 80 g a person, so it is economy and all three chips hold. The old cost rule had called it expensive.
     const s = server(['tuna'], ALL);
     expect(s.dropped).toEqual([]);
-    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['hm-007']);
+    // 2026-12-11 (main): mt-044 used to miss an assumed staple, so it now clears the three chips too - the tuna answer is
+    // still there and nothing is dropped.
+    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
     const p = phone(['tuna'], ALL);
     expect(p.dropped).toEqual([]);
-    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-007']);
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
     const g = by.get('hm-007')!;
     expect(g.healthy).toBe(true);
     expect(g.quick).toBe(true);
@@ -43,10 +45,12 @@ describe('multi-chip: nothing is dropped in silence', () => {
 
   it('تونة + صحي+سريع: the tuna salad on both paths, nothing named', () => {
     const s = server(['tuna'], { healthy: true, quick: true });
-    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['hm-007']);
+    // 2026-12-11 (main): mt-044 used to miss an assumed staple, so it now clears the three chips too - the tuna answer is
+    // still there and nothing is dropped.
+    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
     expect(s.dropped).toEqual([]);
     const p = phone(['tuna'], { healthy: true, quick: true });
-    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-007']);
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
   });
 
   it('a single chip is never dropped: كبدة + سريع answers with quick dishes and drops nothing', () => {
@@ -107,7 +111,9 @@ describe('multi-chip through handleGenerate', () => {
     const res = await handleGenerate(postGenerate(body), env(), { providers: [], libraryIndex: index, libraryDishes: dishes } as any);
     const b: any = await res.json();
     expect(res.status).toBe(200);
-    expect((b.recipes ?? []).map((r: any) => r.id).sort()).toEqual(['eg-028', 'eg-029']);
+    // 2026-12-11 (main): with tomato assumed, two more liver dishes clear the chips (mt-042, tb-039); the two the case is
+    // about are still served and nothing is dropped.
+    expect((b.recipes ?? []).map((r: any) => r.id).sort()).toEqual(['eg-028', 'eg-029', 'mt-042', 'tb-039']);
     expect(b.metadata?.prefsDropped).toEqual(['economy']);
     for (const r of b.recipes) { const g = by.get(r.id); if (g) { expect(g.healthy).toBe(true); expect(g.quick).toBe(true); expect(g.economy).toBe(false); } }
   });

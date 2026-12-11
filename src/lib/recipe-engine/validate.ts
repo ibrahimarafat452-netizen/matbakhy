@@ -22,6 +22,8 @@ export interface Context {
   /** the requested meal and the device's recently served dish names (library ranking only) */
   mealType?: GenerateRequest['mealType'];
   recent?: string[];
+  /** the device's rotation counter for this fridge; absent = the Cairo calendar day */
+  rotation?: number;
 }
 
 /** Builds the validation context from a (schema-valid) request. Custom names are sanitised the same way as in the UI. */
@@ -37,7 +39,7 @@ export function buildContext(req: GenerateRequest): Context {
   }
   const pantryKeys = new Set<string>();
   for (const p of req.pantryIngredients) { const c = matchCatalog(p); pantryKeys.add(c ? c.id : customId(p)); }
-  return { invent: req.mode === 'invent' || req.mode === 'dish', selected, pantryKeys, servings: req.servings, quick: req.preferences.quick, excluded: req.excludedRecipeNames, mealType: req.mealType, recent: req.recentRecipeNames };
+  return { invent: req.mode === 'invent' || req.mode === 'dish', selected, pantryKeys, servings: req.servings, quick: req.preferences.quick, excluded: req.excludedRecipeNames, mealType: req.mealType, recent: req.recentRecipeNames, ...(req.rotationStep !== undefined ? { rotation: req.rotationStep } : {}) };
 }
 
 // Longest catalog name/alias that appears as whole words inside the AI's ingredient name ("فراخ مسلوقة" -> chicken).

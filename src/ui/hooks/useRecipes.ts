@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { UX2 } from '../components/world/worldFlag';
 import { pushRecent, readRecent } from './recentDishes';
+import { fridgeKey, rotationStep } from './rotation';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { generateOnPhone } from '@/lib/library/localMatch';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
@@ -53,6 +54,8 @@ export function useRecipes() {
       // owner ruling 2026-12-05: a spread is the default for every meal, always on - hearty is not a chip any more
       preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 ? { hearty: true } : {}) },
       excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count,
+      // the device's own rotation counter (Ibrahim 11 Dec 2026, via main): the day rotation moves with the cook's use
+      rotationStep: rotationStep(fridgeKey(c.mealType, c.selection.map((s) => s.id ?? s.nameAr))),
     };
     // QA 2026-12-05: with a chip on, a dish that fails it is never allowed into the store, whatever path served it (the stove
     // showed eg-044 طاجن كبدة, quick=false, under «سريعة»). The matcher already filters; this is the screen's own guarantee.
