@@ -631,13 +631,11 @@
 "tomato"
 ],
 "eg-130": [
-"bread",
-"cheddar_cheese"
+"bread"
 ],
 "eg-534": [
 "bread",
-"basturma",
-"romi_cheese"
+"basturma"
 ],
 "eg-535": [
 "fish"
@@ -770,7 +768,6 @@
 ],
 "eg-577": [
 "puff_pastry",
-"mozzarella",
 "olives"
 ],
 "eg-579": [
@@ -986,8 +983,7 @@
 ],
 "gl-026": [
 "bread",
-"eggs",
-"white_cheese"
+"eggs"
 ],
 "gl-027": [
 "bread",
@@ -1006,8 +1002,7 @@
 ],
 "gl-030": [
 "eggs",
-"tomato",
-"romi_cheese"
+"tomato"
 ],
 "gl-031": [
 "eggs",
@@ -1027,8 +1022,7 @@
 "carrot"
 ],
 "gl-035": [
-"pasta",
-"white_cheese"
+"pasta"
 ],
 "gl-036": [
 "pasta",
@@ -1057,8 +1051,7 @@
 "eggs"
 ],
 "gl-045": [
-"potato",
-"mozzarella"
+"potato"
 ],
 "gl-046": [
 "peas",
@@ -1087,8 +1080,7 @@
 ],
 "hm-009": [
 "bread",
-"eggs",
-"white_cheese"
+"eggs"
 ],
 "hm-010": [
 "areesh_cheese",
@@ -1099,8 +1091,7 @@
 "tomato"
 ],
 "hm-012": [
-"bread",
-"romi_cheese"
+"bread"
 ],
 "hm-013": [
 "carrot",
@@ -1159,8 +1150,7 @@
 "hm-034": [],
 "hm-037": [
 "eggs",
-"tomato",
-"white_cheese"
+"tomato"
 ],
 "hm-039": [
 "eggs",
@@ -1217,8 +1207,7 @@
 "eggs"
 ],
 "hm-055": [
-"eggs",
-"romi_cheese"
+"eggs"
 ],
 "hm-057": [
 "pasta",
@@ -1526,8 +1515,7 @@
 ],
 "mt-053": [
 "chicken",
-"potato",
-"white_cheese"
+"potato"
 ],
 "mt-054": [
 "eggs",
@@ -1674,8 +1662,7 @@
 ],
 "mt-089": [
 "minced_beef",
-"pasta",
-"mozzarella"
+"pasta"
 ],
 "mt-090": [
 "chicken",
@@ -1728,8 +1715,7 @@
 ],
 "mt-101": [
 "minced_beef",
-"potato",
-"mozzarella"
+"potato"
 ],
 "mt-102": [
 "beef",
@@ -1751,8 +1737,7 @@
 ],
 "mt-106": [
 "chicken",
-"pasta",
-"romi_cheese"
+"pasta"
 ],
 "mt-107": [
 "fish",
@@ -1765,8 +1750,7 @@
 ],
 "mt-109": [
 "chicken",
-"bread",
-"mozzarella"
+"bread"
 ],
 "mt-110": [
 "liver",
@@ -1869,8 +1853,7 @@
 "eggplant"
 ],
 "tb-006": [
-"eggplant",
-"romi_cheese"
+"eggplant"
 ],
 "tb-007": [
 "eggplant",
@@ -1881,8 +1864,7 @@
 "rice"
 ],
 "tb-010": [
-"spinach",
-"white_cheese"
+"spinach"
 ],
 "tb-011": [
 "lentils",
@@ -1905,8 +1887,7 @@
 ],
 "tb-016": [
 "chicken",
-"potato",
-"white_cheese"
+"potato"
 ],
 "tb-017": [
 "chicken",
@@ -1959,8 +1940,7 @@
 "chickpeas"
 ],
 "tb-031": [
-"potato",
-"romi_cheese"
+"potato"
 ],
 "tb-032": [
 "tomato",
@@ -1973,7 +1953,6 @@
 "tb-034": [],
 "tb-035": [
 "bread",
-"white_cheese",
 "eggs"
 ],
 "tb-036": [
@@ -1987,8 +1966,7 @@
 ],
 "tb-038": [
 "eggs",
-"basturma",
-"romi_cheese"
+"basturma"
 ],
 "tb-039": [
 "liver",
@@ -2031,8 +2009,7 @@
 "milk"
 ],
 "tb-105": [
-"broccoli",
-"cheddar_cheese"
+"broccoli"
 ],
 "tb-106": [
 "chickpeas"
@@ -2082,8 +2059,7 @@
 ],
 "tb-119": [
 "eggplant",
-"zucchini",
-"mozzarella"
+"zucchini"
 ],
 "tb-120": [
 "eggplant",
@@ -2092,8 +2068,7 @@
 ],
 "tb-121": [
 "zucchini",
-"spinach",
-"white_cheese"
+"spinach"
 ],
 "tb-122": [
 "pepper",
@@ -2130,25 +2105,21 @@
 "wd-004": [
 "pasta",
 "eggs",
-"romi_cheese",
 "basturma"
 ],
 "wd-005": [
 "pasta",
 "minced_beef",
 "milk",
-"flour",
-"mozzarella"
+"flour"
 ],
 "wd-006": [
 "flour",
-"mozzarella",
 "basil"
 ],
 "wd-007": [
 "rice",
-"mushroom",
-"romi_cheese"
+"mushroom"
 ],
 "wd-008": [
 "potato",
@@ -2173,8 +2144,7 @@
 "mozzarella"
 ],
 "wd-013": [
-"nachos",
-"cheddar_cheese"
+"nachos"
 ],
 "wd-014": [
 "minced_beef",
@@ -2186,7 +2156,6 @@
 ],
 "wd-016": [
 "minced_beef",
-"cheddar_cheese",
 "bread"
 ],
 "wd-017": [
@@ -2195,7 +2164,6 @@
 ],
 "wd-018": [
 "chicken",
-"mozzarella",
 "basturma"
 ],
 "wd-019": [
@@ -2276,7 +2244,6 @@
 ],
 "wd-040": [
 "onion",
-"romi_cheese",
 "bread"
 ],
 "wd-041": [
@@ -2339,13 +2306,11 @@
 "wd-054": [
 "pasta",
 "basil",
-"walnuts",
-"romi_cheese"
+"walnuts"
 ],
 "wd-055": [
 "flour",
-"basturma",
-"mozzarella"
+"basturma"
 ],
 "wd-056": [
 "fish"
@@ -2363,17 +2328,14 @@
 ],
 "wd-060": [
 "flour",
-"sujuk",
-"mozzarella"
+"sujuk"
 ],
 "wd-061": [
-"flour",
-"mozzarella"
+"flour"
 ],
 "wd-062": [
 "flour",
-"mushroom",
-"mozzarella"
+"mushroom"
 ],
 "wd-063": [
 "pasta",
@@ -2417,8 +2379,7 @@
 ],
 "wd-073": [
 "beef",
-"bread",
-"mozzarella"
+"bread"
 ],
 "wd-074": [
 "lettuce",
@@ -2429,8 +2390,7 @@
 ],
 "wd-076": [
 "tomato",
-"cucumber",
-"white_cheese"
+"cucumber"
 ],
 "wd-077": [
 "salmon"

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { multiLibrary, closestLibrary, haveSet, missingLabels } from '../../functions/_lib/library';
+import { multiLibrary, closestLibrary, haveSet, missingLabels, missingList } from '../../functions/_lib/library';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
@@ -75,8 +75,10 @@ describe('lettuce and cucumber stand in for each other', () => {
     // leads a protein-free pick is wd-076 - also ready, also built on the pick, and not a starter.
     // What this case still guards is unchanged: the first card is a dish the cook can cook now, never a salad or a dip.
     const first = top(['tomato', 'cucumber'], 'lunch', 1)[0]!;
-    // 2026-12-11 (main): with the reviewed essentials in place the ready dish that leads tomato+cucumber is hm-033.
-    // The point of the case is unchanged: the first card is a dish the cook can cook now, never a salad or a dip.
-    expect(first.id).toBe('hm-033');
+    // 2026-12-11 (main, any-of groups): the leader is now tb-116 «طاجن خضار», because a vegetable tray opens on any one
+    // vegetable and cucumber is one of them. The property this case guards is unchanged and is what is asserted: the first
+    // card is a dish the cook can cook now (nothing missing), never a salad or a dip.
+    expect(missingList(first, haveSet(ctx(['tomato', 'cucumber'], 'lunch')))).toEqual([]);
+    expect(['salad', 'dip']).not.toContain(first.dishType);
   });
 });

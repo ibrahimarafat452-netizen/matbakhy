@@ -10,6 +10,8 @@ cl = importlib.util.module_from_spec(spec); spec.loader.exec_module(cl)
 dish_dir = sys.argv[1] if len(sys.argv) > 1 else 'public/library/dish'
 index_path = sys.argv[2] if len(sys.argv) > 2 else 'public/library/index.json'
 old = json.load(open(index_path))  # supplies coreIds / cuisine / order for dishes whose file does not carry them yet
+any_of_path = os.path.join(os.path.dirname(os.path.abspath(index_path)), 'any-of.json')
+ANY_OF = json.load(open(any_of_path)) if os.path.exists(any_of_path) else {}  # «any one of» groups (Ibrahim 2026-12-11)
 oldById = {e['id']: e for e in old}
 order = [e['id'] for e in old]
 # Dish files that are not in the index yet (a new patch) are added, not silently dropped.
@@ -52,6 +54,7 @@ for did in order + new_ids:
         v = d.get(k) if d.get(k) is not None else e.get(k)
         if v is not None: row[k] = v
     if swaps: row['swaps'] = swaps[:16]
+    if did in ANY_OF: row['anyOf'] = ANY_OF[did]  # «any one of» group: one of these satisfies the dish's vegetable/fish part
     if t: row['dishType'] = t; row['mealTypes'] = m
     out.append(row)
 json.dump(out, open(index_path, 'w'), ensure_ascii=False, separators=(',', ':'))

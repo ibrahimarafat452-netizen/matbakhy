@@ -21,6 +21,10 @@ export const libraryIndexEntrySchema = z.strictObject({
   /** every catalog id the dish's full ingredient list names (generated from the dish files by the phrase resolver).
    *  coreIds says what the dish IS; allIds says what it USES, which is what a cook's pick is matched against. */
   allIds: z.array(z.string().min(1).max(60)).max(60).optional(),
+  /** a dish defined by a GROUP (public/library/any-of.json): any ONE of these ids satisfies its vegetable part, and the one
+   *  the cook has stands in for the dish's own vegetable ids. Ibrahim 2026-12-11 via main: «بيتزا خضار» must require
+   *  vegetables. Absent = no group. */
+  anyOf: z.array(z.string().min(1).max(60)).max(40).optional(),
   /** false until the reviewer passes the dish (seed core/secondary split is a proposal until then) */
   /** owner rule 2026-12-04 (via main): a missing ingredient the reviewer gave a substitute for is tolerable and
    *  is NAMED in the label; a missing core ingredient with no substitute blocks the dish. `for` is the ingredient

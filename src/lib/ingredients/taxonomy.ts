@@ -66,13 +66,18 @@ export const CATALOG: readonly Ingredient[] = [
   V('artichoke', 'خرشوف', ['خرشوفة', 'قنارية', 'artichoke']),
   V('green_fava', 'فول أخضر', ['فول اخضر', 'فول بلدي أخضر', 'green fava']),
   P('mokhasi', 'مخاصي', ['مخاصي ضاني', 'mokhasi']),
-  P('turkey', 'ديك رومي', ['ديك رومي', 'تركي', 'تيركي', 'دجاج رومي', 'turkey']),
+  // Ibrahim 2026-12-11 (via main): turkey is its own ingredient, never a stand-in for chicken, essential in its dishes and
+  // typed only - the same 'typing' role the cheeses got, so it cannot reach the picker even if art is added later.
+  e('turkey', 'ديك رومي', 'protein', 'typing', ['ديك رومي', 'تركي', 'تيركي', 'دجاج رومي', 'turkey']),
   P('lentils', 'عدس', ['lentils']),
   C('rice', 'رز', ['ارز', 'rice']),
   C('pasta', 'مكرونة', ['باستا', 'مكرونه', 'pasta', 'macaroni', 'مكروني', 'شعرية', 'شعيرية', 'لسان عصفور', 'سباجيتي', 'لازانيا', 'نودلز']),
   C('bread', 'عيش', ['خبز', 'عيش بلدي', 'bread', 'تورتيلا', 'توست', 'أرغفة تاكوس', 'أرغفة تورتيلا', 'أرغفة برجر']),
   C('flour', 'دقيق', ['طحين', 'flour']),
   D('milk', 'لبن', ['حليب', 'milk']),
+  // Ibrahim 2026-12-11 (via main): no cheese in the fridge picker. The cheeses stay real catalog ingredients and stay
+  // essential in the dishes that need them, but the cook reaches them by TYPING them (role 'typing' = never displayed,
+  // text-match only). The alias map still resolves every one, including «رومي» alone and «موتزاريلا»/«موزاريلا».
   D('white_cheese', 'جبنة بيضاء', ['جبن ابيض', 'جبنه بيضاء', 'feta', 'جبنة فيتا']),
   D('romi_cheese', 'جبنة رومي', ['جبن رومي', 'رومي', 'roomy cheese', 'جبنة قديمة']),
   D('mozzarella', 'جبنة موتزاريلا', ['موتزاريلا', 'mozzarella', 'موزاريلا']),
@@ -210,7 +215,7 @@ export const CATALOG: readonly Ingredient[] = [
   // can never be reached from the fridge flow, because the picker offers only catalog entries.
   P('lamb_ribs', 'ريش ضاني', ['lamb ribs', 'ريش غنم']),
   P('lamb_leg', 'فخذة ضاني', ['موزة ضاني', 'lamb leg']),
-  P('salmon', 'سلمون', ['salmon', 'سالمون']),
+  e('salmon', 'سلمون', 'protein', 'typing', ['salmon', 'سالمون']),
   P('crab_sticks', 'أصابع كابوريا', ['crab sticks', 'كراب ستيك']),
   V('beetroot', 'بنجر', ['beetroot', 'beet', 'شمندر']),
   C('puff_pastry', 'بف باستري', ['puff pastry', 'عجينة بف باستري']),

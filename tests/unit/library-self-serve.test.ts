@@ -32,7 +32,9 @@ describe('library self-serve: every serveable dish is reachable from its own pic
       // 2026-12-11 (Ibrahim via main, final): the defining list is hand-written again and it is the authority, so the sweep
       // picks every non-pantry id on it - including the ones the fridge screen does not offer, because the list says those
       // are what the dish cannot be made without.
-      const defs = (d.defIds ?? []).filter((i: string) => roleOf(i) !== 'pantry');
+      // 2026-12-11: a dish defined by a group (public/library/any-of.json) is reached by picking ONE of the group, so the
+      // sweep picks its first group id as well as its defining ids.
+      const defs = [...(d.defIds ?? []).filter((i: string) => roleOf(i) !== 'pantry'), ...((d.anyOf ?? []).slice(0, 1) as string[])];
       if (!defs.length) continue; // pantry-only defs: nothing to pick, by design
       const c = ctx(defs);
       const m = multiLibrary(c, index, true, 2000, 2000);

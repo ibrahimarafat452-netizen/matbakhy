@@ -62,7 +62,11 @@ describe('zone matrix (fixtures)', () => {
     expect(hiddenFor(fry, have(['flour', 'ghee']))).toBe(false);
     expect(hiddenFor(sal, have(['cucumber', 'tomato']))).toBe(false);
     // removed families: a different cheese, a different fish, a different bean are missing ingredients, not stand-ins
-    expect(hiddenFor(fish, have(['fish', 'rice']))).toBe(true);
+    // 2026-12-11 (Ibrahim via main, confirmed): one forgiving «سمك» stands in for every named fish, so a tilapia dish opens on
+    // it (src/contract/genericStandins.ts). A shrimp dish still needs shrimp - the named fish never stands in for another.
+    expect(hiddenFor(fish, have(['fish', 'rice']))).toBe(false);
+    const shrimp = e({ id: 'sh', coreIds: ['shrimp', 'rice'], defIds: ['shrimp', 'rice'] });
+    expect(hiddenFor(shrimp, have(['tilapia', 'rice']))).toBe(true);
     expect(hiddenFor(om, have(['eggs', 'white_cheese']))).toBe(true);
     expect(hiddenFor(om, have(['eggs']))).toBe(true);
     expect(hiddenFor(beans, have(['white_beans', 'rice']))).toBe(true);

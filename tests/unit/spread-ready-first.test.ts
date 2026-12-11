@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildContext } from '../../src/lib/recipe-engine/validate';
-import { multiLibrary } from '../../functions/_lib/library';
+import { multiLibrary, usesPick } from '../../functions/_lib/library';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 import type { GenerateRequest } from '../../src/lib/recipe-engine/schema';
 
@@ -105,6 +105,9 @@ describe('a multi-pick answers every pick', () => {
     // defining list is hand-written again, so the first card is not guaranteed to be the dish whose name carries the
     // pick. What must still hold is the point of the case: the pick is answered.
     const first = [...r.strong, ...r.near][0]!;
-    expect(uses(first, 'tomato') || uses(first, 'cucumber')).toBe(true);
+    // 2026-12-11 (any-of groups): the first card is now a vegetable tray opened by cucumber, whose core does not name the
+    // pick. The engine's own rule decides what counts as using a pick, so the case asks that question instead.
+    const picks = new Set(c.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+    expect(usesPick(first, picks)).toBe(true);
   });
 });

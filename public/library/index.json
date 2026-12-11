@@ -2312,6 +2312,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -2332,6 +2343,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -2353,6 +2375,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -2372,6 +2405,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -2714,6 +2758,24 @@
    "carrot",
    "zucchini",
    "green_beans"
+  ],
+  "anyOf": [
+   "cauliflower",
+   "potato",
+   "zucchini",
+   "carrot",
+   "cucumber",
+   "pepper",
+   "eggplant",
+   "peas",
+   "green_beans",
+   "spinach",
+   "molokhia",
+   "cabbage",
+   "artichoke",
+   "green_fava",
+   "okra",
+   "beetroot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3869,8 +3931,7 @@
    "mozzarella"
   ],
   "defIds": [
-   "bread",
-   "cheddar_cheese"
+   "bread"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4240,8 +4301,7 @@
   ],
   "defIds": [
    "bread",
-   "eggs",
-   "white_cheese"
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4328,8 +4388,7 @@
   ],
   "defIds": [
    "eggs",
-   "tomato",
-   "romi_cheese"
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4430,8 +4489,7 @@
    "white_cheese"
   ],
   "defIds": [
-   "pasta",
-   "white_cheese"
+   "pasta"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4597,8 +4655,7 @@
    "mozzarella"
   ],
   "defIds": [
-   "potato",
-   "mozzarella"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4742,8 +4799,7 @@
   ],
   "defIds": [
    "bread",
-   "eggs",
-   "white_cheese"
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4804,8 +4860,7 @@
    "romi_cheese"
   ],
   "defIds": [
-   "bread",
-   "romi_cheese"
+   "bread"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4890,6 +4945,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -4910,6 +4976,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -5130,8 +5207,7 @@
   ],
   "defIds": [
    "eggs",
-   "tomato",
-   "white_cheese"
+   "tomato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -5442,8 +5518,7 @@
    "romi_cheese"
   ],
   "defIds": [
-   "eggs",
-   "romi_cheese"
+   "eggs"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -5669,6 +5744,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -6212,6 +6298,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -6234,6 +6331,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -6256,6 +6364,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -6274,6 +6393,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -6291,6 +6421,17 @@
   "dishType": "soup",
   "mealTypes": [
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -6820,8 +6961,7 @@
   ],
   "defIds": [
    "chicken",
-   "potato",
-   "white_cheese"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -6975,6 +7115,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -7475,6 +7626,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -7495,6 +7657,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -7528,8 +7701,7 @@
   ],
   "defIds": [
    "minced_beef",
-   "pasta",
-   "mozzarella"
+   "pasta"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7782,8 +7954,7 @@
   ],
   "defIds": [
    "minced_beef",
-   "potato",
-   "mozzarella"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7889,8 +8060,7 @@
   ],
   "defIds": [
    "chicken",
-   "pasta",
-   "romi_cheese"
+   "pasta"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -7920,6 +8090,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -7953,8 +8134,7 @@
   ],
   "defIds": [
    "chicken",
-   "bread",
-   "mozzarella"
+   "bread"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8005,6 +8185,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -8132,6 +8323,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -8259,8 +8461,7 @@
    "romi_cheese"
   ],
   "defIds": [
-   "eggplant",
-   "romi_cheese"
+   "eggplant"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8319,8 +8520,7 @@
    "white_cheese"
   ],
   "defIds": [
-   "spinach",
-   "white_cheese"
+   "spinach"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8435,8 +8635,7 @@
   ],
   "defIds": [
    "chicken",
-   "potato",
-   "white_cheese"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8700,8 +8899,7 @@
    "romi_cheese"
   ],
   "defIds": [
-   "potato",
-   "romi_cheese"
+   "potato"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -8757,6 +8955,24 @@
    "zucchini",
    "eggplant"
   ],
+  "anyOf": [
+   "cauliflower",
+   "potato",
+   "zucchini",
+   "carrot",
+   "cucumber",
+   "pepper",
+   "eggplant",
+   "peas",
+   "green_beans",
+   "spinach",
+   "molokhia",
+   "cabbage",
+   "artichoke",
+   "green_fava",
+   "okra",
+   "beetroot"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "side",
@@ -8777,7 +8993,6 @@
   ],
   "defIds": [
    "bread",
-   "white_cheese",
    "eggs"
   ],
   "reviewed": true,
@@ -8841,8 +9056,7 @@
   ],
   "defIds": [
    "eggs",
-   "basturma",
-   "romi_cheese"
+   "basturma"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9059,8 +9273,7 @@
    "cheddar_cheese"
   ],
   "defIds": [
-   "broccoli",
-   "cheddar_cheese"
+   "broccoli"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9263,6 +9476,24 @@
    "carrot",
    "peas"
   ],
+  "anyOf": [
+   "cauliflower",
+   "potato",
+   "zucchini",
+   "carrot",
+   "cucumber",
+   "pepper",
+   "eggplant",
+   "peas",
+   "green_beans",
+   "spinach",
+   "molokhia",
+   "cabbage",
+   "artichoke",
+   "green_fava",
+   "okra",
+   "beetroot"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "stew",
@@ -9321,8 +9552,7 @@
   ],
   "defIds": [
    "eggplant",
-   "zucchini",
-   "mozzarella"
+   "zucchini"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9365,8 +9595,7 @@
   ],
   "defIds": [
    "zucchini",
-   "spinach",
-   "white_cheese"
+   "spinach"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9554,7 +9783,6 @@
   "defIds": [
    "pasta",
    "eggs",
-   "romi_cheese",
    "basturma"
   ],
   "reviewed": true,
@@ -9581,8 +9809,7 @@
    "pasta",
    "minced_beef",
    "milk",
-   "flour",
-   "mozzarella"
+   "flour"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9604,7 +9831,6 @@
   ],
   "defIds": [
    "flour",
-   "mozzarella",
    "basil"
   ],
   "reviewed": true,
@@ -9626,8 +9852,7 @@
   ],
   "defIds": [
    "rice",
-   "mushroom",
-   "romi_cheese"
+   "mushroom"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9760,8 +9985,7 @@
    "pepper"
   ],
   "defIds": [
-   "nachos",
-   "cheddar_cheese"
+   "nachos"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -9823,7 +10047,6 @@
   ],
   "defIds": [
    "minced_beef",
-   "cheddar_cheese",
    "bread"
   ],
   "reviewed": true,
@@ -9868,7 +10091,6 @@
   ],
   "defIds": [
    "chicken",
-   "mozzarella",
    "basturma"
   ],
   "reviewed": true,
@@ -9949,6 +10171,24 @@
    "carrot",
    "zucchini",
    "peas"
+  ],
+  "anyOf": [
+   "cauliflower",
+   "potato",
+   "zucchini",
+   "carrot",
+   "cucumber",
+   "pepper",
+   "eggplant",
+   "peas",
+   "green_beans",
+   "spinach",
+   "molokhia",
+   "cabbage",
+   "artichoke",
+   "green_fava",
+   "okra",
+   "beetroot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10342,7 +10582,6 @@
   ],
   "defIds": [
    "onion",
-   "romi_cheese",
    "bread"
   ],
   "reviewed": true,
@@ -10655,8 +10894,7 @@
   "defIds": [
    "pasta",
    "basil",
-   "walnuts",
-   "romi_cheese"
+   "walnuts"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10677,8 +10915,7 @@
   ],
   "defIds": [
    "flour",
-   "basturma",
-   "mozzarella"
+   "basturma"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10705,6 +10942,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -10987,8 +11235,7 @@
   ],
   "defIds": [
    "bread",
-   "basturma",
-   "romi_cheese"
+   "basturma"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -11015,6 +11262,17 @@
   "mealTypes": [
    "dinner",
    "lunch"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -11277,6 +11535,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -11907,6 +12176,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -12710,7 +12990,6 @@
   ],
   "defIds": [
    "puff_pastry",
-   "mozzarella",
    "olives"
   ],
   "reviewed": true,
@@ -12907,8 +13186,25 @@
    "flour"
   ],
   "defIds": [
-   "flour",
-   "mozzarella"
+   "flour"
+  ],
+  "anyOf": [
+   "cauliflower",
+   "potato",
+   "zucchini",
+   "carrot",
+   "cucumber",
+   "pepper",
+   "eggplant",
+   "peas",
+   "green_beans",
+   "spinach",
+   "molokhia",
+   "cabbage",
+   "artichoke",
+   "green_fava",
+   "okra",
+   "beetroot"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -12969,8 +13265,7 @@
   ],
   "defIds": [
    "flour",
-   "mushroom",
-   "mozzarella"
+   "mushroom"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13489,8 +13784,7 @@
   ],
   "defIds": [
    "beef",
-   "bread",
-   "mozzarella"
+   "bread"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13693,8 +13987,7 @@
   ],
   "defIds": [
    "tomato",
-   "cucumber",
-   "white_cheese"
+   "cucumber"
   ]
  },
  {
@@ -13844,8 +14137,7 @@
   ],
   "defIds": [
    "flour",
-   "sujuk",
-   "mozzarella"
+   "sujuk"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -14518,6 +14810,24 @@
    "carrot",
    "onion"
   ],
+  "anyOf": [
+   "cauliflower",
+   "potato",
+   "zucchini",
+   "carrot",
+   "cucumber",
+   "pepper",
+   "eggplant",
+   "peas",
+   "green_beans",
+   "spinach",
+   "molokhia",
+   "cabbage",
+   "artichoke",
+   "green_fava",
+   "okra",
+   "beetroot"
+  ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "grill",
@@ -14851,6 +15161,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {
@@ -14880,6 +15201,17 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "fish",
+   "tuna",
+   "shrimp",
+   "tilapia",
+   "mullet",
+   "mackerel",
+   "salmon",
+   "squid",
+   "fesikh"
   ]
  },
  {

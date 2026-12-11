@@ -16,6 +16,7 @@ import { courseRank, iconRank } from '../../src/lib/library/mealFit';
 import { economyOk } from '../../src/lib/library/economy';
 import { healthConditionText, healthVerdict, healthyEnough } from '../../src/lib/library/healthVerdict';
 import { SAUCE_BASES } from '../../src/contract/sauceBases';
+import { GENERIC_STANDINS } from '../../src/contract/genericStandins';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -80,8 +81,8 @@ const allowed = (e: LibraryIndexEntry, serveUnreviewed: boolean): boolean =>
  *  oil/lemon/cumin/garlic must not be blocked by the fridge selection. */
 const PANTRY_IDS = CATALOG.filter((i) => i.role === 'pantry').map((i) => i.id);
 /** Does the dish use anything the cook picked (its whole ingredient list, not only its core)? */
-const usesPick = (e: LibraryIndexEntry, sel: ReadonlySet<string>): boolean =>
-  (e.allIds?.length ? e.allIds : e.coreIds).some((id) => sel.has(id));
+export const usesPick = (e: LibraryIndexEntry, sel: ReadonlySet<string>): boolean =>
+  (e.allIds?.length ? e.allIds : e.coreIds).some((id) => sel.has(id)) || anyOfOf(e).some((id) => sel.has(id));
 /** Owner 2026-12-05 (via main): the protein a cook picks is a PRIORITY, not a requirement - a dinner of minced beef is
  *  never answered ONLY with a salad that ignores it, but a salad is no longer thrown out of the list either. The priority
  *  covers the animal proteins the owner named (chicken, beef, fish, shrimp, liver): a lentil or a bean is catalog-typed
@@ -142,6 +143,11 @@ export const haveFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): Readon
     out = out ?? new Set(have);
     out.add(id);
   }
+  // One forgiving «سمك» stands in for every named fish (Ibrahim 2026-12-11, confirmed via main): src/contract/genericStandins.ts.
+  for (const [generic, ids] of Object.entries(GENERIC_STANDINS)) {
+    if (!(out ?? have).has(generic)) continue;
+    for (const id of ids) { out = out ?? new Set(have); out.add(id); }
+  }
   // A home-made sauce the dish carries is here when its bases are (Ibrahim 2026-12-11, via main): the cook who has milk and
   // flour can make the بشاميل, so the dish is not missing it. One map in src/contract/sauceBases.ts, data only.
   for (const id of e.coreIds) {
@@ -152,16 +158,40 @@ export const haveFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): Readon
   return out ?? have;
 };
 
+/** Ibrahim 2026-12-11 (via main): some dishes are defined by a GROUP, not a list. «شوربة خضار», «خضار مشوية», «صينية خضار»,
+ *  «طاجن خضار», «كاري خضار» and «بيتزا خضار» need any ONE vegetable, and the one the cook has stands in for the dish's own
+ *  vegetable ids. public/library/any-of.json is the data (carried into the index as `anyOf`); nothing here is a special case. */
+export const ANY_OF_ID = 'any-of';
+const ANY_OF_LABEL = 'خضار (أي نوع)';
+export const anyOfOf = (e: LibraryIndexEntry): readonly string[] => e.anyOf ?? [];
+/** true when the dish has no group, or one of the group is here */
+export const anyOfOk = (e: LibraryIndexEntry, have: ReadonlySet<string>): boolean => {
+  const g = anyOfOf(e);
+  return !g.length || g.some((id) => have.has(id));
+};
+/** The ids this dish is still missing: its core minus the group ids once one of the group is here (one vegetable covers the
+ *  vegetable part), and the group itself as ONE missing item when none of it is here. */
+export const missingIds = (e: LibraryIndexEntry, have: ReadonlySet<string>): string[] => {
+  const h = haveFor(e, have);
+  const g = anyOfOf(e);
+  const ok = anyOfOk(e, h);
+  const out = e.coreIds.filter((id) => !h.has(id) && !(ok && g.includes(id)));
+  return ok || !g.length ? out : [...out, ANY_OF_ID];
+};
 export const missingList = (e: LibraryIndexEntry, have: ReadonlySet<string>): { id: string; standin: Standin }[] =>
-  e.coreIds.filter((id) => !haveFor(e, have).has(id)).map((id) => ({ id, standin: standinFor(e, id, have) }));
-/** True when a defining id is absent and nothing stands in for it: the only reason a dish is hidden. */
-export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): boolean =>
-  defOf(e).some((id) => !haveFor(e, have).has(id) && !standinFor(e, id, have));
+  missingIds(e, have).map((id) => ({ id, standin: standinFor(e, id, have) }));
+/** True when a defining id is absent and nothing stands in for it, or when the dish's group has nothing in it: the only
+ *  reasons a dish is hidden. */
+export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): boolean => {
+  const h = haveFor(e, have);
+  return !anyOfOk(e, h) || defOf(e).some((id) => !h.has(id) && !standinFor(e, id, have));
+};
 /** 0 ready, 1 missing 1-2, 2 missing 3+. */
 export const zoneOf = (n: number): 0 | 1 | 2 => (n === 0 ? 0 : n <= 2 ? 1 : 2);
 /** Labels for the card: «فراخ (ممكن لحمة بدلها)». Names already in the dish title are kept (a swapped title food is still missing). */
 export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): string[] =>
   missingList(e, have).flatMap(({ id, standin }) => {
+    if (id === ANY_OF_ID) return [ANY_OF_LABEL];
     const nm = nameOfId(id);
     if (!nm) return [];
     if (!standin) return [nm];
@@ -170,7 +200,7 @@ export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): 
 /** Stable zone order for a served list: ready, then 1-2 missing, then 3+ (fewest missing first). With 2+ picks the dish using more picks comes first inside its zone. */
 export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>): T[] {
   const key = (e: T) => {
-    const m = e.coreIds.filter((id) => !haveFor(e, have).has(id)).length;
+    const m = missingIds(e, have).length;
     const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length;
     // owner 2026-12-05: a picked protein is a priority, never a requirement - its dishes come first, as one block
     const p = Number((e.allIds ?? e.coreIds).some((id) => sel.has(id) && isPickProtein(id)));
@@ -524,7 +554,7 @@ export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // a pantry item alone never makes a match
   const proteins = pickedProteins(sel);
   const strong: Cand[] = pool(ctx, index, serveUnreviewed)
-    .filter((e) => e.coreIds.every((id) => have.has(id)) && e.coreIds.some((id) => sel.has(id)) && sensibleOutside(e, ctx, sel))
+    .filter((e) => missingIds(e, have).length === 0 && (e.coreIds.some((id) => sel.has(id)) || anyOfOf(e).some((id) => sel.has(id))) && sensibleOutside(e, ctx, sel))
     .map((e) => ({ e, missing: 0, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }));
   // families already shown this round: look up the excluded names in the index
   const shown = new Set(index.filter((e) => ctx.excluded.some((n) => normalizeText(n) === normalizeText(e.name))).map(typeOf));
@@ -548,19 +578,19 @@ export function closestLibrary(ctx: Context, index: LibraryIndexEntry[], serveUn
   const sel = expandPicks([...literal]); // real overlap = a selected non-pantry ingredient (main ruling 10:44)
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed, false, true)
-    .map((e) => { const h = haveFor(e, have); return { e, missing: e.coreIds.filter((id) => !h.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }; })
+    .map((e) => { return { e, missing: missingIds(e, have).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length + Number(anyOfOf(e).some((id) => sel.has(id))), coverage: coverageOf(e, have) }; })
     // The pick itself must be in the dish's core: a same-family cousin (a yogurt bowl for a labneh pick) is a stand-in
     // for a missing id, never the reason to serve the dish (QA 3: «لبنة لوحدها» must not come back as an oats bowl).
     // This is the AI-down fallback: its job is to answer with the closest dishes and an honest «ناقصك» line instead of a 503,
     // so a missing defining ingredient is labelled, not hidden (Ibrahim 11 Dec 2026, via main: the rule hides it from the
     // main list; the fallback still has to serve something when the chain is down).
-    .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && e.coreIds.some((id) => literal.has(id)) && sensibleOutside(e, ctx, sel))
+    .filter(({ e, missing, used }) => missing > 0 && missing <= MAX_MISSING && used > 0 && usesPick(e, sel) && (e.coreIds.some((id) => literal.has(id)) || anyOfOf(e).some((id) => literal.has(id))) && sensibleOutside(e, ctx, sel))
     // «سفرة» holds on the fallback list too (QA 3 2026-12-05: the fallback ignored it and served a light dish for a full spread)
     .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05); «سفرة» only ranks now
   // The cook's picks count for more when the dish actually builds on them: a dish that has both picks in its CORE
   // comes before one that only lists them as secondary, then the closest (fewest missing) wins (QA round 5).
   const coreHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id)).length;
-  const missingOf = (e: LibraryIndexEntry) => e.coreIds.filter((id) => !haveFor(e, have).has(id)).length;
+  const missingOf = (e: LibraryIndexEntry) => missingIds(e, have).length;
   // Between two equally close dishes the one that uses the pick that MAKES the meal wins: a dinner of جمبري+رز must
   // answer with a shrimp dish, never with a rice dish that only matched the carb (QA round 9, dinner protein sweep).
   const proteinHits = (e: LibraryIndexEntry) => e.coreIds.filter((id) => sel.has(id) && getById(id)?.category === 'protein').length;
@@ -646,8 +676,8 @@ export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnrev
   if (!sel.size || sel.size > 2) return [];
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed, false, true)
-    .filter((e) => e.coreIds.some((id) => sel.has(id)) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
-    .map((e) => { const h = haveFor(e, have); return { e, missing: e.coreIds.filter((id) => !h.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }; })
+    .filter((e) => (e.coreIds.some((id) => sel.has(id)) || anyOfOf(e).some((id) => sel.has(id))) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
+    .map((e) => { return { e, missing: missingIds(e, have).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length + Number(anyOfOf(e).some((id) => sel.has(id))), coverage: coverageOf(e, have) }; })
     .filter((c) => c.missing <= MAX_MISSING) // same cap as every other path (owner: no 3+ tier)
     .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05); «سفرة» only ranks now
   if (!cands.length) return [];
@@ -711,7 +741,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const have = haveSet(ctx);
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const makeCands = (hearty: boolean): Cand[] => pool(ctx, index, serveUnreviewed, hearty)
-    .map((e) => { const h = haveFor(e, have); return { e, missing: e.coreIds.filter((id) => !h.has(id)).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length, coverage: coverageOf(e, have) }; })
+    .map((e) => { return { e, missing: missingIds(e, have).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length + Number(anyOfOf(e).some((id) => sel.has(id))), coverage: coverageOf(e, have) }; })
     .filter(({ e, used }) => used > 0 && usesPick(e, sel) && !hiddenFor(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     ; // main 2026-12-06: «سفرة» ranks, never filters - a dish outside the meal's families still shows, below
