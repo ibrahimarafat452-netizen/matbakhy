@@ -80,9 +80,10 @@ describe('a meal word answers with the meal', () => {
     const firsts = searchDishesDetailed(index, 'عشاء', 5).hits.map((h) => h.name);
     expect(firsts[0]).toBe('شوربة عدس');
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
-    // 2026-12-11: the meal-tag review tags every dish its fit data supports, so مخاصي (eg-553) is a dinner dish again;
-    // the six feast dishes below stay lunch-only because their families sit last in the dinner course table
-    for (const id of ['eg-540', 'eg-541', 'eg-546', 'eg-547', 'eg-555']) expect(dinner.has(id), id).toBe(false);
+    // 2026-12-11 (main): the meal-tag rule wins - every dish its fit data supports carries the tag, so مخاصي (eg-553) and
+    // فتة كوارع (eg-555) are dinner dishes again. The four feast dishes below stay lunch-only: grill and stuffed sit in the
+    // last course tier for dinner, which the rule never crosses.
+    for (const id of ['eg-540', 'eg-541', 'eg-546', 'eg-547']) expect(dinner.has(id), id).toBe(false);
   });
   it('«فطور» no longer answers with mushroom dishes (فطر)', () => {
     expect(names('فطور').filter((n) => n.includes('فطر'))).toEqual([]);

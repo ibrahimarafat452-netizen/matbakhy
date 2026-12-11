@@ -17,8 +17,9 @@ describe('zone data', () => {
     // 2026-12-11 (Ibrahim via main): the defining set is derived by rule (protein + starch + anything the name says), so a
     // dish can carry more than three. It is still a subset of the dish's own core ids, and a dish with no catalog core has none.
     for (const d of index) {
-      expect(d.defIds!.every((i) => d.coreIds.includes(i)), d.id).toBe(true);
-      expect(d.defIds!.length, d.id).toBeLessThanOrEqual(12);
+      const def = d.defIds ?? [];
+      expect(def.every((i) => d.coreIds.includes(i)), d.id).toBe(true);
+      expect(def.length, d.id).toBeLessThanOrEqual(12);
     }
   });
   it('reviewer fixes are in: shrimp is core and defining in mt-094 and mt-095', () => {
@@ -72,7 +73,9 @@ describe('zone matrix (fixtures)', () => {
     const noPick = e({ id: 'n', coreIds: ['beef', 'rice'], defIds: ['beef'] });
     expect(all(['chicken'], [noPick]).near).toEqual([]);
     expect(closestLibrary(ctx(['rice']), [noPick], false)).toEqual([]); // beef is defining and missing
-    const ok = e({ id: 'k', coreIds: ['beef', 'rice'], defIds: ['rice'] });
+    // 2026-12-11 (Ibrahim via main): beef is a protein, so it is defining by rule - a dish missing it is hidden, never a
+    // "closest" card. The dish that does show is one whose missing core is a vegetable, which is what this rule leaves open.
+    const ok = e({ id: 'k', coreIds: ['zucchini', 'rice'], defIds: ['rice'] });
     expect(closestLibrary(ctx(['rice']), [ok], false).map((x) => x.id)).toEqual(['k']);
   });
 });

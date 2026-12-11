@@ -77,10 +77,12 @@ describe('matchLibrary (strong core match)', () => {
 describe('closestLibrary (missing <= 2 cores)', () => {
   it('returns dishes missing 1-2 cores with at least one core present, ranked fewest-missing first', () => {
     const idx = [
-      entry({ id: 'miss2', coreIds: ['rice', 'lentils', 'fava', 'onion'], defIds: ['rice', 'lentils'] }),
-      entry({ id: 'miss1', coreIds: ['rice', 'lentils', 'fava'], defIds: ['rice', 'lentils'] }),
-      entry({ id: 'miss3', coreIds: ['rice', 'lentils', 'fava', 'onion', 'tomato'], defIds: ['rice', 'lentils'] }),
-      entry({ id: 'none', coreIds: ['fava', 'onion'] }),
+      // 2026-12-11 (Ibrahim via main): فول is a protein, so it is defining by rule and a dish missing it is hidden, not
+      // "closest". The fixtures miss a vegetable instead, which is what the missing-1 / missing-2 zones are about.
+      entry({ id: 'miss2', coreIds: ['rice', 'lentils', 'zucchini', 'onion'], defIds: ['rice', 'lentils'] }),
+      entry({ id: 'miss1', coreIds: ['rice', 'lentils', 'zucchini'], defIds: ['rice', 'lentils'] }),
+      entry({ id: 'miss3', coreIds: ['rice', 'lentils', 'zucchini', 'onion', 'tomato'], defIds: ['rice', 'lentils'] }),
+      entry({ id: 'none', coreIds: ['zucchini', 'onion'] }),
       entry({ id: 'strong', coreIds: ['rice', 'lentils'] }),
     ];
     const ids = closestLibrary(ctx(['rice', 'lentils']), idx, false).map((e) => e.id);
