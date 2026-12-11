@@ -1,151 +1,153 @@
 {
-  "id": "wd-006",
+ "id": "wd-006",
+ "name": "بيتزا مارجريتا",
+ "recipe": {
   "name": "بيتزا مارجريتا",
-  "recipe": {
-    "name": "بيتزا مارجريتا",
-    "description": "عجينة خميرة تتخمر ساعة، تتغطى بصلصة طماطم وموتزاريلا وتتخبز على 220 لحد ما الأطراف تتحمر.",
-    "mealType": "lunch",
-    "dishType": "sandwich",
-    "servings": 4,
-    "prepTimeMinutes": 20,
-    "cookTimeMinutes": 75,
-    "totalTimeMinutes": 95,
-    "difficulty": "medium",
-    "ingredients": [
-      {
-        "name": "ملعقة صغيرة خميرة فورية",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ملعقة صغيرة سكر",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "مية دافية",
-        "quantity": 0.75,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "دقيق أبيض",
-        "quantity": 2,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 1,
-        "unit": "pinch",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "زيت زيتون",
-        "quantity": 2,
-        "unit": "tbsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "صلصة طماطم جاهزة",
-        "quantity": 1,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "موتزاريلا مبشورة",
-        "quantity": 1,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "ريحان طازج",
-        "quantity": 0.25,
-        "unit": "bunch",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "اخلط الخميرة مع السكر والمية الدافية وسيبهم 5 دقايق لحد ما يتفاعلوا."
-      },
-      {
-        "order": 2,
-        "instruction": "ضيف الدقيق والملح وزيت الزيتون واعجن 8 دقايق لحد ما تطلع عجينة ناعمة ومتجانسة."
-      },
-      {
-        "order": 3,
-        "instruction": "غطي العجينة وسيبها ساعة لحد ما حجمها يتضاعف."
-      },
-      {
-        "order": 4,
-        "instruction": "افرد العجينة دايرة وحطها في صينية مدهونة بشوية زيت."
-      },
-      {
-        "order": 5,
-        "instruction": "الصلصة: سخّن معلقة زيت زيتون مع فص ثوم مدقوق على نار هادية دقيقة، ضيف كوب صلصة الطماطم ونص ملعقة صغيرة سكر ورشة أوريجانو وملح، وسيبها 10 دقايق لحد ما تتسبك وتبرد شوية."
-      },
-      {
-        "order": 6,
-        "instruction": "وزع الصلصة على العجينة وسيب حوالين الأطراف 2 سم فاضيين، وبعدها الموتزاريلا."
-      },
-      {
-        "order": 7,
-        "instruction": "اخبزها في فرن متسخن مسبقًا على 220 درجة من 10 لـ15 دقيقة لحد ما الجبنة تدوب والأطراف تتحمر."
-      },
-      {
-        "order": 8,
-        "instruction": "اطلعها وزينها بورق الريحان ورشة زيت زيتون وقدمها سخنة، وسيبها دقيقة قبل التقطيع عشان الجبنة تتماسك."
-      }
-    ],
-    "tips": [
-      "افرد العجينة رقيقة بإيدك وسخّن الفرن على أعلى درجة، وحط الصلصة قليلة عشان الوش مايبقاش مبلول."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "wd-006",
-    "waitMinutes": 60,
-    "waitTypes": [
-      "تخمير"
-    ]
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-02T16:05:09.889Z",
-  "sources": [
-    "https://www.atyabtabkha.com/recipe/%d8%a8%d9%8a%d8%aa%d8%b2%d8%a7-%d9%85%d8%a7%d8%b1%d8%ac%d8%b1%d9%8a%d8%aa%d8%a7-%d8%a7%d9%84%d9%83%d9%84%d8%a7%d8%b3%d9%8a%d9%83%d9%8a%d8%a9"
-  ],
-  "coreIds": [
-    "flour",
-    "tomato_paste",
-    "mozzarella",
-    "basil"
-  ],
-  "cuisine": "إيطالي",
+  "description": "عجينة خميرة تتخمر ساعة، تتغطى بصلصة طماطم وموتزاريلا وتتخبز على 220 لحد ما الأطراف تتحمر.",
+  "mealType": "lunch",
   "dishType": "sandwich",
-  "mealTypes": [
-    "lunch",
-    "dinner"
+  "servings": 4,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 75,
+  "totalTimeMinutes": 95,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "ملعقة صغيرة خميرة فورية",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملعقة صغيرة سكر",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية دافية",
+    "quantity": 0.75,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "دقيق أبيض",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "pinch",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "صلصة طماطم جاهزة",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "موتزاريلا مبشورة",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ريحان طازج",
+    "quantity": 0.25,
+    "unit": "bunch",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اخلط الخميرة مع السكر والمية الدافية وسيبهم 5 دقايق لحد ما يتفاعلوا."
+   },
+   {
+    "order": 2,
+    "instruction": "ضيف الدقيق والملح وزيت الزيتون واعجن 8 دقايق لحد ما تطلع عجينة ناعمة ومتجانسة."
+   },
+   {
+    "order": 3,
+    "instruction": "غطي العجينة وسيبها ساعة لحد ما حجمها يتضاعف.",
+    "waitType": "تخمير",
+    "waitMinutes": 60
+   },
+   {
+    "order": 4,
+    "instruction": "افرد العجينة دايرة وحطها في صينية مدهونة بشوية زيت."
+   },
+   {
+    "order": 5,
+    "instruction": "الصلصة: سخّن معلقة زيت زيتون مع فص ثوم مدقوق على نار هادية دقيقة، ضيف كوب صلصة الطماطم ونص ملعقة صغيرة سكر ورشة أوريجانو وملح، وسيبها 10 دقايق لحد ما تتسبك وتبرد شوية."
+   },
+   {
+    "order": 6,
+    "instruction": "وزع الصلصة على العجينة وسيب حوالين الأطراف 2 سم فاضيين، وبعدها الموتزاريلا."
+   },
+   {
+    "order": 7,
+    "instruction": "اخبزها في فرن متسخن مسبقًا على 220 درجة من 10 لـ15 دقيقة لحد ما الجبنة تدوب والأطراف تتحمر."
+   },
+   {
+    "order": 8,
+    "instruction": "اطلعها وزينها بورق الريحان ورشة زيت زيتون وقدمها سخنة، وسيبها دقيقة قبل التقطيع عشان الجبنة تتماسك."
+   }
+  ],
+  "tips": [
+   "افرد العجينة رقيقة بإيدك وسخّن الفرن على أعلى درجة، وحط الصلصة قليلة عشان الوش مايبقاش مبلول."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "wd-006",
+  "waitMinutes": 60,
+  "waitTypes": [
+   "تخمير"
   ]
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-02T16:05:09.889Z",
+ "sources": [
+  "https://www.atyabtabkha.com/recipe/%d8%a8%d9%8a%d8%aa%d8%b2%d8%a7-%d9%85%d8%a7%d8%b1%d8%ac%d8%b1%d9%8a%d8%aa%d8%a7-%d8%a7%d9%84%d9%83%d9%84%d8%a7%d8%b3%d9%8a%d9%83%d9%8a%d8%a9"
+ ],
+ "coreIds": [
+  "flour",
+  "tomato_paste",
+  "mozzarella",
+  "basil"
+ ],
+ "cuisine": "إيطالي",
+ "dishType": "sandwich",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }

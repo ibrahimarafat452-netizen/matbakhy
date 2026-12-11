@@ -3,12 +3,16 @@ import { describe, it, expect } from 'vitest';
 
 /** Ibrahim 2026-12-04 12:46: in these dishes lemon, olives, thyme, herbs and preserved lemon are assumed or optional.
  *  They must never be essential, and must never sit in coreIds, so they can never push a dish into «ناقصك». */
-const IDS = ['ar-029', 'lt-005', 'tb-116', 'wd-019', 'wd-056'];
+// 2026-12-11 (Ibrahim via main): ar-029 «فراخ بالزيتون» left this set - the reviewed essentials list names olives
+// essential there, which reverses the 2026-12-04 reading for that one dish.
+const IDS = ['lt-005', 'tb-116', 'wd-019', 'wd-056'];
 const SOFT_IDS = ['lemon', 'olives', 'preserved_lemon', 'thyme', 'fresh_coriander', 'parsley', 'herbs', 'mint', 'basil'];
 const SOFT_LINE = /ليمون|زيتون|زعتر|كزبرة|بقدونس|أعشاب|نعناع|ريحان/;
 const OIL = /^زيت زيتون/;
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as { id: string; coreIds: string[] }[];
 
+// 2026-12-11 (Ibrahim via main): the reviewed essentials list names olives as essential for ar-029 «فراخ بالزيتون», so that
+// one dish is no longer in the soft set. Everything else here still holds.
 describe('lemon, olives, thyme and herbs never block these dishes', () => {
   for (const id of IDS) {
     it(`${id}: no soft id in coreIds (file and index), no soft line is essential`, () => {

@@ -17,11 +17,12 @@ const ids = (keys: string[], meal = 'any') => { const m = multiLibrary(ctx(keys,
 // out; the expectation below is the same rule on the new pool, and the pair is still exactly one dish.
 const BECHAMEL = ['eg-045', 'hm-019'];
 describe('near-duplicates: the better-matching dish wins (bug 2, béchamel pair)', () => {
-  it('the pair is served as one dish: hm-019 wins over eg-045 when both miss only the milk', () => {
-    // 2026-12-11 (Ibrahim via main): flour is a starch, so it is defining by rule and a dish missing it is hidden - the pair
-    // is now decided on a non-defining miss (milk is dairy), which is what the dedupe rule is about.
+  it('with no milk neither béchamel is served: milk is essential, so the pair never comes back as a near miss', () => {
+    // 2026-12-11 (Ibrahim via main, final): the reviewed essentials name milk for both dishes - the milk IS the béchamel -
+    // so a fridge without milk is not shown a béchamel that cannot be made. The dedupe rule is measured on the next case,
+    // where the cook has everything and the pair must still be exactly one dish.
     const r = ids(['pasta', 'minced_beef', 'flour']);
-    expect(r.filter((x) => BECHAMEL.includes(x))).toEqual(['hm-019']);
+    expect(r.filter((x) => BECHAMEL.includes(x))).toEqual([]);
   });
   it('and it is the one served when the cook has everything for it', () => {
     const r = ids(['pasta', 'minced_beef', 'milk', 'flour']);

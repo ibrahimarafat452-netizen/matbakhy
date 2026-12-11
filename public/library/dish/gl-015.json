@@ -49,14 +49,6 @@
     "ingredientType": "pantry",
     "core": false,
     "optional": false
-   },
-   {
-    "name": "lemon",
-    "quantity": 1,
-    "unit": "piece",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
    }
   ],
   "steps": [

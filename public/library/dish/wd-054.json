@@ -1,120 +1,120 @@
 {
-  "id": "wd-054",
+ "id": "wd-054",
+ "name": "مكرونة بصلصة البستو",
+ "recipe": {
   "name": "مكرونة بصلصة البستو",
-  "recipe": {
-    "name": "مكرونة بصلصة البستو",
-    "description": "مكرونة تتقلب مع طماطم مجففة وبستو ورومي، وثوم محمر في زيت زيتون يتصب عليها وهي دافية.",
-    "mealType": "lunch",
-    "dishType": "pasta",
-    "servings": 3,
-    "prepTimeMinutes": 20,
-    "cookTimeMinutes": 15,
-    "totalTimeMinutes": 35,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "عبوة مكرونة",
-        "quantity": 400,
-        "unit": "g",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "زيت زيتون",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ثوم مهروس",
-        "quantity": 2,
-        "unit": "clove",
-        "ingredientType": "pantry",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "طماطم مجففة مفرومة شرايح",
-        "quantity": 0.33,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "صلصة بستو جاهزة",
-        "quantity": 0.5,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "جبنة رومي مبشورة",
-        "quantity": 0.25,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "اسلق المكرونة في لتر مية مغلية بملعقة صغيرة ملح 9 دقايق، وسيب كوب من مية السلق على جنب قبل ما تصفيها."
-      },
-      {
-        "order": 2,
-        "instruction": "البستو: اضرب في الخلاط 2 كوب ريحان طازج مغسول ومنشّف مع 3 ملاعق كبيرة لوز أو صنوبر محمص وفصين ثوم وربع كوب جبنة رومي مبشورة ونص كوب زيت زيتون ورشة ملح، على دفعات لحد ما يبقى خليط ناعم."
-      },
-      {
-        "order": 3,
-        "instruction": "سخن معلقة زيت زيتون في طاسة على نار متوسطة وقلب الثوم لحد ما تطلع ريحته من غير ما يتلون."
-      },
-      {
-        "order": 4,
-        "instruction": "قلب المكرونة مع الطماطم المجففة والبستو والرومي في طبق التقديم، وضيف شوية من مية السلق لو الخليط تقيل."
-      },
-      {
-        "order": 5,
-        "instruction": "ضيف الثوم بالزيت وقلب وقدمها دافية."
-      }
-    ],
-    "tips": [
-      "ضيف الطماطم المجففة مع الزيت والثوم، وسيب البستو بعد ما تطفي النار عشان ما يفقدش لونه الأخضر."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "wd-054"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-02T16:05:09.905Z",
-  "sources": [
-    "https://kitchen.sayidaty.net/node/23477/مكرونة-بصلصة-البستو-المنزلية/مكرونة-وباستا/وصفات"
-  ],
-  "coreIds": [
-    "pasta",
-    "custom:pesto",
-    "garlic",
-    "custom:sun_dried_tomato",
-    "romi_cheese"
-  ],
-  "cuisine": "عالمي",
+  "description": "مكرونة تتقلب مع طماطم مجففة وبستو ورومي، وثوم محمر في زيت زيتون يتصب عليها وهي دافية.",
+  "mealType": "lunch",
   "dishType": "pasta",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "servings": 3,
+  "prepTimeMinutes": 20,
+  "cookTimeMinutes": 15,
+  "totalTimeMinutes": 35,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عبوة مكرونة",
+    "quantity": 400,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم مهروس",
+    "quantity": 2,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم مجففة مفرومة شرايح",
+    "quantity": 0.33,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "صلصة بستو جاهزة",
+    "quantity": 0.5,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "جبنة رومي مبشورة",
+    "quantity": 0.25,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "اسلق المكرونة في لتر مية مغلية بملعقة صغيرة ملح 9 دقايق، وسيب كوب من مية السلق على جنب قبل ما تصفيها."
+   },
+   {
+    "order": 2,
+    "instruction": "البستو: اضرب في الخلاط 2 كوب ريحان طازج مغسول ومنشّف مع 3 ملاعق كبيرة لوز أو صنوبر محمص وفصين ثوم وربع كوب جبنة رومي مبشورة ونص كوب زيت زيتون ورشة ملح، على دفعات لحد ما يبقى خليط ناعم."
+   },
+   {
+    "order": 3,
+    "instruction": "سخن معلقة زيت زيتون في طاسة على نار متوسطة وقلب الثوم لحد ما تطلع ريحته من غير ما يتلون."
+   },
+   {
+    "order": 4,
+    "instruction": "قلب المكرونة مع الطماطم المجففة والبستو والرومي في طبق التقديم، وضيف شوية من مية السلق لو الخليط تقيل."
+   },
+   {
+    "order": 5,
+    "instruction": "ضيف الثوم بالزيت وقلب وقدمها دافية."
+   }
+  ],
+  "tips": [
+   "ضيف الطماطم المجففة مع الزيت والثوم، وسيب البستو بعد ما تطفي النار عشان ما يفقدش لونه الأخضر."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "wd-054"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-02T16:05:09.905Z",
+ "sources": [
+  "https://kitchen.sayidaty.net/node/23477/مكرونة-بصلصة-البستو-المنزلية/مكرونة-وباستا/وصفات"
+ ],
+ "coreIds": [
+  "pasta",
+  "custom:pesto",
+  "garlic",
+  "custom:sun_dried_tomato",
+  "romi_cheese"
+ ],
+ "cuisine": "عالمي",
+ "dishType": "pasta",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }

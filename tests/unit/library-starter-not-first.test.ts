@@ -75,6 +75,8 @@ describe('lettuce and cucumber stand in for each other', () => {
     // leads a protein-free pick is wd-076 - also ready, also built on the pick, and not a starter.
     // What this case still guards is unchanged: the first card is a dish the cook can cook now, never a salad or a dip.
     const first = top(['tomato', 'cucumber'], 'lunch', 1)[0]!;
-    expect(first.id).toBe('wd-076');
+    // 2026-12-11 (main): with the reviewed essentials in place the ready dish that leads tomato+cucumber is hm-033.
+    // The point of the case is unchanged: the first card is a dish the cook can cook now, never a salad or a dip.
+    expect(first.id).toBe('hm-033');
   });
 });

@@ -1,128 +1,128 @@
 {
-  "id": "eg-069",
+ "id": "eg-069",
+ "name": "شوربة لسان عصفور",
+ "recipe": {
   "name": "شوربة لسان عصفور",
-  "recipe": {
-    "name": "شوربة لسان عصفور",
-    "description": "شوربة فراخ أو لحمة تتقلب فيها سمنة وجزر مبشور ولسان عصفور لحد ما المكرونة تستوي.",
-    "mealType": "dinner",
-    "dishType": "soup",
-    "servings": 4,
-    "prepTimeMinutes": 5,
-    "cookTimeMinutes": 15,
-    "totalTimeMinutes": 20,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "شوربة جاهزة (فراخ أو لحمة أو بط حسب الموجود)",
-        "quantity": 6,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "سمنة",
-        "quantity": 1,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "مكرونة لسان عصفور",
-        "quantity": 0.5,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "فلفل أسود",
-        "quantity": 0.25,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "حبهان",
-        "quantity": 3,
-        "unit": "piece",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ورق لورا",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "مكعب مرقة دجاج",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "جزر مبشور",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "سخّن السمنة في حلة على نار متوسطة وشوّح الجزر المبشور دقيقتين، ضيف 6 أكواب مية ومكعب المرقة والحبهان وورق اللورا وملعقة صغيرة ملح ونص ملعقة صغيرة فلفل أسود، وسيبها تغلي 10 دقايق على نار هادية."
-      },
-      {
-        "order": 2,
-        "instruction": "شوّح لسان العصفور في معلقة سمنة على نار متوسطة دقيقتين لحد ما ياخد لون دهبي فاتح، وقلّب على طول عشان ميلزقش."
-      },
-      {
-        "order": 3,
-        "instruction": "ضيف لسان العصفور للشوربة وسيبه 10 دقايق على نار هادية لحد ما يستوي، وقلّب كل شوية."
-      },
-      {
-        "order": 4,
-        "instruction": "دوق وظبط الملح والفلفل، وقدمها سخنة."
-      }
-    ],
-    "tips": [
-      "شوّح حبات لسان العصفور في السمن لحد ما تاخد لون ذهبي قبل الشوربة، التحميرة دي بتدي الشوربة طعمها ولونها الأشقر."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "eg-069"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-02T16:05:09.874Z",
-  "sources": [
-    "https://www.youm7.com/story/2017/4/7/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D9%84%D8%B3%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B5%D9%81%D9%88%D8%B1/3179878"
-  ],
-  "coreIds": [
-    "pasta",
-    "carrot"
-  ],
-  "cuisine": "مصري",
+  "description": "شوربة فراخ أو لحمة تتقلب فيها سمنة وجزر مبشور ولسان عصفور لحد ما المكرونة تستوي.",
+  "mealType": "dinner",
   "dishType": "soup",
-  "mealTypes": [
-    "dinner"
-  ]
+  "servings": 4,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 15,
+  "totalTimeMinutes": 20,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "شوربة جاهزة (فراخ أو لحمة أو بط حسب الموجود)",
+    "quantity": 6,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "سمنة",
+    "quantity": 1,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مكرونة لسان عصفور",
+    "quantity": 0.5,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 0.25,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "حبهان",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ورق لورا",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مكعب مرقة دجاج",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "جزر مبشور",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "سخّن السمنة في حلة على نار متوسطة وشوّح الجزر المبشور دقيقتين، ضيف 6 أكواب مية ومكعب المرقة والحبهان وورق اللورا وملعقة صغيرة ملح ونص ملعقة صغيرة فلفل أسود، وسيبها تغلي 10 دقايق على نار هادية."
+   },
+   {
+    "order": 2,
+    "instruction": "شوّح لسان العصفور في معلقة سمنة على نار متوسطة دقيقتين لحد ما ياخد لون دهبي فاتح، وقلّب على طول عشان ميلزقش."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف لسان العصفور للشوربة وسيبه 10 دقايق على نار هادية لحد ما يستوي، وقلّب كل شوية."
+   },
+   {
+    "order": 4,
+    "instruction": "دوق وظبط الملح والفلفل، وقدمها سخنة."
+   }
+  ],
+  "tips": [
+   "شوّح حبات لسان العصفور في السمن لحد ما تاخد لون ذهبي قبل الشوربة، التحميرة دي بتدي الشوربة طعمها ولونها الأشقر."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "eg-069"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-02T16:05:09.874Z",
+ "sources": [
+  "https://www.youm7.com/story/2017/4/7/%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%B4%D9%88%D8%B1%D8%A8%D8%A9-%D9%84%D8%B3%D8%A7%D9%86-%D8%A7%D9%84%D8%B9%D8%B5%D9%81%D9%88%D8%B1/3179878"
+ ],
+ "coreIds": [
+  "pasta",
+  "carrot"
+ ],
+ "cuisine": "مصري",
+ "dishType": "soup",
+ "mealTypes": [
+  "dinner"
+ ]
 }

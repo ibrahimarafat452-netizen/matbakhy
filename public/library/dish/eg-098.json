@@ -1,134 +1,134 @@
 {
-  "id": "eg-098",
+ "id": "eg-098",
+ "name": "سمبوسة باللحمة",
+ "recipe": {
   "name": "سمبوسة باللحمة",
-  "recipe": {
-    "name": "سمبوسة باللحمة",
-    "description": "لحمة مفرومة متشوحة ببصل وسبع بهارات في رقاق مثلثات، تتقفل بخليط دقيق وتقلي لحد ما تدهب.",
-    "mealType": "lunch",
-    "dishType": "fried",
-    "servings": 6,
-    "prepTimeMinutes": 35,
-    "cookTimeMinutes": 20,
-    "totalTimeMinutes": 55,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "عجينة سمبوسة أو جلاش متقطع شرايح",
-        "quantity": 250,
-        "unit": "g",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "لحمة بقري مفرومة",
-        "quantity": 250,
-        "unit": "g",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "دقيق مذابة في شوية مية",
-        "quantity": 1,
-        "unit": "tbsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "زيت غزير للقلي",
-        "quantity": 3,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بصلة مفرومة ناعم",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 0.5,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "فلفل أسود",
-        "quantity": 0.25,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "سبع بهارات",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "العجينة: 2 كوب دقيق (260 جم) ونص ملعقة صغيرة ملح في وعاء، ضيف 3/4 كوب مية دافية ومعلقتين زيت، واعجن 6-7 دقايق، وغطّيها وسيبها ترتاح 30 دقيقة."
-      },
-      {
-        "order": 2,
-        "instruction": "افرد العجينة رقيقة وقطّعها شرايط بعرض 8 سم، أو استخدم ورق الجلاش زي ما هو."
-      },
-      {
-        "order": 3,
-        "instruction": "قلب اللحمة المفرومة مع البصلة والملح والفلفل وسبع بهارات 6-8 دقايق لحد ما تستوي، ووزع الحشوة على شرايط العجينة."
-      },
-      {
-        "order": 4,
-        "instruction": "اطويها بإحكام على شكل مثلثات واتأكد إنها مقفولة كويس."
-      },
-      {
-        "order": 5,
-        "instruction": "الزق الطرف الأخير بخليط الدقيق والمية عشان متفتحش في القلي."
-      },
-      {
-        "order": 6,
-        "instruction": "اقليها في زيت غزير على 170 درجة 2-3 دقايق للدفعة لحد ما تاخد لون دهبي مقرمش."
-      },
-      {
-        "order": 7,
-        "instruction": "ارفعها على مناديل مطبخ لحد ما تتصفى من الزيت وقدمها سخنة."
-      }
-    ],
-    "tips": [
-      "شوّح اللحمة المفرومة لحد ما ميتها تنشف خالص قبل الحشو، الحشوة المبلولة بتطرّي عجينة السمبوسة وبتفتحها في الزيت."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "eg-098"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-02T16:05:09.880Z",
-  "sources": [
-    "https://www.elwatannews.com/news/details/8228845"
-  ],
-  "coreIds": [
-    "samosa_dough",
-    "minced_beef",
-    "oil"
-  ],
-  "cuisine": "مصري",
+  "description": "لحمة مفرومة متشوحة ببصل وسبع بهارات في رقاق مثلثات، تتقفل بخليط دقيق وتقلي لحد ما تدهب.",
+  "mealType": "lunch",
   "dishType": "fried",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "servings": 6,
+  "prepTimeMinutes": 35,
+  "cookTimeMinutes": 20,
+  "totalTimeMinutes": 55,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عجينة سمبوسة أو جلاش متقطع شرايح",
+    "quantity": 250,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "لحمة بقري مفرومة",
+    "quantity": 250,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "دقيق مذابة في شوية مية",
+    "quantity": 1,
+    "unit": "tbsp",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت غزير للقلي",
+    "quantity": 3,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصلة مفرومة ناعم",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 0.25,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "سبع بهارات",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "العجينة: 2 كوب دقيق (260 جم) ونص ملعقة صغيرة ملح في وعاء، ضيف 3/4 كوب مية دافية ومعلقتين زيت، واعجن 6-7 دقايق، وغطّيها وسيبها ترتاح 30 دقيقة."
+   },
+   {
+    "order": 2,
+    "instruction": "افرد العجينة رقيقة وقطّعها شرايط بعرض 8 سم، أو استخدم ورق الجلاش زي ما هو."
+   },
+   {
+    "order": 3,
+    "instruction": "قلب اللحمة المفرومة مع البصلة والملح والفلفل وسبع بهارات 6-8 دقايق لحد ما تستوي، ووزع الحشوة على شرايط العجينة."
+   },
+   {
+    "order": 4,
+    "instruction": "اطويها بإحكام على شكل مثلثات واتأكد إنها مقفولة كويس."
+   },
+   {
+    "order": 5,
+    "instruction": "الزق الطرف الأخير بخليط الدقيق والمية عشان متفتحش في القلي."
+   },
+   {
+    "order": 6,
+    "instruction": "اقليها في زيت غزير على 170 درجة 2-3 دقايق للدفعة لحد ما تاخد لون دهبي مقرمش."
+   },
+   {
+    "order": 7,
+    "instruction": "ارفعها على مناديل مطبخ لحد ما تتصفى من الزيت وقدمها سخنة."
+   }
+  ],
+  "tips": [
+   "شوّح اللحمة المفرومة لحد ما ميتها تنشف خالص قبل الحشو، الحشوة المبلولة بتطرّي عجينة السمبوسة وبتفتحها في الزيت."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "eg-098"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-02T16:05:09.880Z",
+ "sources": [
+  "https://www.elwatannews.com/news/details/8228845"
+ ],
+ "coreIds": [
+  "samosa_dough",
+  "minced_beef",
+  "oil"
+ ],
+ "cuisine": "مصري",
+ "dishType": "fried",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }

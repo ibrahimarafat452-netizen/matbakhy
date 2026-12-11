@@ -44,12 +44,14 @@ describe('the defining ids are the reviewed list, not a rule', () => {
     expect(hiddenFor(probe, new Set())).toBe(true);
   });
 
-  it('the list that was in the data before db1b368 is back, dish by dish', () => {
-    // the reference dish the owner named: محشي طماطم بالرز asks for its tomato and its rice, exactly as it did before
+  it('the reviewed list is what the engine reads, dish by dish', () => {
+    // the reference dish the owner named: محشي طماطم بالرز asks for its tomato and its rice
     expect(defOf(byId.get('tb-032')!)).toEqual(['tomato', 'rice']);
     expect(defOf(byId.get('mt-001')!)).toEqual(['beef', 'okra']);
-    expect(defOf(byId.get('gl-015')!)).toEqual(['tomato']);
-    // and a dish whose list was deliberately empty before db1b368 is empty again (no rule to fill it)
-    expect(byId.get('wd-075')?.defIds ?? []).toEqual([]);
+    // gl-015 is «سلطة طماطم بالليمون» since 2026-12-11: the reviewed list names all three
+    expect(defOf(byId.get('gl-015')!)).toEqual(['tomato', 'onion', 'lemon']);
+    // and the dishes the review left empty really are empty - no rule fills them
+    expect(byId.get('wd-022')?.defIds ?? []).toEqual([]);
+    expect(byId.get('hm-034')?.defIds ?? []).toEqual([]);
   });
 });

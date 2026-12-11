@@ -33,10 +33,12 @@ describe('multi-chip: nothing is dropped in silence', () => {
     expect(s.dropped).toEqual([]);
     // 2026-12-11 (main): mt-044 used to miss an assumed staple, so it now clears the three chips too - the tuna answer is
     // still there and nothing is dropped.
-    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
+    // 2026-12-11 (main): the reviewed essentials name tomato and cucumber for hm-007 «سلطة تونة بالليمون», so a tuna-only
+    // fridge no longer reaches it - mt-044 is the tuna answer on its own now.
+    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044']);
     const p = phone(['tuna'], ALL);
     expect(p.dropped).toEqual([]);
-    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044']);
     const g = by.get('hm-007')!;
     expect(g.healthy).toBe(true);
     expect(g.quick).toBe(true);
@@ -47,10 +49,12 @@ describe('multi-chip: nothing is dropped in silence', () => {
     const s = server(['tuna'], { healthy: true, quick: true });
     // 2026-12-11 (main): mt-044 used to miss an assumed staple, so it now clears the three chips too - the tuna answer is
     // still there and nothing is dropped.
-    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
+    // 2026-12-11 (main): the reviewed essentials name tomato and cucumber for hm-007 «سلطة تونة بالليمون», so a tuna-only
+    // fridge no longer reaches it - mt-044 is the tuna answer on its own now.
+    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044']);
     expect(s.dropped).toEqual([]);
     const p = phone(['tuna'], { healthy: true, quick: true });
-    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044']);
   });
 
   it('a single chip is never dropped: كبدة + سريع answers with quick dishes and drops nothing', () => {
@@ -115,7 +119,9 @@ describe('multi-chip through handleGenerate', () => {
     // about are still served and nothing is dropped.
     // 2026-12-11 (main, final): the defining list is the hand-written one again, so hm-002 «كبدة بالطحينة» is back to
     // having flour in its list and stays out of this chip answer. The two liver dishes the case is about lead.
-    expect((b.recipes ?? []).map((r: any) => r.id).sort()).toEqual(['eg-028', 'eg-029', 'mt-042', 'tb-039']);
+    // 2026-12-11 (main): the reviewed essentials take eg-028 out (its list now needs pepper, which this fridge has not) and
+    // bring hm-002 «كبدة بالطحينة» in (tahini is its only other core).
+    expect((b.recipes ?? []).map((r: any) => r.id).sort()).toEqual(['eg-029', 'hm-002', 'mt-042', 'tb-039']);
     expect(b.metadata?.prefsDropped).toEqual(['economy']);
     for (const r of b.recipes) { const g = by.get(r.id); if (g) { expect(g.healthy).toBe(true); expect(g.quick).toBe(true); expect(g.economy).toBe(false); } }
   });
