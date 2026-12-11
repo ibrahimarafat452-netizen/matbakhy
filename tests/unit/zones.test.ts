@@ -59,12 +59,9 @@ describe('zone matrix (fixtures)', () => {
     expect(hiddenFor(fry, have(['flour', 'ghee']))).toBe(false);
     expect(hiddenFor(om, have(['eggs', 'white_cheese']))).toBe(false);
     expect(hiddenFor(om, have(['eggs']))).toBe(true);
-    // 2026-12-11 (main): lamb is role 'typing' in catalog v6.3 - the fridge screen never offers it - so it can no longer
-    // be a dish's defining part (Ibrahim's rule: a dish is never held back for something the cook cannot pick). A lamb
-    // dish in a chicken kitchen now shows as missing the lamb instead of disappearing; the swap family above still lets
-    // beef stand in when the cook has it, and rice still hides the dish when the rice is what is missing.
-    expect(hiddenFor(lamb, have(['chicken', 'rice']))).toBe(false);
-    expect(hiddenFor(lamb, have(['beef']))).toBe(true); // the rice is missing and nothing stands in for it
+    // 2026-12-11 (main, final): the hand-written list is the authority again, so a dish whose list says lamb still needs
+    // lamb - a chicken kitchen hides it, exactly as before the mechanical rule. The swap family above still lets beef stand in.
+    expect(hiddenFor(lamb, have(['chicken', 'rice']))).toBe(true); // poultry is not red meat
   });
   it('order: ready, then 1-2 missing, then 3+ (fewest missing first); with 2 picks, more picks first inside a zone', () => {
     const a = e({ id: 'a', coreIds: ['rice', 'lentils', 'x1', 'x2', 'x3'], defIds: ['rice'] });

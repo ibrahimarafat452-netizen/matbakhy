@@ -410,16 +410,16 @@ export function spreadReady<T extends LibraryIndexEntry>(list: T[], readyIds: Re
  *  spread's order (Array#sort is stable), so the spread can never leave the bands interleaved. Shared with the phone. */
 export function settle<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, picks: ReadonlySet<string>, mealType: Context['mealType']): T[] {
   const key = (e: T) => {
-    const u = (e.allIds ?? e.coreIds).filter((id) => picks.has(id)).length;
     // the score already carries the 10/20 discount for a dish missing a non-defining ingredient (scoring.scoreDish)
-    return { mr: mealRankOf(e, mealType), sc: scoreDish(e, have, picks).score, u, pg: e.pg ?? 0, min: e.min ?? 0 };
+    return { mr: mealRankOf(e, mealType), sc: scoreDish(e, have, picks).score };
   };
   const ks = new Map(list.map((e) => [e, key(e)]));
-  // Ibrahim 2026-12-11 (via main): meal fit leads, then the score after the discount, then protein grams, picks used and
-  // minutes. The meal fit sits above the ready/missing bands, exactly as he asked on 12:36.
+  // Ibrahim 2026-12-11 (via main): two keys and nothing else - meal fit, then the score after the discount. Protein grams,
+  // picks used and minutes are out of the order. The id is the fixed tiebreak, so the same fridge on the same step gives
+  // the same page character for character, whatever order the pool arrived in.
   return [...list].sort((a, b) => {
     const x = ks.get(a)!, y = ks.get(b)!;
-    return x.mr - y.mr || y.sc - x.sc || y.pg - x.pg || y.u - x.u || x.min - y.min;
+    return x.mr - y.mr || y.sc - x.sc || a.id.localeCompare(b.id);
   });
 }
 /** Greedy diversity: take the best-ranked dish of each not-yet-used dish family first; only when families run out repeat one. */

@@ -19,8 +19,6 @@ const T0 = new Map(TAGS0.map((t) => [t.id, t]));
 // Mirroring that here is what makes pg real for the sort instead of every dish reading 0 g.
 const INDEX = RAW.map((e) => ({ ...e, pg: T0.get(e.id)?.pg, min: T0.get(e.id)?.min }));
 const DISHES: Record<string, unknown> = Object.fromEntries(readdirSync('public/library/dish').map((f) => [f.replace(/\.json$/, ''), JSON.parse(read(`public/library/dish/${f}`))]));
-const TAGS = JSON.parse(read('public/library/tags.json')) as { id: string; pg?: number; min?: number }[];
-const tag = new Map(TAGS.map((t) => [t.id, t]));
 const idx = new Map(INDEX.map((e) => [e.id, e]));
 
 const env = (): Record<string, unknown> => ({ APP_ENV: 'test', DEVICE_SECRET: 's', IP_SALT: 'i', ALLOWED_ORIGIN: 'https://loqma.pages.dev', QUOTA_KV: memKv(), LIBRARY_ENABLED: '1', LIBRARY_MULTI: '1' });
@@ -30,11 +28,6 @@ async function serve(ings: string[]) {
   const j = (await r.clone().json().catch(() => ({}))) as { recipes?: { id: string; name: string; optionalAdditions?: string[] }[] };
   return j.recipes ?? [];
 }
-const missing = (r: { id: string; optionalAdditions?: string[] }) => {
-  const e = idx.get(r.id);
-  const all = e ? (e.allIds ?? e.coreIds) : [];
-  return (r.optionalAdditions ?? []).length || (all.length ? 0 : 0);
-};
 
 describe('the served order is strictly grouped, and protein grams descend inside a group', () => {
   const picks: [string, string[]][] = [
@@ -48,9 +41,11 @@ describe('the served order is strictly grouped, and protein grams descend inside
     it(label, async () => {
       const out = await serve(ings);
       expect(out.length, label).toBeGreaterThan(1);
-      const miss = out.map((r) => missing(r));
-      // grouping: never a 1 before a 0, never a 2 before a 1
-      for (let i = 1; i < miss.length; i++) expect(miss[i]!, `${label}: «${out[i]!.name}» (${miss[i]} missing) came after «${out[i - 1]!.name}» (${miss[i - 1]} missing)`).toBeGreaterThanOrEqual(miss[i - 1]!);
+      // 2026-12-11 (Ibrahim via main, final): two keys only - meal fit, then the score after the 10/20 discount, with the id
+      // as the fixed tiebreak. The ready/missing bands are no longer a key of the served order (the discount carries them).
+      const ctx0 = buildContext(validBody({ ingredients: ings.map((name) => ({ name })), count: 3 }) as never);
+      const fits = out.map((r) => mealRankOf(idx.get(r.id)! as never, ctx0.mealType));
+      for (let i = 1; i < fits.length; i++) expect(fits[i]!, `${label}: «${out[i]!.name}» (meal fit ${fits[i]}) came after «${out[i - 1]!.name}» (meal fit ${fits[i - 1]})`).toBeGreaterThanOrEqual(fits[i - 1]!);
       // protein grams descend inside the served page: the day rotation moves which run of the band leads (owner rule
       // 2026-12-08: the same fridge must not read the same three dishes on days two and three), and the run it moves to is
       // always a whole run of this same ranking, so the dish that carries the pick's protein still leads the page.
@@ -61,10 +56,9 @@ describe('the served order is strictly grouped, and protein grams descend inside
       const ctx = buildContext(validBody({ ingredients: ings.map((name) => ({ name })), count: 3 }) as never);
       const have = haveSet(ctx);
       const picks = new Set(ctx.selected.filter((s: { role: string; key: string }) => s.role !== 'pantry').map((s: { key: string }) => s.key));
-      const score = (r: { id: string }) => scoreDish(idx.get(r.id)!, have, picks).score;
+      const score = (r: { id: string }) => scoreDish(idx.get(r.id)! as never, have, picks).score;
       for (let i = 1; i < page.length; i++) {
-        if (missing(page[i]!) !== missing(page[i - 1]!)) continue;
-        if (mealRankOf(idx.get(page[i]!.id)!, ctx.mealType) !== mealRankOf(idx.get(page[i - 1]!.id)!, ctx.mealType)) continue;
+        if (mealRankOf(idx.get(page[i]!.id)! as never, ctx.mealType) !== mealRankOf(idx.get(page[i - 1]!.id)! as never, ctx.mealType)) continue;
         const a = score(page[i - 1]!), b = score(page[i]!);
         expect(b, `${label}: «${page[i]!.name}» (score ${b.toFixed(2)}) came after «${page[i - 1]!.name}» (${a.toFixed(2)})`).toBeLessThanOrEqual(a + 1e-9);
       }
