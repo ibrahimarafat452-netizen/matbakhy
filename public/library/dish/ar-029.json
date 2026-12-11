@@ -1,192 +1,201 @@
 {
-  "id": "ar-029",
+ "id": "ar-029",
+ "name": "طاجن دجاج بالزيتون والليمون المخلل",
+ "recipe": {
   "name": "طاجن دجاج بالزيتون والليمون المخلل",
-  "recipe": {
-    "name": "طاجن دجاج بالزيتون والليمون المخلل",
-    "description": "فراخ تتشوح مع بصل مبشور وزنجبيل وزعفران، وتتسبك بقشر ليمون مخلل وزيتون أخضر وعصير ليمون.",
-    "mealType": "lunch",
-    "dishType": "stew",
-    "servings": 4,
-    "prepTimeMinutes": 10,
-    "cookTimeMinutes": 75,
-    "totalTimeMinutes": 85,
-    "difficulty": "medium",
-    "ingredients": [
-      {
-        "name": "أفخاذ وأوراك فراخ بالعظم من غير جلد",
-        "quantity": 1.33,
-        "unit": "kg",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بصلة متوسطة مبشورة ناعم جدًا",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "ثوم مهروس",
-        "quantity": 4,
-        "unit": "clove",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "زيت زيتون",
-        "quantity": 3,
-        "unit": "tbsp",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "زنجبيل مطحون",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "كركم",
-        "quantity": 0.5,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "فلفل أسود",
-        "quantity": 0.5,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "زعفران",
-        "quantity": 0.25,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "مية سخنة لنقع الزعفران",
-        "quantity": 3,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "بقدونس مفروم",
-        "quantity": 4,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "كزبرة خضرا مفرومة",
-        "quantity": 4,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "ملح",
-        "quantity": 0.5,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "مية",
-        "quantity": 1.5,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ليمون مخلل كبيرة قشرها بس شرايح",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "زيتون أخضر منزوع النوى",
-        "quantity": 150,
-        "unit": "g",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "عصير ليمون طازج",
-        "quantity": 2,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "سخن زيت الزيتون في حلة عريضة تقيلة على نار هادية وضيف البصل المبشور والثوم والزنجبيل والكركم والفلفل والزعفران بميته وقلب 6 لـ8 دقايق لحد ما البصل يدبل من غير ما يتحمر."
-      },
-      {
-        "order": 2,
-        "instruction": "نشف قطع الفراخ بمناديل مطبخ وحطها في الحلة في طبقة واحدة وقلبها في خليط البصل 3 لـ4 دقايق لحد ما تتغلف ويتغير لونها."
-      },
-      {
-        "order": 3,
-        "instruction": "ضيف نص البقدونس ونص الكزبرة والملح وصب المية وسيب الحلة تغلي غلوة خفيفة وبعدين غطيها على نار هادية 35 لـ40 دقيقة وقلب القطع مرتين في النص."
-      },
-      {
-        "order": 4,
-        "instruction": "ضيف قشر الليمون المخلل والزيتون وعصير الليمون وقلب برفق."
-      },
-      {
-        "order": 5,
-        "instruction": "اكشف الغطاء وسيب الحلة على نار هادية 10 لـ15 دقيقة لحد ما المرق يتقل والفراخ تستوي خالص وتنزل عصارتها صافية."
-      },
-      {
-        "order": 6,
-        "instruction": "دوق وظبط الملح وبعدين قدم الطاجن سخن مزين بباقي البقدونس والكزبرة."
-      }
-    ],
-    "tips": [
-      "استخدم قشر الليمون المخلل بس من غير لبه، وشيل الزيتون من ميته المالحة، عشان الطاجن مطلعش مالح زيادة."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "ar-029"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-02T16:05:09.918Z",
-  "sources": [
-    "https://madaqat.com/n/76/طاجن-الدجاج-بالليمون-المخلل-والزيتون"
-  ],
-  "coreIds": [
-    "chicken"
-  ],
-  "cuisine": "عالمي",
+  "description": "فراخ تتشوح مع بصل مبشور وزنجبيل وزعفران، وتتسبك بقشر ليمون مخلل وزيتون أخضر وعصير ليمون.",
+  "mealType": "lunch",
   "dishType": "stew",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 75,
+  "totalTimeMinutes": 85,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "أفخاذ وأوراك فراخ بالعظم من غير جلد",
+    "quantity": 1.33,
+    "unit": "kg",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصلة متوسطة مبشورة ناعم جدًا",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ثوم مهروس",
+    "quantity": 4,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "زنجبيل مطحون",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كركم",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زعفران",
+    "quantity": 0.25,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية سخنة لنقع الزعفران",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بقدونس مفروم",
+    "quantity": 4,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "كزبرة خضرا مفرومة",
+    "quantity": 4,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "ملح",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية",
+    "quantity": 1.5,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ليمون مخلل كبيرة قشرها بس شرايح",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "زيتون أخضر منزوع النوى",
+    "quantity": 150,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "عصير ليمون طازج",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "زيتون",
+    "quantity": 0.5,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "سخن زيت الزيتون في حلة عريضة تقيلة على نار هادية وضيف البصل المبشور والثوم والزنجبيل والكركم والفلفل والزعفران بميته وقلب 6 لـ8 دقايق لحد ما البصل يدبل من غير ما يتحمر."
+   },
+   {
+    "order": 2,
+    "instruction": "نشف قطع الفراخ بمناديل مطبخ وحطها في الحلة في طبقة واحدة وقلبها في خليط البصل 3 لـ4 دقايق لحد ما تتغلف ويتغير لونها."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف نص البقدونس ونص الكزبرة والملح وصب المية وسيب الحلة تغلي غلوة خفيفة وبعدين غطيها على نار هادية 35 لـ40 دقيقة وقلب القطع مرتين في النص."
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف قشر الليمون المخلل والزيتون وعصير الليمون وقلب برفق."
+   },
+   {
+    "order": 5,
+    "instruction": "اكشف الغطاء وسيب الحلة على نار هادية 10 لـ15 دقيقة لحد ما المرق يتقل والفراخ تستوي خالص وتنزل عصارتها صافية."
+   },
+   {
+    "order": 6,
+    "instruction": "دوق وظبط الملح وبعدين قدم الطاجن سخن مزين بباقي البقدونس والكزبرة."
+   }
+  ],
+  "tips": [
+   "استخدم قشر الليمون المخلل بس من غير لبه، وشيل الزيتون من ميته المالحة، عشان الطاجن مطلعش مالح زيادة."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "ar-029"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-02T16:05:09.918Z",
+ "sources": [
+  "https://madaqat.com/n/76/طاجن-الدجاج-بالليمون-المخلل-والزيتون"
+ ],
+ "coreIds": [
+  "chicken",
+  "olives"
+ ],
+ "cuisine": "عالمي",
+ "dishType": "stew",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }

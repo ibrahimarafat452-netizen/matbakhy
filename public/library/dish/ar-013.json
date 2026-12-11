@@ -1,137 +1,146 @@
 {
-  "id": "ar-013",
+ "id": "ar-013",
+ "name": "مجدرة",
+ "recipe": {
   "name": "مجدرة",
-  "recipe": {
-    "name": "مجدرة",
-    "description": "مجدرة عدس وأرز بيتسووا سوا وبيتغطوا ببصل محمّر مقرمش.",
-    "mealType": "lunch",
-    "dishType": "rice",
-    "servings": 4,
-    "prepTimeMinutes": 10,
-    "cookTimeMinutes": 60,
-    "totalTimeMinutes": 70,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "عدس منقوع",
-        "quantity": 1.5,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "أرز بسمتي منقوع",
-        "quantity": 3,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بصلة كبيرة شرايح",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "زيت ذرة",
-        "quantity": 0.5,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "مكعب مرق فراخ",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 3,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "فلفل أسود",
-        "quantity": 0.25,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "كمون مطحون",
-        "quantity": 0.25,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "مية حسب الحاجة",
-        "quantity": null,
-        "unit": null,
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "حط العدس في حلة مع مية على نار متوسطة 20 دقيقة من غير ما يوصل للسلق الكامل."
-      },
-      {
-        "order": 2,
-        "instruction": "سخن الزيت واقلي شرايح البصل لحد ما تتحمر وتاخد لون دهبي."
-      },
-      {
-        "order": 3,
-        "instruction": "ضيف الأرز للبصل وقلبه شوية، وبعدين ضيف العدس نص المستوي وكمية مناسبة من المية."
-      },
-      {
-        "order": 4,
-        "instruction": "تبل بمكعبات المرق والملح والفلفل الأسود والكمون."
-      },
-      {
-        "order": 5,
-        "instruction": "غطي الحلة وسيبها على أهدى نار 15 دقيقة لحد ما الأرز والعدس يستووا خالص."
-      },
-      {
-        "order": 6,
-        "instruction": "اطفي النار واغرف المجدرة في طبق التقديم وقدمها مع زبادي أو سلطة."
-      }
-    ],
-    "tips": [
-      "قلي البصل شرايح في زيت وفير لحد ما ياخد لون نحاسي، ورص نصه على وش المجدرة وهي في الطبق مش وهي على النار."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "ar-013"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-02T16:05:09.911Z",
-  "sources": [
-    "https://www.justfood.tv/وصفات/25172/طريقة-عمل-المجدرة"
-  ],
-  "coreIds": [
-    "lentils",
-    "rice"
-  ],
-  "cuisine": "عالمي",
+  "description": "مجدرة عدس وأرز بيتسووا سوا وبيتغطوا ببصل محمّر مقرمش.",
+  "mealType": "lunch",
   "dishType": "rice",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "servings": 4,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 60,
+  "totalTimeMinutes": 70,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عدس منقوع",
+    "quantity": 1.5,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "أرز بسمتي منقوع",
+    "quantity": 3,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصلة كبيرة شرايح",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "زيت ذرة",
+    "quantity": 0.5,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مكعب مرق فراخ",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 3,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 0.25,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كمون مطحون",
+    "quantity": 0.25,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "مية حسب الحاجة",
+    "quantity": null,
+    "unit": null,
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "حط العدس في حلة مع مية على نار متوسطة 20 دقيقة من غير ما يوصل للسلق الكامل."
+   },
+   {
+    "order": 2,
+    "instruction": "سخن الزيت واقلي شرايح البصل لحد ما تتحمر وتاخد لون دهبي."
+   },
+   {
+    "order": 3,
+    "instruction": "ضيف الأرز للبصل وقلبه شوية، وبعدين ضيف العدس نص المستوي وكمية مناسبة من المية."
+   },
+   {
+    "order": 4,
+    "instruction": "تبل بمكعبات المرق والملح والفلفل الأسود والكمون."
+   },
+   {
+    "order": 5,
+    "instruction": "غطي الحلة وسيبها على أهدى نار 15 دقيقة لحد ما الأرز والعدس يستووا خالص."
+   },
+   {
+    "order": 6,
+    "instruction": "اطفي النار واغرف المجدرة في طبق التقديم وقدمها مع زبادي أو سلطة."
+   }
+  ],
+  "tips": [
+   "قلي البصل شرايح في زيت وفير لحد ما ياخد لون نحاسي، ورص نصه على وش المجدرة وهي في الطبق مش وهي على النار."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "ar-013"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-02T16:05:09.911Z",
+ "sources": [
+  "https://www.justfood.tv/وصفات/25172/طريقة-عمل-المجدرة"
+ ],
+ "coreIds": [
+  "lentils",
+  "rice",
+  "onion"
+ ],
+ "cuisine": "عالمي",
+ "dishType": "rice",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }

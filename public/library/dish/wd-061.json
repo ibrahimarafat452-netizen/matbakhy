@@ -1,164 +1,173 @@
 {
-  "id": "wd-061",
+ "id": "wd-061",
+ "name": "بيتزا خضار",
+ "recipe": {
   "name": "بيتزا خضار",
-  "recipe": {
-    "name": "بيتزا خضار",
-    "description": "عجينة بيتزا بصلصة وموزاريلا وخضار مشكّلة (فلفل وطماطم وبصل ومشروم وزيتون).",
-    "mealType": "lunch",
-    "dishType": "generic",
-    "servings": 4,
-    "prepTimeMinutes": 75,
-    "cookTimeMinutes": 25,
-    "totalTimeMinutes": 100,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "عجينة بيتزا",
-        "quantity": 480,
-        "unit": "g",
-        "ingredientType": "pantry",
-        "core": true,
-        "optional": false,
-        "substitute": "عيش فينو أو بلدي كقاعدة"
-      },
-      {
-        "name": "جبنة موتزاريلا مبشورة",
-        "quantity": 2,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "صلصة بيتزا",
-        "quantity": 1,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false,
-        "substitute": "صلصة طماطم مع شوية سكر"
-      },
-      {
-        "name": "فلفل أخضر شرايح",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "substitute": "فلفل ألوان"
-      },
-      {
-        "name": "طماطم شرايح",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "substitute": "طماطم مهروسة"
-      },
-      {
-        "name": "بصل شرايح رفيعة",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "substitute": "بصل أخضر"
-      },
-      {
-        "name": "فطر (مشروم) شرايح",
-        "quantity": 2,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false,
-        "substitute": "خضار تانية"
-      },
-      {
-        "name": "زيتون أسود شرايح",
-        "quantity": 1,
-        "unit": "cup",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": true
-      },
-      {
-        "name": "زيت زيتون",
-        "quantity": 2,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false,
-        "substitute": "زيت عادي"
-      },
-      {
-        "name": "أعشاب إيطالية مجففة",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "العجينة: كوبين ونص دقيق (300 جم) وملعقة صغيرة خميرة فورية وملعقة صغيرة سكر ونص ملعقة صغيرة ملح في وعاء، ضيف 3/4 كوب مية دافية (180 مل) ومعلقة كبيرة زيت واعجن 8 دقايق لحد ما العجينة تبقى ناعمة ومتطاعة ومش لازقة."
-      },
-      {
-        "order": 2,
-        "instruction": "غطّي الوعاء وسيبه في مكان دافي ساعة لحد ما حجم العجينة يتضاعف."
-      },
-      {
-        "order": 3,
-        "instruction": "الصلصة: حمّر فص ثوم مدقوق في معلقة زيت زيتون على نار هادية دقيقة، ضيف كوب صلصة البيتزا ونص ملعقة سكر ونص ملعقة أوريجانو ورشة ملح، وسيبها 10 دقايق لحد ما تتسبك."
-      },
-      {
-        "order": 4,
-        "instruction": "سخّن الفرن على 220 درجة قبل ما تحط الصينية بربع ساعة."
-      },
-      {
-        "order": 5,
-        "instruction": "افرد العجينة بالنشابة على سطح مرشوش دقيق لسمك نص سم على قد الصينية، وانقلها لصينية مدهونة زيت واعمل فيها ثقوب بالشوكة."
-      },
-      {
-        "order": 6,
-        "instruction": "وزّع الصلصة على العجينة وسيب حوالين الأطراف 2 سم فاضيين."
-      },
-      {
-        "order": 7,
-        "instruction": "نشّف شرايح الفلفل والطماطم والبصل والمشروم بفوطة مطبخ، ورشّهم على الوش مع الزيتون، ورش عليهم رشة ملح ومعلقة زيت زيتون."
-      },
-      {
-        "order": 8,
-        "instruction": "ادخلها الفرن 12 دقيقة، وبعدين رش الموزاريلا وارجعها 8 دقايق لحد ما الجبنة تدوب والأطراف تتحمر."
-      },
-      {
-        "order": 9,
-        "instruction": "طلعها ورش الأعشاب الإيطالية، وسيبها دقيقتين قبل التقطيع."
-      }
-    ],
-    "tips": [
-      "نشّف الفطر والطماطم بفوطة مطبخ قبل ما تفرشهم، عشان مياههم متبلّش وش البيتزا وتطلع مبلولة."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "wd-061"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-04T10:30:00.000Z",
-  "sources": [
-    "https://kitchen.sayidaty.net/node/10501/%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1"
-  ],
-  "coreIds": [
-    "custom:pizza_dough",
-    "mozzarella"
-  ],
-  "cuisine": "إيطالي",
+  "description": "عجينة بيتزا بصلصة وموزاريلا وخضار مشكّلة (فلفل وطماطم وبصل ومشروم وزيتون).",
+  "mealType": "lunch",
   "dishType": "generic",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "servings": 4,
+  "prepTimeMinutes": 75,
+  "cookTimeMinutes": 25,
+  "totalTimeMinutes": 100,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عجينة بيتزا",
+    "quantity": 480,
+    "unit": "g",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false,
+    "substitute": "عيش فينو أو بلدي كقاعدة"
+   },
+   {
+    "name": "جبنة موتزاريلا مبشورة",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "صلصة بيتزا",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false,
+    "substitute": "صلصة طماطم مع شوية سكر"
+   },
+   {
+    "name": "فلفل أخضر شرايح",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false,
+    "substitute": "فلفل ألوان"
+   },
+   {
+    "name": "طماطم شرايح",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false,
+    "substitute": "طماطم مهروسة"
+   },
+   {
+    "name": "بصل شرايح رفيعة",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false,
+    "substitute": "بصل أخضر"
+   },
+   {
+    "name": "فطر (مشروم) شرايح",
+    "quantity": 2,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false,
+    "substitute": "خضار تانية"
+   },
+   {
+    "name": "زيتون أسود شرايح",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "زيت زيتون",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false,
+    "substitute": "زيت عادي"
+   },
+   {
+    "name": "أعشاب إيطالية مجففة",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   },
+   {
+    "name": "دقيق",
+    "quantity": 1,
+    "unit": "cup",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "العجينة: كوبين ونص دقيق (300 جم) وملعقة صغيرة خميرة فورية وملعقة صغيرة سكر ونص ملعقة صغيرة ملح في وعاء، ضيف 3/4 كوب مية دافية (180 مل) ومعلقة كبيرة زيت واعجن 8 دقايق لحد ما العجينة تبقى ناعمة ومتطاعة ومش لازقة."
+   },
+   {
+    "order": 2,
+    "instruction": "غطّي الوعاء وسيبه في مكان دافي ساعة لحد ما حجم العجينة يتضاعف."
+   },
+   {
+    "order": 3,
+    "instruction": "الصلصة: حمّر فص ثوم مدقوق في معلقة زيت زيتون على نار هادية دقيقة، ضيف كوب صلصة البيتزا ونص ملعقة سكر ونص ملعقة أوريجانو ورشة ملح، وسيبها 10 دقايق لحد ما تتسبك."
+   },
+   {
+    "order": 4,
+    "instruction": "سخّن الفرن على 220 درجة قبل ما تحط الصينية بربع ساعة."
+   },
+   {
+    "order": 5,
+    "instruction": "افرد العجينة بالنشابة على سطح مرشوش دقيق لسمك نص سم على قد الصينية، وانقلها لصينية مدهونة زيت واعمل فيها ثقوب بالشوكة."
+   },
+   {
+    "order": 6,
+    "instruction": "وزّع الصلصة على العجينة وسيب حوالين الأطراف 2 سم فاضيين."
+   },
+   {
+    "order": 7,
+    "instruction": "نشّف شرايح الفلفل والطماطم والبصل والمشروم بفوطة مطبخ، ورشّهم على الوش مع الزيتون، ورش عليهم رشة ملح ومعلقة زيت زيتون."
+   },
+   {
+    "order": 8,
+    "instruction": "ادخلها الفرن 12 دقيقة، وبعدين رش الموزاريلا وارجعها 8 دقايق لحد ما الجبنة تدوب والأطراف تتحمر."
+   },
+   {
+    "order": 9,
+    "instruction": "طلعها ورش الأعشاب الإيطالية، وسيبها دقيقتين قبل التقطيع."
+   }
+  ],
+  "tips": [
+   "نشّف الفطر والطماطم بفوطة مطبخ قبل ما تفرشهم، عشان مياههم متبلّش وش البيتزا وتطلع مبلولة."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "wd-061"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-04T10:30:00.000Z",
+ "sources": [
+  "https://kitchen.sayidaty.net/node/10501/%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7-%D8%A8%D8%A7%D9%84%D8%AE%D8%B6%D8%A7%D8%B1"
+ ],
+ "coreIds": [
+  "custom:pizza_dough",
+  "mozzarella",
+  "flour"
+ ],
+ "cuisine": "إيطالي",
+ "dishType": "generic",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }
