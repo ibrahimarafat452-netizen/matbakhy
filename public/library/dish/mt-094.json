@@ -120,7 +120,7 @@
   ],
   "dishType": "pasta",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

@@ -136,7 +136,7 @@
   "addedAt": "2026-12-05T13:36:16Z",
   "dishType": "legumes",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

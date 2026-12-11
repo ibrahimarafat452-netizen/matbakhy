@@ -212,7 +212,7 @@
   "cuisine": "سعودي",
   "dishType": "rice",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

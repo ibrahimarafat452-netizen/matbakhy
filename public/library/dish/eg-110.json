@@ -146,7 +146,7 @@
   "cuisine": "مصري",
   "dishType": "stew",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

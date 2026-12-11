@@ -175,7 +175,7 @@
   "cuisine": "مصري",
   "dishType": "fish",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

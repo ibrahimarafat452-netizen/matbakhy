@@ -131,7 +131,7 @@
   ],
   "dishType": "sandwich",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

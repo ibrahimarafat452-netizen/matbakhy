@@ -175,7 +175,7 @@
   "cuisine": "جنوب أفريقي",
   "dishType": "stew",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

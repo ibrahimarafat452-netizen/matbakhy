@@ -219,7 +219,7 @@
   "cuisine": "لاتيني",
   "dishType": "rice",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

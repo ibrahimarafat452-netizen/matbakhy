@@ -44,7 +44,7 @@ export function tasteRank(cuisine?: string): number {
  *  without; everything else can be swapped or left out. A curated defIds list used to override this and let a base go
  *  missing - «أرز جولوف» asked for فراخ and «محشي طماطم بالرز» asked for رز - so the rule is the only source now. */
 export const defOf = (e: LibraryIndexEntry): string[] => {
-  const rule = e.coreIds.filter((i) => cat.has(i) && isDefining(e, i));
+  const rule = e.coreIds.filter((i) => isDefining(e, i)); // an id the catalog does not know still counts: never guess it away
   // a hand-written id may add protection (a custom ingredient, a dish the catalog does not know), never remove it
   const tagged = (e.defIds ?? []).filter((i) => e.coreIds.includes(i) && !rule.includes(i));
   return [...rule, ...tagged];

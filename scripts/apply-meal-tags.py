@@ -50,6 +50,20 @@ def fits(meal: str, dish_type: str | None) -> bool:
     return rank is not None and rank <= COURSE_MAX
 
 
+_PRIMARY: dict[str, str | None] = {}
+
+
+def recipe_meal(dish_id: str) -> str | None:
+    """The meal the dish file itself calls its own (recipe.mealType), read once per dish."""
+    if dish_id not in _PRIMARY:
+        path = DISH_DIR / f"{dish_id}.json"
+        try:
+            _PRIMARY[dish_id] = (json.loads(path.read_text(encoding="utf-8")).get("recipe") or {}).get("mealType")
+        except Exception:
+            _PRIMARY[dish_id] = None
+    return _PRIMARY[dish_id]
+
+
 def added_meals(tags: list[str], dish_type: str | None) -> list[str]:
     if not any(m in MEALS for m in tags):
         return []
@@ -73,7 +87,12 @@ def main() -> int:
         add = added_meals(tags, entry.get("dishType"))
         if not add:
             continue
-        new = sorted(set(tags) | set(add))
+        merged = set(tags) | set(add)
+        # the dish's own primary meal stays first (the dish file's recipe.mealType, else the order it already had): the
+        # first tag is what the app shows as the dish's meal, so sorting alphabetically put «dinner» in front of «lunch»
+        primary = recipe_meal(entry["id"])
+        new = ([primary] if primary in merged else []) + [m for m in MEALS if m in merged and m != primary] + \
+              [t for t in tags if t in merged and t != primary and t not in MEALS]
         changed.append((entry["id"], entry["name"], tuple(tags), tuple(new)))
         entry["mealTypes"] = new
 
@@ -86,6 +105,26 @@ def main() -> int:
         dish["mealTypes"] = list(new)
         if not dry:
             path.write_text(json.dumps(dish, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # the first tag is the meal the app shows, so every list keeps the dish's own meal in front (a plain sort put dinner first)
+    reordered = 0
+    for entry in index:
+        tags = list(entry.get("mealTypes") or [])
+        if len(tags) < 2:
+            continue
+        primary = recipe_meal(entry["id"])
+        new = ([primary] if primary in tags else []) + [m for m in MEALS if m in tags and m != primary] + \
+              [t for t in tags if t != primary and t not in MEALS]
+        if new == tags:
+            continue
+        reordered += 1
+        entry["mealTypes"] = new
+        path = DISH_DIR / f"{entry['id']}.json"
+        if path.exists() and not dry:
+            dish = json.loads(path.read_text(encoding="utf-8"))
+            dish["mealTypes"] = new
+            path.write_text(json.dumps(dish, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"reordered: {reordered} dishes")
 
     if not dry:
         INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

@@ -279,7 +279,7 @@
   "cuisine": "عالمي",
   "dishType": "stew",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

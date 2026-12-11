@@ -121,8 +121,8 @@
   "dishType": "fish",
   "mealTypes": [
     "breakfast",
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ],
   "curingDays": [
     10,

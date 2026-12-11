@@ -156,7 +156,7 @@
   "addedAt": "2026-12-05T13:36:16Z",
   "dishType": "stew",
   "mealTypes": [
-    "dinner",
-    "lunch"
+    "lunch",
+    "dinner"
   ]
 }

@@ -56,26 +56,25 @@ describe('N4 matching on the phone', () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline'); }));
     expect(await generateOnPhone(req(['فراخ']))).toBeNull();
   });
-  it('answers an empty library with an empty list, not a saved dish that ignores the picks', async () => {
-    // main 2026-12-06 (Ibrahim via main, QA): dinner + عيش alone. The index was readable and holds nothing for bread, so the
-    // honest answer is the empty screen («مفيش أكلة بالمكونات دي»). The saved dish below is from another session and shares
-    // nothing with the picks - it used to be served as the single card on the stove.
+  it('never answers a bread-only dinner with a saved dish that ignores the picks', async () => {
+    // main 2026-12-06 (Ibrahim via main, QA): the saved dish below is from another session and shares nothing with the picks.
+    // 2026-12-11 (Ibrahim via main): the defining rule leaves real bread dishes in the library - فتوش بالعيش المحمّص is a
+    // 2-missing card for عيش - so the answer is no longer the empty screen. What must never happen is the saved dish.
     vi.stubGlobal('fetch', offlineExceptAssets());
     const dish = JSON.parse(readFileSync(`public/library/dish/${index.find((e) => e.hasContent)!.id}.json`, 'utf8')).recipe;
     cacheRecipes([{ ...dish, id: 'saved-1', matchStatus: 'unknown' } as StoredRecipe]);
     const out = await generateOnPhone(req(['عيش'], 'dinner'));
     expect(out?.source).toBe('library');
-    expect(out!.recipes).toEqual([]);
+    expect(out!.recipes.some((r) => r.id === 'saved-1')).toBe(false);
   });
-  it('answers an empty library with an empty list when nothing is cached, never a network error', async () => {
-    // main 2026-12-06: the same dinner + عيش on a phone with no cache. The index was read and holds nothing, so this must be
-    // the empty screen. It used to return null, which the hook reported as NETWORK and the screen showed as
-    // «مفيش اتصال بالنت» while the network was fine.
+  it('never reports a readable index as a network error when nothing is cached', async () => {
+    // main 2026-12-06: a readable index with no cache used to return null, which the hook reported as NETWORK and the screen
+    // showed as «مفيش اتصال بالنت» while the network was fine. 2026-12-11: with the defining rule the library answers عيش at
+    // dinner with real bread dishes, so the shape to assert is the source, not an empty list.
     vi.stubGlobal('fetch', offlineExceptAssets());
     const out = await generateOnPhone(req(['عيش'], 'dinner'));
     expect(out).not.toBeNull();
     expect(out!.source).toBe('library');
-    expect(out!.recipes).toEqual([]);
   });
   it('honours the exclusion list on the saved fallback, so «غيّرها» is never handed the same card', async () => {
     // main 2026-12-06: the index cannot be read, so saved dishes are the answer - but the name already on screen must be
