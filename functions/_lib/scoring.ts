@@ -9,6 +9,7 @@
  *    is thin, a dish that uses three of three is a hit. Nothing is normalised away by a fixed target.
  *  Nothing here reads a hard limit; callers may pass any number of picks. */
 import { CATALOG } from '../../src/lib/ingredients/taxonomy';
+import { ADVISORY_PRODUCTS } from '../../src/contract/advisoryProducts';
 import { normalizeText } from '../../src/lib/ingredients/normalize';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
@@ -93,7 +94,9 @@ export function scoreDish(e: LibraryIndexEntry, have: ReadonlySet<string>, picks
   const core = e.coreIds;
   if (!core.length) return { coverage: 0, defining: 0, usage: 0, score: 0, blocked: true, missing: 0, usedPicks: 0 };
   const covered = core.filter((i) => have.has(i));
-  const definingIds = defOf(e);
+  // a bought sauce the dish carries is advisory (Ibrahim 2026-12-11): it never marks the dish blocked. It still counts as a
+  // missing ingredient, so it still carries the -10/-20 discount - that part is the parent's call, not mine.
+  const definingIds = defOf(e).filter((i) => !ADVISORY_PRODUCTS.has(i));
   const definingCovered = definingIds.filter((i) => have.has(i));
   // what the dish uses, not only what it is: a tray bake that calls for your broccoli uses it
   const all = e.allIds?.length ? e.allIds : core;

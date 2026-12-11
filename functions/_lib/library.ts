@@ -15,7 +15,9 @@ import { DESSERTS_IN_MEALS, isDessertDish } from '../../src/lib/library/dessertR
 import { courseRank, iconRank } from '../../src/lib/library/mealFit';
 import { economyOk } from '../../src/lib/library/economy';
 import { healthConditionText, healthVerdict, healthyEnough } from '../../src/lib/library/healthVerdict';
-import { SAUCE_BASES } from '../../src/contract/sauceBases';
+import { DERIVED_BASES } from '../../src/contract/derivations';
+import { ADVISORY_PRODUCTS } from '../../src/contract/advisoryProducts';
+import { PRODUCT_NAMES } from '../../src/contract/productAliases';
 import { GENERIC_STANDINS } from '../../src/contract/genericStandins';
 import type { Env, KV } from './types';
 
@@ -114,7 +116,9 @@ export const EXTRA_NAMES: Readonly<Record<string, string>> = {
   turkey: 'ديك رومي', nori: 'ورق نوري', salmon: 'سلمون', artichoke: 'خرشوف', puff_pastry: 'عجينة مورقة (بف باستري)', cashew: 'كاجو', sushi_rice: 'أرز سوشي',
   lamb_ribs: 'ريش ضاني', mokhasi: 'مخاصي', beetroot: 'بنجر', green_fava: 'فول أخضر', crab_sticks: 'كراب ستيك (عيدان كابوريا)', lamb_leg: 'فخذة ضاني',
 };
-const nameOfId = (id: string): string => getById(id)?.nameAr || EXTRA_NAMES[id] || (id.startsWith('custom:') ? id.slice(7) : '');
+// A bought product the library carries has a real Arabic name (src/contract/productAliases.ts), so the card says «ناقصك
+// كيمتشي» instead of showing a Latin id (Ibrahim 2026-12-11 via main: the missing product is named on the card).
+const nameOfId = (id: string): string => getById(id)?.nameAr || EXTRA_NAMES[id] || PRODUCT_NAMES[id] || (id.startsWith('custom:') ? id.slice(7) : '');
 /** A pick also counts as its family for finding dishes: tilapia is a fish pick, beef a lamb pick (the card then names the swap). */
 export const expandPicks = (keys: string[]): Set<string> => new Set(keys.flatMap((k) => [k, ...familyOf(k)]));
 /** What the cook has that can stand in for a missing id: the dish's own reviewed swap first, else a same-family item. */
@@ -151,7 +155,7 @@ export const haveFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): Readon
   // A home-made sauce the dish carries is here when its bases are (Ibrahim 2026-12-11, via main): the cook who has milk and
   // flour can make the بشاميل, so the dish is not missing it. One map in src/contract/sauceBases.ts, data only.
   for (const id of e.coreIds) {
-    const bases = SAUCE_BASES[id];
+    const bases = DERIVED_BASES[id];
     if (!bases || (out ?? have).has(id)) continue;
     if (bases.every((b) => (out ?? have).has(b))) { out = out ?? new Set(have); out.add(id); }
   }
@@ -184,7 +188,8 @@ export const missingList = (e: LibraryIndexEntry, have: ReadonlySet<string>): { 
  *  reasons a dish is hidden. */
 export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): boolean => {
   const h = haveFor(e, have);
-  return !anyOfOk(e, h) || defOf(e).some((id) => !h.has(id) && !standinFor(e, id, have));
+  // a bought sauce is advisory, never blocking (Ibrahim 2026-12-11): the dish shows and the card names it as missing
+  return !anyOfOk(e, h) || defOf(e).some((id) => !h.has(id) && !standinFor(e, id, have) && !ADVISORY_PRODUCTS.has(id));
 };
 /** 0 ready, 1 missing 1-2, 2 missing 3+. */
 export const zoneOf = (n: number): 0 | 1 | 2 => (n === 0 ? 0 : n <= 2 ? 1 : 2);
