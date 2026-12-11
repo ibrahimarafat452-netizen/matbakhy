@@ -14,13 +14,16 @@ import type { LibraryIndexEntry } from '../../src/contract/library';
 
 const cat = new Map(CATALOG.map((c) => [c.id, c]));
 
+/** The name with the definite article dropped from every word, so «الفول السوداني» still matches «فول سوداني».
+ *  Comparing the raw strings missed every title written with «ال» on each word (Ibrahim 11 Dec 2026 via main). */
+const bare = (s: string): string => normalizeText(s).split(' ').map((w) => (w.length > 3 && w.startsWith('ال') ? w.slice(2) : w)).join(' ');
 const inTitle = (name: string, id: string): boolean => {
   const c = cat.get(id);
   if (!c) return false;
-  const t = normalizeText(name);
+  const t = bare(name);
   return [c.nameAr, ...c.aliases].some((w) => {
-    const n = normalizeText(w);
-    return n.length >= 3 && t.includes(n.startsWith('ال') ? n.slice(2) : n);
+    const n = bare(w);
+    return n.length >= 3 && t.includes(n);
   });
 };
 
@@ -36,8 +39,11 @@ export function tasteRank(cuisine?: string): number {
   return ARAB.has(cuisine) ? 1 : 0;
 }
 
-/** The dish's defining ids: the tagged set, else (live dishes) the protein, starch or named food among its core. */
-export const defOf = (e: LibraryIndexEntry): string[] => (e.defIds?.length ? e.defIds : e.coreIds.filter((i) => isDefining(e, i)));
+/** The dish's defining ids, computed and never hand-written: the protein, the starchy base, and anything the dish's own
+ *  name says it is made of. Ibrahim's rule (11 Dec 2026, via main): the defining part is what the dish cannot be made
+ *  without; everything else can be swapped or left out. A curated defIds list used to override this and let a base go
+ *  missing - «أرز جولوف» asked for فراخ and «محشي طماطم بالرز» asked for رز - so the rule is the only source now. */
+export const defOf = (e: LibraryIndexEntry): string[] => e.coreIds.filter((i) => isDefining(e, i));
 
 export function isDefining(e: LibraryIndexEntry, id: string): boolean {
   const c = cat.get(id);

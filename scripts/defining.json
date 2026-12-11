@@ -10,7 +10,7 @@
    "minced_beef",
    "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "af-002": {
   "name": "مسمن (فطير مغربي)",
@@ -22,9 +22,9 @@
   ],
   "def": [
    "flour",
-   "ghee"
+   "semolina"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "af-003": {
   "name": "شوربة فريك جزائرية",
@@ -34,9 +34,11 @@
    "chickpeas"
   ],
   "def": [
-   "freekeh"
+   "freekeh",
+   "beef",
+   "chickpeas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-004": {
   "name": "بريك تونسي",
@@ -48,9 +50,10 @@
   ],
   "def": [
    "samosa_dough",
-   "eggs"
+   "eggs",
+   "tuna"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "af-005": {
   "name": "مكرونة تونسية حارة بالدجاج",
@@ -64,7 +67,7 @@
    "pasta",
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-006": {
   "name": "لوبيا بيضاء بالزيت",
@@ -76,7 +79,7 @@
   "def": [
    "white_beans"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "af-007": {
   "name": "مسفوف (كسكس حلو)",
@@ -88,7 +91,7 @@
   "def": [
    "couscous"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-008": {
   "name": "أرز جولوف",
@@ -98,9 +101,10 @@
    "chicken"
   ],
   "def": [
-   "rice"
+   "rice",
+   "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-009": {
   "name": "دجاج ياسا",
@@ -112,7 +116,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-010": {
   "name": "مافيه (يخنة الفول السوداني)",
@@ -121,10 +125,10 @@
    "peanuts"
   ],
   "def": [
-   "peanuts",
-   "chicken"
+   "chicken",
+   "peanuts"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "af-011": {
   "name": "سويا (أسياخ اللحم النيجيرية)",
@@ -135,7 +139,7 @@
   "def": [
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-012": {
   "name": "شوربة الفول السوداني الغانية",
@@ -144,9 +148,10 @@
    "chicken"
   ],
   "def": [
-   "peanuts"
+   "peanuts",
+   "chicken"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "af-013": {
   "name": "ميسير وات (عدس إثيوبي)",
@@ -158,7 +163,7 @@
   "def": [
    "lentils"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-014": {
   "name": "دورو وات (دجاج إثيوبي)",
@@ -168,9 +173,10 @@
    "eggs"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-015": {
   "name": "بيلاو شرق أفريقي",
@@ -183,7 +189,7 @@
    "rice",
    "beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "af-016": {
   "name": "بوبوتي",
@@ -195,9 +201,10 @@
   ],
   "def": [
    "minced_beef",
-   "eggs"
+   "eggs",
+   "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "af-017": {
   "name": "دجاج بيري بيري",
@@ -210,7 +217,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "af-018": {
   "name": "تشاكالاكا",
@@ -218,13 +225,12 @@
    "pepper",
    "tomato",
    "carrot",
-   "green_beans"
+   "white_beans"
   ],
   "def": [
-   "pepper",
-   "carrot"
+   "white_beans"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "ar-001": {
   "name": "حمص بالطحينة",
@@ -237,7 +243,7 @@
    "chickpeas",
    "tahini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-002": {
   "name": "متبل باذنجان",
@@ -250,7 +256,7 @@
   "def": [
    "eggplant"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-003": {
   "name": "بابا غنوج",
@@ -259,11 +265,8 @@
    "tahini",
    "pepper"
   ],
-  "def": [
-   "eggplant",
-   "tahini"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "ar-004": {
   "name": "فتوش",
@@ -274,10 +277,9 @@
    "sumac"
   ],
   "def": [
-   "bread",
-   "cucumber"
+   "bread"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "ar-005": {
   "name": "تبولة",
@@ -287,9 +289,9 @@
    "tomato"
   ],
   "def": [
-   "parsley"
+   "bulgur"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "ar-006": {
   "name": "كبة مقلية",
@@ -302,7 +304,7 @@
    "bulgur",
    "minced_beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-007": {
   "name": "كبة لبنية",
@@ -313,10 +315,9 @@
   ],
   "def": [
    "bulgur",
-   "minced_beef",
-   "yogurt"
+   "minced_beef"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "ar-008": {
   "name": "منسف أردني",
@@ -330,7 +331,7 @@
    "beef",
    "rice"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-009": {
   "name": "مقلوبة بالدجاج",
@@ -341,9 +342,10 @@
    "potato"
   ],
   "def": [
+   "rice",
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-010": {
   "name": "مسخن فلسطيني",
@@ -356,7 +358,7 @@
    "chicken",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-011": {
   "name": "كوسا باللبن",
@@ -367,9 +369,9 @@
   ],
   "def": [
    "zucchini",
-   "yogurt"
+   "minced_beef"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "ar-012": {
   "name": "يبرق نباتي (ورق عنب بالزيت)",
@@ -379,9 +381,10 @@
    "parsley"
   ],
   "def": [
-   "grape_leaves"
+   "grape_leaves",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-013": {
   "name": "مجدرة",
@@ -393,7 +396,7 @@
    "lentils",
    "rice"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-014": {
   "name": "مكدوس باذنجان",
@@ -406,7 +409,7 @@
   "def": [
    "eggplant"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-015": {
   "name": "فول شامي",
@@ -418,7 +421,7 @@
   "def": [
    "fava"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-016": {
   "name": "فلافل شامية بالحمص",
@@ -430,7 +433,7 @@
   "def": [
    "chickpeas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-017": {
   "name": "مناقيش زعتر",
@@ -440,9 +443,10 @@
    "olive_oil"
   ],
   "def": [
+   "flour",
    "thyme"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-018": {
   "name": "صفيحة لحمة",
@@ -455,7 +459,7 @@
    "flour",
    "minced_beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-019": {
   "name": "كبسة دجاج",
@@ -465,9 +469,10 @@
    "spices"
   ],
   "def": [
+   "rice",
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-020": {
   "name": "كبسة لحمة",
@@ -480,7 +485,7 @@
    "rice",
    "lamb"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-021": {
   "name": "مندي دجاج",
@@ -491,9 +496,11 @@
    "custom:dried_lime"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice",
+   "custom:dried_lime"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-022": {
   "name": "برياني دجاج",
@@ -504,9 +511,10 @@
    "yogurt"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-023": {
   "name": "ماجبوس لحمة",
@@ -517,9 +525,10 @@
   ],
   "def": [
    "lamb",
-   "rice"
+   "rice",
+   "custom:dried_lime"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-024": {
   "name": "جريش",
@@ -529,9 +538,10 @@
    "milk"
   ],
   "def": [
-   "wheat"
+   "wheat",
+   "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-025": {
   "name": "هريس",
@@ -544,7 +554,7 @@
    "wheat",
    "beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-026": {
   "name": "مرقوق",
@@ -560,7 +570,7 @@
    "beef",
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-027": {
   "name": "ثريد",
@@ -575,7 +585,7 @@
    "lamb",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-028": {
   "name": "طاجن لحم بالبرقوق",
@@ -586,9 +596,10 @@
   ],
   "def": [
    "beef",
-   "prunes"
+   "prunes",
+   "chickpeas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-029": {
   "name": "طاجن دجاج بالزيتون والليمون المخلل",
@@ -598,7 +609,7 @@
   "def": [
    "chicken"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "ar-030": {
   "name": "كسكس بالخضار",
@@ -611,7 +622,7 @@
   "def": [
    "couscous"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-031": {
   "name": "بسطيلة",
@@ -623,9 +634,10 @@
   ],
   "def": [
    "chicken",
-   "phyllo"
+   "phyllo",
+   "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-032": {
   "name": "حريرة",
@@ -636,9 +648,11 @@
    "pasta"
   ],
   "def": [
-   "lentils"
+   "lentils",
+   "chickpeas",
+   "pasta"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "ar-033": {
   "name": "زعلوك",
@@ -648,10 +662,8 @@
    "garlic",
    "olive_oil"
   ],
-  "def": [
-   "eggplant"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "ar-034": {
   "name": "مرقاز بالبيض",
@@ -662,10 +674,10 @@
    "chili"
   ],
   "def": [
-   "eggs",
-   "sujuk"
+   "sujuk",
+   "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "ar-035": {
   "name": "فول مغربي بالكمون",
@@ -678,7 +690,7 @@
   "def": [
    "fava"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "ar-036": {
   "name": "بغرير",
@@ -689,9 +701,11 @@
    "eggs"
   ],
   "def": [
-   "semolina"
+   "semolina",
+   "flour",
+   "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "ar-037": {
   "name": "حرشة",
@@ -703,7 +717,7 @@
   "def": [
    "semolina"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-038": {
   "name": "شباكية",
@@ -716,7 +730,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "ar-039": {
   "name": "كعك تمر",
@@ -727,9 +741,10 @@
    "spices"
   ],
   "def": [
+   "flour",
    "dates"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "ar-040": {
   "name": "معصوب",
@@ -740,10 +755,9 @@
    "honey"
   ],
   "def": [
-   "bread",
-   "banana"
+   "bread"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-001": {
   "name": "كشري",
@@ -754,9 +768,10 @@
   ],
   "def": [
    "lentils",
-   "rice"
+   "rice",
+   "pasta"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-002": {
   "name": "طعمية",
@@ -769,7 +784,7 @@
   "def": [
    "fava"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-003": {
   "name": "فول مدمس",
@@ -781,7 +796,7 @@
   "def": [
    "fava"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-004": {
   "name": "فول إسكندراني",
@@ -793,7 +808,7 @@
   "def": [
    "fava"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-005": {
   "name": "فول بالزيت الحار",
@@ -803,10 +818,9 @@
    "garlic"
   ],
   "def": [
-   "fava",
-   "oil"
+   "fava"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-006": {
   "name": "فول بالزبدة",
@@ -818,7 +832,7 @@
   "def": [
    "fava"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "eg-007": {
   "name": "فول بالطماطم والكزبرة",
@@ -831,7 +845,7 @@
    "fava",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-008": {
   "name": "فول بالحمص",
@@ -843,18 +857,17 @@
    "fava",
    "chickpeas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-009": {
   "name": "فول نابت",
   "core": [
-   "fava",
-   "cumin"
+   "fava"
   ],
   "def": [
    "fava"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-010": {
   "name": "بصارة",
@@ -868,7 +881,7 @@
   "def": [
    "fava"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-011": {
   "name": "ملوخية",
@@ -880,9 +893,10 @@
    "ghee"
   ],
   "def": [
-   "molokhia"
+   "molokhia",
+   "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-012": {
   "name": "ملوخية بالأرانب",
@@ -897,7 +911,7 @@
    "rabbit",
    "molokhia"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-013": {
   "name": "محشي كرنب",
@@ -910,9 +924,10 @@
    "tomato_paste"
   ],
   "def": [
-   "cabbage"
+   "cabbage",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-014": {
   "name": "محشي كوسا",
@@ -921,9 +936,10 @@
    "rice"
   ],
   "def": [
-   "zucchini"
+   "zucchini",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-015": {
   "name": "محشي ورق عنب",
@@ -935,9 +951,10 @@
    "fresh_coriander"
   ],
   "def": [
-   "grape_leaves"
+   "grape_leaves",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-016": {
   "name": "محشي باذنجان",
@@ -948,9 +965,10 @@
    "dill"
   ],
   "def": [
-   "eggplant"
+   "eggplant",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-017": {
   "name": "محشي فلفل",
@@ -961,9 +979,10 @@
    "dill"
   ],
   "def": [
-   "pepper"
+   "pepper",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-018": {
   "name": "مسقعة",
@@ -973,10 +992,8 @@
    "garlic",
    "potato"
   ],
-  "def": [
-   "eggplant"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "eg-019": {
   "name": "بامية باللحمة",
@@ -988,7 +1005,7 @@
    "okra",
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-020": {
   "name": "بامية بالصلصة",
@@ -1000,7 +1017,7 @@
   "def": [
    "okra"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "eg-021": {
   "name": "فتة بالخل والثوم",
@@ -1013,9 +1030,10 @@
   ],
   "def": [
    "rice",
-   "bread"
+   "bread",
+   "beef"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-022": {
   "name": "كوارع",
@@ -1027,7 +1045,7 @@
   "def": [
    "trotters"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-023": {
   "name": "شوربة كوارع",
@@ -1037,7 +1055,7 @@
   "def": [
    "trotters"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-024": {
   "name": "ممبار",
@@ -1048,9 +1066,10 @@
    "dill"
   ],
   "def": [
-   "mumbar"
+   "mumbar",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-025": {
   "name": "رقاق باللحمة",
@@ -1063,7 +1082,7 @@
    "roqaq",
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-026": {
   "name": "رقاق بالقشطة",
@@ -1077,7 +1096,7 @@
    "roqaq",
    "cream"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-027": {
   "name": "حواوشي",
@@ -1089,7 +1108,7 @@
    "minced_beef",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-028": {
   "name": "كبدة إسكندراني",
@@ -1102,7 +1121,7 @@
   "def": [
    "liver"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-029": {
   "name": "كبدة فراخ",
@@ -1114,7 +1133,7 @@
   "def": [
    "liver"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-030": {
   "name": "سجق بالصلصة",
@@ -1125,7 +1144,7 @@
   "def": [
    "sujuk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-031": {
   "name": "كفتة بالطاسة",
@@ -1137,7 +1156,7 @@
   "def": [
    "minced_beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-032": {
   "name": "كفتة رز",
@@ -1150,7 +1169,7 @@
    "rice",
    "minced_beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-033": {
   "name": "كفتة بطاطس",
@@ -1160,9 +1179,10 @@
    "breadcrumbs"
   ],
   "def": [
-   "potato"
+   "potato",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-034": {
   "name": "كفتة جمبري دمياطية",
@@ -1172,9 +1192,10 @@
    "fresh_coriander"
   ],
   "def": [
-   "shrimp"
+   "shrimp",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-035": {
   "name": "شاورما فراخ",
@@ -1186,7 +1207,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-036": {
   "name": "شاورما لحمة",
@@ -1199,7 +1220,7 @@
   "def": [
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-037": {
   "name": "فراخ مشوية",
@@ -1211,7 +1232,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-038": {
   "name": "فراخ بانية",
@@ -1222,9 +1243,11 @@
    "flour"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "eggs",
+   "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-039": {
   "name": "فراخ محشية",
@@ -1235,9 +1258,10 @@
    "spices"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-040": {
   "name": "بط محشي",
@@ -1250,7 +1274,7 @@
    "duck",
    "rice"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-041": {
   "name": "حمام محشي",
@@ -1259,9 +1283,10 @@
    "freekeh"
   ],
   "def": [
-   "pigeon"
+   "pigeon",
+   "freekeh"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-042": {
   "name": "طاجن عكاوي",
@@ -1271,7 +1296,7 @@
   "def": [
    "oxtail"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-043": {
   "name": "طاجن لحمة بالبصل",
@@ -1283,7 +1308,7 @@
    "beef",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-044": {
   "name": "طاجن كبدة",
@@ -1294,7 +1319,7 @@
   "def": [
    "liver"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-045": {
   "name": "مكرونة بشاميل",
@@ -1306,9 +1331,10 @@
   ],
   "def": [
    "pasta",
-   "milk"
+   "minced_beef",
+   "flour"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-046": {
   "name": "مكرونة بالصلصة",
@@ -1321,7 +1347,7 @@
   "def": [
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-047": {
   "name": "مكرونة فرن بالفراخ",
@@ -1333,9 +1359,10 @@
   ],
   "def": [
    "pasta",
-   "chicken"
+   "chicken",
+   "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-048": {
   "name": "روز معمر",
@@ -1345,10 +1372,9 @@
    "cream"
   ],
   "def": [
-   "rice",
-   "milk"
+   "rice"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "eg-049": {
   "name": "قلقاس",
@@ -1360,7 +1386,7 @@
   "def": [
    "taro"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-050": {
   "name": "جلاش باللحمة المفرومة",
@@ -1372,7 +1398,7 @@
    "phyllo",
    "minced_beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-051": {
   "name": "سمك مقلي",
@@ -1382,9 +1408,10 @@
    "cumin"
   ],
   "def": [
-   "fish"
+   "fish",
+   "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-052": {
   "name": "سمك صنية",
@@ -1396,7 +1423,7 @@
   "def": [
    "fish"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-053": {
   "name": "صيادية",
@@ -1409,7 +1436,7 @@
    "fish",
    "rice"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-054": {
   "name": "سمك سنجاري",
@@ -1420,7 +1447,7 @@
   "def": [
    "fish"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-055": {
   "name": "جمبري بالصلصة",
@@ -1431,7 +1458,7 @@
   "def": [
    "shrimp"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-056": {
   "name": "رنجة",
@@ -1442,7 +1469,7 @@
   "def": [
    "renga"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-057": {
   "name": "شكشوكة مصرية",
@@ -1452,10 +1479,9 @@
    "pepper"
   ],
   "def": [
-   "eggs",
-   "tomato"
+   "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-058": {
   "name": "بيض بالبسطرمة",
@@ -1467,7 +1493,7 @@
    "eggs",
    "basturma"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-059": {
   "name": "بيض بالسجق",
@@ -1479,19 +1505,18 @@
    "eggs",
    "sujuk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-060": {
   "name": "عجة",
   "core": [
    "eggs",
-   "parsley",
-   "flour"
+   "parsley"
   ],
   "def": [
    "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-061": {
   "name": "فول بالبيض",
@@ -1504,7 +1529,7 @@
    "fava",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-062": {
   "name": "طاجن فول بالبيض",
@@ -1516,7 +1541,7 @@
    "fava",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-063": {
   "name": "أومليت بالخضار",
@@ -1527,7 +1552,7 @@
   "def": [
    "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-064": {
   "name": "كشري أصفر إسكندراني",
@@ -1539,9 +1564,10 @@
   ],
   "def": [
    "rice",
-   "lentils"
+   "lentils",
+   "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-065": {
   "name": "كشري دمياطي",
@@ -1555,9 +1581,10 @@
   ],
   "def": [
    "rice",
+   "eggs",
    "lentils"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-066": {
   "name": "كشري بالجمبري",
@@ -1569,9 +1596,13 @@
    "pasta"
   ],
   "def": [
-   "shrimp"
+   "rice",
+   "lentils",
+   "shrimp",
+   "pasta",
+   "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-067": {
   "name": "شوربة عدس",
@@ -1583,7 +1614,7 @@
   "def": [
    "lentils"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-068": {
   "name": "شوربة مج",
@@ -1594,7 +1625,7 @@
   "def": [
    "lentils"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-069": {
   "name": "شوربة لسان عصفور",
@@ -1605,7 +1636,7 @@
   "def": [
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-070": {
   "name": "شوربة فراخ",
@@ -1615,9 +1646,10 @@
    "carrot"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-071": {
   "name": "شوربة خضار",
@@ -1627,11 +1659,8 @@
    "zucchini",
    "green_beans"
   ],
-  "def": [
-   "potato",
-   "carrot"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "eg-072": {
   "name": "كشك مصري",
@@ -1642,7 +1671,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-073": {
   "name": "عصيدة",
@@ -1654,7 +1683,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-074": {
   "name": "بليلة",
@@ -1665,7 +1694,7 @@
   "def": [
    "wheat"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-075": {
   "name": "عاشوراء",
@@ -1677,7 +1706,7 @@
   "def": [
    "wheat"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-076": {
   "name": "أم علي",
@@ -1687,10 +1716,9 @@
    "mixed_nuts"
   ],
   "def": [
-   "phyllo",
-   "milk"
+   "phyllo"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "eg-077": {
   "name": "أم علي بالرقاق",
@@ -1702,7 +1730,7 @@
   "def": [
    "roqaq"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-078": {
   "name": "كنافة",
@@ -1714,7 +1742,7 @@
   "def": [
    "kunafa"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-079": {
   "name": "كنافة بالقشطة",
@@ -1727,7 +1755,7 @@
    "kunafa",
    "cream"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-080": {
   "name": "بسبوسة",
@@ -1738,7 +1766,7 @@
   "def": [
    "semolina"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-081": {
   "name": "بلح الشام",
@@ -1751,7 +1779,7 @@
    "flour",
    "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-082": {
   "name": "زلابية",
@@ -1761,9 +1789,10 @@
    "oil"
   ],
   "def": [
-   "flour"
+   "flour",
+   "custom:custard"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-083": {
   "name": "قطايف",
@@ -1776,7 +1805,7 @@
    "flour",
    "semolina"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-084": {
   "name": "رز بلبن",
@@ -1785,9 +1814,10 @@
    "milk"
   ],
   "def": [
+   "rice",
    "milk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-085": {
   "name": "مهلبية",
@@ -1795,11 +1825,8 @@
    "milk",
    "cornstarch"
   ],
-  "def": [
-   "milk",
-   "cornstarch"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "eg-086": {
   "name": "مهلبية قمر الدين",
@@ -1810,7 +1837,7 @@
   "def": [
    "qamar_el_din"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-087": {
   "name": "لقمة القاضي",
@@ -1822,7 +1849,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-088": {
   "name": "جلاش بالمكسرات",
@@ -1835,7 +1862,7 @@
    "phyllo",
    "mixed_nuts"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-089": {
   "name": "بقلاوة",
@@ -1847,7 +1874,7 @@
   "def": [
    "phyllo"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-090": {
   "name": "سوابع زينب",
@@ -1860,7 +1887,7 @@
    "flour",
    "semolina"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-091": {
   "name": "فطير مشلتت",
@@ -1872,7 +1899,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-092": {
   "name": "عيش شمسي",
@@ -1882,10 +1909,9 @@
    "bran"
   ],
   "def": [
-   "flour",
-   "yeast"
+   "flour"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "eg-093": {
   "name": "عيش بلدي",
@@ -1895,10 +1921,9 @@
    "water"
   ],
   "def": [
-   "flour",
-   "yeast"
+   "flour"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "eg-094": {
   "name": "بطاطس محمرة بالكمون",
@@ -1910,7 +1935,7 @@
   "def": [
    "potato"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "eg-095": {
   "name": "باذنجان مقلي بالثوم والخل",
@@ -1922,7 +1947,7 @@
   "def": [
    "eggplant"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "eg-096": {
   "name": "فلافل محشية",
@@ -1933,7 +1958,7 @@
   "def": [
    "chickpeas"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-097": {
   "name": "سمبوسة بالجبنة",
@@ -1943,10 +1968,9 @@
    "mozzarella"
   ],
   "def": [
-   "samosa_dough",
-   "white_cheese"
+   "samosa_dough"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-098": {
   "name": "سمبوسة باللحمة",
@@ -1959,7 +1983,7 @@
    "samosa_dough",
    "minced_beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-099": {
   "name": "جبنة قديمة بالطماطم",
@@ -1972,7 +1996,7 @@
    "tomato",
    "romi_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-100": {
   "name": "أرز بالخلطة",
@@ -1982,9 +2006,10 @@
    "mixed_nuts"
   ],
   "def": [
-   "rice"
+   "rice",
+   "liver"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-101": {
   "name": "أرز بالكبد والقوانص",
@@ -1997,7 +2022,7 @@
    "rice",
    "liver"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-102": {
   "name": "أرز بالشعرية",
@@ -2010,7 +2035,7 @@
    "rice",
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-103": {
   "name": "شعرية باللبن",
@@ -2022,7 +2047,7 @@
    "pasta",
    "milk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-104": {
   "name": "مجدرة مصرية",
@@ -2034,7 +2059,7 @@
    "rice",
    "lentils"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-105": {
   "name": "فاصوليا بيضاء باللحمة",
@@ -2046,7 +2071,7 @@
    "white_beans",
    "lamb"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-106": {
   "name": "لوبيا باللحمة",
@@ -2058,7 +2083,7 @@
    "cowpeas",
    "minced_beef"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-107": {
   "name": "فاصوليا خضراء بالصلصة",
@@ -2068,7 +2093,7 @@
   "def": [
    "green_beans"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-108": {
   "name": "سبانخ باللحمة",
@@ -2079,9 +2104,10 @@
   ],
   "def": [
    "spinach",
-   "beef"
+   "beef",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-109": {
   "name": "سبانخ بالأرز",
@@ -2094,7 +2120,7 @@
    "spinach",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-110": {
   "name": "قلقاس بالسلق",
@@ -2108,7 +2134,7 @@
    "taro",
    "chard"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-111": {
   "name": "ويكة نوبية",
@@ -2117,10 +2143,8 @@
    "broth",
    "garlic"
   ],
-  "def": [
-   "okra"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "eg-112": {
   "name": "جاكود نوبي",
@@ -2128,10 +2152,8 @@
    "molokhia",
    "broth"
   ],
-  "def": [
-   "molokhia"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "eg-113": {
   "name": "لسان عصفور بالفراخ",
@@ -2144,7 +2166,7 @@
    "pasta",
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-114": {
   "name": "بطاطس بالفراخ في الفرن",
@@ -2157,7 +2179,7 @@
    "chicken",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-115": {
   "name": "كوسة بالبشاميل",
@@ -2168,9 +2190,9 @@
   ],
   "def": [
    "zucchini",
-   "milk"
+   "minced_beef"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "eg-116": {
   "name": "عدس بالأرز والشعرية",
@@ -2184,7 +2206,7 @@
    "rice",
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-117": {
   "name": "طاجن بامية بالكوارع",
@@ -2196,7 +2218,7 @@
    "trotters",
    "okra"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-118": {
   "name": "فطير بالجبنة والعسل",
@@ -2207,9 +2229,9 @@
    "white_cheese"
   ],
   "def": [
-   "honey"
+   "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-119": {
   "name": "كعك العيد",
@@ -2222,7 +2244,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-120": {
   "name": "غريبة ناعمة",
@@ -2231,10 +2253,9 @@
    "ghee"
   ],
   "def": [
-   "flour",
-   "ghee"
+   "flour"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "eg-121": {
   "name": "بسكوتة النشادر",
@@ -2244,9 +2265,10 @@
    "bakers_ammonia"
   ],
   "def": [
+   "flour",
    "bakers_ammonia"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-122": {
   "name": "طاجن بطاطس باللحمة المفرومة",
@@ -2259,7 +2281,7 @@
    "minced_beef",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-124": {
   "name": "مكرونة بالتونة",
@@ -2271,7 +2293,7 @@
    "pasta",
    "tuna"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-125": {
   "name": "كفتة بالصلصة في الفرن",
@@ -2283,7 +2305,7 @@
   "def": [
    "minced_beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-126": {
   "name": "شيش طاووق",
@@ -2294,7 +2316,7 @@
   "def": [
    "chicken"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-127": {
   "name": "سلطة زبادي بالخيار",
@@ -2306,7 +2328,7 @@
    "yogurt",
    "cucumber"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-128": {
   "name": "سجق إسكندراني بالبصل والطماطم",
@@ -2321,7 +2343,7 @@
    "onion",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-129": {
   "name": "زبادي بالعسل والمكسرات",
@@ -2333,7 +2355,7 @@
    "yogurt",
    "mixed_nuts"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-130": {
   "name": "توست بالجبنة في الفرن",
@@ -2346,7 +2368,7 @@
   "def": [
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-534": {
   "name": "ساندوتش بسطرمة بالجبنة الرومي",
@@ -2356,10 +2378,11 @@
    "romi_cheese"
   ],
   "def": [
+   "bread",
    "basturma",
-   "bread"
+   "romi_cheese"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "eg-535": {
   "name": "طاجن سمك بالطحينة",
@@ -2371,7 +2394,7 @@
    "fish",
    "tahini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-536": {
   "name": "رز أبيض مفلفل",
@@ -2381,7 +2404,7 @@
   "def": [
    "rice"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-537": {
   "name": "كفتة مشوية",
@@ -2391,7 +2414,7 @@
   "def": [
    "minced_beef"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-538": {
   "name": "كباب مشوي",
@@ -2401,7 +2424,7 @@
   "def": [
    "beef"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-539": {
   "name": "فراخ بالفريك",
@@ -2413,7 +2436,7 @@
    "chicken",
    "freekeh"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-540": {
   "name": "حمام بالفريك",
@@ -2425,7 +2448,7 @@
    "pigeon",
    "freekeh"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-541": {
   "name": "حمام مشوي",
@@ -2435,7 +2458,7 @@
   "def": [
    "pigeon"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-542": {
   "name": "بوري مشوي",
@@ -2445,7 +2468,7 @@
   "def": [
    "fish"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-543": {
   "name": "خرشوف بالصلصة",
@@ -2455,7 +2478,7 @@
   "def": [
    "artichoke"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-544": {
   "name": "خرشوف بالزيت والليمون",
@@ -2465,10 +2488,9 @@
    "oil"
   ],
   "def": [
-   "artichoke",
-   "oil"
+   "artichoke"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "eg-545": {
   "name": "فول أخضر بالصلصة",
@@ -2479,7 +2501,7 @@
   "def": [
    "green_fava"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-546": {
   "name": "ريش ضاني مشوية",
@@ -2489,7 +2511,7 @@
   "def": [
    "lamb_ribs"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-547": {
   "name": "فخذة ضاني بالفرن",
@@ -2499,7 +2521,7 @@
   "def": [
    "lamb_leg"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-548": {
   "name": "فراخ محمرة بالسمن",
@@ -2510,7 +2532,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "eg-549": {
   "name": "أوراك فراخ بالفرن بالبطاطس",
@@ -2522,7 +2544,7 @@
    "chicken",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-550": {
   "name": "طاجن لحمة بالبسلة",
@@ -2534,7 +2556,7 @@
    "beef",
    "peas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-551": {
   "name": "طاجن ضاني بالخضار",
@@ -2544,7 +2566,7 @@
   "def": [
    "lamb"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-553": {
   "name": "مخاصي",
@@ -2554,7 +2576,7 @@
   "def": [
    "mokhasi"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-554": {
   "name": "فتة شاورما",
@@ -2566,7 +2588,7 @@
    "chicken",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "eg-555": {
   "name": "فتة كوارع",
@@ -2576,9 +2598,11 @@
    "rice"
   ],
   "def": [
-   "trotters"
+   "trotters",
+   "bread",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-556": {
   "name": "ديك رومي بالفرن",
@@ -2588,7 +2612,7 @@
   "def": [
    "turkey"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-557": {
   "name": "سمك بالطحينة والصنوبر",
@@ -2602,7 +2626,7 @@
    "tahini",
    "pine_nuts"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-558": {
   "name": "جمبري مشوي",
@@ -2612,7 +2636,7 @@
   "def": [
    "shrimp"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-559": {
   "name": "سبيط مقلي",
@@ -2621,9 +2645,10 @@
    "flour"
   ],
   "def": [
-   "squid"
+   "squid",
+   "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-560": {
   "name": "سلطة الرنجة",
@@ -2634,7 +2659,7 @@
   "def": [
    "renga"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-561": {
   "name": "فسيخ وملوحة",
@@ -2644,7 +2669,7 @@
   "def": [
    "mullet"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-562": {
   "name": "رز بالبسلة والجزر",
@@ -2654,10 +2679,11 @@
    "carrot"
   ],
   "def": [
+   "rice",
    "peas",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-563": {
   "name": "مكرونة بالشعرية",
@@ -2667,7 +2693,7 @@
   "def": [
    "pasta"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-565": {
   "name": "بطاطس بالصلصة في الفرن",
@@ -2677,7 +2703,7 @@
   "def": [
    "potato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-566": {
   "name": "كوسة مشوية",
@@ -2687,7 +2713,7 @@
   "def": [
    "zucchini"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-567": {
   "name": "باذنجان رومي بالطحينة",
@@ -2699,7 +2725,7 @@
    "eggplant",
    "tahini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-568": {
   "name": "سلطة بلدي بالجرجير",
@@ -2709,7 +2735,7 @@
   "def": [
    "arugula"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-569": {
   "name": "سلطة بنجر",
@@ -2719,7 +2745,7 @@
   "def": [
    "beetroot"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-570": {
   "name": "سلطة طحينة",
@@ -2729,7 +2755,7 @@
   "def": [
    "tahini"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-571": {
   "name": "سلطة باذنجان مشوي",
@@ -2739,7 +2765,7 @@
   "def": [
    "eggplant"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-572": {
   "name": "مخلل لفت بالبنجر",
@@ -2751,7 +2777,7 @@
    "turnip",
    "beetroot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-573": {
   "name": "مخلل خيار",
@@ -2761,7 +2787,7 @@
   "def": [
    "cucumber"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-574": {
   "name": "طرشي مشكل",
@@ -2769,21 +2795,16 @@
    "carrot",
    "turnip"
   ],
-  "def": [
-   "carrot",
-   "turnip"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "eg-575": {
   "name": "ليمون مخلل",
   "core": [
    "lemon"
   ],
-  "def": [
-   "lemon"
-  ],
-  "how": "single"
+  "def": [],
+  "how": "rule"
  },
  "eg-576": {
   "name": "فطيرة بالسبانخ",
@@ -2793,9 +2814,10 @@
    "yeast"
   ],
   "def": [
+   "flour",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-577": {
   "name": "فطيرة بالجبنة والزيتون",
@@ -2805,9 +2827,10 @@
    "olives"
   ],
   "def": [
+   "puff_pastry",
    "olives"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-579": {
   "name": "شوربة شعرية",
@@ -2817,7 +2840,7 @@
   "def": [
    "pasta"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-580": {
   "name": "شوربة كريمة الفراخ بالمشروم",
@@ -2831,7 +2854,7 @@
    "mushroom",
    "cream"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-581": {
   "name": "شوربة خضار باللحمة",
@@ -2842,18 +2865,19 @@
   "def": [
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-001": {
   "name": "تبولة بالبرغل",
   "core": [
+   "parsley",
    "bulgur",
    "green_onion"
   ],
   "def": [
    "bulgur"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-002": {
   "name": "فتوش بالعيش المحمّص",
@@ -2863,10 +2887,9 @@
    "bread"
   ],
   "def": [
-   "bread",
-   "cucumber"
+   "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-005": {
   "name": "فلافل بالحمص",
@@ -2876,7 +2899,7 @@
   "def": [
    "chickpeas"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "gl-006": {
   "name": "مجدرة بالعدس والبصل المحمّر",
@@ -2887,9 +2910,10 @@
   ],
   "def": [
    "lentils",
+   "rice",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-007": {
   "name": "شوربة خضار بالجزر والبطاطس",
@@ -2901,7 +2925,7 @@
    "carrot",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-008": {
   "name": "بيسارة بالفول الناشف",
@@ -2911,7 +2935,7 @@
   "def": [
    "fava"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "gl-013": {
   "name": "كيساديا بالجبنة",
@@ -2920,9 +2944,9 @@
    "mozzarella"
   ],
   "def": [
-   "mozzarella"
+   "fino"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "gl-014": {
   "name": "فاصوليا حمرا بالأرز",
@@ -2934,7 +2958,7 @@
    "red_beans",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-015": {
   "name": "جواكامولي بالطماطم",
@@ -2944,7 +2968,7 @@
   "def": [
    "tomato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "gl-016": {
   "name": "دال عدس بالكاري",
@@ -2954,7 +2978,7 @@
   "def": [
    "lentils"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "gl-017": {
   "name": "أرز بالخضار على الطريقة الآسيوية",
@@ -2965,9 +2989,10 @@
    "peas"
   ],
   "def": [
-   "rice"
+   "rice",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-018": {
   "name": "شكشوكة الفاصوليا البيضا",
@@ -2976,9 +3001,10 @@
    "eggs"
   ],
   "def": [
+   "white_beans",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-020": {
   "name": "شوفان باللبن والعسل",
@@ -2990,7 +3016,7 @@
    "oats",
    "milk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-022": {
   "name": "بطاطس بالفرن بالزعتر",
@@ -3000,7 +3026,7 @@
   "def": [
    "potato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "gl-023": {
   "name": "كوب كيك بالموز والشوفان",
@@ -3011,9 +3037,10 @@
   ],
   "def": [
    "banana",
-   "oats"
+   "oats",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-024": {
   "name": "مكرونة بصلصة التونة والفلفل",
@@ -3024,9 +3051,10 @@
   ],
   "def": [
    "pasta",
-   "tuna"
+   "tuna",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "gl-025": {
   "name": "فطار بسطرمة وجبنة رومي",
@@ -3038,9 +3066,11 @@
   ],
   "def": [
    "basturma",
-   "romi_cheese"
+   "romi_cheese",
+   "eggs",
+   "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-026": {
   "name": "ساندوتش بيض وجبنة بيضاء",
@@ -3050,11 +3080,11 @@
    "white_cheese"
   ],
   "def": [
+   "bread",
    "eggs",
-   "white_cheese",
-   "bread"
+   "white_cheese"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "gl-027": {
   "name": "ساندوتش جبنة رومي ومخلل",
@@ -3064,10 +3094,10 @@
    "pickles"
   ],
   "def": [
-   "romi_cheese",
-   "bread"
+   "bread",
+   "romi_cheese"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "gl-028": {
   "name": "ساندوتش لبنة بالخيار",
@@ -3077,11 +3107,11 @@
    "cucumber"
   ],
   "def": [
+   "bread",
    "labneh",
-   "cucumber",
-   "bread"
+   "cucumber"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "gl-029": {
   "name": "ساندوتش تونة بالخيار المخلل",
@@ -3091,10 +3121,11 @@
    "pickles"
   ],
   "def": [
+   "bread",
    "tuna",
-   "bread"
+   "pickles"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "gl-030": {
   "name": "بيض بالطماطم والجبنة الرومي",
@@ -3105,9 +3136,10 @@
   ],
   "def": [
    "eggs",
-   "tomato"
+   "tomato",
+   "romi_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-031": {
   "name": "بيض بالبطاطس المحمّرة",
@@ -3119,7 +3151,7 @@
    "eggs",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-032": {
   "name": "بيض بالسبانخ",
@@ -3131,7 +3163,7 @@
    "eggs",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-033": {
   "name": "أرز بالكبدة والبصل",
@@ -3145,7 +3177,7 @@
    "liver",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-034": {
   "name": "أرز بالجزر والزبيب",
@@ -3157,7 +3189,7 @@
    "rice",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-035": {
   "name": "مكرونة بالجبنة البيضاء والنعناع",
@@ -3169,7 +3201,7 @@
    "pasta",
    "white_cheese"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "gl-036": {
   "name": "مكرونة بالسبانخ والثوم",
@@ -3181,7 +3213,7 @@
    "pasta",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-037": {
   "name": "مكرونة بالكوسة والطماطم",
@@ -3195,7 +3227,7 @@
    "zucchini",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-038": {
   "name": "سلطة فاصوليا بيضا بالخيار",
@@ -3204,9 +3236,10 @@
    "cucumber"
   ],
   "def": [
-   "white_beans"
+   "white_beans",
+   "cucumber"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-039": {
   "name": "سلطة جزر بالليمون والكمون",
@@ -3217,7 +3250,7 @@
   "def": [
    "carrot"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "gl-040": {
   "name": "سلطة كرنب بالزبادي",
@@ -3227,9 +3260,10 @@
    "yogurt"
   ],
   "def": [
-   "cabbage"
+   "cabbage",
+   "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-043": {
   "name": "كيكة الزبادي بالسميد",
@@ -3241,9 +3275,11 @@
   ],
   "def": [
    "yogurt",
-   "semolina"
+   "semolina",
+   "flour",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-044": {
   "name": "كريب باللبن والعسل",
@@ -3253,9 +3289,11 @@
    "eggs"
   ],
   "def": [
-   "milk"
+   "flour",
+   "milk",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-045": {
   "name": "بطاطس بالجبنة الموتزاريلا",
@@ -3267,7 +3305,7 @@
    "potato",
    "mozzarella"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "gl-046": {
   "name": "بسلة بالبيض والطماطم",
@@ -3281,7 +3319,7 @@
    "eggs",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-002": {
   "name": "كبدة بالطحينة",
@@ -3293,7 +3331,7 @@
    "liver",
    "tahini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-003": {
   "name": "سجق بالبيض",
@@ -3305,7 +3343,7 @@
    "sujuk",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-004": {
   "name": "سجق بالبطاطس",
@@ -3317,7 +3355,7 @@
    "sujuk",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-007": {
   "name": "سلطة تونة بالليمون",
@@ -3329,7 +3367,7 @@
   "def": [
    "tuna"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-008": {
   "name": "عيش بالبيض",
@@ -3341,7 +3379,7 @@
    "bread",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-009": {
   "name": "عيش مقلي بالبيض والجبنة",
@@ -3354,7 +3392,7 @@
    "bread",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-010": {
   "name": "جبنة قريش بالطماطم",
@@ -3366,7 +3404,7 @@
    "areesh_cheese",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-011": {
   "name": "جبنة بيضاء بالطماطم والزيت الحار",
@@ -3378,7 +3416,7 @@
    "white_cheese",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-012": {
   "name": "عيش بالجبنة في الفرن",
@@ -3389,7 +3427,7 @@
   "def": [
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-013": {
   "name": "جزر بالعيش المحمّص",
@@ -3401,10 +3439,10 @@
    "carrot",
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-014": {
-  "name": "كفتة مفرومة بالكوسة",
+  "name": "لحمة مفرومة بالكوسة",
   "core": [
    "minced_beef",
    "zucchini"
@@ -3413,7 +3451,7 @@
    "minced_beef",
    "zucchini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-015": {
   "name": "لحمة مفرومة بالأرز",
@@ -3425,7 +3463,7 @@
    "minced_beef",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-017": {
   "name": "سمك مقلي بالطحينة",
@@ -3435,7 +3473,7 @@
   "def": [
    "fish"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-018": {
   "name": "سمك مشوي في الفرن بالطماطم",
@@ -3447,7 +3485,7 @@
    "fish",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-019": {
   "name": "مكرونة بالبشاميل البيتي",
@@ -3460,9 +3498,10 @@
   ],
   "def": [
    "pasta",
-   "milk"
+   "minced_beef",
+   "flour"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "hm-022": {
   "name": "كوسة بالطماطم",
@@ -3474,7 +3513,7 @@
    "zucchini",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-024": {
   "name": "بامية بالطماطم",
@@ -3486,7 +3525,7 @@
    "okra",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-025": {
   "name": "فاصوليا بيضا بالطماطم",
@@ -3498,7 +3537,7 @@
    "white_beans",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-026": {
   "name": "عدس بالأرز والبصل",
@@ -3512,7 +3551,7 @@
    "rice",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-027": {
   "name": "حمص بالكمون والليمون",
@@ -3522,7 +3561,7 @@
   "def": [
    "chickpeas"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-029": {
   "name": "أرز باللبن",
@@ -3534,7 +3573,7 @@
    "rice",
    "milk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-032": {
   "name": "سلطة طماطم وخيار بالزبادي",
@@ -3545,9 +3584,10 @@
   ],
   "def": [
    "tomato",
-   "cucumber"
+   "cucumber",
+   "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-033": {
   "name": "سلطة خضرا بالليمون",
@@ -3555,10 +3595,8 @@
    "lettuce",
    "cucumber"
   ],
-  "def": [
-   "lettuce"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "hm-034": {
   "name": "طحينة بالليمون",
@@ -3568,7 +3606,7 @@
   "def": [
    "tahini"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-037": {
   "name": "طاجن بيض بالطماطم والجبنة",
@@ -3581,7 +3619,7 @@
    "eggs",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-039": {
   "name": "طماطم بالبيض",
@@ -3593,7 +3631,7 @@
    "eggs",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-041": {
   "name": "كرنب بالطماطم",
@@ -3605,7 +3643,7 @@
    "cabbage",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-042": {
   "name": "ملوخية بالثوم والكزبرة",
@@ -3615,7 +3653,7 @@
   "def": [
    "molokhia"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-043": {
   "name": "بسلة بالجزر",
@@ -3627,7 +3665,7 @@
    "peas",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-044": {
   "name": "فاصوليا خضرا بالطماطم",
@@ -3639,7 +3677,7 @@
    "green_beans",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-045": {
   "name": "قلقاس بالسلق والكزبرة",
@@ -3651,7 +3689,7 @@
    "taro",
    "chard"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-046": {
   "name": "بطاطا حلوة بالفرن",
@@ -3661,7 +3699,7 @@
   "def": [
    "sweet_potato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-047": {
   "name": "بطاطس مسلوقة بالكمون",
@@ -3671,17 +3709,17 @@
   "def": [
    "potato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-048": {
-  "name": "طعمية بالفول الأخضر والبقدونس",
+  "name": "طعمية بالبقدونس والكزبرة",
   "core": [
    "fava"
   ],
   "def": [
    "fava"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-049": {
   "name": "فول بالطحينة والليمون",
@@ -3694,7 +3732,7 @@
    "fava",
    "tahini"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "hm-050": {
   "name": "فول بالسجق",
@@ -3706,7 +3744,7 @@
    "fava",
    "sujuk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-051": {
   "name": "فتة فول بالزبادي",
@@ -3717,9 +3755,10 @@
   ],
   "def": [
    "fava",
+   "bread",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-052": {
   "name": "جبنة قريش بالعسل",
@@ -3729,7 +3768,7 @@
   "def": [
    "areesh_cheese"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-053": {
   "name": "لبنة بالخيار والنعناع",
@@ -3741,17 +3780,17 @@
    "labneh",
    "cucumber"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-054": {
-  "name": "بيض مسلوق بالدقة",
+  "name": "بيض مسلوق بالكمون والملح",
   "core": [
    "eggs"
   ],
   "def": [
    "eggs"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-055": {
   "name": "أومليت بالجبنة الرومي",
@@ -3763,7 +3802,7 @@
    "eggs",
    "romi_cheese"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "hm-057": {
   "name": "مكرونة بالزبادي والثوم",
@@ -3775,7 +3814,7 @@
    "pasta",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-058": {
   "name": "رز بالبسلة",
@@ -3784,9 +3823,10 @@
    "peas"
   ],
   "def": [
+   "rice",
    "peas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-059": {
   "name": "كوسة مقلية بالزبادي",
@@ -3798,7 +3838,7 @@
    "zucchini",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "hm-060": {
   "name": "باذنجان مقلي بالخل والثوم",
@@ -3808,10 +3848,10 @@
   "def": [
    "eggplant"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "hm-061": {
-  "name": "كحك مقلي بالسكر",
+  "name": "لقيمات مقلية بالسكر",
   "core": [
    "flour",
    "milk"
@@ -3819,7 +3859,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "hm-062": {
   "name": "عصيدة دقيق باللبن",
@@ -3831,7 +3871,7 @@
    "flour",
    "milk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-001": {
   "name": "أرز كون بويو (أرز أصفر بالفراخ)",
@@ -3845,7 +3885,7 @@
    "chicken",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-002": {
   "name": "لومو سالتادو (لحمة مقلوبة بالبطاطس)",
@@ -3856,9 +3896,10 @@
   ],
   "def": [
    "beef",
-   "potato"
+   "potato",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-003": {
   "name": "فيجوادا (فاصوليا سودا باللحمة)",
@@ -3871,7 +3912,7 @@
    "black_beans",
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-004": {
   "name": "إمباناداس اللحم الأرجنتينية",
@@ -3882,9 +3923,10 @@
   ],
   "def": [
    "flour",
-   "minced_beef"
+   "minced_beef",
+   "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "lt-005": {
   "name": "سيفيتشي (سمك متبل بالليمون)",
@@ -3894,7 +3936,7 @@
   "def": [
    "fish"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "lt-006": {
   "name": "بيكاديو كوبي (لحمة مفرومة بالبطاطس)",
@@ -3906,7 +3948,7 @@
    "minced_beef",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-007": {
   "name": "موروز إي كريستيانوس (أرز بالفاصوليا السودا)",
@@ -3919,7 +3961,7 @@
    "black_beans",
    "rice"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "lt-008": {
   "name": "أرز مكسيكي بالطماطم",
@@ -3932,7 +3974,7 @@
    "rice",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-009": {
   "name": "شوربة التورتيلا المكسيكية",
@@ -3941,12 +3983,14 @@
    "tomato",
    "broth",
    "custom:corn",
-   "green_beans"
+   "white_beans"
   ],
   "def": [
-   "broth"
+   "chicken",
+   "custom:corn",
+   "white_beans"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-010": {
   "name": "أرز بالجمبري",
@@ -3958,7 +4002,7 @@
    "shrimp",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "lt-011": {
   "name": "فلان (كريم كراميل)",
@@ -3967,10 +4011,9 @@
    "eggs"
   ],
   "def": [
-   "milk",
    "eggs"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "lt-012": {
   "name": "تشوروس بالشوكولاتة",
@@ -3981,7 +4024,7 @@
   "def": [
    "flour"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "mt-001": {
   "name": "طاجن بامية باللحمة",
@@ -3993,7 +4036,7 @@
    "beef",
    "okra"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-002": {
   "name": "طاجن لحمة بالبطاطس",
@@ -4005,7 +4048,7 @@
    "beef",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-003": {
   "name": "كفتة بالطماطم في الصينية",
@@ -4018,7 +4061,7 @@
    "minced_beef",
    "tomato"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-004": {
   "name": "صينية فراخ بالبطاطس",
@@ -4030,7 +4073,7 @@
    "chicken",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-005": {
   "name": "فراخ بالأرز المعمر",
@@ -4042,7 +4085,7 @@
    "chicken",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-006": {
   "name": "شوربة فراخ بالشعرية",
@@ -4055,7 +4098,7 @@
    "chicken",
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-007": {
   "name": "فراخ مشوية بالفرن",
@@ -4065,7 +4108,7 @@
   "def": [
    "chicken"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "mt-008": {
   "name": "فراخ بالبصل والصلصة",
@@ -4077,7 +4120,7 @@
    "chicken",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-009": {
   "name": "فراخ بالبامية",
@@ -4089,7 +4132,7 @@
    "chicken",
    "okra"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-010": {
   "name": "فراخ مسحبة بالبصل",
@@ -4101,7 +4144,7 @@
    "chicken",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-011": {
   "name": "محشي كوسة باللحمة",
@@ -4112,22 +4155,24 @@
   ],
   "def": [
    "zucchini",
-   "minced_beef"
+   "minced_beef",
+   "rice"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-012": {
   "name": "باذنجان صغير محشي بصلصة الطماطم",
   "core": [
    "eggplant",
    "minced_beef",
-   "rice",
-   "tomato"
+   "rice"
   ],
   "def": [
-   "eggplant"
+   "eggplant",
+   "minced_beef",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-013": {
   "name": "محشي فلفل ألوان",
@@ -4138,9 +4183,10 @@
   ],
   "def": [
    "pepper",
-   "minced_beef"
+   "minced_beef",
+   "rice"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-014": {
   "name": "كفتة داوود باشا",
@@ -4151,7 +4197,7 @@
   "def": [
    "minced_beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "mt-015": {
   "name": "كباب حلة",
@@ -4161,7 +4207,7 @@
   "def": [
    "beef"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "mt-016": {
   "name": "حواوشي لحمة بالفرن",
@@ -4173,7 +4219,7 @@
    "minced_beef",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "mt-017": {
   "name": "شوربة لحمة بالخضار",
@@ -4185,7 +4231,7 @@
   "def": [
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-018": {
   "name": "فتة لحمة",
@@ -4195,9 +4241,11 @@
    "rice"
   ],
   "def": [
-   "beef"
+   "beef",
+   "bread",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-019": {
   "name": "أرز باللحمة المفرومة والمكسرات",
@@ -4209,7 +4257,7 @@
    "minced_beef",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-020": {
   "name": "صينية سمك بالطحينة",
@@ -4219,7 +4267,7 @@
   "def": [
    "fish"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "mt-021": {
   "name": "سمك مشوي بالطماطم والبصل",
@@ -4233,7 +4281,7 @@
    "tomato",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-022": {
   "name": "صيادية سمك",
@@ -4243,9 +4291,10 @@
    "onion"
   ],
   "def": [
-   "fish"
+   "fish",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-026": {
   "name": "سمك مشوي بالكمون",
@@ -4255,7 +4304,7 @@
   "def": [
    "fish"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "mt-027": {
   "name": "شوربة سمك",
@@ -4265,7 +4314,7 @@
   "def": [
    "fish"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "mt-028": {
   "name": "فراخ بالمكرونة في الفرن",
@@ -4277,7 +4326,7 @@
    "chicken",
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-029": {
   "name": "مكرونة بشاميل باللحمة",
@@ -4286,10 +4335,10 @@
    "pasta"
   ],
   "def": [
-   "pasta",
-   "minced_beef"
+   "minced_beef",
+   "pasta"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-030": {
   "name": "ملوخية بالفراخ",
@@ -4301,7 +4350,7 @@
    "chicken",
    "molokhia"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-031": {
   "name": "ملوخية باللحمة",
@@ -4313,7 +4362,7 @@
    "beef",
    "molokhia"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-032": {
   "name": "سبانخ بالثوم مع اللحمة المسلوقة",
@@ -4325,7 +4374,7 @@
    "beef",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-033": {
   "name": "فاصوليا خضرا باللحمة",
@@ -4337,7 +4386,7 @@
    "beef",
    "green_beans"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-034": {
   "name": "بسلة بالجزر واللحمة",
@@ -4351,7 +4400,7 @@
    "peas",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-035": {
   "name": "باذنجان بالصلصة واللحمة",
@@ -4363,7 +4412,7 @@
    "beef",
    "eggplant"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-036": {
   "name": "مسقعة باللحمة",
@@ -4373,10 +4422,9 @@
    "pepper"
   ],
   "def": [
-   "minced_beef",
-   "eggplant"
+   "minced_beef"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "mt-037": {
   "name": "كوسة باللحمة المفرومة",
@@ -4388,7 +4436,7 @@
    "zucchini",
    "minced_beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-038": {
   "name": "فراخ بالبسلة",
@@ -4401,7 +4449,7 @@
    "chicken",
    "peas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-039": {
   "name": "مفروم بالبطاطس",
@@ -4413,7 +4461,7 @@
    "minced_beef",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-040": {
   "name": "محشي كرنب باللحمة",
@@ -4424,9 +4472,10 @@
   ],
   "def": [
    "cabbage",
-   "minced_beef"
+   "minced_beef",
+   "rice"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-041": {
   "name": "كبدة بالبصل والفلفل",
@@ -4437,9 +4486,10 @@
   ],
   "def": [
    "liver",
-   "onion"
+   "onion",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-042": {
   "name": "كبدة بالطماطم",
@@ -4451,7 +4501,7 @@
    "liver",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-043": {
   "name": "طاجن تونة بالمكرونة",
@@ -4463,7 +4513,7 @@
    "tuna",
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-044": {
   "name": "سلطة تونة بالبصل والطماطم",
@@ -4477,7 +4527,7 @@
    "tomato",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-045": {
   "name": "بيض مقلي مع السجق والبصل في الطاسة",
@@ -4491,7 +4541,7 @@
    "eggs",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-046": {
   "name": "سجق بالطماطم والفلفل",
@@ -4502,9 +4552,10 @@
   ],
   "def": [
    "sujuk",
-   "tomato"
+   "tomato",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-047": {
   "name": "قرنبيط بالسجق",
@@ -4516,7 +4567,7 @@
    "cauliflower",
    "sujuk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-048": {
   "name": "كفتة مفرومة بالصينية",
@@ -4527,10 +4578,10 @@
   "def": [
    "minced_beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-049": {
-  "name": "كوسة بالحاوي المفروم في الفرن",
+  "name": "كوسة بحشو اللحمة في الفرن",
   "core": [
    "zucchini",
    "minced_beef"
@@ -4539,7 +4590,7 @@
    "zucchini",
    "minced_beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-050": {
   "name": "لحمة مفرومة بالبصل والفلفل",
@@ -4550,12 +4601,13 @@
   ],
   "def": [
    "minced_beef",
+   "pepper",
    "onion"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-051": {
-  "name": "زبادي بالخيار والثوم مع فراخ",
+  "name": "فراخ بصوص الزبادي والخيار",
   "core": [
    "chicken",
    "yogurt",
@@ -4566,7 +4618,7 @@
    "yogurt",
    "cucumber"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-052": {
   "name": "أوراك فراخ متبلة بالزبادي والثوم بالفرن",
@@ -4578,7 +4630,7 @@
    "chicken",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-053": {
   "name": "فراخ بالبطاطس والجبنة البيضاء",
@@ -4589,9 +4641,10 @@
   ],
   "def": [
    "chicken",
-   "potato"
+   "potato",
+   "white_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-054": {
   "name": "بيض بالعيش المحمّص",
@@ -4603,7 +4656,7 @@
    "eggs",
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-055": {
   "name": "بيض مقلي بالبسطرمة والطماطم على الطريقة البيتي",
@@ -4617,22 +4670,21 @@
    "basturma",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-056": {
   "name": "عيش بالجبنة القريش والطماطم",
   "core": [
    "areesh_cheese",
    "bread",
-   "tomato",
-   "cucumber"
+   "tomato"
   ],
   "def": [
    "areesh_cheese",
    "bread",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-057": {
   "name": "عيش بالجبنة البيضاء المقلية",
@@ -4641,10 +4693,10 @@
    "bread"
   ],
   "def": [
-   "bread",
-   "white_cheese"
+   "white_cheese",
+   "bread"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "mt-058": {
   "name": "عيش بالجزر والبيض",
@@ -4658,7 +4710,7 @@
    "eggs",
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-059": {
   "name": "باذنجان بالسبانخ",
@@ -4670,18 +4722,18 @@
    "eggplant",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-060": {
   "name": "سمك بالصلصة في الصينية",
   "core": [
    "fish",
-   "pepper"
+   "tomato"
   ],
   "def": [
    "fish"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-061": {
   "name": "مكرونة بالصلصة واللحمة المفرومة",
@@ -4693,7 +4745,7 @@
    "minced_beef",
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-062": {
   "name": "شكشوكة بيض بالسجق والفلفل الرومي",
@@ -4704,9 +4756,10 @@
   ],
   "def": [
    "eggs",
-   "sujuk"
+   "sujuk",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-063": {
   "name": "طاجن لحمة مفرومة بالباذنجان",
@@ -4718,7 +4771,7 @@
    "minced_beef",
    "eggplant"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-064": {
   "name": "شوربة فراخ بالبطاطس",
@@ -4731,7 +4784,7 @@
    "chicken",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-065": {
   "name": "كبدة بالصلصة والبطاطس",
@@ -4743,7 +4796,7 @@
    "liver",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-066": {
   "name": "كبسة الفراخ بالبهارات والطماطم",
@@ -4754,9 +4807,10 @@
   ],
   "def": [
    "chicken",
+   "rice",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-067": {
   "name": "مقلوبة لحمة بالباذنجان",
@@ -4767,9 +4821,10 @@
   ],
   "def": [
    "beef",
-   "eggplant"
+   "eggplant",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-068": {
   "name": "مسخن دجاج بالبصل",
@@ -4780,9 +4835,10 @@
   ],
   "def": [
    "chicken",
-   "onion"
+   "onion",
+   "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-069": {
   "name": "شاورما فراخ في الصاج",
@@ -4794,7 +4850,7 @@
    "chicken",
    "bread"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-070": {
   "name": "كفتة بالطحينة والبطاطس",
@@ -4806,7 +4862,7 @@
    "minced_beef",
    "potato"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-071": {
   "name": "فراخ مشوية على أسياخ بالزبادي والبابريكا",
@@ -4819,10 +4875,10 @@
    "chicken",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-072": {
-  "name": "طاجين لحم بالبصل والبرقوق",
+  "name": "طاجن لحم بالبصل والبرقوق",
   "core": [
    "beef",
    "onion"
@@ -4831,21 +4887,20 @@
    "beef",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-073": {
   "name": "كسكسي بالفراخ والخضار",
   "core": [
    "chicken",
-   "carrot",
-   "zucchini",
-   "couscous"
+   "couscous",
+   "carrot"
   ],
   "def": [
    "chicken",
    "couscous"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-074": {
   "name": "حريرة بالعدس واللحمة",
@@ -4857,34 +4912,33 @@
    "beef",
    "lentils"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-075": {
   "name": "فراخ بالبصل والليمون والخردل على الطريقة السنغالية",
   "core": [
    "chicken",
    "onion",
-   "rice",
    "lemon"
   ],
   "def": [
    "chicken",
    "onion"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-076": {
   "name": "جولوف رايس بالفراخ",
   "core": [
    "chicken",
    "rice",
-   "tomato",
-   "pepper"
+   "tomato"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-077": {
   "name": "دورو وات بالفراخ والبيض",
@@ -4897,7 +4951,7 @@
    "chicken",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-078": {
   "name": "تاكو لحمة مفرومة",
@@ -4906,9 +4960,10 @@
    "bread"
   ],
   "def": [
-   "minced_beef"
+   "minced_beef",
+   "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-079": {
   "name": "لحمة مفرومة حارة بالطماطم والفلفل على الطريقة المكسيكية",
@@ -4919,23 +4974,22 @@
   ],
   "def": [
    "minced_beef",
-   "tomato"
+   "tomato",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-080": {
   "name": "أرز مكسيكي بالفراخ",
   "core": [
    "chicken",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "def": [
    "chicken",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-082": {
   "name": "فراخ ستير فراي",
@@ -4947,23 +5001,21 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-083": {
   "name": "أرز مقلي بالفراخ والبيض",
   "core": [
    "chicken",
    "rice",
-   "eggs",
-   "carrot",
-   "peas"
+   "eggs"
   ],
   "def": [
    "chicken",
    "rice",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-084": {
   "name": "فراخ بالكاري والبطاطس",
@@ -4975,7 +5027,7 @@
    "chicken",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-085": {
   "name": "سمك بالزبدة والليمون",
@@ -4987,7 +5039,7 @@
   "def": [
    "fish"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-086": {
   "name": "سمك بالفرن على الطريقة اليونانية",
@@ -4998,20 +5050,19 @@
   "def": [
    "fish"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-088": {
   "name": "مكرونة بولونيز",
   "core": [
    "minced_beef",
-   "pasta",
-   "carrot"
+   "pasta"
   ],
   "def": [
-   "pasta",
-   "minced_beef"
+   "minced_beef",
+   "pasta"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-089": {
   "name": "لازانيا لحمة",
@@ -5021,10 +5072,10 @@
    "mozzarella"
   ],
   "def": [
-   "pasta",
-   "minced_beef"
+   "minced_beef",
+   "pasta"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-090": {
   "name": "فراخ بالكريمة والمشروم",
@@ -5038,7 +5089,7 @@
    "cream",
    "mushroom"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-091": {
   "name": "إسكندر كباب",
@@ -5048,9 +5099,10 @@
    "yogurt"
   ],
   "def": [
-   "minced_beef"
+   "minced_beef",
+   "bread"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-092": {
   "name": "دجاج بالليمون والأعشاب مع البطاطس",
@@ -5063,21 +5115,20 @@
    "chicken",
    "potato"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-093": {
   "name": "مكرونة ألفريدو بالفراخ",
   "core": [
    "chicken",
    "pasta",
-   "cream",
-   "milk"
+   "cream"
   ],
   "def": [
    "chicken",
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-094": {
   "name": "مكرونة بالجمبري والطماطم",
@@ -5091,33 +5142,32 @@
    "tomato",
    "shrimp"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "mt-095": {
   "name": "أرز بالجمبري والفلفل",
   "core": [
    "rice",
-   "pepper",
    "shrimp"
   ],
   "def": [
    "rice",
    "shrimp"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "mt-096": {
   "name": "باييا بالفراخ والخضار",
   "core": [
    "chicken",
    "rice",
-   "pepper",
-   "peas"
+   "pepper"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-097": {
   "name": "فراخ بالفلفل والبطاطس على الطريقة البرتغالية",
@@ -5128,9 +5178,10 @@
   ],
   "def": [
    "chicken",
-   "potato"
+   "potato",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-098": {
   "name": "سلطة فراخ بالزبادي والخيار",
@@ -5140,9 +5191,11 @@
    "yogurt"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "cucumber",
+   "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-099": {
   "name": "برجر لحمة بيتي",
@@ -5154,7 +5207,7 @@
    "minced_beef",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "mt-100": {
   "name": "كرات لحمة بالصلصة والمكرونة",
@@ -5166,7 +5219,7 @@
    "minced_beef",
    "pasta"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-101": {
   "name": "كفتة بالبطاطس والموتزاريلا",
@@ -5177,22 +5230,22 @@
   ],
   "def": [
    "minced_beef",
-   "potato"
+   "potato",
+   "mozzarella"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-102": {
   "name": "طاجن لحمة بالخضار المشكلة",
   "core": [
    "beef",
    "potato",
-   "carrot",
-   "peas"
+   "carrot"
   ],
   "def": [
    "beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-103": {
   "name": "يخنة لحمة بالبطاطس والجزر",
@@ -5206,7 +5259,7 @@
    "potato",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-104": {
   "name": "غولاش بالفلفل والبطاطس",
@@ -5217,23 +5270,22 @@
   ],
   "def": [
    "beef",
-   "potato"
+   "potato",
+   "pepper"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "mt-105": {
   "name": "أرز بالفراخ والخضار في الفرن",
   "core": [
    "chicken",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "def": [
    "chicken",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-106": {
   "name": "مكرونة بالفراخ والجبنة الرومي",
@@ -5244,9 +5296,10 @@
   ],
   "def": [
    "chicken",
-   "pasta"
+   "pasta",
+   "romi_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-107": {
   "name": "سمك بالأرز والطماطم",
@@ -5260,35 +5313,32 @@
    "rice",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-108": {
   "name": "أرز بالتونة والخضار",
   "core": [
    "tuna",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "def": [
    "tuna",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-109": {
   "name": "بيتزا فراخ على العيش",
   "core": [
    "chicken",
    "bread",
-   "mozzarella",
-   "pepper"
+   "mozzarella"
   ],
   "def": [
    "chicken",
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-110": {
   "name": "ساندوتش كبدة بالفلفل",
@@ -5299,9 +5349,10 @@
   ],
   "def": [
    "liver",
-   "bread"
+   "bread",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-111": {
   "name": "كفتة سمك بالبطاطس",
@@ -5312,24 +5363,24 @@
   ],
   "def": [
    "fish",
-   "potato"
+   "potato",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-112": {
   "name": "شوربة طماطم بالفراخ والأرز",
   "core": [
    "chicken",
    "tomato",
-   "rice",
-   "carrot"
+   "rice"
   ],
   "def": [
    "chicken",
    "tomato",
    "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-113": {
   "name": "فراخ بالبروكلي والكريمة",
@@ -5343,7 +5394,7 @@
    "broccoli",
    "cream"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-114": {
   "name": "قرنبيط بالفراخ في الفرن",
@@ -5356,22 +5407,21 @@
    "chicken",
    "cauliflower"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-115": {
   "name": "لحمة بالبروكلي والجزر سوتيه",
   "core": [
    "beef",
    "broccoli",
-   "carrot",
-   "pepper"
+   "carrot"
   ],
   "def": [
    "beef",
    "broccoli",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-116": {
   "name": "أرز بالسجق والفلفل",
@@ -5382,22 +5432,22 @@
   ],
   "def": [
    "rice",
-   "sujuk"
+   "sujuk",
+   "pepper"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "mt-117": {
   "name": "سمك مقلي بالدقيق مع سلطة",
   "core": [
    "fish",
-   "flour",
-   "cucumber"
+   "flour"
   ],
   "def": [
    "fish",
    "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-118": {
   "name": "فاصوليا بالفراخ",
@@ -5409,7 +5459,7 @@
    "chicken",
    "green_beans"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-119": {
   "name": "رز بمرق الفراخ مع الفراخ المسلوقة",
@@ -5418,9 +5468,10 @@
    "rice"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-120": {
   "name": "شوربة فراخ بالرز والجزر",
@@ -5431,9 +5482,10 @@
   ],
   "def": [
    "chicken",
+   "rice",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-121": {
   "name": "طاجن رز بالفراخ والبصل في الفرن",
@@ -5444,9 +5496,10 @@
   ],
   "def": [
    "chicken",
+   "rice",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-122": {
   "name": "فراخ بالصلصة مع رز أبيض",
@@ -5455,9 +5508,10 @@
    "rice"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-123": {
   "name": "رز بالكركم والفراخ المسحبة",
@@ -5466,22 +5520,22 @@
    "rice"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-124": {
   "name": "فراخ بالخضار والرز في حلة واحدة",
   "core": [
    "chicken",
-   "rice",
-   "carrot",
-   "peas"
+   "rice"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-125": {
   "name": "رز بالشعرية والفراخ والبسلة",
@@ -5491,10 +5545,11 @@
    "peas"
   ],
   "def": [
+   "chicken",
    "rice",
-   "chicken"
+   "peas"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "mt-126": {
   "name": "طاجن فراخ بالزبادي والرز",
@@ -5505,9 +5560,10 @@
   ],
   "def": [
    "chicken",
+   "rice",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-127": {
   "name": "رز بالفراخ والمكسرات والزبيب",
@@ -5516,22 +5572,23 @@
    "rice"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "mt-128": {
   "name": "فراخ بالخضار وصلصة في الصينية مع رز",
   "core": [
    "chicken",
    "rice",
-   "potato",
-   "pepper"
+   "potato"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-001": {
   "name": "كوسة بالصلصة",
@@ -5541,7 +5598,7 @@
   "def": [
    "zucchini"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-002": {
   "name": "كوسة بالبيض",
@@ -5553,7 +5610,7 @@
    "zucchini",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-003": {
   "name": "طاجن كوسة باللحمة المفرومة",
@@ -5565,7 +5622,7 @@
    "zucchini",
    "minced_beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-004": {
   "name": "كوسة مقلية بالزبادي والثوم",
@@ -5577,7 +5634,7 @@
    "zucchini",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-005": {
   "name": "باذنجان بالصلصة",
@@ -5587,7 +5644,7 @@
   "def": [
    "eggplant"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-006": {
   "name": "صينية باذنجان بالجبنة الرومي",
@@ -5596,9 +5653,10 @@
    "romi_cheese"
   ],
   "def": [
-   "eggplant"
+   "eggplant",
+   "romi_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-007": {
   "name": "باذنجان وسبانخ بالصلصة",
@@ -5610,7 +5668,7 @@
    "eggplant",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-008": {
   "name": "رز بالسبانخ والثوم",
@@ -5619,9 +5677,10 @@
    "rice"
   ],
   "def": [
-   "spinach"
+   "spinach",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-010": {
   "name": "طاجن سبانخ بالجبنة البيضاء",
@@ -5630,9 +5689,10 @@
    "white_cheese"
   ],
   "def": [
-   "spinach"
+   "spinach",
+   "white_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-011": {
   "name": "شوربة سبانخ بالعدس",
@@ -5644,7 +5704,7 @@
    "lentils",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-012": {
   "name": "شوربة كوسة وبطاطس",
@@ -5656,7 +5716,7 @@
    "zucchini",
    "potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-013": {
   "name": "شوربة طماطم بالرز",
@@ -5665,9 +5725,10 @@
    "rice"
   ],
   "def": [
-   "tomato"
+   "tomato",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-014": {
   "name": "شوربة جزر مع عيش محمص",
@@ -5679,7 +5740,7 @@
    "carrot",
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-015": {
   "name": "طاجن بطاطس بالصلصة",
@@ -5689,7 +5750,7 @@
   "def": [
    "potato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-016": {
   "name": "صينية فراخ بالبطاطس والجبنة البيضاء",
@@ -5700,9 +5761,10 @@
   ],
   "def": [
    "chicken",
-   "potato"
+   "potato",
+   "white_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-017": {
   "name": "صينية فراخ بالبطاطس والطماطم",
@@ -5716,7 +5778,7 @@
    "potato",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-018": {
   "name": "مكرونة بالتونة والطماطم",
@@ -5730,7 +5792,7 @@
    "tuna",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-019": {
   "name": "مكرونة بالكوسة",
@@ -5742,7 +5804,7 @@
    "pasta",
    "zucchini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-020": {
   "name": "لحمة مفرومة بالكوسة",
@@ -5754,7 +5816,7 @@
    "minced_beef",
    "zucchini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-021": {
   "name": "عيش بلدي بالبيض والطماطم",
@@ -5768,7 +5830,7 @@
    "eggs",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-022": {
   "name": "سندوتش جبنة بيضاء بالطماطم والخيار",
@@ -5777,10 +5839,10 @@
    "white_cheese"
   ],
   "def": [
-   "white_cheese",
-   "bread"
+   "bread",
+   "white_cheese"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "tb-024": {
   "name": "سجق بالفلفل والطماطم",
@@ -5791,9 +5853,10 @@
   ],
   "def": [
    "sujuk",
+   "pepper",
    "tomato"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "tb-025": {
   "name": "كرنب بالصلصة",
@@ -5803,7 +5866,7 @@
   "def": [
    "cabbage"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-026": {
   "name": "طاجن كرنب باللحمة المفرومة",
@@ -5815,7 +5878,7 @@
    "cabbage",
    "minced_beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-027": {
   "name": "فاصوليا خضراء بالطماطم والثوم",
@@ -5825,7 +5888,7 @@
   "def": [
    "green_beans"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-029": {
   "name": "مجدرة عدس بالرز",
@@ -5835,9 +5898,10 @@
    "onion"
   ],
   "def": [
-   "lentils"
+   "lentils",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-030": {
   "name": "حمص بالصلصة والكمون",
@@ -5847,7 +5911,7 @@
   "def": [
    "chickpeas"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-031": {
   "name": "كرات بطاطس بالجبنة الرومي",
@@ -5856,9 +5920,10 @@
    "romi_cheese"
   ],
   "def": [
-   "potato"
+   "potato",
+   "romi_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-032": {
   "name": "محشي طماطم بالرز",
@@ -5867,9 +5932,10 @@
    "rice"
   ],
   "def": [
-   "tomato"
+   "tomato",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-033": {
   "name": "محشي بطاطس باللحمة المفرومة",
@@ -5881,7 +5947,7 @@
    "potato",
    "minced_beef"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-034": {
   "name": "صينية خضار بالفرن",
@@ -5890,10 +5956,8 @@
    "zucchini",
    "eggplant"
   ],
-  "def": [
-   "potato"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "tb-035": {
   "name": "عيش بالجبنة البيضاء والبيض في الفرن",
@@ -5904,9 +5968,10 @@
   ],
   "def": [
    "bread",
+   "white_cheese",
    "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-036": {
   "name": "رز باللبن والخضار",
@@ -5915,9 +5980,10 @@
    "milk"
   ],
   "def": [
+   "rice",
    "milk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-037": {
   "name": "طاجن بيض بالبسطرمة والطماطم",
@@ -5931,7 +5997,7 @@
    "basturma",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-038": {
   "name": "بيض بالبسطرمة والجبنة الرومي",
@@ -5942,9 +6008,10 @@
   ],
   "def": [
    "eggs",
-   "basturma"
+   "basturma",
+   "romi_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-039": {
   "name": "كبدة بالبصل والكمون",
@@ -5956,7 +6023,7 @@
    "liver",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-040": {
   "name": "كبدة بالطماطم والفلفل",
@@ -5967,9 +6034,10 @@
   ],
   "def": [
    "liver",
+   "pepper",
    "tomato"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "tb-042": {
   "name": "قرنبيط بالصلصة",
@@ -5979,7 +6047,7 @@
   "def": [
    "cauliflower"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-043": {
   "name": "زبادي بالخيار والثوم مع عيش",
@@ -5991,7 +6059,7 @@
    "yogurt",
    "cucumber"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-044": {
   "name": "طاجن زبادي بالأرز والبيض",
@@ -6003,7 +6071,7 @@
    "rice",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-045": {
   "name": "فتة عدس بالعيش والخل والثوم",
@@ -6015,33 +6083,31 @@
    "lentils",
    "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-101": {
   "name": "شوربة مينسترون بالخضار والمكرونة",
   "core": [
-   "carrot",
-   "potato",
-   "zucchini",
+   "white_beans",
+   "pasta",
+   "tomato"
+  ],
+  "def": [
    "white_beans",
    "pasta"
   ],
-  "def": [
-   "pasta"
-  ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-102": {
   "name": "شوربة العدس الأحمر بالكركم والليمون",
   "core": [
    "lentils",
-   "potato",
-   "lemon"
+   "potato"
   ],
   "def": [
    "lentils"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "tb-103": {
   "name": "شوربة بطاطا حلوة بالزنجبيل",
@@ -6052,7 +6118,7 @@
   "def": [
    "sweet_potato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-104": {
   "name": "شوربة الفطر الكريمي",
@@ -6062,9 +6128,10 @@
    "milk"
   ],
   "def": [
-   "mushroom"
+   "mushroom",
+   "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-105": {
   "name": "شوربة بروكلي بالجبنة الشيدر",
@@ -6076,19 +6143,18 @@
    "broccoli",
    "cheddar_cheese"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-106": {
   "name": "شوربة حمص بالليمون والثوم",
   "core": [
    "chickpeas",
-   "carrot",
-   "lemon"
+   "carrot"
   ],
   "def": [
    "chickpeas"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "tb-107": {
   "name": "شكشوكة بالفلفل الحار على الطريقة التونسية",
@@ -6098,10 +6164,10 @@
    "eggs"
   ],
   "def": [
-   "eggs",
-   "tomato"
+   "pepper",
+   "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "tb-108": {
   "name": "فاصوليا بيضاء بالطماطم والثوم",
@@ -6113,7 +6179,7 @@
    "white_beans",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-109": {
   "name": "مجدرة برغل بالبصل المحمّر",
@@ -6123,10 +6189,11 @@
    "onion"
   ],
   "def": [
+   "lentils",
    "bulgur",
    "onion"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-110": {
   "name": "رز مكسيكي بالطماطم والبسلة",
@@ -6136,10 +6203,11 @@
    "peas"
   ],
   "def": [
+   "rice",
    "tomato",
    "peas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-112": {
   "name": "تشيلي بالفاصوليا الحمراء واللحمة المفرومة",
@@ -6148,9 +6216,10 @@
    "red_beans"
   ],
   "def": [
-   "minced_beef"
+   "minced_beef",
+   "red_beans"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-113": {
   "name": "كاري الحمص بالبطاطس والطماطم",
@@ -6164,7 +6233,7 @@
    "potato",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-114": {
   "name": "كاري العدس والسبانخ",
@@ -6176,21 +6245,19 @@
    "lentils",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-115": {
   "name": "يخنة خضار بالكسكس",
   "core": [
    "couscous",
-   "carrot",
-   "zucchini",
-   "potato",
    "chickpeas"
   ],
   "def": [
-   "couscous"
+   "couscous",
+   "chickpeas"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-116": {
   "name": "طاجن خضار",
@@ -6199,10 +6266,8 @@
    "carrot",
    "peas"
   ],
-  "def": [
-   "potato"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "tb-117": {
   "name": "بامية بالزيت والكزبرة على الطريقة الشامية",
@@ -6212,7 +6277,7 @@
   "def": [
    "okra"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "tb-118": {
   "name": "لوبيا بالطماطم والبصل",
@@ -6224,35 +6289,30 @@
    "cowpeas",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-119": {
   "name": "لازانيا الباذنجان والكوسة",
   "core": [
    "eggplant",
    "zucchini",
-   "mozzarella",
-   "tomato"
+   "mozzarella"
   ],
   "def": [
    "eggplant",
    "zucchini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-120": {
   "name": "راتاتوي الخضار بالفرن",
   "core": [
    "eggplant",
    "zucchini",
-   "pepper",
    "tomato"
   ],
-  "def": [
-   "eggplant",
-   "zucchini"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "tb-121": {
   "name": "كوسة محشية بالجبنة والسبانخ",
@@ -6265,7 +6325,7 @@
    "zucchini",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-122": {
   "name": "فلفل رومي محشي تونة ورز",
@@ -6275,10 +6335,11 @@
    "tuna"
   ],
   "def": [
-   "tuna",
-   "rice"
+   "pepper",
+   "rice",
+   "tuna"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "tb-123": {
   "name": "ورق سلق محشي بالرز",
@@ -6287,9 +6348,10 @@
    "rice"
   ],
   "def": [
-   "chard"
+   "chard",
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-124": {
   "name": "فريكة بالخضار",
@@ -6301,7 +6363,7 @@
   "def": [
    "freekeh"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-125": {
   "name": "طاجن بطاطا حلوة بالعدس",
@@ -6313,7 +6375,7 @@
    "sweet_potato",
    "lentils"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "tb-126": {
   "name": "لفت بالطماطم والثوم",
@@ -6325,7 +6387,7 @@
    "turnip",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-001": {
   "name": "سباجيتي بولونيز",
@@ -6337,7 +6399,7 @@
    "pasta",
    "minced_beef"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-002": {
   "name": "سباجيتي بالثوم والزيت",
@@ -6350,7 +6412,7 @@
   "def": [
    "pasta"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-003": {
   "name": "ألفريدو بالدجاج",
@@ -6363,9 +6425,10 @@
    "paprika"
   ],
   "def": [
+   "pasta",
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-004": {
   "name": "كاربونارا",
@@ -6377,9 +6440,10 @@
   ],
   "def": [
    "pasta",
-   "eggs"
+   "eggs",
+   "basturma"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-005": {
   "name": "لازانيا باللحمة",
@@ -6393,9 +6457,10 @@
   ],
   "def": [
    "pasta",
-   "minced_beef"
+   "minced_beef",
+   "flour"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-006": {
   "name": "بيتزا مارجريتا",
@@ -6406,10 +6471,9 @@
    "basil"
   ],
   "def": [
-   "flour",
-   "mozzarella"
+   "flour"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-007": {
   "name": "ريزوتو بالفطر",
@@ -6419,9 +6483,10 @@
    "romi_cheese"
   ],
   "def": [
+   "rice",
    "mushroom"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-008": {
   "name": "نيوكي بصلصة الفطر",
@@ -6432,9 +6497,10 @@
    "cream"
   ],
   "def": [
+   "flour",
    "mushroom"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-009": {
   "name": "فاهيتا دجاج",
@@ -6447,7 +6513,7 @@
    "chicken",
    "bread"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-010": {
   "name": "تاكوس لحمة بالعسل والثوم",
@@ -6461,22 +6527,24 @@
    "minced_beef",
    "bread"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-011": {
   "name": "بوريتو دجاج",
   "core": [
    "chicken",
    "bread",
-   "green_beans",
+   "red_beans",
    "mozzarella",
    "rice"
   ],
   "def": [
    "chicken",
-   "bread"
+   "bread",
+   "red_beans",
+   "rice"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-012": {
   "name": "كيساديا جبنة",
@@ -6487,10 +6555,9 @@
    "pepper"
   ],
   "def": [
-   "bread",
-   "mozzarella"
+   "bread"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-013": {
   "name": "ناتشوز بالجبنة",
@@ -6503,7 +6570,7 @@
   "def": [
    "nachos"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-014": {
   "name": "تشيلي كون كارني",
@@ -6515,7 +6582,7 @@
    "minced_beef",
    "red_beans"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-015": {
   "name": "هامبرجر",
@@ -6526,9 +6593,10 @@
   ],
   "def": [
    "minced_beef",
-   "bread"
+   "bread",
+   "bulgur"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-016": {
   "name": "تشيز برجر",
@@ -6539,10 +6607,9 @@
   ],
   "def": [
    "minced_beef",
-   "bread",
-   "cheddar_cheese"
+   "bread"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "wd-017": {
   "name": "دجاج كرسبي",
@@ -6553,9 +6620,10 @@
    "cornstarch"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "flour"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-018": {
   "name": "كوردون بلو",
@@ -6566,9 +6634,10 @@
    "breadcrumbs"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "basturma"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-019": {
   "name": "دجاج بالليمون والزعتر",
@@ -6579,7 +6648,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-020": {
   "name": "سوتيه دجاج بالخضار",
@@ -6592,7 +6661,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-021": {
   "name": "كاري دجاج",
@@ -6602,10 +6671,9 @@
    "cream"
   ],
   "def": [
-   "chicken",
-   "curry"
+   "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-022": {
   "name": "كاري خضار",
@@ -6616,10 +6684,8 @@
    "zucchini",
    "peas"
   ],
-  "def": [
-   "curry"
-  ],
-  "how": "name"
+  "def": [],
+  "how": "rule"
  },
  "wd-023": {
   "name": "بتر تشيكن",
@@ -6632,7 +6698,7 @@
   "def": [
    "chicken"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-024": {
   "name": "تيكا ماسالا",
@@ -6645,7 +6711,7 @@
   "def": [
    "chicken"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-025": {
   "name": "نودلز بالخضار",
@@ -6659,7 +6725,7 @@
   "def": [
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-026": {
   "name": "تشاو مين دجاج",
@@ -6670,9 +6736,10 @@
    "soy_sauce"
   ],
   "def": [
+   "pasta",
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-027": {
   "name": "دجاج سويت آند ساور",
@@ -6684,7 +6751,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-028": {
   "name": "بيف ستروجانوف",
@@ -6696,7 +6763,7 @@
   "def": [
    "beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-029": {
   "name": "جولاش مجري",
@@ -6708,7 +6775,7 @@
   "def": [
    "beef"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-030": {
   "name": "موزاكا",
@@ -6722,9 +6789,9 @@
   ],
   "def": [
    "minced_beef",
-   "eggplant"
+   "custom:bechamel"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-031": {
   "name": "جيروس لحم",
@@ -6736,7 +6803,7 @@
    "minced_beef",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-032": {
   "name": "باد تاي",
@@ -6747,9 +6814,10 @@
    "soy_sauce"
   ],
   "def": [
-   "pasta"
+   "pasta",
+   "eggs"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-033": {
   "name": "رامن دجاج",
@@ -6760,9 +6828,11 @@
    "soy_sauce"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "pasta",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-034": {
   "name": "أرز مقلي بالخضار",
@@ -6774,9 +6844,10 @@
    "eggs"
   ],
   "def": [
-   "rice"
+   "rice",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-035": {
   "name": "أومليت فرنسي",
@@ -6788,7 +6859,7 @@
   "def": [
    "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-036": {
   "name": "بان كيك",
@@ -6802,7 +6873,7 @@
    "flour",
    "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-037": {
   "name": "وافل",
@@ -6816,7 +6887,7 @@
    "flour",
    "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-038": {
   "name": "فرنش توست",
@@ -6827,9 +6898,10 @@
    "cinnamon"
   ],
   "def": [
-   "bread"
+   "bread",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-039": {
   "name": "كريب حلو",
@@ -6842,7 +6914,7 @@
    "flour",
    "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-040": {
   "name": "شوربة بصل فرنسية",
@@ -6854,9 +6926,9 @@
   ],
   "def": [
    "onion",
-   "broth"
+   "bread"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-041": {
   "name": "دجاج تيرياكي بالسمسم",
@@ -6868,9 +6940,9 @@
   ],
   "def": [
    "chicken",
-   "sesame"
+   "custom:teriyaki_sauce"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-042": {
   "name": "دجاج كوري مقلي حار",
@@ -6881,9 +6953,10 @@
    "cornstarch"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "custom:gochujang"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-043": {
   "name": "أرز مقلي كوري بالكيمتشي",
@@ -6894,9 +6967,11 @@
    "green_onion"
   ],
   "def": [
-   "rice"
+   "rice",
+   "custom:kimchi",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-044": {
   "name": "بيبيمباب كوري",
@@ -6909,9 +6984,10 @@
   ],
   "def": [
    "rice",
-   "minced_beef"
+   "minced_beef",
+   "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-045": {
   "name": "كاتسو كاري دجاج",
@@ -6923,9 +6999,9 @@
   ],
   "def": [
    "chicken",
-   "curry"
+   "rice"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-046": {
   "name": "ناسي جورينج إندونيسي",
@@ -6937,9 +7013,11 @@
   ],
   "def": [
    "rice",
-   "chicken"
+   "chicken",
+   "custom:kecap_manis",
+   "eggs"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-047": {
   "name": "ساتيه دجاج",
@@ -6950,9 +7028,11 @@
    "soy_sauce"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "custom:peanut_butter",
+   "custom:coconut_milk"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-048": {
   "name": "شوربة فو بالدجاج",
@@ -6963,9 +7043,10 @@
    "spices"
   ],
   "def": [
-   "chicken"
+   "chicken",
+   "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-049": {
   "name": "بان مي دجاج",
@@ -6977,9 +7058,10 @@
   ],
   "def": [
    "chicken",
-   "bread"
+   "bread",
+   "custom:pickled_carrot"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-050": {
   "name": "باييا خضار",
@@ -6991,7 +7073,7 @@
   "def": [
    "rice"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-051": {
   "name": "جمبري بالثوم الإسباني",
@@ -7004,7 +7086,7 @@
   "def": [
    "shrimp"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-052": {
   "name": "تورتيا إسبانية بالبطاطس",
@@ -7014,9 +7096,10 @@
    "olive_oil"
   ],
   "def": [
-   "potato"
+   "potato",
+   "eggs"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-053": {
   "name": "جازباتشو",
@@ -7027,9 +7110,9 @@
    "bread"
   ],
   "def": [
-   "tomato"
+   "bread"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-054": {
   "name": "مكرونة بصلصة البستو",
@@ -7041,9 +7124,11 @@
    "romi_cheese"
   ],
   "def": [
-   "pasta"
+   "pasta",
+   "custom:pesto",
+   "custom:sun_dried_tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-055": {
   "name": "بيتزا بالبسطرمة",
@@ -7053,10 +7138,10 @@
    "mozzarella"
   ],
   "def": [
-   "basturma",
-   "flour"
+   "flour",
+   "basturma"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-056": {
   "name": "سمك متوسطي بالليمون والأعشاب",
@@ -7067,7 +7152,7 @@
   "def": [
    "fish"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-057": {
   "name": "لبنة بالزعتر وزيت الزيتون",
@@ -7077,9 +7162,10 @@
    "olive_oil"
   ],
   "def": [
-   "labneh"
+   "labneh",
+   "thyme"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-058": {
   "name": "بطاطس ودجز بالفرن",
@@ -7089,7 +7175,7 @@
   "def": [
    "potato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "wd-059": {
   "name": "بطاطس مهروسة بالزبدة",
@@ -7101,7 +7187,7 @@
   "def": [
    "potato"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-060": {
   "name": "بيتزا بالسجق البقري",
@@ -7111,10 +7197,10 @@
    "mozzarella"
   ],
   "def": [
-   "sujuk",
-   "flour"
+   "flour",
+   "sujuk"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-061": {
   "name": "بيتزا خضار",
@@ -7123,10 +7209,9 @@
    "mozzarella"
   ],
   "def": [
-   "custom:pizza_dough",
-   "mozzarella"
+   "custom:pizza_dough"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-062": {
   "name": "بيتزا مشروم",
@@ -7136,10 +7221,10 @@
    "mozzarella"
   ],
   "def": [
-   "mushroom",
-   "custom:pizza_dough"
+   "custom:pizza_dough",
+   "mushroom"
   ],
-  "how": "name+fix"
+  "how": "rule"
  },
  "wd-063": {
   "name": "سباجيتي بالمشروم والكريمة",
@@ -7153,7 +7238,7 @@
    "mushroom",
    "cream"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-064": {
   "name": "مكرونة بينك صوص",
@@ -7165,7 +7250,7 @@
   "def": [
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-065": {
   "name": "مكرونة أرابياتا",
@@ -7176,7 +7261,7 @@
   "def": [
    "pasta"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-066": {
   "name": "ماك آند تشيز",
@@ -7186,10 +7271,9 @@
    "milk"
   ],
   "def": [
-   "pasta",
-   "cheddar_cheese"
+   "pasta"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-067": {
   "name": "ناجتس دجاج",
@@ -7200,7 +7284,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-068": {
   "name": "هوت دوج",
@@ -7212,7 +7296,7 @@
    "bread",
    "sujuk"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-069": {
   "name": "بطاطس مقلية (فرايز)",
@@ -7222,7 +7306,7 @@
   "def": [
    "potato"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "wd-070": {
   "name": "ستيك مشوي بالزبدة والثوم",
@@ -7233,7 +7317,7 @@
   "def": [
    "beef"
   ],
-  "how": "hand"
+  "how": "rule"
  },
  "wd-071": {
   "name": "اسكالوب فراخ",
@@ -7244,7 +7328,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-072": {
   "name": "ساندوتش كلوب",
@@ -7256,7 +7340,7 @@
    "bread",
    "turkey"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-073": {
   "name": "ساندوتش ستيك فيلي تشيز",
@@ -7269,7 +7353,7 @@
    "beef",
    "bread"
   ],
-  "how": "main-category"
+  "how": "rule"
  },
  "wd-074": {
   "name": "سلطة سيزر بالدجاج",
@@ -7278,20 +7362,17 @@
    "chicken"
   ],
   "def": [
-   "lettuce",
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "wd-075": {
   "name": "سلطة كول سلو",
   "core": [
    "cabbage"
   ],
-  "def": [
-   "cabbage"
-  ],
-  "how": "single"
+  "def": [],
+  "how": "rule"
  },
  "wd-076": {
   "name": "سلطة يونانية",
@@ -7300,11 +7381,8 @@
    "cucumber",
    "white_cheese"
   ],
-  "def": [
-   "white_cheese",
-   "cucumber"
-  ],
-  "how": "hand"
+  "def": [],
+  "how": "rule"
  },
  "wd-077": {
   "name": "سلمون مشوي بالفرن",
@@ -7314,7 +7392,7 @@
   "def": [
    "salmon"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "wd-078": {
   "name": "سوشي كاليفورنيا",
@@ -7325,9 +7403,9 @@
   ],
   "def": [
    "sushi_rice",
-   "nori"
+   "crab_sticks"
   ],
-  "how": "review"
+  "how": "rule"
  },
  "wd-079": {
   "name": "دجاج بالكاجو",
@@ -7339,7 +7417,7 @@
    "chicken",
    "cashew"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-582": {
   "name": "شكشوكة بالكوسة في الفرن",
@@ -7351,9 +7429,10 @@
    "onion"
   ],
   "def": [
+   "eggs",
    "zucchini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-583": {
   "name": "زبادي بالشوفان والتفاح والقرفة",
@@ -7363,7 +7442,7 @@
   "def": [
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-584": {
   "name": "فول بالسبانخ والليمون",
@@ -7377,7 +7456,7 @@
    "fava",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-585": {
   "name": "كفتة دجاج مشوية بالزبادي",
@@ -7388,9 +7467,10 @@
    "cucumber"
   ],
   "def": [
+   "minced_chicken",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-586": {
   "name": "صينية فراخ بالليمون والأعشاب مع خضار",
@@ -7404,7 +7484,7 @@
   "def": [
    "chicken"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-587": {
   "name": "بلطي مشوي بالليمون والزعتر",
@@ -7414,7 +7494,7 @@
   "def": [
    "tilapia"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-588": {
   "name": "سلطة حمص بالخيار والنعناع",
@@ -7428,7 +7508,7 @@
    "chickpeas",
    "cucumber"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-589": {
   "name": "شوربة الشعير بالخضار",
@@ -7438,11 +7518,8 @@
    "onion",
    "tomato"
   ],
-  "def": [
-   "carrot",
-   "celery"
-  ],
-  "how": "single"
+  "def": [],
+  "how": "rule"
  },
  "eg-590": {
   "name": "متبل الكوسة المشوية بالطحينة",
@@ -7453,7 +7530,7 @@
   "def": [
    "zucchini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-591": {
   "name": "قرنبيط مشوي بالبابريكا والليمون",
@@ -7463,7 +7540,7 @@
   "def": [
    "cauliflower"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-592": {
   "name": "شوفان باللبن والموز والقرفة",
@@ -7474,9 +7551,10 @@
   ],
   "def": [
    "milk",
-   "oats"
+   "oats",
+   "banana"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-593": {
   "name": "طعمية مشوية بالفرن",
@@ -7485,10 +7563,9 @@
    "onion"
   ],
   "def": [
-   "chickpeas",
-   "onion"
+   "chickpeas"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-594": {
   "name": "بيض مخبوز بالكوسة والبابريكا",
@@ -7503,7 +7580,7 @@
    "eggs",
    "zucchini"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-598": {
   "name": "كاري فراخ بالزبادي",
@@ -7517,21 +7594,22 @@
    "chicken",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-600": {
   "name": "سلطة تونة بالفاصوليا البيضا والليمون",
   "core": [
+   "tuna",
    "white_beans",
    "tomato",
    "cucumber",
    "onion"
   ],
   "def": [
-   "white_beans",
-   "tomato"
+   "tuna",
+   "white_beans"
   ],
-  "how": "single"
+  "how": "rule"
  },
  "eg-601": {
   "name": "سلطة عدس بالليمون والكمون",
@@ -7544,7 +7622,7 @@
   "def": [
    "lentils"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-602": {
   "name": "باذنجان مشوي بالطحينة والليمون",
@@ -7555,7 +7633,7 @@
   "def": [
    "eggplant"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-603": {
   "name": "طاجن جمبري بالطماطم في الفرن",
@@ -7569,7 +7647,7 @@
    "shrimp",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-604": {
   "name": "طاجن عدس بالخضار",
@@ -7583,7 +7661,7 @@
   "def": [
    "lentils"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-605": {
   "name": "حمص بالشمندر",
@@ -7595,7 +7673,7 @@
    "chickpeas",
    "beetroot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-606": {
   "name": "زبادي بالجزر والكمون",
@@ -7607,7 +7685,7 @@
    "yogurt",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-607": {
   "name": "متبل الفلفل المشوي بالزبادي",
@@ -7619,7 +7697,7 @@
    "pepper",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-608": {
   "name": "سلطة كرنب وجزر بالليمون",
@@ -7631,7 +7709,7 @@
    "cabbage",
    "carrot"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-609": {
   "name": "سلطة فاصوليا خضرا بالثوم والليمون",
@@ -7643,7 +7721,7 @@
   "def": [
    "green_beans"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-610": {
   "name": "سلطة برغل بالخضار والأعشاب",
@@ -7657,7 +7735,7 @@
   "def": [
    "bulgur"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-611": {
   "name": "شوربة كرنب بالخضار",
@@ -7671,18 +7749,20 @@
   "def": [
    "cabbage"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-612": {
   "name": "شوربة بامية بالطماطم والليمون",
   "core": [
+   "okra",
    "tomato",
    "onion"
   ],
   "def": [
+   "okra",
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-613": {
   "name": "شوربة طماطم بالريحان",
@@ -7693,7 +7773,7 @@
   "def": [
    "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-614": {
   "name": "خضار مشوية مشكلة",
@@ -7704,11 +7784,8 @@
    "carrot",
    "onion"
   ],
-  "def": [
-   "zucchini",
-   "pepper"
-  ],
-  "how": "single"
+  "def": [],
+  "how": "rule"
  },
  "eg-616": {
   "name": "قرنبيط مهروس بالزبادي",
@@ -7720,7 +7797,7 @@
    "cauliflower",
    "yogurt"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-617": {
   "name": "كاري حمص بالسبانخ",
@@ -7734,7 +7811,7 @@
    "chickpeas",
    "spinach"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-618": {
   "name": "طاجن كوسة بالحمص والطماطم",
@@ -7746,9 +7823,10 @@
   ],
   "def": [
    "zucchini",
-   "chickpeas"
+   "chickpeas",
+   "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-620": {
   "name": "كوسة محشية بالبرغل والخضار",
@@ -7762,7 +7840,7 @@
    "zucchini",
    "bulgur"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-621": {
   "name": "طاجن باذنجان بالحمص والطماطم",
@@ -7774,9 +7852,10 @@
   ],
   "def": [
    "eggplant",
-   "chickpeas"
+   "chickpeas",
+   "tomato"
   ],
-  "how": "name"
+  "how": "rule"
  },
  "eg-615": {
   "name": "بامية مشوية بالفرن",
@@ -7786,6 +7865,186 @@
   "def": [
    "okra"
   ],
-  "how": "name"
+  "how": "rule"
+ },
+ "hn-001": {
+  "name": "فراخ مشوية بالفرن بالليمون والزعتر مع بطاطا حلوة وكوسة",
+  "core": [
+   "chicken",
+   "sweet_potato",
+   "zucchini",
+   "olive_oil",
+   "lemon",
+   "garlic",
+   "thyme",
+   "spices",
+   "salt"
+  ],
+  "def": [
+   "chicken",
+   "sweet_potato",
+   "zucchini",
+   "thyme"
+  ],
+  "how": "rule"
+ },
+ "hn-002": {
+  "name": "شيش طاووق بالزبادي مع خضار مشوية",
+  "core": [
+   "chicken",
+   "yogurt",
+   "lemon",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt",
+   "pepper"
+  ],
+  "def": [
+   "chicken",
+   "yogurt"
+  ],
+  "how": "rule"
+ },
+ "hn-003": {
+  "name": "مجدرة بالبرغل والعدس",
+  "core": [
+   "lentils",
+   "bulgur",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "def": [
+   "lentils",
+   "bulgur"
+  ],
+  "how": "rule"
+ },
+ "hn-004": {
+  "name": "برغل بالخضار والحمص",
+  "core": [
+   "bulgur",
+   "chickpeas",
+   "carrot",
+   "zucchini",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "def": [
+   "bulgur",
+   "chickpeas"
+  ],
+  "how": "rule"
+ },
+ "hn-005": {
+  "name": "فراخ بالبرغل والخضار",
+  "core": [
+   "chicken",
+   "bulgur",
+   "carrot",
+   "peas",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "def": [
+   "chicken",
+   "bulgur"
+  ],
+  "how": "rule"
+ },
+ "hn-006": {
+  "name": "بامية بالفراخ بدون تحمير",
+  "core": [
+   "chicken",
+   "okra",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt"
+  ],
+  "def": [
+   "chicken",
+   "okra"
+  ],
+  "how": "rule"
+ },
+ "hn-007": {
+  "name": "فاصوليا خضراء بالفراخ",
+  "core": [
+   "chicken",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt",
+   "green_beans"
+  ],
+  "def": [
+   "chicken",
+   "green_beans"
+  ],
+  "how": "rule"
+ },
+ "hn-008": {
+  "name": "سمك فيليه بالطماطم والفلفل مع برغل",
+  "core": [
+   "fish",
+   "pepper",
+   "garlic",
+   "olive_oil",
+   "lemon",
+   "spices",
+   "salt",
+   "bulgur"
+  ],
+  "def": [
+   "fish",
+   "pepper",
+   "bulgur"
+  ],
+  "how": "rule"
+ },
+ "hn-009": {
+  "name": "كفتة سمك بالفرن بالطحينة مع سلطة",
+  "core": [
+   "fish",
+   "parsley",
+   "garlic",
+   "eggs",
+   "spices",
+   "salt",
+   "tahini",
+   "yogurt",
+   "lemon",
+   "cucumber"
+  ],
+  "def": [
+   "fish",
+   "eggs",
+   "tahini"
+  ],
+  "how": "rule"
+ },
+ "hn-010": {
+  "name": "كشري صحي بالعدس والحمص",
+  "core": [
+   "lentils",
+   "chickpeas",
+   "garlic",
+   "olive_oil",
+   "spices",
+   "salt",
+   "pasta",
+   "rice"
+  ],
+  "def": [
+   "lentils",
+   "chickpeas",
+   "pasta",
+   "rice"
+  ],
+  "how": "rule"
  }
 }

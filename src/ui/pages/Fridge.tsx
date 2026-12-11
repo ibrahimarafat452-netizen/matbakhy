@@ -74,10 +74,18 @@ export default function Fridge() {
   const [servings] = useState(UX2 ? storeServings : 2);
   // QA 2026-12-05: the chips came back off after a reload while the picks and the meal survived, so «اقتصادي» looked saved and
   // was not. All three chips start from the request store, exactly like the meal and the picks do.
-  const [prefSet, setPrefSet] = useState<PrefId[]>(() => [
+  // owner rule (Ibrahim, 11 Dec 2026, via main): the screen is the only source of filter state. These chips kept a local
+  // copy seeded once from the store, so a chip turned off on the stove could come back on here and be sent again. They now
+  // read and write the request store directly, which is what the generate call reads.
+  const prefSet: PrefId[] = [
     ...(HEALTHY_UI && storePrefs.healthy ? ['healthy' as const] : []), ...(storePrefs.quick ? ['quick' as const] : []), ...(UX2 && storePrefs.economy ? ['budget' as const] : []),
-  ]);
-  const togglePref = (p: PrefId) => setPrefSet((cur) => (p === 'any' ? [] : !UX2 ? [p] : cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]));
+  ];
+  const togglePref = (p: PrefId) => {
+    if (p === 'any') { set({ prefs: { ...storePrefs, healthy: false, quick: false, economy: false } }); return; }
+    if (!UX2) { set({ prefs: { ...storePrefs, healthy: p === 'healthy', quick: p === 'quick', economy: p === 'budget' } }); return; }
+    const on = prefSet.includes(p);
+    set({ prefs: { ...storePrefs, ...(p === 'healthy' ? { healthy: !on } : {}), ...(p === 'quick' ? { quick: !on } : {}), ...(p === 'budget' ? { economy: !on } : {}) } });
+  };
   const isOn = (p: PrefId) => (p === 'any' ? prefSet.length === 0 : prefSet.includes(p));
   const [pose, setPose] = useState<'wave' | 'cheer'>('wave');
   const [cat, setCat] = useState<'all' | TaxonomyCategory>('all');

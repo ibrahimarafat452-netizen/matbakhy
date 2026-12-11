@@ -393,6 +393,9 @@ export default function Stove() {
   if (!STOVE_SCENE || !st.results.length) return null;
 
   const status = (r: (typeof recipes)[number]) => r.matchStatus === 'fully_matched' ? S.stove.okAll : S.stove.missOne;
+  // owner rule (Ibrahim, 11 Dec 2026, via main): a filter that is on stays visible after its panel closes. The button used
+  // to say nothing once the panel shut, so a live chip looked off while the request still carried it.
+  const activeFilters = (['healthy', 'quick', 'economy'] as const).filter((k) => !!st.prefs[k]).length;
   return (
     <div ref={stageRef} className={cls} role="region" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
       <div className="artwrap">
@@ -408,8 +411,9 @@ export default function Stove() {
           own count now, so a number here said nothing true about the dishes below it. */}
       <div className="topbar">
         <span className="tag plain">{S.meals[st.mealType]}</span>
-        <button type="button" className={`tag${filtersOpen ? ' on' : ''}`} aria-expanded={filtersOpen} aria-controls="stove-filters"
-          onClick={() => setFiltersOpen((o) => !o)}>{U.stove.filter}</button>
+        <button type="button" className={`tag${filtersOpen || activeFilters ? ' on' : ''}`} aria-expanded={filtersOpen} aria-controls="stove-filters"
+          aria-pressed={activeFilters > 0} aria-label={activeFilters ? `${U.stove.filter} (${activeFilters.toLocaleString('ar-EG')})` : U.stove.filter}
+          onClick={() => setFiltersOpen((o) => !o)}>{U.stove.filter}{activeFilters ? ` (${activeFilters.toLocaleString('ar-EG')})` : ''}</button>
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
       {/* item 7 (Ibrahim via main 2026-12-07): the filters are reachable from the stove itself, not only from the fridge. */}

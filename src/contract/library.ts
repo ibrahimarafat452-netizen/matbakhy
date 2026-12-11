@@ -11,8 +11,10 @@ export const libraryIndexEntrySchema = z.strictObject({
   cuisine: z.string().max(40).optional(),
   /** every one of these must be present in the user's selection for a strong match (owner rule: secondary differences tolerated) */
   coreIds: z.array(z.string().min(1).max(60)).min(1).max(12),
-  /** the 1-3 ids that make the dish THE dish (scripts/defining.json, one line per dish). A dish is hidden only when one of these is missing with no swap. Absent = derived from coreIds (protein, starch, anything the name says). */
-  defIds: z.array(z.string().min(1).max(60)).min(1).max(3).optional(),
+  /** the ids that make the dish THE dish, derived by rule (scripts/derive-def-ids.py): the protein, the starch, and
+   *  anything the dish's name says. A dish is hidden only when one of these is missing with no swap. scoring.ts defOf()
+   *  computes the same set, so a stale list can never hide a base. */
+  defIds: z.array(z.string().min(1).max(60)).min(1).max(12).optional(),
   /** every catalog id the dish's full ingredient list names (generated from the dish files by the phrase resolver).
    *  coreIds says what the dish IS; allIds says what it USES, which is what a cook's pick is matched against. */
   allIds: z.array(z.string().min(1).max(60)).max(60).optional(),

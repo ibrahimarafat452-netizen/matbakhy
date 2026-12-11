@@ -11,7 +11,7 @@ for e in idx:
     row = src.get(e['id'])
     if not row:
         e.pop('defIds', None); continue
-    if not row['def'] or len(row['def']) > 3 or not set(row['def']) <= set(e['coreIds']):
+    if not row['def'] or len(row['def']) > 12 or not set(row['def']) <= set(e['coreIds']):
         print('BAD', e['id'], row['def'], e['coreIds']); bad += 1; continue
     # place defIds right after coreIds
     items = list(e.items()); e.clear()
