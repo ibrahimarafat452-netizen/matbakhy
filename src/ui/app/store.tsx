@@ -79,6 +79,11 @@ const readSessionResults = (): SavedResults => {
   } catch { return EMPTY_RESULTS; }
 };
 
+/** Owner rule (Ibrahim, 11 Dec 2026, via main): the picks belong to the meal they were chosen for. Changing the meal
+ *  clears them; coming back to the same meal (or editing inside it) keeps them. */
+export const switchMeal = (s: State, m: MealType): Partial<State> =>
+  m === s.mealType ? { mealType: m } : { mealType: m, selection: [], lastSelection: [] };
+
 export const init = (): State => {
   const req = requestStore.load();
   const last = req.selected.map(fromItem);

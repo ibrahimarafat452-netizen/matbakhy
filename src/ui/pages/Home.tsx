@@ -22,7 +22,7 @@ import { ToggleChip } from '../components/ui/Chip';
 import { RollingNumber } from '../components/ui/RollingNumber';
 import { useIngredients } from '../hooks/useIngredients';
 import { useQuota } from '../hooks/useQuota';
-import { useStore } from '../app/store';
+import { switchMeal, useStore } from '../app/store';
 import { MEAL_PHOTOS } from '../mock/images';
 import { S } from '../strings/ar';
 import { U } from '../components/ux2/copy';
@@ -67,7 +67,7 @@ export default function Home() {
               const on = st.mealType === m;
               return (
                 <li key={m} className="snap-start">
-                  <motion.button type="button" role="radio" aria-checked={on} onClick={() => st.set({ mealType: m })} whileTap={{ scale: 0.97 }} className={`relative block h-[150px] w-[112px] overflow-hidden rounded-[20px] ${on ? 'ring-[3px] ring-golden ring-offset-2 ring-offset-cream' : ''}`}>
+                  <motion.button type="button" role="radio" aria-checked={on} onClick={() => st.set((prev) => switchMeal(prev, m))} whileTap={{ scale: 0.97 }} className={`relative block h-[150px] w-[112px] overflow-hidden rounded-[20px] ${on ? 'ring-[3px] ring-golden ring-offset-2 ring-offset-cream' : ''}`}>
                     <Photo src={MEAL_PHOTOS[m]!} className="!absolute inset-0" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-3 pt-8 text-start text-base font-bold text-white">{S.meals[m]}</span>
                     {on && <span className="absolute end-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-golden text-goldink"><Check size={16} aria-hidden /></span>}

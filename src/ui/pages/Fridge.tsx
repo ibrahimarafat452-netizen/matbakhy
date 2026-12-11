@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HEALTHY_UI } from '@/lib/library/healthyGate';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { CATALOG, useStore } from '../app/store';
+import { CATALOG, switchMeal, useStore } from '../app/store';
 import type { MealType } from '../contract';
 import type { TaxonomyCategory } from '../../contract/taxonomy';
 import { OPENING_SCENE } from '../components/home/sceneFlag';
@@ -106,6 +106,8 @@ export default function Fridge() {
   }, [nav]);
 
   const pickMeal = useCallback((m: MealType) => {
+    // owner rule (Ibrahim, 11 Dec 2026, via main): the picks belong to their meal - a meal change clears them
+    if (m !== meal) { setPicked([]); set((prev) => switchMeal(prev, m)); }
     setMeal(m);
     setOpen((was) => {
       if (was) return was;
@@ -114,7 +116,7 @@ export default function Fridge() {
       if ('vibrate' in navigator) navigator.vibrate(10);
       return true;
     });
-  }, []);
+  }, [meal, set]);
 
   const toggle = useCallback((id: string) => {
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
