@@ -9,13 +9,15 @@ import type { LibraryIndexEntry } from '../../src/contract/library';
 /* CHEESE AS AN ESSENTIAL - the test Ibrahim set (2026-12-11, via main), written here so nobody "fixes" a dish later:
  * the cheese stays essential when the dish's SUBSTANCE is the cheese - either the cheese is what you eat (كيساديا بالجبنة,
  * جبنة قريش بالطماطم, جبنة قديمة بالطماطم) or the dish would not be itself without it (عيش بالجبنة في الفرن, فطيرة بالجبنة
- * والزيتون, مكرونة بالجبنة البيضاء والنعناع, ناتشوز بالجبنة, كرات بطاطس بالجبنة الرومي). It goes when another named food is
+ * والزيتون, مكرونة بالجبنة البيضاء والنعناع, كرات بطاطس بالجبنة الرومي). It goes when another named food is
  * the substance and the dish still reads as a real dish on its own: بطاطس بالجبنة، بيض بالطماطم والجبنة، أومليت بالجبنة،
  * صينية باذنجان بالجبنة، شوربة بروكلي بالشيدر، طاجن سبانخ بالجبنة، فراخ بالبطاطس والجبنة، عيش بالبيض والجبنة.
  * The deliberate asymmetry: ساندوتش بسطرمة بالجبنة الرومي (eg-534) keeps the cheese OUT, while فطار بسطرمة وجبنة رومي
  * (gl-025) keeps it IN - a ساندوتش بسطرمة is a dish in its own right, while that breakfast is a plate where both are named
  * as the substance. Same ingredients, two verdicts, both intended.
- * Mozzarella is not essential in pizza or lasagne: the dough is what the dish is (بيتزا = flour + topping). */
+ * Mozzarella is not essential in pizza or lasagne: the dough is what the dish is (بيتزا = flour + topping).
+ * Cheddar is essential in NO dish (Ibrahim, 2026-12-11): ماك آند تشيز stands on pasta + milk and ناتشوز بالجبنة on the
+ * nachos, so the two dishes appear normally without it. Cheddar stays a real catalog ingredient and stays typeable. */
 const ESSENTIAL = JSON.parse(readFileSync('public/library/essential.json', 'utf8')) as Record<string, string[]>;
 const INDEX = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as LibraryIndexEntry[];
 const byId = new Map(INDEX.map((e) => [e.id, e]));

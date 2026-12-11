@@ -9988,8 +9988,7 @@
    "pepper"
   ],
   "defIds": [
-   "nachos",
-   "cheddar_cheese"
+   "nachos"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -13471,7 +13470,6 @@
   ],
   "defIds": [
    "pasta",
-   "cheddar_cheese",
    "milk"
   ],
   "reviewed": true,
