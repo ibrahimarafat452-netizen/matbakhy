@@ -2979,9 +2979,11 @@
   "how": "rule"
  },
  "gl-015": {
-  "name": "جواكامولي بالطماطم",
+  "name": "سلطة طماطم بالليمون",
   "core": [
-   "tomato"
+   "tomato",
+   "onion",
+   "lemon"
   ],
   "def": [
    "tomato"

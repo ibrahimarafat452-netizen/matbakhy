@@ -1,96 +1,90 @@
 {
-  "id": "gl-015",
-  "name": "جواكامولي بالطماطم",
-  "cuisine": "مكسيكي",
-  "coreIds": [
-    "tomato"
-  ],
-  "recipe": {
-    "name": "جواكامولي بالطماطم",
-    "description": "جواكامولي كريمي بالأفوكادو والليمون وقطع الطماطم والبصل، يتغمس بالعيش أو يتحط في ساندوتش.",
-    "mealType": "breakfast",
-    "dishType": "dip",
-    "servings": 3,
-    "prepTimeMinutes": 10,
-    "cookTimeMinutes": 0,
-    "totalTimeMinutes": 10,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "أفوكادو",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "طماطم",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بصل",
-        "quantity": 0.25,
-        "unit": "piece",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ليمون",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 0.5,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "اهرس الأفوكادو بالشوكة.",
-        "durationMinutes": 3
-      },
-      {
-        "order": 2,
-        "instruction": "قطّع الطماطم والبصل ناعم واخلطهم.",
-        "durationMinutes": 4
-      },
-      {
-        "order": 3,
-        "instruction": "ضيف الليمون والملح وقدّمه مع العيش.",
-        "durationMinutes": 1
-      }
-    ],
-    "tips": [
-      "اهرس الأفوكادو بالشوكة مش بالخلاط عشان يفضل فيه قطع، وانزل الليمون فوراً عشان لونه مايسوّدش."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "gl-015"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-03",
-  "sources": [
-    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
-  ],
+ "id": "gl-015",
+ "name": "سلطة طماطم بالليمون",
+ "cuisine": "مكسيكي",
+ "coreIds": [
+  "tomato",
+  "onion",
+  "lemon"
+ ],
+ "recipe": {
+  "name": "سلطة طماطم بالليمون",
+  "description": "طماطم طازة مقطعة مع بصل وليمون وملح، سلطة سريعة تنفع مع أي وجبة.",
+  "mealType": "breakfast",
   "dishType": "dip",
-  "mealTypes": [
-    "breakfast",
-    "dinner",
-    "snack"
-  ]
+  "servings": 3,
+  "prepTimeMinutes": 10,
+  "cookTimeMinutes": 0,
+  "totalTimeMinutes": 10,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "طماطم",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصل",
+    "quantity": 0.5,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ليمون",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 0.5,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الطماطم مكعبات صغيرة وحطها في طبق التقديم.",
+    "durationMinutes": 3
+   },
+   {
+    "order": 2,
+    "instruction": "قطّع البصل ناعم جداً وضيفه على الطماطم.",
+    "durationMinutes": 3
+   },
+   {
+    "order": 3,
+    "instruction": "اعصر الليمون، ضيف الملح، وقلّب كويس وقدّمها فوراً.",
+    "durationMinutes": 2
+   }
+  ],
+  "tips": [
+   "رشة ملح قبل التقديم بخمس دقايق بتطلع عصارة الطماطم وتخلي الطعم أقوى، والبصل المقطع ناعم مش بيسيطر على الطعم."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "gl-015"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-03",
+ "sources": [
+  "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+ ],
+ "dishType": "dip",
+ "mealTypes": [
+  "breakfast",
+  "dinner",
+  "snack"
+ ]
 }

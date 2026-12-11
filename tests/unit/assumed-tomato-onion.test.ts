@@ -14,7 +14,8 @@ const ctx = (keys: string[], mealType = 'lunch'): Context => ({
 const have = (keys: string[]): Set<string> => new Set([...keys, 'salt', 'oil', 'garlic', 'cumin', 'water', 'onion_powder']);
 
 describe('tomato and onion are assumed, except where the dish is built on them', () => {
-  const BUILT_ON_TOMATO = ['hm-032', 'hm-039', 'mt-112', 'tb-013', 'tb-032', 'eg-613'];
+  // gl-015 joined them 2026-12-11: its name is now «سلطة طماطم بالليمون» (Ibrahim), so its tomato is the dish
+  const BUILT_ON_TOMATO = ['hm-032', 'hm-039', 'mt-112', 'tb-013', 'tb-032', 'eg-613', 'gl-015'];
   const BUILT_ON_ONION = ['wd-040'];
 
   it('the dishes whose name is built on tomato or onion still require it', () => {

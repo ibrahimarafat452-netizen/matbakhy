@@ -29,7 +29,10 @@ describe('library self-serve: every serveable dish is reachable from its own pic
       if (!serveable(d)) continue;
       // owner 2026-12-05: a dessert is a name-search dish only, so no meal route may surface it - out of scope here
       if (isDessertDish(d)) continue;
-      const defs = (d.defIds ?? []).filter((i: string) => roleOf(i) !== 'pantry');
+      // 2026-12-11 (Ibrahim via main): an id the fridge screen does not offer is not something the cook can pick, so it is
+      // no longer a dish's defining part. A dish whose only defIds are typing ids can therefore never be reached through
+      // them - that is the new rule, not a miss. The sweep still covers every dish whose defIds the picker offers.
+      const defs = (d.defIds ?? []).filter((i: string) => roleOf(i) !== 'pantry' && roleOf(i) !== 'typing');
       if (!defs.length) continue; // pantry-only defs: nothing to pick, by design
       const c = ctx(defs);
       const m = multiLibrary(c, index, true, 2000, 2000);

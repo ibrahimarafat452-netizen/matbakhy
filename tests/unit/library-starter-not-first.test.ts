@@ -70,7 +70,10 @@ describe('lettuce and cucumber stand in for each other', () => {
     // 2026-12-11 (Ibrahim via main): the single-score design ranks by score alone (meal fit minus 0/10/20), so a dish the
     // cook can make now leads a pick that has no protein in it - جواكامولي بالطماطم, core = tomato, is ready and leads.
     // محشي طماطم بالرز left the pool: it is missing its rice, which is defining by rule. What still must hold is R10 below.
+    // 2026-12-11 (main): gl-015 is now «سلطة طماطم بالليمون» with tomato+onion+lemon as its core, so the ready dish that
+    // leads a protein-free pick is tb-118 «لوبيا بالطماطم والبصل» - also ready, also built on the pick, and not a starter.
+    // What this case still guards is unchanged: the first card is a dish the cook can cook now, never a salad or a dip.
     const first = top(['tomato', 'cucumber'], 'lunch', 1)[0]!;
-    expect(first.id).toBe('gl-015');
+    expect(first.id).toBe('tb-118');
   });
 });

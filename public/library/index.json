@@ -3990,10 +3990,12 @@
  },
  {
   "id": "gl-015",
-  "name": "جواكامولي بالطماطم",
+  "name": "سلطة طماطم بالليمون",
   "cuisine": "مكسيكي",
   "coreIds": [
-   "tomato"
+   "tomato",
+   "onion",
+   "lemon"
   ],
   "defIds": [
    "tomato"

@@ -8,7 +8,7 @@
  *  - usage: the share of the cook's own picks the dish actually uses - a dish that uses three of forty picks
  *    is thin, a dish that uses three of three is a hit. Nothing is normalised away by a fixed target.
  *  Nothing here reads a hard limit; callers may pass any number of picks. */
-import { CATALOG } from '../../src/lib/ingredients/taxonomy';
+import { CATALOG, selectable } from '../../src/lib/ingredients/taxonomy';
 import { normalizeText } from '../../src/lib/ingredients/normalize';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
@@ -17,6 +17,28 @@ const cat = new Map(CATALOG.map((c) => [c.id, c]));
 /** The name with the definite article dropped from every word, so «الفول السوداني» still matches «فول سوداني».
  *  Comparing the raw strings missed every title written with «ال» on each word (Ibrahim 11 Dec 2026 via main). */
 const bare = (s: string): string => normalizeText(s).split(' ').map((w) => (w.length > 3 && w.startsWith('ال') ? w.slice(2) : w)).join(' ');
+/** The ids the fridge screen actually offers (catalog v6.3: main + secondary). Everything else - pantry, the typing
+ *  vocabulary, a variant the picker never shows - cannot be chosen by the cook, so it must never be the reason a dish is
+ *  held back (Ibrahim 11 Dec 2026, via main: «الطبق ما يتحجبش على حاجة هو أصلًا مش قادر يحددها»). */
+const PICKABLE: ReadonlySet<string> = new Set(selectable().map((i) => i.id));
+/** A name split into words, with the article and the «ب/و/ك/ف» preposition taken off the front of each word, so
+ *  «بالطماطم» is «طماطم» and «والليمون» is «ليمون». */
+const nameWords = (s: string): string[] => normalizeText(s).split(' ').filter(Boolean).map((w) => {
+  let x = w;
+  if (x.length > 3 && x.startsWith('ال')) x = x.slice(2);
+  for (const pre of ['بال', 'وال', 'كال', 'فال']) {
+    if (x.length > pre.length && x.startsWith(pre)) { x = x.slice(pre.length); if (x.length > 3 && x.startsWith('ال')) x = x.slice(2); break; }
+  }
+  return x;
+});
+/** Whole words, never a substring (Ibrahim 11 Dec 2026, via main): «بالحمص» is not «لحم» and «بالطحينة» is not «طحين».
+ *  A multi-word ingredient («لحمة ضاني») matches only as the same run of words. */
+const hasWords = (hay: string[], term: string): boolean => {
+  const t = nameWords(term);
+  if (!t.length || t.join('').length < 3) return false;
+  for (let i = 0; i + t.length <= hay.length; i++) if (t.every((w, k) => hay[i + k] === w)) return true;
+  return false;
+};
 /** The head of a dish name: the first two words. «محشي طماطم بالرز» is built on tomato; «باذنجان صغير محشي بصلصة الطماطم»
  *  and «فول بالطماطم والكزبرة» only carry it as a flavour or a sauce, which is the difference the assumed-ingredient rule
  *  turns on. Two words, because an Arabic dish name leads with its form and its subject (شوربة طماطم، سلطة طماطم، محشي طماطم). */
@@ -29,21 +51,15 @@ export const inHead = (name: string, id: string): boolean => {
     if (words.length === 2) break;
     words.push(w);
   }
-  const head = words.join(' ');
-  return [c.nameAr, ...c.aliases].some((w) => {
-    const n = bare(w);
-    return n.length >= 3 && head.includes(n);
-  });
+  const head = nameWords(words.join(' '));
+  return [c.nameAr, ...c.aliases].some((w) => hasWords(head, w));
 };
 
 export const inTitle = (name: string, id: string): boolean => {
   const c = cat.get(id);
   if (!c) return false;
-  const t = bare(name);
-  return [c.nameAr, ...c.aliases].some((w) => {
-    const n = bare(w);
-    return n.length >= 3 && t.includes(n);
-  });
+  const t = nameWords(name);
+  return [c.nameAr, ...c.aliases].some((w) => hasWords(t, w));
 };
 
 /** A defining ingredient: the protein, the starchy base, or the thing the dish is named after. */
@@ -65,17 +81,22 @@ export function tasteRank(cuisine?: string): number {
 export const defOf = (e: LibraryIndexEntry): string[] => {
   const rule = e.coreIds.filter((i) => isDefining(e, i)); // an id the catalog does not know still counts: never guess it away
   // a hand-written id may add protection (a custom ingredient, a dish the catalog does not know), never remove it
-  const tagged = (e.defIds ?? []).filter((i) => e.coreIds.includes(i) && !rule.includes(i));
+  // a hand-written id adds protection only for something the cook can actually pick (Ibrahim 11 Dec 2026, via main)
+  const tagged = (e.defIds ?? []).filter((i) => e.coreIds.includes(i) && !rule.includes(i) && (!cat.get(i) || PICKABLE.has(i)));
   const out = [...rule, ...tagged];
   // A dish made only of vegetables and dairy has no protein, no starch and no name ingredient, so the rule alone would leave
   // it unguarded: «سلطة يونانية» came back for any fridge with a tomato (Ibrahim 11 Dec 2026, via main). Its first core id
   // is then the thing it cannot be made without.
-  return out.length ? out : e.coreIds.slice(0, 1);
+  // the fallback picks a core id the cook can actually choose, so an unofferable staple never becomes the guard
+  return out.length ? out : e.coreIds.filter((i) => !cat.get(i) || PICKABLE.has(i)).slice(0, 1);
 };
 
 export function isDefining(e: LibraryIndexEntry, id: string): boolean {
   const c = cat.get(id);
   if (!c) return true; // unknown/custom: assume it matters, never guess it away
+  // Nothing the fridge screen cannot offer can hold a dish back (Ibrahim 11 Dec 2026, via main): a typing id, a pantry
+  // staple or a variant the picker never shows is not something the cook can pick, so it is never the defining part.
+  if (!PICKABLE.has(id)) return false;
   // The dish's own name comes first (Ibrahim 11 Dec 2026, via main): a dish built on a staple still needs it - محشي طماطم
   // needs tomato even once tomato is assumed in every kitchen, and شوربة بصل فرنسية needs the onion.
   if (inTitle(e.name, id)) return true;
