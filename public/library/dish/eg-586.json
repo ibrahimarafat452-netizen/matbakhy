@@ -1,161 +1,162 @@
 {
- "id": "eg-586",
- "name": "صينية فراخ بالليمون والأعشاب مع خضار",
- "recipe": {
   "id": "eg-586",
   "name": "صينية فراخ بالليمون والأعشاب مع خضار",
-  "description": "صدور فراخ بالليمون والأعشاب مع كوسة وجزر وفلفل في صينية واحدة في الفرن.",
-  "mealType": "lunch",
+  "recipe": {
+    "id": "eg-586",
+    "name": "صينية فراخ بالليمون والأعشاب مع خضار",
+    "description": "صدور فراخ بالليمون والأعشاب مع كوسة وجزر وفلفل في صينية واحدة في الفرن.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 45,
+    "totalTimeMinutes": 55,
+    "difficulty": "medium",
+    "ingredients": [
+      {
+        "name": "صدور فراخ بدون جلد",
+        "quantity": 600.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "كوسة",
+        "quantity": 300.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جزر",
+        "quantity": 200.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "فلفل رومي",
+        "quantity": 200.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 150.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "ثوم",
+        "quantity": 10.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زيت زيتون",
+        "quantity": 27.0,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "عصير ليمون",
+        "quantity": 30.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "زعتر طازج",
+        "quantity": 5.0,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "بابريكا",
+        "quantity": 3.0,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 4.0,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 1.0,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "سخّن الفرن على 200 درجة."
+      },
+      {
+        "order": 2,
+        "instruction": "قطّع الفراخ صدور مكعبات كبيرة، وتبّلهم بعصير الليمون والزعتر والبابريكا ونص الملح والفلفل."
+      },
+      {
+        "order": 3,
+        "instruction": "قطّع الكوسة والجزر والفلفل والبصل قطع متوسطة، واخلطهم في الصينية مع الثوم وزيت الزيتون وباقي الملح."
+      },
+      {
+        "order": 4,
+        "instruction": "حط الفراخ فوق الخضار في طبقة واحدة من غير ما تغطيها."
+      },
+      {
+        "order": 5,
+        "instruction": "دخل الصينية الفرن على 200 درجة 25 دقيقة، وبعد 15 دقيقة قلّب الخضار مرة عشان يستوي بالتساوي."
+      },
+      {
+        "order": 6,
+        "instruction": "سيبها 5 دقايق ترتاح قبل التقديم عشان الفراخ تفضل طري."
+      }
+    ],
+    "tips": [
+      "رتّب الفراخ فوق الخضار مش تحتها، عشان تتحمّر من فوق والخضار تاخد من عصيرها."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "cuisine": "مصري",
+  "coreIds": [
+    "chicken",
+    "zucchini",
+    "carrot",
+    "pepper",
+    "onion"
+  ],
+  "reviewed": true,
+  "source": "pipeline",
+  "sources": [],
+  "addedAt": "2026-12-05T13:36:16Z",
   "dishType": "stew",
-  "servings": 4,
-  "prepTimeMinutes": 10,
-  "cookTimeMinutes": 45,
-  "totalTimeMinutes": 55,
-  "difficulty": "medium",
-  "ingredients": [
-   {
-    "name": "صدور فراخ بدون جلد",
-    "quantity": 600.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "كوسة",
-    "quantity": 300.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "جزر",
-    "quantity": 200.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "فلفل رومي",
-    "quantity": 200.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "بصل",
-    "quantity": 150.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "ثوم",
-    "quantity": 10.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "زيت زيتون",
-    "quantity": 27.0,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "عصير ليمون",
-    "quantity": 30.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "زعتر طازج",
-    "quantity": 5.0,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "بابريكا",
-    "quantity": 3.0,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "ملح",
-    "quantity": 4.0,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "فلفل أسود",
-    "quantity": 1.0,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   }
-  ],
-  "steps": [
-   {
-    "order": 1,
-    "instruction": "سخّن الفرن على 200 درجة."
-   },
-   {
-    "order": 2,
-    "instruction": "قطّع الفراخ صدور مكعبات كبيرة، وتبّلهم بعصير الليمون والزعتر والبابريكا ونص الملح والفلفل."
-   },
-   {
-    "order": 3,
-    "instruction": "قطّع الكوسة والجزر والفلفل والبصل قطع متوسطة، واخلطهم في الصينية مع الثوم وزيت الزيتون وباقي الملح."
-   },
-   {
-    "order": 4,
-    "instruction": "حط الفراخ فوق الخضار في طبقة واحدة من غير ما تغطيها."
-   },
-   {
-    "order": 5,
-    "instruction": "دخل الصينية الفرن على 200 درجة 25 دقيقة، وبعد 15 دقيقة قلّب الخضار مرة عشان يستوي بالتساوي."
-   },
-   {
-    "order": 6,
-    "instruction": "سيبها 5 دقايق ترتاح قبل التقديم عشان الفراخ تفضل طري."
-   }
-  ],
-  "tips": [
-   "رتّب الفراخ فوق الخضار مش تحتها، عشان تتحمّر من فوق والخضار تاخد من عصيرها."
-  ],
-  "optionalAdditions": [],
-  "matchedIngredients": []
- },
- "cuisine": "مصري",
- "coreIds": [
-  "chicken",
-  "zucchini",
-  "carrot",
-  "pepper",
-  "onion"
- ],
- "reviewed": true,
- "source": "pipeline",
- "sources": [],
- "addedAt": "2026-12-05T13:36:16Z",
- "dishType": "stew",
- "mealTypes": [
-  "lunch"
- ]
+  "mealTypes": [
+    "dinner",
+    "lunch"
+  ]
 }

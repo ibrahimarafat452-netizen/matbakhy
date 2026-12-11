@@ -95,6 +95,7 @@
   "sources": [],
   "dishType": "dip",
   "mealTypes": [
-    "breakfast"
+    "breakfast",
+    "dinner"
   ]
 }

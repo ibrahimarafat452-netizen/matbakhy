@@ -165,6 +165,7 @@
   "cuisine": "مغربي",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

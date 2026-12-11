@@ -119,6 +119,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -157,6 +158,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -176,6 +178,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -195,6 +198,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -250,6 +254,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -269,6 +274,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -289,6 +295,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -352,6 +359,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -525,6 +533,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -545,6 +554,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -565,6 +575,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -585,6 +596,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -623,6 +635,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -743,6 +756,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -763,6 +777,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -803,6 +818,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -823,6 +839,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -842,6 +859,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -862,6 +880,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -885,6 +904,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -907,6 +927,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -927,6 +948,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -944,6 +966,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -964,6 +987,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -985,6 +1009,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1110,6 +1135,8 @@
   "dishType": "stew",
   "mealTypes": [
    "breakfast",
+   "dinner",
+   "lunch",
    "snack"
   ]
  },
@@ -1191,6 +1218,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1395,6 +1423,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1417,6 +1446,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1538,6 +1568,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1557,6 +1588,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1576,6 +1608,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1598,6 +1631,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1617,6 +1651,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1736,6 +1771,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1755,6 +1791,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1773,6 +1810,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1812,6 +1850,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1831,6 +1870,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -1850,6 +1890,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2007,6 +2048,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2026,6 +2068,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2044,6 +2087,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2129,6 +2173,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2148,6 +2193,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2187,6 +2233,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2206,6 +2253,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2245,6 +2293,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2263,6 +2312,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2282,6 +2332,7 @@
   "dishType": "fish",
   "mealTypes": [
    "breakfast",
+   "dinner",
    "lunch"
   ]
  },
@@ -2443,6 +2494,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2466,6 +2518,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -2487,6 +2540,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3146,6 +3200,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3166,6 +3221,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3186,6 +3242,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3224,6 +3281,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3243,6 +3301,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3262,6 +3321,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3279,6 +3339,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3299,6 +3360,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3319,6 +3381,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3340,6 +3403,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3359,6 +3423,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3377,6 +3442,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3397,6 +3463,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3417,6 +3484,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3437,6 +3505,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3458,6 +3527,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3477,6 +3547,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3799,6 +3870,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3874,6 +3946,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3910,6 +3983,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3930,6 +4004,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -3968,7 +4043,8 @@
   "hasContent": true,
   "dishType": "generic",
   "mealTypes": [
-   "breakfast"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -4217,6 +4293,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4236,6 +4313,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4496,6 +4574,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4637,7 +4716,8 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -4656,6 +4736,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4675,6 +4756,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4692,6 +4774,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4711,6 +4794,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4773,6 +4857,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4814,6 +4899,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -4992,6 +5078,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5031,6 +5118,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5050,6 +5138,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5085,6 +5174,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5164,6 +5254,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5182,6 +5273,7 @@
   "dishType": "dip",
   "mealTypes": [
    "breakfast",
+   "dinner",
    "snack"
   ]
  },
@@ -5279,6 +5371,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5375,6 +5468,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5395,6 +5489,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5415,6 +5510,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5473,6 +5569,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5493,6 +5590,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5513,6 +5611,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5553,6 +5652,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5609,6 +5709,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5628,6 +5729,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5648,6 +5750,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5667,6 +5770,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5686,6 +5790,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5743,6 +5848,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5762,6 +5868,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5781,6 +5888,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5858,6 +5966,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5875,6 +5984,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5933,6 +6043,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5952,6 +6063,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5969,6 +6081,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -5990,6 +6103,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6027,6 +6141,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6103,6 +6218,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6122,6 +6238,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6141,6 +6258,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6160,6 +6278,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6201,6 +6320,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6221,6 +6341,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6240,6 +6361,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6260,6 +6382,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6279,6 +6402,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6319,6 +6443,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6338,6 +6463,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6422,6 +6548,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6441,6 +6568,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6459,6 +6587,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6478,6 +6607,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6498,6 +6628,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6519,6 +6650,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6559,6 +6691,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6622,7 +6755,8 @@
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
-   "breakfast"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -6641,7 +6775,8 @@
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
-   "breakfast"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -6682,6 +6817,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6700,6 +6836,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6760,6 +6897,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6799,6 +6937,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6819,6 +6958,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6839,6 +6979,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6859,6 +7000,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6939,6 +7081,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6959,6 +7102,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -6998,6 +7142,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7017,6 +7162,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7056,6 +7202,7 @@
   "hasContent": true,
   "dishType": "sandwich",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7076,6 +7223,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7095,6 +7243,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7136,6 +7285,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7155,6 +7305,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7296,6 +7447,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7338,6 +7490,7 @@
   "hasContent": true,
   "dishType": "pasta",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7357,6 +7510,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7376,6 +7530,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7396,6 +7551,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7476,6 +7632,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7495,6 +7652,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7516,6 +7674,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7536,6 +7695,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7555,6 +7715,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7597,6 +7758,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7616,6 +7778,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7678,6 +7841,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7720,6 +7884,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7740,6 +7905,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7761,6 +7927,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7781,6 +7948,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7820,6 +7988,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7877,6 +8046,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7914,6 +8084,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7932,6 +8103,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7951,6 +8123,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7969,6 +8142,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -7987,6 +8161,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8079,6 +8254,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8099,6 +8275,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8120,6 +8297,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8181,6 +8359,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8243,6 +8422,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8280,6 +8460,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8297,6 +8478,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8316,6 +8498,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8449,6 +8632,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8511,6 +8695,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8531,6 +8716,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8568,7 +8754,8 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -8607,6 +8794,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8758,6 +8946,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8778,6 +8967,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8798,6 +8988,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8816,6 +9007,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8837,6 +9029,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8856,6 +9049,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8874,6 +9068,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8893,6 +9088,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8910,6 +9106,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -8929,6 +9126,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9068,6 +9266,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9239,6 +9438,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9388,6 +9588,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9491,6 +9692,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9553,6 +9755,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9656,6 +9859,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9675,6 +9879,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9694,6 +9899,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9717,6 +9923,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9799,6 +10006,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -9984,6 +10192,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -10006,6 +10215,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -10027,6 +10237,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -10048,6 +10259,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -10129,6 +10341,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -10149,6 +10362,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -10272,6 +10486,7 @@
   "dishType": "dip",
   "mealTypes": [
    "breakfast",
+   "dinner",
    "snack"
   ]
  },
@@ -10488,6 +10703,7 @@
   "hasContent": true,
   "dishType": "rice",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -11230,6 +11446,7 @@
   ],
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -11332,6 +11549,7 @@
   ],
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -11632,6 +11850,7 @@
   "dishType": "fish",
   "mealTypes": [
    "breakfast",
+   "dinner",
    "lunch"
   ]
  },
@@ -13467,7 +13686,8 @@
   "hasContent": true,
   "dishType": "generic",
   "mealTypes": [
-   "breakfast"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -13538,6 +13758,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -13656,7 +13877,8 @@
   "hasContent": true,
   "dishType": "generic",
   "mealTypes": [
-   "breakfast"
+   "breakfast",
+   "dinner"
   ]
  },
  {
@@ -13720,6 +13942,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -13803,6 +14026,7 @@
   "hasContent": true,
   "dishType": "fish",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -13824,6 +14048,7 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -14088,6 +14313,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -14109,6 +14335,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -14151,6 +14378,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },
@@ -14306,6 +14534,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "dinner",
    "lunch"
   ]
  },

@@ -139,6 +139,7 @@
   "cuisine": "مصري",
   "dishType": "legumes",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

@@ -221,6 +221,7 @@
   "cuisine": "هندي",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

@@ -170,6 +170,7 @@
   "cuisine": "كوري",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

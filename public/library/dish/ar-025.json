@@ -108,6 +108,7 @@
   "cuisine": "خليجي",
   "dishType": "stew",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

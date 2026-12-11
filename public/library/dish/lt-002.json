@@ -164,6 +164,7 @@
   "cuisine": "لاتيني",
   "dishType": "stew",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

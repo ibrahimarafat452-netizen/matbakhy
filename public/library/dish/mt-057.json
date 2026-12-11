@@ -95,6 +95,7 @@
   ],
   "dishType": "sandwich",
   "mealTypes": [
-    "breakfast"
+    "breakfast",
+    "dinner"
   ]
 }

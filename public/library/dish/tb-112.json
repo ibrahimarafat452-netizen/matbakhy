@@ -149,6 +149,7 @@
   "sources": [],
   "dishType": "legumes",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

@@ -162,6 +162,7 @@
   "cuisine": "فلسطيني",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

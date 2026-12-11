@@ -129,6 +129,7 @@
   "cuisine": "عالمي",
   "dishType": "fish",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

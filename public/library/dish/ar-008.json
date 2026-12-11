@@ -153,6 +153,7 @@
   "cuisine": "أردني",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

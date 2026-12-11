@@ -161,6 +161,7 @@
   "cuisine": "لاتيني",
   "dishType": "legumes",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

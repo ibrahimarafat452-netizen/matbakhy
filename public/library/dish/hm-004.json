@@ -107,6 +107,7 @@
   ],
   "dishType": "stew",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

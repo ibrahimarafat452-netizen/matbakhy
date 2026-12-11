@@ -96,6 +96,7 @@
   "dishType": "fish",
   "mealTypes": [
     "breakfast",
+    "dinner",
     "lunch"
   ]
 }

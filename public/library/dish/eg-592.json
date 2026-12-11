@@ -1,91 +1,92 @@
 {
- "id": "eg-592",
- "name": "شوفان باللبن والموز والقرفة",
- "recipe": {
   "id": "eg-592",
   "name": "شوفان باللبن والموز والقرفة",
-  "description": "شوفان باللبن والموز والقرفة، فطار دافي من غير سكر مضاف.",
-  "mealType": "breakfast",
+  "recipe": {
+    "id": "eg-592",
+    "name": "شوفان باللبن والموز والقرفة",
+    "description": "شوفان باللبن والموز والقرفة، فطار دافي من غير سكر مضاف.",
+    "mealType": "breakfast",
+    "dishType": "generic",
+    "servings": 2,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 7,
+    "totalTimeMinutes": 17,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "لبن قليل الدسم 1%",
+        "quantity": 400.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "شوفان",
+        "quantity": 60.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "موز",
+        "quantity": 120.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "جوز",
+        "quantity": 10.0,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "قرفة",
+        "quantity": 1.0,
+        "unit": "g",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "حط اللبن والشوفان والقرفة في حلة صغيرة على نار هادية."
+      },
+      {
+        "order": 2,
+        "instruction": "قلّب 5 لـ7 دقايق لحد ما الشوفان يطري ويبقى القوام كريمي."
+      },
+      {
+        "order": 3,
+        "instruction": "اطفي النار وضيف الموز المقطع حلقات والجوز، وقدمه سخن."
+      }
+    ],
+    "tips": [
+      "قلّب الشوفان على نار هادية عشان مايلزقش في الحلة، وحط الموز بعد ما تطفي عشان مايتحولش لهريس."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "cuisine": "مصري",
+  "coreIds": [
+    "milk",
+    "oats",
+    "banana"
+  ],
+  "reviewed": true,
+  "source": "pipeline",
+  "sources": [],
+  "addedAt": "2026-12-05T13:36:16Z",
   "dishType": "generic",
-  "servings": 2,
-  "prepTimeMinutes": 10,
-  "cookTimeMinutes": 7,
-  "totalTimeMinutes": 17,
-  "difficulty": "easy",
-  "ingredients": [
-   {
-    "name": "لبن قليل الدسم 1%",
-    "quantity": 400.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "شوفان",
-    "quantity": 60.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "موز",
-    "quantity": 120.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "جوز",
-    "quantity": 10.0,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "قرفة",
-    "quantity": 1.0,
-    "unit": "g",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   }
-  ],
-  "steps": [
-   {
-    "order": 1,
-    "instruction": "حط اللبن والشوفان والقرفة في حلة صغيرة على نار هادية."
-   },
-   {
-    "order": 2,
-    "instruction": "قلّب 5 لـ7 دقايق لحد ما الشوفان يطري ويبقى القوام كريمي."
-   },
-   {
-    "order": 3,
-    "instruction": "اطفي النار وضيف الموز المقطع حلقات والجوز، وقدمه سخن."
-   }
-  ],
-  "tips": [
-   "قلّب الشوفان على نار هادية عشان مايلزقش في الحلة، وحط الموز بعد ما تطفي عشان مايتحولش لهريس."
-  ],
-  "optionalAdditions": [],
-  "matchedIngredients": []
- },
- "cuisine": "مصري",
- "coreIds": [
-  "milk",
-  "oats",
-  "banana"
- ],
- "reviewed": true,
- "source": "pipeline",
- "sources": [],
- "addedAt": "2026-12-05T13:36:16Z",
- "dishType": "generic",
- "mealTypes": [
-  "breakfast"
- ]
+  "mealTypes": [
+    "breakfast",
+    "dinner"
+  ]
 }

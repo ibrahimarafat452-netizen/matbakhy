@@ -124,6 +124,7 @@
   "cuisine": "إثيوبي",
   "dishType": "legumes",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

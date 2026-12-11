@@ -117,6 +117,7 @@
   "sources": [],
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

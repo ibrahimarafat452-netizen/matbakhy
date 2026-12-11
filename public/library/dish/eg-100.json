@@ -140,6 +140,7 @@
   "cuisine": "مصري",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

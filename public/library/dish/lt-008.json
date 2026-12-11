@@ -129,6 +129,7 @@
   "cuisine": "مكسيكي",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

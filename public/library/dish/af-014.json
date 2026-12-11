@@ -156,6 +156,7 @@
   "cuisine": "إثيوبي",
   "dishType": "stew",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

@@ -181,6 +181,7 @@
   "cuisine": "عالمي",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

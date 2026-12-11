@@ -99,6 +99,7 @@
   ],
   "dishType": "legumes",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

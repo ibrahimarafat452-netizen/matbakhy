@@ -173,6 +173,7 @@
   "cuisine": "شرق أفريقي",
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

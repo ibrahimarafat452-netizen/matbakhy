@@ -82,6 +82,7 @@
   ],
   "dishType": "generic",
   "mealTypes": [
-    "breakfast"
+    "breakfast",
+    "dinner"
   ]
 }

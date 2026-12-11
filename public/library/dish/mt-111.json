@@ -132,6 +132,7 @@
   ],
   "dishType": "fish",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

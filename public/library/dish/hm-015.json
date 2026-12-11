@@ -100,6 +100,7 @@
   ],
   "dishType": "rice",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

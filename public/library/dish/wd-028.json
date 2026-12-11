@@ -160,6 +160,7 @@
   "cuisine": "روسي",
   "dishType": "stew",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }

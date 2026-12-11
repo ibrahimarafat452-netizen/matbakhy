@@ -1,114 +1,115 @@
 {
- "id": "tb-039",
- "name": "كبدة بالبصل والكمون",
- "cuisine": "مصري",
- "coreIds": [
-  "liver",
-  "onion"
- ],
- "recipe": {
   "id": "tb-039",
   "name": "كبدة بالبصل والكمون",
-  "description": "كبدة شرائح مقلية بالبصل الكتير والكمون، تتقدم بليمون مع عيش. أكلة سريعة وغنية.",
-  "mealType": "lunch",
+  "cuisine": "مصري",
+  "coreIds": [
+    "liver",
+    "onion"
+  ],
+  "recipe": {
+    "id": "tb-039",
+    "name": "كبدة بالبصل والكمون",
+    "description": "كبدة شرائح مقلية بالبصل الكتير والكمون، تتقدم بليمون مع عيش. أكلة سريعة وغنية.",
+    "mealType": "lunch",
+    "dishType": "stew",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 11,
+    "totalTimeMinutes": 21,
+    "difficulty": "easy",
+    "ingredients": [
+      {
+        "name": "كبدة",
+        "quantity": 500,
+        "unit": "g",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "بصل",
+        "quantity": 3,
+        "unit": "piece",
+        "ingredientType": "selected",
+        "core": true,
+        "optional": false
+      },
+      {
+        "name": "زيت",
+        "quantity": 3,
+        "unit": "tbsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "كمون",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ملح",
+        "quantity": 1,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "فلفل أسود",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "ingredientType": "pantry",
+        "core": false,
+        "optional": false
+      },
+      {
+        "name": "ليمون",
+        "quantity": 1,
+        "unit": "piece",
+        "ingredientType": "optional",
+        "core": false,
+        "optional": true
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "instruction": "قطّع الكبدة شرائح رفيعة واغسلها ونشّفها.",
+        "durationMinutes": 5
+      },
+      {
+        "order": 2,
+        "instruction": "سخّن الزيت وحمّر البصل شرائح 7 دقايق لحد ما يلوّن، وارفع نصه.",
+        "durationMinutes": 7
+      },
+      {
+        "order": 3,
+        "instruction": "ضيف الكبدة والملح والكمون والفلفل وقلّب على نار عالية 8 دقايق لحد ما تستوي تماماً ومايبقاش فيها لون وردي.",
+        "durationMinutes": 8
+      },
+      {
+        "order": 4,
+        "instruction": "رجّع البصل وقلّب دقيقة وقدّمها بالليمون مع عيش.",
+        "durationMinutes": 1
+      }
+    ],
+    "tips": [
+      "قلّب الكبدة على نار عالية بدون تغطية ومن غير ما تزودها عن 8 دقايق، عشان تفضل طرية. والليمون في الآخر."
+    ],
+    "optionalAdditions": [],
+    "matchedIngredients": []
+  },
+  "reviewed": true,
+  "source": "pipeline",
+  "addedAt": "2026-12-03T12:30:00.000Z",
+  "sources": [],
   "dishType": "stew",
-  "servings": 3,
-  "prepTimeMinutes": 10,
-  "cookTimeMinutes": 11,
-  "totalTimeMinutes": 21,
-  "difficulty": "easy",
-  "ingredients": [
-   {
-    "name": "كبدة",
-    "quantity": 500,
-    "unit": "g",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "بصل",
-    "quantity": 3,
-    "unit": "piece",
-    "ingredientType": "selected",
-    "core": true,
-    "optional": false
-   },
-   {
-    "name": "زيت",
-    "quantity": 3,
-    "unit": "tbsp",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "كمون",
-    "quantity": 1,
-    "unit": "tsp",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "ملح",
-    "quantity": 1,
-    "unit": "tsp",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "فلفل أسود",
-    "quantity": 0.5,
-    "unit": "tsp",
-    "ingredientType": "pantry",
-    "core": false,
-    "optional": false
-   },
-   {
-    "name": "ليمون",
-    "quantity": 1,
-    "unit": "piece",
-    "ingredientType": "optional",
-    "core": false,
-    "optional": true
-   }
-  ],
-  "steps": [
-   {
-    "order": 1,
-    "instruction": "قطّع الكبدة شرائح رفيعة واغسلها ونشّفها.",
-    "durationMinutes": 5
-   },
-   {
-    "order": 2,
-    "instruction": "سخّن الزيت وحمّر البصل شرائح 7 دقايق لحد ما يلوّن، وارفع نصه.",
-    "durationMinutes": 7
-   },
-   {
-    "order": 3,
-    "instruction": "ضيف الكبدة والملح والكمون والفلفل وقلّب على نار عالية 8 دقايق لحد ما تستوي تماماً ومايبقاش فيها لون وردي.",
-    "durationMinutes": 8
-   },
-   {
-    "order": 4,
-    "instruction": "رجّع البصل وقلّب دقيقة وقدّمها بالليمون مع عيش.",
-    "durationMinutes": 1
-   }
-  ],
-  "tips": [
-   "قلّب الكبدة على نار عالية بدون تغطية ومن غير ما تزودها عن 8 دقايق، عشان تفضل طرية. والليمون في الآخر."
-  ],
-  "optionalAdditions": [],
-  "matchedIngredients": []
- },
- "reviewed": true,
- "source": "pipeline",
- "addedAt": "2026-12-03T12:30:00.000Z",
- "sources": [],
- "dishType": "stew",
- "mealTypes": [
-  "lunch"
- ]
+  "mealTypes": [
+    "dinner",
+    "lunch"
+  ]
 }

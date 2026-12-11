@@ -203,6 +203,7 @@
   "cuisine": "يوناني",
   "dishType": "stew",
   "mealTypes": [
+    "dinner",
     "lunch"
   ]
 }
