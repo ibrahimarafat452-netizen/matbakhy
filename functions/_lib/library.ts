@@ -18,7 +18,7 @@ import { healthConditionText, healthVerdict, healthyEnough } from '../../src/lib
 import { DERIVED_BASES } from '../../src/contract/derivations';
 import { ADVISORY_PRODUCTS } from '../../src/contract/advisoryProducts';
 import { PRODUCT_NAMES } from '../../src/contract/productAliases';
-import { GENERIC_STANDINS } from '../../src/contract/genericStandins';
+import { FISH_IDS, GENERIC_STANDINS } from '../../src/contract/genericStandins';
 import type { Env, KV } from './types';
 
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
@@ -147,6 +147,9 @@ export const haveFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): Readon
     out = out ?? new Set(have);
     out.add(id);
   }
+  // A named fish counts as «سمك» (Ibrahim 2026-12-12 via main): FISH_IDS is the family, so بوري alone satisfies a dish whose
+  // group is the fish family. Data only, src/contract/genericStandins.ts.
+  if (FISH_IDS.some((id) => (out ?? have).has(id)) && !(out ?? have).has('fish')) { out = out ?? new Set(have); out.add('fish'); }
   // One forgiving «سمك» stands in for every named fish (Ibrahim 2026-12-11, confirmed via main): src/contract/genericStandins.ts.
   for (const [generic, ids] of Object.entries(GENERIC_STANDINS)) {
     if (!(out ?? have).has(generic)) continue;
@@ -195,8 +198,13 @@ export const missingList = (e: LibraryIndexEntry, have: ReadonlySet<string>): { 
  *  reasons a dish is hidden. */
 export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): boolean => {
   const h = haveFor(e, have);
-  // a bought sauce is advisory, never blocking (Ibrahim 2026-12-11): the dish shows and the card names it as missing
-  return !anyOfOk(e, h) || defOf(e).some((id) => !h.has(id) && !standinFor(e, id, have) && !ADVISORY_PRODUCTS.has(id));
+  const g = anyOfOf(e);
+  const ok = anyOfOk(e, h);
+  // Ibrahim 2026-12-12 (via main): a dish defined by a group is open when ANY one of the group is here. A named fish (بوري،
+  // بلطي، رنجة، ماكريل، سلمون، سبيط) opens the general fish dishes, and tuna and shrimp count as fish too. The group id in the
+  // defining list is covered by whichever member the cook has, so it is not a second, literal requirement.
+  // A bought sauce is advisory, never blocking (Ibrahim 2026-12-11): the dish shows and the card names it as missing.
+  return !ok || defOf(e).some((id) => !h.has(id) && !(ok && g.includes(id)) && !standinFor(e, id, have) && !ADVISORY_PRODUCTS.has(id));
 };
 /** 0 ready, 1 missing 1-2, 2 missing 3+. */
 export const zoneOf = (n: number): 0 | 1 | 2 => (n === 0 ? 0 : n <= 2 ? 1 : 2);

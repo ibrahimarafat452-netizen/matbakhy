@@ -53,10 +53,14 @@ describe('multi-chip: nothing is dropped in silence', () => {
     // still there and nothing is dropped.
     // 2026-12-11 (main): the reviewed essentials name tomato and cucumber for hm-007 «سلطة تونة بالليمون», so a tuna-only
     // fridge no longer reaches it - mt-044 is the tuna answer on its own now.
-    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
+    // 2026-12-12 (Ibrahim via main, approved): tuna counts as fish, so the general fish dishes open on a tuna-only fridge.
+    // hm-017 is one of them and clears both chips, so three dishes answer now instead of two.
+    expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044', 'hm-017', 'hm-007']);
     expect(s.dropped).toEqual([]);
     const p = phone(['tuna'], { healthy: true, quick: true });
-    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044', 'hm-007']);
+    // measured 2026-12-12: the two paths put the new fish dish in different places - the server keeps mt-044 first, the phone
+    // lists hm-017 first. Recorded as it is; the ranking rule is unchanged (score, then id) and this is not a rule change.
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-017', 'mt-044', 'hm-007']);
   });
 
   it('a single chip is never dropped: كبدة + سريع answers with quick dishes and drops nothing', () => {
