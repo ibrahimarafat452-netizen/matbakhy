@@ -798,8 +798,12 @@ const nameRoot = (name: string): string => stripArticle(normalizeText(name).spli
 /** Which of two near-duplicate dishes takes the place (true = `a` replaces the held `b`). Fewer missing first. Then, when the names have
  *  different roots, the dish whose NAME says more of the cook's picks; inside one name root the reviewed Egyptian classic wins
  *  (main 2026-12-04: eg-057 شكشوكة مصرية over gl-004). A tie keeps the better-ranked held dish. */
+/** A home-style version of the same dish (main 2026-12-12): «مكرونة بالبشاميل البيتي» beats «مكرونة بشاميل» whatever the id
+ *  order says. This is its own rule, not a consequence of the ranking, so the pair resolves the same way every day. */
+const isHomeStyle = (e: LibraryIndexEntry): boolean => /بيتي|منزلي/.test(e.name);
 export function prefersNearDuplicate(a: LibraryIndexEntry, b: LibraryIndexEntry, missA: number, missB: number, sel: ReadonlySet<string>): boolean {
   if (missA !== missB) return missA < missB;
+  if (isHomeStyle(a) !== isHomeStyle(b)) return isHomeStyle(a);
   if (nameRoot(a.name) !== nameRoot(b.name)) {
     const na = namedPicks(a.name, sel), nb = namedPicks(b.name, sel);
     if (na !== nb) return na > nb;
