@@ -35,11 +35,12 @@ describe('the essentials are one data file, and the index carries it verbatim', 
     expect(bad.length).toBe(0);
   });
 
-  it('the reviewed list covers the library, and only the six empty-core dishes are empty', () => {
+  it('the reviewed list covers the library, and only the eight side-and-free dishes are empty', () => {
     expect(Object.keys(ESSENTIAL).length).toBeGreaterThan(600);
     const empty = Object.entries(ESSENTIAL).filter(([, v]) => v.length === 0).map(([k]) => k).sort();
-    // 2026-12-12 (main): eg-570 and hm-034 took tahini as their essential, on purpose, so six dishes are empty now, not eight.
-    expect(empty).toEqual(['eg-071', 'eg-575', 'eg-614', 'tb-034', 'tb-116', 'wd-022']);
+    // 2026-12-12 (Ibrahim via main): eight dishes have no essential - the six free-vegetable dishes, plus hm-034 and eg-570,
+    // which became kind 'side' and are served through their own path instead of being matched as dishes.
+    expect(empty).toEqual(['eg-071', 'eg-570', 'eg-575', 'eg-614', 'hm-034', 'tb-034', 'tb-116', 'wd-022']);
   });
 
   it('no essential is a pantry item (main 2026-12-11: a pantry item is assumed present, never an essential)', () => {

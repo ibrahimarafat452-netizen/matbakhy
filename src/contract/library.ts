@@ -9,8 +9,10 @@ export const libraryIndexEntrySchema = z.strictObject({
   id: z.string().min(1).max(60),
   name: z.string().min(1).max(80),
   cuisine: z.string().max(40).optional(),
-  /** every one of these must be present in the user's selection for a strong match (owner rule: secondary differences tolerated) */
-  coreIds: z.array(z.string().min(1).max(60)).min(1).max(12),
+  /** every one of these must be present in the user's selection for a strong match (owner rule: secondary differences tolerated).
+   *  2026-12-12 (Ibrahim via main): a side record may have an empty list - hm-034 and eg-570 became kind 'side' and are served
+   *  through their own path, so nothing about them is matched. A dish still needs at least one id; the refine below says so. */
+  coreIds: z.array(z.string().min(1).max(60)).max(12),
   /** the ids that make the dish THE dish, derived by rule (scripts/derive-def-ids.py): the protein, the starch, and
    *  anything the dish's name says. A dish is hidden only when one of these is missing with no swap. scoring.ts defOf()
    *  computes the same set, so a stale list can never hide a base. */
@@ -74,7 +76,12 @@ export const libraryIndexEntrySchema = z.strictObject({
    *  WHOLE index and silently empties the library (found 2026-12-04: four pickles with curingDays took the library down
    *  on staging: every request fell through to the AI chain and answered 503). */
   curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
-});
+})
+  .superRefine((e, ctx) => {
+    if (e.kind !== 'side' && e.coreIds.length === 0) {
+      ctx.addIssue({ code: 'custom', path: ['coreIds'], message: 'a dish needs at least one core id' });
+    }
+  });
 export const libraryIndexSchema = z.array(libraryIndexEntrySchema).max(5000);
 export type LibraryIndexEntry = z.infer<typeof libraryIndexEntrySchema>;
 

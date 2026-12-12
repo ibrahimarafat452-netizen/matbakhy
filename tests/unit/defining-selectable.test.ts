@@ -54,7 +54,9 @@ describe('the defining ids are the reviewed list, not a rule', () => {
     expect(defOf(byId.get('gl-015')!)).toEqual(['tomato', 'onion']);
     // and the dishes the review left empty really are empty - no rule fills them
     expect(byId.get('wd-022')?.defIds ?? []).toEqual([]);
-    // 2026-12-12 (main, approved): hm-034 took tahini as its essential on purpose, so it is no longer empty
-    expect(byId.get('hm-034')?.defIds ?? []).toEqual(['tahini']);
+    // 2026-12-12 (Ibrahim via main): hm-034 became kind 'side' (served through its own path, never matched as a dish), so it
+    // carries no defining ids at all. The reviewed essentials for it are empty too, and the two agree.
+    expect(byId.get('hm-034')?.defIds ?? []).toEqual([]);
+    expect(byId.get('hm-034')?.kind).toBe('side');
   });
 });
