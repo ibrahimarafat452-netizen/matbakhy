@@ -75,7 +75,7 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   // list. Without them the phone served a different page for the same fridge (measured 2026-12-11: lunch فراخ+رز+بصل led
   // with طاجن رز بالفراخ offline and فراخ مشوية online). Shared functions, so the two paths cannot drift apart again.
   const strongIds = new Set(m.strong.map((e) => e.id));
-  const ordered = servePage(settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, picks), strongIds, picks), have, picks, ctx.mealType), ctx);
+  const ordered = servePage(settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, picks, ctx.mealType), strongIds, picks), have, picks, ctx.mealType), ctx);
   let strong = ordered.filter((e) => strongIds.has(e.id));
   let near = ordered.filter((e) => !strongIds.has(e.id));
   // A chip is a filter here too (main 2026-12-05): the server answers an empty chip with «مفيش أكلة … بالمكونات دي» and no

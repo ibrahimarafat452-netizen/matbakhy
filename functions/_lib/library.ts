@@ -213,20 +213,32 @@ export const missingLabels = (e: LibraryIndexEntry, have: ReadonlySet<string>): 
   return [...labels, ...advisoryNotes(e, have).map(nameOfId).filter((n) => !!n)];
 };
 /** Stable zone order for a served list: ready, then 1-2 missing, then 3+ (fewest missing first). With 2+ picks the dish using more picks comes first inside its zone. */
-export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>): T[] {
-  const key = (e: T) => {
-    const m = missingIds(e, have).length;
-    const u = (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length;
-    // owner 2026-12-05: a picked protein is a priority, never a requirement - its dishes come first, as one block
-    const p = Number((e.allIds ?? e.coreIds).some((id) => sel.has(id) && isPickProtein(id)));
-    return { z: zoneOf(m), m, u, p, pg: e.pg ?? 0, min: e.min ?? 0 };
-  };
-  const ks = new Map(list.map((e) => [e, key(e)]));
-  // owner 2026-12-05 (via main): a picked protein is a priority, never a requirement. Its dishes form one block inside each
-  // tier (ready, missing one, missing two) and are never interleaved with dishes that ignore it; more real picks first after that.
-  // The tiers stay above the protein block: a dish the cook can make now is never pushed below one that needs shopping.
-  return [...list].sort((a, b) => { const x = ks.get(a)!, y = ks.get(b)!; return x.m - y.m || y.p - x.p || y.u - x.u || (x.pg - y.pg) || (x.min - y.min); });
+/** How suitable the dish is for the meal, out of 100 (Ibrahim 2026-12-12, final): the dish of this meal 100, the nearest
+ *  meal 60, another meal 20. Nothing about the cook's ingredients is in this number - he refused a usage component
+ *  explicitly - so readiness enters only as the flat penalty below, and a dish of another meal is kept at the end. */
+export const MEAL_FIT = { own: 100, near: 60, other: 20 } as const;
+export const MISSING_PENALTY = { one: 10, two: 20 } as const;
+
+/** The served order's score: meal fit minus 10 for one missing non-essential ingredient, 20 for two or more. A dish missing
+ *  its essential part never reaches this function (hiddenFor drops it). */
+export function fitScore(e: LibraryIndexEntry, meal: Context['mealType'], have: ReadonlySet<string>): number {
+  const rank = meal && meal !== 'any' ? mealRankOf(e, meal) : 0;
+  const base = rank === 0 ? MEAL_FIT.own : rank === 1 ? MEAL_FIT.near : MEAL_FIT.other;
+  const m = missingIds(e, have).length;
+  return base - (m >= 2 ? MISSING_PENALTY.two : m === 1 ? MISSING_PENALTY.one : 0);
 }
+
+/** The order (Ibrahim 2026-12-12, final): another meal's dish at the end, then the score after the discount, descending, a
+ *  missing dish allowed to beat a ready one when its score is higher, and a tie broken by the id for stability only.
+ *  Protein grams, prep minutes and the number of picks are out of the tiebreak. */
+export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, _sel: ReadonlySet<string>, meal?: Context['mealType']): T[] {
+  const key = new Map(list.map((e) => [e, { off: meal ? Number(mealRankOf(e, meal) > 1) : 0, s: -fitScore(e, meal, have) }] as const));
+  return [...list].sort((a, b) => {
+    const x = key.get(a)!, y = key.get(b)!;
+    return x.off - y.off || x.s - y.s || a.id.localeCompare(b.id);
+  });
+}
+
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);
 
 /** «سفرة» meal fit: one family list per meal, and a RANKING signal only (main 2026-12-06). Nothing is removed for not being
@@ -338,9 +350,12 @@ export const mealRankOf = (e: LibraryIndexEntry, meal: Context['mealType']): num
 /** Main ruling 2026-12-05 (QA 4): a dish of another meal never sits in the served list while a dish of this meal (or the
  *  nearest one) is there. When neither has anything, the answer stands rather than emptying the screen. */
 const narrowToMeal = <T extends { e: LibraryIndexEntry }>(list: T[], meal: Context['mealType']): T[] => {
+  // Ibrahim 2026-12-12 (via main): a dish of another meal is never removed any more - it moves to the end of the results.
+  // The order (zoneSort) already sorts by the off-meal flag, so this only has to stop dropping them.
   if (!meal || meal === 'any') return list;
-  if (!list.some((c) => mealRankOf(c.e, meal) <= 1)) return list;
-  return list.filter((c) => mealRankOf(c.e, meal) <= 1);
+  const near = list.filter((c) => mealRankOf(c.e, meal) <= 1);
+  const far = list.filter((c) => mealRankOf(c.e, meal) > 1);
+  return far.length ? [...near, ...far] : list;
 };
 /** Exclusion key: the name with punctuation and brackets dropped. The client sends back the names it was served, and
  *  sanitizeName strips brackets, so «أرز كون بويو (أرز أصفر بالفراخ)» came back as «أرز كون بويو أرز أصفر بالفراخ» and the
@@ -564,56 +579,54 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
 /** Strong core match (owner rule): every core ingredient of the dish is available (selected or pantry); secondary differences tolerated.
  *  Fits the requested meal, avoids dish families already shown this round (excluded names) and dishes served recently, reviewed first.
  *  Excluded names are honoured. Deterministic. */
-/** The served page: 15 dishes, five pages of three (Ibrahim 2026-12-08; per-dish freshness, main 2026-12-11).
- *
- *  The invariants never bend: a dish never leaves its band (every ready dish before any missing-1, every missing-1 before
- *  any missing-2, a dish missing 3+ is never served), and freshness never hides anything - it only moves a dish inside its
- *  band. Two thirds of the page are carried from what the cook saw on the previous step; of those carried dishes the last
- *  third drops to the back pages and new candidates fill the front. The only dish actually hidden is one the cook COOKED and
- *  RATED, for two days (ctx.held).
- *
- *  State it reads: ctx.rotation (the meal's step, advanced at most once per Cairo day) and ctx.shown (per dish: the step it
- *  was last shown on and how many times). A dish shown on the previous step is "carried"; everything else rises by how long
- *  it has been out, so a dish that merely appeared does not come back before one that never has.
- *  Same meal + same fridge + same step gives the same page in the same order. */
+/** The served page (Ibrahim 2026-12-12, via main; the numbers he confirmed):
+ *   - three cards a page, fifteen results at most, five pages;
+ *   - the first five dishes of the ranked list are FIXED: they never move and they stay on the first three pages;
+ *   - each step the last five of the fifteen leave and five new dishes enter;
+ *   - the rotation pool is min(40, ranked dishes), so a big library never rotates over more than forty;
+ *   - page one = the two best overall + the best of the new five; the other four new sit on pages two, three and four;
+ *   - a dish of another meal is never removed: the order puts it at the end;
+ *   - the tier never bends: a new dish is only hoisted over a fixed one inside the same band.
+ *  The order inside the page stays a single function so the fit-score definition can change underneath it.
+ *  Same meal + same step gives the same page in the same order; freshness only decides WHICH ten rotate in. */
 export const SERVE_LIMIT = 15;
+export const FIXED_COUNT = 5;
+export const POOL_LIMIT = 40;
+export const STEP_CHURN = 5;
 
 export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context): T[] {
-  const step = ctx.rotation ?? 0;
-  const shown = ctx.shown ?? {};
+  const step = Math.max(0, ctx.rotation ?? 0);
   const held = new Set((ctx.held ?? []).map(normalizeText));
-  const pool = list.filter((e) => !held.has(normalizeText(e.name)));
-  const have = haveSet(ctx);
-  const zone = (e: LibraryIndexEntry): number => zoneOf(missingIds(e, have).length);
-  const bands: T[][] = [];
-  for (const e of pool) {
-    const last = bands[bands.length - 1];
-    if (last && zone(last[last.length - 1]!) === zone(e)) last.push(e);
-    else bands.push([e]);
-  }
-  const lastStep = (e: LibraryIndexEntry): number => shown[e.id]?.step ?? -1;
-  const count = (e: LibraryIndexEntry): number => shown[e.id]?.count ?? 0;
+  const pool = list.filter((e) => !held.has(normalizeText(e.name))).slice(0, POOL_LIMIT);
+  if (pool.length <= SERVE_LIMIT) return pool; // a short library serves everything it has, in its own order
+  const fixed = pool.slice(0, FIXED_COUNT);
+  const rotating = pool.slice(FIXED_COUNT);
+  const span = Math.min(SERVE_LIMIT - FIXED_COUNT, rotating.length); // ten when the pool is deep enough
+  const at = rotating.length ? (step * STEP_CHURN) % rotating.length : 0;
+  const ring = <T2,>(arr: T2[], from: number, n: number): T2[] => {
+    if (!arr.length) return [];
+    const out: T2[] = [];
+    for (let i = 0; i < Math.min(n, arr.length); i++) out.push(arr[(from + i) % arr.length]!);
+    return out;
+  };
+  const window = ring(rotating, at, span);
+  // the five that entered with this step: the last five of the window (for step 0, the five at its tail)
+  // the five that entered with this step, in ranked order: page one shows the best of them
+  const entered = window.slice(Math.max(0, window.length - STEP_CHURN));
+  const rest = window.filter((e) => !entered.includes(e));
   const out: T[] = [];
-  for (const band of bands) {
-    if (out.length >= SERVE_LIMIT) break;
-    // his own rule: the single best dish of the band is card 1, whatever its freshness (Ibrahim 2026-12-11, via main).
-    // The band arrives in rank order, so its first entry IS the best it holds.
-    const best = band[0]!;
-    const rest = band.slice(1);
-    // the dishes that were on the previous page and still qualify, in the band's own rank order
-    const carried = rest.filter((e) => lastStep(e) === step - 1);
-    const keep = carried.slice(0, Math.ceil((carried.length * 2) / 3));
-    const drop = carried.slice(Math.ceil((carried.length * 2) / 3));
-    // everything else rises by how long it has been out: never shown first, then the longest out, then the least shown
-    const fresh = rest.filter((e) => lastStep(e) !== step - 1)
-      .sort((a, b) => lastStep(a) - lastStep(b) || count(a) - count(b));
-    // card 1 = the best; cards 2-3 = the fresh fill; then the carried block; the rest of the new dishes go BEHIND the carried
-    // block, and the last third of the carried dishes to the back pages. Inside a band only, so nothing changes band.
-    const frontNew = 2;
-    const tailNew = 2;
-    const wantKeep = Math.max(0, SERVE_LIMIT - 1 - frontNew - tailNew);
-    out.push(best, ...fresh.slice(0, frontNew), ...keep.slice(0, wantKeep), ...fresh.slice(frontNew, frontNew + tailNew), ...drop, ...fresh.slice(frontNew + tailNew), ...keep.slice(wantKeep));
-  }
+  const push = (e: T | undefined) => { if (e && !out.includes(e)) out.push(e); };
+  // the page is composed in the order he specified; a missing dish may sit above a ready one, because the order is the
+  // score after the discount now and nothing else (Ibrahim 2026-12-12, point 4)
+  const place = (e: T | undefined) => { if (e && !out.includes(e)) out.push(e); };
+  push(fixed[0]); push(fixed[1]);
+  place(entered[0]);
+  place(entered[1]); place(fixed[2]); place(fixed[3]);
+  place(entered[2]); place(entered[3]); place(fixed[4]);
+  place(entered[4]);
+  for (const e of rest) place(e);
+  for (const e of window) place(e);
+  for (const e of pool) place(e);
   return out.slice(0, SERVE_LIMIT);
 }
 
@@ -817,7 +830,9 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // Owner-approved 2026-12-05: «سفرة» holds on every list, but when nothing fits it is dropped out loud (the screen says
   // «مفيش سفرة بالمكونات دي، دي أقرب حاجة») instead of answering with an empty screen.
   // main 2026-12-06: the heartyDropped fallback is gone with the filter that needed it.
-  const seed = ctx.rotation !== undefined ? (ctx.rotation * 7919 + 13) % 100000 : daySeed();
+  // Ibrahim 2026-12-12 (via main): the first five dishes never move, so the ranking itself no longer turns with the step or
+  // the day - the rotation is the window slide in servePage, and nothing else. A fixed seed keeps the ranked order stable.
+  const seed = 0;
   // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
   const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
   const proteins = pickedProteins(sel);

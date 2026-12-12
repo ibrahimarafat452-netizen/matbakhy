@@ -39,10 +39,12 @@ describe('economy by ingredient tiers (no prices)', () => {
   it('expensive protein per person is what the order uses', () => {
     expect(proteinPerPerson(dish(4, [{ name: 'لحمة مفرومة', quantity: 400, unit: 'g' }, { name: 'أرز', quantity: 1, unit: 'cup' }]))).toBeGreaterThanOrEqual(0);
   });
-  it('fridge order: inside a tier, after the picked-protein block and the picks, less expensive protein first, then faster; without the fields nothing moves', () => {
+  it('fridge order: the tier first, then the fit score after the discount - grams and minutes no longer decide anything', () => {
+    // Ibrahim 2026-12-12 (via main): protein grams and prep minutes left the tiebreak, so two dishes that differ only in
+    // those two fields now tie and fall back to the id. The tier still comes first.
     const e = (id: string, extra: Partial<LibraryIndexEntry> = {}) => ({ id, name: id, coreIds: ['rice'], reviewed: true, ...extra }) as LibraryIndexEntry;
     const have = new Set(['rice']); const sel = new Set<string>();
-    expect(zoneSort([e('a', { pg: 90, min: 20 }), e('b', { pg: 0, min: 50 }), e('c', { pg: 0, min: 30 })], have, sel).map((x) => x.id)).toEqual(['c', 'b', 'a']);
+    expect(zoneSort([e('a', { pg: 90, min: 20 }), e('b', { pg: 0, min: 50 }), e('c', { pg: 0, min: 30 })], have, sel).map((x) => x.id)).toEqual(['a', 'b', 'c']);
     expect(zoneSort([e('a'), e('b'), e('c')], have, sel).map((x) => x.id)).toEqual(['a', 'b', 'c']);
     // a dish that needs shopping never jumps above a ready one, however little protein it has
     expect(zoneSort([e('far', { pg: 0, min: 5, coreIds: ['rice', 'nuts'] }), e('ready', { pg: 99, min: 90 })], have, sel).map((x) => x.id)).toEqual(['ready', 'far']);

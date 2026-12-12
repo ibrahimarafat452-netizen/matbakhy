@@ -224,7 +224,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
         const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
         const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
-        const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks);
+        const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks, ctx.mealType);
         const have = haveSet(ctx);
         // One dish per pick (spreadReady), one stable sort on the finished list (settle), then the day's turn - the same
         // three steps the phone runs offline, from the same shared functions in ./library.

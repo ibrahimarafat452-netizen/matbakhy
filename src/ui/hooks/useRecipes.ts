@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { UX2 } from '../components/world/worldFlag';
 import { pushRecent, readRecent } from './recentDishes';
-import { recordShown, rotationStep, shownForRequest } from './rotation';
+import { fridgeKey, recordShown, rotationStep, shownForRequest } from './rotation';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { generateOnPhone } from '@/lib/library/localMatch';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
@@ -53,7 +53,10 @@ export function useRecipes() {
     // one step per MEAL, advanced at most once per Cairo day, plus a per-dish freshness map (Ibrahim 2026-12-08, per-dish
     // state main 2026-12-11): the page carries two thirds of what this cook saw last step and fills a third with dishes that
     // have been out longest. Keyed on the dish, so a changed fridge, an added ingredient or a skipped day need no reset.
-    const step = rotationStep(c.mealType);
+    // the counter is per ingredient SET, not per calendar (Ibrahim 2026-12-12, points 13-16): coming back to the same set
+    // moves it one step, a different set has its own counter, and the same day with the same set gives the same page with
+    // zero rotation. The per-dish freshness map still decides which ten rotate in.
+    const step = rotationStep(fridgeKey(c.mealType, c.selection.map((s) => s.id ?? s.nameAr)));
     const body: GenerateRequest = {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
       // owner ruling 2026-12-05: a spread is the default for every meal, always on - hearty is not a chip any more

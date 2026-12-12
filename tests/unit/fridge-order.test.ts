@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { libraryIndexSchema, dishTagsSchema } from '../../src/contract/library';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
-import { expandPicks, haveSet, missingIds, usesPick, zoneSort } from '../../functions/_lib/library';
+import { expandPicks, fitScore, haveSet, mealRankOf, usesPick, zoneSort } from '../../functions/_lib/library';
 const idx = libraryIndexSchema.parse(JSON.parse(readFileSync('public/library/index.json', 'utf8')));
 const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
 const by = new Map(tags.map((x) => [x.id, x]));
@@ -16,16 +16,23 @@ describe('fridge results: every dish has a real pick, tiers then more picks firs
       const m = matchOnPhone(req, list as any);
       const have = haveSet(m.ctx); const picks = new Set(m.ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
       const real = expandPicks([...picks]);
-      const old = [...m.strong, ...m.near]; const now = zoneSort(old, have, picks);
+      const old = [...m.strong, ...m.near]; const now = zoneSort(old, have, picks, meal as never);
       // owner 2026-12-05 (via main): a picked protein is a priority inside its tier - its dishes are one block and never
       // interleave with dishes that ignore it. The counter has to know that key or a correct order reads as a violation.
-      const ANIMAL = new Set(['chicken', 'turkey', 'beef', 'lamb', 'minced_beef', 'lamb_ribs', 'fish', 'tilapia', 'mullet', 'seabass', 'mackerel', 'sardines', 'shrimp', 'tuna', 'salmon', 'sausage', 'basturma', 'liver', 'duck', 'pigeon', 'rabbit', 'trotters', 'mumbar']);
       // 2026-12-11 (main): the missing count is the server's own - with the assumed staples in play (haveFor), otherwise the
       // test measures the old rule and a correct order reads as a violation.
       // 2026-12-11: the missing count is missingIds - the same function zoneSort and multiLibrary use, so a dish opened by
       // its «any one of» group counts as ready here too (one vegetable covers the vegetable part of a vegetable tray).
-      const key = (e: any) => ({ m: missingIds(e, have).length, u: (e.allIds ?? e.coreIds).filter((i: string) => picks.has(i)).length, p: Number((e.allIds ?? e.coreIds).some((i: string) => picks.has(i) && ANIMAL.has(i))) });
-      const bad = (l: any[]) => l.some((e, i) => i > 0 && (() => { const a = key(l[i - 1]), b = key(e); return b.m < a.m || (b.m === a.m && b.p > a.p) || (b.m === a.m && b.p === a.p && b.u > a.u); })());
+      // 2026-12-12 (Ibrahim via main): the order is now the off-meal flag, then the tier, then the missing count, then the
+      // fit score after the discount. Protein grams, prep minutes and the picked-protein block are out of the tiebreak, so
+      // the counter measures the rule that is actually in force - the old key read a correct order as 36 violations.
+      // 2026-12-12 (Ibrahim, final): the order is the off-meal flag, then the fit score after the discount, then the id.
+      // The tier is no longer a key: a missing dish may sit above a ready one when its score is higher (his point 4).
+      const key = (e: any) => ({ off: mealRankOf(e, meal as never) > 1 ? 1 : 0, s: -fitScore(e, meal as never, have) });
+      const bad = (l: any[]) => l.some((e, i) => i > 0 && (() => {
+        const a = key(l[i - 1]), b = key(e);
+        return b.off < a.off || (b.off === a.off && b.s < a.s);
+      })());
       c.lists++; c.dishes += now.length;
       if (bad(old)) c.oldOrderBad++; if (bad(now)) c.newOrderBad++;
       // 2026-12-11: the engine's own rule decides what counts as a real pick - a dish opened by its «any one of» group

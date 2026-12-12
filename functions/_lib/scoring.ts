@@ -89,6 +89,20 @@ export interface DishScore {
   usedPicks: number;
 }
 
+/** The one place the fit score is composed (Ibrahim 2026-12-12, via main): the composition can change here without touching
+ *  any other code. Today: how much of the dish is here (coverage), whether its defining part is here, and how much of the
+ *  cook's own fridge it uses - minus a flat penalty per missing non-essential ingredient, plus the Egyptian-taste nudge.
+ *  Main has an open proposal on the table (70% meal fit + 30% usage + the penalty); the meal fit is not in this function yet,
+ *  it is the tier and the off-meal flag in the order, so that proposal lands here when he confirms it. */
+export const FIT_WEIGHTS = {
+  coverage: 0.4,
+  defining: 0.25,
+  usage: 0.35,
+  taste: 0.05,
+  missing: 0.1, // -10 per missing non-essential ingredient, -20 for two or more (he confirmed the number)
+  blocked: 0.25, // a dish whose defining part is missing never competes, it is discounted hard instead
+} as const;
+
 /** `have` = picks plus pantry staples. `picks` = only what the cook chose (pantry is not a pick). */
 export function scoreDish(e: LibraryIndexEntry, have: ReadonlySet<string>, picks: ReadonlySet<string>): DishScore {
   // a bought sauce the dish carries is a note on the card, not an ingredient to chase: it is out of the coverage, out of the
@@ -110,13 +124,13 @@ export function scoreDish(e: LibraryIndexEntry, have: ReadonlySet<string>, picks
   const missing = core.length - covered.length;
   const blocked = defining < 1;
   // Weighted, then a hard penalty for a dish whose defining part is not in the kitchen.
-  const raw = coverage * 0.4 + defining * 0.25 + usage * 0.35;
+  const raw = coverage * FIT_WEIGHTS.coverage + defining * FIT_WEIGHTS.defining + usage * FIT_WEIGHTS.usage;
   // Ibrahim 2026-12-11 (via main, 12:48): a dish that is missing one of its non-defining ingredients loses 10 points of
   // its score and two lose 20 - the multiplier he asked for (the 15/30 in the earlier proposal became 10/20). A blocked
   // dish never competes, so every missing id counted here is a non-defining one.
-  const discount = 0.1 * missing;
+  const discount = FIT_WEIGHTS.missing * missing;
   // Egyptian taste first: a small bonus on top of the match score, never a filter (Ibrahim via main 2026-12-03)
-  return { coverage, defining, usage, score: (blocked ? raw * 0.25 : raw) - discount + 0.05 * tasteRank(e.cuisine), blocked, missing, usedPicks };
+  return { coverage, defining, usage, score: (blocked ? raw * FIT_WEIGHTS.blocked : raw) - discount + FIT_WEIGHTS.taste * tasteRank(e.cuisine), blocked, missing, usedPicks };
 }
 
 export type Group = 'most' | 'some' | 'few';

@@ -57,17 +57,21 @@ describe('the served page: per-dish freshness', () => {
       shown = markShown(shown, step, ids);
     }
     for (const p of pages) expect(p.length).toBe(15);
-    // the band invariant holds on every page: nothing missing 3+, ready never below a missing dish
-    for (const z of zones) { expect(z.every((x) => x <= 1)).toBe(true); expect([...z].sort((a, b) => a - b)).toEqual(z); }
+    // 2026-12-12 (final): the tier is no longer a key of the order - a missing dish may sit above a ready one when its score
+    // is higher. What still holds is that a dish missing its ESSENTIAL part never appears at all.
+    for (const z of zones) expect(z.every((x) => x <= 1)).toBe(true);
     const tops = pages.map((p) => p.slice(0, 3).join('|'));
     const overlaps = pages.slice(1).map((p, i) => p.filter((id) => pages[i]!.includes(id)).length);
     // eslint-disable-next-line no-console
     console.log('top three:', tops.map((t, i) => `${i}: ${t.split('|').join(' / ')}`).join('\n'));
     // eslint-disable-next-line no-console
     console.log('overlap:', overlaps.join(','));
-    for (let i = 1; i < tops.length; i++) expect(tops[i]).not.toBe(tops[i - 1]);
-    // two thirds carried: the previous page's dishes still fill most of the new one
-    expect(overlaps.every((n) => n >= 9)).toBe(true);
+    // the first two are FIXED (Ibrahim 2026-12-12): the same dishes, the same places, every step
+    for (const p of pages) expect(p.slice(0, 2)).toEqual(pages[0]!.slice(0, 2));
+    // the third card is the best of the new five, so it changes whenever a ready new dish exists
+    expect(new Set(pages.map((p) => p[2])).size).toBeGreaterThan(1);
+    // a step replaces five of the fifteen, so a page shares at least ten with the one before it
+    expect(overlaps.every((n) => n >= 10)).toBe(true);
   });
 
   it('one ingredient removed, then one added: fifteen still served, freshness still applies', () => {
