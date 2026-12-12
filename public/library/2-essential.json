@@ -1,0 +1,2352 @@
+{
+"af-001": [
+"minced_beef",
+"eggs"
+],
+"af-002": [
+"flour",
+"semolina"
+],
+"af-003": [
+"freekeh",
+"beef"
+],
+"af-004": [
+"samosa_dough",
+"eggs",
+"tuna"
+],
+"af-005": [
+"pasta",
+"chicken"
+],
+"af-006": [
+"white_beans"
+],
+"af-008": [
+"rice",
+"chicken"
+],
+"af-009": [
+"chicken",
+"onion"
+],
+"af-010": [
+"chicken",
+"peanuts"
+],
+"af-011": [
+"beef",
+"peanuts"
+],
+"af-012": [
+"peanuts",
+"chicken"
+],
+"af-013": [
+"lentils",
+"onion"
+],
+"af-014": [
+"chicken",
+"onion"
+],
+"af-015": [
+"rice",
+"beef"
+],
+"af-016": [
+"minced_beef",
+"milk",
+"bread",
+"eggs"
+],
+"af-017": [
+"chicken"
+],
+"af-018": [
+"white_beans",
+"tomato"
+],
+"ar-001": [
+"chickpeas",
+"tahini"
+],
+"ar-002": [
+"eggplant",
+"tahini"
+],
+"ar-003": [
+"eggplant",
+"tahini"
+],
+"ar-004": [
+"bread",
+"cucumber",
+"lettuce",
+"tomato"
+],
+"ar-005": [
+"bulgur",
+"tomato"
+],
+"ar-006": [
+"bulgur",
+"minced_beef"
+],
+"ar-007": [
+"bulgur",
+"minced_beef",
+"yogurt"
+],
+"ar-008": [
+"beef",
+"rice",
+"jameed"
+],
+"ar-009": [
+"rice",
+"chicken",
+"eggplant"
+],
+"ar-010": [
+"chicken",
+"bread",
+"onion"
+],
+"ar-011": [
+"zucchini",
+"yogurt",
+"minced_beef"
+],
+"ar-012": [
+"grape_leaves",
+"rice"
+],
+"ar-013": [
+"lentils",
+"rice",
+"onion"
+],
+"ar-014": [
+"eggplant",
+"walnuts",
+"pepper"
+],
+"ar-015": [
+"fava",
+"tahini"
+],
+"ar-016": [
+"chickpeas"
+],
+"ar-017": [
+"flour",
+"thyme"
+],
+"ar-018": [
+"flour",
+"minced_beef"
+],
+"ar-019": [
+"rice",
+"chicken"
+],
+"ar-020": [
+"rice",
+"lamb"
+],
+"ar-021": [
+"chicken",
+"rice"
+],
+"ar-022": [
+"chicken",
+"rice"
+],
+"ar-023": [
+"lamb",
+"rice"
+],
+"ar-024": [
+"wheat",
+"chicken",
+"milk"
+],
+"ar-025": [
+"wheat",
+"beef"
+],
+"ar-026": [
+"beef",
+"flour",
+"tomato",
+"zucchini"
+],
+"ar-027": [
+"lamb",
+"bread"
+],
+"ar-028": [
+"beef",
+"prunes"
+],
+"ar-029": [
+"chicken",
+"olives"
+],
+"ar-030": [
+"couscous",
+"zucchini"
+],
+"ar-031": [
+"chicken",
+"phyllo",
+"eggs",
+"almonds"
+],
+"ar-032": [
+"lentils",
+"chickpeas",
+"tomato"
+],
+"ar-033": [
+"eggplant",
+"tomato"
+],
+"ar-034": [
+"sujuk",
+"eggs",
+"tomato"
+],
+"ar-035": [
+"fava"
+],
+"ar-037": [
+"semolina"
+],
+"eg-001": [
+"lentils",
+"rice",
+"pasta"
+],
+"eg-002": [
+"fava"
+],
+"eg-003": [
+"fava"
+],
+"eg-004": [
+"fava"
+],
+"eg-005": [
+"fava"
+],
+"eg-006": [
+"fava"
+],
+"eg-007": [
+"fava",
+"tomato"
+],
+"eg-008": [
+"fava",
+"chickpeas"
+],
+"eg-009": [
+"fava"
+],
+"eg-010": [
+"fava"
+],
+"eg-011": [
+"molokhia",
+"chicken"
+],
+"eg-012": [
+"rabbit",
+"molokhia"
+],
+"eg-013": [
+"cabbage",
+"rice"
+],
+"eg-014": [
+"zucchini",
+"rice"
+],
+"eg-015": [
+"grape_leaves",
+"rice"
+],
+"eg-016": [
+"eggplant",
+"rice"
+],
+"eg-017": [
+"pepper",
+"rice"
+],
+"eg-018": [
+"eggplant",
+"tomato"
+],
+"eg-019": [
+"okra",
+"beef"
+],
+"eg-020": [
+"okra"
+],
+"eg-021": [
+"rice",
+"bread",
+"beef"
+],
+"eg-022": [
+"trotters"
+],
+"eg-023": [
+"trotters"
+],
+"eg-024": [
+"mumbar",
+"rice"
+],
+"eg-025": [
+"roqaq",
+"beef"
+],
+"eg-027": [
+"minced_beef",
+"bread"
+],
+"eg-028": [
+"liver"
+],
+"eg-029": [
+"liver"
+],
+"eg-030": [
+"sujuk",
+"tomato"
+],
+"eg-031": [
+"minced_beef"
+],
+"eg-032": [
+"rice",
+"minced_beef"
+],
+"eg-033": [
+"potato"
+],
+"eg-034": [
+"shrimp",
+"rice"
+],
+"eg-035": [
+"chicken"
+],
+"eg-036": [
+"beef"
+],
+"eg-037": [
+"chicken"
+],
+"eg-038": [
+"chicken",
+"eggs"
+],
+"eg-039": [
+"chicken",
+"rice"
+],
+"eg-040": [
+"duck",
+"rice"
+],
+"eg-041": [
+"pigeon",
+"freekeh"
+],
+"eg-042": [
+"oxtail"
+],
+"eg-043": [
+"beef",
+"onion"
+],
+"eg-044": [
+"liver",
+"onion"
+],
+"eg-045": [
+"pasta",
+"minced_beef",
+"milk",
+"flour"
+],
+"eg-046": [
+"pasta",
+"tomato"
+],
+"eg-047": [
+"pasta",
+"chicken",
+"milk",
+"flour"
+],
+"eg-048": [
+"rice",
+"milk"
+],
+"eg-049": [
+"taro"
+],
+"eg-050": [
+"phyllo",
+"minced_beef"
+],
+"eg-051": [
+"fish"
+],
+"eg-052": [
+"fish"
+],
+"eg-053": [
+"fish",
+"rice"
+],
+"eg-054": [
+"fish"
+],
+"eg-055": [
+"shrimp",
+"tomato"
+],
+"eg-056": [
+"renga"
+],
+"eg-057": [
+"eggs",
+"tomato"
+],
+"eg-058": [
+"eggs",
+"basturma"
+],
+"eg-059": [
+"eggs",
+"sujuk"
+],
+"eg-060": [
+"eggs"
+],
+"eg-061": [
+"fava",
+"eggs"
+],
+"eg-062": [
+"fava",
+"eggs"
+],
+"eg-063": [
+"eggs"
+],
+"eg-064": [
+"rice",
+"lentils"
+],
+"eg-065": [
+"rice",
+"lentils",
+"potato",
+"eggplant"
+],
+"eg-066": [
+"rice",
+"lentils",
+"shrimp",
+"pasta"
+],
+"eg-067": [
+"lentils"
+],
+"eg-068": [
+"lentils"
+],
+"eg-069": [
+"pasta"
+],
+"eg-070": [
+"chicken",
+"pasta"
+],
+"eg-071": [],
+"eg-072": [
+"flour",
+"milk"
+],
+"eg-073": [
+"flour"
+],
+"eg-074": [
+"wheat"
+],
+"eg-091": [
+"flour"
+],
+"eg-092": [
+"flour"
+],
+"eg-093": [
+"flour"
+],
+"eg-094": [
+"potato"
+],
+"eg-095": [
+"eggplant"
+],
+"eg-096": [
+"chickpeas"
+],
+"eg-097": [
+"samosa_dough",
+"white_cheese"
+],
+"eg-098": [
+"samosa_dough",
+"minced_beef"
+],
+"eg-099": [
+"tomato",
+"romi_cheese"
+],
+"eg-100": [
+"rice",
+"liver"
+],
+"eg-101": [
+"rice",
+"liver"
+],
+"eg-102": [
+"rice",
+"pasta"
+],
+"eg-104": [
+"rice",
+"lentils"
+],
+"eg-105": [
+"white_beans",
+"lamb"
+],
+"eg-106": [
+"cowpeas",
+"minced_beef"
+],
+"eg-107": [
+"green_beans"
+],
+"eg-108": [
+"spinach",
+"beef",
+"rice"
+],
+"eg-109": [
+"spinach",
+"rice"
+],
+"eg-110": [
+"taro",
+"chard"
+],
+"eg-111": [
+"okra"
+],
+"eg-112": [
+"molokhia"
+],
+"eg-113": [
+"pasta",
+"chicken"
+],
+"eg-114": [
+"chicken",
+"potato"
+],
+"eg-115": [
+"zucchini",
+"minced_beef",
+"milk"
+],
+"eg-116": [
+"lentils",
+"rice",
+"pasta"
+],
+"eg-117": [
+"trotters",
+"okra"
+],
+"eg-118": [
+"flour",
+"white_cheese"
+],
+"eg-122": [
+"minced_beef",
+"potato"
+],
+"eg-124": [
+"pasta",
+"tuna"
+],
+"eg-125": [
+"minced_beef",
+"tomato"
+],
+"eg-126": [
+"chicken"
+],
+"eg-127": [
+"yogurt",
+"cucumber"
+],
+"eg-128": [
+"sujuk",
+"onion",
+"tomato"
+],
+"eg-130": [
+"bread"
+],
+"eg-534": [
+"bread",
+"basturma"
+],
+"eg-535": [
+"fish"
+],
+"eg-536": [
+"rice"
+],
+"eg-537": [
+"minced_beef"
+],
+"eg-538": [
+"beef"
+],
+"eg-539": [
+"chicken",
+"freekeh"
+],
+"eg-540": [
+"pigeon",
+"freekeh"
+],
+"eg-541": [
+"pigeon"
+],
+"eg-542": [
+"fish"
+],
+"eg-543": [
+"artichoke"
+],
+"eg-544": [
+"artichoke"
+],
+"eg-545": [
+"green_fava",
+"tomato"
+],
+"eg-546": [
+"lamb_ribs"
+],
+"eg-547": [
+"lamb_leg"
+],
+"eg-548": [
+"chicken"
+],
+"eg-549": [
+"chicken",
+"potato"
+],
+"eg-550": [
+"beef",
+"peas"
+],
+"eg-551": [
+"lamb"
+],
+"eg-553": [
+"mokhasi"
+],
+"eg-554": [
+"chicken",
+"bread"
+],
+"eg-555": [
+"trotters",
+"bread",
+"rice"
+],
+"eg-556": [
+"turkey"
+],
+"eg-557": [
+"fish"
+],
+"eg-558": [
+"shrimp"
+],
+"eg-559": [
+"squid"
+],
+"eg-560": [
+"renga"
+],
+"eg-561": [
+"mullet"
+],
+"eg-562": [
+"rice",
+"peas"
+],
+"eg-563": [
+"pasta"
+],
+"eg-565": [
+"potato"
+],
+"eg-566": [
+"zucchini"
+],
+"eg-567": [
+"eggplant"
+],
+"eg-568": [
+"arugula"
+],
+"eg-569": [
+"beetroot"
+],
+"eg-570": [
+"tahini"
+],
+"eg-571": [
+"eggplant"
+],
+"eg-572": [
+"turnip",
+"beetroot"
+],
+"eg-573": [
+"cucumber"
+],
+"eg-574": [
+"turnip"
+],
+"eg-575": [],
+"eg-576": [
+"flour",
+"spinach"
+],
+"eg-577": [
+"puff_pastry",
+"olives",
+"mozzarella"
+],
+"eg-579": [
+"pasta"
+],
+"eg-580": [
+"chicken"
+],
+"eg-581": [
+"beef"
+],
+"eg-582": [
+"eggs",
+"tomato",
+"zucchini"
+],
+"eg-583": [
+"yogurt"
+],
+"eg-584": [
+"fava",
+"spinach"
+],
+"eg-585": [
+"minced_chicken",
+"yogurt"
+],
+"eg-586": [
+"chicken"
+],
+"eg-587": [
+"tilapia"
+],
+"eg-588": [
+"chickpeas",
+"cucumber",
+"tomato",
+"onion"
+],
+"eg-589": [
+"carrot"
+],
+"eg-590": [
+"zucchini",
+"yogurt"
+],
+"eg-591": [
+"cauliflower"
+],
+"eg-592": [
+"milk",
+"oats",
+"banana"
+],
+"eg-593": [
+"chickpeas",
+"onion"
+],
+"eg-594": [
+"eggs",
+"zucchini"
+],
+"eg-598": [
+"chicken",
+"yogurt",
+"tomato"
+],
+"eg-600": [
+"tuna",
+"white_beans"
+],
+"eg-601": [
+"lentils"
+],
+"eg-602": [
+"eggplant",
+"yogurt"
+],
+"eg-603": [
+"shrimp",
+"tomato"
+],
+"eg-604": [
+"lentils",
+"tomato"
+],
+"eg-605": [
+"chickpeas",
+"beetroot"
+],
+"eg-606": [
+"yogurt",
+"carrot"
+],
+"eg-607": [
+"pepper",
+"yogurt"
+],
+"eg-608": [
+"cabbage",
+"carrot"
+],
+"eg-609": [
+"green_beans"
+],
+"eg-610": [
+"bulgur",
+"tomato"
+],
+"eg-611": [
+"cabbage"
+],
+"eg-612": [
+"okra",
+"tomato"
+],
+"eg-613": [
+"tomato"
+],
+"eg-614": [],
+"eg-615": [
+"okra"
+],
+"eg-616": [
+"cauliflower",
+"yogurt"
+],
+"eg-617": [
+"chickpeas",
+"spinach"
+],
+"eg-618": [
+"zucchini",
+"chickpeas",
+"tomato"
+],
+"eg-620": [
+"zucchini",
+"bulgur"
+],
+"eg-621": [
+"eggplant",
+"chickpeas",
+"tomato"
+],
+"gl-001": [
+"bulgur",
+"tomato"
+],
+"gl-002": [
+"bread",
+"lettuce",
+"cucumber",
+"tomato"
+],
+"gl-005": [
+"chickpeas"
+],
+"gl-006": [
+"lentils",
+"rice",
+"onion"
+],
+"gl-007": [
+"carrot",
+"potato"
+],
+"gl-008": [
+"fava"
+],
+"gl-013": [
+"fino",
+"mozzarella"
+],
+"gl-014": [
+"red_beans",
+"rice"
+],
+"gl-015": [
+"tomato",
+"onion"
+],
+"gl-016": [
+"lentils"
+],
+"gl-017": [
+"rice"
+],
+"gl-018": [
+"white_beans",
+"eggs"
+],
+"gl-020": [
+"oats",
+"milk"
+],
+"gl-022": [
+"potato"
+],
+"gl-024": [
+"pasta",
+"tuna"
+],
+"gl-025": [
+"basturma",
+"romi_cheese",
+"eggs"
+],
+"gl-026": [
+"bread",
+"eggs"
+],
+"gl-027": [
+"bread",
+"romi_cheese",
+"pickles"
+],
+"gl-028": [
+"bread",
+"labneh",
+"cucumber"
+],
+"gl-029": [
+"bread",
+"tuna",
+"pickles"
+],
+"gl-030": [
+"eggs",
+"tomato"
+],
+"gl-031": [
+"eggs",
+"potato"
+],
+"gl-032": [
+"eggs",
+"spinach"
+],
+"gl-033": [
+"rice",
+"liver",
+"onion"
+],
+"gl-034": [
+"rice",
+"carrot"
+],
+"gl-035": [
+"pasta",
+"white_cheese"
+],
+"gl-036": [
+"pasta",
+"spinach"
+],
+"gl-037": [
+"pasta",
+"zucchini",
+"tomato"
+],
+"gl-038": [
+"white_beans",
+"cucumber"
+],
+"gl-039": [
+"carrot"
+],
+"gl-040": [
+"cabbage",
+"yogurt"
+],
+"gl-044": [
+"flour",
+"milk",
+"eggs"
+],
+"gl-045": [
+"potato"
+],
+"gl-046": [
+"peas",
+"eggs",
+"tomato"
+],
+"hm-002": [
+"liver"
+],
+"hm-003": [
+"sujuk",
+"eggs"
+],
+"hm-004": [
+"sujuk",
+"potato"
+],
+"hm-007": [
+"tuna",
+"tomato"
+],
+"hm-008": [
+"bread",
+"eggs"
+],
+"hm-009": [
+"bread",
+"eggs"
+],
+"hm-010": [
+"areesh_cheese",
+"tomato"
+],
+"hm-011": [
+"white_cheese",
+"tomato"
+],
+"hm-012": [
+"bread",
+"romi_cheese"
+],
+"hm-013": [
+"carrot"
+],
+"hm-014": [
+"minced_beef",
+"zucchini"
+],
+"hm-015": [
+"minced_beef",
+"rice"
+],
+"hm-017": [
+"fish"
+],
+"hm-018": [
+"fish",
+"tomato"
+],
+"hm-019": [
+"pasta",
+"minced_beef",
+"milk",
+"flour"
+],
+"hm-022": [
+"zucchini",
+"tomato"
+],
+"hm-024": [
+"okra",
+"tomato"
+],
+"hm-025": [
+"white_beans",
+"tomato"
+],
+"hm-026": [
+"lentils",
+"rice",
+"onion"
+],
+"hm-027": [
+"chickpeas"
+],
+"hm-032": [
+"tomato",
+"cucumber",
+"yogurt"
+],
+"hm-033": [
+"lettuce"
+],
+"hm-034": [
+"tahini"
+],
+"hm-037": [
+"eggs",
+"tomato"
+],
+"hm-039": [
+"eggs",
+"tomato"
+],
+"hm-041": [
+"cabbage",
+"tomato"
+],
+"hm-042": [
+"molokhia"
+],
+"hm-043": [
+"peas",
+"carrot"
+],
+"hm-044": [
+"green_beans",
+"tomato"
+],
+"hm-045": [
+"taro",
+"chard"
+],
+"hm-046": [
+"sweet_potato"
+],
+"hm-047": [
+"potato"
+],
+"hm-048": [
+"fava"
+],
+"hm-049": [
+"fava"
+],
+"hm-050": [
+"fava",
+"sujuk"
+],
+"hm-051": [
+"fava",
+"bread",
+"yogurt"
+],
+"hm-052": [
+"areesh_cheese"
+],
+"hm-053": [
+"labneh",
+"cucumber"
+],
+"hm-054": [
+"eggs"
+],
+"hm-055": [
+"eggs"
+],
+"hm-057": [
+"pasta",
+"yogurt"
+],
+"hm-058": [
+"rice",
+"peas"
+],
+"hm-059": [
+"zucchini",
+"yogurt"
+],
+"hm-060": [
+"eggplant"
+],
+"hn-001": [
+"chicken",
+"sweet_potato"
+],
+"hn-002": [
+"chicken"
+],
+"hn-003": [
+"lentils",
+"bulgur"
+],
+"hn-004": [
+"bulgur",
+"chickpeas"
+],
+"hn-005": [
+"chicken",
+"bulgur"
+],
+"hn-006": [
+"chicken",
+"okra"
+],
+"hn-007": [
+"chicken",
+"green_beans"
+],
+"hn-008": [
+"fish",
+"bulgur"
+],
+"hn-009": [
+"fish",
+"yogurt"
+],
+"hn-010": [
+"lentils",
+"chickpeas",
+"pasta",
+"rice"
+],
+"lt-001": [
+"chicken",
+"rice"
+],
+"lt-002": [
+"beef",
+"potato"
+],
+"lt-003": [
+"black_beans",
+"beef"
+],
+"lt-004": [
+"flour",
+"minced_beef"
+],
+"lt-005": [
+"fish"
+],
+"lt-006": [
+"minced_beef",
+"potato"
+],
+"lt-007": [
+"black_beans",
+"rice"
+],
+"lt-008": [
+"rice",
+"tomato"
+],
+"lt-009": [
+"chicken",
+"tomato",
+"white_beans"
+],
+"lt-010": [
+"shrimp",
+"rice"
+],
+"mt-001": [
+"beef",
+"okra"
+],
+"mt-002": [
+"beef",
+"potato"
+],
+"mt-003": [
+"minced_beef",
+"tomato",
+"potato"
+],
+"mt-004": [
+"chicken",
+"potato"
+],
+"mt-005": [
+"chicken",
+"rice"
+],
+"mt-006": [
+"chicken",
+"pasta"
+],
+"mt-007": [
+"chicken"
+],
+"mt-008": [
+"chicken",
+"onion"
+],
+"mt-009": [
+"chicken",
+"okra"
+],
+"mt-010": [
+"chicken",
+"onion"
+],
+"mt-011": [
+"zucchini",
+"minced_beef",
+"rice"
+],
+"mt-012": [
+"eggplant",
+"minced_beef",
+"rice"
+],
+"mt-013": [
+"pepper",
+"minced_beef",
+"rice"
+],
+"mt-014": [
+"minced_beef",
+"tomato"
+],
+"mt-015": [
+"beef"
+],
+"mt-016": [
+"minced_beef",
+"bread"
+],
+"mt-017": [
+"beef",
+"potato"
+],
+"mt-018": [
+"beef",
+"bread",
+"rice"
+],
+"mt-019": [
+"minced_beef",
+"rice"
+],
+"mt-020": [
+"fish"
+],
+"mt-021": [
+"fish",
+"tomato",
+"onion"
+],
+"mt-022": [
+"fish",
+"rice",
+"onion"
+],
+"mt-026": [
+"fish"
+],
+"mt-027": [
+"fish"
+],
+"mt-028": [
+"chicken",
+"pasta"
+],
+"mt-029": [
+"minced_beef",
+"pasta"
+],
+"mt-030": [
+"chicken",
+"molokhia"
+],
+"mt-031": [
+"beef",
+"molokhia"
+],
+"mt-032": [
+"beef",
+"spinach"
+],
+"mt-033": [
+"beef",
+"green_beans"
+],
+"mt-034": [
+"beef",
+"peas",
+"carrot"
+],
+"mt-035": [
+"beef",
+"eggplant"
+],
+"mt-036": [
+"minced_beef",
+"eggplant"
+],
+"mt-037": [
+"zucchini",
+"minced_beef"
+],
+"mt-038": [
+"chicken",
+"peas"
+],
+"mt-039": [
+"minced_beef",
+"potato"
+],
+"mt-040": [
+"cabbage",
+"minced_beef",
+"rice"
+],
+"mt-041": [
+"liver",
+"onion",
+"pepper"
+],
+"mt-042": [
+"liver",
+"tomato"
+],
+"mt-043": [
+"tuna",
+"pasta"
+],
+"mt-044": [
+"tuna",
+"tomato",
+"onion"
+],
+"mt-045": [
+"sujuk",
+"eggs",
+"onion"
+],
+"mt-046": [
+"sujuk",
+"tomato"
+],
+"mt-047": [
+"cauliflower",
+"sujuk"
+],
+"mt-048": [
+"minced_beef",
+"potato"
+],
+"mt-049": [
+"zucchini",
+"minced_beef"
+],
+"mt-050": [
+"minced_beef",
+"onion"
+],
+"mt-051": [
+"chicken",
+"yogurt",
+"cucumber"
+],
+"mt-052": [
+"chicken"
+],
+"mt-053": [
+"chicken",
+"potato"
+],
+"mt-054": [
+"eggs",
+"bread"
+],
+"mt-055": [
+"eggs",
+"basturma",
+"tomato"
+],
+"mt-056": [
+"areesh_cheese",
+"bread",
+"tomato"
+],
+"mt-057": [
+"bread"
+],
+"mt-058": [
+"carrot",
+"eggs",
+"bread"
+],
+"mt-059": [
+"eggplant",
+"spinach"
+],
+"mt-060": [
+"fish",
+"tomato"
+],
+"mt-061": [
+"minced_beef",
+"pasta"
+],
+"mt-062": [
+"eggs",
+"sujuk"
+],
+"mt-063": [
+"minced_beef",
+"eggplant"
+],
+"mt-064": [
+"chicken",
+"potato"
+],
+"mt-065": [
+"liver",
+"potato"
+],
+"mt-066": [
+"chicken",
+"rice",
+"tomato"
+],
+"mt-067": [
+"beef",
+"eggplant",
+"rice"
+],
+"mt-068": [
+"chicken",
+"onion",
+"bread"
+],
+"mt-069": [
+"chicken",
+"bread"
+],
+"mt-070": [
+"minced_beef",
+"potato"
+],
+"mt-071": [
+"chicken"
+],
+"mt-072": [
+"beef",
+"onion"
+],
+"mt-073": [
+"chicken",
+"couscous"
+],
+"mt-074": [
+"beef",
+"lentils"
+],
+"mt-075": [
+"chicken",
+"onion"
+],
+"mt-076": [
+"chicken",
+"rice",
+"tomato"
+],
+"mt-077": [
+"chicken",
+"onion"
+],
+"mt-078": [
+"minced_beef",
+"bread"
+],
+"mt-079": [
+"minced_beef",
+"tomato"
+],
+"mt-080": [
+"chicken",
+"rice"
+],
+"mt-082": [
+"chicken"
+],
+"mt-083": [
+"chicken",
+"rice",
+"eggs"
+],
+"mt-084": [
+"chicken",
+"potato"
+],
+"mt-085": [
+"fish",
+"potato"
+],
+"mt-086": [
+"fish",
+"potato"
+],
+"mt-088": [
+"minced_beef",
+"pasta"
+],
+"mt-089": [
+"minced_beef",
+"pasta"
+],
+"mt-090": [
+"chicken",
+"mushroom"
+],
+"mt-091": [
+"minced_beef",
+"bread",
+"yogurt"
+],
+"mt-092": [
+"chicken",
+"potato"
+],
+"mt-093": [
+"chicken",
+"pasta"
+],
+"mt-094": [
+"pasta",
+"tomato",
+"shrimp"
+],
+"mt-095": [
+"rice",
+"shrimp"
+],
+"mt-096": [
+"chicken",
+"rice"
+],
+"mt-097": [
+"chicken",
+"potato"
+],
+"mt-098": [
+"chicken",
+"cucumber",
+"yogurt"
+],
+"mt-099": [
+"minced_beef",
+"bread"
+],
+"mt-100": [
+"minced_beef",
+"pasta"
+],
+"mt-101": [
+"minced_beef",
+"potato"
+],
+"mt-102": [
+"beef",
+"potato"
+],
+"mt-103": [
+"beef",
+"potato",
+"carrot"
+],
+"mt-104": [
+"beef",
+"potato"
+],
+"mt-105": [
+"chicken",
+"rice"
+],
+"mt-106": [
+"chicken",
+"pasta"
+],
+"mt-107": [
+"fish",
+"rice",
+"tomato"
+],
+"mt-108": [
+"tuna",
+"rice"
+],
+"mt-109": [
+"chicken",
+"bread"
+],
+"mt-110": [
+"liver",
+"bread",
+"pepper"
+],
+"mt-111": [
+"fish",
+"potato"
+],
+"mt-112": [
+"chicken",
+"tomato",
+"rice"
+],
+"mt-113": [
+"chicken",
+"broccoli"
+],
+"mt-114": [
+"chicken",
+"cauliflower",
+"potato"
+],
+"mt-115": [
+"beef",
+"broccoli"
+],
+"mt-116": [
+"rice",
+"sujuk"
+],
+"mt-117": [
+"fish",
+"flour"
+],
+"mt-118": [
+"chicken",
+"green_beans"
+],
+"mt-119": [
+"chicken",
+"rice"
+],
+"mt-120": [
+"chicken",
+"rice"
+],
+"mt-121": [
+"chicken",
+"rice",
+"onion"
+],
+"mt-122": [
+"chicken",
+"rice"
+],
+"mt-123": [
+"chicken",
+"rice"
+],
+"mt-124": [
+"chicken",
+"rice"
+],
+"mt-125": [
+"chicken",
+"rice"
+],
+"mt-126": [
+"chicken",
+"rice",
+"yogurt"
+],
+"mt-127": [
+"chicken",
+"rice"
+],
+"mt-128": [
+"chicken",
+"rice"
+],
+"tb-001": [
+"zucchini"
+],
+"tb-002": [
+"zucchini",
+"eggs"
+],
+"tb-003": [
+"zucchini",
+"minced_beef"
+],
+"tb-004": [
+"zucchini",
+"yogurt"
+],
+"tb-005": [
+"eggplant"
+],
+"tb-006": [
+"eggplant"
+],
+"tb-007": [
+"eggplant",
+"spinach"
+],
+"tb-008": [
+"spinach",
+"rice"
+],
+"tb-010": [
+"spinach"
+],
+"tb-011": [
+"lentils",
+"spinach"
+],
+"tb-012": [
+"zucchini",
+"potato"
+],
+"tb-013": [
+"tomato",
+"rice"
+],
+"tb-014": [
+"carrot"
+],
+"tb-015": [
+"potato"
+],
+"tb-016": [
+"chicken",
+"potato"
+],
+"tb-017": [
+"chicken",
+"potato",
+"tomato"
+],
+"tb-018": [
+"pasta",
+"tuna",
+"tomato"
+],
+"tb-019": [
+"pasta",
+"zucchini"
+],
+"tb-020": [
+"minced_beef",
+"zucchini"
+],
+"tb-021": [
+"bread",
+"eggs",
+"tomato"
+],
+"tb-022": [
+"bread",
+"white_cheese"
+],
+"tb-024": [
+"sujuk",
+"pepper",
+"tomato"
+],
+"tb-025": [
+"cabbage"
+],
+"tb-026": [
+"cabbage",
+"minced_beef"
+],
+"tb-027": [
+"green_beans"
+],
+"tb-029": [
+"lentils",
+"rice",
+"onion"
+],
+"tb-030": [
+"chickpeas"
+],
+"tb-031": [
+"potato"
+],
+"tb-032": [
+"tomato",
+"rice"
+],
+"tb-033": [
+"potato",
+"minced_beef"
+],
+"tb-034": [],
+"tb-035": [
+"bread",
+"eggs"
+],
+"tb-036": [
+"rice",
+"milk"
+],
+"tb-037": [
+"eggs",
+"basturma",
+"tomato"
+],
+"tb-038": [
+"eggs",
+"basturma"
+],
+"tb-039": [
+"liver",
+"onion"
+],
+"tb-040": [
+"liver",
+"pepper",
+"tomato"
+],
+"tb-042": [
+"cauliflower"
+],
+"tb-043": [
+"yogurt",
+"cucumber"
+],
+"tb-044": [
+"rice",
+"yogurt"
+],
+"tb-045": [
+"lentils",
+"bread"
+],
+"tb-101": [
+"white_beans",
+"pasta",
+"tomato"
+],
+"tb-102": [
+"lentils"
+],
+"tb-103": [
+"sweet_potato"
+],
+"tb-104": [
+"mushroom",
+"milk"
+],
+"tb-105": [
+"broccoli"
+],
+"tb-106": [
+"chickpeas"
+],
+"tb-107": [
+"pepper",
+"tomato",
+"eggs"
+],
+"tb-108": [
+"white_beans",
+"tomato"
+],
+"tb-109": [
+"lentils",
+"bulgur",
+"onion"
+],
+"tb-110": [
+"rice",
+"tomato"
+],
+"tb-112": [
+"minced_beef",
+"red_beans"
+],
+"tb-113": [
+"chickpeas",
+"potato",
+"tomato"
+],
+"tb-114": [
+"lentils",
+"spinach"
+],
+"tb-115": [
+"couscous",
+"chickpeas"
+],
+"tb-116": [],
+"tb-117": [
+"okra"
+],
+"tb-118": [
+"cowpeas",
+"tomato"
+],
+"tb-119": [
+"eggplant",
+"zucchini"
+],
+"tb-120": [
+"eggplant",
+"zucchini",
+"tomato"
+],
+"tb-121": [
+"zucchini",
+"spinach"
+],
+"tb-122": [
+"pepper",
+"rice",
+"tuna"
+],
+"tb-123": [
+"chard",
+"rice"
+],
+"tb-124": [
+"freekeh"
+],
+"tb-125": [
+"sweet_potato",
+"lentils"
+],
+"tb-126": [
+"turnip",
+"tomato"
+],
+"wd-001": [
+"pasta",
+"minced_beef"
+],
+"wd-002": [
+"pasta"
+],
+"wd-003": [
+"pasta",
+"chicken"
+],
+"wd-004": [
+"pasta",
+"eggs",
+"basturma"
+],
+"wd-005": [
+"pasta",
+"minced_beef",
+"milk",
+"flour"
+],
+"wd-006": [
+"flour"
+],
+"wd-007": [
+"rice",
+"mushroom"
+],
+"wd-008": [
+"potato",
+"flour",
+"mushroom"
+],
+"wd-009": [
+"chicken"
+],
+"wd-010": [
+"minced_beef",
+"bread"
+],
+"wd-011": [
+"chicken",
+"bread"
+],
+"wd-012": [
+"bread",
+"mozzarella"
+],
+"wd-013": [
+"nachos"
+],
+"wd-014": [
+"minced_beef",
+"red_beans"
+],
+"wd-015": [
+"minced_beef",
+"bread"
+],
+"wd-016": [
+"minced_beef",
+"bread"
+],
+"wd-017": [
+"chicken"
+],
+"wd-018": [
+"chicken",
+"basturma"
+],
+"wd-019": [
+"chicken"
+],
+"wd-020": [
+"chicken"
+],
+"wd-021": [
+"chicken"
+],
+"wd-022": [],
+"wd-023": [
+"chicken",
+"tomato"
+],
+"wd-024": [
+"chicken"
+],
+"wd-025": [
+"pasta"
+],
+"wd-026": [
+"pasta",
+"chicken"
+],
+"wd-027": [
+"chicken",
+"pineapple"
+],
+"wd-028": [
+"beef",
+"mushroom"
+],
+"wd-029": [
+"beef"
+],
+"wd-030": [
+"eggplant",
+"minced_beef",
+"milk",
+"flour"
+],
+"wd-031": [
+"minced_beef",
+"bread"
+],
+"wd-032": [
+"pasta",
+"peanuts",
+"eggs"
+],
+"wd-033": [
+"chicken",
+"pasta"
+],
+"wd-034": [
+"rice"
+],
+"wd-035": [
+"eggs"
+],
+"wd-038": [
+"bread",
+"eggs",
+"milk"
+],
+"wd-039": [
+"flour",
+"milk",
+"eggs"
+],
+"wd-040": [
+"onion"
+],
+"wd-041": [
+"chicken",
+"custom:teriyaki_sauce"
+],
+"wd-042": [
+"chicken",
+"custom:gochujang"
+],
+"wd-043": [
+"rice",
+"custom:kimchi"
+],
+"wd-044": [
+"rice",
+"minced_beef",
+"eggs"
+],
+"wd-045": [
+"chicken",
+"rice"
+],
+"wd-046": [
+"rice",
+"chicken",
+"custom:kecap_manis"
+],
+"wd-047": [
+"chicken",
+"custom:peanut_butter",
+"custom:coconut_milk"
+],
+"wd-048": [
+"chicken",
+"pasta"
+],
+"wd-049": [
+"chicken",
+"bread"
+],
+"wd-050": [
+"rice"
+],
+"wd-051": [
+"shrimp"
+],
+"wd-052": [
+"potato",
+"eggs"
+],
+"wd-053": [
+"tomato"
+],
+"wd-054": [
+"pasta"
+],
+"wd-055": [
+"flour",
+"basturma"
+],
+"wd-056": [
+"fish"
+],
+"wd-057": [
+"labneh",
+"thyme"
+],
+"wd-058": [
+"potato"
+],
+"wd-059": [
+"potato"
+],
+"wd-060": [
+"flour",
+"sujuk"
+],
+"wd-061": [
+"flour"
+],
+"wd-062": [
+"flour",
+"mushroom"
+],
+"wd-063": [
+"pasta",
+"mushroom"
+],
+"wd-064": [
+"pasta"
+],
+"wd-065": [
+"pasta",
+"tomato"
+],
+"wd-066": [
+"pasta",
+"milk"
+],
+"wd-067": [
+"chicken"
+],
+"wd-068": [
+"bread",
+"sujuk"
+],
+"wd-069": [
+"potato"
+],
+"wd-070": [
+"beef"
+],
+"wd-071": [
+"chicken"
+],
+"wd-072": [
+"bread",
+"turkey"
+],
+"wd-073": [
+"beef",
+"bread"
+],
+"wd-074": [
+"lettuce",
+"chicken"
+],
+"wd-075": [
+"cabbage"
+],
+"wd-076": [
+"tomato",
+"cucumber"
+],
+"wd-077": [
+"salmon"
+],
+"wd-078": [
+"sushi_rice",
+"nori",
+"crab_sticks"
+],
+"wd-079": [
+"chicken",
+"cashew"
+]
+}
+
