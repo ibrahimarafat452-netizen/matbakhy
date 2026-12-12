@@ -30,8 +30,10 @@ describe('a meal word answers with the meal', () => {
     const bf = index.filter((e) => e.hasContent !== false && (e.mealTypes ?? []).includes('breakfast') && e.dishType !== 'dessert').length;
     expect(mealDishes(index, 'breakfast').length).toBe(bf); // breakfast tags minus the dessert-typed
     expect(mealDishes(index, 'breakfast').some((e) => e.dishType === 'dessert')).toBe(false);
-    expect(mealDishes(index, 'lunch').length).toBe(455);
-    expect(mealDishes(index, 'dinner').length).toBe(542); // 2026-12-11: the meal-tag review moved 228 dishes onto their second meal
+    // 2026-12-12: 452 after the three foreign dishes left the library (recounted from the index).
+    expect(mealDishes(index, 'lunch').length).toBe(452);
+    // 2026-12-11: the meal-tag review moved 228 dishes onto their second meal. 2026-12-12: 540 after the three removed dishes.
+    expect(mealDishes(index, 'dinner').length).toBe(540);
     expect(mealDishes(index, 'snack').length).toBe(24); // 2026-12-06 desserts item: the 36 desserts left snack (60 -> 24) and carry 'dessert'
     expect(mealDishes(index, 'dessert').length).toBe(54);
     expect(mealDishes(index, 'pickles').length).toBe(4);
@@ -40,7 +42,7 @@ describe('a meal word answers with the meal', () => {
   it('«عشاء» answers with dinner dishes and says how many there are', () => {
     const hits = searchDishesDetailed(index, 'عشاء', 6);
     expect(hits.hits.length).toBe(6);
-    expect(total('عشاء')).toBe(542);
+    expect(total('عشاء')).toBe(540);
     const dinner = new Set(mealDishes(index, 'dinner').map((e) => e.id));
     for (const h of hits.hits) expect(dinner.has(h.id)).toBe(true);
   });

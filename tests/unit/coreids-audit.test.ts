@@ -37,7 +37,9 @@ describe('R3: coreIds cover the core ingredients', () => {
         .filter((i) => i.core === true && i.ingredientType !== 'pantry');
       const ids = new Set(core.map((i) => idOf(i.name)).filter((x): x is string => !!x));
       // owner via main 2026-12-04 13:25: onion and tomato are assumed present, so they leave coreIds unless the name has them or they are the base
-      for (const id of ids) if (!(d.coreIds ?? []).includes(id) && !(id === 'onion' || id === 'tomato')) bad.push(`${d.id}:${id}`);
+      // 2026-12-12 (Ibrahim via main): «لحمة ضاني» is treated as «لحمة», so a recipe line that says lamb is covered by the
+      // beef id in coreIds. Nothing else is mapped.
+      for (const id of ids) if (!(d.coreIds ?? []).includes(id) && !(id === 'onion' || id === 'tomato') && !(id === 'lamb' && (d.coreIds ?? []).includes('beef'))) bad.push(`${d.id}:${id}`);
     }
     // 2026-12-11: wd-049 (بان مي دجاج) is off the list - its essentials name carrot, so carrot went into its coreIds.
     expect(bad.sort()).toEqual(['mt-026:tilapia']);

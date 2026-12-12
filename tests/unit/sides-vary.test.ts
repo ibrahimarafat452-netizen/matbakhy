@@ -49,7 +49,8 @@ describe('sides fit the dish', () => {
     for (const id of ['eg-021', 'mt-018', 'eg-555']) { expect(g(id)!.ids, id).not.toContain('white_rice'); expect(g(id)!.ids, id).not.toContain('bread'); }
     expect(g('eg-560')).toBeNull(); expect(g('gl-038')).toBeNull(); expect(g('eg-536')).toBeNull();
     expect(g('wd-033')!.ids).toEqual(['green_salad']);
-    for (const id of ['wd-020', 'wd-024', 'wd-041', 'wd-047', 'wd-021']) { expect(g(id)!.ids, id).not.toContain('tahini_salad'); expect(g(id)!.ids, id).not.toContain('bread'); }
+    // 2026-12-12: wd-047 was removed from the library; wd-046 takes its place as the other Asian dish.
+    for (const id of ['wd-020', 'wd-024', 'wd-041', 'wd-046', 'wd-021']) { expect(g(id)!.ids, id).not.toContain('tahini_salad'); expect(g(id)!.ids, id).not.toContain('bread'); }
     for (const id of ['eg-055', 'eg-034', 'wd-051', 'wd-358'.slice(0, 0) || 'eg-558']) expect(g(id)!.ids, id).not.toContain('tahini_salad');
     expect(g('hm-055')!.ids).not.toContain('white_cheese');
     expect(g('hm-025')!.ids[0]).toBe('white_rice');

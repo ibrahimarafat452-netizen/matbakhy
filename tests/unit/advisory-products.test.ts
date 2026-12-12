@@ -21,7 +21,9 @@ const req = (names: string[], mealType: string = 'dinner'): GenerateRequest => (
 } as GenerateRequest);
 
 describe('a bought sauce never hides a dish', () => {
-  const CASES: Array<[string, string]> = [['wd-043', 'custom:kimchi'], ['wd-042', 'custom:gochujang'], ['wd-046', 'custom:kecap_manis'], ['wd-047', 'custom:coconut_milk']];
+  // 2026-12-12 (Ibrahim via main): wd-042, wd-043 and wd-047 left the library and wd-046's kecap manis became a home-made
+  // sauce, so the only live dish whose coreIds carry a bought bottle is wd-054 «مكرونة بصلصة البستو» (طماطم مجففة).
+  const CASES: Array<[string, string]> = [['wd-054', 'custom:sun_dried_tomato']];
   it('each one is advisory, and its dish shows with the product named as missing', () => {
     const problems: string[] = [];
     for (const [did, product] of CASES) {
@@ -40,15 +42,15 @@ describe('a bought sauce never hides a dish', () => {
       // dishes above it and it does not reach the visible list. That is a ranking question, not the advisory rule, and it is
       // reported to the parent rather than changed here.
       const served = [...multiLibrary(c, INDEX, false, 50, 50).strong, ...multiLibrary(c, INDEX, false, 50, 50).near];
-      if (did !== 'wd-046' && !served.some((x) => x.id === did)) problems.push(`${did} is not served without ${product}`);
+      if (!served.some((x) => x.id === did)) problems.push(`${did} is not served without ${product}`);
       const labels = missingLabels(e, have);
       if (!labels.some((l) => PRODUCT_ALIASES[product]!.some((a) => l.includes(a)))) problems.push(`${did} does not name ${product} (${JSON.stringify(labels)})`);
     }
     expect(problems).toEqual([]);
   });
   it('the score neither blocks the dish nor counts the product as missing (no -10 for a bottle)', () => {
-    const e = by.get('wd-043')!;
-    const c = buildContext(req(e.coreIds.filter((i) => i !== 'custom:kimchi').map((i) => getById(i)?.nameAr ?? PRODUCT_NAMES[i]!).filter(Boolean)));
+    const e = by.get('wd-054')!;
+    const c = buildContext(req(e.coreIds.filter((i) => i !== 'custom:sun_dried_tomato').map((i) => getById(i)?.nameAr ?? PRODUCT_NAMES[i]!).filter(Boolean)));
     const s = scoreDish(e, haveSet(c), new Set(c.selected.map((x) => x.key)));
     expect(s.blocked).toBe(false); // advisory: it never blocks the dish
     expect(s.missing).toBe(0); // and it is out of the missing count, so it carries no -10/-20 either

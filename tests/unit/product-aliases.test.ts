@@ -58,7 +58,10 @@ describe('typed products: the fridge entry accepts them', () => {
 });
 
 describe('typed products: the ten dishes open when the product is typed', () => {
-  const CASES = ['ar-021', 'ar-023', 'lt-009', 'wd-041', 'wd-042', 'wd-043', 'wd-047', 'wd-054', 'wd-061', 'wd-062'];
+  // 2026-12-12: wd-042, wd-043 and wd-047 were removed from the library, and wd-041 (صوص تيرياكي) and wd-046 (كيكاب مانيس)
+  // no longer carry a typed product at all - their sauces are made at home now - so the typed-product cases are the six that
+  // still carry one.
+  const CASES = ['ar-021', 'ar-023', 'lt-009', 'wd-054', 'wd-061', 'wd-062'];
   it('every one of them is served from its own ingredients, product included', () => {
     const missed: string[] = [];
     for (const did of CASES) {
