@@ -25,7 +25,7 @@
         "quantity": 0.25,
         "unit": "cup",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
