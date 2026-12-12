@@ -463,12 +463,16 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
     // A name the catalog does not know, with nothing in the library and no provider answer, is an honest «مفيش أكلة
     // بالمكونات دي» (422 + hint), never a bare 503/504 the cook reads as a server error (QA round 9).
     const unknownOnly = ctx.selected.length > 0 && ctx.selected.every((s) => s.key.startsWith('custom:'));
+    // Ibrahim 2026-12-12 (via main): a thin pick (one or two) that no dish really uses gets its own line - «مفيش طبق كفاية
+    // بمكوناتك» - never a dish that ignores the pick and never the generic hint.
+    const thinPick = ctx.selected.length > 0 && ctx.selected.length <= 2;
     if (unknownOnly) return fail('NO_VALID_RECIPES', 422, { hint: t.api.noValidHint });
     // End of a swap session (the cook already holds dishes, the library is dry and the AI cannot add one): an expected
     // "nothing left", a 422 like every other empty answer, so monitoring does not count the end of the pool as a 5xx.
     if (!invent && (clean.excludedRecipeNames?.length ?? 0) > 0 && env.LIBRARY_ENABLED === '1' && env.LIBRARY_MULTI === '1') return fail('NO_VALID_RECIPES', 422, { hint: t.api.noValidHint });
     const status = result.code === 'NO_VALID_RECIPES' ? 422 : result.code === 'AI_TIMEOUT' ? 504 : 503;
-    return fail(result.code, status, { hint: result.code === 'NO_VALID_RECIPES' ? t.api.noValidHint : t.api.retryHint });
+    const hint = result.code !== 'NO_VALID_RECIPES' ? t.api.retryHint : thinPick ? t.api.thinPickHint : t.api.noValidHint;
+    return fail(result.code, status, { hint });
   }
 
   // Library intake (owner rule: generations are stored back so the library grows). Never breaks the response.

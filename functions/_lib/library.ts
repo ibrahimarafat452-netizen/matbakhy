@@ -760,11 +760,15 @@ export function dishNameLibrary(ctx: Context, index: LibraryIndexEntry[], serveU
  *  match: the caller labels these as suggestions, and nothing is invented. */
 export function thinLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean, limit = 3, prefs?: PrefFlags): LibraryIndexEntry[] {
   const have = haveSet(ctx);
-  const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const literal = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const sel = expandPicks([...literal]);
   if (!sel.size || sel.size > 2) return [];
   const proteins = pickedProteins(sel);
   const cands: Cand[] = pool(ctx, index, serveUnreviewed, false, true)
-    .filter((e) => (e.coreIds.some((id) => sel.has(id)) || anyOfOf(e).some((id) => sel.has(id))) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
+    // Ibrahim 2026-12-12 (via main): a thin pick is never answered with a dish that ignores it. The family expansion above is
+    // for SCORING a dish that does use the pick; the dish itself has to name one of the picks the cook actually made, so a
+    // labneh-only fridge is never handed an oats-and-yogurt bowl.
+    .filter((e) => (e.coreIds.some((id) => literal.has(id)) || anyOfOf(e).some((id) => literal.has(id))) && !hiddenFor(e, have) && sensibleOutside(e, ctx, sel))
     .map((e) => { return { e, missing: missingIds(e, have).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length + Number(anyOfOf(e).some((id) => sel.has(id))), coverage: coverageOf(e, have) }; })
     .filter((c) => c.missing <= MAX_MISSING) // same cap as every other path (owner: no 3+ tier)
     .filter(({ e }) => !prefs || fitsPrefs(e, prefs)); // a chip is a filter here too (2026-12-05); «سفرة» only ranks now

@@ -36,6 +36,9 @@ export const t = {
     burstHint: 'طلبات كتير ورا بعض. استنى دقيقة وجرّب تاني.',
     globalHint: 'الخدمة مزدحمة النهارده. جرّب بكرة.',
     noValidHint: 'جرّب تضيف مكون تاني أو تغيّر اختياراتك.',
+    // Ibrahim 2026-12-12 (via main): a pick or two that no dish really uses gets this line instead of a dish that ignores it,
+    // and the Sundus arrow stays on the screen for a dish she makes.
+    thinPickHint: 'مفيش طبق كفاية بمكوناتك. جرّب تضيف مكون تاني، أو خلّي سندس تعمل حاجة تانية.',
     pantryOnlyHint: 'المكون ده لوحده مش كفاية، اختار مكون تاني معاه.',
     weakOnlyHint: 'المكونات دي لوحدها مش وجبة. ضيف حاجة أساسية معاها زي فراخ أو لحمة أو رز.',
     // A chip is a filter: when nothing in the library fits it, say so. Never hand back a dish that fails the chip.

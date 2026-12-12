@@ -36,10 +36,9 @@ describe('a thin pick still gets dishes', () => {
       const r = served(keys);
       expect(r.length, `${label} came back empty`).toBeGreaterThan(0);
     });
-    // DEFERRED 2026-12-11 (main): with dairy no longer defining, a labneh-only pick reaches the thin-suggestion path and
-    // comes back with زبادي بالشوفان (same dairy family, no labneh in it). That is the thin-suggestion path itself, not the
-    // defining rule - main asked for it to stay documented and untouched until the owner rules on it.
-    it.skip(`${label} never returns a dish that ignores the pick`, () => {
+    // 2026-12-12 (Ibrahim via main): the thin path now only answers with a dish that names one of the picks the cook made, so
+    // this rule is enforced by thinLibrary itself (the family expansion is used for scoring only). The five cases are live.
+    it(`${label} never returns a dish that ignores the pick`, () => {
       for (const e of served(keys)) {
         expect(e.coreIds.some((id) => keys.includes(id)), `${e.id} (${e.name}) ignores ${keys.join('+')}`).toBe(true);
       }
