@@ -7164,36 +7164,6 @@
   "nonEssG": {}
  },
  {
-  "id": "wd-042",
-  "healthy": true,
-  "healthyCondition": "اعمله في الفرن بدل القلي",
-  "healthyReason": "fried (واقلي), fat 36.1 g, sodium 1207 mg, calories 798, starch-based (83 g starch vs 22 g vegetable)",
-  "economy": false,
-  "economyReason": "غالي مش أساسي: sesame",
-  "quick": false,
-  "min": 60,
-  "pg": 150,
-  "essG": {
-   "chicken_thigh": 250.0
-  },
-  "nonEssG": {
-   "sesame": 0.8
-  }
- },
- {
-  "id": "wd-043",
-  "healthy": true,
-  "healthyCondition": "الملح: نصف الكمية",
-  "healthyReason": "sodium 1655 mg, starch-based (136 g starch vs 93 g vegetable), vegetable+legume+protein 42% of weight, no protein or legume source (17 g)",
-  "economy": true,
-  "economyReason": "مفيش مكوّن غالي مش أساسي، والغالي الأساسي في حده للفرد",
-  "quick": true,
-  "min": 30,
-  "pg": 0,
-  "essG": {},
-  "nonEssG": {}
- },
- {
   "id": "wd-044",
   "healthy": false,
   "healthyCondition": "",
@@ -7237,24 +7207,6 @@
    "shrimp": 60.0
   },
   "nonEssG": {}
- },
- {
-  "id": "wd-047",
-  "healthy": true,
-  "healthyCondition": "الطحينة والمكسرات: ثلاثة أرباع الكمية",
-  "healthyReason": "unknown data, fails closed: أعواد خشب منقوعة في مية نص ساعة: quantity missing",
-  "economy": false,
-  "economyReason": "غالي مش أساسي: nuts",
-  "quick": false,
-  "min": 55,
-  "pg": 148,
-  "essG": {
-   "chicken_breast": 145.0,
-   "fish": 2.5
-  },
-  "nonEssG": {
-   "nuts": 13.5
-  }
  },
  {
   "id": "wd-048",

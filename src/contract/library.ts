@@ -2,7 +2,7 @@
 // library dish with no AI call; AI-generated dishes are stored back so the library grows.
 // Two tiers: the reviewed base library ships as static assets (public/library/), auto-added dishes live in KV.
 import { z } from 'zod';
-import { aiRecipeSchema, dishTypeSchema } from './schema';
+import { aiRecipeSchema, dishTypeSchema, recipeIngredientSchema } from './schema';
 
 /** One line of the matching index. coreIds are taxonomy ids; ingredients outside the catalog use custom:<normalized>. */
 export const libraryIndexEntrySchema = z.strictObject({
@@ -85,6 +85,11 @@ export const libraryIndexEntrySchema = z.strictObject({
 export const libraryIndexSchema = z.array(libraryIndexEntrySchema).max(5000);
 export type LibraryIndexEntry = z.infer<typeof libraryIndexEntrySchema>;
 
+/** 2026-12-12 (Ibrahim via main): a side is served as it is, so its recipe lines carry no `core` flag and the generate
+ *  schema's «at least one core ingredient» rule cannot apply to it. This relaxed variant accepts that; the refine on the
+ *  dish below keeps the rule for every record that is not a side. */
+const sideRecipeSchema = aiRecipeSchema.extend({ ingredients: z.array(recipeIngredientSchema).min(1).max(30) });
+
 /** A full stored recipe. KV value at lib:dish:<id>. Never carries user data: dish content + metadata only. */
 export const libraryDishSchema = z.strictObject({
   id: z.string().min(1).max(60),
@@ -94,7 +99,7 @@ export const libraryDishSchema = z.strictObject({
   coreIds: z.array(z.string().min(1).max(60)).min(1).max(12).optional(),
   dishType: dishTypeSchema.optional(),
   mealTypes: z.array(z.enum(['breakfast', 'lunch', 'dinner', 'snack', 'pickles', 'dessert'])).max(4).optional(),
-  recipe: aiRecipeSchema,
+  recipe: z.union([aiRecipeSchema, sideRecipeSchema]),
   reviewed: z.boolean(),
   source: z.enum(['pipeline', 'live']),
   addedAt: z.string().max(40),
@@ -110,7 +115,12 @@ export const libraryDishSchema = z.strictObject({
   curingDays: z.union([z.number().int().min(1).max(60), z.tuple([z.number().int().min(1).max(60), z.number().int().min(1).max(60)])]).optional(),
   /** the dish's own accepted alternatives for a core id, carried from the dish file into its index row (see the index schema). */
   alts: z.array(z.strictObject({ for: z.string().min(1).max(60), ids: z.array(z.string().min(1).max(60)).min(1).max(4) })).max(4).optional(),
-});
+})
+  .superRefine((d, ctx) => {
+    if (d.kind !== 'side' && !d.recipe.ingredients.some((i) => i.core)) {
+      ctx.addIssue({ code: 'custom', path: ['recipe', 'ingredients'], message: 'at least one core ingredient' });
+    }
+  });
 export type LibraryDish = z.infer<typeof libraryDishSchema>;
 
 /** Auto-added (live) dishes are appended to this KV key: a JSON array of index entries. */

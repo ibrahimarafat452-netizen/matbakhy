@@ -31,6 +31,8 @@ describe('R3: coreIds cover the core ingredients', () => {
   it('only the deliberate mismatches remain (onion/tomato are assumed, see below)', () => {
     const bad: string[] = [];
     for (const d of files) {
+      // 2026-12-12 (Ibrahim via main): a side is never matched, so it has no index coreIds to compare against.
+      if ((d as { kind?: string }).kind === 'side') continue;
       const core = (d.recipe.ingredients as { name: string; core?: boolean; ingredientType?: string }[])
         .filter((i) => i.core === true && i.ingredientType !== 'pantry');
       const ids = new Set(core.map((i) => idOf(i.name)).filter((x): x is string => !!x));

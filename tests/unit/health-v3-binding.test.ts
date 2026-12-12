@@ -17,11 +17,11 @@ const UNHEALTHY = Object.keys(DISHES).find((id) => DISHES[id]!.v === 'unhealthy'
 const HEALTHY = Object.keys(DISHES).find((id) => DISHES[id]!.v === 'healthy')!;
 const CODES = (health as unknown as { codes: Record<string, unknown> }).codes;
 
-describe('the classification v3 is bound to every one of the 640 dishes', () => {
+describe('the classification v3 is bound to every one of the 637 dishes', () => {
   it('covers the whole index, and the index covers it', () => {
     const ids = INDEX.map((e) => e.id).sort();
     expect(Object.keys(DISHES).sort()).toEqual(ids);
-    expect(ids).toHaveLength(640);
+    expect(ids).toHaveLength(637);
   });
 
   it('counts the three verdicts the owner was given: 181 healthy, 388 conditional, 71 unhealthy', () => {
@@ -47,7 +47,7 @@ describe('the classification v3 is bound to every one of the 640 dishes', () => 
 
   it('the served tags file carries the same verdict and the same reviewed words', () => {
     const by = new Map(TAGS.map((t) => [t.id, t]));
-    expect(TAGS).toHaveLength(640);
+    expect(TAGS).toHaveLength(637);
     for (const [id, d] of Object.entries(DISHES)) {
       const t = by.get(id)!;
       expect(t.healthy, id).toBe(d.v !== 'unhealthy');

@@ -1,208 +1,208 @@
 {
-  "id": "ar-027",
+ "id": "ar-027",
+ "name": "ثريد",
+ "recipe": {
   "name": "ثريد",
-  "recipe": {
-    "name": "ثريد",
-    "description": "لحمة ضاني بمرق تقيل وخضار، يتصب على خبز رقاق مكسر ومدهون سمنة قبل التقديم بدقيقتين بس.",
-    "mealType": "lunch",
-    "dishType": "stew",
-    "servings": 6,
-    "prepTimeMinutes": 15,
-    "cookTimeMinutes": 105,
-    "totalTimeMinutes": 120,
-    "difficulty": "medium",
-    "ingredients": [
-      {
-        "name": "لحمة ضاني مقطعة",
-        "quantity": 800,
-        "unit": "g",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بصلة مفرومة",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ثوم مهروس",
-        "quantity": 4,
-        "unit": "clove",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "معجون طماطم",
-        "quantity": 3,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "طماطم مبشورة",
-        "quantity": 3,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بهارات مشكلة",
-        "quantity": 1,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "كركم",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "لومي أسود مثقوب",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "ملح",
-        "quantity": 1,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "زيت",
-        "quantity": 0.25,
-        "unit": "cup",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "كوسا",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "جزر",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "بطاطس",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "قرع عسلي",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "باذنجان",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "أرغفة خبز رقاق أو عيش بلدي رقيق",
-        "quantity": 4,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "سمنة للتقديم",
-        "quantity": 2,
-        "unit": "tbsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "حمر اللحمة في الزيت مع البصل 10 دقايق لحد ما تتلون، وضيف الثوم والبهارات والكركم وقلب دقيقتين."
-      },
-      {
-        "order": 2,
-        "instruction": "ضيف معجون الطماطم والطماطم المبشورة وقلب 5 دقايق، وبعدين صب لتر ونص مية سخنة مع اللومي والملح."
-      },
-      {
-        "order": 3,
-        "instruction": "غطي الحلة على نار هادية ساعة لحد ما اللحمة تطري والمرق يتقل ويبقى تقيل مش شوربة."
-      },
-      {
-        "order": 4,
-        "instruction": "ضيف الجزر والبطاطس 10 دقايق وبعدين الكوسا والباذنجان والقرع 10 دقايق كمان."
-      },
-      {
-        "order": 5,
-        "instruction": "كسر الخبز الرقاق قطع متوسطة في صينية واسعة ورش عليه السمنة السيحة وسيبه ناشف لحد وقت التقديم."
-      },
-      {
-        "order": 6,
-        "instruction": "قبل التقديم بدقيقتين بالظبط اغرف المرق السخن على الخبز لحد ما يتبلل من غير ما يغرق."
-      },
-      {
-        "order": 7,
-        "instruction": "رص اللحمة والخضار فوق وقدم زيادة من المرق على جنب."
-      }
-    ],
-    "tips": [
-      "كبس العيش البلدي في قاع الطبق واغمره بمرق اللحمة السخن، وسيبه دقيقتين يشرب قبل ما تحط اللحمة والخضار فوقيه."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "ar-027"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-02T16:05:09.917Z",
-  "sources": [
-    "https://hanakoleah.com/المطبخ-السعودي/طريقه-عمل-الثريد-السعودي-باللحم-والخضار"
-  ],
-  "coreIds": [
-    "lamb",
-    "bread",
-    "zucchini",
-    "carrot",
-    "potato"
-  ],
-  "cuisine": "عالمي",
+  "description": "لحمة ضاني بمرق تقيل وخضار، يتصب على خبز رقاق مكسر ومدهون سمنة قبل التقديم بدقيقتين بس.",
+  "mealType": "lunch",
   "dishType": "stew",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "servings": 6,
+  "prepTimeMinutes": 15,
+  "cookTimeMinutes": 105,
+  "totalTimeMinutes": 120,
+  "difficulty": "medium",
+  "ingredients": [
+   {
+    "name": "لحمة ضاني مقطعة",
+    "quantity": 800,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بصلة مفرومة",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ثوم مهروس",
+    "quantity": 4,
+    "unit": "clove",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "معجون طماطم",
+    "quantity": 3,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "طماطم مبشورة",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بهارات مشكلة",
+    "quantity": 1,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كركم",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "لومي أسود مثقوب",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "ملح",
+    "quantity": 1,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "زيت",
+    "quantity": 0.25,
+    "unit": "cup",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "كوسا",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "جزر",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "بطاطس",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "قرع عسلي",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "باذنجان",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "أرغفة خبز رقاق أو عيش بلدي رقيق",
+    "quantity": 4,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "سمنة للتقديم",
+    "quantity": 2,
+    "unit": "tbsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "حمر اللحمة في الزيت مع البصل 10 دقايق لحد ما تتلون، وضيف الثوم والبهارات والكركم وقلب دقيقتين."
+   },
+   {
+    "order": 2,
+    "instruction": "ضيف معجون الطماطم والطماطم المبشورة وقلب 5 دقايق، وبعدين صب لتر ونص مية سخنة مع اللومي والملح."
+   },
+   {
+    "order": 3,
+    "instruction": "غطي الحلة على نار هادية ساعة لحد ما اللحمة تطري والمرق يتقل ويبقى تقيل مش شوربة."
+   },
+   {
+    "order": 4,
+    "instruction": "ضيف الجزر والبطاطس 10 دقايق وبعدين الكوسا والباذنجان والقرع 10 دقايق كمان."
+   },
+   {
+    "order": 5,
+    "instruction": "كسر الخبز الرقاق قطع متوسطة في صينية واسعة ورش عليه السمنة السيحة وسيبه ناشف لحد وقت التقديم."
+   },
+   {
+    "order": 6,
+    "instruction": "قبل التقديم بدقيقتين بالظبط اغرف المرق السخن على الخبز لحد ما يتبلل من غير ما يغرق."
+   },
+   {
+    "order": 7,
+    "instruction": "رص اللحمة والخضار فوق وقدم زيادة من المرق على جنب."
+   }
+  ],
+  "tips": [
+   "كبس العيش البلدي في قاع الطبق واغمره بمرق اللحمة السخن، وسيبه دقيقتين يشرب قبل ما تحط اللحمة والخضار فوقيه."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "ar-027"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-02T16:05:09.917Z",
+ "sources": [
+  "https://hanakoleah.com/المطبخ-السعودي/طريقه-عمل-الثريد-السعودي-باللحم-والخضار"
+ ],
+ "coreIds": [
+  "beef",
+  "bread",
+  "zucchini",
+  "carrot",
+  "potato"
+ ],
+ "cuisine": "عالمي",
+ "dishType": "stew",
+ "mealTypes": [
+  "lunch",
+  "dinner"
+ ]
 }

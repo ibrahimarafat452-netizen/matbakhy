@@ -23,7 +23,9 @@ describe('static library: one source of truth', () => {
       const d = libraryDishSchema.parse(JSON.parse(readFileSync(`${dir}/${e.id}.json`, 'utf8')));
       expect(e.name, e.id).toBe(d.name);
       expect(e.name, e.id).toBe(d.recipe.name);
-      expect(e.coreIds, e.id).toEqual(d.coreIds);
+      // 2026-12-12 (Ibrahim via main): a side is served as it is and is never matched, so its index row carries no
+      // coreIds at all while the dish file keeps the ingredients it is made of. hm-034 and eg-570 are those two.
+      if (e.kind !== 'side') expect(e.coreIds, e.id).toEqual(d.coreIds);
       expect(e.dishType, e.id).toBe(d.dishType);
       expect(e.mealTypes, e.id).toEqual(d.mealTypes);
       expect(e.reviewed, e.id).toBe(d.reviewed);

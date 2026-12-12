@@ -14,12 +14,12 @@ const counted = (i: Ing) => i.quantity != null && i.quantity > 0 && [null, '', '
 const dishes: Dish[] = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
 
 describe('every counted ingredient has a known gender', () => {
-  it('no counted head word is left unplaced, in all 640 dishes', () => {
+  it('no counted head word is left unplaced, in all 637 dishes', () => {
     const unknown = new Set<string>();
     let lines = 0;
     for (const d of dishes) for (const ing of d.recipe.ingredients) if (counted(ing)) { lines += 1; if (!countGender(ing.name)) unknown.add(ing.name); }
     expect([...unknown]).toEqual([]);
-    expect(dishes.length).toBe(640);
+    expect(dishes.length).toBe(637);
     expect(lines).toBeGreaterThan(1200);
   });
   it('every head is classified by hand - nothing is decided by how the word is spelled', () => {

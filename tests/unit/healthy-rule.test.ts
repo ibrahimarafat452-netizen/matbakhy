@@ -16,7 +16,7 @@ describe('healthy flags = the reviewed list', () => {
   // unhealthy ones, so tags.json must carry healthy = (verdict !== 'unhealthy') for every dish, and nothing else.
   it('tags.json healthy flags equal the reviewed classification v3', () => {
     const dishes = (health as unknown as { dishes: Record<string, { v: string }> }).dishes;
-    expect(Object.keys(dishes)).toHaveLength(640);
+    expect(Object.keys(dishes)).toHaveLength(637);
     expect(fromTags).toEqual(Object.keys(dishes).filter((id) => dishes[id]!.v !== 'unhealthy').sort());
     expect(tags.filter((t) => !t.healthy)).toHaveLength(71);
   });

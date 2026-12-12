@@ -77,7 +77,7 @@ describe('economy = ingredient grades', () => {
   });
 
   it('every dish carries a boolean tag and a reason, and no dish is left unlabelled', () => {
-    expect(tags).toHaveLength(640);
+    expect(tags).toHaveLength(637);
     for (const t of tags) {
       expect(typeof t.economy, t.id).toBe('boolean');
       expect((t.economyReason ?? '').length, t.id).toBeGreaterThan(0);

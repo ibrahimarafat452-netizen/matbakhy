@@ -13,7 +13,8 @@ import { type SidesData } from '../../src/lib/sides';
  */
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as (LibraryIndexEntry & { kind?: string })[];
 const sides = JSON.parse(readFileSync('public/library/sides.json', 'utf8')) as SidesData & { sides: { id: string; dishId?: string; needs: string[] }[] };
-const KIND: Record<string, string> = { 'hm-033': 'both', 'hm-034': 'side', 'hm-027': 'both', 'hm-007': 'both' };
+// 2026-12-12 (Ibrahim via main): eg-570 «سلطة طحينة بالخضار» became a side too (sides.json v6, tahini_veg_salad).
+const KIND: Record<string, string> = { 'hm-033': 'both', 'hm-034': 'side', 'eg-570': 'side', 'hm-027': 'both', 'hm-007': 'both' };
 const byId = new Map(index.map((e) => [e.id, e]));
 
 describe('kind: side | dish | both', () => {
@@ -41,7 +42,8 @@ describe('kind: side | dish | both', () => {
     const sideOnly = index.filter((e) => e.kind === 'side');
     expect(dishes.length + sideOnly.length).toBe(index.length);
     expect(new Set(index.map((e) => e.id)).size).toBe(index.length);
-    expect(sideOnly.map((e) => e.id).sort()).toEqual(['hm-034']);
+    // 2026-12-12 (Ibrahim via main): eg-570 became a side as well, so two records are side-only now.
+    expect(sideOnly.map((e) => e.id).sort()).toEqual(['eg-570', 'hm-034']);
   });
   it('a side-only record is never a dish: not searched, not matched, not served by name', () => {
     expect(searchDishes(index, 'طحينة بالليمون').map((h) => h.id)).not.toContain('hm-034');

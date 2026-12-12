@@ -1,259 +1,259 @@
 {
-  "version": 6,
-  "note": "Source: library expansion final v2 (section 2, six sides). Pairings are by dish type, mapped from the list's dish examples. Served as static data now; a backend can serve the same shape. v4: servedAsIs marks the sides that need no cooking (Ibrahim via main 2026-12-03). v5: dishId links a side to its dish record (kind side|both); hummus and tuna_salad added (Ibrahim via main 2026-12-04). v6: tahini_veg_salad added - «سلطة طحينة» moved to the sides path (Ibrahim 2026-12-12: tahini is a pantry item, never an essential, so the dish has no fresh essential of its own).",
-  "sides": [
-    {
-      "id": "green_salad",
-      "name": "سلطة خضرا",
-      "kind": "salad",
-      "needs": [
-        "cucumber",
-        "tomato"
-      ],
-      "servedAsIs": true,
-      "dishId": "hm-033"
-    },
-    {
-      "id": "yogurt_salad",
-      "name": "زبادي بالخيار",
-      "kind": "salad",
-      "needs": [
-        "yogurt",
-        "cucumber"
-      ],
-      "servedAsIs": true
-    },
-    {
-      "id": "tahini_salad",
-      "name": "طحينة",
-      "kind": "salad",
-      "needs": [
-        "tahini"
-      ],
-      "servedAsIs": true,
-      "dishId": "hm-034"
-    },
-    {
-      "id": "white_rice",
-      "name": "رز أبيض مفلفل",
-      "kind": "carb",
-      "needs": [
-        "rice"
-      ],
-      "servedAsIs": false,
-      "opens": "eg-536"
-    },
-    {
-      "id": "pickles",
-      "name": "مخلل",
-      "kind": "pickle",
-      "needs": [
-        "pickles"
-      ],
-      "servedAsIs": true
-    },
-    {
-      "id": "coleslaw",
-      "name": "كول سلو",
-      "kind": "salad",
-      "needs": [
-        "cabbage",
-        "mayonnaise"
-      ],
-      "servedAsIs": false,
-      "opens": "wd-075"
-    },
-    {
-      "id": "boiled_eggs",
-      "name": "بيض مسلوق",
-      "kind": "protein",
-      "needs": [
-        "eggs"
-      ],
-      "servedAsIs": false,
-      "opens": "hm-054"
-    },
-    {
-      "id": "white_cheese",
-      "name": "جبنة بيضا",
-      "kind": "extra",
-      "needs": [
-        "white_cheese"
-      ],
-      "servedAsIs": true
-    },
-    {
-      "id": "tomato_cuke",
-      "name": "طماطم وخيار",
-      "kind": "salad",
-      "needs": [
-        "tomato",
-        "cucumber"
-      ],
-      "servedAsIs": true
-    },
-    {
-      "id": "olives",
-      "name": "زيتون",
-      "kind": "pickle",
-      "needs": [
-        "olives"
-      ],
-      "servedAsIs": true
-    },
-    {
-      "id": "lentil_soup",
-      "name": "شوربة عدس",
-      "kind": "extra",
-      "needs": [
-        "lentils"
-      ],
-      "servedAsIs": false,
-      "opens": "eg-067"
-    },
-    {
-      "id": "hummus",
-      "name": "حمص",
-      "kind": "salad",
-      "needs": [
-        "chickpeas"
-      ],
-      "servedAsIs": false,
-      "dishId": "hm-027"
-    },
-    {
-      "id": "tuna_salad",
-      "name": "سلطة تونة",
-      "kind": "salad",
-      "needs": [
-        "tuna",
-        "cucumber",
-        "tomato"
-      ],
-      "servedAsIs": false,
-      "dishId": "hm-007"
-    },
-    {
-      "id": "bread",
-      "name": "عيش بلدي",
-      "kind": "carb",
-      "needs": [],
-      "servedAsIs": true
-    },
-    {
-      "id": "tahini_veg_salad",
-      "name": "سلطة طحينة",
-      "kind": "salad",
-      "needs": [
-        "cucumber",
-        "tomato"
-      ],
-      "servedAsIs": true,
-      "dishId": "eg-570"
-    }
-  ],
-  "pairings": {
-    "byDishType": {
-      "stew": [
-        "white_rice",
-        "green_salad",
-        "yogurt_salad",
-        "tomato_cuke",
-        "tahini_salad"
-      ],
-      "rice": [
-        "yogurt_salad",
-        "green_salad",
-        "tomato_cuke",
-        "coleslaw",
-        "tuna_salad"
-      ],
-      "legumes": [
-        "pickles",
-        "tahini_salad",
-        "green_salad",
-        "hummus"
-      ],
-      "soup": [
-        "green_salad",
-        "tomato_cuke",
-        "coleslaw"
-      ],
-      "grill": [
-        "green_salad",
-        "yogurt_salad",
-        "white_rice",
-        "tahini_salad",
-        "hummus",
-        "tomato_cuke",
-        "coleslaw"
-      ],
-      "stuffed": [
-        "green_salad",
-        "yogurt_salad",
-        "tomato_cuke",
-        "coleslaw"
-      ],
-      "fried": [
-        "tahini_salad",
-        "pickles",
-        "green_salad",
-        "coleslaw",
-        "hummus"
-      ],
-      "sandwich": [
-        "pickles",
-        "coleslaw",
-        "green_salad"
-      ],
-      "pasta": [
-        "green_salad",
-        "tuna_salad",
-        "coleslaw",
-        "tomato_cuke"
-      ],
-      "eggs": [
-        "pickles",
-        "green_salad"
-      ],
-      "fish": [
-        "green_salad",
-        "tahini_salad",
-        "white_rice",
-        "coleslaw",
-        "tomato_cuke"
-      ],
-      "dip": [
-        "pickles"
-      ],
-      "salad": []
-    },
-    "byDishId": {},
-    "byMeal": {
-      "breakfast": {
-        "companion": [
-          "boiled_eggs",
-          "white_cheese"
-        ],
-        "sides": [
-          "tomato_cuke",
-          "white_cheese",
-          "pickles",
-          "tahini_salad",
-          "olives"
-        ]
-      },
-      "dinner": {
-        "sides": [
-          "yogurt_salad",
-          "green_salad",
-          "tomato_cuke",
-          "coleslaw"
-        ],
-        "optional": [
-          "lentil_soup"
-        ]
-      }
-    }
+ "version": 6,
+ "note": "Source: library expansion final v2 (section 2, six sides). Pairings are by dish type, mapped from the list's dish examples. Served as static data now; a backend can serve the same shape. v4: servedAsIs marks the sides that need no cooking (Ibrahim via main 2026-12-03). v5: dishId links a side to its dish record (kind side|both); hummus and tuna_salad added (Ibrahim via main 2026-12-04). v6: tahini_veg_salad added - «سلطة طحينة» moved to the sides path (Ibrahim 2026-12-12: tahini is a pantry item, never an essential, so the dish has no fresh essential of its own).",
+ "sides": [
+  {
+   "id": "green_salad",
+   "name": "سلطة خضرا",
+   "kind": "salad",
+   "needs": [
+    "cucumber",
+    "tomato"
+   ],
+   "servedAsIs": true,
+   "dishId": "hm-033"
+  },
+  {
+   "id": "yogurt_salad",
+   "name": "زبادي بالخيار",
+   "kind": "salad",
+   "needs": [
+    "yogurt",
+    "cucumber"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "tahini_salad",
+   "name": "طحينة",
+   "kind": "salad",
+   "needs": [
+    "tahini"
+   ],
+   "servedAsIs": true,
+   "dishId": "hm-034"
+  },
+  {
+   "id": "white_rice",
+   "name": "رز أبيض مفلفل",
+   "kind": "carb",
+   "needs": [
+    "rice"
+   ],
+   "servedAsIs": false,
+   "opens": "eg-536"
+  },
+  {
+   "id": "pickles",
+   "name": "مخلل",
+   "kind": "pickle",
+   "needs": [
+    "pickles"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "coleslaw",
+   "name": "كول سلو",
+   "kind": "salad",
+   "needs": [
+    "cabbage",
+    "mayonnaise"
+   ],
+   "servedAsIs": false,
+   "opens": "wd-075"
+  },
+  {
+   "id": "boiled_eggs",
+   "name": "بيض مسلوق",
+   "kind": "protein",
+   "needs": [
+    "eggs"
+   ],
+   "servedAsIs": false,
+   "opens": "hm-054"
+  },
+  {
+   "id": "white_cheese",
+   "name": "جبنة بيضا",
+   "kind": "extra",
+   "needs": [
+    "white_cheese"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "tomato_cuke",
+   "name": "طماطم وخيار",
+   "kind": "salad",
+   "needs": [
+    "tomato",
+    "cucumber"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "olives",
+   "name": "زيتون",
+   "kind": "pickle",
+   "needs": [
+    "olives"
+   ],
+   "servedAsIs": true
+  },
+  {
+   "id": "lentil_soup",
+   "name": "شوربة عدس",
+   "kind": "extra",
+   "needs": [
+    "lentils"
+   ],
+   "servedAsIs": false,
+   "opens": "eg-067"
+  },
+  {
+   "id": "hummus",
+   "name": "حمص",
+   "kind": "salad",
+   "needs": [
+    "chickpeas"
+   ],
+   "servedAsIs": false,
+   "dishId": "hm-027"
+  },
+  {
+   "id": "tuna_salad",
+   "name": "سلطة تونة",
+   "kind": "salad",
+   "needs": [
+    "tuna",
+    "cucumber",
+    "tomato"
+   ],
+   "servedAsIs": false,
+   "dishId": "hm-007"
+  },
+  {
+   "id": "bread",
+   "name": "عيش بلدي",
+   "kind": "carb",
+   "needs": [],
+   "servedAsIs": true
+  },
+  {
+   "id": "tahini_veg_salad",
+   "name": "سلطة طحينة",
+   "kind": "salad",
+   "needs": [
+    "cucumber",
+    "tomato"
+   ],
+   "servedAsIs": true,
+   "dishId": "eg-570"
   }
+ ],
+ "pairings": {
+  "byDishType": {
+   "stew": [
+    "white_rice",
+    "green_salad",
+    "yogurt_salad",
+    "tomato_cuke",
+    "tahini_salad"
+   ],
+   "rice": [
+    "yogurt_salad",
+    "green_salad",
+    "tomato_cuke",
+    "coleslaw",
+    "tuna_salad"
+   ],
+   "legumes": [
+    "pickles",
+    "tahini_salad",
+    "green_salad",
+    "hummus"
+   ],
+   "soup": [
+    "green_salad",
+    "tomato_cuke",
+    "coleslaw"
+   ],
+   "grill": [
+    "green_salad",
+    "yogurt_salad",
+    "white_rice",
+    "tahini_salad",
+    "hummus",
+    "tomato_cuke",
+    "coleslaw"
+   ],
+   "stuffed": [
+    "green_salad",
+    "yogurt_salad",
+    "tomato_cuke",
+    "coleslaw"
+   ],
+   "fried": [
+    "tahini_salad",
+    "pickles",
+    "green_salad",
+    "coleslaw",
+    "hummus"
+   ],
+   "sandwich": [
+    "pickles",
+    "coleslaw",
+    "green_salad"
+   ],
+   "pasta": [
+    "green_salad",
+    "tuna_salad",
+    "coleslaw",
+    "tomato_cuke"
+   ],
+   "eggs": [
+    "pickles",
+    "green_salad"
+   ],
+   "fish": [
+    "green_salad",
+    "tahini_salad",
+    "white_rice",
+    "coleslaw",
+    "tomato_cuke"
+   ],
+   "dip": [
+    "pickles"
+   ],
+   "salad": []
+  },
+  "byDishId": {},
+  "byMeal": {
+   "breakfast": {
+    "companion": [
+     "boiled_eggs",
+     "white_cheese"
+    ],
+    "sides": [
+     "tomato_cuke",
+     "white_cheese",
+     "pickles",
+     "tahini_salad",
+     "olives"
+    ]
+   },
+   "dinner": {
+    "sides": [
+     "yogurt_salad",
+     "green_salad",
+     "tomato_cuke",
+     "coleslaw"
+    ],
+    "optional": [
+     "lentil_soup"
+    ]
+   }
+  }
+ }
 }

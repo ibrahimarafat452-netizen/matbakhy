@@ -1,96 +1,95 @@
 {
-  "id": "gl-027",
+ "id": "gl-027",
+ "name": "ساندوتش جبنة رومي ومخلل",
+ "cuisine": "مصري",
+ "coreIds": [
+  "bread",
+  "romi_cheese"
+ ],
+ "recipe": {
   "name": "ساندوتش جبنة رومي ومخلل",
-  "cuisine": "مصري",
-  "coreIds": [
-    "bread",
-    "romi_cheese",
-    "pickles"
-  ],
-  "recipe": {
-    "name": "ساندوتش جبنة رومي ومخلل",
-    "description": "ساندوتش جبنة رومي بشرايح مخلل وطماطم، مالح ومقرمش، وممكن يتسخن شوية.",
-    "mealType": "breakfast",
-    "dishType": "sandwich",
-    "servings": 2,
-    "prepTimeMinutes": 5,
-    "cookTimeMinutes": 0,
-    "totalTimeMinutes": 5,
-    "difficulty": "easy",
-    "ingredients": [
-      {
-        "name": "عيش",
-        "quantity": 2,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "جبنة رومي",
-        "quantity": 100,
-        "unit": "g",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "خيار مخلل",
-        "quantity": 3,
-        "unit": "piece",
-        "ingredientType": "selected",
-        "core": true,
-        "optional": false
-      },
-      {
-        "name": "طماطم",
-        "quantity": 1,
-        "unit": "piece",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": false
-      },
-      {
-        "name": "فلفل أسود",
-        "quantity": 0.25,
-        "unit": "tsp",
-        "ingredientType": "pantry",
-        "core": false,
-        "optional": true
-      }
-    ],
-    "steps": [
-      {
-        "order": 1,
-        "instruction": "قطّع الجبنة والمخلل شرايح.",
-        "durationMinutes": 3
-      },
-      {
-        "order": 2,
-        "instruction": "افتح العيش وحطهم مع الطماطم.",
-        "durationMinutes": 2
-      },
-      {
-        "order": 3,
-        "instruction": "اقفل الساندوتش، ولو عايزه دافي حطه دقيقة على طاسة سخنة."
-      }
-    ],
-    "tips": [
-      "قطّع المخلل شرايح رفيعة ونشّفه بورقة مطبخ، عشان ماينزّلش مية على جبنة الرومي في العيش."
-    ],
-    "optionalAdditions": [],
-    "matchedIngredients": [],
-    "id": "gl-027"
-  },
-  "reviewed": true,
-  "source": "pipeline",
-  "addedAt": "2026-12-03",
-  "sources": [
-    "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
-  ],
+  "description": "ساندوتش جبنة رومي بشرايح مخلل وطماطم، مالح ومقرمش، وممكن يتسخن شوية.",
+  "mealType": "breakfast",
   "dishType": "sandwich",
-  "mealTypes": [
-    "breakfast",
-    "dinner"
-  ]
+  "servings": 2,
+  "prepTimeMinutes": 5,
+  "cookTimeMinutes": 0,
+  "totalTimeMinutes": 5,
+  "difficulty": "easy",
+  "ingredients": [
+   {
+    "name": "عيش",
+    "quantity": 2,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "جبنة رومي",
+    "quantity": 100,
+    "unit": "g",
+    "ingredientType": "selected",
+    "core": true,
+    "optional": false
+   },
+   {
+    "name": "خيار مخلل",
+    "quantity": 3,
+    "unit": "piece",
+    "ingredientType": "selected",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "طماطم",
+    "quantity": 1,
+    "unit": "piece",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": false
+   },
+   {
+    "name": "فلفل أسود",
+    "quantity": 0.25,
+    "unit": "tsp",
+    "ingredientType": "pantry",
+    "core": false,
+    "optional": true
+   }
+  ],
+  "steps": [
+   {
+    "order": 1,
+    "instruction": "قطّع الجبنة والمخلل شرايح.",
+    "durationMinutes": 3
+   },
+   {
+    "order": 2,
+    "instruction": "افتح العيش وحطهم مع الطماطم.",
+    "durationMinutes": 2
+   },
+   {
+    "order": 3,
+    "instruction": "اقفل الساندوتش، ولو عايزه دافي حطه دقيقة على طاسة سخنة."
+   }
+  ],
+  "tips": [
+   "قطّع المخلل شرايح رفيعة ونشّفه بورقة مطبخ، عشان ماينزّلش مية على جبنة الرومي في العيش."
+  ],
+  "optionalAdditions": [],
+  "matchedIngredients": [],
+  "id": "gl-027"
+ },
+ "reviewed": true,
+ "source": "pipeline",
+ "addedAt": "2026-12-03",
+ "sources": [
+  "review: pending - author-check only (steps in order, times given, raw meat/poultry/fish/liver cooked through); no external source read, home-style recipe from author knowledge"
+ ],
+ "dishType": "sandwich",
+ "mealTypes": [
+  "breakfast",
+  "dinner"
+ ]
 }

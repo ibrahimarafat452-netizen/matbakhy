@@ -40,10 +40,10 @@ describe('reviewed library', () => {
     for (const d of files) expect(d.reviewed === true, d.id).toBe(true);
     expect(files.filter(hasHttp).length).toBe(319);
     const reviewed = files.filter((d) => d.reviewed === true);
-    expect(reviewed.length).toBe(640);
+    expect(reviewed.length).toBe(637);
     // 2026-12-05: the library is 595 dish files; index.json carries the same 595 ids (591 dish, 2 both, 2 side),
     // so there is no separate pair of side-only records any more.
-    expect(files.length).toBe(640);
+    expect(files.length).toBe(637);
   });
   it('every reviewed dish has at least three steps and a doneness cue when it cooks raw protein', () => {
     // Ibrahim via main 2026-12-06: all 640 are reviewed, so the doneness rule applies to all 640 again. The 31 dishes that lacked

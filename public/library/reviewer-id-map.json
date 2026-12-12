@@ -1,14 +1,14 @@
 {
-  "_note": "Reviewer dish ids that are a near-equivalent or a cut of an existing catalog id (reviewer ruling via main 2026-12-04). Mapped, never added: a cut must satisfy a pick of the animal, and a second id for the same fish breaks the picker.",
-  "vermicelli": "pasta",
-  "spaghetti": "pasta",
-  "tomato_sauce": "tomato_paste",
-  "cheddar": "cheddar_cheese",
-  "toast_bread": "bread",
-  "hot_dog": "sujuk",
-  "coarse_salt": "salt",
-  "herring": "renga",
-  "chicken_thighs": "chicken",
-  "chicken_breast": "chicken",
-  "black_olives": "olives"
+ "_note": "Reviewer dish ids that are a near-equivalent or a cut of an existing catalog id (reviewer ruling via main 2026-12-04). Mapped, never added: a cut must satisfy a pick of the animal, and a second id for the same fish breaks the picker.",
+ "vermicelli": "pasta",
+ "spaghetti": "pasta",
+ "tomato_sauce": "tomato_paste",
+ "cheddar": "cheddar_cheese",
+ "toast_bread": "bread",
+ "hot_dog": "sujuk",
+ "coarse_salt": "salt",
+ "herring": "renga",
+ "chicken_thighs": "chicken",
+ "chicken_breast": "chicken",
+ "black_olives": "olives"
 }

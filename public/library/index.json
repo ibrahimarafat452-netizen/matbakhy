@@ -788,12 +788,12 @@
   "cuisine": "عالمي",
   "coreIds": [
    "rice",
-   "lamb",
+   "beef",
    "spices"
   ],
   "defIds": [
    "rice",
-   "lamb"
+   "beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -851,12 +851,12 @@
   "name": "ماجبوس لحمة",
   "cuisine": "سعودي",
   "coreIds": [
-   "lamb",
+   "beef",
    "rice",
    "custom:dried_lime"
   ],
   "defIds": [
-   "lamb",
+   "beef",
    "rice"
   ],
   "reviewed": true,
@@ -941,14 +941,14 @@
   "name": "ثريد",
   "cuisine": "عالمي",
   "coreIds": [
-   "lamb",
+   "beef",
    "bread",
    "zucchini",
    "carrot",
    "potato"
   ],
   "defIds": [
-   "lamb",
+   "beef",
    "bread"
   ],
   "reviewed": true,
@@ -3414,11 +3414,11 @@
   "cuisine": "مصري",
   "coreIds": [
    "white_beans",
-   "lamb"
+   "beef"
   ],
   "defIds": [
    "white_beans",
-   "lamb"
+   "beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4295,13 +4295,11 @@
   "cuisine": "مصري",
   "coreIds": [
    "bread",
-   "romi_cheese",
-   "pickles"
+   "romi_cheese"
   ],
   "defIds": [
    "bread",
-   "romi_cheese",
-   "pickles"
+   "romi_cheese"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -4339,13 +4337,11 @@
   "cuisine": "مصري",
   "coreIds": [
    "bread",
-   "tuna",
-   "pickles"
+   "tuna"
   ],
   "defIds": [
    "bread",
-   "tuna",
-   "pickles"
+   "tuna"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10542,63 +10538,17 @@
   "cuisine": "عالمي",
   "coreIds": [
    "chicken",
-   "custom:teriyaki_sauce",
    "honey",
    "sesame"
   ],
   "defIds": [
-   "chicken",
-   "custom:teriyaki_sauce"
+   "chicken"
   ],
   "reviewed": true,
   "hasContent": true,
   "dishType": "grill",
   "mealTypes": [
    "lunch"
-  ]
- },
- {
-  "id": "wd-042",
-  "name": "دجاج كوري مقلي حار",
-  "cuisine": "عالمي",
-  "coreIds": [
-   "chicken",
-   "custom:gochujang",
-   "soy_sauce",
-   "cornstarch"
-  ],
-  "defIds": [
-   "chicken",
-   "custom:gochujang"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "fried",
-  "mealTypes": [
-   "lunch",
-   "dinner"
-  ]
- },
- {
-  "id": "wd-043",
-  "name": "أرز مقلي كوري بالكيمتشي",
-  "cuisine": "كوري",
-  "coreIds": [
-   "rice",
-   "custom:kimchi",
-   "eggs",
-   "green_onion"
-  ],
-  "defIds": [
-   "rice",
-   "custom:kimchi"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "rice",
-  "mealTypes": [
-   "lunch",
-   "dinner"
   ]
  },
  {
@@ -10654,13 +10604,11 @@
   "coreIds": [
    "rice",
    "chicken",
-   "custom:kecap_manis",
    "eggs"
   ],
   "defIds": [
    "rice",
-   "chicken",
-   "custom:kecap_manis"
+   "chicken"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -10668,28 +10616,6 @@
   "mealTypes": [
    "lunch",
    "dinner"
-  ]
- },
- {
-  "id": "wd-047",
-  "name": "ساتيه دجاج",
-  "cuisine": "عالمي",
-  "coreIds": [
-   "chicken",
-   "custom:peanut_butter",
-   "custom:coconut_milk",
-   "soy_sauce"
-  ],
-  "defIds": [
-   "chicken",
-   "custom:peanut_butter",
-   "custom:coconut_milk"
-  ],
-  "reviewed": true,
-  "hasContent": true,
-  "dishType": "grill",
-  "mealTypes": [
-   "lunch"
   ]
  },
  {
@@ -11809,10 +11735,10 @@
   "name": "طاجن ضاني بالخضار",
   "cuisine": "مصري",
   "coreIds": [
-   "lamb"
+   "beef"
   ],
   "defIds": [
-   "lamb"
+   "beef"
   ],
   "reviewed": true,
   "hasContent": true,

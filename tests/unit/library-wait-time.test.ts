@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { aiRecipeSchema, WAIT_TYPES } from '../../src/contract/schema';
+import { libraryDishSchema } from '../../src/contract/library';
 import { activeMinutes, waitTotal, totalWithWait, waitBadge, timeLines } from '../../src/ui/components/ux2/cookTime';
 
 type D = { id: string; recipe: any };
@@ -9,8 +10,13 @@ const tags: { id: string; quick: boolean; min?: number }[] = JSON.parse(readFile
 
 describe('items 6 and 10: time from data', () => {
   it('every dish parses with the new fields', () => {
-    expect(dishes.length).toBe(640);
-    for (const d of dishes) expect(aiRecipeSchema.safeParse(d.recipe).success, d.id).toBe(true);
+    expect(dishes.length).toBe(637);
+    for (const d of dishes) {
+      // 2026-12-12 (Ibrahim via main): a side's recipe carries no core ingredient by design, so the strict generate schema is
+      // not its contract; the dish contract relaxes exactly that one rule for kind 'side' and is what it must satisfy.
+      if ((d as { kind?: string }).kind === 'side') expect(libraryDishSchema.safeParse(d).success, d.id).toBe(true);
+      else expect(aiRecipeSchema.safeParse(d.recipe).success, d.id).toBe(true);
+    }
   });
   it('displayed total = active + wait, and dish waitMinutes is the sum of its steps', () => {
     for (const d of dishes) {
