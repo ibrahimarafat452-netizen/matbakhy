@@ -590,7 +590,7 @@ const pool = (ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean
  *  The order inside the page stays a single function so the fit-score definition can change underneath it.
  *  Same meal + same step gives the same page in the same order; freshness only decides WHICH ten rotate in. */
 export const SERVE_LIMIT = 15;
-export const FIXED_COUNT = 5;
+export const FIXED_COUNT = 3; // main 2026-12-12: three fixed, not five
 export const POOL_LIMIT = 40;
 export const STEP_CHURN = 5;
 
@@ -619,11 +619,10 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   // the page is composed in the order he specified; a missing dish may sit above a ready one, because the order is the
   // score after the discount now and nothing else (Ibrahim 2026-12-12, point 4)
   const place = (e: T | undefined) => { if (e && !out.includes(e)) out.push(e); };
-  push(fixed[0]); push(fixed[1]);
-  place(entered[0]);
-  place(entered[1]); place(fixed[2]); place(fixed[3]);
-  place(entered[2]); place(entered[3]); place(fixed[4]);
-  place(entered[4]);
+  // page one = the best dish overall + the two best new ones (main 2026-12-12); the other three new sit on pages 2-4
+  push(fixed[0]); place(entered[0]); place(entered[1]);
+  place(fixed[1]); place(entered[2]); place(fixed[2]);
+  place(entered[3]); place(entered[4]);
   for (const e of rest) place(e);
   for (const e of window) place(e);
   for (const e of pool) place(e);

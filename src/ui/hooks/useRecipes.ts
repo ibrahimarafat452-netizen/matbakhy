@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { UX2 } from '../components/world/worldFlag';
 import { pushRecent, readRecent } from './recentDishes';
-import { fridgeKey, recordShown, rotationStep, shownForRequest } from './rotation';
+import { recordShown, rotationStep, shownForRequest } from './rotation';
 import { ApiError, generateRecipes } from '@/lib/api/client';
 import { generateOnPhone } from '@/lib/library/localMatch';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
@@ -56,7 +56,10 @@ export function useRecipes() {
     // the counter is per ingredient SET, not per calendar (Ibrahim 2026-12-12, points 13-16): coming back to the same set
     // moves it one step, a different set has its own counter, and the same day with the same set gives the same page with
     // zero rotation. The per-dish freshness map still decides which ten rotate in.
-    const step = rotationStep(fridgeKey(c.mealType, c.selection.map((s) => s.id ?? s.nameAr)));
+    // the counter is per MEAL now (Ibrahim 2026-12-12, approved): one step the first time he opens that meal on a new day,
+    // whatever the ingredients are. Same day + same meal = the same page with zero rotation, a day he never opens it is not
+    // a step, and coming back after days is one step. The per-dish freshness map still decides which dishes rotate in.
+    const step = rotationStep(c.mealType);
     const body: GenerateRequest = {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
       // owner ruling 2026-12-05: a spread is the default for every meal, always on - hearty is not a chip any more

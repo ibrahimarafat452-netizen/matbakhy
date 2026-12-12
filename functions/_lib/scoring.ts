@@ -92,12 +92,16 @@ export interface DishScore {
 /** The one place the fit score is composed (Ibrahim 2026-12-12, via main): the composition can change here without touching
  *  any other code. Today: how much of the dish is here (coverage), whether its defining part is here, and how much of the
  *  cook's own fridge it uses - minus a flat penalty per missing non-essential ingredient, plus the Egyptian-taste nudge.
- *  Main has an open proposal on the table (70% meal fit + 30% usage + the penalty); the meal fit is not in this function yet,
- *  it is the tier and the off-meal flag in the order, so that proposal lands here when he confirms it. */
+ *  The ORDER does not use this score any more: the served order is fitScore (meal fit out of 100 minus the missing
+ *  penalty, in library.ts) with the id as the only tiebreak (Ibrahim 2026-12-12, final). This score still decides the
+ *  honest/some/few buckets and which dishes the pool keeps. */
 export const FIT_WEIGHTS = {
-  coverage: 0.4,
-  defining: 0.25,
-  usage: 0.35,
+  coverage: 0.6,
+  defining: 0.4,
+  // Ibrahim 2026-12-12 (via main, approved): the share of his own ingredients a dish uses is GONE from the score. It is
+  // kept as a zero weight instead of being deleted, so the removal is visible and reversible in one number, and
+  // `usedPicks` still comes back for the honest/some/few buckets (which are display groups, not the score).
+  usage: 0,
   taste: 0.05,
   missing: 0.1, // -10 per missing non-essential ingredient, -20 for two or more (he confirmed the number)
   blocked: 0.25, // a dish whose defining part is missing never competes, it is discounted hard instead

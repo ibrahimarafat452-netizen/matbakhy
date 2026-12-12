@@ -6,7 +6,7 @@ import { generateRequestSchema, buildContext, type GenerateResponse, type Contex
 import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
-import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, servePage, settle, spreadReady } from './library';
+import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, servePage } from './library';
 import { rankDishes } from './scoring';
 import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
@@ -225,12 +225,14 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
         const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
         const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks, ctx.mealType);
-        const have = haveSet(ctx);
         // One dish per pick (spreadReady), one stable sort on the finished list (settle), then the day's turn - the same
         // three steps the phone runs offline, from the same shared functions in ./library.
         // the page itself (Ibrahim 2026-12-08 via main): fifteen, five pages of three, the nine guaranteed dishes carried
         // in the order the device actually showed them, four of six new on pages 1-3, the last four carried on pages 4-5
-        const servedOrder = servePage(settle(spreadReady(ordered, new Set(m.strong.map((e) => e.id)), picks), have, picks, ctx.mealType), ctx);
+        // the served order is the score after the discount and nothing else (Ibrahim 2026-12-12, final): the old
+        // one-dish-per-pick hoist and the settle sort ran AFTER the ranking and quietly overrode it, so they are out of
+        // this path. They still exist for the closest-list fallback.
+        const servedOrder = servePage(ordered, ctx);
         const strongIds = new Set(m.strong.map((e) => e.id));
         const strongDishes = (await Promise.all(servedOrder.filter((e) => strongIds.has(e.id)).map((e) => loadLibraryDish(env, e.id, deps.libraryDishes, e)))).filter((x): x is Recipe => !!x);
         const nearDishes = await loadClosestDishes(env, servedOrder.filter((e) => !strongIds.has(e.id)), ctx, deps.libraryDishes);

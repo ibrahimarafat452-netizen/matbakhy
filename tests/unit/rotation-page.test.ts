@@ -66,10 +66,10 @@ describe('the served page: per-dish freshness', () => {
     console.log('top three:', tops.map((t, i) => `${i}: ${t.split('|').join(' / ')}`).join('\n'));
     // eslint-disable-next-line no-console
     console.log('overlap:', overlaps.join(','));
-    // the first two are FIXED (Ibrahim 2026-12-12): the same dishes, the same places, every step
-    for (const p of pages) expect(p.slice(0, 2)).toEqual(pages[0]!.slice(0, 2));
-    // the third card is the best of the new five, so it changes whenever a ready new dish exists
-    expect(new Set(pages.map((p) => p[2])).size).toBeGreaterThan(1);
+    // the FIRST THREE are fixed (Ibrahim 2026-12-12, approved): the best dish is card one on every step
+    for (const p of pages) expect(p[0]).toBe(pages[0]![0]);
+    // cards two and three are the two best new dishes, so they change as the window slides
+    expect(new Set(pages.map((p) => `${p[1]}|${p[2]}`)).size).toBeGreaterThan(1);
     // a step replaces five of the fifteen, so a page shares at least ten with the one before it
     expect(overlaps.every((n) => n >= 10)).toBe(true);
   });

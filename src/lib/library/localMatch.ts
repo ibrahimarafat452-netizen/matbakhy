@@ -6,7 +6,7 @@ import type { GenerateRequest, Recipe } from '@/lib/recipe-engine/schema';
 import { buildContext, type Context } from '@/lib/recipe-engine/validate';
 import { dishTagsSchema, libraryIndexSchema, type LibraryIndexEntry } from '@/contract/library';
 import { cachedRecipes, type StoredRecipe } from '@/services/storage';
-import { closestLibrary, haveSet, missingLabels, multiLibrary, servePage, settle, spreadReady, thinLibrary, zoneSort } from '../../../functions/_lib/library';
+import { closestLibrary, haveSet, missingLabels, multiLibrary, servePage, thinLibrary, zoneSort } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { allowedOnMealRoute } from './dessertRule';
 import { rankDishes } from '../../../functions/_lib/scoring';
@@ -75,7 +75,8 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   // list. Without them the phone served a different page for the same fridge (measured 2026-12-11: lunch فراخ+رز+بصل led
   // with طاجن رز بالفراخ offline and فراخ مشوية online). Shared functions, so the two paths cannot drift apart again.
   const strongIds = new Set(m.strong.map((e) => e.id));
-  const ordered = servePage(settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, picks, ctx.mealType), strongIds, picks), have, picks, ctx.mealType), ctx);
+  // the server's own path: the score after the discount decides the order, so the pick hoist and the settle sort stay out
+  const ordered = servePage(zoneSort([...g.most, ...g.some, ...g.few], have, picks, ctx.mealType), ctx);
   let strong = ordered.filter((e) => strongIds.has(e.id));
   let near = ordered.filter((e) => !strongIds.has(e.id));
   // A chip is a filter here too (main 2026-12-05): the server answers an empty chip with «مفيش أكلة … بالمكونات دي» and no

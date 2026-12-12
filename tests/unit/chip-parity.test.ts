@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { libraryIndexSchema, dishTagsSchema } from '../../src/contract/library';
-import { haveSet, multiLibrary, servePage, settle, spreadReady, zoneSort } from '../../functions/_lib/library';
+import { haveSet, multiLibrary, servePage, zoneSort } from '../../functions/_lib/library';
 import { rankDishes } from '../../functions/_lib/scoring';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
 import type { Context } from '../../src/lib/recipe-engine/validate';
@@ -38,7 +38,7 @@ const serverIds = (picks: string[], chip: string | null): string[] => {
   const p = new Set(c.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const m = multiLibrary(c, list as never, true, 30, 30, (chip ? { [chip]: true } : undefined) as never);
   const g = rankDishes([...m.strong, ...m.near], have, p);
-  const ordered = servePage(settle(spreadReady(zoneSort([...g.most, ...g.some, ...g.few], have, p), new Set(m.strong.map((e) => e.id)), p), have, p, c.mealType), c);
+  const ordered = servePage(zoneSort([...g.most, ...g.some, ...g.few], have, p, c.mealType), c);
   return ordered.map((e) => e.id);
 };
 

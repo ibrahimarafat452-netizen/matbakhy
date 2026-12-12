@@ -8,8 +8,7 @@ import { handleGenerate } from '../../functions/_lib/handler';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 import { buildContext } from '../../src/lib/recipe-engine/validate';
-import { scoreDish } from '../../functions/_lib/scoring';
-import { haveSet, mealRankOf } from '../../functions/_lib/library';
+import { fitScore, haveSet, mealRankOf } from '../../functions/_lib/library';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 const RAW = JSON.parse(read('public/library/index.json')) as { id: string; name: string; coreIds: string[]; allIds?: string[] }[];
@@ -49,19 +48,18 @@ describe('the served order is strictly grouped, and protein grams descend inside
       // protein grams descend inside the served page: the day rotation moves which run of the band leads (owner rule
       // 2026-12-08: the same fridge must not read the same three dishes on days two and three), and the run it moves to is
       // always a whole run of this same ranking, so the dish that carries the pick's protein still leads the page.
+      // 2026-12-12 (Ibrahim, final): page one is the best dish plus the two best NEW dishes, so the page is deliberately not
+      // monotonic - the new dishes are hoisted above higher-scoring carried ones. What still holds: card one is the best of
+      // the whole pool by fitScore, and another meal's dish never comes before one of this meal.
       const page = out.slice(0, 3);
       // 2026-12-11 (Ibrahim via main): the served order is meal fit, then the score after the 10/20 discount, then protein
       // grams. Inside one (meal fit, missing) group the score decides, so grams no longer descend on their own - the score
       // is the contract now, and the rotation still moves only whole runs of that same ranking.
       const ctx = buildContext(validBody({ ingredients: ings.map((name) => ({ name })), count: 3 }) as never);
       const have = haveSet(ctx);
-      const picks = new Set(ctx.selected.filter((s: { role: string; key: string }) => s.role !== 'pantry').map((s: { key: string }) => s.key));
-      const score = (r: { id: string }) => scoreDish(idx.get(r.id)! as never, have, picks).score;
-      for (let i = 1; i < page.length; i++) {
-        if (mealRankOf(idx.get(page[i]!.id)! as never, ctx.mealType) !== mealRankOf(idx.get(page[i - 1]!.id)! as never, ctx.mealType)) continue;
-        const a = score(page[i - 1]!), b = score(page[i]!);
-        expect(b, `${label}: «${page[i]!.name}» (score ${b.toFixed(2)}) came after «${page[i - 1]!.name}» (${a.toFixed(2)})`).toBeLessThanOrEqual(a + 1e-9);
-      }
+      const fit = (r: { id: string }) => fitScore(idx.get(r.id)! as never, ctx.mealType, have);
+      const bestFit = Math.max(...out.map(fit));
+      expect(fit(page[0]!), `${label}: card one is not the best dish`).toBe(bestFit);
     });
   }
 });
