@@ -29,7 +29,9 @@ export const U = {
     libraryEmpty: 'مفيش غير دول', back: 'اللي قبلهم', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
     // Ibrahim 2026-12-07 (via main): once the library is done, the arrow itself says what the press will do. Same button, same
     // place, same quiet weight - only the words change, and they say the library ran out and a new dish comes next, not an order.
-    sundusOffer: 'مفيش عاجبك؟ نعمل لك أكلة جديدة',
+    // Ibrahim 2026-12-12 (via main): his own words for the exhausted-library button, which runs the Sundus round the arrow
+    // already had. Same path, same place - only the wording.
+    sundusOffer: 'مش عاجبك؟ خلّي سندس تعمل حاجة تانية',
     // Ibrahim 2026-12-07 (via main): a failed Sundus round never hides the arrow and never leaves the screen silent
     retry: 'حاول تاني', challenge: 'محتاجين نتأكد إنك مش روبوت. دوس حاول تاني',
     // Ibrahim 2026-12-07: after two failed checks in one session the app stops asking, and says so with a way forward
