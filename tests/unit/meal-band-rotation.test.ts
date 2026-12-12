@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { handleGenerate } from '../../functions/_lib/handler';
-import { haveFor, servePage } from '../../functions/_lib/library';
+import { haveFor, multiLibrary, servePage } from '../../functions/_lib/library';
 import { memKv } from '../helpers/kv';
 import { StubProvider, validBody, postGenerate } from '../helpers/stubs';
 
@@ -69,10 +69,13 @@ describe('bands, meal fit inside a band, and the day rotation', () => {
         for (const e of page) seen.set(e.id, { id: e.id, step, count: (seen.get(e.id)?.count ?? 0) + 1 });
         shown = [...seen.values()];
       }
-      // a fridge whose whole pool fits on one page has nothing new to bring in, so its page can only be stable: the rule
-      // needs more than fifteen candidates to move anything, which the synthetic twenty-four below covers
-      const full = pages.every((p) => p.split('|').length >= 15);
-      if (full) expect(new Set(pages).size, `${meal}: ${pages.join(' vs ')}`).toBe(3);
+      // a fridge whose whole pool fits on one page has nothing new to bring in, so its page can only be stable: the rotation
+      // needs more than fifteen ranked candidates to move anything (the synthetic twenty-four below covers that case)
+      const r0 = matchOnPhone({ ingredients: ings.map((name) => ({ name })), pantryIngredients: [], mealType: meal, servings: 2, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], count: 3 } as never, INDEX as never);
+      const ranked = multiLibrary(r0.ctx, INDEX as never, false, 30, 30, { healthy: false, quick: false } as never);
+      const poolSize = ranked.strong.length + ranked.near.length;
+      if (poolSize > 15) expect(new Set(pages).size, `${meal}: ${pages.join(' vs ')}`).toBe(3);
+      else expect(new Set(pages).size, `${meal}: pool ${poolSize} fits one page`).toBe(1);
     }
   });
 

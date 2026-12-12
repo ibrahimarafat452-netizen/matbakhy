@@ -14,9 +14,9 @@ export const libraryIndexEntrySchema = z.strictObject({
   /** the ids that make the dish THE dish, derived by rule (scripts/derive-def-ids.py): the protein, the starch, and
    *  anything the dish's name says. A dish is hidden only when one of these is missing with no swap. scoring.ts defOf()
    *  computes the same set, so a stale list can never hide a base. */
-  // 2026-12-11 (Ibrahim via main): the essentials are the reviewed list, and eight dishes are legitimately empty (the three
-  // tahini/lemon ones and the five vegetable dishes, which are guarded by the any-one-of group instead). So an empty list is
-  // valid data, not a broken entry.
+  // 2026-12-11 (Ibrahim via main): the essentials are the reviewed list, and an empty list is valid data, not a broken
+  // entry. 2026-12-12: six dishes are legitimately empty now (eg-071, eg-575, eg-614, tb-034, tb-116, wd-022) - eg-570 and
+  // hm-034 took tahini as their essential on purpose - and the vegetable dishes are guarded by the any-one-of group.
   defIds: z.array(z.string().min(1).max(60)).max(12).optional(),
   /** every catalog id the dish's full ingredient list names (generated from the dish files by the phrase resolver).
    *  coreIds says what the dish IS; allIds says what it USES, which is what a cook's pick is matched against. */

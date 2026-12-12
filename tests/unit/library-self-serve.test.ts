@@ -5,6 +5,7 @@
 // through their own paths, never as dish results, so they are excluded here exactly as serveable() excludes
 // them: hm-033, hm-034 (side), eg-572, eg-573, eg-574 (pickles). Six reviewed dishes have only pantry defIds
 // (ar-005, gl-001 تبولة - parsley is assumed; eg-118 honey; lt-009 broth; wd-022 curry; eg-575 lemon) and can
+// 2026-12-12: the empty-defIds list is six dishes, not eight - eg-570 and hm-034 took tahini as their essential.
 // never be picked directly; they still surface when their other core ingredients are picked, so they are
 // skipped for the def pick but still checked on the full-core pick where possible.
 /* eslint-disable @typescript-eslint/no-explicit-any -- index entries and served dishes read as loose records, test file only */

@@ -54,6 +54,7 @@ describe('the defining ids are the reviewed list, not a rule', () => {
     expect(defOf(byId.get('gl-015')!)).toEqual(['tomato', 'onion']);
     // and the dishes the review left empty really are empty - no rule fills them
     expect(byId.get('wd-022')?.defIds ?? []).toEqual([]);
-    expect(byId.get('hm-034')?.defIds ?? []).toEqual([]);
+    // 2026-12-12 (main, approved): hm-034 took tahini as its essential on purpose, so it is no longer empty
+    expect(byId.get('hm-034')?.defIds ?? []).toEqual(['tahini']);
   });
 });

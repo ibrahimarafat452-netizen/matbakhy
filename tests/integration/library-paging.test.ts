@@ -1,13 +1,23 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- loose env/body fixtures, test file only */
 import { it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { sameDish } from '../../functions/_lib/library';
+import { haveSet, missingIds, sameDish } from '../../functions/_lib/library';
+import { buildContext } from '../../src/lib/recipe-engine/validate';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { memKv } from '../helpers/kv';
 import { validBody, postGenerate } from '../helpers/stubs';
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
 const dishes: Record<string, unknown> = {};
 for (const f of readdirSync('public/library/dish')) dishes[f.replace('.json', '')] = JSON.parse(readFileSync('public/library/dish/' + f, 'utf8'));
+const byName0 = new Map(index.map((e: any) => [e.name, e]));
+/** the real missing count of a served dish, the same function the engine uses for this fridge */
+function missingZone(name: string, picks: string[]): number {
+  const e = byName0.get(name);
+  if (!e) return 0;
+  const have = haveSet(buildContext(validBody({ ingredients: picks.map((p) => ({ name: p })) }) as never));
+  return missingIds(e as never, have).length;
+}
+
 it('غيّرهم walks the list: no repeats, never a 3+-missing dish on a library round (shopping tier cancelled 2026-12-04)', async () => {
   for (const names of [['فراخ', 'رز'], ['بطاطس']]) {
     const shown: string[] = []; const rows: string[] = [];
@@ -20,7 +30,9 @@ it('غيّرهم walks the list: no repeats, never a 3+-missing dish on a librar
       if (res.status !== 200 || !b.recipes?.length) { rows.push(`r${round}: status ${res.status} ${b.metadata?.model ?? b.error?.code ?? ''} n=${b.recipes?.length ?? 0} dry=${b.metadata?.libraryExhausted}`); break; }
       // a library round (model 'library') serves ready + missing 1-2 only; 'library-closest' is the AI-down fallback
       // (no providers in this harness), which may still offer 3+ dishes as the degradation the owner approved 12-02.
-      if (b.metadata?.model === 'library') rows.push(`r${round}: ` + b.recipes.map((r: any) => (r.optionalAdditions || []).length + ':' + r.name.slice(0, 12)).join(' | ') + ` dry=${b.metadata?.libraryExhausted}`);
+      // the zone is counted from the dish's own core ids, not from the card's label count: a bought sauce is named on the card
+      // but never counted (Ibrahim 2026-12-11), so a dish missing two could read «3 labels».
+      if (b.metadata?.model === 'library') rows.push(`r${round}: ` + b.recipes.map((r: any) => missingZone(r.name, names) + ':' + r.name.slice(0, 12)).join(' | ') + ` dry=${b.metadata?.libraryExhausted}`);
       shown.push(...b.recipes.map((r: any) => r.name));
       if (b.metadata?.model !== 'library') break; // past the library: fallback or dry end, the library walk is over
     }
