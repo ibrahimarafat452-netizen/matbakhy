@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "note": "Source: library expansion final v2 (section 2, six sides). Pairings are by dish type, mapped from the list's dish examples. Served as static data now; a backend can serve the same shape. v4: servedAsIs marks the sides that need no cooking (Ibrahim via main 2026-12-03). v5: dishId links a side to its dish record (kind side|both); hummus and tuna_salad added (Ibrahim via main 2026-12-04).",
+  "version": 6,
+  "note": "Source: library expansion final v2 (section 2, six sides). Pairings are by dish type, mapped from the list's dish examples. Served as static data now; a backend can serve the same shape. v4: servedAsIs marks the sides that need no cooking (Ibrahim via main 2026-12-03). v5: dishId links a side to its dish record (kind side|both); hummus and tuna_salad added (Ibrahim via main 2026-12-04). v6: tahini_veg_salad added - «سلطة طحينة» moved to the sides path (Ibrahim 2026-12-12: tahini is a pantry item, never an essential, so the dish has no fresh essential of its own).",
   "sides": [
     {
       "id": "green_salad",
@@ -139,6 +139,17 @@
       "kind": "carb",
       "needs": [],
       "servedAsIs": true
+    },
+    {
+      "id": "tahini_veg_salad",
+      "name": "سلطة طحينة",
+      "kind": "salad",
+      "needs": [
+        "cucumber",
+        "tomato"
+      ],
+      "servedAsIs": true,
+      "dishId": "eg-570"
     }
   ],
   "pairings": {
