@@ -4,7 +4,6 @@
   "cuisine": "مصري",
   "coreIds": [
     "fava",
-    "tahini",
     "lemon"
   ],
   "recipe": {
@@ -31,7 +30,7 @@
         "quantity": 2,
         "unit": "tbsp",
         "ingredientType": "selected",
-        "core": true,
+        "core": false,
         "optional": false
       },
       {
