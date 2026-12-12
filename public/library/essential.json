@@ -243,7 +243,8 @@
 "fava"
 ],
 "eg-006": [
-"fava"
+"fava",
+"butter"
 ],
 "eg-007": [
 "fava",
@@ -628,7 +629,8 @@
 "basturma"
 ],
 "eg-535": [
-"fish"
+"fish",
+"tahini"
 ],
 "eg-536": [
 "rice"
@@ -699,7 +701,8 @@
 "turkey"
 ],
 "eg-557": [
-"fish"
+"fish",
+"tahini"
 ],
 "eg-558": [
 "shrimp"
@@ -727,7 +730,8 @@
 "zucchini"
 ],
 "eg-567": [
-"eggplant"
+"eggplant",
+"tahini"
 ],
 "eg-568": [
 "arugula"
@@ -803,7 +807,8 @@
 ],
 "eg-590": [
 "zucchini",
-"yogurt"
+"yogurt",
+"tahini"
 ],
 "eg-591": [
 "cauliflower"
@@ -835,7 +840,8 @@
 ],
 "eg-602": [
 "eggplant",
-"yogurt"
+"yogurt",
+"tahini"
 ],
 "eg-603": [
 "shrimp",
@@ -1045,7 +1051,8 @@
 "tomato"
 ],
 "hm-002": [
-"liver"
+"liver",
+"tahini"
 ],
 "hm-003": [
 "sujuk",
@@ -1091,7 +1098,8 @@
 "rice"
 ],
 "hm-017": [
-"fish"
+"fish",
+"tahini"
 ],
 "hm-018": [
 "fish",
@@ -1171,7 +1179,8 @@
 "fava"
 ],
 "hm-049": [
-"fava"
+"fava",
+"tahini"
 ],
 "hm-050": [
 "fava",
@@ -1243,7 +1252,8 @@
 ],
 "hn-009": [
 "fish",
-"yogurt"
+"yogurt",
+"tahini"
 ],
 "hn-010": [
 "lentils",
@@ -1371,7 +1381,8 @@
 "rice"
 ],
 "mt-020": [
-"fish"
+"fish",
+"tahini"
 ],
 "mt-021": [
 "fish",
@@ -1569,7 +1580,8 @@
 ],
 "mt-070": [
 "minced_beef",
-"potato"
+"potato",
+"tahini"
 ],
 "mt-071": [
 "chicken"
@@ -1625,7 +1637,8 @@
 ],
 "mt-085": [
 "fish",
-"potato"
+"potato",
+"butter"
 ],
 "mt-086": [
 "fish",
@@ -2273,7 +2286,8 @@
 "potato"
 ],
 "wd-059": [
-"potato"
+"potato",
+"butter"
 ],
 "wd-060": [
 "flour",
@@ -2312,7 +2326,8 @@
 "potato"
 ],
 "wd-070": [
-"beef"
+"beef",
+"butter"
 ],
 "wd-071": [
 "chicken"
