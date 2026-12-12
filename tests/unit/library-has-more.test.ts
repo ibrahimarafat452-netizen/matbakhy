@@ -27,7 +27,9 @@ describe('library exhaustion signal', () => {
   // DEFERRED 2026-12-11 (main): the dish this case used to count as «still left» is now hidden - it was missing a defining
   // ingredient - so the exhaustion signal correctly says dry. The signal's own behaviour is unchanged; it needs a fresh case
   // once the owner rules on the paging design.
-  it.skip('still says more while an unseen ready-or-1-2 dish is left', () => {
+  // 2026-12-12 (Ibrahim via main): the exhausted-library button is the Sundus round the arrow already runs, and this signal is
+  // what decides when that happens. The case is live again with a dish the fridge really reaches.
+  it('still says more while an unseen ready-or-1-2 dish is left', () => {
     expect(libraryHasMore(ctx(['chicken', 'rice'], 'lunch'), index, false, ['كبسة الفراخ', 'رز بمرق الفراخ'], true)).toBe(true); // c-4 مكرونة بالفراخ misses 1
   });
   it('a leftover dish missing 3+ is not «more»: past 1-2 the next press is Sundus (owner ruling 2026-12-04)', () => {
