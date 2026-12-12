@@ -24,10 +24,11 @@ describe('the classification v3 is bound to every one of the 637 dishes', () => 
     expect(ids).toHaveLength(637);
   });
 
-  it('counts the three verdicts the owner was given: 181 healthy, 388 conditional, 71 unhealthy', () => {
+  // 2026-12-12: the three foreign dishes left the library, so conditional is 385 (recounted from src/data/health.json).
+  it('counts the three verdicts the owner was given: 181 healthy, 385 conditional, 71 unhealthy', () => {
     const c = { healthy: 0, conditional: 0, unhealthy: 0 };
     for (const d of Object.values(DISHES)) c[d.v as keyof typeof c] += 1;
-    expect(c).toEqual({ healthy: 181, conditional: 388, unhealthy: 71 });
+    expect(c).toEqual({ healthy: 181, conditional: 385, unhealthy: 71 });
   });
 
   it('attaches the condition codes, and every code it uses is one of the 21 reviewed ones', () => {
@@ -42,7 +43,7 @@ describe('the classification v3 is bound to every one of the 637 dishes', () => 
       }
       if (d.v === 'conditional') expect((d.c ?? []).length, id).toBeGreaterThan(0);
     }
-    expect(withCodes).toBe(388);
+    expect(withCodes).toBe(385);
   });
 
   it('the served tags file carries the same verdict and the same reviewed words', () => {

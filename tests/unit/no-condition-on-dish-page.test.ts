@@ -10,8 +10,9 @@ describe('healthyCondition is not rendered on a dish page', () => {
     expect(cook).not.toMatch(/useDishCondition\(|data-testid="healthy-condition"|cookCondition/);
     expect(stove).not.toMatch(/sheet-condition|sheetcond|card-condition/);
   });
-  it('the data is still there: the 388 conditional dishes carry their reviewed condition', () => {
+  // 2026-12-12: 385 conditional dishes after the three foreign dishes left the library.
+  it('the data is still there: the 385 conditional dishes carry their reviewed condition', () => {
     const tags: { healthyCondition?: string }[] = JSON.parse(readFileSync('public/library/tags.json', 'utf8'));
-    expect(tags.filter((t) => t.healthyCondition && t.healthyCondition.trim()).length).toBe(388);
+    expect(tags.filter((t) => t.healthyCondition && t.healthyCondition.trim()).length).toBe(385);
   });
 });

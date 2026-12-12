@@ -38,7 +38,8 @@ describe('reviewed library', () => {
     // Ibrahim via main 2026-12-06 (item 5): every dish is reviewed=true. Old rule: reviewed === (an http source is on file), 319 of 640.
     // New rule: all 640 are reviewed, and the 319 with an http source are still the ones that carry one.
     for (const d of files) expect(d.reviewed === true, d.id).toBe(true);
-    expect(files.filter(hasHttp).length).toBe(319);
+    // 2026-12-12: 316 after the three foreign dishes (each carrying a source) left the library.
+    expect(files.filter(hasHttp).length).toBe(316);
     const reviewed = files.filter((d) => d.reviewed === true);
     expect(reviewed.length).toBe(637);
     // 2026-12-05: the library is 595 dish files; index.json carries the same 595 ids (591 dish, 2 both, 2 side),

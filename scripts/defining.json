@@ -6974,35 +6974,6 @@
   ],
   "how": "rule"
  },
- "wd-042": {
-  "name": "دجاج كوري مقلي حار",
-  "core": [
-   "chicken",
-   "custom:gochujang",
-   "soy_sauce",
-   "cornstarch"
-  ],
-  "def": [
-   "chicken",
-   "custom:gochujang"
-  ],
-  "how": "rule"
- },
- "wd-043": {
-  "name": "أرز مقلي كوري بالكيمتشي",
-  "core": [
-   "rice",
-   "custom:kimchi",
-   "eggs",
-   "green_onion"
-  ],
-  "def": [
-   "rice",
-   "custom:kimchi",
-   "eggs"
-  ],
-  "how": "rule"
- },
  "wd-044": {
   "name": "بيبيمباب كوري",
   "core": [
@@ -7046,21 +7017,6 @@
    "chicken",
    "custom:kecap_manis",
    "eggs"
-  ],
-  "how": "rule"
- },
- "wd-047": {
-  "name": "ساتيه دجاج",
-  "core": [
-   "chicken",
-   "custom:peanut_butter",
-   "custom:coconut_milk",
-   "soy_sauce"
-  ],
-  "def": [
-   "chicken",
-   "custom:peanut_butter",
-   "custom:coconut_milk"
   ],
   "how": "rule"
  },
