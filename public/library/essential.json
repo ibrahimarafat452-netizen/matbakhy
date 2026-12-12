@@ -69,16 +69,13 @@
 "tomato"
 ],
 "ar-001": [
-"chickpeas",
-"tahini"
+"chickpeas"
 ],
 "ar-002": [
-"eggplant",
-"tahini"
+"eggplant"
 ],
 "ar-003": [
-"eggplant",
-"tahini"
+"eggplant"
 ],
 "ar-004": [
 "bread",
@@ -134,8 +131,7 @@
 "pepper"
 ],
 "ar-015": [
-"fava",
-"tahini"
+"fava"
 ],
 "ar-016": [
 "chickpeas"
@@ -735,9 +731,7 @@
 "eg-569": [
 "beetroot"
 ],
-"eg-570": [
-"tahini"
-],
+"eg-570": [],
 "eg-571": [
 "eggplant"
 ],
@@ -1131,9 +1125,7 @@
 "hm-033": [
 "lettuce"
 ],
-"hm-034": [
-"tahini"
-],
+"hm-034": [],
 "hm-037": [
 "eggs",
 "tomato"
