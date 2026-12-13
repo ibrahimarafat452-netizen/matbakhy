@@ -59,7 +59,7 @@ export default function Loading() {
     // UX2: the loading screen lives inside the kitchen world (same scene art, wood and cream materials), never a flat colour field
     return (
       <div className="loadworld" role="status" aria-live="polite"><h1 className="sr-only">{S.loading.title}</h1>
-        <img className="lw-bg" src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} />
+        <img className="lw-bg" src="/art/scene/kitchen-blur.webp" alt="" draggable={false} />
         <div className="lw-wash" aria-hidden />
         <div className="lw-center">
           <div className="lw-plank"><PotLoader /></div>

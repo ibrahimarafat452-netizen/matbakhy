@@ -127,7 +127,7 @@ export function App() {
   return (
     <div className={`isolate mx-auto min-h-dvh w-full max-w-[430px] overflow-x-clip bg-cream md:border-x md:border-line${UX2 ? ' ux2' : ''}${paper ? ' ux2paper' : ''}${warm ? ' ux2warm' : ''}`} dir="rtl">
       <LiveBackdrop />
-      {paper && <div className="uxbg" aria-hidden><img src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} /></div>}
+      {paper && <div className="uxbg" aria-hidden><img src="/art/scene/kitchen-blur.webp" alt="" draggable={false} /></div>}
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-golden focus:p-3">تخطي للمحتوى</a>
       <main id="main" className={paper ? 'paper' : undefined}>
         <Suspense fallback={<div className="min-h-dvh bg-cream" aria-busy />}>

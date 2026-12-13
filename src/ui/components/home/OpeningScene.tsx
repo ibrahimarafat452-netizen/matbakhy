@@ -31,7 +31,7 @@ export function OpeningScene() {
   const text = greeting(new Date().getHours());
   return (
     <section className="os-stage" aria-label={text}>
-      <img className="os-bg" src="/art/scene/scene-kitchen-noor-2x.webp" alt="" draggable={false} aria-hidden />
+      <img className="os-bg" src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} aria-hidden />
       <div className="os-beam" aria-hidden />
       <div className="os-pulse" aria-hidden />
       {STEAM.map((s, i) => (

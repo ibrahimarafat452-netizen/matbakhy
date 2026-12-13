@@ -44,7 +44,7 @@ export function RatingScreen({ onClose, dishId, dishName }: { onClose: () => voi
   const pose = phase === 'high' ? POSE.cheer : phase === 'ask' ? POSE.wave : POSE.oops;
   return (
     <div className="rating-stage" role="dialog" aria-modal="true" aria-label={S.rating.title}>
-      <img className="rating-bg" src="/art/scene/scene-kitchen-noor-2x.webp" alt="" />
+      <img className="rating-bg" src="/art/scene/kitchen-blur.webp" alt="" />
       <div className="rating-dim" />
       <div className="rating-lightpulse" />
       <div className="rating-card">

@@ -7,7 +7,7 @@ export function PotHero() {
     // UX2: the hero lives in the kitchen world: the scene art as a soft backdrop and the copper pot on a wooden plank
     return (
       <div className="absolute inset-0 overflow-hidden" aria-hidden>
-        <img src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} className="absolute inset-[-4%] h-[108%] w-[108%] object-cover" style={{ objectPosition: '62% 62%', filter: 'blur(5px) saturate(1.1)' }} />
+        <img src="/art/scene/kitchen-blur.webp" alt="" draggable={false} className="absolute inset-[-4%] h-[108%] w-[108%] object-cover" style={{ objectPosition: '62% 62%', filter: 'blur(5px) saturate(1.1)' }} />
         <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 55%, rgba(255,226,170,.28), rgba(60,28,6,.34) 100%)' }} />
         <div className="absolute inset-0 flex items-center justify-center pb-10"><div className="heroplank"><PotLoader /></div></div>
       </div>

@@ -11,7 +11,7 @@ export function HomeScene() {
   const text = greeting(new Date().getHours());
   return (
     <section className="os-stage" aria-label={text}>
-      <img className="os-bg" src="/art/scene/scene-kitchen-noor-2x.webp" alt="" draggable={false} aria-hidden />
+      <img className="os-bg" src="/art/scene/kitchen-noor-2x.webp" alt="" draggable={false} aria-hidden />
       <div className="os-pulse" aria-hidden />
       <button type="button" className="hs-fridge" aria-label={S.fridge.title} onClick={() => nav('/fridge')}>
         <span className="hs-shine" aria-hidden />
