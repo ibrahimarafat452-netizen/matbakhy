@@ -7,7 +7,7 @@ import { normalizeText, stripArticle } from '../../src/lib/ingredients/normalize
 import { admitDraft } from './dish-gate';
 import { CATALOG, customId, getById, matchCatalog } from '../../src/lib/ingredients/taxonomy';
 import type { Recipe } from '../../src/lib/recipe-engine/schema';
-import { defOf, inHead, scoreDish } from './scoring';
+import { defOf, inHead, scoreDish, tasteRank } from './scoring';
 import type { Context } from '../../src/lib/recipe-engine/validate';
 import { haramHit, haramText } from './enrich';
 import { dishTagsSchema, fitsPrefs, widenByPrefs, PREF_KEYS, type PrefFlags, type PrefKey, LIBRARY_KV_INDEX_KEY, libraryBatchKey, libraryDishSchema, libraryIndexSchema, libraryKvKey, type LibraryIndexEntry } from '../../src/contract/library';
@@ -237,13 +237,34 @@ export function fitScore(e: LibraryIndexEntry, meal: Context['mealType'], have: 
 }
 
 /** The order (Ibrahim 2026-12-12, final): another meal's dish at the end, then the score after the discount, descending, a
- *  missing dish allowed to beat a ready one when its score is higher, and a tie broken by the id for stability only.
- *  Protein grams, prep minutes and the number of picks are out of the tiebreak. */
-export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, _sel: ReadonlySet<string>, meal?: Context['mealType']): T[] {
-  const key = new Map(list.map((e) => [e, { off: meal ? Number(mealRankOf(e, meal) > 1) : 0, s: -fitScore(e, meal, have) }] as const));
+ *  missing dish allowed to beat a ready one when its score is higher. The tie between two dishes of the same score is no
+ *  longer the id alone (Ibrahim 2026-12-13, via main, approved after the 100-fridge measurement): every ready dish of the
+ *  meal scores exactly 100, so the id made the visible order alphabetical - 59 of 100 real fridges led with an African dish
+ *  while an Egyptian one was ready, a dish using one pick led over a dish using two, and the picked protein was absent from
+ *  the first card in 19 of 81 cases. The tie now reads, in this order:
+ *    1. the dish uses the protein the cook picked (a yes/no, not a ratio);
+ *    2. the nearer cuisine (tasteRank: Egyptian and Arab before international - the taste signal scoreDish already carried
+ *       and this sort used to throw away);
+ *    3. a dinner soup never leads while an Egyptian non-soup dish is ready (the QA-4 rule, MEAL_SPREAD's own note);
+ *    4. a "complete plate": the dish uses the picked protein AND a picked starch (rice, pasta, bread, potato);
+ *    5. the id, for stability only.
+ *  The score itself is untouched: meal fit minus the missing discount. The number of picks and any "usage share" stay out of
+ *  it (Ibrahim 2026-12-12): step 4 is a yes/no about one protein and one starch, not a count. */
+const STARCH_IDS: ReadonlySet<string> = new Set(['rice', 'pasta', 'bread', 'potato']);
+export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>, meal?: Context['mealType']): T[] {
+  // a dinner soup may only lead when nothing Egyptian and non-soup is ready (MEAL_SPREAD's own rule, QA 4 2026-12-05)
+  const egyptianNonSoupReady = list.some((e) => e.dishType !== 'soup' && tasteRank(e.cuisine) >= 2 && missingIds(e, have).length === 0);
+  // the picked proteins, from the helper the closest-list path already uses (isPickProtein keeps legumes out)
+  const proteins = pickedProteins(sel);
+  const key = new Map(list.map((e) => {
+    const protein = proteins.length && usesPickedProtein(e, proteins) ? 1 : 0;
+    const soupLead = meal === 'dinner' && e.dishType === 'soup' && egyptianNonSoupReady ? 0 : 1;
+    const plate = protein && (e.allIds ?? e.coreIds).some((id) => STARCH_IDS.has(id) && sel.has(id)) ? 1 : 0;
+    return [e, { off: meal ? Number(mealRankOf(e, meal) > 1) : 0, s: -fitScore(e, meal, have), protein, taste: tasteRank(e.cuisine), soupLead, plate }] as const;
+  }));
   return [...list].sort((a, b) => {
     const x = key.get(a)!, y = key.get(b)!;
-    return x.off - y.off || x.s - y.s || a.id.localeCompare(b.id);
+    return x.off - y.off || x.s - y.s || y.protein - x.protein || y.taste - x.taste || y.soupLead - x.soupLead || y.plate - x.plate || a.id.localeCompare(b.id);
   });
 }
 

@@ -7,7 +7,6 @@ import { apiError, corsHeaders, json, log, newRequestId } from './http';
 import { buildProviders } from './providers';
 import { ensureDevice, deviceCookie, signDevice, ipHash, burstGate, libraryBurstGate, ipBurstGate, quotaInfo, reserve } from './quota';
 import { zoneSort, closestLibrary, dishNameLibrary, haveSet, looksLikeDishName, multiLibrary, intakeLibrary, loadClosestDishes, loadLibraryDish, loadLibraryIndex, matchLibrary, thinLibrary, libraryHasMore, servePage } from './library';
-import { rankDishes } from './scoring';
 import { fitsPrefs, type LibraryIndexEntry } from '../../src/contract/library';
 import { customNameOk, sanitizeRequest } from './sanitize';
 import { ProviderHealth } from './state';
@@ -220,11 +219,11 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
         // the pool must hold the nine carried dishes AND six new candidates, so it is wider than the fifteen served
         const m = multiLibrary(ctx, libraryIndex, env.LIBRARY_SERVE_UNREVIEWED === '1', 30, 30, clean.preferences);
         if (m.dropped.length) prefsDropped = m.dropped;
-        // Order the served set the way a cook reads it (main 2026-12-03): dishes that use the most of this pick
-        // and are nearly all here first, then partial fits, then light touches. Same scores drive the groups.
+        // Order the served set the way a cook reads it (Ibrahim 2026-12-13 via main): zoneSort is the one order the page
+        // follows, and it needs the picks for its own tiebreaks. rankDishes used to be called here and its three buckets were
+        // concatenated into a list zoneSort then re-sorted from scratch - a whole scoring pass per request that changed nothing.
         const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
-        const g = rankDishes([...m.strong, ...m.near], haveSet(ctx), picks);
-        const ordered = zoneSort([...g.most, ...g.some, ...g.few], haveSet(ctx), picks, ctx.mealType);
+        const ordered = zoneSort([...m.strong, ...m.near], haveSet(ctx), picks, ctx.mealType);
         // One dish per pick (spreadReady), one stable sort on the finished list (settle), then the day's turn - the same
         // three steps the phone runs offline, from the same shared functions in ./library.
         // the page itself (Ibrahim 2026-12-08 via main): fifteen, five pages of three, the nine guaranteed dishes carried

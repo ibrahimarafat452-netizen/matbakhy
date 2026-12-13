@@ -58,9 +58,9 @@ describe('multi-chip: nothing is dropped in silence', () => {
     expect([...s.strong, ...s.near].map((e) => e.id)).toEqual(['mt-044', 'hm-017', 'hm-007']);
     expect(s.dropped).toEqual([]);
     const p = phone(['tuna'], { healthy: true, quick: true });
-    // measured 2026-12-12: the two paths put the new fish dish in different places - the server keeps mt-044 first, the phone
-    // lists hm-017 first. Recorded as it is; the ranking rule is unchanged (score, then id) and this is not a rule change.
-    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['hm-017', 'mt-044', 'hm-007']);
+    // 2026-12-13 (Ibrahim via main): both paths now run the same zoneSort, so the phone agrees with the server - mt-044
+    // first, hm-017 second. The 2026-12-12 note recorded a real difference between the two paths; this change removes it.
+    expect([...p.strong, ...p.near].map((e) => e.id)).toEqual(['mt-044', 'hm-017', 'hm-007']);
   });
 
   it('a single chip is never dropped: كبدة + سريع answers with quick dishes and drops nothing', () => {

@@ -9,7 +9,6 @@ import { cachedRecipes, type StoredRecipe } from '@/services/storage';
 import { closestLibrary, haveSet, missingLabels, multiLibrary, servePage, thinLibrary, zoneSort } from '../../../functions/_lib/library';
 import { haramHit } from '../../../functions/_lib/enrich';
 import { allowedOnMealRoute } from './dessertRule';
-import { rankDishes } from '../../../functions/_lib/scoring';
 import { healthConditionText, healthVerdict, healthyEnough } from './healthVerdict';
 
 /** Health comes from the reviewed classification v3, the same data the server reads (src/data/health.json): the verdict
@@ -70,13 +69,14 @@ export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): 
   const m = multiLibrary(ctx, index, false, 30, 30, req.preferences);
   const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const have = haveSet(ctx);
-  const g = rankDishes([...m.strong, ...m.near], have, picks);
+
   // the server's three steps, in the server's order: zones, then one dish per pick, then one stable sort on the finished
   // list. Without them the phone served a different page for the same fridge (measured 2026-12-11: lunch فراخ+رز+بصل led
   // with طاجن رز بالفراخ offline and فراخ مشوية online). Shared functions, so the two paths cannot drift apart again.
   const strongIds = new Set(m.strong.map((e) => e.id));
   // the server's own path: the score after the discount decides the order, so the pick hoist and the settle sort stay out
-  const ordered = servePage(zoneSort([...g.most, ...g.some, ...g.few], have, picks, ctx.mealType), ctx);
+  // one order on both paths (Ibrahim 2026-12-13 via main): the same zoneSort the server runs, no separate ranking pass.
+  const ordered = servePage(zoneSort([...m.strong, ...m.near], have, picks, ctx.mealType), ctx);
   let strong = ordered.filter((e) => strongIds.has(e.id));
   let near = ordered.filter((e) => !strongIds.has(e.id));
   // A chip is a filter here too (main 2026-12-05): the server answers an empty chip with «مفيش أكلة … بالمكونات دي» and no
