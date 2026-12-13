@@ -101,6 +101,8 @@ export const CATALOG: readonly Ingredient[] = [
   e('spices', 'بهارات', 'extras', 'pantry', ['بهارات مشكلة', 'spices', 'ماسالا', 'جارام ماسالا', 'جرام ماسالا']),
   D('areesh_cheese', 'جبنة قريش', ['جبنه قريش', 'قريش', 'areesh cheese', 'qarish cheese']),
   P('liver', 'كبدة', ['كبد', 'كبدة اسكندراني', 'liver']),
+  P('liver_beef', 'كبدة بقري', ['كبدة بقري', 'كبدة عجالي', 'كبدة ضاني', 'كبدة بتلو', 'beef liver']),
+  P('liver_chicken', 'كبدة فراخ', ['كبدة فراخ', 'كبدة دجاج', 'chicken liver']),
   P('sujuk', 'سجق', ['سجوح', 'سجق بلدي', 'sujuk', 'soujouk', 'نقانق مرقاز']),
   P('basturma', 'بسطرمة', ['بسطرمه', 'basturma', 'pastirma', 'pastrami']),
   // Ibrahim 2026-12-11 (via main): cream is essential in 10 dishes, so the fridge screen offers it (was typing)

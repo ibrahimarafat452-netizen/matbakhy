@@ -318,10 +318,10 @@
   "bread"
  ],
  "eg-028": [
-  "liver"
+  "liver_beef"
  ],
  "eg-029": [
-  "liver"
+  "liver_chicken"
  ],
  "eg-030": [
   "sujuk",
@@ -526,7 +526,7 @@
  ],
  "eg-101": [
   "rice",
-  "liver"
+  "liver_chicken"
  ],
  "eg-102": [
   "rice",

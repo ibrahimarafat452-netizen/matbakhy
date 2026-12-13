@@ -1217,12 +1217,12 @@
   "healthyCondition": "العيش: نصف الكمية | اللحمة: ثلاثة أرباع الكمية",
   "healthyReason": "within all limits: 327 kcal, 21.0 g fat, 4.5 g sat, 691 mg sodium, 0.0 g added sugar per serving",
   "economy": false,
-  "economyReason": "فوق الحد للفرد: liver 125 جم (الحد 100 جم)",
+  "economyReason": "فوق الحد للفرد: كبدة بقري 125 جم (الحد 100 جم)",
   "quick": true,
   "min": 30,
   "pg": 125,
   "essG": {
-   "liver": 125.0
+   "liver_beef": 125.0
   },
   "nonEssG": {}
  },
@@ -1232,12 +1232,12 @@
   "healthyCondition": "الملح: ثلثي الكمية | اللحمة: ثلاثة أرباع الكمية",
   "healthyReason": "reviewed 2026-12-06: healthy; rule said: sodium 1266 mg",
   "economy": false,
-  "economyReason": "فوق الحد للفرد: liver 125 جم (الحد 100 جم)",
+  "economyReason": "فوق الحد للفرد: كبدة فراخ 125 جم (الحد 100 جم)",
   "quick": true,
   "min": 20,
   "pg": 125,
   "essG": {
-   "liver": 125.0
+   "liver_chicken": 125.0
   },
   "nonEssG": {}
  },

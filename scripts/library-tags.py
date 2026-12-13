@@ -49,6 +49,8 @@ CONDITIONS = json.load(open(COND_PATH, encoding='utf-8')) if os.path.exists(COND
 # non-essential ingredient of any weight disqualifies the dish; an expensive essential one is allowed up to a per-person
 # limit. Butter and ghee are out of the rule entirely (they are in neither list, so they never count either way).
 ESS_LIMIT_DEFAULT = 100          # grams per person for an expensive essential ingredient
+# The liver round (2026-12-13): the two typed liver ids print their Arabic name in economyReason, not the raw id.
+ECON_LABEL = {'liver_beef': 'كبدة بقري', 'liver_chicken': 'كبدة فراخ'}
 ESS_LIMIT_G = {'fish': 120,      # a whole fish is not all meat; the owner's limit for سمك
                'tuna_can': 120,  # canned tuna is fish, drained
                'shrimp': 100,    # peeled shrimp
@@ -389,7 +391,7 @@ def verdict(dish, index_row):
         out['economyReason'] = 'غالي مش أساسي: ' + '، '.join(sorted(out['nonEssG']))
     elif over:
         out['economyReason'] = 'فوق الحد للفرد: ' + '، '.join(
-            '%s %.0f جم (الحد %d جم)' % (k, g, ESS_LIMIT_G.get(k, ESS_LIMIT_DEFAULT)) for k, g in over)
+            '%s %.0f جم (الحد %d جم)' % (ECON_LABEL.get(k, k), g, ESS_LIMIT_G.get(k, ESS_LIMIT_DEFAULT)) for k, g in over)
     elif econ_unknown:
         out['economyReason'] = 'unknown data, fails closed: ' + '; '.join(econ_unknown[:3])
     else:

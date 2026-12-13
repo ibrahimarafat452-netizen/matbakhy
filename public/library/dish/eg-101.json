@@ -3,7 +3,7 @@
   "name": "أرز بالكبد والقوانص",
   "recipe": {
     "name": "أرز بالكبد والقوانص",
-    "description": "كبد وقوانص تتسلق بالخل وتتشوح مع بصل وثوم وزبيب وسبع بهارات، وتترص على أرز متسبك بالحبهان.",
+    "description": "كبدة فراخ وقوانص تتسلق بالخل وتتشوح مع بصل وثوم وزبيب وسبع بهارات، وتترص على أرز متسبك بالحبهان.",
     "mealType": "lunch",
     "dishType": "rice",
     "servings": 6,
@@ -21,7 +21,7 @@
         "optional": false
       },
       {
-        "name": "كبد وقوانص",
+        "name": "كبدة فراخ وقوانص",
         "quantity": 500,
         "unit": "g",
         "ingredientType": "selected",
@@ -174,7 +174,7 @@
   ],
   "coreIds": [
     "rice",
-    "liver",
+    "liver_chicken",
     "ghee"
   ],
   "cuisine": "مصري",

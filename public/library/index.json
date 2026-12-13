@@ -1807,13 +1807,13 @@
   "name": "كبدة إسكندراني",
   "cuisine": "مصري",
   "coreIds": [
-   "liver",
+   "liver_beef",
    "cumin",
    "chili",
    "pepper"
   ],
   "defIds": [
-   "liver"
+   "liver_beef"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1821,6 +1821,10 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "liver_beef",
+   "liver"
   ]
  },
  {
@@ -1828,12 +1832,12 @@
   "name": "كبدة فراخ",
   "cuisine": "مصري",
   "coreIds": [
-   "liver",
+   "liver_chicken",
    "garlic",
    "cumin"
   ],
   "defIds": [
-   "liver"
+   "liver_chicken"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -1841,6 +1845,10 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "liver_chicken",
+   "liver"
   ]
  },
  {
@@ -3333,12 +3341,12 @@
   "cuisine": "مصري",
   "coreIds": [
    "rice",
-   "liver",
+   "liver_chicken",
    "ghee"
   ],
   "defIds": [
    "rice",
-   "liver"
+   "liver_chicken"
   ],
   "reviewed": true,
   "hasContent": true,
@@ -3346,6 +3354,10 @@
   "mealTypes": [
    "lunch",
    "dinner"
+  ],
+  "anyOf": [
+   "liver_chicken",
+   "liver"
   ]
  },
  {

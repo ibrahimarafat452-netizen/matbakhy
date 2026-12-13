@@ -370,5 +370,17 @@
   "salmon",
   "squid",
   "fesikh"
+ ],
+ "eg-028": [
+  "liver_beef",
+  "liver"
+ ],
+ "eg-029": [
+  "liver_chicken",
+  "liver"
+ ],
+ "eg-101": [
+  "liver_chicken",
+  "liver"
  ]
 }

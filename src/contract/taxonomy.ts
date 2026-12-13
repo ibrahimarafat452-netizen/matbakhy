@@ -56,6 +56,8 @@ export const TAXONOMY: readonly TaxonomyEntry[] = [
   { id: 'spices', nameAr: 'بهارات', category: 'extras', role: 'pantry' },
   { id: 'areesh_cheese', nameAr: 'جبنة قريش', category: 'dairy', role: 'main' },
   { id: 'liver', nameAr: 'كبدة', category: 'protein', role: 'main' },
+  { id: 'liver_beef', nameAr: 'كبدة بقري', category: 'protein', role: 'main' },
+  { id: 'liver_chicken', nameAr: 'كبدة فراخ', category: 'protein', role: 'main' },
   { id: 'sujuk', nameAr: 'سجق', category: 'protein', role: 'main' },
   { id: 'basturma', nameAr: 'بسطرمة', category: 'protein', role: 'main' },
   { id: 'cream', nameAr: 'قشطة', category: 'dairy', role: 'secondary' },

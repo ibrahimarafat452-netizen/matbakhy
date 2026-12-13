@@ -26,6 +26,7 @@ export type EconomyTag = { economy?: boolean; essG?: Record<string, number>; non
 const FAMILY: Record<string, string> = {
   chicken_breast: 'chicken', chicken_thigh: 'chicken', chicken_cut: 'chicken', turkey: 'chicken', duck: 'chicken', pigeon: 'chicken',
   minced_beef: 'beef', lamb: 'beef', lamb_ribs: 'beef', lamb_leg: 'beef', oxtail: 'beef', trotters: 'beef', liver: 'beef', sausage: 'beef',
+  liver_beef: 'liver', liver_chicken: 'liver',
   tuna_can: 'fish', renga: 'fish', sardines: 'fish', tilapia: 'fish', mullet: 'fish', seabass: 'fish', mackerel: 'fish', salmon: 'fish', fesikh: 'fish',
 };
 const covered = (id: string, have: ReadonlySet<string>): boolean => have.has(id) || (FAMILY[id] !== undefined && have.has(FAMILY[id]!));

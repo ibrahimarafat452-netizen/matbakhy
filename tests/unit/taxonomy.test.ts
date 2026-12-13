@@ -61,7 +61,10 @@ describe('catalog integrity', () => {
     expect(roleOf('garlic')).toBe('pantry');
     // 38 since 2026-12-07: minced_chicken «فراخ مفرومة» joined as a main protein (Ibrahim via main), so the
     // substitute pair with minced_beef has a name a cook can type. Was 37.
-    expect(TAXONOMY.filter((t) => t.role === 'main').length).toBe(38);
+    // 40 since 2026-12-13: the liver round split «كبدة» into liver_beef «كبدة بقري» and liver_chicken «كبدة فراخ»
+    // (Ibrahim via main: a recipe that names a type gets that type, a recipe that names none keeps the any-of).
+    // The generic liver stays in the catalog, so a cook who picked «كبدة» still opens every liver dish. Was 38.
+    expect(TAXONOMY.filter((t) => t.role === 'main').length).toBe(40);
   });
   it('covers the owner-approved v6.3 catalog (2026-12-02)', () => {
     // 155 entries: 37 main + 37 pantry (garlic is pantry) + 81 typing. Every name resolves through matchCatalog.
