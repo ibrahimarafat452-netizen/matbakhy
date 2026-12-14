@@ -48,7 +48,7 @@ export function useRecipes() {
   const ref = useRef(st);
   useEffect(() => { ref.current = st; });
 
-  const run = useCallback(async (count: 1 | 3, exclude: string[]): Promise<GenOutcome & { quota?: QuotaInfo }> => {
+  const run = useCallback(async (count: 1 | 3, exclude: string[], mode?: 'invent'): Promise<GenOutcome & { quota?: QuotaInfo }> => {
     const c = ref.current;
     // one step per MEAL, advanced at most once per Cairo day, plus a per-dish freshness map (Ibrahim 2026-12-08, per-dish
     // state main 2026-12-11): the page carries two thirds of what this cook saw last step and fills a third with dishes that
@@ -64,7 +64,7 @@ export function useRecipes() {
       ingredients: c.selection.map(asItem), pantryIngredients: c.pantry.slice(0, 20), mealType: c.mealType, servings: c.servings,
       // owner ruling 2026-12-05: a spread is the default for every meal, always on - hearty is not a chip any more
       preferences: { healthy: c.prefs.healthy, quick: c.prefs.quick, ...(c.prefs.economy ? { economy: true } : {}), ...(UX2 ? { hearty: true } : {}) },
-      excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count,
+      excludedRecipeNames: exclude.slice(-MAX_EXCLUDED), recentRecipeNames: readRecent(), count, ...(mode ? { mode } : {}),
       // the device's own rotation counter (Ibrahim 11 Dec 2026, via main): the day rotation moves with the cook's use
       rotationStep: step,
       ...(() => { const r = shownForRequest(step); return r.length ? { shownRecently: r } : {}; })(),
@@ -148,10 +148,10 @@ export function useRecipes() {
   /** Fresh dishes for the stove's «غيّرهم» past the last page: never replaces the cards on screen. The caller collects batches
    *  (`alsoSeen` = names it already collected this tap) and swaps them in once. Every shown name is excluded; a returned dish
    *  that was already served is dropped, so an empty list comes back as NO_RECIPES. */
-  const more = useCallback(async (alsoSeen: string[], count: 1 | 3 = 1): Promise<GenOutcome> => {
+  const more = useCallback(async (alsoSeen: string[], count: 1 | 3 = 1, mode?: 'invent'): Promise<GenOutcome> => {
     const c = ref.current;
     const seen = new Set([...c.shownNames, ...alsoSeen].map((n) => n.trim()));
-    const out = await run(count, [...c.shownNames, ...alsoSeen]);
+    const out = await run(count, [...c.shownNames, ...alsoSeen], mode);
     if (!out.ok) return out;
     const novel = out.recipes.filter((r) => !seen.has(r.name.trim()));
     // nothing new only because the human check sent this press to the phone: say the check failed, so the stove keeps the

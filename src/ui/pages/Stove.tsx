@@ -200,7 +200,9 @@ export default function Stove() {
   // the ceiling only bites on the LAST page: fifteen dishes in hand are five pages to walk, and only the press after
   // the fifth page has nothing to add (Ibrahim via main 2026-12-14)
   const capped = st.results.length >= MAX_DISHES && off + 3 >= n;
-  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended, capped });
+  // Ibrahim via main 2026-12-15: the last page always carries the Sundus offer, so the round is never a dead end.
+  const lastPage = n > 0 && off + 3 >= n;
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended, capped, lastPage });
   const arrowUi = swapArrow({ state: sw, fail: swapFail });
   // Ibrahim via main 2026-12-14 (point 1): when the library is dry the line names what to add (up to three things, each one
   // the last missing item of more than one dish of this meal) instead of only saying «مفيش غير دول».
@@ -225,8 +227,9 @@ export default function Stove() {
   const swapNext = async () => {
     if (busyRef.current) return;
     if (challengeOut || challengeBlocked()) { setChallengeOut(true); setSwapFail(null); return; }
-    // fifteen cards is the ceiling: past the fifth page nothing is requested and nothing is added (Ibrahim via main 2026-12-14)
-    if (capped) { setEnded(true); return; }
+    // fifteen cards is the ceiling, and the last page still offers Sundus (Ibrahim via main 2026-12-15): the round REPLACES
+    // the last three cards instead of appending a sixteenth, so five pages stay five pages and the button still works.
+    const sundusHere = lastPage && !(st.libraryDry || exhausted);
     const next = off + 3;
     // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
     // turning pages of dishes the cook has already seen instead of asking Sundus (Ibrahim, 2026-12-07)
@@ -241,7 +244,11 @@ export default function Stove() {
       // read before the request: it decides what this press costs. exhausted counts as dry, because a press that came back
       // with nothing usable is followed by a Sundus round, not another library page (main 2026-12-04)
       const dry = st.libraryDry || exhausted;
-      let out = await rec.more([], dry ? 3 : 1);
+      // on the last page of a healthy library the press asks Sundus for three new plates, not the next library page
+      let out = sundusHere ? await rec.more([], 3, 'invent') : await rec.more([], dry ? 3 : 1);
+      // the invention path is a server flag of its own: when it is off, the same press still moves the cook forward with the
+      // library round rather than leaving her with a button that answers nothing
+      if (sundusHere && !out.ok && out.error === 'UNAVAILABLE') out = await rec.more([], dry ? 3 : 1);
       // main 2026-12-05 (Ibrahim): a press that finds nothing in the library tries Sundus in the SAME press, so the cook never
       // gets an identical screen with no word. Nothing anywhere ends here, on the first press, with the message and a dead button.
       if (!out.ok && (out.error === 'NO_RECIPES' || out.error === 'UNAVAILABLE') && !dry) {
@@ -261,7 +268,12 @@ export default function Stove() {
         got = [...got, ...again.recipes];
         dryNow = dryNow || (again.ok && again.libraryExhausted === true);
       }
-      if (got.length) {
+      if (got.length && capped) {
+        // the ceiling: swap the three cards on this last page for the new ones and stay on it
+        st.set({ results: [...st.results.slice(0, Math.max(0, MAX_DISHES - 3)), ...byMissing(got).slice(0, 3)] });
+        setExhausted(false);
+        setEnded(false);
+      } else if (got.length) {
         st.set({ results: [...st.results, ...byMissing(got)].slice(0, MAX_DISHES), resultsHead: Math.min(MAX_DISHES, st.results.length + got.length) }); // the list is ordered from the current page on, so no batch is pinned in place
         setTrail((t) => forward(t, next));
         setExhausted(false);
