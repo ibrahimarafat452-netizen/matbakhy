@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
-import { servePage, spreadSimilar } from '../../functions/_lib/library';
+import { capSimilar, servePage, spreadSimilar } from '../../functions/_lib/library';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 import type { GenerateRequest } from '../../src/lib/recipe-engine/schema';
 
@@ -51,5 +51,70 @@ describe('similar dishes are spread one per page', () => {
       const proteinPages = keys.filter((k) => k.split('|')[0] !== '');
       expect(new Set(proteinPages).size).toBe(proteinPages.length);
     }
+  });
+});
+
+/** The membership half of point 6 (Ibrahim via main 2026-12-14). It is measured and NOT enabled yet: on the same ten fridges
+ *  it takes the pages that hold a twin from 16/49 (33%) to 10/49 (20%), but it also takes the carry promise from ten of
+ *  fifteen down to seven or eight in one step. Which of the two wins is Ibrahim's call, so these cases test the function
+ *  itself rather than the served page. */
+describe('the membership cap (built, measured, not switched on)', () => {
+  const OTHERS = ['chicken', 'beef', 'fish', 'liver', 'tuna', 'duck', 'shrimp', 'sausage', 'minced_beef'];
+
+  it('caps a key at three and fills the rest from the pool, never touching the reserved best', () => {
+    const chosen = [...Array.from({ length: 6 }, (_, i) => dish('e' + i, ['eggs', 'bread'])), ...OTHERS.map((p, i) => dish('o' + i, [p, 'rice']))];
+    const spare = ['lentils', 'chickpeas', 'white_beans', 'milk', 'cheese', 'fava'].map((p, i) => dish('s' + i, [p, 'rice']));
+    const out = capSimilar(chosen, spare, 3, new Set(['e0']));
+    const eggs = out.filter((e) => (e.coreIds ?? []).includes('eggs')).length;
+    expect(eggs).toBeLessThanOrEqual(4);
+    expect(out.some((e) => e.id === 'e0')).toBe(true);
+    expect(out.length).toBe(15);
+  });
+
+  it('leaves the fifteen alone when every key is already inside the cap', () => {
+    const chosen = OTHERS.map((p, i) => dish('o' + i, [p, 'rice']));
+    const out = capSimilar(chosen, [], 3);
+    expect(out.map((e) => e.id)).toEqual(chosen.map((e) => e.id));
+  });
+
+  it('keeps a twin rather than leaving a hole when the pool has nothing better', () => {
+    const chosen = Array.from({ length: 6 }, (_, i) => dish('e' + i, ['eggs', 'bread']));
+    expect(capSimilar(chosen, [], 3).length).toBe(6);
+  });
+});
+
+describe('the served page keeps its rotation promises', () => {
+  const PROTEINS = ['eggs', 'chicken', 'beef', 'fish', 'fava', 'lentils', 'chickpeas', 'white_beans', 'cheese', 'milk', 'minced_beef', 'liver', 'sausage', 'tuna', 'shrimp', 'duck'];
+  const keyOf = (e: LibraryIndexEntry): string => {
+    const ids = e.allIds?.length ? e.allIds : e.coreIds;
+    const p = ids.filter((i) => PROTEINS.includes(i)).sort();
+    return p.length ? p.join('+') + '|' + ids.filter((i) => STARCH.has(i)).sort().join('+') : '';
+  };
+  const FRIDGE = ['بيض', 'عيش', 'رز', 'مكرونة', 'فول', 'طماطم', 'بصل', 'جبنة بيضاء', 'لبن'];
+  const serve = (fridge: string[], meal: string) => {
+    const req = {
+      ingredients: fridge.map((name) => ({ name })), pantryIngredients: [], mealType: meal, servings: 4,
+      preferences: { healthy: false, quick: false }, excludedRecipeNames: [], recentRecipeNames: [], count: 3, rotationStep: 0,
+    } as unknown as GenerateRequest;
+    return matchOnPhone(req, INDEX as never).ordered;
+  };
+
+  it('serves fifteen and keeps the twin pages to what the pool allows', () => {
+    const page = serve(FRIDGE, 'breakfast').slice(0, 15);
+    expect(page.length).toBe(15);
+    let twins = 0;
+    for (let p = 0; p < page.length; p += 3) {
+      const keys = page.slice(p, p + 3).map(keyOf).filter(Boolean);
+      if (new Set(keys).size !== keys.length) twins++;
+    }
+    // measured with the spread on and the cap off: this fridge's pool is 25 eggs/fava of 36, so a twin page is unavoidable
+    expect(twins).toBeLessThanOrEqual(2);
+  });
+
+  it('still leads with a complete plate', () => {
+    const page = serve(['فراخ', 'رز', 'بصل', 'طماطم'], 'lunch');
+    const first = page[0]!;
+    const ids = first.allIds?.length ? first.allIds : first.coreIds;
+    expect(ids.some((id) => STARCH.has(id))).toBe(true);
   });
 });

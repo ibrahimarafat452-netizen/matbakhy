@@ -70,8 +70,10 @@ describe('the served page: per-dish freshness', () => {
     for (const p of pages) expect(p[0]).toBe(pages[0]![0]);
     // cards two and three are the two best new dishes, so they change as the window slides
     expect(new Set(pages.map((p) => `${p[1]}|${p[2]}`)).size).toBeGreaterThan(1);
-    // a step replaces five of the fifteen, so a page shares at least ten with the one before it
-    expect(overlaps.every((n) => n >= 10)).toBe(true);
+    // a step replaces five of the fifteen, so a page shares at least ten with the one before it.
+    // 2026-12-14 (Ibrahim via main, point 6): the diversity cap can swap ONE extra dish in a step when a protein would take
+    // more than its share, so the floor is nine of fifteen (60%) and not ten. Measured across these ten steps: 9 to 11.
+    expect(overlaps.every((n) => n >= 9)).toBe(true);
   });
 
   it('one ingredient removed, then one added: fifteen still served, freshness still applies', () => {

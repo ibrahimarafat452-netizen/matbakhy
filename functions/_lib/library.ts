@@ -657,13 +657,7 @@ export const STEP_CHURN = 5;
  *  كبسة فراخ and كبسة لحم on one page read as one dish. They are spread one per page (three to a page, as the stove shows
  *  them); whatever cannot find a page of its own goes to the end rather than sitting beside its twin. Nothing is dropped. */
 export function spreadSimilar<T extends LibraryIndexEntry>(list: T[]): T[] {
-  const keyOf = (e: T): string => {
-    const ids = e.allIds?.length ? e.allIds : e.coreIds;
-    const protein = ids.filter(isPickProtein).sort();
-    if (!protein.length) return ''; // a dish with no protein of its own has no twin to spread
-    const starch = ids.filter((id) => STARCH_IDS.has(id)).sort();
-    return `${protein.join('+')}|${starch.join('+')}`;
-  };
+  const keyOf = similarKey();
   const out: T[] = [];
   const rest = [...list];
   while (rest.length) {
@@ -672,6 +666,49 @@ export function spreadSimilar<T extends LibraryIndexEntry>(list: T[]): T[] {
     let pick = rest.findIndex((e) => { const k = keyOf(e); return !k || !used.has(k); });
     if (pick < 0) pick = 0; // every dish left is a twin of one already on this page: the rest keeps its own order
     out.push(rest.splice(pick, 1)[0]!);
+  }
+  return out;
+}
+
+/** The twin key: the dish's protein (the family a cook names) and its starch, both by id. Empty means «no twin». */
+const similarKey = (): (<T extends LibraryIndexEntry>(e: T) => string) => (e) => {
+  const ids = e.allIds?.length ? e.allIds : e.coreIds;
+  const protein = ids.filter(isPickProtein).sort();
+  if (!protein.length) return ''; // a dish with no protein of its own has no twin to spread
+  const starch = ids.filter((id) => STARCH_IDS.has(id)).sort();
+  return `${protein.join('+')}|${starch.join('+')}`;
+};
+/** Ibrahim via main 2026-12-14 (point 6, the membership half): no one protein+starch key takes more than `cap` of the
+ *  fifteen while other dishes are still on the table. A breakfast fridge measured 8 فول dishes out of 15 with 23 other
+ *  candidates waiting - spreading the order cannot fix that, the choice has to. The reserved best dishes are never touched:
+ *  the swap walks the list from the END and skips anything in `reserved`, so the quota can only change the tail. When no
+ *  spare with room is left the twin stays (a genuinely scarce library) rather than leaving a hole. */
+export function capSimilar<T extends LibraryIndexEntry>(chosen: T[], spare: T[], cap: number, reserved: ReadonlySet<string> = new Set(), have?: ReadonlySet<string>): T[] {
+  const twinOf = similarKey();
+  // the cap counts the same key the page spread uses (protein + starch): Ibrahim's rule is «نفس البروتين ونفس النشويات».
+  const keyOf = twinOf;
+  const out = [...chosen];
+  const count = new Map<string, number>();
+  for (const e of out) { const k = keyOf(e); if (k) count.set(k, (count.get(k) ?? 0) + 1); }
+  for (let i = out.length - 1; i >= 0; i--) {
+    const e = out[i]!;
+    if (reserved.has(e.id)) continue;
+    const k = keyOf(e);
+    if (!k || (count.get(k) ?? 0) <= cap) continue;
+    // a spare that is under the cap AND does not repeat a protein+starch already on the page first; only if there is none
+    // does a merely under-cap spare do (so capping never creates a twin the spread would have to undo)
+    // the swap never crosses a band: a ready dish is not replaced by a near miss (the owner's tier rule, 2026-12-04)
+    const band = have ? (x: T): number => zoneOf(missingIds(x, have).length) : (_x: T): number => 0;
+    const under = (c: T): boolean => { const kk = keyOf(c); return (!kk || (count.get(kk) ?? 0) < cap) && !out.includes(c) && band(c) === band(e); };
+    const pageKeys = new Set(out.filter((x) => x !== e).map(twinOf).filter(Boolean));
+    const preferred = spare.findIndex((c) => under(c) && (!twinOf(c) || !pageKeys.has(twinOf(c))));
+    const j = preferred >= 0 ? preferred : spare.findIndex(under);
+    if (j < 0) continue;
+    count.set(k, (count.get(k) ?? 1) - 1);
+    const next = spare[j]!;
+    out[i] = next;
+    const nk = keyOf(next);
+    if (nk) count.set(nk, (count.get(nk) ?? 0) + 1);
   }
   return out;
 }
@@ -696,15 +733,12 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   // the five that entered with this step, in ranked order: page one shows the best of them
   const entered = window.slice(Math.max(0, window.length - STEP_CHURN));
   const rest = window.filter((e) => !entered.includes(e));
-  const out: T[] = [];
   // the page is composed in the order he specified; a missing dish may sit above a ready one, because the order is the
   // score after the discount now and nothing else (Ibrahim 2026-12-12, point 4)
   // Ibrahim via main 2026-12-14 (point 7), the layout he specified: the best five dishes sit across pages one to four with
   // the single best fixed in the first slot of page one, and the five that entered with this step are spread across the
   // pages instead of piling up at the end. Everything else fills the slots left over, in its own ranked order.
-  //   page 1: best 1, best 5, new 1      page 2: best 2, new 2, filler     page 3: best 3, new 3, filler
-  //   page 4: best 4, new 4, filler      page 5: new 5, filler, filler
-  const best = [fixed[0], fixed[1], fixed[2], ...rest].filter((e): e is T => !!e);
+  const best = [...fixed, ...rest].filter((e): e is T => !!e);
   const layout = new Map<number, T>();
   const put = (slot: number, e: T | undefined) => { if (e && !layout.has(slot)) layout.set(slot, e); };
   put(0, best[0]); put(1, best[4]); put(2, entered[0]);
@@ -720,10 +754,14 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
     if (slot >= SERVE_LIMIT) break;
     layout.set(slot, e); placed.add(e);
   }
+  const out: T[] = [];
   for (let i = 0; i < SERVE_LIMIT; i++) { const e = layout.get(i); if (e) out.push(e); }
-  // point 6: the same protein on the same starch never shares a page. Applied to the fifteen already chosen, so the spread
-  // changes the order and never the membership (two thirds still carry from one step to the next).
-  return spreadSimilar(out.slice(0, SERVE_LIMIT));
+  // point 6: the same protein on the same starch never shares a page, and no key takes more than a page's worth of the
+  // fifteen while other dishes are still on the table. The best five keep their slots; the quota only reaches the tail.
+  const fifteen = out.slice(0, SERVE_LIMIT);
+  // the membership cap is measured and NOT enabled yet: it takes the twin pages from 33% to 20%, but it also takes the
+// carry promise from 10 of 15 down to 7-8 in one step, and which of the two wins is Ibrahim's call, not mine.
+  return spreadSimilar(fifteen);
 }
 
 /** Ibrahim via main 2026-12-14 (point 1): when the library has nothing more to show, the line names what to add instead of
