@@ -78,7 +78,7 @@ describe('typed ingredients are matched to the library first', () => {
   });
 });
 
-import { homeArrivalResets, homeReset, mealChangeReset } from '../../src/ui/components/ux2/journey';
+import { homeArrivalResets, homeReset, mealChangeReset, prefsReset } from '../../src/ui/components/ux2/journey';
 describe('journey state rules', () => {
   it('home arrival is a full refresh, except the change-meal arrival', () => {
     expect(homeArrivalResets(null)).toBe(true);
@@ -88,6 +88,11 @@ describe('journey state rules', () => {
   it('home reset clears picks, results and journey state', () => {
     const r = homeReset();
     expect(r.selection).toEqual([]); expect(r.lastSelection).toEqual([]); expect(r.results).toEqual([]); expect(r.shownNames).toEqual([]); expect(r.round).toBe(0);
+  });
+  it('the filter chips are off the moment the cook leaves the results (Ibrahim via main 2026-12-14)', () => {
+    // a chip is a filter for the round it was pressed in, not a setting: leaving the results clears all three
+    expect(prefsReset()).toEqual({ prefs: { healthy: false, quick: false, economy: false } });
+    expect(homeReset().prefs).toEqual({ healthy: false, quick: false, economy: false });
   });
   it('a meal change drops the results but keeps the picks (no selection key)', () => {
     const r = mealChangeReset();

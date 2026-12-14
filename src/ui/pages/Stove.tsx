@@ -1,3 +1,4 @@
+import { prefsReset } from '../components/ux2/journey';
 import { UX2, WORLD } from '../components/world/worldFlag';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -581,7 +582,7 @@ export default function Stove() {
                 <div className="cnt">{recipe.name}</div>
                 <div className="txt">{S.stove.finish}</div>
                 <div className="stepnav">
-                  <button type="button" className="primary" onClick={() => nav('/')}>{S.cook.home}</button>
+                  <button type="button" className="primary" onClick={() => { st.set(prefsReset()); nav('/'); }}>{S.cook.home}</button>
                 </div>
               </>
             ) : (
