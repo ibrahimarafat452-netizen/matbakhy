@@ -581,7 +581,7 @@ export default function Stove() {
                 <div className="cnt">{recipe.name}</div>
                 <div className="txt">{S.stove.finish}</div>
                 <div className="stepnav">
-                  <button type="button" className="primary" onClick={() => nav('/')}>{S.cook.home}</button>
+                  <button type="button" className="primary" onClick={() => nav('/', { state: { stage: 'results' } })}>{S.cook.home}</button>
                 </div>
               </>
             ) : (

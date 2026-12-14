@@ -4,5 +4,7 @@
  *  3. Changing the meal is a new context: the results and the shown-names list are dropped (the picks stay), so new dishes are made for that meal. */
 export const homeReset = () => ({ selection: [], lastSelection: [], results: [], shownNames: [], round: 0, genError: null, softError: null });
 export const mealChangeReset = () => ({ results: [], shownNames: [], round: 0, genError: null, softError: null });
-/** home arrival from the "change meal" chip keeps the picks (it is a meal change, rule 3), any other arrival refreshes */
-export const homeArrivalResets = (state: { stage?: string } | null): boolean => state?.stage !== 'board';
+/** home arrival from the "change meal" chip keeps the picks (it is a meal change, rule 3), and so does coming back from the
+ *  results/stove: a cook who walks back to the kitchen to look at her fridge keeps what she picked (Ibrahim via main
+ *  2026-12-14, superseding rule 2 for that path only). Any other arrival is still a full refresh. */
+export const homeArrivalResets = (state: { stage?: string } | null): boolean => state?.stage !== 'board' && state?.stage !== 'results';

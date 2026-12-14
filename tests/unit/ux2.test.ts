@@ -80,10 +80,14 @@ describe('typed ingredients are matched to the library first', () => {
 
 import { homeArrivalResets, homeReset, mealChangeReset } from '../../src/ui/components/ux2/journey';
 describe('journey state rules', () => {
-  it('home arrival is a full refresh, except the change-meal arrival', () => {
+  it('home arrival is a full refresh, except the change-meal arrival and coming back from the results', () => {
     expect(homeArrivalResets(null)).toBe(true);
     expect(homeArrivalResets({})).toBe(true);
     expect(homeArrivalResets({ stage: 'board' })).toBe(false);
+    // Ibrahim via main 2026-12-14: walking back from the results/stove to the kitchen keeps the picks and the meal
+    // (the 11-Dec rule: the picks stay with the same meal, only a meal change clears them). Other arrivals still refresh.
+    expect(homeArrivalResets({ stage: 'results' })).toBe(false);
+    expect(homeArrivalResets({ stage: 'invent' })).toBe(true);
   });
   it('home reset clears picks, results and journey state', () => {
     const r = homeReset();

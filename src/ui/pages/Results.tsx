@@ -152,7 +152,7 @@ export default function Results() {
   }
   return (
     <div className="min-h-dvh pb-[150px]">
-      <TopBar title={UX2 && !rec.results.length ? '' : rec.resultsModel === 'library-closest' ? S.results.closestTitle : S.results.title} onBack={() => nav('/')} trailing={<GearButton />} />
+      <TopBar title={UX2 && !rec.results.length ? '' : rec.resultsModel === 'library-closest' ? S.results.closestTitle : S.results.title} onBack={() => nav('/', { state: { stage: 'results' } })} trailing={<GearButton />} />
       <div className={UX2 ? (rec.results.length ? 'flex flex-wrap items-center gap-2 px-6 pb-4 pt-1' : 'hidden') : 'scrollbar-none flex items-center gap-2 overflow-x-auto px-6 pb-4 pt-1 [mask-image:linear-gradient(to_right,transparent,black_28px)]'}><DemoBadge className="shrink-0 border border-line text-ink-soft" />
         <ActionPill icon={RefreshCw} label={S.results.another} onClick={another} />
         <ActionPill icon={ListFilter} label={S.results.changeIngredients} onClick={() => nav(UX2 ? '/fridge' : '/ingredients')} />
