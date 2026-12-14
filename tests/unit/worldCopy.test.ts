@@ -7,7 +7,7 @@ import { greetingFor, ingChip, periodOf, servChip, W } from '../../src/ui/compon
 describe('world copy', () => {
   it('plural chips follow the approved copy', () => {
     // main 2026-12-05: Arabic-Indic digits in the chips; 1 and 2 stay words («مكون واحد»، «مكونين»، «فرد واحد»، «فردين»)
-    expect([1, 2, 3, 10, 11].map(ingChip)).toEqual(['مكون واحد', 'مكونين', '3 مكونات', '10 مكونات', '11 مكون']);
+    expect([1, 2, 3, 10, 11].map(ingChip)).toEqual(['مكون واحد', 'مكونين', '٣ مكونات', '١٠ مكونات', '١١ مكون']);
     expect([1, 2, 5, 11].map(servChip)).toEqual(['فرد واحد', 'فردين', '5 أفراد', '11 فرد']);
   });
   it('periods cover the 24 hours with the approved boundaries', () => {

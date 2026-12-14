@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { libraryIndexSchema, dishTagsSchema } from '../../src/contract/library';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
-import { expandPicks, fitScore, haveSet, mealRankOf, usesPick, zoneCompare, zoneKeys, zoneSort } from '../../functions/_lib/library';
+import { expandPicks, haveSet, usesPick, zoneCompare, zoneKeys, zoneSort } from '../../functions/_lib/library';
 const idx = libraryIndexSchema.parse(JSON.parse(readFileSync('public/library/index.json', 'utf8')));
 const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
 const by = new Map(tags.map((x) => [x.id, x]));
