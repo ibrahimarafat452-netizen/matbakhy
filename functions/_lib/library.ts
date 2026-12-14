@@ -697,17 +697,30 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   const entered = window.slice(Math.max(0, window.length - STEP_CHURN));
   const rest = window.filter((e) => !entered.includes(e));
   const out: T[] = [];
-  const push = (e: T | undefined) => { if (e && !out.includes(e)) out.push(e); };
   // the page is composed in the order he specified; a missing dish may sit above a ready one, because the order is the
   // score after the discount now and nothing else (Ibrahim 2026-12-12, point 4)
-  const place = (e: T | undefined) => { if (e && !out.includes(e)) out.push(e); };
-  // page one = the best dish overall + the two best new ones (main 2026-12-12); the other three new sit on pages 2-4
-  push(fixed[0]); place(entered[0]); place(entered[1]);
-  place(fixed[1]); place(entered[2]); place(fixed[2]);
-  place(entered[3]); place(entered[4]);
-  for (const e of rest) place(e);
-  for (const e of window) place(e);
-  for (const e of pool) place(e);
+  // Ibrahim via main 2026-12-14 (point 7), the layout he specified: the best five dishes sit across pages one to four with
+  // the single best fixed in the first slot of page one, and the five that entered with this step are spread across the
+  // pages instead of piling up at the end. Everything else fills the slots left over, in its own ranked order.
+  //   page 1: best 1, best 5, new 1      page 2: best 2, new 2, filler     page 3: best 3, new 3, filler
+  //   page 4: best 4, new 4, filler      page 5: new 5, filler, filler
+  const best = [fixed[0], fixed[1], fixed[2], ...rest].filter((e): e is T => !!e);
+  const layout = new Map<number, T>();
+  const put = (slot: number, e: T | undefined) => { if (e && !layout.has(slot)) layout.set(slot, e); };
+  put(0, best[0]); put(1, best[4]); put(2, entered[0]);
+  put(3, best[1]); put(4, entered[1]);
+  put(6, best[2]); put(7, entered[2]);
+  put(9, best[3]); put(10, entered[3]);
+  put(12, entered[4]);
+  const placed = new Set([...layout.values()]);
+  for (const e of [...best, ...rest, ...window, ...pool]) {
+    if (placed.has(e)) continue;
+    let slot = 0;
+    while (layout.has(slot)) slot++;
+    if (slot >= SERVE_LIMIT) break;
+    layout.set(slot, e); placed.add(e);
+  }
+  for (let i = 0; i < SERVE_LIMIT; i++) { const e = layout.get(i); if (e) out.push(e); }
   // point 6: the same protein on the same starch never shares a page. Applied to the fifteen already chosen, so the spread
   // changes the order and never the membership (two thirds still carry from one step to the next).
   return spreadSimilar(out.slice(0, SERVE_LIMIT));
