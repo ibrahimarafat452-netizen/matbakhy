@@ -946,15 +946,20 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   // pick first - ready, dinner-tagged before widened, a dish whose name carries the pick first - then the leftovers. Three
   // pots of okra while سجق (dinner-tagged, ready) waited was the failure this fixes.
   if (sel.size >= 2 && strong.length > 1) {
+    // Ibrahim via main 2026-12-14: the spread runs AFTER the dishes of the meal the cook chose, never before them. Walking
+    // the picks first is what put a chicken dinner dish between two فول breakfast dishes: the pick walk reordered the whole
+    // list, meal fit included. Now the meal's own dishes keep their ranked places and the per-pick walk only orders the rest.
+    const mealOfChoice = (c: Cand) => mealOk(c.e, ctx.mealType);
+    const mealFirst = strong.filter(mealOfChoice);
+    const others = strong.filter((c) => !mealOfChoice(c));
     const idsOf = (e: LibraryIndexEntry) => e.allIds ?? e.coreIds;
-    const mealOkNow = (e: LibraryIndexEntry) => mealOk(e, ctx.mealType);
     const pickOrder = [...sel];
-    const bestFor = (id: string, taken: Set<LibraryIndexEntry>): Cand | undefined => strong
+    const bestFor = (id: string, taken: Set<LibraryIndexEntry>): Cand | undefined => others
       .filter((c) => !taken.has(c.e) && idsOf(c.e).some((x) => x === id))
-      .sort((a, b) => Number(mealOkNow(b.e)) - Number(mealOkNow(a.e)) || Number(idsOf(b.e).some((x) => x === id && inTitle(b.e.name, id))) - Number(idsOf(a.e).some((x) => x === id && inTitle(a.e.name, id))))[0];
+      .sort((a, b) => Number(idsOf(b.e).some((x) => x === id && inTitle(b.e.name, id))) - Number(idsOf(a.e).some((x) => x === id && inTitle(a.e.name, id))))[0];
     const taken = new Set<LibraryIndexEntry>();
     const ordered: Cand[] = [];
-    for (let guard = 0; guard < strong.length; guard++) {
+    for (let guard = 0; guard < others.length; guard++) {
       let added = false;
       for (const id of pickOrder) {
         const next = bestFor(id, taken);
@@ -962,7 +967,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
       }
       if (!added) break;
     }
-    strong = ordered.concat(strong.filter((c) => !taken.has(c.e)));
+    strong = [...mealFirst, ...ordered, ...others.filter((c) => !taken.has(c.e))];
     // main 2026-12-06: the per-pick spread reorders the list (one best dish per pick first), so the meal's own families have
     // to be re-asserted here as a stable block - otherwise a soup that happens to be the only dish for one pick leads a
     // dinner spread again. Inside each block the per-pick order is kept.
