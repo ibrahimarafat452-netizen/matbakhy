@@ -683,7 +683,7 @@ const similarKey = (): (<T extends LibraryIndexEntry>(e: T) => string) => (e) =>
  *  candidates waiting - spreading the order cannot fix that, the choice has to. The reserved best dishes are never touched:
  *  the swap walks the list from the END and skips anything in `reserved`, so the quota can only change the tail. When no
  *  spare with room is left the twin stays (a genuinely scarce library) rather than leaving a hole. */
-export function capSimilar<T extends LibraryIndexEntry>(chosen: T[], spare: T[], cap: number, reserved: ReadonlySet<string> = new Set(), have?: ReadonlySet<string>, maxSwaps = Infinity): T[] {
+export function capSimilar<T extends LibraryIndexEntry>(chosen: T[], spare: T[], cap: number, reserved: ReadonlySet<string> = new Set(), have?: ReadonlySet<string>, maxSwaps = Infinity, sameClass?: (e: T, c: T) => boolean): T[] {
   const twinOf = similarKey();
   // the cap counts the TYPE a cook names («فول», «سمك»), not the exact twin: two فول dishes on different starches still read
   // as the same answer twice. The page spread keeps using protein+starch; only the membership quota is by protein.
@@ -706,7 +706,10 @@ export function capSimilar<T extends LibraryIndexEntry>(chosen: T[], spare: T[],
     // does a merely under-cap spare do (so capping never creates a twin the spread would have to undo)
     // the swap never crosses a band: a ready dish is not replaced by a near miss (the owner's tier rule, 2026-12-04)
     const band = have ? (x: T): number => zoneOf(missingIds(x, have).length) : (): number => 0;
-    const under = (c: T): boolean => { const kk = keyOf(c); return (!kk || (count.get(kk) ?? 0) < cap) && !out.includes(c) && band(c) === band(e); };
+    // main 2026-12-14 (Ibrahim's catch on bfd0c69): the quota drew its replacements from the whole candidate list, and that
+    // list carries other meals on purpose (they rank last as the fallback). A swap may never change the dish's class: a
+    // breakfast page stays a breakfast page, so sameClass compares the meal fit of the dish leaving with the one arriving.
+    const under = (c: T): boolean => { const kk = keyOf(c); return (!kk || (count.get(kk) ?? 0) < cap) && !out.includes(c) && band(c) === band(e) && (!sameClass || sameClass(e, c)); };
     const pageKeys = new Set(out.filter((x) => x !== e).map(twinOf).filter(Boolean));
     const preferred = spare.findIndex((c) => under(c) && (!twinOf(c) || !pageKeys.has(twinOf(c))));
     const j = preferred >= 0 ? preferred : spare.findIndex(under);
@@ -771,7 +774,18 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   // at most three swaps are allowed before the floor breaks; the quota then widens rather than the carry dropping below seven.
   const reserved = new Set(best.slice(0, 5).map((e) => e.id));
   const spare = [...window, ...rest, ...pool].filter((e) => !fifteen.includes(e));
-  return spreadSimilar(capSimilar(fifteen, spare, 3, reserved, haveSet(ctx), SERVE_LIMIT - 7 - STEP_CHURN));
+  // the quota may only swap a dish for one of the same meal class: the candidate list carries other meals as a last-resort
+  // fallback, and letting the quota reach them put «صينية فراخ» on a breakfast page (Ibrahim via main 2026-12-14).
+  // the class is the dish's own meal tag (mealOk), not the spread family: «مكرونة بالصلصة» sits in the breakfast family but it
+  // does not list فطار, and the owner counts it as a lunch dish on a breakfast page.
+  const sameMeal = (e: T, c: T): boolean => mealOk(e, ctx.mealType) === mealOk(c, ctx.mealType);
+  const capped = capSimilar(fifteen, spare, 3, reserved, haveSet(ctx), SERVE_LIMIT - 7 - STEP_CHURN, sameMeal);
+  // Ibrahim via main 2026-12-14 (his correction): a dish outside the requested meal is allowed to answer, but it belongs at
+  // the END of the page, never between the meal's own dishes. The layout above interleaves by rotation and the ranking puts
+  // a famous dish first, so «فراخ بالأرز المعمر» used to sit third on a breakfast page. Order only: nothing is dropped, and
+  // each group keeps its own spread so the page still has no twin.
+  const inMeal = (e: T): boolean => !ctx.mealType || ctx.mealType === 'any' || mealOk(e, ctx.mealType);
+  return [...spreadSimilar(capped.filter(inMeal)), ...spreadSimilar(capped.filter((e) => !inMeal(e)))];
 }
 
 /** Ibrahim via main 2026-12-14 (point 1): when the library has nothing more to show, the line names what to add instead of
