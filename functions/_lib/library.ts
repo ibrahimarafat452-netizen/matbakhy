@@ -222,7 +222,10 @@ export const hiddenFor = (e: LibraryIndexEntry, have: ReadonlySet<string>): bool
   // بلطي، رنجة، ماكريل، سلمون، سبيط) opens the general fish dishes, and tuna and shrimp count as fish too. The group id in the
   // defining list is covered by whichever member the cook has, so it is not a second, literal requirement.
   // A bought sauce is advisory, never blocking (Ibrahim 2026-12-11): the dish shows and the card names it as missing.
-  return !ok || defOf(e).some((id) => !h.has(id) && !(ok && g.includes(id)) && !standinFor(e, id, have) && !ADVISORY_PRODUCTS.has(id));
+  // main 2026-12-14: only a stand-in the cook actually HAS excuses a missing defining id. A dish's own swap TEXT is advice
+  // about what cut to buy («لحمة كتف أو بتلو»), not something in the kitchen - it used to un-hide كباب مشوي on an empty fridge.
+  const standinInStock = (id: string): boolean => { const st = standinFor(e, id, have); return !!st && 'id' in st; };
+  return !ok || defOf(e).some((id) => !h.has(id) && !(ok && g.includes(id)) && !standinInStock(id) && !ADVISORY_PRODUCTS.has(id));
 };
 /** 0 ready, 1 missing 1-2, 2 missing 3+. */
 export const zoneOf = (n: number): 0 | 1 | 2 => (n === 0 ? 0 : n <= 2 ? 1 : 2);
@@ -886,7 +889,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const makeCands = (hearty: boolean): Cand[] => pool(ctx, index, serveUnreviewed, hearty)
     .map((e) => { return { e, missing: missingIds(e, have).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length + Number(anyOfOf(e).some((id) => sel.has(id))), coverage: coverageOf(e, have) }; })
-    .filter(({ e }) => (usesPick(e, sel) || e.coreIds.length <= 2) && !hiddenFor(e, have))
+    // main 2026-12-14: a dish that uses none of the picks is not offered at all. The «two core ids or fewer» escape that
+    // used to sit here was mine, not Ibrahim's, and it served «كباب مشوي» to a fridge that held nothing (point 1: show
+    // what exists, then say what to add - never pad the page with a dish the cook cannot make).
+    .filter(({ e }) => usesPick(e, sel) && !hiddenFor(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     ; // main 2026-12-06: «سفرة» ranks, never filters - a dish outside the meal's families still shows, below
   let cands = makeCands(!!prefs?.hearty);

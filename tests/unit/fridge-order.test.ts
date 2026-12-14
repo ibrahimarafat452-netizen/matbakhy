@@ -38,7 +38,7 @@ describe('fridge results: every dish has a real pick, tiers then more picks firs
       // (a vegetable tray on one vegetable, a fish dish on «سمك») uses the pick even when no core id is that pick.
       // 2026-12-14 (Ibrahim via main, point 9): a dish with none of the cook's picks stays a candidate when it is a simple
       // dish (two core ingredients or fewer), so a pantry-only dish is not the whole answer but is not thrown out either.
-      for (const e of now as any[]) { if (!usesPick(e, real) && e.coreIds.length > 2) c.noPick++; if (chip !== 'any' && !by.get(e.id)?.[chip as 'healthy']) c.chipBad++; }
+      for (const e of now as any[]) { if (!usesPick(e, real)) c.noPick++; if (chip !== 'any' && !by.get(e.id)?.[chip as 'healthy']) c.chipBad++; }
     }
     console.log('FRIDGE-ORDER', JSON.stringify(c));
     expect(c.noPick).toBe(0); expect(c.chipBad).toBe(0); expect(c.newOrderBad).toBe(0);

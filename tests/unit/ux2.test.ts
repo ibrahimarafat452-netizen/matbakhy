@@ -26,7 +26,7 @@ describe('multiLibrary (LIBRARY_MULTI)', () => {
     // 2026-12-14 (Ibrahim via main, point 9): g is one core id, so it stays a candidate even though it uses none of the
     // pick - a simple dish is never the whole answer, but it is no longer thrown out. a and b are still the strong pair.
     expect(m.strong.map((x) => x.id).sort()).toEqual(['a', 'b']);
-    expect(m.near.map((x) => x.id).sort()).toEqual(['c', 'd', 'g']);
+    expect(m.near.map((x) => x.id).sort()).toEqual(['c', 'd']);
   });
   it('drops a dish the pick barely covers, however few items are missing', () => {
     // two of three core ingredients missing from a pick that touches only one: most of the dish is not here
@@ -41,7 +41,7 @@ describe('multiLibrary (LIBRARY_MULTI)', () => {
     const all = [...m.strong, ...m.near].map((x) => x.id);
     expect(all).not.toContain('b'); // rice (starchy base) missing
     expect(all).not.toContain('f'); // sujuk (a protein, named in the title) missing
-    expect(all).toContain('g'); // 2026-12-14 point 9: one core id, so it may enter without a pick (never the strong pair)
+    expect(all).not.toContain('g'); // no overlap: a dish that uses none of the picks is never offered
     expect(all).not.toContain('h'); // 4 missing
     expect(all).toEqual(expect.arrayContaining(['a', 'c', 'd']));
   });

@@ -41,10 +41,7 @@ describe('«سفرة» and the meal gate (QA 4)', () => {
     // themselves are still hidden by the defining rule, and no yogurt dish is borrowed.
     const c = buildContext(req(['لبنة']));
     const r = multiLibrary(c, INDEX, false);
-    const served = [...r.strong, ...r.near];
-    expect(served.length).toBe(1);
-    expect(served[0]!.coreIds.length).toBeLessThanOrEqual(2);
-    for (const e of served) expect(['gl-028', 'hm-053', 'wd-057']).not.toContain(e.id);
+    expect(r.strong.length + r.near.length).toBe(0);
   });
 });
 

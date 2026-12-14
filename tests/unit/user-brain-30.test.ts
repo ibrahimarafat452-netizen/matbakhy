@@ -65,7 +65,7 @@ for (const [name, meal, picks] of CASES) {
     if (miss > 2) problems.push(`missing 3+: ${e.id}`);
     // 2026-12-14 (Ibrahim via main, point 9): a dish with none of the cook's picks stays a candidate when it is a simple
     // dish (two core ids or fewer) - a pantry-only dish is not the whole answer, but it is not thrown out either.
-    if (!usesPick(e, sel) && e.coreIds.length > 2) problems.push(`ignores every pick: ${e.id}`);
+    if (!usesPick(e, sel)) problems.push(`ignores every pick: ${e.id}`);
   }
   const zones = list.map((e) => zoneOf(missingIds(e, have).length));
   if (zones.join('') !== [...zones].sort((a, b) => a - b).join('')) problems.push(`band order broken: ${zones.join('')}`);
