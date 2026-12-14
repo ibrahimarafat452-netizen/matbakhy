@@ -4,7 +4,7 @@
   "recipe": {
     "name": "كبدة إسكندراني",
     "description": "كبدة شرائح رفيعة بتتشوح على نار عالية مع الثوم والفلفل الحار، من غير ملح في الأول عشان ما تنشفش.",
-    "mealType": "lunch",
+    "mealType": "breakfast",
     "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 5,
@@ -156,8 +156,5 @@
   ],
   "cuisine": "مصري",
   "dishType": "stew",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "mealTypes": ["breakfast", "lunch", "dinner"]
 }

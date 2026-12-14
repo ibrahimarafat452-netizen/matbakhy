@@ -10,7 +10,7 @@
     "id": "tb-039",
     "name": "كبدة بالبصل والكمون",
     "description": "كبدة شرائح مقلية بالبصل الكتير والكمون، تتقدم بليمون مع عيش. أكلة سريعة وغنية.",
-    "mealType": "lunch",
+    "mealType": "breakfast",
     "dishType": "stew",
     "servings": 3,
     "prepTimeMinutes": 10,
@@ -108,8 +108,5 @@
   "addedAt": "2026-12-03T12:30:00.000Z",
   "sources": [],
   "dishType": "stew",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "mealTypes": ["breakfast", "lunch", "dinner"]
 }

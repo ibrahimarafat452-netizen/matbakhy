@@ -4,7 +4,7 @@
   "recipe": {
     "name": "مكدوس باذنجان",
     "description": "مكدوس باذنجان صغير محشي جوز وفلفل أحمر وثوم، بيتغطى بزيت زيتون وبيتعشق.",
-    "mealType": "breakfast",
+    "mealType": "dinner",
     "dishType": "dip",
     "servings": 4,
     "prepTimeMinutes": 5,
@@ -128,9 +128,5 @@
   ],
   "cuisine": "عالمي",
   "dishType": "dip",
-  "mealTypes": [
-    "breakfast",
-    "dinner",
-    "snack"
-  ]
+  "mealTypes": ["dinner", "snack"]
 }

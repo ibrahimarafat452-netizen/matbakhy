@@ -390,7 +390,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -411,7 +410,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -428,7 +426,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ],
@@ -677,7 +674,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -1082,7 +1078,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ],
@@ -1819,6 +1814,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "breakfast",
    "lunch",
    "dinner"
   ],
@@ -3888,6 +3884,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "breakfast",
    "lunch",
    "dinner"
   ]
@@ -4869,7 +4866,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner"
   ]
  },
@@ -5095,7 +5091,6 @@
   "kind": "both",
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -6696,6 +6691,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "breakfast",
    "lunch",
    "dinner"
   ]
@@ -8851,7 +8847,6 @@
   "hasContent": true,
   "dishType": "legumes",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -9048,6 +9043,7 @@
   "hasContent": true,
   "dishType": "stew",
   "mealTypes": [
+   "breakfast",
    "lunch",
    "dinner"
   ]
@@ -14256,7 +14252,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -14491,7 +14486,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -14533,7 +14527,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
@@ -14730,7 +14723,6 @@
   "hasContent": true,
   "dishType": "dip",
   "mealTypes": [
-   "breakfast",
    "dinner",
    "snack"
   ]
