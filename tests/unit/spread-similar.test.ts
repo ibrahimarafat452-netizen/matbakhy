@@ -131,7 +131,7 @@ describe('the quota never changes what meal a card belongs to (Ibrahim via main 
     const chosen = [...Array.from({ length: 6 }, (_, i) => breakfastDish('e' + i, ['eggs', 'bread'])), ...Array.from({ length: 9 }, (_, i) => breakfastDish('b' + i, ['cheese', 'bread']))];
     const spare = [lunchDish('l1', ['beef', 'rice']), lunchDish('l2', ['chicken', 'rice'])];
     const mealOkOf = (e: LibraryIndexEntry) => (e.mealTypes ?? []).includes(MEAL);
-    const out = capSimilar(chosen, spare, 3, new Set(), undefined, 3, (e, c) => mealOkOf(e) === mealOkOf(c));
+    const out = capSimilar(chosen, spare, 3, new Set<string>(), undefined, 3, (e, c) => mealOkOf(e) === mealOkOf(c));
     expect(out.filter((e) => e.id.startsWith('l')).length).toBe(0);
     expect(out.length).toBe(15);
   });
@@ -141,7 +141,7 @@ describe('the quota never changes what meal a card belongs to (Ibrahim via main 
     const page = (meal: string, step: number) => {
       const clean: any = { ingredients: FRIDGE.map((name) => ({ name })), pantryIngredients: [], mealType: meal, servings: 4, preferences: { healthy: false, quick: false }, excludedRecipeNames: [], recentRecipeNames: [], count: 3, rotationStep: step };
       const ctx: any = buildContext(clean);
-      const picks = new Set(ctx.selected.filter((s: any) => s.role !== 'pantry').map((s: any) => s.key));
+      const picks = new Set<string>(ctx.selected.filter((s: any) => s.role !== 'pantry').map((s: any) => String(s.key)));
       const m = multiLibrary(ctx, INDEX as never, true, 30, 30, clean.preferences);
       const ordered = zoneSort([...m.strong, ...m.near], haveSet(ctx), picks, ctx.mealType);
       return servePage(ordered, ctx).slice(0, 15);
