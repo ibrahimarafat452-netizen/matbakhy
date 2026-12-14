@@ -779,7 +779,13 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   // the class is the dish's own meal tag (mealOk), not the spread family: «مكرونة بالصلصة» sits in the breakfast family but it
   // does not list فطار, and the owner counts it as a lunch dish on a breakfast page.
   const sameMeal = (e: T, c: T): boolean => mealOk(e, ctx.mealType) === mealOk(c, ctx.mealType);
-  return spreadSimilar(capSimilar(fifteen, spare, 3, reserved, haveSet(ctx), SERVE_LIMIT - 7 - STEP_CHURN, sameMeal));
+  const capped = capSimilar(fifteen, spare, 3, reserved, haveSet(ctx), SERVE_LIMIT - 7 - STEP_CHURN, sameMeal);
+  // Ibrahim via main 2026-12-14 (his correction): a dish outside the requested meal is allowed to answer, but it belongs at
+  // the END of the page, never between the meal's own dishes. The layout above interleaves by rotation and the ranking puts
+  // a famous dish first, so «فراخ بالأرز المعمر» used to sit third on a breakfast page. Order only: nothing is dropped, and
+  // each group keeps its own spread so the page still has no twin.
+  const inMeal = (e: T): boolean => !ctx.mealType || ctx.mealType === 'any' || mealOk(e, ctx.mealType);
+  return [...spreadSimilar(capped.filter(inMeal)), ...spreadSimilar(capped.filter((e) => !inMeal(e)))];
 }
 
 /** Ibrahim via main 2026-12-14 (point 1): when the library has nothing more to show, the line names what to add instead of
