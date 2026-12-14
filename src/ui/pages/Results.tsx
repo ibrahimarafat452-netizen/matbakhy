@@ -1,3 +1,4 @@
+import { prefsReset } from '../components/ux2/journey';
 import { MascotCue } from '../components/mascot/MascotCue';
 import { UX2 } from '../components/world/worldFlag';
 import { RefreshCw, TriangleAlert, Users, WifiOff, Hourglass, ListFilter, Plus, Minus } from 'lucide-react';
@@ -61,6 +62,7 @@ function EmptyKitchen({ onAction }: { onAction: () => void }) {
 
 export default function Results() {
   const nav = useNavigate();
+  const st = useStore();
   const rec = useRecipes();
   // unified world: the stove scene replaces this page when its flag is on (designer spec 2026-12-02)
   useEffect(() => { if (STOVE_SCENE && rec.results.length) nav('/stove', { replace: true }); }, [nav, rec.results.length]);
@@ -152,7 +154,7 @@ export default function Results() {
   }
   return (
     <div className="min-h-dvh pb-[150px]">
-      <TopBar title={UX2 && !rec.results.length ? '' : rec.resultsModel === 'library-closest' ? S.results.closestTitle : S.results.title} onBack={() => nav('/', { state: { stage: 'results' } })} trailing={<GearButton />} />
+      <TopBar title={UX2 && !rec.results.length ? '' : rec.resultsModel === 'library-closest' ? S.results.closestTitle : S.results.title} onBack={() => { st.set(prefsReset()); nav('/', { state: { stage: 'results' } }); }} trailing={<GearButton />} />
       <div className={UX2 ? (rec.results.length ? 'flex flex-wrap items-center gap-2 px-6 pb-4 pt-1' : 'hidden') : 'scrollbar-none flex items-center gap-2 overflow-x-auto px-6 pb-4 pt-1 [mask-image:linear-gradient(to_right,transparent,black_28px)]'}><DemoBadge className="shrink-0 border border-line text-ink-soft" />
         <ActionPill icon={RefreshCw} label={S.results.another} onClick={another} />
         <ActionPill icon={ListFilter} label={S.results.changeIngredients} onClick={() => nav(UX2 ? '/fridge' : '/ingredients')} />
