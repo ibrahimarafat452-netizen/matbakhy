@@ -157,7 +157,7 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
    so the page is never a dead end. */
 /* Ibrahim via main 2026-12-15 (second pass): no frame around it and no run-together text. The pill is flat, the words wrap
    on two lines inside a fixed width, and it sits above the credit line so nothing is clipped by the footer. */
-.stove-stage .swaparrow.sundus{position:fixed;bottom:74px;left:14px;right:auto;transform:none;max-width:calc(100vw - 152px);min-height:0;padding:9px 16px;border:0;outline:0;border-radius:14px;background:#e8b53c;color:#3b2a06;font-size:13.5px;font-weight:800;line-height:1.35;white-space:normal;text-align:center;box-shadow:none;align-items:center;justify-content:center}
+.stove-stage .swaparrow.sundus{position:fixed;bottom:112px;left:0;right:0;margin:0 auto;transform:none;width:max-content;max-width:min(240px,calc(100vw - 48px));min-height:0;padding:9px 16px;border:0;outline:0;border-radius:14px;background:#e8b53c;color:#3b2a06;font-size:13.5px;font-weight:800;line-height:1.35;white-space:normal;text-align:center;box-shadow:none;align-items:center;justify-content:center}
 .stove-stage .swaparrow.sundus span{display:block;white-space:normal;overflow-wrap:break-word;word-break:normal}
 .stove-stage .swaparrow.sundus svg{width:15px;height:15px;flex:none}
 /* The blocked line carries a button («ابحث عن أكلة»), so it has to take taps: .quotaline is pointer-events:none because
