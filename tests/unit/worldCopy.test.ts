@@ -8,7 +8,7 @@ describe('world copy', () => {
   it('plural chips follow the approved copy', () => {
     // main 2026-12-05: Arabic-Indic digits in the chips; 1 and 2 stay words («مكون واحد»، «مكونين»، «فرد واحد»، «فردين»)
     expect([1, 2, 3, 10, 11].map(ingChip)).toEqual(['مكون واحد', 'مكونين', '٣ مكونات', '١٠ مكونات', '١١ مكون']);
-    expect([1, 2, 5, 11].map(servChip)).toEqual(['فرد واحد', 'فردين', '5 أفراد', '11 فرد']);
+    expect([1, 2, 5, 11].map(servChip)).toEqual(['فرد واحد', 'فردين', '٥ أفراد', '١١ فرد']);
   });
   it('periods cover the 24 hours with the approved boundaries', () => {
     expect([0, 4, 5, 11, 12, 16, 17, 23].map(periodOf)).toEqual(['night', 'night', 'morning', 'morning', 'noon', 'noon', 'evening', 'evening']);
