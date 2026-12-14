@@ -27,17 +27,25 @@ describe('the stove swap row', () => {
     expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true })).toEqual({ line: null, offer: 'swap' });
     expect(swapState({ libraryDry: false, exhausted: true, quotaLeft: true })).toEqual({ line: null, offer: 'sundus' });
   });
-  it('the fifteen-card ceiling stops the arrow and says so, whatever the library or the allowance say', () => {
-    // Ibrahim via main 2026-12-14: five pages of three is the promise. Past the fifth page a press used to ask the server
-    // for a new batch and append it, so a breakfast fridge reached 42 dishes in 14 pages.
-    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, capped: true })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
-    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true, capped: true })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
-    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, capped: false })).toEqual({ line: null, offer: 'swap' });
+  it('the last page always offers Sundus, whether the library is dry or not', () => {
+    // Ibrahim via main 2026-12-15, his words: «عاوز يشتغل بعد غيّرها بعد آخر خمس صفحات». This replaces the 2026-12-14 rule
+    // where the fifteen-card ceiling turned the arrow off with «مفيش غير دول»: five pages of three is still the promise, and
+    // at the ceiling the Sundus round swaps the last three cards instead of appending a sixteenth.
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, capped: true, lastPage: true })).toEqual({ line: null, offer: 'sundus' });
+    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true, capped: true, lastPage: true })).toEqual({ line: null, offer: 'sundus' });
+    // a poor fridge: three cards, one page, library dry - the same offer
+    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true, capped: false, lastPage: true })).toEqual({ line: null, offer: 'sundus' });
+    // away from the last page the quiet «غيّرها» keeps paging the library exactly as before
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, capped: false, lastPage: false })).toEqual({ line: null, offer: 'swap' });
+  });
+  it('with the allowance spent the last page says so in words instead of hiding the button', () => {
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: false, capped: true, lastPage: true })).toEqual({ line: 'quota', offer: 'disabled' });
+    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: false, capped: false, lastPage: true })).toEqual({ line: 'quota', offer: 'disabled' });
   });
   it('says one sentence at most, and only when nothing is left', () => {
     for (const libraryDry of [true, false]) for (const exhausted of [true, false]) for (const quotaLeft of [true, false]) {
       const s = swapState({ libraryDry, exhausted, quotaLeft });
-      expect([null, 'libraryEmpty']).toContain(s.line);
+      expect([null, 'libraryEmpty', 'quota']).toContain(s.line);
       if (s.line) expect(s.offer).toBe('disabled');
     }
   });

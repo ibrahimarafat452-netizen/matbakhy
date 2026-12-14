@@ -4,8 +4,9 @@
  *  no label and no announcement of its own. The arrow stops only when the library and the allowance are both gone, and
  *  that is the only line it ever shows: «مفيش غير دول». */
 export type SwapState = {
-  /** the line above the arrow; null means no line */
-  line: 'libraryEmpty' | null;
+  /** the line above the arrow; null means no line. 'quota' says the day's three are spent, in words, instead of hiding the
+   *  offer (Ibrahim via main 2026-12-15). */
+  line: 'libraryEmpty' | 'quota' | null;
   /** sundus: the next press spends a generation; swap: pages the library; disabled: nothing left to show */
   offer: 'sundus' | 'swap' | 'disabled';
 };
@@ -15,11 +16,17 @@ export type SwapState = {
  *  dishes in 14 pages. */
 export const MAX_DISHES = 15;
 
-export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean; ended?: boolean; capped?: boolean }): SwapState {
+export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean; ended?: boolean; capped?: boolean; lastPage?: boolean }): SwapState {
   // a press that found nothing in the library AND nothing from Sundus is the end of the road: say so, stop offering (2026-12-05)
   if (o.ended) return { line: 'libraryEmpty', offer: 'disabled' };
-  // the fifteen-card ceiling is reached: a press could only append a sixteenth dish, so the arrow stops and says why
-  if (o.capped) return { line: 'libraryEmpty', offer: 'disabled' };
+  // Ibrahim via main 2026-12-15 (his words: «عاوز يشتغل بعد غيّرها بعد آخر خمس صفحات»): the last page always offers Sundus,
+  // whether the library still has dishes or not, so the screen never ends in a dead end. When the fifteen cards are already
+  // in hand the round replaces the last three rather than appending a sixteenth, so the five-page promise still holds.
+  if (o.lastPage || o.capped) {
+    // the allowance is spent: say it in words, do not make the button vanish
+    if (!o.quotaLeft) return { line: 'quota', offer: 'disabled' };
+    return { line: null, offer: 'sundus' };
+  }
   const noNewInLibrary = o.libraryDry || o.exhausted;
   if (!noNewInLibrary) return { line: null, offer: 'swap' };
   // main 2026-12-06: the arrow works until the library AND the allowance are both gone. Only then does it stop, and the
