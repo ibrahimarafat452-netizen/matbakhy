@@ -43,7 +43,11 @@ describe('the rotation layout', () => {
       expect(fresh.length, `step ${s}`).toBeGreaterThan(2);
       const pages = new Set(fresh.map((id) => pageOf(now.indexOf(id))));
       expect(pages.size, `step ${s}: fresh dishes on pages ${[...pages].join(',')}`).toBeGreaterThanOrEqual(3);
-      expect(fresh.filter((id) => pageOf(now.indexOf(id)) === 5).length).toBeLessThanOrEqual(1);
+      // 2026-12-14 (Ibrahim via main, the diversity cap): a step can now enter up to seven dishes instead of five, because the
+      // quota swaps in up to three (the carry floor is seven of fifteen) and a swap enters at the tail - it replaces the
+      // weakest of the page, not the best. So the last page can hold two of the fresh ones. Measured on these three steps:
+      // 2, 1 and 1, with the fresh dishes still landing on three pages or more (asserted above).
+      expect(fresh.filter((id) => pageOf(now.indexOf(id)) === 5).length).toBeLessThanOrEqual(2);
     }
   });
 

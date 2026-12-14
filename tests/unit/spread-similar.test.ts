@@ -54,11 +54,10 @@ describe('similar dishes are spread one per page', () => {
   });
 });
 
-/** The membership half of point 6 (Ibrahim via main 2026-12-14). It is measured and NOT enabled yet: on the same ten fridges
- *  it takes the pages that hold a twin from 16/49 (33%) to 10/49 (20%), but it also takes the carry promise from ten of
- *  fifteen down to seven or eight in one step. Which of the two wins is Ibrahim's call, so these cases test the function
- *  itself rather than the served page. */
-describe('the membership cap (built, measured, not switched on)', () => {
+/** The membership half of point 6 (Ibrahim via main 2026-12-14, his call: diversity wins, carry floor seven of fifteen).
+ *  On ten fridges over ten steps (490 three-card pages) it takes the pages that hold a twin from 145 (30%) to 106 (22%),
+ *  and the carry between two steps from ten of fifteen down to seven at the tightest, never below. */
+describe('the membership cap (on since 2026-12-14)', () => {
   const OTHERS = ['chicken', 'beef', 'fish', 'liver', 'tuna', 'duck', 'shrimp', 'sausage', 'minced_beef'];
 
   it('caps a key at three and fills the rest from the pool, never touching the reserved best', () => {
@@ -75,6 +74,44 @@ describe('the membership cap (built, measured, not switched on)', () => {
     const chosen = OTHERS.map((p, i) => dish('o' + i, [p, 'rice']));
     const out = capSimilar(chosen, [], 3);
     expect(out.map((e) => e.id)).toEqual(chosen.map((e) => e.id));
+  });
+
+  it('trims the dominant type on a served fridge that has alternatives', () => {
+    const FRIDGE = ['بيض', 'عيش', 'رز', 'مكرونة', 'فول', 'طماطم', 'بصل', 'جبنة بيضاء', 'لبن'];
+    const req = {
+      ingredients: FRIDGE.map((name) => ({ name })), pantryIngredients: [], mealType: 'breakfast', servings: 4,
+      preferences: { healthy: false, quick: false }, excludedRecipeNames: [], recentRecipeNames: [], count: 3, rotationStep: 0,
+    } as unknown as GenerateRequest;
+    const page = matchOnPhone(req, INDEX as never).ordered.slice(0, 15);
+    const PROTEINS = ['eggs', 'chicken', 'beef', 'fish', 'fava', 'lentils', 'chickpeas', 'white_beans', 'cheese', 'milk', 'minced_beef', 'liver', 'sausage', 'tuna', 'shrimp', 'duck', 'pigeon', 'trotters'];
+    const typeOf = (e: LibraryIndexEntry): string => {
+      const ids = e.allIds?.length ? e.allIds : e.coreIds;
+      return ids.filter((id) => PROTEINS.includes(id)).sort().join('+');
+    };
+    const counts = new Map<string, number>();
+    for (const e of page) { const k = typeOf(e); if (k) counts.set(k, (counts.get(k) ?? 0) + 1); }
+    const anyOf = (id: string): number => page.filter((e) => (e.allIds?.length ? e.allIds : e.coreIds).includes(id)).length;
+    // measured on this fridge with the quota on and off: the biggest single type key 6 -> 5, dishes carrying eggs 9 -> 8,
+    // dishes carrying فول 8 -> 6. The quota caps a key at three, and the swap budget (three) is what leaves the rest.
+    expect(Math.max(...counts.values())).toBeLessThanOrEqual(5);
+    expect(anyOf('eggs')).toBeLessThanOrEqual(8);
+    expect(anyOf('fava')).toBeLessThanOrEqual(6);
+  });
+
+  it('never takes the carry between two steps below seven of fifteen on the tightest fridge', () => {
+    const FRIDGE = ['بيض', 'عيش', 'رز', 'مكرونة', 'فول', 'طماطم', 'بصل', 'جبنة بيضاء', 'لبن'];
+    const pages: string[][] = [];
+    for (let step = 0; step < 10; step++) {
+      const req = {
+        ingredients: FRIDGE.map((name) => ({ name })), pantryIngredients: [], mealType: 'breakfast', servings: 4,
+        preferences: { healthy: false, quick: false }, excludedRecipeNames: [], recentRecipeNames: [], count: 3, rotationStep: step,
+      } as unknown as GenerateRequest;
+      pages.push(matchOnPhone(req, INDEX as never).ordered.slice(0, 15).map((e) => e.id));
+    }
+    const overlaps = pages.slice(1).map((p, i) => p.filter((id) => pages[i]!.includes(id)).length);
+    // measured on this fridge: 10, 9, 7, 10, 10, 8, 9, 8, 9 - the seven is the floor Ibrahim set, and the swap budget is
+    // computed from it (15 - 7 - 5 = 3), so the floor cannot break on a fridge this shape
+    expect(Math.min(...overlaps)).toBeGreaterThanOrEqual(7);
   });
 
   it('keeps a twin rather than leaving a hole when the pool has nothing better', () => {

@@ -683,14 +683,21 @@ const similarKey = (): (<T extends LibraryIndexEntry>(e: T) => string) => (e) =>
  *  candidates waiting - spreading the order cannot fix that, the choice has to. The reserved best dishes are never touched:
  *  the swap walks the list from the END and skips anything in `reserved`, so the quota can only change the tail. When no
  *  spare with room is left the twin stays (a genuinely scarce library) rather than leaving a hole. */
-export function capSimilar<T extends LibraryIndexEntry>(chosen: T[], spare: T[], cap: number, reserved: ReadonlySet<string> = new Set(), have?: ReadonlySet<string>): T[] {
+export function capSimilar<T extends LibraryIndexEntry>(chosen: T[], spare: T[], cap: number, reserved: ReadonlySet<string> = new Set(), have?: ReadonlySet<string>, maxSwaps = Infinity): T[] {
   const twinOf = similarKey();
-  // the cap counts the same key the page spread uses (protein + starch): Ibrahim's rule is «نفس البروتين ونفس النشويات».
-  const keyOf = twinOf;
+  // the cap counts the TYPE a cook names («فول», «سمك»), not the exact twin: two فول dishes on different starches still read
+  // as the same answer twice. The page spread keeps using protein+starch; only the membership quota is by protein.
+  // the type key includes the legumes: فول and عدس are proteins to a cook, even though a pick never treats them as one
+  const keyOf = (e: T): string => {
+    const ids = e.allIds?.length ? e.allIds : e.coreIds;
+    return ids.filter((id) => getById(id)?.category === 'protein').sort().join('+');
+  };
   const out = [...chosen];
   const count = new Map<string, number>();
   for (const e of out) { const k = keyOf(e); if (k) count.set(k, (count.get(k) ?? 0) + 1); }
+  let swaps = 0;
   for (let i = out.length - 1; i >= 0; i--) {
+    if (swaps >= maxSwaps) break; // the carry floor: every swap costs one dish of the page that came before
     const e = out[i]!;
     if (reserved.has(e.id)) continue;
     const k = keyOf(e);
@@ -698,13 +705,14 @@ export function capSimilar<T extends LibraryIndexEntry>(chosen: T[], spare: T[],
     // a spare that is under the cap AND does not repeat a protein+starch already on the page first; only if there is none
     // does a merely under-cap spare do (so capping never creates a twin the spread would have to undo)
     // the swap never crosses a band: a ready dish is not replaced by a near miss (the owner's tier rule, 2026-12-04)
-    const band = have ? (x: T): number => zoneOf(missingIds(x, have).length) : (_x: T): number => 0;
+    const band = have ? (x: T): number => zoneOf(missingIds(x, have).length) : (): number => 0;
     const under = (c: T): boolean => { const kk = keyOf(c); return (!kk || (count.get(kk) ?? 0) < cap) && !out.includes(c) && band(c) === band(e); };
     const pageKeys = new Set(out.filter((x) => x !== e).map(twinOf).filter(Boolean));
     const preferred = spare.findIndex((c) => under(c) && (!twinOf(c) || !pageKeys.has(twinOf(c))));
     const j = preferred >= 0 ? preferred : spare.findIndex(under);
     if (j < 0) continue;
     count.set(k, (count.get(k) ?? 1) - 1);
+    swaps++;
     const next = spare[j]!;
     out[i] = next;
     const nk = keyOf(next);
@@ -759,9 +767,11 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   // point 6: the same protein on the same starch never shares a page, and no key takes more than a page's worth of the
   // fifteen while other dishes are still on the table. The best five keep their slots; the quota only reaches the tail.
   const fifteen = out.slice(0, SERVE_LIMIT);
-  // the membership cap is measured and NOT enabled yet: it takes the twin pages from 33% to 20%, but it also takes the
-// carry promise from 10 of 15 down to 7-8 in one step, and which of the two wins is Ibrahim's call, not mine.
-  return spreadSimilar(fifteen);
+  // Ibrahim via main 2026-12-14 (his call): diversity wins, with a carry floor of seven of fifteen. The ring carries ten, so
+  // at most three swaps are allowed before the floor breaks; the quota then widens rather than the carry dropping below seven.
+  const reserved = new Set(best.slice(0, 5).map((e) => e.id));
+  const spare = [...window, ...rest, ...pool].filter((e) => !fifteen.includes(e));
+  return spreadSimilar(capSimilar(fifteen, spare, 3, reserved, haveSet(ctx), SERVE_LIMIT - 7 - STEP_CHURN));
 }
 
 /** Ibrahim via main 2026-12-14 (point 1): when the library has nothing more to show, the line names what to add instead of
