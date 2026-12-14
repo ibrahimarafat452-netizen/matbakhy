@@ -2,6 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { aiRecipeSchema } from '../../src/contract/schema';
 import { servingsFor } from '../../src/ui/strings/ar';
+
+// Ibrahim via main 2026-12-14 (point 11): the numerals a cook reads are Latin digits now - Arabic-Indic 5 is a closed
+// circle that read as a zero (50 minutes showed as 0). Only the digit form changed here; every rule these
+// cases measure - the words, the fractions, the counts - is unchanged.
 const dir = 'public/library/dish';
 const dishes = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
 const index: Array<{ id: string; dishType?: string; mealTypes?: string[]; reviewed?: boolean }> = JSON.parse(readFileSync('public/library/index.json', 'utf8'));
@@ -12,9 +16,9 @@ describe('item 9: pieces', () => {
   });
   it('no other dish has the field', () => expect(dishes.filter((d) => d.recipe.pieces !== undefined).map((d) => d.id).sort()).toEqual([...PIECES].sort()));
   it('the screen says قطعة for them and فرد for the rest', () => {
-    expect(servingsFor({ pieces: 31 }, 31)).toBe('٣١ قطعة');
-    expect(servingsFor({ pieces: 10 }, 5)).toBe('٥ قطع');
-    expect(servingsFor({}, 4)).toBe('٤ أفراد');
+    expect(servingsFor({ pieces: 31 }, 31)).toBe('31 قطعة');
+    expect(servingsFor({ pieces: 10 }, 5)).toBe('5 قطع');
+    expect(servingsFor({}, 4)).toBe('4 أفراد');
     expect(servingsFor({ pieces: 4 }, 2)).toBe('قطعتين');
   });
 });

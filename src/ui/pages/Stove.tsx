@@ -419,8 +419,8 @@ export default function Stove() {
       <div className="topbar">
         <span className="tag plain">{S.meals[st.mealType]}</span>
         <button type="button" className={`tag${filtersOpen || activeFilters ? ' on' : ''}`} aria-expanded={filtersOpen} aria-controls="stove-filters"
-          aria-pressed={activeFilters > 0} aria-label={activeFilters ? `${U.stove.filter} (${activeFilters.toLocaleString('ar-EG')})` : U.stove.filter}
-          onClick={() => setFiltersOpen((o) => !o)}>{U.stove.filter}{activeFilters ? ` (${activeFilters.toLocaleString('ar-EG')})` : ''}</button>
+          aria-pressed={activeFilters > 0} aria-label={activeFilters ? `${U.stove.filter} (${activeFilters.toLocaleString('ar-EG-u-nu-latn')})` : U.stove.filter}
+          onClick={() => setFiltersOpen((o) => !o)}>{U.stove.filter}{activeFilters ? ` (${activeFilters.toLocaleString('ar-EG-u-nu-latn')})` : ''}</button>
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
       {/* item 7 (Ibrahim via main 2026-12-07): the filters are reachable from the stove itself, not only from the fridge. */}
@@ -552,7 +552,7 @@ export default function Stove() {
                   the list carried its own 42vh scroller inside the scrolling sheet and three rows could not be reached at all;
                   with that cap gone (see .ingList in stove-scene.css) every row the number names is reachable, and the number is
                   also the only sign that there are rows below the fold. */}
-              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
+              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${recipe.ingredients.length.toLocaleString('ar-EG-u-nu-latn')})`}</span>
               <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${ingOpen ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
             </button>
           )}

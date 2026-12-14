@@ -28,7 +28,7 @@ export const W = {
 // main 2026-12-05: the count chips use Arabic-Indic digits like the rest of the app (the /map story, the stove
 // context, the fridge counts), not Latin ones. The duals stay words - «مكونين» / «فردين» - because a numeral plus a
 // plural reads wrong in Egyptian Arabic at 2; from three to ten the plural form, above ten the singular.
-const arCount = (n: number): string => n.toLocaleString('ar-EG');
+const arCount = (n: number): string => n.toLocaleString('ar-EG-u-nu-latn'); // Ibrahim via main 2026-12-14 (point 11): Latin digits, ٥ is unreadable
 /** «{n} مكونات» / «مكون واحد» / «مكونين» (copy §3) */
 export const ingChip = (n: number): string => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : `${arCount(n)} ${n <= 10 ? 'مكونات' : 'مكون'}`);
 /** «{n} أفراد» / «فرد واحد» / «فردين» */
