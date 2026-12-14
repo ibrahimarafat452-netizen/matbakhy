@@ -43,6 +43,11 @@ describe('the stove swap row', () => {
       expect(swapState({ libraryDry, exhausted, quotaLeft, capped: false, lastPage: true }).offer, `${libraryDry}/${exhausted}/${quotaLeft}`).not.toBe('swap');
     }
   });
+  it('a spent allowance keeps the button on screen, locked, with the quota line under it', () => {
+    const state = swapState({ libraryDry: false, exhausted: false, quotaLeft: false, capped: true, lastPage: true });
+    const arrow = swapArrow({ state, fail: null });
+    expect(arrow).toEqual({ show: true, label: 'sundus', line: 'quota', locked: true });
+  });
   it('with the allowance spent the last page says so in words instead of hiding the button', () => {
     expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: false, capped: true, lastPage: true })).toEqual({ line: 'quota', offer: 'disabled' });
     expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: false, capped: false, lastPage: true })).toEqual({ line: 'quota', offer: 'disabled' });
@@ -95,15 +100,15 @@ describe('the arrow after a failed Sundus round', () => {
   // stays, says «حاول تاني», and the line above it names what happened. A spent allowance says its own thing.
   it('a failed check keeps the arrow, labels it «حاول تاني» and puts the check line above it', () => {
     const state = swapState({ libraryDry: true, exhausted: false, quotaLeft: false });
-    expect(swapArrow({ state, fail: 'challenge' })).toEqual({ show: true, label: 'retry', line: 'challenge' });
+    expect(swapArrow({ state, fail: 'challenge' })).toEqual({ show: true, label: 'retry', line: 'challenge', locked: false });
   });
   it('a spent allowance keeps the arrow too, with its own line', () => {
     const state = swapState({ libraryDry: true, exhausted: false, quotaLeft: false });
-    expect(swapArrow({ state, fail: 'quota' })).toEqual({ show: true, label: 'retry', line: 'quota' });
+    expect(swapArrow({ state, fail: 'quota' })).toEqual({ show: true, label: 'retry', line: 'quota', locked: false });
   });
   it('with no failure the arrow is exactly what the state says', () => {
-    expect(swapArrow({ state: swapState({ libraryDry: true, exhausted: false, quotaLeft: true }), fail: null })).toEqual({ show: true, label: 'sundus', line: null });
-    expect(swapArrow({ state: swapState({ libraryDry: false, exhausted: false, quotaLeft: true }), fail: null })).toEqual({ show: true, label: 'swap', line: null });
-    expect(swapArrow({ state: swapState({ libraryDry: true, exhausted: false, quotaLeft: false }), fail: null })).toEqual({ show: false, label: 'swap', line: 'libraryEmpty' });
+    expect(swapArrow({ state: swapState({ libraryDry: true, exhausted: false, quotaLeft: true }), fail: null })).toEqual({ show: true, label: 'sundus', line: null, locked: false });
+    expect(swapArrow({ state: swapState({ libraryDry: false, exhausted: false, quotaLeft: true }), fail: null })).toEqual({ show: true, label: 'swap', line: null, locked: false });
+    expect(swapArrow({ state: swapState({ libraryDry: true, exhausted: false, quotaLeft: false }), fail: null })).toEqual({ show: false, label: 'swap', line: 'libraryEmpty', locked: true });
   });
 });

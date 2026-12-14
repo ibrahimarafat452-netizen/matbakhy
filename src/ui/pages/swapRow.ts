@@ -51,7 +51,10 @@ export function nextPress(o: { n: number; off: number; libraryDry: boolean; exha
  *  and never leaves the screen silent - the arrow stays, says «حاول تاني», and the line above it names what happened. */
 export type SwapFail = 'challenge' | 'quota' | null;
 
-export function swapArrow(o: { state: SwapState; fail: SwapFail }): { show: boolean; label: 'swap' | 'sundus' | 'retry'; line: 'libraryEmpty' | 'challenge' | 'quota' | null } {
-  if (o.fail) return { show: true, label: 'retry', line: o.fail };
-  return { show: o.state.offer !== 'disabled', label: o.state.offer === 'sundus' ? 'sundus' : 'swap', line: o.state.line };
+export function swapArrow(o: { state: SwapState; fail: SwapFail }): { show: boolean; label: 'swap' | 'sundus' | 'retry'; line: 'libraryEmpty' | 'challenge' | 'quota' | null; locked: boolean } {
+  if (o.fail) return { show: true, label: 'retry', line: o.fail, locked: false };
+  // Ibrahim via main 2026-12-15: «لو الحصة خلصت، الزرار يفضل ظاهر ومقفول مع سطر الحصة». A spent allowance keeps the Sundus
+  // button on the screen, in its own words and visibly locked, instead of removing it and leaving only a line.
+  const locked = o.state.line === 'quota';
+  return { show: o.state.offer !== 'disabled' || locked, label: o.state.offer === 'sundus' || locked ? 'sundus' : 'swap', line: o.state.line, locked: o.state.offer === 'disabled' };
 }
