@@ -205,9 +205,14 @@ describe('variety, meal fit, memory, pantry (owner 2026-12-02 9:25)', () => {
     const types = near.map((e) => e.dishType);
     expect(new Set(types).size).toBe(types.length);
   });
-  it('recently served dishes are avoided when alternatives exist, but still served when they are all there is', () => {
-    expect(matchLibrary(c(['rice', 'onion'], { recent: ['يخنة ١'] }), idx, false)?.id).toBe('s2');
-    expect(matchLibrary(c(['rice', 'onion'], { recent: ['يخنة ١', 'يخنة ٢'] }), idx, false)?.id).toBe('s1');
+  it('what was served recently no longer moves the page - the rotation step does (Ibrahim via main 2026-12-14, point 4)', () => {
+    // This case used to read «recently served dishes are avoided when alternatives exist»: the day's answer moved because
+    // the phone had already shown a dish, so opening the same page twice on the same day gave two different fifteens.
+    // Point 4 binds the page to the Cairo date and the step, so `recent` is no longer an ordering key: the same fridge
+    // answers the same dish whether nothing, one dish or two were shown. What turns the page is the rotation step.
+    const fresh = matchLibrary(c(['rice', 'onion'], {}), idx, false)?.id;
+    expect(matchLibrary(c(['rice', 'onion'], { recent: ['يخنة ١'] }), idx, false)?.id).toBe(fresh);
+    expect(matchLibrary(c(['rice', 'onion'], { recent: ['يخنة ١', 'يخنة ٢'] }), idx, false)?.id).toBe(fresh);
   });
   it('garlic (pantry) never blocks a dish', () => {
     expect(matchLibrary(c(['tomato']), idx, false)?.id).toBe('g1');
