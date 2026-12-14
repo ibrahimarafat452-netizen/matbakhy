@@ -4,7 +4,7 @@
  "recipe": {
   "name": "حمص بالطحينة",
   "description": "حمص مسلوق بيتضرب بالطحينة والليمون والثوم، ناعم وبيتغمّس بالعيش.",
-  "mealType": "breakfast",
+  "mealType": "dinner",
   "dishType": "dip",
   "servings": 2,
   "prepTimeMinutes": 10,
@@ -135,9 +135,5 @@
  "cuisine": "عالمي",
  "servedAsIs": true,
  "dishType": "dip",
- "mealTypes": [
-  "breakfast",
-  "dinner",
-  "snack"
- ]
+ "mealTypes": ["dinner", "snack"]
 }

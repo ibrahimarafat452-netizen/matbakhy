@@ -4,7 +4,7 @@
  "recipe": {
   "name": "متبل باذنجان",
   "description": "باذنجان مشوي بيتضرب بالطحينة والزبادي والليمون، غموس طري فيه ريحة الشوي.",
-  "mealType": "breakfast",
+  "mealType": "dinner",
   "dishType": "dip",
   "servings": 4,
   "prepTimeMinutes": 10,
@@ -111,9 +111,5 @@
  ],
  "cuisine": "عالمي",
  "dishType": "dip",
- "mealTypes": [
-  "breakfast",
-  "dinner",
-  "snack"
- ]
+ "mealTypes": ["dinner", "snack"]
 }

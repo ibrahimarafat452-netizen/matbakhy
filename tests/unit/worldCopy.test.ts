@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { greetingFor, ingChip, periodOf, servChip, W } from '../../src/ui/components/world/worldCopy';
 
+// Ibrahim via main 2026-12-14 (point 11): the numerals a cook reads are Latin digits now - Arabic-Indic 5 is a closed
+// circle that read as a zero. Only the digit form changed here; the plural rules are untouched.
+
 describe('world copy', () => {
   it('plural chips follow the approved copy', () => {
     // main 2026-12-05: Arabic-Indic digits in the chips; 1 and 2 stay words («مكون واحد»، «مكونين»، «فرد واحد»، «فردين»)

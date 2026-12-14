@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { libraryIndexSchema, dishTagsSchema } from '../../src/contract/library';
 import { matchOnPhone } from '../../src/lib/library/localMatch';
-import { expandPicks, fitScore, haveSet, mealRankOf, usesPick, zoneSort } from '../../functions/_lib/library';
+import { expandPicks, haveSet, usesPick, zoneCompare, zoneKeys, zoneSort } from '../../functions/_lib/library';
 const idx = libraryIndexSchema.parse(JSON.parse(readFileSync('public/library/index.json', 'utf8')));
 const tags = dishTagsSchema.parse(JSON.parse(readFileSync('public/library/tags.json', 'utf8')));
 const by = new Map(tags.map((x) => [x.id, x]));
@@ -28,15 +28,16 @@ describe('fridge results: every dish has a real pick, tiers then more picks firs
       // the counter measures the rule that is actually in force - the old key read a correct order as 36 violations.
       // 2026-12-12 (Ibrahim, final): the order is the off-meal flag, then the fit score after the discount, then the id.
       // The tier is no longer a key: a missing dish may sit above a ready one when its score is higher (his point 4).
-      const key = (e: any) => ({ off: mealRankOf(e, meal as never) > 1 ? 1 : 0, s: -fitScore(e, meal as never, have) });
-      const bad = (l: any[]) => l.some((e, i) => i > 0 && (() => {
-        const a = key(l[i - 1]), b = key(e);
-        return b.off < a.off || (b.off === a.off && b.s < a.s);
-      })());
+      // 2026-12-14 (Ibrahim via main, points 5 and 9): the key now carries the complete-plate tier and the picked protein as
+      // a tie-break, so the counter reads the engine's own tuple (zoneKeys/zoneCompare) instead of a hand copy that drifts.
+      const key = zoneKeys(now as any, have, picks, meal as never);
+      const bad = (l: any[]) => l.some((e, i) => i > 0 && zoneCompare(key.get(l[i - 1].id)!, key.get(e.id)!) > 0);
       c.lists++; c.dishes += now.length;
       if (bad(old)) c.oldOrderBad++; if (bad(now)) c.newOrderBad++;
       // 2026-12-11: the engine's own rule decides what counts as a real pick - a dish opened by its «any one of» group
       // (a vegetable tray on one vegetable, a fish dish on «سمك») uses the pick even when no core id is that pick.
+      // 2026-12-14 (Ibrahim via main, point 9): a dish with none of the cook's picks stays a candidate when it is a simple
+      // dish (two core ingredients or fewer), so a pantry-only dish is not the whole answer but is not thrown out either.
       for (const e of now as any[]) { if (!usesPick(e, real)) c.noPick++; if (chip !== 'any' && !by.get(e.id)?.[chip as 'healthy']) c.chipBad++; }
     }
     console.log('FRIDGE-ORDER', JSON.stringify(c));

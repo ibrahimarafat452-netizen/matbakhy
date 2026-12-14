@@ -9,7 +9,7 @@
     "id": "tb-030",
     "name": "حمص بالصلصة والكمون",
     "description": "حمص مسلوق ينزل على صلصة بصل وثوم وكمون مغلية، ويتغطى 25 دقيقة لحد ما يتسبك ويشرب الصلصة.",
-    "mealType": "breakfast",
+    "mealType": "dinner",
     "dishType": "legumes",
     "servings": 4,
     "prepTimeMinutes": 10,
@@ -109,9 +109,5 @@
   "addedAt": "2026-12-03T12:30:00.000Z",
   "sources": [],
   "dishType": "legumes",
-  "mealTypes": [
-    "breakfast",
-    "dinner",
-    "snack"
-  ]
+  "mealTypes": ["dinner", "snack"]
 }

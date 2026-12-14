@@ -23,6 +23,8 @@ describe('multiLibrary (LIBRARY_MULTI)', () => {
   ];
   it('returns every strong match, then near misses where only minor items are missing', () => {
     const m = multiLibrary(ctx(['chicken', 'rice']), idx, false);
+    // 2026-12-14 (Ibrahim via main, point 9): g is one core id, so it stays a candidate even though it uses none of the
+    // pick - a simple dish is never the whole answer, but it is no longer thrown out. a and b are still the strong pair.
     expect(m.strong.map((x) => x.id).sort()).toEqual(['a', 'b']);
     expect(m.near.map((x) => x.id).sort()).toEqual(['c', 'd']);
   });
@@ -39,7 +41,7 @@ describe('multiLibrary (LIBRARY_MULTI)', () => {
     const all = [...m.strong, ...m.near].map((x) => x.id);
     expect(all).not.toContain('b'); // rice (starchy base) missing
     expect(all).not.toContain('f'); // sujuk (a protein, named in the title) missing
-    expect(all).not.toContain('g'); // no overlap
+    expect(all).not.toContain('g'); // no overlap: a dish that uses none of the picks is never offered
     expect(all).not.toContain('h'); // 4 missing
     expect(all).toEqual(expect.arrayContaining(['a', 'c', 'd']));
   });
@@ -78,16 +80,25 @@ describe('typed ingredients are matched to the library first', () => {
   });
 });
 
-import { homeArrivalResets, homeReset, mealChangeReset } from '../../src/ui/components/ux2/journey';
+import { homeArrivalResets, homeReset, mealChangeReset, prefsReset } from '../../src/ui/components/ux2/journey';
 describe('journey state rules', () => {
-  it('home arrival is a full refresh, except the change-meal arrival', () => {
+  it('home arrival is a full refresh, except the change-meal arrival and coming back from the results', () => {
     expect(homeArrivalResets(null)).toBe(true);
     expect(homeArrivalResets({})).toBe(true);
     expect(homeArrivalResets({ stage: 'board' })).toBe(false);
+    // Ibrahim via main 2026-12-14: walking back from the results/stove to the kitchen keeps the picks and the meal
+    // (the 11-Dec rule: the picks stay with the same meal, only a meal change clears them). Other arrivals still refresh.
+    expect(homeArrivalResets({ stage: 'results' })).toBe(false);
+    expect(homeArrivalResets({ stage: 'invent' })).toBe(true);
   });
   it('home reset clears picks, results and journey state', () => {
     const r = homeReset();
     expect(r.selection).toEqual([]); expect(r.lastSelection).toEqual([]); expect(r.results).toEqual([]); expect(r.shownNames).toEqual([]); expect(r.round).toBe(0);
+  });
+  it('the filter chips are off the moment the cook leaves the results (Ibrahim via main 2026-12-14)', () => {
+    // a chip is a filter for the round it was pressed in, not a setting: leaving the results clears all three
+    expect(prefsReset()).toEqual({ prefs: { healthy: false, quick: false, economy: false } });
+    expect(homeReset().prefs).toEqual({ healthy: false, quick: false, economy: false });
   });
   it('a meal change drops the results but keeps the picks (no selection key)', () => {
     const r = mealChangeReset();

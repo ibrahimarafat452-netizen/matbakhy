@@ -4,7 +4,7 @@
  "recipe": {
   "name": "بابا غنوج",
   "description": "بابا غنوج باذنجان مشوي بالطحينة والفلفل الأخضر والثوم، حار على خفيف.",
-  "mealType": "breakfast",
+  "mealType": "dinner",
   "dishType": "dip",
   "servings": 6,
   "prepTimeMinutes": 5,
@@ -114,9 +114,5 @@
  ],
  "cuisine": "عالمي",
  "dishType": "dip",
- "mealTypes": [
-  "breakfast",
-  "dinner",
-  "snack"
- ]
+ "mealTypes": ["dinner", "snack"]
 }

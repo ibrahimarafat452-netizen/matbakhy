@@ -4,7 +4,7 @@
   "recipe": {
     "name": "سجق إسكندراني بالبصل والطماطم",
     "description": "سجق بقري يتشوح مع بصل وثوم وفلفل ألوان وحار وطماطم وورق لورا على نار هادية عشر دقايق.",
-    "mealType": "lunch",
+    "mealType": "breakfast",
     "dishType": "stew",
     "servings": 4,
     "prepTimeMinutes": 5,
@@ -156,8 +156,5 @@
   ],
   "cuisine": "مصري",
   "dishType": "stew",
-  "mealTypes": [
-    "lunch",
-    "dinner"
-  ]
+  "mealTypes": ["breakfast", "lunch", "dinner"]
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { buildContext } from '../../src/lib/recipe-engine/validate';
-import { haveSet, multiLibrary, thinLibrary, closestLibrary } from '../../functions/_lib/library';
+import { expandPicks, haveSet, multiLibrary, thinLibrary, closestLibrary, zoneKeys } from '../../functions/_lib/library';
 import type { LibraryIndexEntry } from '../../src/contract/library';
 
 const index = JSON.parse(readFileSync('public/library/index.json', 'utf8')) as LibraryIndexEntry[];
@@ -47,20 +47,18 @@ describe('dinner is not a thin answer', () => {
     const first = served[0]!;
     const usesBeef = (first.allIds ?? first.coreIds).includes('minced_beef');
     expect(usesBeef, `${first.id} ${first.name}`).toBe(true);
-    // Owner 2026-12-05 (via main): a picked protein is a priority, not a requirement. A dish that ignores the beef is no
-    // longer thrown out, but every dish that uses it comes before every dish that does not - the two never interleave.
-    // The block holds inside a tier: the tier order (ready, then missing one, then missing two) is the owner's own ruling
-    // from 2026-12-04 and stays above it, so a beef dish that needs shopping never jumps a dish the cook can cook now.
-    const beef = (e: LibraryIndexEntry) => (e.allIds ?? e.coreIds).includes('minced_beef');
-    const missing = (e: LibraryIndexEntry) => e.coreIds.filter((id) => !have.has(id)).length;
+    // Owner 2026-12-05 (via main): a picked protein is a priority, not a requirement. A dish that ignores the beef is never
+    // thrown out. 2026-12-14 (Ibrahim via main, point 9): that priority is a TIE-BREAK inside the zone key, not a block over
+    // the whole list - a beef dish may sit below a dish that wins on an earlier key (a complete plate, a closer meal, a
+    // better fit). Where those keys tie, the beef dish still comes first.
     const have = haveSet(ctx);
-    for (const tier of [0, 1, 2]) {
-      const row = served.filter((e) => missing(e) === tier);
-      const firstIgnoring = row.findIndex((e) => !beef(e));
-      if (firstIgnoring >= 0) {
-        const straggler = row.slice(firstIgnoring).find((e) => beef(e));
-        expect(straggler, `beef dish ${straggler?.id} ${straggler?.name} sits below a dish that ignores it in tier ${tier}`).toBeUndefined();
-      }
+    // the engine ranks with the EXPANDED pick set (minced beef brings the beef family with it), so the key is built the same way
+    const keys = zoneKeys(served, have, new Set(expandPicks(['minced_beef', 'onion', 'tomato'])), 'dinner');
+    for (let i = 1; i < served.length; i++) {
+      const a = served[i - 1]!, b = served[i]!;
+      const ka = keys.get(a.id)!, kb = keys.get(b.id)!;
+      if (ka.off !== kb.off || ka.s !== kb.s || ka.tier !== kb.tier) continue; // decided by an earlier key
+      expect(kb.protein <= ka.protein, `beef dish ${b.id} ${b.name} sits below ${a.id} ${a.name} on a key it ties`).toBe(true);
     }
   });
 

@@ -36,6 +36,9 @@ describe('«سفرة» and the meal gate (QA 4)', () => {
     // carry cucumber as a defining id, so with labneh alone they are hidden by the defining rule, and nothing else is served.
     // The meal-stepdown rule this case was named for is still covered by the fixture test below («a meal with nothing ready
     // steps down one meal»), which uses a library where the answer really is one meal over.
+    // 2026-12-14 (Ibrahim via main, point 9): a simple dish (two core ids or fewer) now stays a candidate even when it uses
+    // none of the pick, so one such dish answers a labneh-only fridge instead of an empty screen. The labneh dishes
+    // themselves are still hidden by the defining rule, and no yogurt dish is borrowed.
     const c = buildContext(req(['لبنة']));
     const r = multiLibrary(c, INDEX, false);
     expect(r.strong.length + r.near.length).toBe(0);

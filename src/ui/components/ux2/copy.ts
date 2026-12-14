@@ -26,7 +26,9 @@ export const U = {
   shelf: { title: 'رف سندس', surprise: 'فاجئني', days: 'أكلاتي', map: M.name },
   results: { more: 'كمان أكلات', swap: 'غيّرها', exhausted: 'خلصت اختياراتك', missing: 'ناقصك مكون أو اتنين', ready: 'تقدر تطبخها دلوقتي',
     // library -> AI handover (main 2026-12-04, spec from Ibrahim): the button says what the press will do BEFORE it is pressed
-    libraryEmpty: 'مفيش غير دول', back: 'اللي قبلهم', thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
+    libraryEmpty: 'مفيش غير دول', back: 'اللي قبلهم',
+    // Ibrahim via main 2026-12-14 (point 1): when the library is dry, say what to add rather than only that it ended.
+    addHint: (names: string) => `ضيف ${names}، وهتلاقي اختيارات تانية`, thinking: 'سندس بتفكر...', looking: 'بندوّر على أكلات تانية...',
     // Ibrahim 2026-12-07 (via main): once the library is done, the arrow itself says what the press will do. Same button, same
     // place, same quiet weight - only the words change, and they say the library ran out and a new dish comes next, not an order.
     // Ibrahim 2026-12-12 (via main): his own words for the exhausted-library button, which runs the Sundus round the arrow
