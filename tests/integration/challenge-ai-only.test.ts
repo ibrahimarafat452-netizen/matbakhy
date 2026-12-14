@@ -33,6 +33,16 @@ describe('challenge only guards the AI path', () => {
     expect(((await res.json()) as ApiError).error.code).toBe('CHALLENGE_REQUIRED');
     expect(c.n).toBe(0);
   });
+  // Regression (main 2026-12-14, Ibrahim via main): production answered 200 and called the provider for a tokenless request,
+  // because the challenge read DISH_AI_ENABLED - a flag that only owns the dish-by-name mode - and production leaves it unset.
+  // The flag must never decide whether a tokenless AI request is refused.
+  it('no token + DISH_AI_ENABLED unset (the production shape): still 403, provider never called', async () => {
+    const { c, p } = spy();
+    const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'كيوي' }, { name: 'جوز الهند' }], mealType: 'any', count: 1 }), timedOut), prod({ DISH_AI_ENABLED: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
+    expect(res.status).toBe(403);
+    expect(((await res.json()) as ApiError).error.code).toBe('CHALLENGE_REQUIRED');
+    expect(c.n).toBe(0);
+  });
   it('misconfig (site key, no secret) still fails closed for the AI path', async () => {
     const { c, p } = spy();
     const res = await handleGenerate(postGenerate(validBody({ ingredients: [{ name: 'لانشون' }], mealType: 'dinner' })), prod({ TURNSTILE_SECRET: undefined }), { providers: [p], libraryIndex: index, libraryDishes: dishes as never });
