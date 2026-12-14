@@ -13,7 +13,7 @@ import { recordHistory } from '../../services/storage';
 import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
-import { nextPress, swapArrow, swapState, type SwapFail } from './swapRow';
+import { MAX_DISHES, nextPress, swapArrow, swapState, type SwapFail } from './swapRow';
 import { back as trailBack, canBack, forward, pageOf, startTrail } from './swapTrail';
 import { useQuota } from '../hooks/useQuota';
 import { isColdLoad } from '../lib/coldLoad';
@@ -192,7 +192,11 @@ export default function Stove() {
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
   // a short library no longer brings Sundus forward (owner voice 2026-12-04 4:29): the quiet «غيّرهم» shows first, and
   // Sundus appears only after a press that came back with nothing new
-  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended });
+  // Ibrahim via main 2026-12-14: the fifteen-card ceiling. Once the list holds fifteen, a press has nothing to add.
+  // the ceiling only bites on the LAST page: fifteen dishes in hand are five pages to walk, and only the press after
+  // the fifth page has nothing to add (Ibrahim via main 2026-12-14)
+  const capped = st.results.length >= MAX_DISHES && off + 3 >= n;
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended, capped });
   const arrowUi = swapArrow({ state: sw, fail: swapFail });
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
@@ -201,6 +205,8 @@ export default function Stove() {
   const swapNext = async () => {
     if (busyRef.current) return;
     if (challengeOut || challengeBlocked()) { setChallengeOut(true); setSwapFail(null); return; }
+    // fifteen cards is the ceiling: past the fifth page nothing is requested and nothing is added (Ibrahim via main 2026-12-14)
+    if (capped) { setEnded(true); return; }
     const next = off + 3;
     // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
     // turning pages of dishes the cook has already seen instead of asking Sundus (Ibrahim, 2026-12-07)
@@ -236,7 +242,7 @@ export default function Stove() {
         dryNow = dryNow || (again.ok && again.libraryExhausted === true);
       }
       if (got.length) {
-        st.set({ results: [...st.results, ...byMissing(got)], resultsHead: st.results.length + got.length }); // the list is ordered from the current page on, so no batch is pinned in place
+        st.set({ results: [...st.results, ...byMissing(got)].slice(0, MAX_DISHES), resultsHead: Math.min(MAX_DISHES, st.results.length + got.length) }); // the list is ordered from the current page on, so no batch is pinned in place
         setTrail((t) => forward(t, next));
         setExhausted(false);
         setEnded(false);

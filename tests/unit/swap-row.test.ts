@@ -27,6 +27,13 @@ describe('the stove swap row', () => {
     expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true })).toEqual({ line: null, offer: 'swap' });
     expect(swapState({ libraryDry: false, exhausted: true, quotaLeft: true })).toEqual({ line: null, offer: 'sundus' });
   });
+  it('the fifteen-card ceiling stops the arrow and says so, whatever the library or the allowance say', () => {
+    // Ibrahim via main 2026-12-14: five pages of three is the promise. Past the fifth page a press used to ask the server
+    // for a new batch and append it, so a breakfast fridge reached 42 dishes in 14 pages.
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, capped: true })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
+    expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true, capped: true })).toEqual({ line: 'libraryEmpty', offer: 'disabled' });
+    expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, capped: false })).toEqual({ line: null, offer: 'swap' });
+  });
   it('says one sentence at most, and only when nothing is left', () => {
     for (const libraryDry of [true, false]) for (const exhausted of [true, false]) for (const quotaLeft of [true, false]) {
       const s = swapState({ libraryDry, exhausted, quotaLeft });

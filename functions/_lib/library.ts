@@ -21,8 +21,26 @@ import { PRODUCT_NAMES } from '../../src/contract/productAliases';
 import { FISH_IDS, GENERIC_STANDINS } from '../../src/contract/genericStandins';
 import type { Env, KV } from './types';
 
+/** The merged, validated index is pure CPU on EVERY request: two Zod passes over ~440KB of JSON, measured at 6.68ms for the
+ *  index and 4.63ms for the tags, plus the merge - about 12.5ms before any matching runs. The Workers free plan allows 10ms
+ *  of CPU per invocation, so a cold isolate died with error 1102 (Ibrahim via main, 2026-12-14). In production the merged
+ *  index is kept per isolate after the first read, which is the same list every time: the static asset and the KV tier only
+ *  change on a deploy or an intake write, and an isolate restart picks those up. Tests and dev always read it fresh, so no
+ *  case can see another case's index. */
+let indexCache: LibraryIndexEntry[] | null = null;
+/** Test helper: forget the isolate's cached index. */
+export function resetLibraryIndexCache(): void { indexCache = null; }
+
 /** The static (reviewed) index ships as an asset; auto-added entries live in KV. KV wins on id collision. */
 export async function loadLibraryIndex(env: Env, staticIndex?: LibraryIndexEntry[]): Promise<LibraryIndexEntry[]> {
+  const cacheable = !staticIndex && env.APP_ENV === 'production';
+  if (cacheable && indexCache) return indexCache;
+  const out = await loadLibraryIndexFresh(env, staticIndex);
+  if (cacheable) indexCache = out;
+  return out;
+}
+
+async function loadLibraryIndexFresh(env: Env, staticIndex?: LibraryIndexEntry[]): Promise<LibraryIndexEntry[]> {
   let base: LibraryIndexEntry[] = staticIndex ?? [];
   if (!staticIndex && env.ASSETS) {
     try {

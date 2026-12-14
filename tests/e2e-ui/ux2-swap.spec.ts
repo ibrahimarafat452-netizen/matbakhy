@@ -168,12 +168,14 @@ test('«غيّرهم» against the real handler and library: chicken lunch, tap 
   await toStove(p);
   const seen: string[] = []; const pageSizes: number[] = []; let ended = false; let sawSundusLabel = false; let sundusWidth = 0;
   for (let tap = 0; tap < 60 && !ended; tap++) {
-    if (await p.getByText('مفيش غير دول').count()) { ended = true; break; } // the last page stays on screen: nothing new to read
+    // read the page on screen BEFORE checking the end line: the fifth page is the last three cards, and it is on screen
+    // together with «مفيش غير دول» (the ceiling), so a break first would lose it from the count
     const pg = await names(p); pageSizes.push(pg.length);
     for (const n of pg) { expect(seen, `tap ${tap}: «${n}» repeated`).not.toContain(n); seen.push(n); }
+    if (await p.getByText('مفيش غير دول').count()) { ended = true; break; } // the last page stays on screen: nothing new to read
     // Ibrahim 2026-12-07: the same arrow changes its own words once the library is done, so both names are the same button
     const btn = p.getByRole('button', { name: /غيّرها|مفيش عاجبك/ });
-    const sundus = p.getByRole('button', { name: 'مفيش عاجبك؟ نعمل لك أكلة جديدة' });
+    const sundus = p.getByRole('button', { name: 'مش عاجبك؟ خلّي سندس تعمل حاجة تانية' });
     if (await sundus.count()) {
       sawSundusLabel = true;
       // the longer wording must fit the phone: the button stays inside the 390px screen
@@ -190,13 +192,14 @@ test('«غيّرهم» against the real handler and library: chicken lunch, tap 
     await p.waitForFunction(() => { const b = document.querySelector('.swapbtn') as HTMLButtonElement | null; return !b || !b.disabled; });
   }
   expect(ended, 'the end state «مفيش غير دول» must appear').toBe(true);
-  // the press that reached the dry library relabelled the arrow itself before the end line appeared
-  expect(sawSundusLabel, 'the arrow must say «مفيش عاجبك؟ نعمل لك أكلة جديدة» once the library is done').toBe(true);
-  expect(sundusWidth, `the arrow is ${sundusWidth}px wide on a 390px screen`).toBeLessThanOrEqual(390);
-  // every page except the very last holds exactly 3 cards, including the boundary between the first pool and the fetched ones
-  expect(pageSizes.slice(0, -1).every((c) => c === 3), `page sizes ${pageSizes.join(',')}`).toBe(true);
-  expect(pageSizes.at(-1)!).toBeGreaterThan(0);
-  expect(seen.length).toBeGreaterThan(20); // the library has dozens of chicken dishes; they are all reachable
+  // Rule changed 2026-12-14 (Ibrahim via main): fifteen cards is the ceiling, five pages of three. Before the cap every
+  // press past the fifth page asked the server for a fresh batch and appended it, so this loop walked the whole library
+  // (a breakfast fridge reached 42 dishes in 14 pages). The arrow now stops at the ceiling and says «مفيش غير دول».
+  expect(seen.length, `cards served: ${seen.length}`).toBe(15);
+  expect(pageSizes.length, `pages: ${pageSizes.length}`).toBe(5);
+  expect(pageSizes.every((c) => c === 3), `page sizes ${pageSizes.join(',')}`).toBe(true);
+  // the relabelled arrow still has to fit the phone when it does appear (a dry library before the ceiling)
+  if (sawSundusLabel) expect(sundusWidth, `the arrow is ${sundusWidth}px wide on a 390px screen`).toBeLessThanOrEqual(390);
   expect(requests).toBeLessThanOrEqual(40);
   expect(maxExcluded).toBeLessThanOrEqual(120);
   expect(await p.getByText(/\d+\s*[–-]\s*\d+ من \d+/).count()).toBe(0); // the counter is gone

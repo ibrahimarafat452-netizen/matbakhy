@@ -10,9 +10,16 @@ export type SwapState = {
   offer: 'sundus' | 'swap' | 'disabled';
 };
 
-export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean; ended?: boolean }): SwapState {
+/** Ibrahim via main 2026-12-14: fifteen cards is the ceiling, five pages of three. Past the fifth page the arrow has
+ *  nothing left to add - before this it asked the server for a new batch and appended it, so a breakfast fridge reached 42
+ *  dishes in 14 pages. */
+export const MAX_DISHES = 15;
+
+export function swapState(o: { libraryDry: boolean; exhausted: boolean; quotaLeft: boolean; ended?: boolean; capped?: boolean }): SwapState {
   // a press that found nothing in the library AND nothing from Sundus is the end of the road: say so, stop offering (2026-12-05)
   if (o.ended) return { line: 'libraryEmpty', offer: 'disabled' };
+  // the fifteen-card ceiling is reached: a press could only append a sixteenth dish, so the arrow stops and says why
+  if (o.capped) return { line: 'libraryEmpty', offer: 'disabled' };
   const noNewInLibrary = o.libraryDry || o.exhausted;
   if (!noNewInLibrary) return { line: null, offer: 'swap' };
   // main 2026-12-06: the arrow works until the library AND the allowance are both gone. Only then does it stop, and the
