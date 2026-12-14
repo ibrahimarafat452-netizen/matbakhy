@@ -9,6 +9,7 @@ with an API token (drag-and-drop does not deploy Functions).
 | Item | Used for |
 | --- | --- |
 | `CLOUDFLARE_API_TOKEN` | Wrangler auth (token with **Pages:Edit**, **KV:Edit** on the account) |
+| — | The vault item «Cloudflare Pages deploy API token» was deleted on 2026-12-14 (Cloudflare answered **Authentication error 10000** on it). Matbakhy deploys use **`CLOUDFLARE_API_TOKEN`** and nothing else. |
 | `CLOUDFLARE_ACCOUNT_ID` | Wrangler auth (asked in chat, not secret) |
 | `GEMINI_API_KEY` | AI provider 1 (Google AI Studio; new keys are authorization keys, sent as `x-goog-api-key` header — already supported) |
 | `GROQ_API_KEY` | AI fallback 1 |
