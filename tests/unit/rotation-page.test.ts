@@ -131,3 +131,23 @@ describe('the served page: per-dish freshness', () => {
     expect(shownForRequest(3).length).toBe(0);
   });
 });
+
+/** Ibrahim via main 2026-12-14, point 4: «الدوران مربوط بتاريخ القاهرة، خطوة واحدة في اليوم، ونفس اليوم = نفس الـ١٥ بالحرف».
+ *  Opening the page twice on the same step used to reshuffle it, because what the phone had already shown was an ordering
+ *  key. The step alone now decides the page. */
+describe('the served page: one page per day-step', () => {
+  it('serves the same fifteen in the same order however often the same step is opened', () => {
+    const first = page(req({ step: 3 }));
+    const shown = markShown({}, 3, first.ids);
+    const again = page(req({ step: 3, shown }));
+    expect(again.names).toEqual(first.names);
+    const thrice = page(req({ step: 3, shown: markShown(shown, 3, again.ids) }));
+    expect(thrice.names).toEqual(first.names);
+  });
+
+  it('still turns the page when the step advances', () => {
+    const step3 = page(req({ step: 3 }));
+    const step4 = page(req({ step: 4, shown: markShown({}, 3, step3.ids) }));
+    expect(step4.names).not.toEqual(step3.names);
+  });
+});

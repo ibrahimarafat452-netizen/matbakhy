@@ -372,7 +372,6 @@ export const MIN_COVERAGE = 0; // no hidden percentage rule: hidden only by hidd
  *  recently served, then richer use of the selection (more selected items in the dish),
  *  then classified before unclassified, then index order (stable). */
 function rank(cands: Cand[], ctx: Context): Cand[] {
-  const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
   const idx = new Map(cands.map((c, n) => [c.e.id, n]));
   // R10 (auditor 2026-12-04): a cold starter led a fish pick - سيفيتشي came back as the first suggestion for سمك.
   // When the cook picks a protein, a salad or a dip is never the dish to lead with; it stays in the list, below the
@@ -385,7 +384,6 @@ function rank(cands: Cand[], ctx: Context): Cand[] {
     || starter(a.e) - starter(b.e)
     || a.missing - b.missing
     || b.coverage - a.coverage
-    || Number(recent.has(normalizeText(a.e.name))) - Number(recent.has(normalizeText(b.e.name)))
     || b.used - a.used
     || Number(!a.e.mealTypes) - Number(!b.e.mealTypes)
     || idx.get(a.e.id)! - idx.get(b.e.id)!);
@@ -432,8 +430,10 @@ export function daySeed(now: Date = new Date()): number {
 }
 /** Rotate inside bands of equal fit (main 2026-12-03): variety never lets a weaker dish jump a stronger one,
  *  because only dishes that tie on reviewed/missing/recent/used swap places. */
-function rotateBands(ranked: Cand[], seed: number, recent: ReadonlySet<string>): Cand[] {
-  const key = (c: Cand) => `${Number(c.e.reviewed)}|${c.missing}|${recent.has(normalizeText(c.e.name)) ? 1 : 0}|${c.used}`;
+function rotateBands(ranked: Cand[], seed: number): Cand[] {
+  // Ibrahim via main 2026-12-14: the day's rotation is bound to the date. What was already shown on the phone is no longer
+  // an ordering key, so the same fridge on the same step serves the same fifteen in the same order however often it is opened.
+  const key = (c: Cand) => `${Number(c.e.reviewed)}|${c.missing}|${c.used}`;
   const out: Cand[] = [];
   let i = 0;
   while (i < ranked.length) {
@@ -449,8 +449,7 @@ function rotateBands(ranked: Cand[], seed: number, recent: ReadonlySet<string>):
 }
 /** Ranking with the day's rotation applied. Use this anywhere the cook sees an ordered list. */
 export function rankForDay(cands: Cand[], ctx: Context, seed: number = daySeed()): Cand[] {
-  const recent = new Set((ctx.recent ?? []).map((n) => normalizeText(n)));
-  return rotateBands(rank(cands, ctx), seed, recent);
+  return rotateBands(rank(cands, ctx), seed);
 }
 
 /** The Cairo day NUMBER (days since 1970-01-01, Cairo's own date), so the served rotation advances exactly one step per
