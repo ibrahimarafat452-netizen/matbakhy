@@ -233,10 +233,12 @@ export async function getTurnstileToken(): Promise<string | null> {
   if (!SITE_KEY) return null;
   // main 2026-12-05, launch blocker: the token guards the AI path only, and nothing on the browse path may mount a widget
   // or reveal a challenge. QA saw the panel on /stove four times out of four, over «اختار حلتك!», because a tap-time mint
-  // ran while /api/health could not be read and dishAiOn was null. Now a token is used only when the server has actually
-  // said the dish AI is on; in every other state (off, unknown, unreachable) the request goes without one and the library
-  // answers. Nothing is minted here, so no container is ever added to the page from a tap.
-  if (dishAiOn !== true) return null;
+  // ran while /api/health could not be read and dishAiOn was null.
+  // 2026-12-14 (Ibrahim via main): the token is not the dish AI's switch. The server demands a token on the AI path whatever
+  // DISH_AI_ENABLED says (handler.ts, commit 843cd8b), so gating the mint on that flag left a real cook with 403
+  // CHALLENGE_REQUIRED on every tap and a dead «محتاجين نتأكد إنك مش روبوت» screen whenever the dish AI was off. A token is
+  // minted whenever this is called, and this is called from the generate tap only; the background prefetch keeps its own
+  // health gate, so nothing is added to the page on the browse path.
   // Never make a real user wait long: use a ready token, else wait for the in-flight/new mint for at most
   // WAIT_BUDGET_MS. The mint keeps running in the background, so the next tap usually finds a token.
   if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();

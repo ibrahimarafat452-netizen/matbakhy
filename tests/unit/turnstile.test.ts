@@ -42,14 +42,20 @@ describe('turnstile token minting', () => {
   beforeEach(() => { vi.useFakeTimers(); api = installApi(installDom()); });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
-  it('no mint at all while /api/health says the dish AI is off: no background prefetch and no challenge card on a tap', async () => {
+  // Rule changed 2026-12-14 (Ibrahim via main): the token stopped being the dish AI's switch. The server demands a token on
+  // the AI path whatever DISH_AI_ENABLED says, so with the dish AI off a tap minted nothing and every generate ended in 403
+  // CHALLENGE_REQUIRED and a dead «محتاجين نتأكد إنك مش روبوت» screen. The browse path keeps its guarantee: the background
+  // prefetch still waits for the health flag, so no widget is added to the page until the cook taps generate.
+  it('with the dish AI off: no background prefetch, but a generate tap still mints a token', async () => {
     const m = await load(false);
     m.prefetchTurnstile();
     await flush();
     expect(api.render).not.toHaveBeenCalled();
-    expect(await m.getTurnstileToken()).toBeNull();
+    const p = m.getTurnstileToken();
     await flush();
-    expect(api.render).not.toHaveBeenCalled();
+    expect(api.render).toHaveBeenCalledTimes(1);
+    api.widgets[0]!.callback('tok-off');
+    expect(await p).toBe('tok-off');
   });
 
   it('renders a fresh widget per mint, resolves its token, removes the widget', async () => {
