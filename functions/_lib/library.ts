@@ -877,7 +877,7 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const sel = expandPicks(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const makeCands = (hearty: boolean): Cand[] => pool(ctx, index, serveUnreviewed, hearty)
     .map((e) => { return { e, missing: missingIds(e, have).length, used: (e.allIds ?? e.coreIds).filter((id) => sel.has(id)).length + Number(anyOfOf(e).some((id) => sel.has(id))), coverage: coverageOf(e, have) }; })
-    .filter(({ e, used }) => used > 0 && usesPick(e, sel) && !hiddenFor(e, have))
+    .filter(({ e }) => (usesPick(e, sel) || e.coreIds.length <= 2) && !hiddenFor(e, have))
     // «سفرة» (UX2): strong, filling families only, never a breakfast/snack dish; applied before ranking so the list still fills up
     ; // main 2026-12-06: «سفرة» ranks, never filters - a dish outside the meal's families still shows, below
   let cands = makeCands(!!prefs?.hearty);
@@ -889,20 +889,14 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const seed = 0;
   // R10 also holds for the fully covered list: a starter never leads a protein pick (it showed up first once onion/tomato left coreIds; stable sort keeps the day rotation)
   const starterFirst = (e: LibraryIndexEntry): number => Number(pickedProteins(sel).length > 0 && (e.dishType === 'salad' || e.dishType === 'dip'));
-  const proteins = pickedProteins(sel);
   // main 2026-12-06: the block is about the protein the cook NAMED. `sel` also carries the swap family (minced_beef brings
   // beef and lamb with it), so a block keyed on it counted every beef dish as «his protein» and never separated them - a
   // كباب مشوي led a minced-beef pick. The named picks are the honest key; the family stays available for the swaps.
-  const namedProteins = pickedProteins(new Set(ctx.selected.map((s) => s.key)));
-  const blockProteins = namedProteins.length ? namedProteins : proteins;
-  // Owner 2026-12-05 (via main): any dish carrying a picked protein sits above every dish that does not, on both lists,
-  // never interleaved. A picked protein is a priority, never a reason to drop a dish (that filter is gone).
-  const proteinBlock = (list: Cand[]): Cand[] => {
-    if (!blockProteins.length) return list;
-    const has = (c: Cand): number => Number((c.e.allIds ?? c.e.coreIds).some((id) => blockProteins.includes(id)));
-    return [...list].sort((a, b) => has(b) - has(a));
-  };
-  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e)).sort((a, b) => (sel.size >= 2 ? b.used - a.used : 0));
+  // 2026-12-14: the named-protein block is gone with proteinBlock - a picked protein is a tie-break inside zoneSort.
+  // Ibrahim via main 2026-12-14: the meal fit decides the order. The «how many of your picks does it use» sort used to
+  // re-sort the whole list AFTER rankForDay, so a chicken dinner dish (fit 20) outranked a ready breakfast dish (fit 100).
+  // Picks stay a tie-break inside zoneSort, never the primary key.
+  let strong = rankForDay(cands.filter((c) => c.missing === 0), ctx, seed).sort((a, b) => starterFirst(a.e) - starterFirst(b.e));
   // Near misses: fewest missing first, then the dish that actually uses this cook's picks (scoreDish), so a
   // big pick is never answered with a dish that ignores it just because that dish is long (main 2026-12-03).
   const scoreOf = (e: LibraryIndexEntry) => scoreDish(e, have, sel).score;
@@ -1026,15 +1020,10 @@ export function multiLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnre
   const notShown = (c: Cand): boolean => !shownBefore.some((x) => x.id === c.e.id || sameDish(x, c.e));
   // the protein block is applied last, and again after diversify: diversify spreads dish families, which would otherwise put
   // a beef kفتة below a soup just because the beef family was already represented (owner: never interleaved).
-  const proteinBlockE = <T extends LibraryIndexEntry>(list: T[]): T[] => {
-    if (!blockProteins.length) return list;
-    const has = (e: T): number => Number((e.allIds ?? e.coreIds).some((id) => blockProteins.includes(id)));
-    return [...list].sort((a, b) => has(b) - has(a));
-  };
-  strong = proteinBlock(strong); near = proteinBlock(near);
-  const strongOut = proteinBlockE(paged ? diversify(strong.filter(notShown), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit));
+  // 2026-12-14: a picked protein is a tie-break (zoneSort step 1), not a block over the whole list.
+  const strongOut = (paged ? diversify(strong.filter(notShown), strongLimit) : diversify(dedupeSimilar(strong, (c) => c.e, seen, better), strongLimit));
   seen.length = 0; shownBefore.forEach((e) => seen.push(e)); strongOut.forEach((e) => seen.push(e));
-  const nearOut = proteinBlockE(paged ? near.filter(notShown).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e));
+  const nearOut = (paged ? near.filter(notShown).slice(0, nearLimit).map((c) => c.e) : dedupeSimilar(near, (c) => c.e, seen, better).slice(0, nearLimit).map((c) => c.e));
   return { strong: strongOut, near: nearOut, dropped };
 }
 
