@@ -37,6 +37,11 @@ describe('the stove swap row', () => {
     expect(swapState({ libraryDry: true, exhausted: false, quotaLeft: true, capped: false, lastPage: true })).toEqual({ line: null, offer: 'sundus' });
     // away from the last page the quiet «غيّرها» keeps paging the library exactly as before
     expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: true, capped: false, lastPage: false })).toEqual({ line: null, offer: 'swap' });
+    // Ibrahim 2026-12-15, in his own words: «الخامسة مش هيكون فيها غيرها - هيكون الزرار [سندس]». Page five never offers
+    // «غيّرها» at all, in any combination of library and allowance state: the four pages before it are where paging lives.
+    for (const libraryDry of [true, false]) for (const exhausted of [true, false]) for (const quotaLeft of [true, false]) {
+      expect(swapState({ libraryDry, exhausted, quotaLeft, capped: false, lastPage: true }).offer, `${libraryDry}/${exhausted}/${quotaLeft}`).not.toBe('swap');
+    }
   });
   it('with the allowance spent the last page says so in words instead of hiding the button', () => {
     expect(swapState({ libraryDry: false, exhausted: false, quotaLeft: false, capped: true, lastPage: true })).toEqual({ line: 'quota', offer: 'disabled' });

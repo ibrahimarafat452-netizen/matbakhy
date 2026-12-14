@@ -644,7 +644,7 @@ export default function Stove() {
             </button>
           )}
           {arrowUi.show && !challengeOut && (
-            <button type="button" className="swaparrow" aria-label={arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}
+            <button type="button" className={`swaparrow${arrowUi.label === 'sundus' && lastPage ? ' sundus' : ''}`} aria-label={arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}
               style={{ left: arrow.left }}
               disabled={swapBusy} aria-busy={swapBusy || undefined}
               onClick={() => void swapNext()}>

@@ -152,6 +152,11 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
    Small and low-contrast on purpose - it is the way to the next page, not an offer. No text, no pill, no colour. */
 .stove-stage .swaparrow{position:fixed;bottom:52px;z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .swaparrow:disabled{opacity:.45;cursor:default}
+/* Ibrahim via main 2026-12-15: on the last page Sundus is the main action, not a quiet side arrow. The fifteen best were
+   already on the table and none of them pleased her, so the new plates are what she came for; «اللي قبلهم» stays beside it
+   so the page is never a dead end. */
+.stove-stage .swaparrow.sundus{min-height:52px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#f0c14b,#d9a227);color:#3b2a06;font-size:14.5px;font-weight:800;box-shadow:0 6px 16px rgba(120,80,10,.28)}
+.stove-stage .swaparrow.sundus svg{width:16px;height:16px}
 /* The blocked line carries a button («ابحث عن أكلة»), so it has to take taps: .quotaline is pointer-events:none because
    every other use of it is a line of text with nothing to press (2026-12-07: the button inside it could not be clicked). */
 .stove-stage .challengeline{pointer-events:auto}
