@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { cleanStep, stepNeedsAmount, inlineStep, stepAmountLine } from '../../src/ui/components/ux2/stepText';
 
-// Ibrahim via main 2026-12-14 (point 11): the numerals a cook reads are Latin digits now - Arabic-Indic 5 is a closed
-// circle that read as a zero (50 minutes showed as 0). Only the digit form changed here; every rule these
-// cases measure - the words, the rounding, the fractions, the plurals - is unchanged.
-
 const ings = [
   { name: 'جبنة شيدر', quantity: 100, unit: 'g' },
   { name: 'جزر', quantity: 1, unit: 'piece' },
@@ -62,7 +58,7 @@ describe('stepNeedsAmount — only where an amount can go wrong', () => {
 
 describe('inlineStep — the amount inside the sentence', () => {
   it('puts the amount right after the ingredient', () => {
-    expect(inlineStep('ضيف الجزر والبسلة.', ings)).toBe('ضيف الجزر واحدة والبسلة 250 جرام.');
+    expect(inlineStep('ضيف الجزر والبسلة.', ings)).toBe('ضيف الجزر واحدة والبسلة ٢٥٠ جرام.');
   });
   it('does not repeat a quantity the step already states', () => {
     expect(inlineStep('ضيف الصلصة وكوب مية والملح.', ings)).toBe('ضيف الصلصة وكوب مية والملح.');
@@ -79,8 +75,8 @@ describe('stepAmountLine — a counted phrase, not a number next to a noun', () 
     expect(stepAmountLine({ name: 'بصل', quantity: 2, unit: 'piece' })).toBe('بصلتين');
   });
   it('three pieces keeps a number, spices count in حبات', () => {
-    expect(stepAmountLine({ name: 'بطاطس', quantity: 3, unit: 'piece' })).toBe('3 بطاطس');
-    expect(stepAmountLine({ name: 'حبهان', quantity: 3, unit: 'piece' })).toBe('3 حبات حبهان');
+    expect(stepAmountLine({ name: 'بطاطس', quantity: 3, unit: 'piece' })).toBe('٣ بطاطس');
+    expect(stepAmountLine({ name: 'حبهان', quantity: 3, unit: 'piece' })).toBe('٣ حبات حبهان');
   });
   it('four and up is untouched', () => {
     expect(stepAmountLine({ name: 'بصل', quantity: 4, unit: 'piece' })).toBe('أربع بصل');

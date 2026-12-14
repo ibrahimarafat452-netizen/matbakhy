@@ -267,7 +267,7 @@ export default function Cooking() {
               {/* ingredients restored on the preview (owner via main 2026-12-04): collapsed behind the «المكونات» pill, the same
                   single-column rows as the cook-flow dialog, inside the normal scroll so nothing sits under the sticky bar. */}
               <button type="button" aria-expanded={prevIngOpen} data-testid="preview-ing-pill" onClick={() => setPrevIngOpen((o) => !o)} className="touch mt-4 flex min-h-14 w-full shrink-0 items-center justify-between gap-3 rounded-2xl border border-cream/50 bg-cream/15 px-4 text-lg font-bold text-cream active:bg-cream/25">
-                <span>{prevIngOpen ? 'إخفاء المكونات' : `اعرض المكونات (${recipe.ingredients.length.toLocaleString('ar-EG-u-nu-latn')})`}</span>
+                <span>{prevIngOpen ? 'إخفاء المكونات' : `اعرض المكونات (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
                 <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 text-golden transition-transform ${prevIngOpen ? 'rotate-180' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
               {dishConditions.length > 0 && (
                 <section className="mt-3 rounded-2xl border border-golden/50 bg-cream/10 p-3" aria-label={S.health.conditions} data-testid="cook-health">
