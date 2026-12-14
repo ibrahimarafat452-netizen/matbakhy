@@ -18,4 +18,4 @@ crons = ["*/5 * * * *"]
 
 [[kv_namespaces]]
 binding = "QUOTA_KV"
-id = "862793666a31490a84f7cd01bce89962"
+id = "0eab7d0ddb9445c89ef5b01cd60f0d89"
