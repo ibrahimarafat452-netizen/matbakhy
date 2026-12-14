@@ -269,12 +269,16 @@ export function fitScore(e: LibraryIndexEntry, meal: Context['mealType'], have: 
  *  The score itself is untouched: meal fit minus the missing discount. The number of picks and any "usage share" stay out of
  *  it (Ibrahim 2026-12-12): step 4 is a yes/no about one protein and one starch, not a count. */
 const STARCH_IDS: ReadonlySet<string> = new Set(['rice', 'pasta', 'bread', 'potato']);
-export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>, meal?: Context['mealType']): T[] {
+/** The order a served dish carries, as an explicit tuple so the sort and any test that measures it read the same rule.
+ *  2026-12-14 (Ibrahim via main): the picked protein and the complete plate are tie-breaks inside this key - the meal fit
+ *  still decides, and a sandwich, a salad or a dip never leads while a complete plate is on the table. */
+export type ZoneKey = { off: number; s: number; tier: number; protein: number; taste: number; soupLead: number; plate: number };
+export function zoneKeys<T extends LibraryIndexEntry>(list: readonly T[], have: ReadonlySet<string>, sel: ReadonlySet<string>, meal?: Context['mealType']): Map<string, ZoneKey> {
   // a dinner soup may only lead when nothing Egyptian and non-soup is ready (MEAL_SPREAD's own rule, QA 4 2026-12-05)
   const egyptianNonSoupReady = list.some((e) => e.dishType !== 'soup' && tasteRank(e.cuisine) >= 2 && missingIds(e, have).length === 0);
   // the picked proteins, from the helper the closest-list path already uses (isPickProtein keeps legumes out)
   const proteins = pickedProteins(sel);
-  const key = new Map(list.map((e) => {
+  return new Map(list.map((e) => {
     const protein = proteins.length && usesPickedProtein(e, proteins) ? 1 : 0;
     const soupLead = meal === 'dinner' && e.dishType === 'soup' && egyptianNonSoupReady ? 0 : 1;
     const plate = protein && (e.allIds ?? e.coreIds).some((id) => STARCH_IDS.has(id) && sel.has(id)) ? 1 : 0;
@@ -282,12 +286,14 @@ export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlyS
     // 0 = complete plate (picked protein + picked starch), 1 = any other cooked dish, 2 = sandwich/salad/dip.
     const kind = e.dishType === 'sandwich' || e.dishType === 'salad' || e.dishType === 'dip' ? 2 : 1;
     const tier = plate ? 0 : kind;
-    return [e, { off: meal ? Number(mealRankOf(e, meal) > 1) : 0, s: -fitScore(e, meal, have), tier, protein, taste: tasteRank(e.cuisine), soupLead, plate }] as const;
+    return [e.id, { off: meal ? Number(mealRankOf(e, meal) > 1) : 0, s: -fitScore(e, meal, have), tier, protein, taste: tasteRank(e.cuisine), soupLead, plate }] as const;
   }));
-  return [...list].sort((a, b) => {
-    const x = key.get(a)!, y = key.get(b)!;
-    return x.off - y.off || x.s - y.s || x.tier - y.tier || y.protein - x.protein || y.taste - x.taste || y.soupLead - x.soupLead || y.plate - x.plate || a.id.localeCompare(b.id);
-  });
+}
+export const zoneCompare = (x: ZoneKey, y: ZoneKey): number =>
+  x.off - y.off || x.s - y.s || x.tier - y.tier || y.protein - x.protein || y.taste - x.taste || y.soupLead - x.soupLead || y.plate - x.plate;
+export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlySet<string>, sel: ReadonlySet<string>, meal?: Context['mealType']): T[] {
+  const key = zoneKeys(list, have, sel, meal);
+  return [...list].sort((a, b) => zoneCompare(key.get(a.id)!, key.get(b.id)!) || a.id.localeCompare(b.id));
 }
 
 export const haveSet = (ctx: Context): Set<string> => new Set([...ctx.selected.map((s) => s.key), ...PANTRY_IDS, ...ctx.pantryKeys]);

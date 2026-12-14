@@ -26,7 +26,9 @@ describe('a meal word answers with the meal', () => {
   });
 
   it('counts the dishes of each meal (the number the sheet prints)', () => {
-    expect(mealDishes(index, 'breakfast').length).toBe(110); // 2026-12-06 meal ordering: ar-037, eg-056, gl-008, hm-049, hm-050, eg-584 joined breakfast, hm-002/hm-025/af-001/tb-044 left it
+    // 2026-12-14 (Ibrahim via main, point 8): 110 - 12 dishes that lost the breakfast tag + 4 that gained it (eg-028, mt-041,
+    // tb-039, eg-128) = 102. The list is in the review sheet; eg-129 stays a dessert, not a breakfast.
+    expect(mealDishes(index, 'breakfast').length).toBe(102);
     const bf = index.filter((e) => e.hasContent !== false && (e.mealTypes ?? []).includes('breakfast') && e.dishType !== 'dessert').length;
     expect(mealDishes(index, 'breakfast').length).toBe(bf); // breakfast tags minus the dessert-typed
     expect(mealDishes(index, 'breakfast').some((e) => e.dishType === 'dessert')).toBe(false);
@@ -60,7 +62,7 @@ describe('a meal word answers with the meal', () => {
     // Ibrahim (main 2026-12-05): «فول، طعمية، بيض، جبنة، فطير» - the filling food first, in turn, and a dessert never shows.
     // 2026-12-06: the fame tiers now pick WHICH dish of each family leads (فول مدمس، بيض بالبسطرمة).
     expect(names('فطار').slice(0, 5)).toEqual(['فول مدمس', 'طعمية', 'بيض بالبسطرمة', 'جبنة قديمة بالطماطم', 'فطير مشلتت']);
-    expect(total('فطار')).toBe(110);
+    expect(total('فطار')).toBe(102); // 2026-12-14 point 8: see the note in the count case above
   });
 
   it('a meal word plus a word narrows inside the meal', () => {
