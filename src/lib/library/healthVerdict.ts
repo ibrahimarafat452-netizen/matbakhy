@@ -7,7 +7,7 @@
  *  health (scripts/apply-health-v3.mjs copies these verdicts into tags.json so the file on disk agrees, and
  *  tests/unit/health-v3.test.ts fails if the two ever drift).
  */
-import healthData from '../../data/health.json';
+import healthData from '../../data/health.json' with { type: 'json' };
 
 export type HealthVerdict = 'healthy' | 'conditional' | 'unhealthy';
 
