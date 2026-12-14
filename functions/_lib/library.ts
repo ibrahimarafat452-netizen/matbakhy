@@ -278,11 +278,15 @@ export function zoneSort<T extends LibraryIndexEntry>(list: T[], have: ReadonlyS
     const protein = proteins.length && usesPickedProtein(e, proteins) ? 1 : 0;
     const soupLead = meal === 'dinner' && e.dishType === 'soup' && egyptianNonSoupReady ? 0 : 1;
     const plate = protein && (e.allIds ?? e.coreIds).some((id) => STARCH_IDS.has(id) && sel.has(id)) ? 1 : 0;
-    return [e, { off: meal ? Number(mealRankOf(e, meal) > 1) : 0, s: -fitScore(e, meal, have), protein, taste: tasteRank(e.cuisine), soupLead, plate }] as const;
+    // Ibrahim via main 2026-12-14: a sandwich, a salad or a dip never leads while a complete plate is available.
+    // 0 = complete plate (picked protein + picked starch), 1 = any other cooked dish, 2 = sandwich/salad/dip.
+    const kind = e.dishType === 'sandwich' || e.dishType === 'salad' || e.dishType === 'dip' ? 2 : 1;
+    const tier = plate ? 0 : kind;
+    return [e, { off: meal ? Number(mealRankOf(e, meal) > 1) : 0, s: -fitScore(e, meal, have), tier, protein, taste: tasteRank(e.cuisine), soupLead, plate }] as const;
   }));
   return [...list].sort((a, b) => {
     const x = key.get(a)!, y = key.get(b)!;
-    return x.off - y.off || x.s - y.s || y.protein - x.protein || y.taste - x.taste || y.soupLead - x.soupLead || y.plate - x.plate || a.id.localeCompare(b.id);
+    return x.off - y.off || x.s - y.s || x.tier - y.tier || y.protein - x.protein || y.taste - x.taste || y.soupLead - x.soupLead || y.plate - x.plate || a.id.localeCompare(b.id);
   });
 }
 
