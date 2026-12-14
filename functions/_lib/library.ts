@@ -653,6 +653,29 @@ export const FIXED_COUNT = 3; // main 2026-12-12: three fixed, not five
 export const POOL_LIMIT = 40;
 export const STEP_CHURN = 5;
 
+/** Ibrahim via main 2026-12-14 (point 6): two dishes built on the same protein AND the same starch are the same answer twice -
+ *  كبسة فراخ and كبسة لحم on one page read as one dish. They are spread one per page (three to a page, as the stove shows
+ *  them); whatever cannot find a page of its own goes to the end rather than sitting beside its twin. Nothing is dropped. */
+export function spreadSimilar<T extends LibraryIndexEntry>(list: T[]): T[] {
+  const keyOf = (e: T): string => {
+    const ids = e.allIds?.length ? e.allIds : e.coreIds;
+    const protein = ids.filter(isPickProtein).sort();
+    if (!protein.length) return ''; // a dish with no protein of its own has no twin to spread
+    const starch = ids.filter((id) => STARCH_IDS.has(id)).sort();
+    return `${protein.join('+')}|${starch.join('+')}`;
+  };
+  const out: T[] = [];
+  const rest = [...list];
+  while (rest.length) {
+    const used = new Set<string>();
+    for (let i = out.length - (out.length % 3); i < out.length; i++) { const k = keyOf(out[i]!); if (k) used.add(k); }
+    let pick = rest.findIndex((e) => { const k = keyOf(e); return !k || !used.has(k); });
+    if (pick < 0) pick = 0; // every dish left is a twin of one already on this page: the rest keeps its own order
+    out.push(rest.splice(pick, 1)[0]!);
+  }
+  return out;
+}
+
 export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context): T[] {
   const step = Math.max(0, ctx.rotation ?? 0);
   const held = new Set((ctx.held ?? []).map(normalizeText));
@@ -685,7 +708,9 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   for (const e of rest) place(e);
   for (const e of window) place(e);
   for (const e of pool) place(e);
-  return out.slice(0, SERVE_LIMIT);
+  // point 6: the same protein on the same starch never shares a page. Applied to the fifteen already chosen, so the spread
+  // changes the order and never the membership (two thirds still carry from one step to the next).
+  return spreadSimilar(out.slice(0, SERVE_LIMIT));
 }
 
 /** Ibrahim via main 2026-12-14 (point 1): when the library has nothing more to show, the line names what to add instead of
