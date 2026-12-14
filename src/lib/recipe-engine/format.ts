@@ -103,9 +103,10 @@ function kitchen(q: number, unit: Unit | null, name?: string | null): { q: numbe
   return { q: v, unit: u };
 }
 
-const AR = '٠١٢٣٤٥٦٧٨٩';
-/** every number a cook reads is Arabic-Indic, and a decimal point is the Arabic one */
-const arDigits = (s: string): string => s.replace(/[0-9]/g, (d) => AR[+d]!).replace('.', '٫');
+/** Ibrahim via main 2026-12-14 (point 11): every number a cook reads is a Latin digit with a Latin decimal point.
+ *  Arabic-Indic ٥ is a closed circle and reads as a zero, which turned «50 دقيقة» into «٠ دقيقة». Input parsing still
+ *  accepts Arabic-Indic digits; only what we print changed. */
+const arDigits = (s: string): string => s;
 
 /** `name` is the ingredient the amount belongs to: it decides how finely a counted thing may be cut, and which gender
  *  the numeral has to agree with (Ibrahim via main 2026-12-08). */

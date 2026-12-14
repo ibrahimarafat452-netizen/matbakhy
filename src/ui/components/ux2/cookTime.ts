@@ -21,7 +21,7 @@ export function stepSeconds(text: string): number {
 export function timeLabel(min?: number): string {
   if (!min || min < 1) return '';
   const m = Math.round(min / 5) * 5 || 5;
-  const ar = (n: number): string => n.toLocaleString('ar-EG'); // main 2026-12-05: Arabic-Indic digits, like the rest of the app
+  const ar = (n: number): string => n.toLocaleString('ar-EG-u-nu-latn'); // Ibrahim via main 2026-12-14 (point 11): Latin digits - Arabic-Indic ٥ reads as a zero
   // one word for the unit, Egyptian all the way (Ibrahim via main 2026-12-08): «١٠ دقايق» and «٢٠ دقايق», never
   // «١٠ دقايق» beside «٢٠ دقيقة» on the same line. Two keeps its dual «دقيقتين», which is the only other form spoken.
   const mins = (n: number): string => (n === 2 ? 'دقيقتين' : n === 1 ? 'دقيقة' : `${ar(n)} دقايق`);

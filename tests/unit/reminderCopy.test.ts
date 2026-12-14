@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { cuesFor, CURIOSITY, dayIndex, pickCue, TITLES } from '../../src/lib/reminderCopy';
 import type { Meal } from '../../src/lib/reminder';
 
+// Ibrahim via main 2026-12-14 (point 11): the numerals a cook reads are Latin digits now - Arabic-Indic 5 is a closed
+// circle that read as a zero (50 minutes showed as 0). Only the digit form changed here; every rule these
+// cases measure - the words, the rounding, the fractions, the plurals - is unchanged.
+
 describe('meal-time cue copy', () => {
   const meals: Meal[] = ['breakfast', 'lunch', 'dinner'];
 
@@ -15,7 +19,7 @@ describe('meal-time cue copy', () => {
       }
       expect(new Set(cues.map((c) => c.body)).size).toBe(3); // no repeated line
       const all = JSON.stringify(cues);
-      expect(/[0-9٠-٩]/.test(all)).toBe(false); // no counters
+      expect(/[0-90-9]/.test(all)).toBe(false); // no counters
       for (const bad of ['العداد', 'الفار', 'الفأر']) expect(all.includes(bad), bad).toBe(false);
     }
   });

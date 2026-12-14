@@ -1,8 +1,10 @@
 // All user-facing text lives here. Egyptian Arabic, short and warm.
 import { appConfig } from '@/app/config';
 
-/** Arabic-Indic digits for counts (main 2026-12-05): «٣ أفراد»، «٣٥ دقيقة». */
-export const arNum = (n: number): string => n.toLocaleString('ar-EG');
+/** Ibrahim via main 2026-12-14 (point 11): counts read in Latin digits - «3 أفراد»، «35 دقيقة». Arabic-Indic ٥ is a closed
+ *  circle and read as a zero on the phone, so the digit rule from 2026-12-05 is superseded: the numerals are Latin, the
+ *  words around them stay Egyptian. */
+export const arNum = (n: number): string => n.toLocaleString('ar-EG-u-nu-latn');
 /** «قطعة» for a dish sold by the piece, «فرد» for the rest (item 9). */
 export const pieceLabel = (n: number): string => (n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتين' : `${arNum(n)} ${n <= 10 ? 'قطع' : 'قطعة'}`);
 
@@ -93,7 +95,7 @@ export const S = {
   fridge: {
     title: 'التلاجة', introBubble: 'أهلاً! اختار وجبتك الأول', mealTitle: 'النهارده نطبخ إيه؟',
     openBubble: 'قلّب في التلاجة!', kitchenAsk: 'إيه اللي عندك في المطبخ؟', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', pickedCount: (n: number) => (n === 0 ? 'اختار مكوناتك' : n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n} مكونات` : `${n} مكون`), catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', // main 2026-12-05: Arabic-Indic digits here too, like the world chips (٣ مكونات), same 1 / 2 / 3-10 / 11+ forms
-    catCount: (n: number) => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n.toLocaleString('ar-EG')} مكونات` : `${n.toLocaleString('ar-EG')} مكون`),
+    catCount: (n: number) => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n.toLocaleString('ar-EG-u-nu-latn')} مكونات` : `${n.toLocaleString('ar-EG-u-nu-latn')} مكون`),
     picked: 'اختيار حلو!', next: 'كمّل ⬅', sheetTitle: 'آخر حاجة ونبدأ',
     servingsQ: 'هتطبخ لكام فرد؟', servingsUnit: 'أفراد', fewer: 'قلّل', more: 'زوّد',
     prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل',

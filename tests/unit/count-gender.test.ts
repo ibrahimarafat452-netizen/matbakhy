@@ -4,6 +4,10 @@ import { CLASSIFIED, countGender, headWord } from '../../src/lib/ingredients/gen
 import { formatQuantity } from '../../src/lib/recipe-engine/format';
 import { ingredientLine } from '../../src/ui/components/ux2/ingredientLine';
 
+// Ibrahim via main 2026-12-14 (point 11): the numerals a cook reads are Latin digits now - Arabic-Indic 5 is a closed
+// circle that read as a zero (50 minutes showed as 0). Only the digit form changed here; every rule these
+// cases measure - the words, the rounding, the fractions, the plurals - is unchanged.
+
 /** Ibrahim via main 2026-12-08 (QA): every numeral beside a counted ingredient has to agree with its noun -
  *  «واحدة ونص فرخة», «أربع ورقات غار», «تلات بيضات» - and a head word whose gender nobody wrote down is a bug, not a
  *  reason to print the masculine form. */
@@ -74,8 +78,8 @@ describe('the numeral agrees with the ingredient', () => {
     expect(formatQuantity(3, 'piece', 'مكعب مرقة دجاج')).toBe('تلاتة');
   });
   it('above ten one form, and an unknown noun gets the plain number instead of a masculine guess', () => {
-    expect(formatQuantity(12, 'piece', 'ورقة غار')).toBe('١٢');
-    expect(formatQuantity(4, 'piece', 'ميكس جاهز')).toBe('٤');
+    expect(formatQuantity(12, 'piece', 'ورقة غار')).toBe('12');
+    expect(formatQuantity(4, 'piece', 'ميكس جاهز')).toBe('4');
   });
   it('the whole ingredient line reads right in a step sentence', () => {
     expect(ingredientLine({ name: 'فرخة كاملة متقطعة', quantity: 1, unit: 'piece' }, 1.5)).toBe('واحدة ونص فرخة كاملة متقطعة');

@@ -141,10 +141,10 @@ export function stepAmountLine(ing: LineIngredient, factor = 1): string {
     const w = firstWord(ing.name);
     const rest = ing.name.trim().slice(w.length).trim();
     const tail = rest ? ` ${rest}` : '';
-    if (isMass(ing.name)) return whole === 1 ? ing.name : whole === 2 ? `حبتين ${ing.name}` : `٣ حبات ${ing.name}`;
+    if (isMass(ing.name)) return whole === 1 ? ing.name : whole === 2 ? `حبتين ${ing.name}` : `3 حبات ${ing.name}`;
     if (whole === 1) return `${singular(w)}${tail}`;
     if (whole === 2) return `${dual(singular(w))}${tail}`;
-    return `٣ ${ing.name}`;
+    return `3 ${ing.name}`;
   }
   return ingredientAmount(ing, factor) ? `${ingredientAmount(ing, factor)} ${ing.name}` : ing.name;
 }
