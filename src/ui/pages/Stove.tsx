@@ -28,6 +28,9 @@ import { HealthBadge } from '../components/recipe/parts';
 import { loadTags } from '@/lib/library/tags';
 import { t } from '@/lib/strings';
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { loadLocalIndex } from '../../lib/library/localMatch';
+import { unlockHint } from '../../../functions/_lib/library';
+import type { Context } from '../../lib/recipe-engine/validate';
 import { useRecipes } from '../hooks/useRecipes';
 import { goCook } from '../components/ux2/goCook';
 import { RECIPE_COPY } from '../components/recipe/recipeCopy';
@@ -199,6 +202,22 @@ export default function Stove() {
   const capped = st.results.length >= MAX_DISHES && off + 3 >= n;
   const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended, capped });
   const arrowUi = swapArrow({ state: sw, fail: swapFail });
+  // Ibrahim via main 2026-12-14 (point 1): when the library is dry the line names what to add (up to three things, each one
+  // the last missing item of more than one dish of this meal) instead of only saying «مفيش غير دول».
+  const [addHint, setAddHint] = useState<string | null>(null);
+  useEffect(() => {
+    if (arrowUi.line !== 'libraryEmpty') { setAddHint(null); return; }
+    let alive = true;
+    void (async () => {
+      const idx = await loadLocalIndex().catch(() => null);
+      if (!alive || !idx) return;
+      const sel = (st.lastSelection.length ? st.lastSelection : st.selection).map((x) => ({ key: x.id, role: 'main', nameAr: x.nameAr }));
+      const ctx = { selected: sel, pantryKeys: [], pantryIngredients: [], excluded: [], servings: 2, invent: false, mealType: st.mealType } as unknown as Context;
+      const hint = unlockHint(ctx, idx).map((h) => h.name).filter(Boolean);
+      if (alive && hint.length) setAddHint(hint.join(' أو '));
+    })();
+    return () => { alive = false; };
+  }, [arrowUi.line, st.lastSelection, st.selection, st.mealType]);
   // «ناقصك» was repeated on every card when the cards shared the same missing item; one line above the row says it once
   const missOf = (r: (typeof recipes)[number]) => (missing(r) > 0 ? (r.optionalAdditions ?? []) : null);
   const missList = shownIdx.map((ri) => recipes[ri]!).filter(Boolean).map(missOf);
@@ -633,7 +652,7 @@ export default function Stove() {
       )}
       {sel === null && !swapBusy && !challengeOut && arrowUi.line && (
         <div className="quotaline" role="note" data-testid="swap-line">
-          {arrowUi.line === 'challenge' ? U.results.challenge : arrowUi.line === 'quota' ? U.results.quotaLine : U.results.libraryEmpty}
+          {arrowUi.line === 'challenge' ? U.results.challenge : arrowUi.line === 'quota' ? U.results.quotaLine : addHint ? U.results.addHint(addHint) : U.results.libraryEmpty}
         </div>
       )}
       {sel === null && <div className="bubble">{recipes.length === 1 ? S.stove.bubbleOne : S.stove.bubblePick}</div>}

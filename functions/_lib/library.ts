@@ -688,6 +688,31 @@ export function servePage<T extends LibraryIndexEntry>(list: T[], ctx: Context):
   return out.slice(0, SERVE_LIMIT);
 }
 
+/** Ibrahim via main 2026-12-14 (point 1): when the library has nothing more to show, the line names what to add instead of
+ *  saying «مفيش غير دول». An ingredient qualifies when it is the LAST thing a dish of this meal is missing - adding it makes
+ *  that dish cookable - and only when it opens more than one dish. At most three, most dishes first, so the line stays short. */
+export function unlockHint(ctx: Context, index: LibraryIndexEntry[], limit = 3): { id: string; name: string; dishes: number }[] {
+  const have = haveSet(ctx);
+  const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
+  const tally = new Map<string, number>();
+  for (const e of index) {
+    if (e.dishType === 'dessert' || (e.mealTypes ?? []).includes('pickles' as never)) continue;
+    if (ctx.mealType && mealRankOf(e, ctx.mealType) > 1) continue; // only this meal and its nearest one
+    if (usesPick(e, sel)) continue; // a dish this fridge already answers is not a reason to add anything
+    const miss = missingIds(e, have);
+    if (miss.length !== 1) continue; // one ingredient away: adding it makes the dish cookable now
+    const id = miss[0]!;
+    if (id === ANY_OF_ID) continue; // a group is not one thing to buy
+    tally.set(id, (tally.get(id) ?? 0) + 1);
+  }
+  return [...tally.entries()]
+    .filter(([, n]) => n >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([id, dishes]) => ({ id, name: nameOfId(id), dishes }))
+    .filter((h) => !!h.name);
+}
+
 export function matchLibrary(ctx: Context, index: LibraryIndexEntry[], serveUnreviewed: boolean): LibraryIndexEntry | undefined {
   const have = haveSet(ctx);
   const sel = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key)); // a pantry item alone never makes a match
