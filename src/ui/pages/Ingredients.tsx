@@ -7,6 +7,7 @@ import { TopBar } from '../components/layout/TopBar';
 import { Skeleton } from '../components/ui/Skeleton';
 import { StateView } from '../components/ui/StateView';
 import { ev } from '@/lib/ev';
+import { armTurnstile } from '@/lib/turnstile';
 import { useIngredients } from '../hooks/useIngredients';
 import { normalizeText } from '../../lib/ingredients/normalize';
 import { getById } from '../../lib/ingredients/taxonomy';
@@ -33,6 +34,10 @@ export default function Ingredients() {
     [ing.catalog, query],
   );
   const customs = ing.selection.filter((s) => s.custom && (!query || normalizeText(s.nameAr).includes(query)));
+
+  // main 2026-12-15 (chatevent-01M9XF2QWT0000000000000000): start the robot check while the person is still choosing
+  // ingredients, so «يلا نشوف» finds a token ready instead of waiting after the tap.
+  useEffect(() => { armTurnstile(); }, []);
 
   useEffect(() => {
     if (query) return;

@@ -149,7 +149,9 @@ describe('turnstile token minting', () => {
     expect(api.render.mock.calls.length).toBe(rendersAfterFailure); // no new widget spun up for this tap
   });
 
-  it('a tap during a mint that is still retrying after an earlier failure waits 1s at most', async () => {
+  // main 2026-12-15 (chatevent-01M9XF2QWT0000000000000000): the 900ms short budget is gone with the 5s one. A tap that
+  // lands on a mint already in flight now waits for that check inside the same 25s window, then sends without a token.
+  it('a tap during a mint that is still retrying after an earlier failure waits for the check, then sends without one', async () => {
     const m = await load();
     void m.getTurnstileToken();
     for (let i = 0; i < 80 && m.getTurnstileStats().failed === 0; i++) { await flush(); await vi.advanceTimersByTimeAsync(1_000); }
@@ -161,6 +163,9 @@ describe('turnstile token minting', () => {
     void p.then(() => { done = true; });
     await flush();
     await vi.advanceTimersByTimeAsync(950);
+    await flush();
+    expect(done).toBe(false); // the check is still running: no silent 1s give-up any more
+    await vi.advanceTimersByTimeAsync(26_000);
     await flush();
     expect(done).toBe(true);
     expect(await p).toBeNull();
@@ -188,15 +193,19 @@ describe('turnstile token minting', () => {
     expect(api.render.mock.calls.length).toBe(after); // second failure doubles the backoff: quiet again
   });
 
-  it('a tap never waits longer than the 5s budget for a token (then sends without; server answers 403, no charge)', async () => {
+  // main 2026-12-15 (chatevent-01M9XF2QWT0000000000000000): the old rule was a 5s silent budget before the card. It is
+  // gone: a tap with no ready token starts the check at once and the person gets the card. The outer bound is the 25s
+  // interactive window, after which the request goes out without a token and the server serves the library.
+  // This harness installs no widget API at all, so it covers the "nothing to wait for" case: the tap must resolve to null
+  // instead of hanging. The card's own 25s window is covered in turnstile-tap-prompt.test.ts (the harness that renders a
+  // widget) and by the band asserted in turnstile-timings.test.ts.
+  it('a tap with no token gives up at the 25s cap and sends without one', async () => {
     const m = await load();
     const p = m.getTurnstileToken();
     let done = false;
     void p.then(() => { done = true; });
     await flush();
-    await vi.advanceTimersByTimeAsync(4_000);
-    expect(done).toBe(false);
-    await vi.advanceTimersByTimeAsync(1_500);
+    await vi.advanceTimersByTimeAsync(26_000); // past the 25s cap: never a hang, the request goes out without a token
     expect(done).toBe(true);
     expect(await p).toBeNull();
   });

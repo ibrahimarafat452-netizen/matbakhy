@@ -15,13 +15,10 @@ const INTERACTIVE_TIMEOUT_MS = 25_000; // once Cloudflare asks the person to tap
 // chatevent-01M9XF2QWT0000000000000000). Past this the request goes out without a token and the library answers.
 const PREFETCH_RETRY_MS = 3_000; // one quiet retry after a failed mint, before the 30s backoff starts biting
 const PROMPT_AR = 'سندس محتاجة تتأكد إنك مش روبوت. دوس على المربع هنا';
-const WAIT_BUDGET_MS = 5_000; // longest a tap waits for a token before sending without one: a library answer needs no
-// token, so making everyone stare at the loader for 20s was wrong (manual walk 2026-12-04: 25s to a library result).
-// Without a token the server serves the library and answers 403 for an AI-only request, and that 403 is the retry
-// path the UI already shows, so nothing is lost.
-const SHORT_WAIT_BUDGET_MS = 900; // once a mint has failed on this device, a tap waits this long at most: the widget that
-// just timed out will not answer in the next five seconds either (measured 2026-12-04: «غيّرهم» spent 5.0s waiting on a
-// mint that had already timed out; the request itself answered in 0.9s).
+// main 2026-12-15 (chatevent-01M9XF2QWT0000000000000000): the old 5s silent budget before the card is gone. A tap that
+// finds no token starts the check at once and the card shows the moment Cloudflare needs the person; the whole wait is
+// capped at INTERACTIVE_TIMEOUT_MS, after which the request goes out without a token and the server serves the library.
+// Measured before this change: 6373ms between the tap and the request leaving, against 301ms of server time.
 const MINT_BACKOFF_MS = 30_000; // after a failed mint, stop retrying for this long (doubling up to 5 min), then try again
 const MINT_BACKOFF_MAX_MS = 300_000;
 const SCRIPT_WAIT_MS = 3_000; // script not loaded after this: send without a token (the server decides; library serving does not need one)
@@ -259,32 +256,34 @@ export async function getTurnstileToken(): Promise<string | null> {
   // The last mint failed and the backoff is still running: send now. Waiting again cannot produce a token, and the
   // server serves the library without one.
   if (Date.now() < mintBackoffUntil) return null;
-  const deadline = Date.now() + (lastError ? SHORT_WAIT_BUDGET_MS : WAIT_BUDGET_MS);
   if (!window.turnstile) {
     const loaded = await Promise.race([loadScript().then(() => true, () => false), new Promise<boolean>((r) => setTimeout(() => r(false), SCRIPT_WAIT_MS))]);
     if (!loaded || !window.turnstile) return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null;
   }
-  for (let i = 0; i < 2; i++) {
-    if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
-    const left = deadline - Date.now();
-    if (left <= 0) break;
-    // item 3: a mint started from a tap may show the Arabic card. An in-flight silent prefetch is upgraded in place.
-    promptWanted = true;
-    const m = startMint(true);
-    pendingReveal?.();
-    await Promise.race([m, new Promise<null>((r) => setTimeout(() => r(null), left))]);
-    // the short budget ran out while the card is on screen: the person is tapping it, so wait for the mint itself (<= 90s)
-    // the card is on screen, so the person is the one tapping: wait for the mint itself, but only for
-    // INTERACTIVE_TIMEOUT_MS. A timeout here returns null (the request goes out, the server serves the library)
-    // instead of throwing, which used to land the person on an error screen after 90s of loader (main 2026-12-15).
-    if (challengeLive) {
-      promptWanted = false;
-      try { await m; } catch { /* card timed out: send without a token */ }
-      return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null;
-    }
-    promptWanted = false;
-  }
-  return null;
+  if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return takeReady();
+  // A tap that found no token starts the check at once: the card is allowed, and it appears the moment Cloudflare asks
+  // for the person. One wait, capped at INTERACTIVE_TIMEOUT_MS - past it the request goes out without a token.
+  promptWanted = true;
+  const m = startMint(true);
+  pendingReveal?.();
+  try {
+    await Promise.race([m, new Promise<null>((r) => setTimeout(() => r(null), INTERACTIVE_TIMEOUT_MS))]);
+  } catch { /* the card timed out: send without a token */ }
+  promptWanted = false;
+  return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null;
+}
+
+/** Start the check while the person is still choosing, so the tap finds a token. Safe to call often.
+ *  main 2026-12-15 (chatevent-01M9XF2QWT0000000000000000): the ingredients screen calls this on mount; if the check
+ *  needs a tap, the card shows there, while the person is still picking, instead of on the loading screen after. */
+export function armTurnstile(): void {
+  if (!SITE_KEY || typeof document === 'undefined') return;
+  if (ready && Date.now() - ready.at < TOKEN_TTL_MS) return;
+  if (Date.now() < mintBackoffUntil) return;
+  promptWanted = true;
+  const m = startMint(true);
+  pendingReveal?.();
+  void m.then(() => { promptWanted = false; }, () => { promptWanted = false; });
 }
 
 /** Discard any cached token (the server rejected it) so the next request mints a fresh one. */
@@ -298,8 +297,8 @@ export function resetTurnstile(): void {
 }
 
 /** Read-only timings for tests and diagnostics: how long a robot check may hold a person (main 2026-12-15). */
-export function getTurnstileConfig(): { interactiveTimeoutMs: number; prefetchRetryMs: number; waitBudgetMs: number } {
-  return { interactiveTimeoutMs: INTERACTIVE_TIMEOUT_MS, prefetchRetryMs: PREFETCH_RETRY_MS, waitBudgetMs: WAIT_BUDGET_MS };
+export function getTurnstileConfig(): { interactiveTimeoutMs: number; prefetchRetryMs: number } {
+  return { interactiveTimeoutMs: INTERACTIVE_TIMEOUT_MS, prefetchRetryMs: PREFETCH_RETRY_MS };
 }
 
 export function getTurnstileStats(): { minted: number; failed: number } {
