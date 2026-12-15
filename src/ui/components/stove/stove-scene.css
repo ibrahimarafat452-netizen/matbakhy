@@ -221,6 +221,10 @@
 /* main 2026-12-05: the chip row is three lines tall on every card, and the chip may use all three - no «…». A chip
    longer than three lines is a copy problem, solved where the copy is built (three items, then «وغيرها»). */
 .stove-stage .dish .meta{margin-top:auto;min-height:53px;width:100%;display:flex;align-items:center;justify-content:center}
+/* Ibrahim via main 2026-12-15: an empty chip slot is 53px of dead air at the card's floor - measured on the live stove,
+   .meta had 0 children and still held 53px of a 210px card. When there is no chip to show, the slot collapses and the
+   card hugs its own content; the JS row equaliser still keeps the three cards level. */
+.stove-stage .dish .meta:empty{min-height:0;margin-top:0}
 .stove-stage .dish .miss{align-self:stretch;margin-top:0;
   max-width:100%;box-sizing:border-box;padding:2px 4px;border-radius:10px;background:#F6D9AE;border:1.5px solid #C8561E;color:#7a3d12;
   font-size:10.5px;font-weight:800;line-height:1.45;text-align:center;
