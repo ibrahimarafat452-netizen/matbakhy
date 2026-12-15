@@ -10,7 +10,10 @@
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 const SCRIPT_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 const ATTEMPT_TIMEOUT_MS = 20_000; // one widget attempt (non-interactive)
-const INTERACTIVE_TIMEOUT_MS = 90_000; // once Cloudflare asks the person to tap, give them time
+const INTERACTIVE_TIMEOUT_MS = 25_000; // once Cloudflare asks the person to tap, give them time to tap. Was 90_000:
+// a card the person did not notice held the loader for a minute and a half with no way out (main 2026-12-15,
+// chatevent-01M9XF2QWT0000000000000000). Past this the request goes out without a token and the library answers.
+const PREFETCH_RETRY_MS = 3_000; // one quiet retry after a failed mint, before the 30s backoff starts biting
 const PROMPT_AR = 'سندس محتاجة تتأكد إنك مش روبوت. دوس على المربع هنا';
 const WAIT_BUDGET_MS = 5_000; // longest a tap waits for a token before sending without one: a library answer needs no
 // token, so making everyone stare at the loader for 20s was wrong (manual walk 2026-12-04: 25s to a library result).
@@ -177,6 +180,8 @@ let backoffStep = 0;
 /** Counters for the diagnostics hook (see getTurnstileStats); never sent anywhere automatically. */
 const stats = { minted: 0, failed: 0 };
 
+let prefetchRetryTimer: ReturnType<typeof setTimeout> | null = null;
+
 function startMint(allowPrompt = false): Promise<string | null> {
   if (!inflightMint) {
     inflightMint = mint(allowPrompt)
@@ -191,6 +196,15 @@ function startMint(allowPrompt = false): Promise<string | null> {
           stats.failed += 1;
           backoffStep = Math.min(backoffStep + 1, 5);
           mintBackoffUntil = Date.now() + Math.min(MINT_BACKOFF_MS * 2 ** (backoffStep - 1), MINT_BACKOFF_MAX_MS);
+          // One quiet retry before the backoff bites: a widget that failed once often answers on the next render, and the
+          // person should not be the one who discovers that. Only the first failure of a run retries (main 2026-12-15).
+          if (backoffStep === 1 && !prefetchRetryTimer) {
+            prefetchRetryTimer = setTimeout(() => {
+              prefetchRetryTimer = null;
+              mintBackoffUntil = 0;
+              void startMint(false);
+            }, PREFETCH_RETRY_MS);
+          }
         }
         return t;
       })
@@ -260,7 +274,14 @@ export async function getTurnstileToken(): Promise<string | null> {
     pendingReveal?.();
     await Promise.race([m, new Promise<null>((r) => setTimeout(() => r(null), left))]);
     // the short budget ran out while the card is on screen: the person is tapping it, so wait for the mint itself (<= 90s)
-    if (challengeLive) { await m; promptWanted = false; return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null; }
+    // the card is on screen, so the person is the one tapping: wait for the mint itself, but only for
+    // INTERACTIVE_TIMEOUT_MS. A timeout here returns null (the request goes out, the server serves the library)
+    // instead of throwing, which used to land the person on an error screen after 90s of loader (main 2026-12-15).
+    if (challengeLive) {
+      promptWanted = false;
+      try { await m; } catch { /* card timed out: send without a token */ }
+      return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null;
+    }
     promptWanted = false;
   }
   return null;
@@ -269,6 +290,16 @@ export async function getTurnstileToken(): Promise<string | null> {
 /** Discard any cached token (the server rejected it) so the next request mints a fresh one. */
 export function resetTurnstile(): void {
   ready = null;
+  // A retry from the UI has to really mint. Without clearing these the 30s+ backoff answered «حاول تاني» with null
+  // instantly, so the button looked broken (main 2026-12-15).
+  mintBackoffUntil = 0;
+  lastError = null;
+  if (prefetchRetryTimer) { clearTimeout(prefetchRetryTimer); prefetchRetryTimer = null; }
+}
+
+/** Read-only timings for tests and diagnostics: how long a robot check may hold a person (main 2026-12-15). */
+export function getTurnstileConfig(): { interactiveTimeoutMs: number; prefetchRetryMs: number; waitBudgetMs: number } {
+  return { interactiveTimeoutMs: INTERACTIVE_TIMEOUT_MS, prefetchRetryMs: PREFETCH_RETRY_MS, waitBudgetMs: WAIT_BUDGET_MS };
 }
 
 export function getTurnstileStats(): { minted: number; failed: number } {

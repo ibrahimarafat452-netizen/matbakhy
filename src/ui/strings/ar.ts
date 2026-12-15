@@ -40,7 +40,7 @@ export const S = {
     remove: (n: string) => `شيل ${n}`, noResults: 'مفيش مكون بالاسم ده', noResultsHint: 'تقدر تضيفه بنفسك من تحت.', added: (n: string) => `ضفنا ${n}`,
     categories: { vegetables: 'خضار', protein: 'بروتين', carbs: 'نشويات', dairy: 'ألبان', extras: 'إضافات' },
   },
-  loading: { title: 'جاري تحضير الأكلة', cancel: 'إلغاء', msgs: ['بنفتش في مكوناتك…', 'بنقلّب في الوصفات…', 'الطاسة على النار…'] },
+  loading: { title: 'جاري تحضير الأكلة', cancel: 'إلغاء', verify: 'سندس محتاجة تتأكد إنك مش روبوت. دوس على المربع اللي تحت', msgs: ['بنفتش في مكوناتك…', 'بنقلّب في الوصفات…', 'الطاسة على النار…'] },
   results: {
     title: 'اقتراحات النهارده', closestTitle: 'أقرب اختيارات ليك', another: 'اقترح غيرهم', changeIngredients: 'غيّر المكونات', changeServings: 'عدد الأفراد',
     swap: 'بدّلها', matchFull: 'بالمكونات اللي عندك', matchPartial: 'محتاجة إضافة بسيطة', shopping: 'محتاجة تسوق', fullWhy: 'كل المكونات الأساسية موجودة عندك.',

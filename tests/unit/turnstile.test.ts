@@ -85,6 +85,10 @@ describe('turnstile token minting', () => {
     for (let i = 0; i < 8; i++) { await flush(); await vi.advanceTimersByTimeAsync(13_000); }
     expect(await p).toBeNull();
     expect(api.render.mock.calls.length).toBeGreaterThanOrEqual(3);
+    // main 2026-12-15: the app now retries a failed mint once in the background, so a retry widget can still be mounted
+    // when the loop ends. Let it run its attempts out, then require that every widget was removed (no leak).
+    await vi.advanceTimersByTimeAsync(65_000);
+    await flush();
     expect(api.remove.mock.calls.length).toBe(api.render.mock.calls.length); // no leaked widgets
   });
 
@@ -162,7 +166,9 @@ describe('turnstile token minting', () => {
     expect(await p).toBeNull();
   });
 
-  it('prefetch stays quiet during the backoff and tries again once it has passed', async () => {
+  // main 2026-12-15 (chatevent-01M9XF2QWT0000000000000000): a failed mint now gets one quiet retry of its own, 3s later,
+  // so the person is not the one who discovers the failure. The backoff still holds after that second failure.
+  it('retries a failed mint once on its own, then stays quiet during the backoff', async () => {
     const m = await load();
     void m.getTurnstileToken();
     for (let i = 0; i < 80 && m.getTurnstileStats().failed === 0; i++) { await flush(); await vi.advanceTimersByTimeAsync(1_000); }
@@ -171,10 +177,15 @@ describe('turnstile token minting', () => {
     m.prefetchTurnstile();
     await flush();
     expect(api.render.mock.calls.length).toBe(before); // backed off
-    await vi.advanceTimersByTimeAsync(31_000);
+    await vi.advanceTimersByTimeAsync(3_500);
+    await flush();
+    expect(api.render.mock.calls.length).toBe(before + 1); // the one quiet retry
+    for (let i = 0; i < 80 && m.getTurnstileStats().failed === 1; i++) { await flush(); await vi.advanceTimersByTimeAsync(1_000); }
+    expect(m.getTurnstileStats().failed).toBe(2);
+    const after = api.render.mock.calls.length;
     m.prefetchTurnstile();
     await flush();
-    expect(api.render.mock.calls.length).toBe(before + 1); // tried again after the backoff
+    expect(api.render.mock.calls.length).toBe(after); // second failure doubles the backoff: quiet again
   });
 
   it('a tap never waits longer than the 5s budget for a token (then sends without; server answers 403, no charge)', async () => {
