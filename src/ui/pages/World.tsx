@@ -123,6 +123,11 @@ export default function World() {
   };
   const camS = CAMS[cam];
   const anchor = pointPx(SHAMSHON_ANCHOR.x, SHAMSHON_ANCHOR.y, geom);
+  // Ibrahim via main 2026-12-15: on the home screen her hair touched the bottom of the «عشاء» chip (measured 6.7px at
+  // 390x844, and tighter on his phone). She drops 16px on the home screen only - the stove, the fridge and the daftar place
+  // her with their own CSS, so nothing else moves. The speech bubble rides with her so it keeps its place above her head.
+  const HOME_MASCOT_DROP = 16;
+  const mascotTop = cam === 'home' ? anchor.top + HOME_MASCOT_DROP : anchor.top;
   const credit = pointPx(CREDIT_ANCHOR.x, CREDIT_ANCHOR.y, geom);
   const board = rectPx(HOT.board, geom);
   const shelf = rectPx(HOT_SHELF, geom);
@@ -160,9 +165,9 @@ export default function World() {
 
       <Lighting geom={geom} />
 
-      <img className="shamsoon" style={{ left: anchor.left, top: anchor.top }} alt="" draggable={false}
+      <img className="shamsoon" style={{ left: anchor.left, top: mascotTop }} alt="" draggable={false}
         src={cheer ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/wave.webp'} />
-      {bubble && cam === 'home' && <div className="bubble" style={{ left: Math.max(8, Math.min(anchor.left + 36, geom.vw - 208)), top: anchor.top - 74 }} aria-live="polite">{bubble}</div>}
+      {bubble && cam === 'home' && <div className="bubble" style={{ left: Math.max(8, Math.min(anchor.left + 36, geom.vw - 208)), top: mascotTop - 74 }} aria-live="polite">{bubble}</div>}
 
       {intro > 0 && (
         <>
