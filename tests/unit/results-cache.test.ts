@@ -72,3 +72,21 @@ describe('the stored answer', () => {
     expect(readCachedResults(k)).toBeNull();
   });
 });
+
+describe('the build fingerprint is read once per page load', () => {
+  it('does not change when the app adds a stylesheet after boot', async () => {
+    const { buildFingerprint, resetBuildFingerprint } = await import('../../src/ui/lib/resultsCache');
+    resetBuildFingerprint();
+    let urls = ['/assets/index-aaa.js', '/assets/index-bbb.css'];
+    (globalThis as { document?: unknown }).document = {
+      querySelectorAll: () => urls.map((u) => ({ src: u, href: u })),
+    };
+    const first = buildFingerprint();
+    expect(first).not.toBe('');
+    urls = [...urls, '/assets/fonts-late.css']; // what the app does after boot
+    expect(buildFingerprint()).toBe(first);
+    resetBuildFingerprint();
+    expect(buildFingerprint()).not.toBe(first);
+    delete (globalThis as { document?: unknown }).document;
+  });
+});

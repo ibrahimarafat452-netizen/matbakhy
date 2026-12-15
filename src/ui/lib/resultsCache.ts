@@ -26,16 +26,24 @@ export const cairoDayOf = (now: Date): string =>
 
 /** A fingerprint of the running build: the hashed asset URLs in the document. A deploy changes them, so a cached page can
  *  never outlive the data it was computed from. Empty where there is no document (tests, SSR) - the day still bounds it. */
+let fingerprint: string | null = null;
+/** Computed ONCE per page load. Measured 2026-12-15: computing it per request let a stylesheet the app adds after boot
+ *  change the number between two openings, which turned the same fridge into a different key and cost a second request -
+ *  the first version of this cache missed exactly once for that reason. */
 export const buildFingerprint = (): string => {
-  if (typeof document === 'undefined') return '';
+  if (fingerprint !== null) return fingerprint;
+  if (typeof document === 'undefined') return (fingerprint = '');
   const urls = [...document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>('script[src],link[rel="stylesheet"][href]')]
-    .map((e) => (e instanceof HTMLScriptElement ? e.src : (e as HTMLLinkElement).href))
+    .map((e) => (e as HTMLScriptElement).src || (e as HTMLLinkElement).href)
     .join('|');
   // a small, stable number is enough: this is a change detector, not a checksum anyone verifies
   let h = 0;
   for (let i = 0; i < urls.length; i++) h = (h * 31 + urls.charCodeAt(i)) >>> 0;
-  return h.toString(36);
+  return (fingerprint = h.toString(36));
 };
+
+/** Test helper: forget the memoised fingerprint so a test can stub a different document. */
+export const resetBuildFingerprint = (): void => { fingerprint = null; };
 
 /** The part of the request that decides the answer, in one stable string. Two calls with the same key must get the same
  *  three dishes, so everything that changes the server's choice is in here - and nothing that does not (recent names, the
