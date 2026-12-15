@@ -133,6 +133,8 @@ function attempt(api: TurnstileApi, allowPrompt: boolean): Promise<string> {
         el.prepend(msg);
       }
     forceReveal = reveal;
+    // the caller asked for the card before this widget existed: show it now that there is something to show
+    if (promptWanted) reveal();
     };
     try {
       widgetId = api.render(el, {
