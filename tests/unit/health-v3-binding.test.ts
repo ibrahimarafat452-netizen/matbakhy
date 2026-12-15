@@ -25,10 +25,12 @@ describe('the classification v3 is bound to every one of the 637 dishes', () => 
   });
 
   // 2026-12-12: the three foreign dishes left the library, so conditional is 385 (recounted from src/data/health.json).
-  it('counts the three verdicts the owner was given: 181 healthy, 385 conditional, 71 unhealthy', () => {
+  // 2026-12-15 (Ibrahim, via main): 27 dishes that break a sodium/fat/sugar limit moved from healthy to conditional, so the
+  // split is 154 / 412 / 71. The counts changed by the owner's decision, not by the code.
+  it('counts the three verdicts the owner was given: 154 healthy, 412 conditional, 71 unhealthy', () => {
     const c = { healthy: 0, conditional: 0, unhealthy: 0 };
     for (const d of Object.values(DISHES)) c[d.v as keyof typeof c] += 1;
-    expect(c).toEqual({ healthy: 181, conditional: 385, unhealthy: 71 });
+    expect(c).toEqual({ healthy: 154, conditional: 412, unhealthy: 71 });
   });
 
   it('attaches the condition codes, and every code it uses is one of the 21 reviewed ones', () => {
@@ -43,7 +45,7 @@ describe('the classification v3 is bound to every one of the 637 dishes', () => 
       }
       if (d.v === 'conditional') expect((d.c ?? []).length, id).toBeGreaterThan(0);
     }
-    expect(withCodes).toBe(385);
+    expect(withCodes).toBe(412);
   });
 
   it('the served tags file carries the same verdict and the same reviewed words', () => {
