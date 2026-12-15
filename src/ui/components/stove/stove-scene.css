@@ -74,12 +74,11 @@
    a quiet label on a 104px card. The selector carries three classes so it wins over the shared pill's own utility classes. */
 .stove-stage .dish .stove-badge{margin-top:4px;font-size:10.5px;font-weight:800;line-height:1.3;padding:1px 8px;gap:0;
   border-radius:999px;white-space:nowrap}
-.stove-stage .dish .nm{font-size:12.5px;font-weight:800;color:#5a3410;width:100%;display:-webkit-box;
-  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;
-  /* Ibrahim 2026-12-07: two lines, then the ellipsis - the card height is fixed by the name, not by the dish's title.
-     This replaces the 2026-12-05 rule (three lines, then a four-line name dropped a type step).
-     The 1px inline padding is not cosmetic: with overflow:hidden the glyph's own side bearing was clipped, which is why
-     the edges of «زبدة» looked eaten. */
+.stove-stage .dish .nm{font-size:12.5px;font-weight:800;color:#5a3410;width:100%;display:block;
+  /* Ibrahim via main 2026-12-15: a long dish name shows in full on its card, never cut with dots. This replaces the
+     2026-12-07 two-line clamp: the name takes every line it needs, the row equalises to its tallest card in JS, and the
+     same JS grows a card whose text would reach past its floor - so nothing is cut and the three cards stay level.
+     The 1px inline padding stays: the glyph's own side bearing is why the edges of «زبدة» looked eaten. */
   line-height:1.3;padding:0 1px;
   /* owner 2026-12-05 (photo of the live screen): a line must never leave its card - a title with no space to break on
      wraps inside the box instead of running over the border */

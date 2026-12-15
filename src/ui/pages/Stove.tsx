@@ -415,8 +415,10 @@ export default function Stove() {
         const strips = [...stage.querySelectorAll<HTMLElement>('.lines')];
         const floor = strips.reduce((m, el) => Math.max(m, el.getBoundingClientRect().bottom), 0);
         const top = Math.min(...cards.map((c) => c.getBoundingClientRect().top));
-        // 6px covers the card's own 5px bob, so the row never touches the band at the top of its float
-        stage.style.setProperty('--cardshift', `${Math.max(0, Math.round(floor + 6 - top))}px`);
+        // 6px covers the card's own 5px bob, so the row never touches the band at the top of its float.
+        // Ibrahim via main 2026-12-15: 14px instead of 6, so the row has clean air under the filter chips instead of
+        // sitting on them; the 5px bob is inside the 14 and still never crosses the band.
+        stage.style.setProperty('--cardshift', `${Math.max(0, Math.round(floor + 14 - top))}px`);
       }
     };
     fit();
