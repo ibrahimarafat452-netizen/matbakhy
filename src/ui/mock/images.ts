@@ -65,6 +65,9 @@ export const ART_CLASS_BY_ID: Record<string, ArtClass> = {
  *  Art batch 11 (2026-12-06): each of the 35 now has its own drawing (dish-type-<class>-1.webp), so these entries point at
  *  the real class instead of a fixture. */
 Object.assign(ART_CLASS_BY_ID, {
+  /* Ibrahim via main 2026-12-15: on the stove row «عجة» and «طماطم بالبيض» showed two near-identical round omelettes,
+     and the tomato one had no tomato in it. hm-039 gets the drawn baladi-egg-with-tomato class, which is the dish. */
+  'hm-039': 'baladi-egg-tomato',
   'eg-582': 'zucchini-shakshuka-baked',
   'eg-583': 'oats-yogurt-apple',
   'eg-584': 'foul-spinach',

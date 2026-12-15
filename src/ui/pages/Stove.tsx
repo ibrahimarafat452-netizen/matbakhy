@@ -1,4 +1,5 @@
 import { prefsReset } from '../components/ux2/journey';
+import { arNum } from '../strings/ar';
 import { UX2, WORLD } from '../components/world/worldFlag';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -438,7 +439,7 @@ export default function Stove() {
   const activeFilters = (['healthy', 'quick', 'economy'] as const).filter((k) => !!st.prefs[k]).length;
   // one filter on: the button says its name; two or more: it says how many. No filter: «الفلتر».
   const activeKeys = (['healthy', 'quick', 'economy'] as const).filter((k) => !!st.prefs[k]);
-  const filterName = activeKeys.length === 1 && activeKeys[0] ? CHIP_LABEL[activeKeys[0]] : activeKeys.length > 1 ? `${U.stove.filter} (${activeKeys.length.toLocaleString('ar-EG')})` : null;
+  const filterName = activeKeys.length === 1 && activeKeys[0] ? CHIP_LABEL[activeKeys[0]] : activeKeys.length > 1 ? `${U.stove.filter} (${arNum(activeKeys.length)})` : null;
   return (
     <div ref={stageRef} className={cls} role="region" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
       <div className="artwrap">
@@ -590,7 +591,7 @@ export default function Stove() {
                   the list carried its own 42vh scroller inside the scrolling sheet and three rows could not be reached at all;
                   with that cap gone (see .ingList in stove-scene.css) every row the number names is reachable, and the number is
                   also the only sign that there are rows below the fold. */}
-              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
+              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${arNum(recipe.ingredients.length)})`}</span>
               <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${ingOpen ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
             </button>
           )}

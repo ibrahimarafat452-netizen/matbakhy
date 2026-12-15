@@ -2,7 +2,10 @@
 import { appConfig } from '@/app/config';
 
 /** Arabic-Indic digits for counts (main 2026-12-05): «٣ أفراد»، «٣٥ دقيقة». */
-export const arNum = (n: number): string => n.toLocaleString('ar-EG');
+/* Ibrahim via main 2026-12-15: the Arabic-Indic digits are mapped here by hand, not left to toLocaleString('ar-EG').
+   The old call depends on the browser's own ICU data, which is not guaranteed to give ٠١٢٣ on every phone; this
+   one gives the same digits everywhere, so a time can never appear in Latin numerals on one card and Arabic on the next. */
+export const arNum = (n: number): string => String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]!);
 /** «قطعة» for a dish sold by the piece, «فرد» for the rest (item 9). */
 export const pieceLabel = (n: number): string => (n === 1 ? 'قطعة واحدة' : n === 2 ? 'قطعتين' : `${arNum(n)} ${n <= 10 ? 'قطع' : 'قطعة'}`);
 
@@ -93,7 +96,7 @@ export const S = {
   fridge: {
     title: 'التلاجة', introBubble: 'أهلاً! اختار وجبتك الأول', mealTitle: 'النهارده نطبخ إيه؟',
     openBubble: 'قلّب في التلاجة!', kitchenAsk: 'إيه اللي عندك في المطبخ؟', scrollHint: 'في مكونات تحت ⬇', countSuffix: 'مختارين', pickedCount: (n: number) => (n === 0 ? 'اختار مكوناتك' : n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n} مكونات` : `${n} مكون`), catTitle: 'التصنيفات', catAll: 'الكل', catProtein: 'بروتين', catVeg: 'خضار', catCarbs: 'نشويات', catDairy: 'ألبان وجبن', catExtras: 'إضافات', // main 2026-12-05: Arabic-Indic digits here too, like the world chips (٣ مكونات), same 1 / 2 / 3-10 / 11+ forms
-    catCount: (n: number) => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${n.toLocaleString('ar-EG')} مكونات` : `${n.toLocaleString('ar-EG')} مكون`),
+    catCount: (n: number) => (n === 1 ? 'مكون واحد' : n === 2 ? 'مكونين' : n <= 10 ? `${arNum(n)} مكونات` : `${arNum(n)} مكون`),
     picked: 'اختيار حلو!', next: 'كمّل ⬅', sheetTitle: 'آخر حاجة ونبدأ',
     servingsQ: 'هتطبخ لكام فرد؟', servingsUnit: 'أفراد', fewer: 'قلّل', more: 'زوّد',
     prefQ: 'عندك تفضيل؟', prefAny: 'أي حاجة', prefBudget: 'اقتصادية', go: 'يلا نشوف هنعمل إيه', barGo: 'كمّل',
@@ -101,7 +104,7 @@ export const S = {
   stove: {
     title: 'البوتاجاز', context: (meal: string, n: number) => `${meal} · ${n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : n <= 10 ? `${arNum(n)} أفراد` : `${arNum(n)} فرد`}`, back: '↩ التلاجة',
     bubblePick: 'اختار حلتك!', bubbleOne: 'دوس على الكارت وابدأ!', okAll: 'كل مكوناتك موجودة', missOne: 'ناقصك مكون واحد',
-    summary: (steps: number, full: boolean | null) => { const ar = steps.toLocaleString('ar-EG'); return full === null ? `${ar} خطوات` : `${ar} خطوات · ${full ? 'كل مكوناتك موجودة' : 'ناقصك مكون واحد'}`; },
+    summary: (steps: number, full: boolean | null) => { const ar = arNum(steps); return full === null ? `${ar} خطوات` : `${ar} خطوات · ${full ? 'كل مكوناتك موجودة' : 'ناقصك مكون واحد'}`; },
     showSteps: 'شوف الخطوات', cook: 'يلا نطبخها',
     step: (i: number, m: number) => `الخطوة ${i} من ${m}`, prev: 'اللي قبلها', next: 'الخطوة اللي بعدها ⬅',
     finish: 'خلّصنا، بالهنا والشفا',
