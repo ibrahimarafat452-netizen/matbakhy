@@ -464,7 +464,7 @@ export default function Stove() {
         <div className="lines stovefilters" id="stove-filters" role="group" aria-label={U.stove.filter}>
           {CHIP_KEYS.map((k) => (
             <button key={k} type="button" className={`pref${st.prefs[k] ? ' on' : ''}`} aria-pressed={!!st.prefs[k]}
-              onClick={() => st.set({ prefs: { ...st.prefs, [k]: !st.prefs[k] } })}>{CHIP_LABEL[k]}</button>
+              onClick={() => { st.set({ prefs: { ...st.prefs, [k]: !st.prefs[k] } }); setFiltersOpen(false); }}>{CHIP_LABEL[k]}</button>
           ))}
         </div>
       )}
