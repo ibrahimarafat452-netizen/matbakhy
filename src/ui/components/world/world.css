@@ -39,3 +39,8 @@
 .ctx-chip{min-height:44px;padding:0 14px;border-radius:999px;border:2.5px solid #E3B96B;background:#FFF8EC;font:inherit;font-size:13.5px;font-weight:700;color:#7a3d12;box-shadow:0 3px 10px rgba(90,45,8,.25);cursor:pointer;display:inline-flex;align-items:center}
 .ctx-chip.static{cursor:default}
 @media (prefers-reduced-motion:reduce){.world .artwrap{transition:opacity .3s}.world .shamsoon,.world .bubble,.world.glow .hot.pulse .hint{animation:none}}
+
+/* Ibrahim via main 2026-12-15: on a 360x640 phone there is not enough room under the «عشاء» chip for the 108px figure to
+   clear it and stay on screen, so she is drawn a little smaller there. The drop is measured in JS from her real height, so
+   it follows this width on its own. */
+@media (max-height:700px){.world .shamsoon{width:92px}}
