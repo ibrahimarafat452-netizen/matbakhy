@@ -12,6 +12,10 @@ export const sizeOf = (t: Trail): number => t.sizes?.[t.at] ?? 3;
 /** true while the cook is standing on the Sundus page, which grows by one plate per press instead of turning a page. */
 export const onSundusPage = (t: Trail): boolean => (t.sundus ?? []).includes(t.at);
 export const canBack = (t: Trail): boolean => t.at > 0;
+/** Ibrahim via main 2026-12-15: a press made after walking back returns to the page already in memory, and asks the server
+ *  for nothing. Before this the press spent a generation and stayed where it was, so the Sundus page the cook had just
+ *  left could not be reached again at all. */
+export const canWalkForward = (t: Trail): boolean => t.at < t.pages.length - 1;
 
 /** Move to `next`. If the cook walked back first, moving forward returns to the group already in memory instead of asking
  *  the server again, and nothing is appended twice. Every group is kept: the trail never drops the oldest one, because a

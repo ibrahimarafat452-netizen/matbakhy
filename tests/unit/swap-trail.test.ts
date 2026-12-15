@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { back, canBack, forward, grow, onSundusPage, pageOf, sizeOf, startTrail } from '@/ui/pages/swapTrail';
+import { back, canBack, canWalkForward, forward, grow, onSundusPage, pageOf, sizeOf, startTrail } from '@/ui/pages/swapTrail';
 
 // main 2026-12-06 (Ibrahim's spec, via main): one arrow forward, one arrow back through the last five groups, no counter.
 describe('the stove page trail', () => {
@@ -81,6 +81,19 @@ describe('the Sundus page in the trail', () => {
     expect(pageOf(t)).toBe(15);
     expect(sizeOf(t)).toBe(2);
     expect(onSundusPage(t)).toBe(true);
+  });
+
+  // Ibrahim via main 2026-12-15: measured on the preview, a forward press after walking back spent a generation and left the
+  // cook on the page she had walked back from. The trail already held the answer; the press has to ask it first.
+  it('a press made after walking back knows the next page is in memory, so it spends nothing', () => {
+    let t = grow(forward(startTrail(), 15, 1, true));
+    expect(canWalkForward(t)).toBe(false);
+    t = back(t)!;
+    expect(canWalkForward(t)).toBe(true);
+    t = forward(t, 0);
+    expect(pageOf(t)).toBe(15);
+    expect(onSundusPage(t)).toBe(true);
+    expect(canWalkForward(t)).toBe(false);
   });
 
   it('a library page still reads as three, and an old trail without sizes does too', () => {

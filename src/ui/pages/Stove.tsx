@@ -16,7 +16,7 @@ import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
 import { MAX_DISHES, nextPress, swapArrow, swapState, type SwapFail } from './swapRow';
-import { back as trailBack, canBack, forward, grow, onSundusPage, pageOf, sizeOf, startTrail } from './swapTrail';
+import { back as trailBack, canBack, canWalkForward, forward, grow, onSundusPage, pageOf, sizeOf, startTrail } from './swapTrail';
 import { useQuota } from '../hooks/useQuota';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
@@ -236,6 +236,8 @@ export default function Stove() {
     // the last three cards instead of appending a sixteenth, so five pages stay five pages and the button still works.
     // Ibrahim via main 2026-12-15: standing on the Sundus page, a press adds one more plate beside the ones already
     // there (one, then two, then three) and spends one of the day's three generations. Nothing here turns a page.
+    // a page the cook walked back from is already in memory: moving forward again returns to it and costs nothing
+    if (canWalkForward(trail)) { setTrail((t) => forward(t, 0)); return; }
     if (sundusPage) {
       if (size >= 3) return;
       busyRef.current = true;
