@@ -57,7 +57,8 @@ const IW = 822, IH = 1233;
 /** The dish name on a stove card: two lines at 12.5px, and a name longer than that ends on an ellipsis (Ibrahim via main
  *  2026-12-07, approved mock-up). That keeps the three cards one height whatever the name length. It replaces the earlier
  *  rule where the name took every line it needed and a four-line name dropped a type step. The full name is never lost:
- *  the dish page and the pot sheet print it whole. */
+ *  the dish page and the pot sheet print it whole. b3c47d5 (2026-12-15 03:59) took the clamp off the CSS for a few hours;
+ *  Ibrahim via main 2026-12-15 put it back - «الاسم الطويل بيتقصّر بنقط», and he had not asked for the change. */
 function CardName({ text }: { text: string }) {
   return <div className="nmwrap"><div className="nm">{text}</div></div>;
 }
@@ -455,7 +456,15 @@ export default function Stove() {
       if (stage) {
         stage.style.setProperty('--cardshift', '0px');
         const strips = [...stage.querySelectorAll<HTMLElement>('.lines')];
-        const floor = strips.reduce((m, el) => Math.max(m, el.getBoundingClientRect().bottom), 0);
+        // Ibrahim via main 2026-12-15 (voice, on his phone): the chips row is part of the band too, not only the note
+        // strips. His phone renders the row larger than the emulator, the row grew, and the card tops rode up over it -
+        // he circled a card-shaped cover sitting on the chips. The topbar's own bottom is in the floor now, so no card
+        // can cross that row at any text size, and a wrapped row pushes the cards down instead of being covered.
+        const topbar = stage.querySelector<HTMLElement>('.topbar');
+        const floor = Math.max(
+          strips.reduce((m, el) => Math.max(m, el.getBoundingClientRect().bottom), 0),
+          topbar ? topbar.getBoundingClientRect().bottom : 0,
+        );
         const top = Math.min(...cards.map((c) => c.getBoundingClientRect().top));
         // 6px covers the card's own 5px bob, so the row never touches the band at the top of its float.
         // Ibrahim via main 2026-12-15: 14px instead of 6, so the row has clean air under the filter chips instead of

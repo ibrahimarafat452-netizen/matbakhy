@@ -23,11 +23,16 @@
 @keyframes stove-rise{0%{transform:translateY(0) scale(.7);opacity:0}
   25%{opacity:.9}100%{transform:translateY(-85px) scale(2.1);opacity:0}}
 
-.stove-stage .topbar{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:8px;
-  justify-content:space-between;align-items:center;z-index:7}
+.stove-stage .topbar{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:8px;
+  /* Ibrahim via main 2026-12-15 (voice, on his phone): the row of chips ran past the screen edge - «التلاجة» was cut on
+     the left - because three chips at the phone's own text size do not fit the 282px the gear leaves. The row wraps now
+     instead of overflowing, and the safe-area inset keeps it out from under the browser's own bar. */
+  flex-wrap:wrap;row-gap:6px;justify-content:space-between;align-items:center;z-index:7}
 .stove-stage .tag{background:#FFF8EC;border:2.5px solid #E3B96B;border-radius:999px;
   padding:6px 14px;font:inherit;font-size:13.5px;font-weight:700;color:#7a3d12;
-  box-shadow:0 3px 10px rgba(90,45,8,.25);cursor:pointer;min-height:44px}
+  /* a chip keeps its whole word (never cut mid-word) and never grows past the row: it shrinks to its text and the row
+     wraps around it (Ibrahim via main 2026-12-15) */
+  box-shadow:0 3px 10px rgba(90,45,8,.25);cursor:pointer;min-height:44px;min-width:0;flex:0 1 auto;white-space:nowrap}
 .stove-stage .tag.plain{cursor:default}
 
 /* dish cards floating above pots */
@@ -78,10 +83,11 @@
    a quiet label on a 104px card. The selector carries three classes so it wins over the shared pill's own utility classes. */
 .stove-stage .dish .stove-badge{margin-top:4px;font-size:10.5px;font-weight:800;line-height:1.3;padding:1px 8px;gap:0;
   border-radius:999px;white-space:nowrap}
-.stove-stage .dish .nm{font-size:12.5px;font-weight:800;color:#5a3410;width:100%;display:block;
-  /* Ibrahim via main 2026-12-15: a long dish name shows in full on its card, never cut with dots. This replaces the
-     2026-12-07 two-line clamp: the name takes every line it needs, the row equalises to its tallest card in JS, and the
-     same JS grows a card whose text would reach past its floor - so nothing is cut and the three cards stay level.
+.stove-stage .dish .nm{font-size:12.5px;font-weight:800;color:#5a3410;width:100%;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;
+  /* Ibrahim via main 2026-12-15 (on his phone, after seeing it live): the long name goes back to what it was - two lines
+     at 12.5px and then dots. b3c47d5 (2026-12-15 03:59) had taken the clamp off, and the name then took every line it
+     needed and made the card taller. The full name is never lost: the dish page and the pot sheet print it whole.
      The 1px inline padding stays: the glyph's own side bearing is why the edges of «زبدة» looked eaten. */
   line-height:1.3;padding:0 1px;
   /* owner 2026-12-05 (photo of the live screen): a line must never leave its card - a title with no space to break on
