@@ -587,7 +587,7 @@ export default function Stove() {
               content it controls opens directly underneath it, in place. It used to live in the footer, so its list opened
               above it and off the top of the body while the pill stayed put. Same classes and attributes as the spread pill,
               so the two can never drift. */}
-          {UX2 && ings.length > 0 && (
+          {UX2 && (
             <button type="button" ref={ingBtn} className={`spreadToggle${ingOpen ? ' on' : ''}`} aria-expanded={ingOpen} aria-controls="dish-ings"
               onClick={() => setIngOpen((o) => {
                 const next = !o;
@@ -603,7 +603,7 @@ export default function Stove() {
                   the list carried its own 42vh scroller inside the scrolling sheet and three rows could not be reached at all;
                   with that cap gone (see .ingList in stove-scene.css) every row the number names is reachable, and the number is
                   also the only sign that there are rows below the fold. */}
-              <span key={ings.length}>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${ings.length.toLocaleString('ar-EG')})`}</span>
+              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${ings.length.toLocaleString('ar-EG')})`}</span>
               <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${ingOpen ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
             </button>
           )}
