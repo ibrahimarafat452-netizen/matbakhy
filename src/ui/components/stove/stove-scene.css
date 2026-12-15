@@ -56,9 +56,9 @@
 @keyframes stove-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .stove-stage .dish:active{transform:scale(.94)}
 /* Ibrahim via main 2026-12-15 (7:17 PM): the drawing is the biggest thing on the card, so it takes the growth first -
-   86px instead of 66, on a wider card. Short screens keep 76px so the row still fits under the chips at 360x640. */
+   86px instead of 66, on a wider card. The row is anchored to the pots from below, so the extra height goes into the
+   empty air above it; where that air runs out the fit() below drops the row instead of letting a card cross the chips. */
 .stove-stage .dish img{width:100%;height:86px;object-fit:cover;border-radius:11px;pointer-events:none}
-@media (max-height:700px){.stove-stage .dish img{height:76px}}
 /* Ibrahim via main 2026-12-15 (item 5): an invented dish shows the current Sundus art, which is drawn upright - shown whole
    on a warm panel instead of being cropped like a plate photo, and named in one small line under the dish name. */
 .stove-stage .dish.invent img{object-fit:contain;background:#FFF3DC}
