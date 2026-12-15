@@ -434,6 +434,9 @@ export default function Stove() {
   // owner rule (Ibrahim, 11 Dec 2026, via main): a filter that is on stays visible after its panel closes. The button used
   // to say nothing once the panel shut, so a live chip looked off while the request still carried it.
   const activeFilters = (['healthy', 'quick', 'economy'] as const).filter((k) => !!st.prefs[k]).length;
+  // one filter on: the button says its name; two or more: it says how many. No filter: «الفلتر».
+  const activeKeys = (['healthy', 'quick', 'economy'] as const).filter((k) => !!st.prefs[k]);
+  const filterName = activeKeys.length === 1 && activeKeys[0] ? CHIP_LABEL[activeKeys[0]] : activeKeys.length > 1 ? `${U.stove.filter} (${activeKeys.length.toLocaleString('ar-EG')})` : null;
   return (
     <div ref={stageRef} className={cls} role="region" aria-label={S.stove.title} style={{ ['--oz' as string]: sel !== null ? OZ[Math.max(0, shownIdx.indexOf(sel))] : '50% 40%' }}>
       <div className="artwrap">
@@ -449,9 +452,11 @@ export default function Stove() {
           own count now, so a number here said nothing true about the dishes below it. */}
       <div className="topbar">
         <span className="tag plain">{S.meals[st.mealType]}</span>
-        <button type="button" className={`tag${filtersOpen || activeFilters ? ' on' : ''}`} aria-expanded={filtersOpen} aria-controls="stove-filters"
-          aria-pressed={activeFilters > 0} aria-label={activeFilters ? `${U.stove.filter} (${activeFilters.toLocaleString('ar-EG')})` : U.stove.filter}
-          onClick={() => setFiltersOpen((o) => !o)}>{U.stove.filter}{activeFilters ? ` (${activeFilters.toLocaleString('ar-EG')})` : ''}</button>
+        {/* Ibrahim via main 2026-12-15: with a filter on, the button names the filter («صحي»), not «الفلتر», and a press on it
+            opens nothing: the only thing it could show is the menu that is already applied. */}
+        <button type="button" className={`tag${filtersOpen || activeFilters ? ' on' : ''}`} aria-expanded={activeFilters ? false : filtersOpen} aria-controls="stove-filters"
+          aria-pressed={activeFilters > 0} aria-label={filterName ?? U.stove.filter}
+          onClick={() => { if (activeFilters === 0) setFiltersOpen((o) => !o); }}>{filterName ?? U.stove.filter}</button>
         <button type="button" className="tag" onClick={back}>{S.stove.back}</button>
       </div>
       {/* item 7 (Ibrahim via main 2026-12-07): the filters are reachable from the stove itself, not only from the fridge. */}
