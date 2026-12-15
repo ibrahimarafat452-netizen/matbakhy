@@ -150,14 +150,17 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
 
 /* main 2026-12-06 (Ibrahim's call, via main): the swap control is one quiet grey arrow on the right of the cards.
    Small and low-contrast on purpose - it is the way to the next page, not an offer. No text, no pill, no colour. */
-.stove-stage .swaparrow{position:fixed;bottom:52px;z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* Ibrahim via main 2026-12-15: the bottom controls («اللي قبلهم» / «غيّرها» / the Sundus pill) sat under the phone's
+   browser bar. Both move up 34px plus the safe-area inset; the gap between the pill and the arrows is unchanged, so the
+   raise cannot crowd the pill. */
+.stove-stage .swaparrow{position:fixed;bottom:calc(52px + 34px + env(safe-area-inset-bottom,0px));z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .swaparrow:disabled{opacity:.45;cursor:default}
 /* Ibrahim via main 2026-12-15: on the last page Sundus is the main action, not a quiet side arrow. The fifteen best were
    already on the table and none of them pleased her, so the new plates are what she came for; «اللي قبلهم» stays beside it
    so the page is never a dead end. */
 /* Ibrahim via main 2026-12-15 (second pass): no frame around it and no run-together text. The pill is flat, the words wrap
    on two lines inside a fixed width, and it sits above the credit line so nothing is clipped by the footer. */
-.stove-stage .swaparrow.sundus{position:fixed;bottom:112px;left:0;right:0;margin:0 auto;transform:none;width:max-content;max-width:min(240px,calc(100vw - 48px));min-height:0;padding:9px 16px;border:0;outline:0;border-radius:14px;background:#e8b53c;color:#3b2a06;font-size:13.5px;font-weight:800;line-height:1.35;white-space:normal;text-align:center;box-shadow:none;align-items:center;justify-content:center}
+.stove-stage .swaparrow.sundus{position:fixed;bottom:calc(112px + 34px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0 auto;transform:none;width:max-content;max-width:min(240px,calc(100vw - 48px));min-height:0;padding:9px 16px;border:0;outline:0;border-radius:14px;background:#e8b53c;color:#3b2a06;font-size:13.5px;font-weight:800;line-height:1.35;white-space:normal;text-align:center;box-shadow:none;align-items:center;justify-content:center}
 .stove-stage .swaparrow.sundus span{display:block;white-space:normal;overflow-wrap:break-word;word-break:normal}
 .stove-stage .swaparrow.sundus svg{width:15px;height:15px;flex:none}
 /* The blocked line carries a button («ابحث عن أكلة»), so it has to take taps: .quotaline is pointer-events:none because
