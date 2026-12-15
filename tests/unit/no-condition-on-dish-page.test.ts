@@ -13,8 +13,9 @@ describe('healthyCondition is not rendered on a dish page', () => {
   // 2026-12-12: 385 conditional dishes after the three foreign dishes left the library.
   // 2026-12-15 (Ibrahim, via main): 27 dishes whose numbers break a sodium/fat/sugar limit moved from «صحي» to
   // «بشروط», so the count is 412. The rule did not change - the verdicts did, by the owner's decision.
-  it('the data is still there: the 412 conditional dishes carry their reviewed condition', () => {
+  // 2026-12-15 (Ibrahim, via main 7:35 PM): after the reclass 317 dishes carry a written condition (59 came out clean).
+  it('the data is still there: the 317 conditional dishes carry their reviewed condition', () => {
     const tags: { healthyCondition?: string }[] = JSON.parse(readFileSync('public/library/tags.json', 'utf8'));
-    expect(tags.filter((t) => t.healthyCondition && t.healthyCondition.trim()).length).toBe(412);
+    expect(tags.filter((t) => t.healthyCondition && t.healthyCondition.trim()).length).toBe(317);
   });
 });

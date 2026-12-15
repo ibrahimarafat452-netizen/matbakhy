@@ -53,7 +53,8 @@ describe('multiLibrary with real index + tags (same fridge, prefs on vs off)', (
     for (const e of on.strong) expect(by.get(e.id)?.healthy).toBe(true);
     const offIds = new Set([...off.strong, ...off.near].map((e) => e.id));
     for (const e of [...on.strong, ...on.near]) expect(offIds.has(e.id)).toBe(true);
-    expect(tags.filter((t) => !t.healthy)).toHaveLength(71);
+    // 2026-12-15 (Ibrahim, via main 7:35 PM): 107 dishes are out of «صحي» after the reclass (36 moved to unhealthy).
+    expect(tags.filter((t) => !t.healthy)).toHaveLength(107);
   });
   it('quick selection keeps only quick dishes when enough fit', () => {
     const c = ctx(['egg', 'tomato', 'onion', 'cheese', 'bread']);

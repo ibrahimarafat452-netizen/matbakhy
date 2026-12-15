@@ -18,7 +18,8 @@ describe('healthy flags = the reviewed list', () => {
     const dishes = (health as unknown as { dishes: Record<string, { v: string }> }).dishes;
     expect(Object.keys(dishes)).toHaveLength(637);
     expect(fromTags).toEqual(Object.keys(dishes).filter((id) => dishes[id]!.v !== 'unhealthy').sort());
-    expect(tags.filter((t) => !t.healthy)).toHaveLength(71);
+    // 2026-12-15 (Ibrahim, via main 7:35 PM): the reclass moved 36 conditional dishes to unhealthy, so 107 are filtered out.
+    expect(tags.filter((t) => !t.healthy)).toHaveLength(107);
   });
   // main 2026-12-06: the sentences live in the data now, and the old UI map is the fallback only. So: every dish the data
   // marks as healthy-with-a-catch carries its own sentence (the data wins over the map), and the map is still whole, so no
