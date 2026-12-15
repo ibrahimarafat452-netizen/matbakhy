@@ -160,8 +160,8 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
    the same axis, the arrow 14px above the sentence, plain text in the same colour and weight as the sentence - no pill,
    no chip. The higher z-index keeps the arrow's line crisp where it crosses the stove's own drawing. Neither the arrow
    nor the sentence is shortened. */
-.stove-stage .swaparrow.back{bottom:calc(52px + 34px + 58px + env(safe-area-inset-bottom,0px));left:0;right:0 !important;margin:0 auto;width:max-content;z-index:12}
-.stove-stage .swaparrow:not(.back):not(.sundus){left:0 !important;right:0 !important;margin:0 auto;width:max-content}
+.stove-stage .swaparrow.back{bottom:calc(52px + 34px + 84px + env(safe-area-inset-bottom,0px));left:0;right:0 !important;margin:0 auto;width:max-content;z-index:12}
+.stove-stage .swaparrow:not(.back):not(.sundus){bottom:calc(52px + 34px + 26px + env(safe-area-inset-bottom,0px));left:0 !important;right:0 !important;margin:0 auto;width:max-content}
 /* Ibrahim via main 2026-12-15: on the last page Sundus is the main action, not a quiet side arrow. The fifteen best were
    already on the table and none of them pleased her, so the new plates are what she came for; «اللي قبلهم» stays beside it
    so the page is never a dead end. */
