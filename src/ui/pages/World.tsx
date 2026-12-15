@@ -142,7 +142,9 @@ export default function World() {
     const clear = (11 / 528) * h;
     const hairStatic = anchor.top - 0.82 * h + clear;
     const bottomAtDrop0 = anchor.top + 0.18 * h - clear;
-    const room = Math.max(0, Math.floor(geom.vh - 2 - bottomAtDrop0));
+    // the real bottom edge of the phone, not the scene's own height: geom.vh under-reads it on short screens, and the cap
+    // that came from it left her 6px inside the «عشاء» chip at 360x640.
+    const room = Math.max(0, Math.floor(window.innerHeight - 4 - bottomAtDrop0));
     // the last chip («عشاء») is the line she must clear - the board's own box is not always the same height as the chips
     const chips = b.querySelectorAll('.plank');
     const lastChip = chips.length ? chips[chips.length - 1]!.getBoundingClientRect().bottom : b.getBoundingClientRect().bottom;
