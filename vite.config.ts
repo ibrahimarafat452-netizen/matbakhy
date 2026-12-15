@@ -88,8 +88,8 @@ const fromConfig = () => ({
         dir: 'rtl',
         display: 'standalone',
         start_url: '/',
-        background_color: '#0F5B3A',
-        theme_color: '#0F5B3A',
+        background_color: '#f7e9d2',
+        theme_color: '#f7e9d2',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
