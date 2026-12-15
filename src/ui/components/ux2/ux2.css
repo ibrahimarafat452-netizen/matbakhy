@@ -155,13 +155,13 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
    raise cannot crowd the pill. */
 .stove-stage .swaparrow{position:fixed;bottom:calc(52px + 34px + env(safe-area-inset-bottom,0px));z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .swaparrow:disabled{opacity:.45;cursor:default}
-/* Ibrahim via main 2026-12-15: the back arrow and the Sundus line sat on the same bottom edge and ran into each other
-   by 44px on a 390px screen (measured on production: 25->320 against 276->365). They are one block now: both centred on
-   the same axis, the arrow 14px above the sentence, plain text in the same colour and weight as the sentence - no pill,
-   no chip. The higher z-index keeps the arrow's line crisp where it crosses the stove's own drawing. Neither the arrow
-   nor the sentence is shortened. */
-.stove-stage .swaparrow.back{bottom:calc(52px + 34px + 84px + env(safe-area-inset-bottom,0px));left:0;right:0 !important;margin:0 auto;width:max-content;z-index:12}
-.stove-stage .swaparrow:not(.back):not(.sundus){bottom:calc(52px + 34px + 26px + env(safe-area-inset-bottom,0px));left:0 !important;right:0 !important;margin:0 auto;width:max-content}
+/* Ibrahim via main 2026-12-15: one row, as the design always had it. The back arrow sits at the start of the row (the
+   right, in RTL) and the sentence keeps the rest of the row on the left, wrapping to a second line when it needs one -
+   the sentence is never shortened. The row keeps the original bottom edge, which is the light floor under the stove's
+   base: the raised version put the upper line on the stove's own shadow, where brown on brown washed the words out
+   (measured on the preview: colour rgb(74,50,24), opacity 1, z-index 12 - the drawing under it was the problem). */
+.stove-stage .swaparrow.back{bottom:calc(52px + 34px + env(safe-area-inset-bottom,0px));right:12px;left:auto !important;margin:0;width:max-content;z-index:12}
+.stove-stage .swaparrow:not(.back):not(.sundus){bottom:calc(52px + 34px + env(safe-area-inset-bottom,0px));left:12px !important;right:140px !important;margin:0;width:auto;white-space:normal;line-height:1.3;text-align:right;justify-content:flex-start}
 /* Ibrahim via main 2026-12-15: on the last page Sundus is the main action, not a quiet side arrow. The fifteen best were
    already on the table and none of them pleased her, so the new plates are what she came for; «اللي قبلهم» stays beside it
    so the page is never a dead end. */
