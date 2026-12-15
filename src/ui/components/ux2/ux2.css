@@ -155,6 +155,12 @@ body:has(.world .skip) .install-wrap,body:has([role=dialog][aria-modal=true]) .i
    raise cannot crowd the pill. */
 .stove-stage .swaparrow{position:fixed;bottom:calc(52px + 34px + env(safe-area-inset-bottom,0px));z-index:7;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#4a3218;font-size:13.5px;font-weight:600;line-height:1;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .stove-stage .swaparrow:disabled{opacity:.45;cursor:default}
+/* Ibrahim via main 2026-12-15: the back arrow and the Sundus line sat on the same bottom edge and ran into each other
+   by 44px on a 390px screen (measured on production: 25->320 against 276->365). The back arrow now has its own line
+   above the Sundus line, and one line higher again when the taller Sundus pill is showing. Neither the arrow nor the
+   sentence is shortened. */
+.stove-stage .swaparrow.back{bottom:calc(52px + 34px + 58px + env(safe-area-inset-bottom,0px))}
+.stove-stage:has(.swaparrow.sundus) .swaparrow.back{bottom:calc(112px + 34px + 64px + env(safe-area-inset-bottom,0px))}
 /* Ibrahim via main 2026-12-15: on the last page Sundus is the main action, not a quiet side arrow. The fifteen best were
    already on the table and none of them pleased her, so the new plates are what she came for; «اللي قبلهم» stays beside it
    so the page is never a dead end. */
