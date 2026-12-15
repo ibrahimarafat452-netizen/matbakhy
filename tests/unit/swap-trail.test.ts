@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { back, canBack, forward, pageOf, startTrail } from '@/ui/pages/swapTrail';
+import { back, canBack, forward, grow, onSundusPage, pageOf, sizeOf, startTrail } from '@/ui/pages/swapTrail';
 
 // main 2026-12-06 (Ibrahim's spec, via main): one arrow forward, one arrow back through the last five groups, no counter.
 describe('the stove page trail', () => {
@@ -46,5 +46,46 @@ describe('the stove page trail', () => {
     t = forward(t, 6); // the Sundus round appended after the library ran out
     expect(back(t)).not.toBeNull();
     expect(pageOf(back(t)!)).toBe(3);
+  });
+});
+
+// Ibrahim via main 2026-12-15: the Sundus round is a page of its own after the library, and it grows in place - one plate
+// on the first press, two on the second, three on the third - instead of replacing the library's last three cards.
+describe('the Sundus page in the trail', () => {
+  it('opens after the library page with one plate, and back walks into the library', () => {
+    let t = forward(startTrail(), 15, 1, true);
+    expect(pageOf(t)).toBe(15);
+    expect(sizeOf(t)).toBe(1);
+    expect(onSundusPage(t)).toBe(true);
+    t = back(t)!;
+    expect(pageOf(t)).toBe(0);
+    expect(sizeOf(t)).toBe(3);
+    expect(onSundusPage(t)).toBe(false);
+  });
+
+  it('grows in place to three plates without moving in the trail', () => {
+    let t = forward(startTrail(), 15, 1, true);
+    t = grow(t);
+    expect(pageOf(t)).toBe(15);
+    expect(sizeOf(t)).toBe(2);
+    t = grow(t);
+    expect(sizeOf(t)).toBe(3);
+    expect(t.at).toBe(1);
+    expect(t.pages).toEqual([0, 15]);
+  });
+
+  it('walking back and forward again keeps the grown page, not a fresh one-plate page', () => {
+    let t = grow(forward(startTrail(), 15, 1, true));
+    t = back(t)!;
+    t = forward(t, 99);
+    expect(pageOf(t)).toBe(15);
+    expect(sizeOf(t)).toBe(2);
+    expect(onSundusPage(t)).toBe(true);
+  });
+
+  it('a library page still reads as three, and an old trail without sizes does too', () => {
+    expect(sizeOf(startTrail())).toBe(3);
+    expect(sizeOf({ pages: [0, 3], at: 1 })).toBe(3);
+    expect(onSundusPage({ pages: [0, 3], at: 1 })).toBe(false);
   });
 });

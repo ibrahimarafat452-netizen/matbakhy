@@ -16,7 +16,7 @@ import { DishStoryButton } from '../components/stories/DishStoryButton';
 import { CompleteSpread } from '../components/spread/CompleteSpread';
 import { swapEnd } from './swapOutcome';
 import { MAX_DISHES, nextPress, swapArrow, swapState, type SwapFail } from './swapRow';
-import { back as trailBack, canBack, forward, pageOf, startTrail } from './swapTrail';
+import { back as trailBack, canBack, forward, grow, onSundusPage, pageOf, sizeOf, startTrail } from './swapTrail';
 import { useQuota } from '../hooks/useQuota';
 import { isColdLoad } from '../lib/coldLoad';
 import { cardTitle } from '../../lib/library/shortNames';
@@ -133,6 +133,10 @@ export default function Stove() {
   // main 2026-12-06: the pages already seen, so a left arrow can walk back through them (five groups, no counter)
   const [trail, setTrail] = useState(startTrail);
   const off = pageOf(trail);
+  // Ibrahim via main 2026-12-15: the page carries its own size. The Sundus page opens with one plate and grows to three,
+  // so the row can no longer assume three cards.
+  const size = sizeOf(trail);
+  const sundusPage = onSundusPage(trail);
   // Dishes already served keep their place (nothing the cook has seen moves), and everything from the current page onward is
   // ordered ready -> missing 1 -> missing 2 across ALL batches, not just inside the batch that arrived (QA 3 2026-12-05: a
   // «غيّرهم» batch restarted at ready dishes).
@@ -190,8 +194,8 @@ export default function Stove() {
   // every render, so that effect re-ran every render, set state, and the screen died with React #185 (Maximum update
   // depth exceeded) - the whole results page was blank. Memoised on the values it is actually made of.
   const shownIdx = useMemo(
-    () => (UX2 ? Array.from({ length: Math.max(0, Math.min(3, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i)),
-    [UX2, n, off, recipes],
+    () => (UX2 ? Array.from({ length: Math.max(0, Math.min(size, n - off)) }, (_, k) => off + k) : recipes.map((_, i) => i)),
+    [UX2, n, off, size, recipes],
   );
   const rowImgs = stoveCardImages(shownIdx.map((ri) => { const r = recipes[ri]!; return { inventedBy: r.inventedBy, name: r.name, dishType: r.dishType, id: r.id, ingredients: r.ingredients.map((x) => ({ name: x.name })) }; }));
   // one decision for the whole row: when the library has nothing new the row offers Sundus instead of an end line
@@ -200,10 +204,10 @@ export default function Stove() {
   // Ibrahim via main 2026-12-14: the fifteen-card ceiling. Once the list holds fifteen, a press has nothing to add.
   // the ceiling only bites on the LAST page: fifteen dishes in hand are five pages to walk, and only the press after
   // the fifth page has nothing to add (Ibrahim via main 2026-12-14)
-  const capped = st.results.length >= MAX_DISHES && off + 3 >= n;
+  const capped = st.results.length >= MAX_DISHES && off + size >= n;
   // Ibrahim via main 2026-12-15: the last page always carries the Sundus offer, so the round is never a dead end.
-  const lastPage = n > 0 && off + 3 >= n;
-  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended, capped, lastPage });
+  const lastPage = !sundusPage && n > 0 && off + size >= n;
+  const sw = swapState({ libraryDry: st.libraryDry, exhausted, quotaLeft: quota.remaining > 0, ended, capped, lastPage: lastPage || sundusPage });
   const arrowUi = swapArrow({ state: sw, fail: swapFail });
   // Ibrahim via main 2026-12-14 (point 1): when the library is dry the line names what to add (up to three things, each one
   // the last missing item of more than one dish of this meal) instead of only saying «مفيش غير دول».
@@ -230,6 +234,30 @@ export default function Stove() {
     if (challengeOut || challengeBlocked()) { setChallengeOut(true); setSwapFail(null); return; }
     // fifteen cards is the ceiling, and the last page still offers Sundus (Ibrahim via main 2026-12-15): the round REPLACES
     // the last three cards instead of appending a sixteenth, so five pages stay five pages and the button still works.
+    // Ibrahim via main 2026-12-15: standing on the Sundus page, a press adds one more plate beside the ones already
+    // there (one, then two, then three) and spends one of the day's three generations. Nothing here turns a page.
+    if (sundusPage) {
+      if (size >= 3) return;
+      busyRef.current = true;
+      setSwapBusy(true);
+      setSwapFail(null);
+      try {
+        const out = await rec.more([], 1, 'invent');
+        if (out.ok && out.recipes.length) {
+          st.set({ results: [...st.results, ...byMissing(out.recipes).slice(0, 1)], resultsHead: st.resultsHead });
+          setTrail((t) => grow(t, 1));
+          setEnded(false);
+        } else if (!out.ok) {
+          if (out.error === 'CHALLENGE') { if (noteChallengeFail() >= 2) { setChallengeOut(true); setSwapFail(null); } else setSwapFail('challenge'); }
+          else if (out.error === 'RATE_DEVICE' || out.error === 'RATE_IP' || out.error === 'RATE_GLOBAL') setSwapFail('quota');
+          else { const end = swapEnd(out.error); if (end.kind === 'toast') st.pushToast(end.text); }
+        }
+      } finally {
+        busyRef.current = false;
+        setSwapBusy(false);
+      }
+      return;
+    }
     const sundusHere = lastPage && !(st.libraryDry || exhausted);
     const next = off + 3;
     // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
@@ -246,7 +274,7 @@ export default function Stove() {
       // with nothing usable is followed by a Sundus round, not another library page (main 2026-12-04)
       const dry = st.libraryDry || exhausted;
       // on the last page of a healthy library the press asks Sundus for three new plates, not the next library page
-      let out = sundusHere ? await rec.more([], 3, 'invent') : await rec.more([], dry ? 3 : 1);
+      let out = sundusHere ? await rec.more([], 1, 'invent') : await rec.more([], dry ? 3 : 1);
       // the invention path is a server flag of its own: when it is off, the same press still moves the cook forward with the
       // library round rather than leaving her with a button that answers nothing
       if (sundusHere && !out.ok && out.error === 'UNAVAILABLE') out = await rec.more([], dry ? 3 : 1);
@@ -263,14 +291,22 @@ export default function Stove() {
       const GATHER_MAX = 3;
       let got = out.ok ? [...out.recipes] : [];
       let dryNow = st.libraryDry || exhausted || (out.ok && out.libraryExhausted === true);
-      for (let attempt = 1; got.length > 0 && got.length < 3 && attempt < GATHER_MAX && !dryNow; attempt++) {
+      for (let attempt = 1; !sundusHere && got.length > 0 && got.length < 3 && attempt < GATHER_MAX && !dryNow; attempt++) {
         const again = await rec.more([], 1);
         if (!again.ok || !again.recipes.length) { dryNow = dryNow || !again.ok; break; }
         got = [...got, ...again.recipes];
         dryNow = dryNow || (again.ok && again.libraryExhausted === true);
       }
-      if (got.length && capped) {
-        // the ceiling: swap the three cards on this last page for the new ones and stay on it
+      if (got.length && sundusHere) {
+        // Ibrahim via main 2026-12-15: a Sundus round is its own page in the trail, not a replacement of the library's
+        // last three cards. The first press opens it with one plate; the next presses grow it beside that plate.
+        const at = st.results.length;
+        st.set({ results: [...st.results, ...byMissing(got).slice(0, 1)], resultsHead: st.resultsHead });
+        setTrail((t) => forward(t, at, 1, true));
+        setExhausted(false);
+        setEnded(false);
+      } else if (got.length && capped) {
+        // the ceiling on a library round: swap the three cards on this last page for the new ones and stay on it
         st.set({ results: [...st.results.slice(0, Math.max(0, MAX_DISHES - 3)), ...byMissing(got).slice(0, 3)] });
         setExhausted(false);
         setEnded(false);
@@ -652,8 +688,8 @@ export default function Stove() {
             </button>
           )}
           {arrowUi.show && !challengeOut && (
-            <button type="button" className={`swaparrow${arrowUi.label === 'sundus' && lastPage ? ' sundus' : ''}`} aria-label={arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}
-              style={arrowUi.label === 'sundus' && lastPage ? undefined : { left: arrow.left }}
+            <button type="button" className={`swaparrow${arrowUi.label === 'sundus' && (lastPage || sundusPage) ? ' sundus' : ''}`} aria-label={arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}
+              style={arrowUi.label === 'sundus' && (lastPage || sundusPage) ? undefined : { left: arrow.left }}
               disabled={swapBusy || arrowUi.locked} aria-busy={swapBusy || undefined}
               onClick={() => void swapNext()}>
               {swapBusy ? <Loader2 className="swapspin" size={14} aria-hidden data-testid="swap-busy" /> : <ChevronLeft size={14} aria-hidden strokeWidth={2.4} />}<span>{arrowUi.label === 'retry' ? U.results.retry : arrowUi.label === 'sundus' ? U.results.sundusOffer : U.results.swap}</span>
