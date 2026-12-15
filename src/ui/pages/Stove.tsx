@@ -530,7 +530,7 @@ export default function Stove() {
       <div className="pots">
         {shownIdx.map((ri, i) => { const r = recipes[ri]!; return (
           <div key={r.id} className="dish-pos" style={{ left: slotLeft(i), top: potY - 10 }}>
-            <button type="button" className={`dish${sel === ri ? ' on' : ''}`}
+            <button type="button" className={`dish${sel === ri ? ' on' : ''}${r.inventedBy ? ' invent' : ''}`}
               onClick={() => { setSel(ri); setCooking(false); setDone(false); setStepIdx(0); }}>
               <CardArt key={r.id} src={rowImgs[i] ?? ""} />
               {/* main 2026-12-05: a saved dish shows a badge on the drawing's top corner - the corner the «ناقصك»
@@ -542,6 +542,9 @@ export default function Stove() {
                   past the top of the screen. Its own line leaves the chip row its full width. */}
               <HealthBadge id={r.id ?? ''} className="stove-badge" />
               <CardName text={cardTitle(r)} />
+              {/* Ibrahim via main 2026-12-15 (item 5): the card of an invented dish says so in one small line under the
+                  name, so a dish from Sundus is never mistaken for one from the library. */}
+              {r.inventedBy ? <div className="inventline" data-testid="card-invented">{S.stove.inventedBy}</div> : null}
               {/* QA round 9 (via main 2026-12-05): the time the dish takes is on the card, not only inside the sheet. The
                   numbers already exist (totalTimeMinutes); no cost is shown - there is no price in the library. */}
               {UX2 && activeShown(r) ? <div className="time" data-testid="card-time">{S.results.mins(activeShown(r))}</div> : null}

@@ -246,12 +246,18 @@ const DISH_TYPE_ART = new Set(['stew','grill','stuffed','pastry','soup','generic
 /** Stove pot cards only: a real photo when we honestly have one, else the drawn plate of the dish TYPE (3 variants per type, picked by a
  *  hash of the dish name so neighbours of the same type differ). Shamshon's inventions always get the fantasy card, never a real photo. */
 export const FANTASY_CARD = '/art/dish-types/dish-fantasy.webp';
+/** Ibrahim via main 2026-12-15 (item 5): an invented dish is drawn with the current Sundus art, not the older mouse
+ *  card, and its card says «من اختراع سندس» under the dish name. */
+export const SUNDUS_CARD = '/art/mascot/girl/spoon.webp';
 /** The three cards of a stove row, each with its own picture. Two dishes of one family share every honest photo they
  *  have (three lentil-and-rice dishes all matched the single honest rice photo, QA 4), so a repeat falls back to the
  *  drawn plate of its dish type - the variants already show different dishes, so the row still reads as three dishes. */
 export function stoveCardImages(list: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }[]): string[] {
   const used = new Set<string>();
   return list.map((r) => {
+    // item 5: every invented card carries the same Sundus art on purpose, so the repeat-art fallback must not swap two of
+    // them for drawn plates - that would leave one Sundus card and two ordinary ones in the same round.
+    if (r.inventedBy) { used.add(SUNDUS_CARD); return SUNDUS_CARD; }
     let src = stoveCardImage(r);
     if (used.has(src)) {
       const t = DISH_TYPE_ART.has(r.dishType) ? r.dishType : 'generic';
@@ -264,7 +270,7 @@ export function stoveCardImages(list: { name: string; dishType: string; id?: str
   });
 }
 export function stoveCardImage(r: { name: string; dishType: string; id?: string; inventedBy?: string; ingredients?: { name: string }[] }): string {
-  if (r.inventedBy) return FANTASY_CARD;
+  if (r.inventedBy) return SUNDUS_CARD;
   const cls = r.id ? ART_CLASS_BY_ID[r.id] : undefined;
   if (cls) return classArt(r.id!, r.name);
   if (NEUTRAL_ART_IDS.has(r.id ?? '') || /ممبار/.test(r.name)) return PLACEHOLDER_IMAGE;

@@ -103,7 +103,7 @@ export const S = {
   },
   stove: {
     title: 'البوتاجاز', context: (meal: string, n: number) => `${meal} · ${n === 1 ? 'فرد واحد' : n === 2 ? 'فردين' : n <= 10 ? `${arNum(n)} أفراد` : `${arNum(n)} فرد`}`, back: '↩ التلاجة',
-    bubblePick: 'اختار حلتك!', bubbleOne: 'دوس على الكارت وابدأ!', okAll: 'كل مكوناتك موجودة', missOne: 'ناقصك مكون واحد',
+    bubblePick: 'اختار حلتك!', bubbleOne: 'دوس على الكارت وابدأ!', inventedBy: 'من اختراع سندس', okAll: 'كل مكوناتك موجودة', missOne: 'ناقصك مكون واحد',
     summary: (steps: number, full: boolean | null) => { const ar = arNum(steps); return full === null ? `${ar} خطوات` : `${ar} خطوات · ${full ? 'كل مكوناتك موجودة' : 'ناقصك مكون واحد'}`; },
     showSteps: 'شوف الخطوات', cook: 'يلا نطبخها',
     step: (i: number, m: number) => `الخطوة ${i} من ${m}`, prev: 'اللي قبلها', next: 'الخطوة اللي بعدها ⬅',

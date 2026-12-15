@@ -14,7 +14,7 @@ describe('drawings only', () => {
   });
 });
 
-import { stoveCardImage } from '../../src/ui/mock/images';
+import { stoveCardImage, SUNDUS_CARD } from '../../src/ui/mock/images';
 describe('stove card image', () => {
   it('uses a drawn dish-type plate (3 variants by name hash) when there is no honest photo, generic for unknown types', () => {
     expect(stoveCardImage({ name: 'مسقعة', dishType: 'stew', ingredients: [] })).toMatch(/^\/art\/dish-types\/dish-type-stew-[123]\.webp$/);
@@ -24,7 +24,10 @@ describe('stove card image', () => {
     expect(stoveCardImage({ name: 'مسقعة', dishType: 'stew', ingredients: [] })).toBe(stoveCardImage({ name: 'مسقعة', dishType: 'stew', ingredients: [] }));
     expect(stoveCardImage({ name: 'شكشوكة بالجبنة', dishType: 'eggs', ingredients: [] })).toMatch(/^\/art\/dish-types\/dish-type-eggs-[123]\.webp$/);
   });
-  it('an invention always gets the fantasy card, even when its name matches a photographed dish', () => {
-    expect(stoveCardImage({ name: 'شكشوكة شمشون', dishType: 'eggs', inventedBy: 'shamshon', ingredients: [] })).toBe('/art/dish-types/dish-fantasy.webp');
+  // Ibrahim via main 2026-12-15 (item 5): an invention now carries the current Sundus art plus the line «من اختراع سندس»,
+  // so the older mouse card is no longer what the stove shows. The rule being measured is unchanged: an invention never
+  // falls back to a photographed dish, whatever its name.
+  it('an invention always gets the Sundus card, even when its name matches a photographed dish', () => {
+    expect(stoveCardImage({ name: 'شكشوكة شمشون', dishType: 'eggs', inventedBy: 'shamshon', ingredients: [] })).toBe(SUNDUS_CARD);
   });
 });
