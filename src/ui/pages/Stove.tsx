@@ -258,7 +258,10 @@ export default function Stove() {
       }
       return;
     }
-    const sundusHere = lastPage && !(st.libraryDry || exhausted);
+    // Ibrahim via main 2026-12-15: the Sundus page opens on the last library page AND when the library is already dry -
+    // that second case is the common one (a narrow fridge), and before this the dry press went to a library round that
+    // could only come back empty.
+    const sundusHere = lastPage || st.libraryDry || exhausted;
     const next = off + 3;
     // the pool already covers the next page: no request, no wait - but never once the library is dry, or the press would keep
     // turning pages of dishes the cook has already seen instead of asking Sundus (Ibrahim, 2026-12-07)
