@@ -22,6 +22,8 @@ import { cardTitle } from '../../lib/library/shortNames';
 import { CardArt } from '../components/stove/CardArt';
 import { useFavorites } from '../hooks/useFavorites';
 import { readyFirst, readyRank, stoveOrder } from '../lib/stoveOrder';
+import type { Recipe } from '../../contract';
+import { libraryRecipeById } from '../components/ux2/pickDish';
 import { challengeBlocked, noteChallengeFail } from '../lib/challengeSession';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
 import { HealthBadge } from '../components/recipe/parts';
@@ -319,6 +321,19 @@ export default function Stove() {
   }, []);
 
   const recipe = sel !== null ? recipes[sel] : undefined;
+  // main 2026-12-15 (QA, seen once in production): the sheet read «المكونات (٠)» for a dish the store held with five
+  // ingredients. Whatever served that record, an empty ingredient list is never a true answer - the dish has a file. So when
+  // the served record carries none, the sheet reads the dish itself and fills them in; a record that has them is untouched.
+  type SheetIng = NonNullable<Recipe['ingredients']>[number];
+  const [filledIngs, setFilledIngs] = useState<SheetIng[] | null>(null);
+  useEffect(() => {
+    setFilledIngs(null);
+    if (!recipe || (recipe.ingredients?.length ?? 0) > 0) return;
+    let live = true;
+    void libraryRecipeById(recipe.id ?? '').then((full) => { if (live && full?.ingredients?.length) setFilledIngs(full.ingredients); }).catch(() => {});
+    return () => { live = false; };
+  }, [recipe?.id, recipe?.ingredients?.length]);
+  const ings: SheetIng[] = (recipe?.ingredients?.length ?? 0) > 0 ? recipe!.ingredients : (filledIngs ?? []);
   const total = recipe?.steps.length ?? 0;
   const recorded = useRef<string | null>(null);
   // a finished cook goes into the notebook once (the daftar had no writer before this)
@@ -588,14 +603,14 @@ export default function Stove() {
                   the list carried its own 42vh scroller inside the scrolling sheet and three rows could not be reached at all;
                   with that cap gone (see .ingList in stove-scene.css) every row the number names is reachable, and the number is
                   also the only sign that there are rows below the fold. */}
-              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${recipe.ingredients.length.toLocaleString('ar-EG')})`}</span>
+              <span>{`${ingOpen ? 'إخفاء المكونات' : 'المكونات'} (${ings.length.toLocaleString('ar-EG')})`}</span>
               <svg aria-hidden viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`sheetChev${ingOpen ? ' on' : ''}`}><path d="M6 9l6 6 6-6" /></svg>
             </button>
           )}
           {UX2 && ingOpen && (
             <ul className="ingList" id="dish-ings" aria-label={S.detail.ingredients}>
               {/* Ibrahim via main 2026-12-07 (9:07pm): the sheet is one plain list again - the موجود/ناقص split is gone. */}
-              {recipe.ingredients.map((ing, k) => (
+              {ings.map((ing, k) => (
                 <li key={k}><span>{ing.name}</span><b>{ingredientAmount(ing, (loadServings(recipe.id ?? '') ?? recipe.servings) / (recipe.servings || 1))}</b></li>
               ))}
             </ul>
