@@ -1,7 +1,7 @@
 import { DishSearchLauncher } from '../components/home/DishSearchLauncher';
 import { DISH_SEARCH } from '@/lib/library/dishSearchFlag';
 import { MAP_ENTRY_OPEN } from '../components/ux2/foodmap/mapData';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import type { MealType } from '../contract';
@@ -124,18 +124,28 @@ export default function World() {
   const camS = CAMS[cam];
   const anchor = pointPx(SHAMSHON_ANCHOR.x, SHAMSHON_ANCHOR.y, geom);
   // Ibrahim via main 2026-12-15: on the home screen her hair touched the bottom of the «عشاء» chip (6.7px at 390x844, and
-  // she overlapped it by 32px at 360x640, where the artwork is smaller). The drop is computed from the geometry the screen
-  // already knows - the board's own bottom and her anchor - so it holds on every viewport, and it is applied on home only
-  // (the stove, the fridge and the daftar place her with their own CSS). No DOM measuring: her box carries a .6s top
-  // transition, so a measured correction would read a half-finished position and keep adding to itself.
-  const MASCOT_W = 108;                       // .world .shamsoon width
-  const MASCOT_H = MASCOT_W * (528 / 462);    // the artwork's aspect
-  const HAIR_ABOVE_ANCHOR = MASCOT_H * (0.82 - 11 / 528); // translate(-50%,-82%) minus the transparent top row of the art
+  // she overlapped it by 32px at 360x640). A computed drop was not enough on short screens, so the drop is MEASURED once per
+  // viewport from the real gap between her hair and the board's bottom, and capped by the room left above the bottom edge so
+  // she never leaves the screen. Home only: the stove, the fridge and the daftar place her with their own CSS.
+  const [fit, setFit] = useState({ w: 0, h: 0, drop: 0 });
+  const boardRef = useRef<HTMLDivElement | null>(null);
+  const mascotRef = useRef<HTMLImageElement | null>(null);
+  useLayoutEffect(() => {
+    if (cam !== 'home') return;
+    if (fit.w === geom.vw && fit.h === geom.vh) return; // measured once per viewport: her box has a .6s top transition
+    const m = mascotRef.current, b = boardRef.current;
+    if (!m || !b) return;
+    const mr = m.getBoundingClientRect();
+    const clear = (11 / 528) * mr.height; // transparent rows at the top and bottom of the artwork
+    const hair = mr.top + clear;
+    const room = Math.max(0, Math.floor(geom.vh - 2 - (mr.bottom - clear)));
+    const need = b.getBoundingClientRect().bottom + 22 - hair;
+    setFit({ w: geom.vw, h: geom.vh, drop: Math.max(0, Math.min(Math.round(need), room)) });
+  }, [geom.vw, geom.vh, cam, fit]);
+  const drop = cam === 'home' ? fit.drop : 0;
+  const mascotTop = cam === 'home' ? anchor.top + drop : anchor.top;
   const credit = pointPx(CREDIT_ANCHOR.x, CREDIT_ANCHOR.y, geom);
   const board = rectPx(HOT.board, geom);
-  // the drop that keeps her hair 16px clear of the board's bottom (plus 6px for the artwork's float), home screen only
-  const drop = cam === 'home' ? Math.max(0, Math.ceil(board.top + board.height + 16 + 6 - (anchor.top - HAIR_ABOVE_ANCHOR))) : 0;
-  const mascotTop = cam === 'home' ? anchor.top + drop : anchor.top;
   const shelf = rectPx(HOT_SHELF, geom);
   return (
     <div ref={ref} onPointerDownCapture={() => { if (intro > 0) finishIntro(); }} className={`world${cam !== 'home' ? ' zoomed' : ''}${pulse ? ' glow' : ''}`} role="region" aria-label={S.app.name}>
@@ -156,7 +166,7 @@ export default function World() {
           </div>
         )}
         <div className={`boardtitle`} style={{ left: board.left + board.width / 2, top: board.top - 34 }}>{W.board.title}</div>
-        <div className={`board${pulse ? ' glow' : ''}`} style={{ left: board.left, top: board.top, width: board.width, height: board.height }} role="radiogroup" aria-label={W.board.title}>
+        <div ref={boardRef} className={`board${pulse ? ' glow' : ''}`} style={{ left: board.left, top: board.top, width: board.width, height: board.height }} role="radiogroup" aria-label={W.board.title}>
           {BOARD.map((b) => (
             <button key={b.id} type="button" role="radio" aria-checked={chosen && st.mealType === b.id} className={`plank${chosen && st.mealType === b.id ? ' on' : ''}`} onClick={() => pickMeal(b.id)} disabled={busy}>{UX2 && <MealIcon id={b.id} />}{b.label}</button>
           ))}
@@ -171,7 +181,7 @@ export default function World() {
 
       <Lighting geom={geom} />
 
-      <img className="shamsoon" style={{ left: anchor.left, top: mascotTop }} alt="" draggable={false}
+      <img ref={mascotRef} className="shamsoon" style={{ left: anchor.left, top: mascotTop }} alt="" draggable={false}
         src={cheer ? '/art/mascot/girl/celebrate.webp' : '/art/mascot/girl/wave.webp'} />
       {bubble && cam === 'home' && <div className="bubble" style={{ left: Math.max(8, Math.min(anchor.left + 36, geom.vw - 208)), top: mascotTop - 74 }} aria-live="polite">{bubble}</div>}
 
