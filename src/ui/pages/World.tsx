@@ -143,7 +143,10 @@ export default function World() {
     const hairStatic = anchor.top - 0.82 * h + clear;
     const bottomAtDrop0 = anchor.top + 0.18 * h - clear;
     const room = Math.max(0, Math.floor(geom.vh - 2 - bottomAtDrop0));
-    const need = b.getBoundingClientRect().bottom + 22 - hairStatic;
+    // the last chip («عشاء») is the line she must clear - the board's own box is not always the same height as the chips
+    const chips = b.querySelectorAll('.plank');
+    const lastChip = chips.length ? chips[chips.length - 1]!.getBoundingClientRect().bottom : b.getBoundingClientRect().bottom;
+    const need = lastChip + 22 - hairStatic;
     setFit({ w: geom.vw, h: geom.vh, drop: Math.max(0, Math.min(Math.round(need), room)) });
   }, [geom.vw, geom.vh, cam, fit, anchor.top]);
   const drop = cam === 'home' ? fit.drop : 0;
