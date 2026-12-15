@@ -132,16 +132,20 @@ export default function World() {
   const mascotRef = useRef<HTMLImageElement | null>(null);
   useLayoutEffect(() => {
     if (cam !== 'home') return;
-    if (fit.w === geom.vw && fit.h === geom.vh) return; // measured once per viewport: her box has a .6s top transition
+    if (fit.w === geom.vw && fit.h === geom.vh) return; // measured once per viewport
     const m = mascotRef.current, b = boardRef.current;
     if (!m || !b) return;
-    const mr = m.getBoundingClientRect();
-    const clear = (11 / 528) * mr.height; // transparent rows at the top and bottom of the artwork
-    const hair = mr.top + clear;
-    const room = Math.max(0, Math.floor(geom.vh - 2 - (mr.bottom - clear)));
-    const need = b.getBoundingClientRect().bottom + 22 - hair;
+    // Static geometry only: her own untransformed height (offsetHeight ignores the rock animation and the .6s top
+    // transition), the CSS translate(-50%,-82%), and the transparent rows at the top and bottom of the artwork. Reading
+    // getBoundingClientRect here measured a half-finished position and under-corrected to an 11px gap.
+    const h = m.offsetHeight || 108 * (528 / 462);
+    const clear = (11 / 528) * h;
+    const hairStatic = anchor.top - 0.82 * h + clear;
+    const bottomAtDrop0 = anchor.top + 0.18 * h - clear;
+    const room = Math.max(0, Math.floor(geom.vh - 2 - bottomAtDrop0));
+    const need = b.getBoundingClientRect().bottom + 22 - hairStatic;
     setFit({ w: geom.vw, h: geom.vh, drop: Math.max(0, Math.min(Math.round(need), room)) });
-  }, [geom.vw, geom.vh, cam, fit]);
+  }, [geom.vw, geom.vh, cam, fit, anchor.top]);
   const drop = cam === 'home' ? fit.drop : 0;
   const mascotTop = cam === 'home' ? anchor.top + drop : anchor.top;
   const credit = pointPx(CREDIT_ANCHOR.x, CREDIT_ANCHOR.y, geom);
