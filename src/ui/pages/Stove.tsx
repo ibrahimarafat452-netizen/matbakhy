@@ -402,7 +402,11 @@ export default function Stove() {
   // to the next page. It needs its own strip, so the cards stop short of it instead of running under it.
   // item 4 (Ibrahim, via main 2026-12-06): fixed 104px cards, 14px gap, one centred group, nothing negative. At 390 wide
   // three cards plus two gaps are 340px, so 25px of margin each side. The controls live at the bottom, not beside the cards.
-  const CARD_W = 104, CARD_GAP = 14;
+  // Ibrahim via main 2026-12-15 (message 7:17 PM, on his phone): the cards were small and cramped with empty air above
+  // them. The card grew by 6px in width and 20px of artwork, the name by one type step, and the gap shrank to 6px so
+  // three cards still fit a 360 screen (3x110 + 2x6 = 342, 9px of margin each side). The row is still anchored to the pots
+  // from below, so the extra height eats the empty air above the row instead of the stage.
+  const CARD_W = 110, CARD_GAP = 6;
   const shownN = shownIdx.length;
   const groupW = shownN * CARD_W + Math.max(0, shownN - 1) * CARD_GAP;
   const slotLeft = (i: number) => Math.round((stageW - groupW) / 2 + i * (CARD_W + CARD_GAP));

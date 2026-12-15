@@ -39,7 +39,7 @@
 .stove-stage .pots{position:absolute;inset:0;transition:opacity .4s}
 .stove-stage.zoom .pots{opacity:0;pointer-events:none}
 .stove-stage .dish-pos{position:absolute;transform:translateY(calc(-100% + var(--cardshift,0px)))}
-.stove-stage .dish{position:relative;width:104px;background:rgba(255,253,247,.97);
+.stove-stage .dish{position:relative;width:110px;background:rgba(255,253,247,.97);
   /* main 2026-12-05: one height for every card, so a two-line meta or a «ناقصك» note cannot make one card stand taller
      than its neighbours; the note sits on the card's floor (margin-top:auto) and the row keeps one straight top line */
   /* owner 2026-12-05: one fixed height for every card in the row. min-height let a four-line name make its card taller
@@ -48,14 +48,17 @@
   /* owner 2026-12-05: no fixed height and no line clamp. The name takes every line it needs and the row is equalised
      to its tallest card in JS, so the cards stay level without cutting a single name. */
   box-sizing:border-box;display:flex;flex-direction:column;align-items:center;
-  border:2.5px solid #E3B96B;border-radius:16px;padding:7px 7px 12px;text-align:center;
+  border:2.5px solid #E3B96B;border-radius:18px;padding:8px 8px 13px;text-align:center;
   box-shadow:0 6px 16px rgba(60,30,8,.3);cursor:pointer;font:inherit;
   transition:border-color .15s;animation:stove-bob2 3.2s ease-in-out infinite}
 .stove-stage .dish-pos:nth-child(2) .dish{animation-delay:.5s}
 .stove-stage .dish-pos:nth-child(3) .dish{animation-delay:1s}
 @keyframes stove-bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .stove-stage .dish:active{transform:scale(.94)}
-.stove-stage .dish img{width:100%;height:66px;object-fit:cover;border-radius:10px;pointer-events:none}
+/* Ibrahim via main 2026-12-15 (7:17 PM): the drawing is the biggest thing on the card, so it takes the growth first -
+   86px instead of 66, on a wider card. Short screens keep 76px so the row still fits under the chips at 360x640. */
+.stove-stage .dish img{width:100%;height:86px;object-fit:cover;border-radius:11px;pointer-events:none}
+@media (max-height:700px){.stove-stage .dish img{height:76px}}
 /* Ibrahim via main 2026-12-15 (item 5): an invented dish shows the current Sundus art, which is drawn upright - shown whole
    on a warm panel instead of being cropped like a plate photo, and named in one small line under the dish name. */
 .stove-stage .dish.invent img{object-fit:contain;background:#FFF3DC}
@@ -83,7 +86,7 @@
    a quiet label on a 104px card. The selector carries three classes so it wins over the shared pill's own utility classes. */
 .stove-stage .dish .stove-badge{margin-top:4px;font-size:10.5px;font-weight:800;line-height:1.3;padding:1px 8px;gap:0;
   border-radius:999px;white-space:nowrap}
-.stove-stage .dish .nm{font-size:12.5px;font-weight:800;color:#5a3410;width:100%;display:-webkit-box;
+.stove-stage .dish .nm{font-size:13.5px;font-weight:800;color:#5a3410;width:100%;display:-webkit-box;
   -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;
   /* Ibrahim via main 2026-12-15 (on his phone, after seeing it live): the long name goes back to what it was - two lines
      at 12.5px and then dots. b3c47d5 (2026-12-15 03:59) had taken the clamp off, and the name then took every line it
@@ -95,7 +98,7 @@
   max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 /* QA round 9: the dish time under the name on the card - small, muted, may wrap to two lines; the row is equalised
    to its tallest card so a two-line time never cuts a neighbour. */
-.stove-stage .dish .time{font-size:10.5px;font-weight:700;color:#8a5a2e;line-height:1.35;margin-top:2px;max-width:96px}
+.stove-stage .dish .time{font-size:11px;font-weight:700;color:#8a5a2e;line-height:1.35;margin-top:2px;max-width:100px}
 /* item 6.3 (Ibrahim, via main 2026-12-06): the wait, small and quiet under the active time - one badge, never a second number */
 .stove-stage .dish .waitbadge{font-size:9.5px;font-weight:700;color:#7a5a34;line-height:1.3;margin-top:1px;max-width:96px;opacity:.9}
 .stove-stage .dish .fant{display:inline-block;margin-top:4px;margin-inline-end:4px;font-size:10.5px;font-weight:800;padding:1px 8px;border-radius:999px;background:#5a3410;color:#FFF8EC}

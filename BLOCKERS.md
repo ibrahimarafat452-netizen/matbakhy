@@ -44,3 +44,4 @@ Everything below needs the owner or a human action. Work continues against the m
 - KV is eventually consistent / non-atomic by design; the concurrency overshoot bound is test-documented.
 - CSP keeps `style-src 'unsafe-inline'` (React inline styles / Vite). Revisit with nonces.
 - Photo set lives in the separate loqma-ui project; merged in Phase 8, not in this repo.
+- **The three known defects below stay as they are.** Ibrahim saw all three on 2026-12-15 (via main, 7:14 PM) and decided to leave them: (a) «ناقصك» on a dish when the spread is a full meal, (b) the voice script on the map screen, (c) the rating dialog that can ask again. Recorded here so nobody reopens them on their own; a fix needs a fresh word from him.
