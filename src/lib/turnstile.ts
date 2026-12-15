@@ -71,6 +71,8 @@ function makeContainer(): HTMLElement {
 let promptWanted = false;
 let pendingReveal: (() => void) | null = null;
 let challengeLive = false;
+/** Forces the current mint's card on screen (the caller sets promptWanted first). Set inside mint(). */
+let forceReveal: (() => void) | null = null;
 export function isTurnstileChallengeLive(): boolean { return challengeLive; }
 
 let lastError: string | null = null;
@@ -94,6 +96,7 @@ function attempt(api: TurnstileApi, allowPrompt: boolean): Promise<string> {
     let done = false;
     const cleanup = () => {
       if (pendingReveal === reveal) pendingReveal = null;
+      if (forceReveal === reveal) forceReveal = null;
       if (revealed) challengeLive = false;
       try {
         api.remove?.(widgetId ?? el);
@@ -129,6 +132,7 @@ function attempt(api: TurnstileApi, allowPrompt: boolean): Promise<string> {
         msg.style.marginBottom = '8px';
         el.prepend(msg);
       }
+    forceReveal = reveal;
     };
     try {
       widgetId = api.render(el, {
@@ -265,7 +269,7 @@ export async function getTurnstileToken(): Promise<string | null> {
   // for the person. One wait, capped at INTERACTIVE_TIMEOUT_MS - past it the request goes out without a token.
   promptWanted = true;
   const m = startMint(true);
-  pendingReveal?.();
+  forceReveal?.();
   try {
     await Promise.race([m, new Promise<null>((r) => setTimeout(() => r(null), INTERACTIVE_TIMEOUT_MS))]);
   } catch { /* the card timed out: send without a token */ }
@@ -282,7 +286,7 @@ export function armTurnstile(): void {
   if (Date.now() < mintBackoffUntil) return;
   promptWanted = true;
   const m = startMint(true);
-  pendingReveal?.();
+  forceReveal?.();
   void m.then(() => { promptWanted = false; }, () => { promptWanted = false; });
 }
 
