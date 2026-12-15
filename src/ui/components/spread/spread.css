@@ -27,6 +27,9 @@
 .spread-chips-label{align-self:center;font-size:12.5px;font-weight:800;color:#9A5224;margin-inline-end:2px}
 
 /* 2026-12-06 (Ibrahim via main): a missing row is not a link. No underline; a muted name and a small marker instead. */
+/* main 2026-12-15 (Ibrahim): a side with no recipe keeps its place in the list but drops the card, so the shape stops
+   promising a tap. A side with steps keeps the card and is a button. */
+.spread li:not(:has(.open)){background:transparent;border-color:transparent}
 .spread li.missing .nm{text-decoration:none;color:#8A6A44}
 .spread li.missing .nm::before{content:'';display:inline-block;width:6px;height:6px;border-radius:999px;background:#C08A3E;margin-inline-end:7px;vertical-align:middle}
 /* the anchor badge was as heavy as the dish name; it is a quiet label now */

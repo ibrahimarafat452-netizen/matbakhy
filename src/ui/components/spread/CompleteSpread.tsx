@@ -50,9 +50,10 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
     const asis = new Set(entries.filter((d) => d.servedAsIs).map((d) => d.id));
     const real = (id: string) => (id.startsWith('lib:') ? id.slice(4) : id);
     return {
+      // Ibrahim via main 2026-12-15: a dish that has real steps always opens. «servedAsIs» only says it needs no cooking;
+      // it must never hide a recipe the library already has (12 sides and companion dishes were unreachable that way).
       openable: (id: string): string | null => {
         const r = real(id);
-        if (asis.has(r)) return null;
         return withContent.has(r) ? r : null;
       },
       served: (id: string, sideServed?: boolean): boolean => sideServed === true || asis.has(real(id)),
@@ -91,7 +92,8 @@ export function CompleteSpread({ dish, compact, full }: { dish: { id?: string; n
         })()}
         {items.map((i) => {
           // a cooked side that is a real library dish (opens) opens that dish's steps; the others stay plain names
-          const target = openable(!i.side.servedAsIs && i.side.opens ? i.side.opens : i.side.id);
+          // opens first, then the dish record the data links to (dishId), then the side's own id
+          const target = openable(i.side.opens ?? i.side.dishId ?? i.side.id);
           const asis = served(i.side.id, i.side.servedAsIs);
           // Ibrahim 2026-12-05 (via main): no «عندك» / «ناقص عندك» / «معاها» / «تتقدّم زي ما هي» beside any row, names only
           const body = <span className="nm">{i.side.name}</span>;
