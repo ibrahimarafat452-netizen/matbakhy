@@ -3,6 +3,16 @@ import { timeLabel, timeLines, waitBadge, activeMinutes, activeShown, prepShown,
 
 // items 6 and 10: the wait comes from the data. The old text-regex split (timeInfo) and its fixed «راحة ساعة» are gone.
 const r = (prep: number, cook: number, steps: { waitMinutes?: number; waitType?: string }[] = [{}]) => ({ prepTimeMinutes: prep, cookTimeMinutes: cook, steps });
+// Ibrahim via main 2026-12-15: a card must never print «٠ دقيقة». A dish served without times has to round to zero here,
+// which is the number the card now refuses to show, so the line is left out instead of reading as a broken card.
+describe('a dish with no times', () => {
+  it('reads as zero on the card, so no time line is drawn', () => {
+    expect(Math.round(activeShown({ steps: [] }))).toBe(0);
+    expect(Math.round(activeShown({ prepTimeMinutes: 0, cookTimeMinutes: 0, steps: [] }))).toBe(0);
+    expect(Math.round(activeShown({ prepTimeMinutes: -5, cookTimeMinutes: 0, steps: [] }))).toBe(0);
+  });
+});
+
 describe('time lines from data', () => {
   it('the dish page splits prep and cook, and the card carries their sum (Ibrahim 2026-12-07)', () => {
     expect(timeLines(r(20, 55))).toEqual(['تحضير ٢٠ دقايق', 'طبخ ٥٥ دقايق']);

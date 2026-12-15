@@ -549,7 +549,10 @@ export default function Stove() {
               {r.inventedBy ? <div className="inventline" data-testid="card-invented">{S.stove.inventedBy}</div> : null}
               {/* QA round 9 (via main 2026-12-05): the time the dish takes is on the card, not only inside the sheet. The
                   numbers already exist (totalTimeMinutes); no cost is shown - there is no price in the library. */}
-              {UX2 && activeShown(r) ? <div className="time" data-testid="card-time">{S.results.mins(activeShown(r))}</div> : null}
+              {/* Ibrahim via main 2026-12-15 (QA on the real preview): a dish served without times printed «٠ دقيقة» on its
+                  card, which reads as a broken card. No time at all is the honest answer, so the line is left out and the
+                  card keeps its height; the same guard also catches a negative or unusable number. */}
+              {UX2 && Math.round(activeShown(r)) > 0 ? <div className="time" data-testid="card-time">{S.results.mins(Math.round(activeShown(r)))}</div> : null}
               {/* item 6.3 (Ibrahim, via main 2026-12-06): the number on the card is the active time; a dish that also waits
                   says how long, and what kind of wait, in one small badge under it. No wait = one clean number, no badge. */}
               {UX2 && waitBadge(r) ? <div className="waitbadge" data-testid="card-wait">{waitBadge(r)}</div> : null}
