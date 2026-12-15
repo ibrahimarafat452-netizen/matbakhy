@@ -3,6 +3,7 @@ import { UX2 } from '../components/world/worldFlag';
 import { pushRecent, readRecent } from './recentDishes';
 import { recordShown, rotationStep, shownForRequest } from './rotation';
 import { ApiError, generateRecipes } from '@/lib/api/client';
+import { buildFingerprint, cacheableFresh, readCachedResults, resultsCacheKey, writeCachedResults } from '../lib/resultsCache';
 import { generateOnPhone } from '@/lib/library/localMatch';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
 import { loadTags } from '@/lib/library/tags';
@@ -86,7 +87,15 @@ export function useRecipes() {
     const ctl = new AbortController();
     inflight = ctl;
     try {
-      const res = await generateRecipes(body, ctl.signal);
+      // Ibrahim via main 2026-12-15 (7:54 PM): the same fridge opened again sent the same request every time - measured 10
+      // openings, 10 POSTs, the same three dishes. A fresh page (nothing excluded) now reads the device's cache first; any
+      // «غيّرها»/«اقترح غيرها» carries names already shown and always reaches the server, so the button always does something.
+      const cacheKey = cacheableFresh(exclude)
+        ? resultsCacheKey({ ingredients: body.ingredients, pantry: body.pantryIngredients ?? [], mealType: body.mealType, servings: body.servings, prefs: body.preferences ?? {}, step, now: new Date(), build: buildFingerprint() })
+        : null;
+      const cached = cacheKey ? readCachedResults(cacheKey) : null;
+      const res = cached ?? await generateRecipes(body, ctl.signal);
+      if (cacheKey && !cached) writeCachedResults(cacheKey, res);
       // «سفرة» sends hearty:true and the server's hearty rule is the only one. Filtering again here could empty a page the
       // cook can actually make and show «مفيش أكل» over real dishes (R4), so the client no longer drops cards.
       const served = await chipsFit(res.recipes as Recipe[]);
