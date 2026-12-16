@@ -6,6 +6,7 @@ import { registerSW } from '@/lib/pwa';
 import { initEv } from '@/lib/ev';
 import { installGlobalErrorReporting } from '@/lib/reportError';
 import { App } from '@/ui/app/App';
+import { PrepGate } from '@/ui/app/PrepGate';
 import { StoreProvider } from '@/ui/app/store';
 import { UX2 } from '@/ui/components/world/worldFlag';
 import { applyPrefs, usePrefs } from '@/ui/components/ux2/prefs';
@@ -31,7 +32,9 @@ createRoot(document.getElementById('root')!).render(
     <Motion>
       <StoreProvider>
         <BrowserRouter>
-          <App />
+          <PrepGate>
+            <App />
+          </PrepGate>
         </BrowserRouter>
       </StoreProvider>
     </Motion>
