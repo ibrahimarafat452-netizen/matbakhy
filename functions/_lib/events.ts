@@ -21,15 +21,65 @@ export const evEnabled = (env: Env): boolean => env.EV_ENABLED === '1' && !!env.
 const cap = (env: Env): number => Math.max(0, Number(env.EV_DAILY_WRITE_CAP ?? 300) || 300);
 
 /** Parse and whitelist a beacon body. Unknown names are dropped; at most 5 events, count 1 each. */
-export function parseBeacon(raw: string): { events: EventName[]; src: string } | null {
+export function parseBeacon(raw: string): { events: EventName[]; src: string; dev: string | null } | null {
   if (raw.length > 512) return null;
   let b: unknown;
   try { b = JSON.parse(raw); } catch { return null; }
   if (!b || typeof b !== 'object') return null;
-  const o = b as { e?: unknown; src?: unknown };
+  const o = b as { e?: unknown; src?: unknown; d?: unknown };
   if (!Array.isArray(o.e)) return null;
   const events = [...new Set(o.e.filter((n): n is EventName => typeof n === 'string' && (EVENT_NAMES as readonly string[]).includes(n)))].slice(0, 5);
-  return events.length ? { events, src: cleanSrc(o.src) } : null;
+  const dev = typeof o.d === 'string' && /^[0-9a-f-]{36}$/.test(o.d) ? o.d : null;
+  return events.length ? { events, src: cleanSrc(o.src), dev } : null;
+}
+
+/** One KV key per device, holding ONLY the random id (as the key) and counters in the key's metadata: first day, last
+ *  day, visits, and how many visits produced a generation. Nothing else is ever attached (main 2026-12-16). The metadata
+ *  is what /api/ev reads, so counting devices costs no extra reads. */
+export const deviceKey = (id: string): string => `dv:${id}`;
+
+interface DevMeta { f: string; l: string; v: number; g?: number }
+/** The parts of the Workers KV API the device counter needs; Env's KV type only carries get/put/delete. */
+interface KvMeta {
+  getWithMetadata<T, M>(k: string): Promise<{ value: T | null; metadata: M | null } | null>;
+  list<M>(o: { prefix: string; limit?: number; cursor?: string }): Promise<{ keys: Array<{ name: string; metadata?: M }>; list_complete: boolean; cursor?: string }>;
+}
+const kvMeta = (kv: unknown): Partial<KvMeta> => kv as Partial<KvMeta>;
+
+export async function recordDevice(env: Env, id: string, generated: boolean, now = new Date()): Promise<void> {
+  if (!evEnabled(env)) return;
+  const kv = env.QUOTA_KV!;
+  const full = kvMeta(kv);
+  if (typeof full.getWithMetadata !== 'function') return; // a KV shim without metadata support (tests) just skips it
+  try {
+    const k = deviceKey(id);
+    const cur = await full.getWithMetadata<unknown, DevMeta>(k);
+    const prev = cur?.metadata ?? null;
+    const day = now.toISOString().slice(0, 10);
+    const meta: DevMeta = { f: prev?.f ?? day, l: day, v: (prev?.v ?? 0) + 1, ...(prev?.g || generated ? { g: (prev?.g ?? 0) + (generated ? 1 : 0) } : {}) };
+    await kv.put(k, '', { metadata: meta, expirationTtl: 60 * 60 * 24 * 180 });
+  } catch { /* counting must never surface an error */ }
+}
+
+/** Unique / returning / reached-a-generation device counts, from key metadata only. */
+export async function readDevices(env: Env): Promise<{ unique: number; returning: number; reachedGenerate: number }> {
+  const out = { unique: 0, returning: 0, reachedGenerate: 0 };
+  const full = kvMeta(env.QUOTA_KV);
+  if (typeof full.list !== 'function') return out;
+  try {
+    let cursor: string | undefined;
+    do {
+      const page = await full.list<DevMeta>({ prefix: 'dv:', limit: 1000, ...(cursor ? { cursor } : {}) });
+      for (const k of page.keys) {
+        out.unique += 1;
+        const m = k.metadata;
+        if (m && m.v > 1) out.returning += 1;
+        if (m && (m.g ?? 0) > 0) out.reachedGenerate += 1;
+      }
+      cursor = page.list_complete ? undefined : page.cursor;
+    } while (cursor);
+  } catch { /* a KV hiccup reports zeros, never an error */ }
+  return out;
 }
 
 export async function recordEvents(env: Env, events: EventName[], src: string, now = new Date()): Promise<'ok' | 'capped' | 'off'> {

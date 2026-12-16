@@ -1,5 +1,6 @@
 // Anonymous usage counters. OFF unless the build has VITE_EV=1 (and the server has EV_ENABLED=1).
-// No cookies, no device id. Sends event NAMES plus a source tag (?src= or ?utm_source=, kept from the first visit).
+// No cookies, no personal data. Sends event NAMES plus a source tag (?src= or ?utm_source=, kept from the first visit) and
+// one random device id made here (main 2026-12-16) so unique devices can be counted; the id never leaves this beacon.
 // Events are queued and sent as ONE beacon after a short idle, so counting costs one KV write per visit.
 const ON = import.meta.env.VITE_EV === '1';
 const K_FIRST = 'matbakhy:ev:first';
@@ -19,9 +20,22 @@ const today = () => new Date().toISOString().slice(0, 10);
 export function flushEv(): void {
   if (timer) { clearTimeout(timer); timer = undefined; }
   if (!queue.length) return;
-  const body = JSON.stringify({ e: queue, src: ls.get(K_SRC) ?? 'direct' });
+  // main 2026-12-16 (Ibrahim via main): an anonymous random id, made on this device and stored only here, so the owner can
+  // tell unique devices from page views. No account, no phone, no location, and it is never sent anywhere but this beacon.
+  const body = JSON.stringify({ e: queue, src: ls.get(K_SRC) ?? 'direct', d: deviceId() });
   queue = [];
   try { navigator.sendBeacon('/api/ev', new Blob([body], { type: 'text/plain' })); } catch { /* never surface */ }
+}
+
+const K_DEV = 'matbakhy:dev:v1';
+/** A random id for this browser profile only. Clearing site data makes a new one - that is expected, not a bug. */
+function deviceId(): string {
+  const have = ls.get(K_DEV);
+  if (have && /^[0-9a-f-]{36}$/.test(have)) return have;
+  let id = '';
+  try { id = crypto.randomUUID(); } catch { id = 'x' + Math.random().toString(16).slice(2) + Date.now().toString(16); }
+  ls.set(K_DEV, id);
+  return id;
 }
 
 export function ev(n: EvName): void {

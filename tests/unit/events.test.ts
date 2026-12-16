@@ -11,7 +11,10 @@ const now = new Date('2026-12-02T10:00:00Z');
 
 describe('usage counters', () => {
   it('whitelists names and cleans the source', () => {
-    expect(parseBeacon(JSON.stringify({ e: ['first_open', 'evil', 'first_open', 'generate'], src: 'TikTok' }))).toEqual({ events: ['first_open', 'generate'], src: 'tiktok' });
+    // main 2026-12-16: the beacon now also carries one random device id, so the parsed shape has a `dev` field.
+    expect(parseBeacon(JSON.stringify({ e: ['first_open', 'evil', 'first_open', 'generate'], src: 'TikTok' }))).toEqual({ events: ['first_open', 'generate'], src: 'tiktok', dev: null });
+    expect(parseBeacon(JSON.stringify({ e: ['first_open'], d: '3f2b1c9e-1111-4222-8333-444455556666' }))).toEqual({ events: ['first_open'], src: 'direct', dev: '3f2b1c9e-1111-4222-8333-444455556666' });
+    expect(parseBeacon(JSON.stringify({ e: ['first_open'], d: 'not-an-id' }))!.dev).toBeNull();
     expect(parseBeacon('{"e":["nope"]}')).toBeNull();
     expect(parseBeacon('x'.repeat(600))).toBeNull();
     expect(cleanSrc('<script>')).toBe('direct');
