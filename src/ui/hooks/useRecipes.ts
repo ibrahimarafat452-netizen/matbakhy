@@ -3,8 +3,10 @@ import { UX2 } from '../components/world/worldFlag';
 import { pushRecent, readRecent } from './recentDishes';
 import { recordShown, rotationStep, shownForRequest } from './rotation';
 import { ApiError, generateRecipes } from '@/lib/api/client';
+import type { GenerateResponse } from '@/lib/recipe-engine/schema';
 import { buildFingerprint, cacheableFresh, readCachedResults, resultsCacheKey, writeCachedResults } from '../lib/resultsCache';
 import { generateOnPhone } from '@/lib/library/localMatch';
+import { libraryStored } from '@/lib/library/localStore';
 import { anyChip, chipFit } from '@/lib/library/chipFit';
 import { loadTags } from '@/lib/library/tags';
 import { heldDishNames } from '../components/daftar/daftarStore';
@@ -94,7 +96,18 @@ export function useRecipes() {
         ? resultsCacheKey({ ingredients: body.ingredients, pantry: body.pantryIngredients ?? [], mealType: body.mealType, servings: body.servings, prefs: body.preferences ?? {}, step, now: new Date(), build: buildFingerprint() })
         : null;
       const cached = cacheKey ? readCachedResults(cacheKey) : null;
-      const res = cached ?? await generateRecipes(body, ctl.signal);
+      // main 2026-12-16 (chatevent-01M9ZKDE6B0000000000000000, Ibrahim via main): the library lives on the phone. The
+      // match runs here first, through the same shared functions the server calls (multiLibrary/servePage/zoneSort), so
+      // the same dishes come back in the same order; only the AI path needs the server. A phone that has not stored the
+      // library yet (first visit, or the bundle could not be kept) sends the request exactly as before.
+      let res: GenerateResponse;
+      if (cached) res = cached;
+      else if (await libraryStored()) {
+        const local = await generateOnPhone(body).catch(() => null);
+        res = local && local.recipes.length
+          ? ({ recipes: local.recipes, metadata: { model: 'library-phone', attempts: 0, requestId: 'phone', ...(local.prefsDropped?.length ? { prefsDropped: local.prefsDropped } : {}) }, quota: c.quota ?? { limit: 5, remaining: 5, used: 0, resetAt: '' } } as unknown as GenerateResponse)
+          : await generateRecipes(body, ctl.signal);
+      } else res = await generateRecipes(body, ctl.signal);
       if (cacheKey && !cached) writeCachedResults(cacheKey, res);
       // «سفرة» sends hearty:true and the server's hearty rule is the only one. Filtering again here could empty a page the
       // cook can actually make and show «مفيش أكل» over real dishes (R4), so the client no longer drops cards.

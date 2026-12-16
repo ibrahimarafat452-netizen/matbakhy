@@ -1,6 +1,7 @@
 // Handler-level invent coverage («فاجئني», owner 2026-12-02): the flag gates the mode (dark by default),
-// an invention costs one daily generation, never touches the library match/fallback server-side,
 // and the shamshon tag rides the response AND the intake-stored dish so the badge survives future serves.
+// main 2026-12-16 (chatevent-01M9Y5B0XW0000000000000000, Ibrahim): the library answers first now. An invention is the
+// fallback for an empty library, and only then does it cost one of the 5/day.
 import { describe, expect, it } from 'vitest';
 import { handleGenerate } from '../../functions/_lib/handler';
 import { mockValidRecipes } from '../../functions/_lib/mock';
@@ -70,7 +71,9 @@ describe('invent mode', () => {
     expect(JSON.parse(rawBatch!)[index[0]!.id].recipe.inventedBy).toBe('shamshon');
   });
 
-  it('never serves a library match in invent mode even when a strong match exists', async () => {
+  // main 2026-12-16: reversed on Ibrahim's word. «فاجئني» serves a library dish first (model 'library', no quota spent);
+  // the AI invention is the fallback for when the library has nothing to give. This test used to assert the opposite.
+  it('serves a library dish in invent mode, without spending a generation', async () => {
     const entry = { id: 'eg-059', name: 'بيض بالسجق', coreIds: ['eggs', 'sujuk'], reviewed: true, hasContent: true };
     const libRecipe = mockValidRecipes(validBody({ ingredients: [{ name: 'بيض' }] }) as never, 1)[0]!;
     const res = await handleGenerate(
@@ -80,8 +83,9 @@ describe('invent mode', () => {
     );
     expect(res.status).toBe(200);
     const body = (await res.json()) as GenerateResponse;
-    expect(body.metadata.model).not.toBe('library');
-    expect(body.recipes[0]!.inventedBy).toBe('shamshon');
-    expect(body.quota.used).toBe(1);
+    expect(body.metadata.model).toBe('library');
+    expect(body.recipes).toHaveLength(1);
+    expect(body.recipes[0]!.inventedBy).toBeUndefined(); // a real reviewed dish, not an invention
+    expect(body.quota.used).toBe(0); // the library never spends one of the 5/day
   });
 });

@@ -10,6 +10,7 @@ import { closestLibrary, haveSet, missingLabels, multiLibrary, servePage, thinLi
 import { haramHit } from '../../../functions/_lib/enrich';
 import { allowedOnMealRoute } from './dessertRule';
 import { healthConditionText, healthVerdict, healthyEnough } from './healthVerdict';
+import { getStoredDish } from './localStore';
 
 /** Health comes from the reviewed classification v3, the same data the server reads (src/data/health.json): the verdict
  *  decides the «صحي» filter on the phone exactly as it does on the server, and a dish the review does not know keeps its
@@ -48,9 +49,15 @@ const dishText = (r: Recipe): string => [r.name, r.description ?? '', ...r.ingre
 /** One stored dish from its file; null when missing, broken or not halal. */
 export async function loadLocalDish(e: LibraryIndexEntry): Promise<Recipe | null> {
   try {
-    const res = await fetch(`/library/dish/${encodeURIComponent(e.id)}.json`);
-    if (!res.ok) return null;
-    const j = (await res.json()) as { id?: string; recipe?: Recipe; dishType?: Recipe['dishType']; mealTypes?: string[] };
+    // main 2026-12-16: the dish record comes from the device (IndexedDB, filled once by hydrateLibrary). The network read
+    // stays as the fallback for a phone that has not stored the library yet.
+    const stored = (await getStoredDish(e.id)) as { id?: string; recipe?: Recipe; dishType?: Recipe['dishType']; mealTypes?: string[] } | null;
+    const j = stored ?? (await (async () => {
+      const res = await fetch(`/library/dish/${encodeURIComponent(e.id)}.json`);
+      if (!res.ok) return null;
+      return (await res.json()) as { id?: string; recipe?: Recipe; dishType?: Recipe['dishType']; mealTypes?: string[] };
+    })());
+    if (!j) return null;
     const r = j.recipe;
     if (!r || !Array.isArray(r.steps) || !r.steps.length || !Array.isArray(r.ingredients)) return null;
     if (haramHit(dishText(r))) return null;
@@ -65,8 +72,10 @@ export async function loadLocalDish(e: LibraryIndexEntry): Promise<Recipe | null
 export function matchOnPhone(req: GenerateRequest, index: LibraryIndexEntry[]): { strong: LibraryIndexEntry[]; near: LibraryIndexEntry[]; ctx: Context; dropped: string[]; ordered: LibraryIndexEntry[]; strongIds: Set<string> } {
   const ctx = buildContext(req);
   if (!ctx.selected.length || ctx.selected.every((s) => s.role === 'pantry')) return { strong: [], near: [], ctx, dropped: [], ordered: [], strongIds: new Set<string>() };
-  // the same pool width the server uses, so both paths can carry nine and add six
-  const m = multiLibrary(ctx, index, false, 30, 30, req.preferences);
+  // the same pool width the server uses, so both paths can carry nine and add six. serveUnreviewed matches production's
+  // SERVE_UNREVIEWED="1" (main 2026-12-16): with false here the phone would hide dishes the server serves, and the two
+  // paths would answer differently for the same fridge.
+  const m = multiLibrary(ctx, index, true, 30, 30, req.preferences);
   const picks = new Set(ctx.selected.filter((s) => s.role !== 'pantry').map((s) => s.key));
   const have = haveSet(ctx);
 
@@ -121,7 +130,7 @@ export async function generateOnPhone(req: GenerateRequest): Promise<{ recipes: 
       const withCond = e.healthyCondition || e.safetyNote ? { ...r, ...(e.healthyCondition ? { healthyCondition: e.healthyCondition } : {}), ...(e.safetyNote ? { safetyNote: e.safetyNote } : {}) } : r;
       if (strongIds.has(e.id)) out.push(withCond);
       else out.push({ ...withCond, matchStatus: 'needs_small_addition', matchedIngredients: e.coreIds.filter((id) => have.has(id)), optionalAdditions: missingLabels(e, have) });
-      if (out.length >= 6) break;
+      if (out.length >= 15) break; // the same page the server serves (5 pages of 3), so offline shows the same count as online
     }
     if (out.length) return { recipes: out, source: 'library', ...(dropped.length ? { prefsDropped: dropped } : {}) };
     // A chip is a filter: with one on, nothing fits is a real answer (an empty list), never a saved dish nobody tagged.

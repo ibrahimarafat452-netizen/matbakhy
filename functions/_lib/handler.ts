@@ -205,6 +205,23 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
   // provider call. Whether a library serve uses one of the device's 5/day is owner decision (a), flag-gated.
   let libraryHit: Recipe | null = null;
   let libraryMore: Recipe[] = [];
+  // main 2026-12-16 (chatevent-01M9Y5B0XW0000000000000000, Ibrahim): «فاجئني» draws from the library first - a real
+  // reviewed dish, instantly, with no AI call and without spending one of the 5/day. The invention below stays as the
+  // fallback for when the library has nothing to give (or is closed). Dish-by-name mode is untouched: it still asks.
+  let inventPick: Recipe | null = null;
+  if (clean.mode === 'invent' && env.LIBRARY_ENABLED === '1') {
+    try {
+      const fitsInvent = (e: Parameters<typeof fitsPrefs>[0]) => !clean.preferences || fitsPrefs(e, clean.preferences);
+      // invent mode never entered the library block below, so its index is still empty here: read it the same way
+      // challengeFallback does, once.
+      const index = libraryIndex.length ? libraryIndex : await loadLibraryIndex(env, deps.libraryIndex);
+      const pool = multiLibrary(ctx, index, env.LIBRARY_SERVE_UNREVIEWED === '1', 30, 30, clean.preferences).strong.filter(fitsInvent);
+      if (pool.length) {
+        const pick = pool[Math.floor(Math.random() * pool.length)]!;
+        inventPick = await loadLibraryDish(env, pick.id, deps.libraryDishes, pick);
+      }
+    } catch { /* a library failure must never block generation: fall through to the chain */ }
+  }
   if (!invent && env.LIBRARY_ENABLED === '1') {
     try {
       // A chip is a filter on every library path, the strong hit included (QA 2026-12-05: كبدة + «اقتصادي» served a dish
@@ -253,6 +270,7 @@ export async function handleGenerate(request: Request, rawEnv: Env, deps: Handle
       }
     } catch { /* a library failure must never block generation: fall through to the chain */ }
   }
+  if (inventPick) { libraryHit = inventPick; libraryMore = []; } // one dish, as «فاجئني» shows it
   const libraryCountsQuota = env.LIBRARY_COUNTS_QUOTA === '1';
 
   /** Honest signal for the stove's «غيّرهم» (main 2026-12-04): with every dish the cook has already been shown
