@@ -1,5 +1,5 @@
 // Anonymous usage counters. OFF unless the build has VITE_EV=1 (and the server has EV_ENABLED=1).
-// No cookies, no personal data. Sends event NAMES plus a source tag (?src= or ?utm_source=, kept from the first visit) and
+// No cookies, no personal data. Sends event NAMES plus a source tag (?src=, kept from the first visit) and
 // one random device id made here (main 2026-12-16) so unique devices can be counted; the id never leaves this beacon.
 // Events are queued and sent as ONE beacon after a short idle, so counting costs one KV write per visit.
 const ON = import.meta.env.VITE_EV === '1';
@@ -49,7 +49,8 @@ export function initEv(): void {
   const p = new URLSearchParams(window.location.search);
   const first = ls.get(K_FIRST);
   if (!first) {
-    const s = (p.get('src') ?? p.get('utm_source') ?? '').toLowerCase();
+    // main 2026-12-16 (Ibrahim via main): the app never carries a UTM anywhere, so the source tag is the app's own ?src= only
+    const s = (p.get('src') ?? '').toLowerCase();
     if (/^[a-z0-9_-]{1,24}$/.test(s)) ls.set(K_SRC, s);
     ls.set(K_FIRST, today());
     ev('first_open');
