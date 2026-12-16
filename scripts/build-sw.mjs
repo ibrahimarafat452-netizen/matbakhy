@@ -22,6 +22,16 @@ const FIRST_SCREEN = [];
 // handler on first view (main 2026-12-05: /art/ and /og/ join the list - a first visit's warm was pulling 83 art files
 // while the visible card art waited).
 const RUNTIME_ONLY = ['/art/', '/og/'];
+// main 2026-12-16 (Ibrahim via main): the ingredient tiles and «فاجئني»'s own art are precached, so a first offline visit is
+// not a row of cream boxes. Everything else under /art/ stays runtime-cached (dish art alone is 33 MB).
+const PRECACHE_ART = [
+  '/art/ing/',
+  '/art/scene/fageny-closed-2x.webp',
+  '/art/scene/fageny-open-2x.webp',
+  '/art/mascot/girl/celebrate.webp',
+  '/art/mascot/girl/surprised.webp',
+];
+const isPrecacheArt = (f) => PRECACHE_ART.some((p) => (p.endsWith('/') ? f.startsWith(p) : f === p));
 const allFiles = walk(DIST).filter(
   (f) =>
     !f.endsWith('.map') &&
@@ -38,7 +48,7 @@ const dishFiles = allFiles.filter((f) => f.startsWith('/library/dish/'));
 const files = allFiles.filter(
   (f) =>
     !f.startsWith('/library/dish/') &&
-    !RUNTIME_ONLY.some((p) => f.startsWith(p)) &&
+    (!RUNTIME_ONLY.some((p) => f.startsWith(p)) || isPrecacheArt(f)) &&
     (!f.startsWith('/img/') || FIRST_SCREEN.includes(f)), // dish/ingredient photos: runtime-cached on first view (main 2026-12-05: a first visit downloaded 12 MB of precache and the tab janked for ~90 s on a slow link)
 );
 // The worker's own bytes are part of the version too (main 2026-12-05): sw.js is excluded from `files`, so a change to this
