@@ -24,7 +24,10 @@ export function initAnalytics(): void {
     inject('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': JSON.stringify({ token: CLOUDFLARE_ANALYTICS_TOKEN }) });
   }
   if (CLARITY_PROJECT_ID) {
-    // Clarity's own snippet shape, with the id in the config call
+    // Clarity's own snippet, in its documented shape: the stub has to exist BEFORE the tag script runs, or the tag
+    // throws on window.clarity and nothing is collected (measured 2026-12-16: the tag answered 200 and did nothing).
+    const w = window as unknown as { clarity?: { q?: unknown[] } };
+    w.clarity = w.clarity || (function () { (w.clarity as { q?: unknown[] }).q = (w.clarity as { q?: unknown[] }).q || []; } as unknown as { q?: unknown[] });
     inject('https://www.clarity.ms/tag/' + CLARITY_PROJECT_ID);
   }
 }
