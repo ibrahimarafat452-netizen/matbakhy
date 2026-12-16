@@ -49,35 +49,31 @@ const kvMeta = (kv: unknown): Partial<KvMeta> => kv as Partial<KvMeta>;
 export async function recordDevice(env: Env, id: string, generated: boolean, now = new Date()): Promise<void> {
   if (!evEnabled(env)) return;
   const kv = env.QUOTA_KV!;
-  const full = kvMeta(kv);
-  if (typeof full.getWithMetadata !== 'function') return; // a KV shim without metadata support (tests) just skips it
   try {
+    // A plain value, not key metadata: getWithMetadata is not on every KV binding this project runs against, and a silent
+    // catch hid that (measured 2026-12-16: zero dv: keys while the daily counters worked). get/put exist everywhere.
     const k = deviceKey(id);
-    const cur = await full.getWithMetadata<unknown, DevMeta>(k);
-    const prev = cur?.metadata ?? null;
+    let prev: DevMeta | null = null;
+    try { const raw = await kv.get(k); if (raw) prev = JSON.parse(raw) as DevMeta; } catch { prev = null; }
     const day = now.toISOString().slice(0, 10);
     const meta: DevMeta = { f: prev?.f ?? day, l: day, v: (prev?.v ?? 0) + 1, ...(prev?.g || generated ? { g: (prev?.g ?? 0) + (generated ? 1 : 0) } : {}) };
-    await kv.put(k, '', { metadata: meta, expirationTtl: 60 * 60 * 24 * 180 });
+    await kv.put(k, JSON.stringify(meta), { expirationTtl: 60 * 60 * 24 * 180 });
   } catch { /* counting must never surface an error */ }
 }
 
-/** Unique / returning / reached-a-generation device counts, from key metadata only. */
+/** Unique / returning / reached-a-generation device counts. Reads at most 200 device keys so one owner read stays cheap. */
 export async function readDevices(env: Env): Promise<{ unique: number; returning: number; reachedGenerate: number }> {
   const out = { unique: 0, returning: 0, reachedGenerate: 0 };
   const full = kvMeta(env.QUOTA_KV);
   if (typeof full.list !== 'function') return out;
   try {
-    let cursor: string | undefined;
-    do {
-      const page = await full.list<DevMeta>({ prefix: 'dv:', limit: 1000, ...(cursor ? { cursor } : {}) });
-      for (const k of page.keys) {
-        out.unique += 1;
-        const m = k.metadata;
-        if (m && m.v > 1) out.returning += 1;
-        if (m && (m.g ?? 0) > 0) out.reachedGenerate += 1;
-      }
-      cursor = page.list_complete ? undefined : page.cursor;
-    } while (cursor);
+    const page = await full.list<DevMeta>({ prefix: 'dv:', limit: 200 });
+    for (const k of page.keys) {
+      out.unique += 1;
+      const m = k.metadata ?? (await env.QUOTA_KV!.get(k.name).then((v) => (v ? (JSON.parse(v) as DevMeta) : null)).catch(() => null));
+      if (m && m.v > 1) out.returning += 1;
+      if (m && (m.g ?? 0) > 0) out.reachedGenerate += 1;
+    }
   } catch { /* a KV hiccup reports zeros, never an error */ }
   return out;
 }
