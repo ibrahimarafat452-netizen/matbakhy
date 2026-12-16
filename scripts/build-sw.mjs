@@ -68,6 +68,9 @@ const version = createHash('sha256')
 // Root document, shell, then the library index and the dish text, and only then art and photos.
 const RANK = (f) =>
   f === '/' ? 0 : f === '/index.html' ? 1 : f.endsWith('.webmanifest') ? 2 : /\.(js|css|woff2?)$/.test(f) ? 3
+  // main 2026-12-16: the precached art warms right after the shell, before the library JSON. Measured: with the library
+  // files first, WARM_CAP ran out before the ingredient tiles and a first offline visit showed 7 of 41 images.
+  : isPrecacheArt(f) ? 3.5
   : f === '/library/index.json' ? 4 : f.startsWith('/library/dish/') ? 5 : f.startsWith('/art/') || f.startsWith('/img/') ? 7 : 6;
 const ordered = files.filter((f) => f !== '/index.html').sort((a, b) => RANK(a) - RANK(b));
 const precache = ['/', '/index.html', ...ordered];
@@ -88,7 +91,9 @@ const DISH = ${JSON.stringify(dishFiles)};
 const QUEUE = [...REST, ...DISH];
 // main 2026-12-05: a visit fills at most this many queue entries, so a first visit never turns into 595 background
 // fetches. The marker carries the remainder to the next visit.
-const WARM_CAP = 40;
+// main 2026-12-16: 64 so one visit warms the whole precached art set (50 files) plus the library JSON; measured, the old
+// 40 stopped at the ingredient tiles. The rest of the queue is still spread over later visits.
+const WARM_CAP = 64;
 const PENDING = '/__precache-pending';
 // The type each precached file must come back as. Anything else (the HTML shell, an error page) is never stored.
 const expectedType = (p) => /\.(js|css|png|svg|webp|jpe?g|avif|woff2?|webmanifest|json)$/.test(p);
