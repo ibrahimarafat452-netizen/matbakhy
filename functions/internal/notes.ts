@@ -1,5 +1,7 @@
 // GET /internal/notes?key=... : hidden owner view of the rating-screen notes (nt: KV entries).
 // Dark by default: 404 unless NOTES_VIEW_KEY is set as a Pages secret AND matches. HTML, RTL, escaped.
+// main 2026-12-16 (Ibrahim via main): the view reads the nt:idx index with one get instead of listing the whole nt: prefix
+// on every visit (each visit used to spend one of the 1,000/day free list operations). A missing index is rebuilt once.
 import type { Env } from '../_lib/types';
 
 interface PagesContext<E> {
@@ -9,12 +11,29 @@ interface PagesContext<E> {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
 
+export const NOTE_INDEX_KEY = 'nt:idx';
+/** The note keys to show, newest first: one get in the normal case, one list only when the index is missing (then it is rebuilt). */
+async function noteKeys(env: Env): Promise<string[]> {
+  const kv = env.QUOTA_KV!;
+  try {
+    const raw = await kv.get(NOTE_INDEX_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as unknown;
+      if (Array.isArray(parsed)) return parsed.filter((k): k is string => typeof k === 'string');
+    }
+  } catch { /* fall through to the one-time rebuild */ }
+  const all = await kv.list!({ prefix: 'nt:' });
+  const keys = all.keys.map((k) => k.name).filter((n) => !n.startsWith('nt:c:') && n !== NOTE_INDEX_KEY).sort().reverse();
+  try { await kv.put(NOTE_INDEX_KEY, JSON.stringify(keys.slice(0, 200)), { expirationTtl: 90 * 86400 }); } catch { /* view still works */ }
+  return keys;
+}
+
 export const onRequestGet = async ({ request, env }: PagesContext<Env>) => {
   const key = new URL(request.url).searchParams.get('key') ?? '';
   if (!env.NOTES_VIEW_KEY || key !== env.NOTES_VIEW_KEY || !env.QUOTA_KV?.list) return new Response('Not found', { status: 404 });
 
-  const list = await env.QUOTA_KV.list({ prefix: 'nt:' });
-  const names = list.keys.map((k) => k.name).filter((n) => !n.startsWith('nt:c:')).sort().reverse().slice(0, 200);
+  const list = await noteKeys(env);
+  const names = list.filter((n) => !n.startsWith('nt:c:')).slice(0, 200);
   const rows: string[] = [];
   for (const name of names) {
     try {

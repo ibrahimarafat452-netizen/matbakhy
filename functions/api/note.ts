@@ -39,14 +39,31 @@ export const onRequestPost = async ({ request, env }: PagesContext<Env>) => {
   const dishName = dishId && typeof b.dishName === 'string' ? stripUrls(b.dishName).slice(0, 60) : undefined;
   const entry = suggestion ? { kind: 'suggestion', text, ts: new Date(now).toISOString() } : { stars, text, ts: new Date(now).toISOString(), ...(dishId ? { dishId, dishName } : {}) };
   // one write for the entry, one for the per-device counter (5/day cap keeps this tiny against the 1,000/day budget)
-  await env.QUOTA_KV.put(`nt:${dayKey(now)}:${newRequestId()}`, JSON.stringify(entry), { expirationTtl: 90 * 86400 });
+  const noteKey = `nt:${dayKey(now)}:${newRequestId()}`;
+  await env.QUOTA_KV.put(noteKey, JSON.stringify(entry), { expirationTtl: 90 * 86400 });
   await env.QUOTA_KV.put(countKey, String(used + 1), { expirationTtl: 3 * 86400 });
+  // main 2026-12-16 (Ibrahim via main): the owner's notes view reads ONE key instead of listing the whole nt: prefix on
+  // every visit. This index holds the newest keys; a lost update (two notes in the same instant) only means the view
+  // shows one fewer row - the entry itself is never lost, and the view rebuilds the index if it is missing.
+  await pushNoteIndex(env, noteKey);
 
   return json({ ok: true }, 200, {
     ...headers,
     ...(device.isNew ? { 'set-cookie': deviceCookie(device, env, await signDevice(device.id, env)) } : {}),
   });
 };
+
+export const NOTE_INDEX_KEY = 'nt:idx';
+const NOTE_INDEX_MAX = 200;
+/** Newest-first list of note keys. Never throws: a missing index only costs the viewer one rebuild. */
+async function pushNoteIndex(env: Env, noteKey: string): Promise<void> {
+  try {
+    const raw = await env.QUOTA_KV!.get(NOTE_INDEX_KEY);
+    const list = raw ? (JSON.parse(raw) as unknown[]) : [];
+    const next = [noteKey, ...list.filter((k) => k !== noteKey)].slice(0, NOTE_INDEX_MAX);
+    await env.QUOTA_KV!.put(NOTE_INDEX_KEY, JSON.stringify(next), { expirationTtl: 90 * 86400 });
+  } catch { /* the entry is stored; the index rebuilds on the next view */ }
+}
 
 export const onRequestOptions = ({ request, env }: PagesContext<Env>) =>
   new Response(null, {

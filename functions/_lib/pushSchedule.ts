@@ -49,9 +49,23 @@ export const parseClock = (t: unknown): number | null => {
   return h > 23 || mi > 59 ? null : h * 60 + mi;
 };
 const pad4 = (min: number): string => String(Math.floor(min / 60)).padStart(2, '0') + String(min % 60).padStart(2, '0');
-/** One index key per (meal, rounded minute, subscription); the endpoint rides in the key's metadata so the cron needs no get. */
-export const timeKey = (meal: Meal, slotMin: number, id: string): string => `pt:${meal}:${pad4(slotMin)}:${id}`;
-export const timePrefix = (meal: Meal, slotMin: number): string => timeKey(meal, slotMin, '');
+/** One index key per (rounded minute, meal, subscription); the endpoint rides in the key's metadata so the cron needs no get.
+ *  main 2026-12-16 (Ibrahim via main): the minute comes FIRST, so one prefix covers all three meals. The cron used to list
+ *  three prefixes per run (204 runs x 3 = 612 list operations a day, 61% of the free 1,000/day list quota with 9 devices);
+ *  now it lists one (204 a day). The meal is the key's third segment, so the push still knows which meal it is for. */
+export const timeKey = (meal: Meal, slotMin: number, id: string): string => `pv2:${pad4(slotMin)}:${meal}:${id}`;
+export const timePrefix = (slotMin: number): string => `pv2:${pad4(slotMin)}:`;
+/** The meal a time key was written for, or null for anything that is not one of ours. */
+export const mealOfTimeKey = (name: string): Meal | null => {
+  const p = name.split(':');
+  return p.length === 4 && p[0] === 'pv2' && (MEALS as string[]).includes(p[2]!) ? (p[2] as Meal) : null;
+};
+/** The format before 2026-12-16: pt:<meal>:<HHMM>:<id>. Read and migrated until the last key has moved (see push-worker). */
+export const legacyTimeKey = (meal: Meal, slotMin: number, id: string): string => `pt:${meal}:${pad4(slotMin)}:${id}`;
+export const legacyTimePrefix = (meal: Meal, slotMin: number): string => legacyTimeKey(meal, slotMin, '');
+export const LEGACY_PREFIX = 'pt:';
+/** Set once every old key has been moved into the new format; until then the cron also reads the old prefixes. */
+export const MIGRATED_KEY = 'pv2:migrated';
 /** The rounded minute the cron run at `ms` serves, or null during quiet hours. */
 export function dueMinute(ms: number): { slotMin: number; day: string } | null {
   const { day, minutes } = cairoClock(ms);

@@ -1,14 +1,15 @@
 // POST /api/push/subscribe {endpoint, meals?, times?}: stores one subscription for the meal-reminder cron.
 // times = {breakfast:'HH:MM', lunch, dinner} (Cairo wall clock, what the settings pickers show). Each picked minute is rounded
-// to the cron's 5-minute step and indexed as one key per meal (pt:<meal>:<HHMM>:<id>, endpoint in the key's metadata), so the cron
-// lists exactly the keys due now. A meta key (ps:<bucket>:<id>) remembers the mask and slots to detect changes and delete stale keys.
+// to the cron's 5-minute step and indexed as one key per meal (pv2:<HHMM>:<meal>:<id>, endpoint in the key's metadata), so the cron
+// lists exactly the keys due now with ONE list per run (before 2026-12-16 it listed one prefix per meal). A meta key
+// (ps:<bucket>:<id>) remembers the mask and slots to detect changes and delete stale keys.
 // Writes: 1 meta + 1 per changed meal slot; 0 for a repeat call; refresh about every 20 days (TTL 45 days). All writes pass the push budget (gate.ts).
 // No device id, no keys, no user data is stored: the push-service URL, the meal mask, the slots and a timestamp.
 import { corsHeaders, json } from '../../_lib/http';
 import { takeBudget, gateClass } from '../../_lib/gate';
 import { dayKey } from '../../_lib/quota';
 import { validEndpoint } from '../../_lib/webpush';
-import { MEALS, MEAL_BIT, bucketOf, subKey, timeKey, wantedSlots, type Meal } from '../../_lib/pushSchedule';
+import { MEALS, MEAL_BIT, bucketOf, legacyTimeKey, subKey, timeKey, wantedSlots, type Meal } from '../../_lib/pushSchedule';
 import type { Env } from '../../_lib/types';
 
 export const SUB_TTL_SEC = 45 * 86400;
@@ -58,6 +59,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
       if (slot !== undefined && !(cur && same(cur.s) && cur.s?.[m] === slot && now - (cur.t ?? 0) < REFRESH_MS)) await env.QUOTA_KV.put(timeKey(m, slot, id), '1', { expirationTtl: SUB_TTL_SEC, metadata: { e: b.endpoint } });
       const old = cur?.s?.[m];
       if (old !== undefined && old !== slot) await env.QUOTA_KV.delete(timeKey(m, old, id)); // a moved or switched-off meal must not fire at its old minute
+      // main 2026-12-16: the pre-pv2 key for this meal is dropped here too, so a phone that changes a time never carries both
+      if (slot !== undefined) await env.QUOTA_KV.delete(legacyTimeKey(m, slot, id));
     }
     const meta: Meta = { e: b.endpoint, m: mask, t: now, s: slots };
     await env.QUOTA_KV.put(key, JSON.stringify(meta), { expirationTtl: SUB_TTL_SEC });

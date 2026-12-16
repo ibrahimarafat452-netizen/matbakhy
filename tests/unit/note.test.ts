@@ -76,6 +76,30 @@ describe('GET /internal/notes', () => {
     expect(html).toContain('2/5');
     expect(html).not.toContain('nt:c:');
   });
+  it('reads the index key and spends NO list once it exists (main 2026-12-16: one visit used to cost a list)', async () => {
+    const kv = new FakeKV();
+    kv.m.set('nt:2026-12-02:abcd1234', JSON.stringify({ stars: 2, text: 'طعمها حلو', ts: '2026-12-02T08:00:00.000Z' }));
+    kv.m.set('nt:idx', JSON.stringify(['nt:2026-12-02:abcd1234']));
+    let lists = 0; const realList = kv.list.bind(kv);
+    kv.list = async (o: { prefix?: string } = {}) => { lists++; return realList(o); };
+    const res = await onRequestGet({ request: new Request('https://s.test/internal/notes?key=right'), env: mkEnv(kv, { NOTES_VIEW_KEY: 'right' }) });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('طعمها حلو');
+    expect(lists).toBe(0);
+  });
+  it('rebuilds a missing index once, then the next visit reads one key', async () => {
+    const kv = new FakeKV();
+    kv.m.set('nt:2026-12-02:abcd1234', JSON.stringify({ stars: 1, text: 'ناقص ملح', ts: '2026-12-02T08:00:00.000Z' }));
+    const env = mkEnv(kv, { NOTES_VIEW_KEY: 'right' });
+    let lists = 0; const realList = kv.list.bind(kv);
+    kv.list = async (o: { prefix?: string } = {}) => { lists++; return realList(o); };
+    const r1 = await onRequestGet({ request: new Request('https://s.test/internal/notes?key=right'), env });
+    expect(await r1.text()).toContain('ناقص ملح');
+    expect(lists).toBe(1);
+    expect(kv.m.has('nt:idx')).toBe(true);
+    await onRequestGet({ request: new Request('https://s.test/internal/notes?key=right'), env });
+    expect(lists).toBe(1);
+  });
 });
 
 describe('per-dish rating note (2026-12-04)', () => {
