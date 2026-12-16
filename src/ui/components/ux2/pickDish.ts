@@ -47,7 +47,8 @@ function weightedBucket<T>(buckets: Record<string, T[]>, weights: Record<string,
 export function surprisePool<T extends PickEntry>(idx: T[], meal: string, recent: string[] = []): T[] {
   // the reviewed badge is display only (2026-12-04): any dish with a recipe can be the surprise - except a dessert, which
   // is a name-search dish only (owner 2026-12-05, one switch in src/lib/library/dessertRule.ts)
-  const withContent = idx.filter((d) => d.hasContent === true && allowedOnMealRoute(d));
+  // main 2026-12-16 (Ibrahim via main): a salad or a dip is never a surprise. Fixed exclusion, not a weight.
+  const withContent = idx.filter((d) => d.hasContent === true && allowedOnMealRoute(d) && d.dishType !== 'salad' && d.dishType !== 'dip');
   const fit = withContent.filter((d) => !d.mealTypes || d.mealTypes.includes(meal));
   const base = fit.length ? fit : withContent;
   const seen = new Set(recent);
