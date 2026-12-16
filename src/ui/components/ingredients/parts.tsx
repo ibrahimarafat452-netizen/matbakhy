@@ -112,7 +112,7 @@ export function AddIngredient({ onAdd }: { onAdd: (name: string) => 'added' | 'd
         finish(typed);
       }}>
         <label className="sr-only" htmlFor="add-ing">{S.ingredients.add}</label>
-        <input id="add-ing" value={v} onChange={(e) => { setV(e.target.value); setHint(null); }} maxLength={40} placeholder={S.ingredients.addPlaceholder} className="h-12 min-w-0 flex-1 rounded-full bg-cream-200 px-5 text-base placeholder:text-ink-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-golden" />
+        <input id="add-ing" data-clarity-mask="true" value={v} onChange={(e) => { setV(e.target.value); setHint(null); }} maxLength={40} placeholder={S.ingredients.addPlaceholder} className="h-12 min-w-0 flex-1 rounded-full bg-cream-200 px-5 text-base placeholder:text-ink-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-golden" />
         <Button type="submit" variant="olive"><Plus size={18} aria-hidden />{S.ingredients.addBtn}</Button>
       </form>
       {hint && (

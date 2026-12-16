@@ -31,7 +31,7 @@ function SuggestBox() {
   return (
     <div className="space-y-2 border-b border-line px-4 py-3">
       <p className="text-base text-ink-soft">{S.settings.suggestHint}</p>
-      <textarea value={text} maxLength={280} onChange={(e) => setText(e.target.value)} placeholder={S.settings.suggestPlaceholder} aria-label={S.settings.suggest} className="min-h-24 w-full rounded-card border border-line bg-surface p-3 text-base" />
+      <textarea data-clarity-mask="true" value={text} maxLength={280} onChange={(e) => setText(e.target.value)} placeholder={S.settings.suggestPlaceholder} aria-label={S.settings.suggest} className="min-h-24 w-full rounded-card border border-line bg-surface p-3 text-base" />
       {err && <p role="alert" className="text-sm text-danger">{S.settings.suggestFail}</p>}
       <Button onClick={send} disabled={busy || !text.trim()} className="w-full">{S.settings.suggestSend}</Button>
     </div>
