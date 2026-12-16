@@ -15,14 +15,12 @@ import './splash.css';
  *  (two layers of Arabic text on screen at once), so the exit duration is 0 and the page appears the moment it is gone. */
 export function Splash({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion();
+  // main 2026-12-16 (chatevent-01M9Y4XRG0000000000000000 via main): Ibrahim wants this splash to hold for 3 seconds
+  // exactly from the moment it appears, not the old 200-600ms window that left as soon as the page was ready. Same
+  // screen, same exit, same tap-to-skip; only the hold changes.
   useEffect(() => {
-    let done = false;
-    const finish = () => { if (done) return; done = true; onDone(); };
-    const floor = setTimeout(finish, 200); // long enough to read the name, short enough not to sit in the way
-    const cap = setTimeout(finish, 600); // a slow network never holds the app behind the splash
-    const ready = () => { setTimeout(finish, 60); }; // the app is ready: one tick to paint, then out
-    if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready, { once: true });
-    return () => { clearTimeout(floor); clearTimeout(cap); window.removeEventListener('load', ready); };
+    const hold = setTimeout(onDone, 3000);
+    return () => clearTimeout(hold);
   }, [onDone]);
   return (
     <motion.div role="button" tabIndex={0} aria-label="تخطي" onClick={onDone} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onDone()}
