@@ -3,8 +3,11 @@
 # styles would break without it. The challenges.cloudflare.com exceptions exist for the Turnstile
 # anti-abuse widget (script + frame + connect); it only loads when a site key is configured.
 # Everything else stays locked to 'self'. Revisit with nonces later.
+# main 2026-12-16 (Ibrahim via main): the two analytics origins are allowed by name - www.clarity.ms and
+# static.cloudflareinsights.com for the script, *.clarity.ms and cloudflareinsights.com for the beacon POST.
+# Nothing else opened: no wildcard script source, no 'unsafe-inline' on script-src.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://challenges.cloudflare.com; img-src 'self' data:; font-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://challenges.cloudflare.com https://*.clarity.ms https://cloudflareinsights.com; img-src 'self' data:; font-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer
