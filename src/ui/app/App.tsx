@@ -10,7 +10,6 @@ import { initSfx } from '../components/ux2/sfx';
 import { InstallPill } from '../components/ux2/InstallPill';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { UpdateBanner } from '../components/layout/UpdateBanner';
-import { OfflineBanner } from '../components/layout/OfflineBanner';
 import { Welcome } from '../components/home/Welcome';
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useRecipes } from '../hooks/useRecipes';
@@ -160,7 +159,6 @@ export function App() {
       <GearFab />
       <InstallPill />
       <Toaster bottom={navShown ? (loc.pathname === '/' ? 160 : 96) : 96} />
-      <OfflineBanner />
       <UpdateBanner />
       {!WORLD && <Welcome ready={splashSeen} />}
       {/* the 3 s splash belongs to a real dish: on a /cook/ address the dish check runs first and a miss goes straight to

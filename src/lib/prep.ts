@@ -9,7 +9,10 @@ const ls = {
   del: (k: string) => { try { localStorage.removeItem(k); } catch { /* blocked */ } },
 };
 
-export const prepDone = (): boolean => ls.get(DONE) === 'done';
+// Both end states count as done: someone who walked in with a partial download must not be shown the screen again.
+export const prepDone = (): boolean => { const v = ls.get(DONE); return v === 'done' || v === 'skipped'; };
+/** The person walked in without finishing the download; a later open retries quietly. */
+export const prepSkipped = (): boolean => ls.get(DONE) === 'skipped';
 /** Marks the app as usable without finishing the download (the person chose to go in). */
 export const skipPrep = (): void => ls.set(DONE, 'skipped');
 
