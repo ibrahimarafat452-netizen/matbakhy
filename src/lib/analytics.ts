@@ -5,7 +5,7 @@
 //   CLARITY_PROJECT_ID - Microsoft Clarity > Settings > Project ID (Ibrahim has no account yet).
 // Empty means nothing is loaded at all: no beacon, no third-party request, no cookie.
 export const CLOUDFLARE_ANALYTICS_TOKEN = '';
-export const CLARITY_PROJECT_ID = '';
+export const CLARITY_PROJECT_ID = 'zu1h3ui7i8'; // Ibrahim's project, given 2026-12-16
 
 function inject(src: string, attrs: Record<string, string> = {}): void {
   if (typeof document === 'undefined') return;
