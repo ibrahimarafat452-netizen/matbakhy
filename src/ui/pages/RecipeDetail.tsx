@@ -19,6 +19,7 @@ import { StateView } from '../components/ui/StateView';
 import NotFound from './NotFound';
 import { Sheet } from '../components/ui/Dialog';
 import { reportProblem } from '@/lib/api/client';
+import { shareDish } from '@/lib/share';
 import { TimerRing, cue, useCountdown } from '../components/ui/TimerRing';
 import { useFavorites } from '../hooks/useFavorites';
 import { useHistory } from '../hooks/useHistory';
@@ -132,8 +133,10 @@ function RecipeDetailInner() {
   const groups = (t: string) => recipe.ingredients.map((ing, i) => ({ i, ing })).filter((x) => x.ing.ingredientType === t);
   const toggle = (i: number) => setChecked((c) => { const n = new Set(c); if (n.has(i)) n.delete(i); else n.add(i); return n; });
   const share = async () => {
-    const data = { title: recipe.name, text: recipe.description, url: window.location.href };
-    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); pushToast(S.common.shareCopied); } } catch { /* cancelled */ }
+    // main 2026-12-16 (Ibrahim via main): the dish leaves with the app link and a channel tag, through the phone's own
+    // share sheet (WhatsApp is in it) or a copy on the desktop.
+    const r = await shareDish(recipe.name, recipe.description);
+    if (r === 'copied') pushToast(S.common.shareCopied);
   };
   const sendReport = async () => {
     const text = reportText.trim();

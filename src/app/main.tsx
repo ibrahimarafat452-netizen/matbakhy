@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { registerSW } from '@/lib/pwa';
 import { initEv } from '@/lib/ev';
+import { initAnalytics } from '@/lib/analytics';
 import { installGlobalErrorReporting } from '@/lib/reportError';
 import { App } from '@/ui/app/App';
 import { PrepGate } from '@/ui/app/PrepGate';
@@ -14,6 +15,7 @@ import '@/ui/styles/index.css';
 
 if (UX2) applyPrefs();
 installGlobalErrorReporting();
+initAnalytics(); // a no-op until a Cloudflare beacon token or a Clarity project id is set in src/lib/analytics.ts
 initEv();
 registerSW();
 void import('@/lib/reminder').then((m) => (m.readReminder().enabled ? import('@/lib/pushClient').then((p) => p.refreshPushIfDue()) : undefined)).catch(() => {}); // keeps a push subscription fresh; no-op while the server flag is off

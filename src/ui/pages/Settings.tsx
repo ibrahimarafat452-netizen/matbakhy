@@ -1,5 +1,5 @@
 import { APP_VERSION } from '../../version';
-import { ChevronRight, Clock, Download, Heart, Info, Lightbulb, X } from 'lucide-react';
+import { ChevronRight, Clock, Download, Heart, Info, Lightbulb, Share2, X } from 'lucide-react';
 import { UX2, WORLD } from '../components/world/worldFlag';
 import { Ux2Settings } from '../components/ux2/Ux2Settings';
 import { useState } from 'react';
@@ -11,6 +11,7 @@ import { useSettings } from '../hooks/useSettings';
 import { useStore, type DevScreen, type ViewState } from '../app/store';
 import { CATALOG } from '../mock/ingredients';
 import { S } from '../strings/ar';
+import { shareApp } from '@/lib/share';
 import { USING_MOCK } from '../mock/flag';
 
 /** App-wide suggestion box (Ibrahim via main 2026-12-04). Text only, 280 chars, POST /api/note {kind:'suggestion'}; nothing stored on the device. */
@@ -46,6 +47,7 @@ function Row({ icon: I, label, to, onClick, expanded }: { icon: typeof Info; lab
 }
 export default function Settings() {
   const s = useSettings();
+  const { pushToast } = useStore();
   const [taps, setTaps] = useState(0);
   const [staples, setStaples] = useState(false);
   const [about, setAbout] = useState(false);
@@ -72,6 +74,9 @@ export default function Settings() {
           {install && <p className="border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft">{S.settings.installText}</p>}
           <Row icon={Lightbulb} label={S.settings.suggest} expanded={suggest} onClick={() => setSuggest((x) => !x)} />
           {suggest && <SuggestBox />}
+          {/* main 2026-12-16 (Ibrahim via main): one tap to send the app to a friend - the phone's share sheet (WhatsApp in it)
+              or a copied link on a desktop, with a channel tag only in the URL. */}
+          <Row icon={Share2} label={S.common.share} onClick={() => { void shareApp().then((r) => { if (r === 'copied') pushToast(S.common.shareCopied); }); }} />
           <Row icon={Info} label={S.settings.about} expanded={about} onClick={() => setAbout((x) => !x)} />
           {about && <div className="space-y-2 border-b border-line px-4 py-3 text-base leading-relaxed text-ink-soft"><p>{USING_MOCK ? S.settings.aboutBodyDemo : S.settings.aboutBody}</p><p className="text-ink">{S.app.credit}</p></div>}
         </section>
