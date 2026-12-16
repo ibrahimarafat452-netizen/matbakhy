@@ -1,6 +1,5 @@
-import { INVENT_ON } from '@/lib/library/inventFlag';
-import { pushRecent } from '../hooks/recentDishes';
 import { UX2 } from '../components/world/worldFlag';
+import { pushRecent } from '../hooks/recentDishes';
 import { play } from '../components/ux2/sfx';
 import { pickLibraryRecipe } from '../components/ux2/pickDish';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -16,7 +15,7 @@ import { useStore } from '../app/store';
 import { FAGENY } from '../components/fageny/fagenyFlag';
 import { ContextBar } from '../components/world/ContextBar';
 import { WORLD } from '../components/world/worldFlag';
-import { markKind, pickKind } from '../components/fageny/fagenyStore';
+import { markKind } from '../components/fageny/fagenyStore';
 import { catalogByName, loadLibrary, type LibDish } from '../components/play/library';
 import { stoveCardImage } from '../mock/images';
 import { S } from '../strings/ar';
@@ -60,8 +59,9 @@ export default function Fageny() {
     if (phase !== 'idle') return;
     setPhase('anticipate');
     if ('vibrate' in navigator) navigator.vibrate(10);
-    // library first: with invent off the surprise is always a reviewed library dish and never waits on the server
-    const kind = INVENT_ON ? pickKind(Math.random()) : 'library';
+    // main 2026-12-16 (Ibrahim via main): «فاجئني مكتبة ١٠٠٪». The surprise is always a reviewed library dish now - no
+    // invention, no server request, no quota, and it works offline. The 60/30/10 mix is unchanged; only the AI half is gone.
+    const kind = 'library';
     if (UX2 && kind === 'library') return void libraryDirect();
     if (kind === 'library') {
       void loadLibrary().then(({ DISHES }) => {
