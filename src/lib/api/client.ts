@@ -1,7 +1,7 @@
 // Typed client for the Loqma API. Mirrors the backend's typed errors; supports AbortController cancel
 // and a single automatic retry on pure network failures (never on typed server errors).
 import type { ErrorCode, GenerateRequest, GenerateResponse, QuotaInfo, RateLimitReason } from '@/lib/recipe-engine/schema';
-import { getTurnstileLastError, getTurnstileToken, resetTurnstile, turnstileEnabled } from '@/lib/turnstile';
+import { getTurnstileLastError, getTurnstileToken, resetTurnstile, takeReadyToken, turnstileEnabled } from '@/lib/turnstile';
 import { ev } from '@/lib/ev';
 
 export class ApiError extends Error {
@@ -70,23 +70,23 @@ const sleep = (ms: number, signal?: AbortSignal) =>
   });
 
 export async function generateRecipes(req: GenerateRequest, signal?: AbortSignal): Promise<GenerateResponse> {
-  // Turnstile tokens are single-use: every attempt (including retries) gets a fresh one.
-  const freshToken = () => (turnstileEnabled ? getTurnstileToken() : Promise.resolve(null));
-  const firstToken = await freshToken();
-  let res = await post('/api/recipes/generate', req, signal, firstToken);
-  // a second mint only helps when the first request carried a token that was refused; with no token a retry would just wait for another failed mint
-  if (!res.ok && res.status === 403 && turnstileEnabled && firstToken) {
-    // CHALLENGE_REQUIRED: reset the widget and retry once with a fresh challenge
+  // main 2026-12-16 (chatevent-01M9ZKVR0M0000000000000000, Ibrahim via main): the request never waits for a token any
+  // more. It leaves at once with a prefetched token if one is ready, otherwise with none; the server answers the library
+  // paths without one, and only a 403 CHALLENGE_REQUIRED asks for the visible check. Server-side protection is unchanged.
+  let res = await post('/api/recipes/generate', req, signal, turnstileEnabled ? takeReadyToken() : null);
+  if (!res.ok && res.status === 403 && turnstileEnabled) {
+    // CHALLENGE_REQUIRED: the AI path needs the check. Mint it now (the card is allowed, capped at 25s) and retry once.
     const err = await parseError(res.clone());
     if (err.code === 'CHALLENGE_REQUIRED') {
       resetTurnstile();
-      res = await post('/api/recipes/generate', req, signal, await freshToken());
+      const minted = await getTurnstileToken();
+      if (minted) res = await post('/api/recipes/generate', req, signal, minted);
     }
   }
   if (!res.ok && res.status >= 500) {
     // one automatic retry on server-side failure, then surface the typed error
     await sleep(800, signal);
-    res = await post('/api/recipes/generate', req, signal, await freshToken());
+    res = await post('/api/recipes/generate', req, signal, turnstileEnabled ? takeReadyToken() : null);
   }
   // 404/405 from the host means no function is serving this path at all (measured 2026-12-05: POST /api/recipes/generate
   // answered a bare 405 with an empty body while the Workers incident was on). That is a missing server, not a refusal:

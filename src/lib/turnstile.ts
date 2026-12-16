@@ -297,6 +297,12 @@ export function resetTurnstile(): void {
   if (prefetchRetryTimer) { clearTimeout(prefetchRetryTimer); prefetchRetryTimer = null; }
 }
 
+/** A prefetched, still-fresh token, or null. Never mints and never waits (main 2026-12-16, Ibrahim via main): a request
+ *  leaves at once and only the AI path, refused with CHALLENGE_REQUIRED, asks for the visible check. */
+export function takeReadyToken(): string | null {
+  return ready && Date.now() - ready.at < TOKEN_TTL_MS ? takeReady() : null;
+}
+
 /** Read-only timings for tests and diagnostics: how long a robot check may hold a person (main 2026-12-15). */
 export function getTurnstileConfig(): { interactiveTimeoutMs: number; prefetchRetryMs: number; waitBudgetMs: number } {
   return { interactiveTimeoutMs: INTERACTIVE_TIMEOUT_MS, prefetchRetryMs: PREFETCH_RETRY_MS, waitBudgetMs: WAIT_BUDGET_MS };
