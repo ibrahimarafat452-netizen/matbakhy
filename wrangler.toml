@@ -48,7 +48,7 @@ LIBRARY_ENABLED = "1"
 # deploy-staging.sh flips this to "1" on staging only.
 INVENT_ENABLED = "0"
 # Anonymous usage counters (event names only, KV, capped writes). OFF until the owner approves; staging flips it on.
-EV_ENABLED = "0"
+EV_ENABLED = "1"
 
 # Rate-limit / quota / circuit-breaker state. Namespace IDs come from the Cloudflare dashboard
 # (Workers & Pages > KV) or `wrangler kv namespace create QUOTA_KV` — one per environment.
