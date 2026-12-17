@@ -3,7 +3,7 @@ const beacons = [];
 const b = await chromium.launch();
 const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
 const p = await c.newPage();
-await p.route('**/library/**', (r) => r.fulfill({ status: 404, body: '' }));
+if (!process.env.ALLOW_LIBRARY) await p.route('**/library/**', (r) => r.fulfill({ status: 404, body: '' }));
 await p.route('**/api/ev', async (r) => { beacons.push(r.request().postData() || ''); return r.fulfill({ status: 204 }); });
 const tap = (n) => p.evaluate((x) => { const el = [...document.querySelectorAll('button')].find((e) => e.textContent.trim() === x); if (!el) return false; el.click(); return true; }, n);
 const tapRe = (s) => p.evaluate((src) => { const rx = new RegExp(src); const el = [...document.querySelectorAll('button')].find((e) => rx.test(e.textContent.trim())); if (!el) return null; el.click(); return el.textContent.trim(); }, s);

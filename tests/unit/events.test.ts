@@ -53,12 +53,13 @@ describe('usage counters', () => {
     const f = fakeKv();
     await recordEvents(env(f.kv), ['dishes_shown'], 'fb', now, { n: 3, from: 'library', ing: 4 });
     await recordEvents(env(f.kv), ['dishes_shown'], 'fb', now, { n: 1, from: 'server', ing: 2 });
-    // a show with no numbers still counts, under the source tag, and is not summed into the day's totals
+    // a show with no payload still counts, as `unknown` - never under the visit's own source tag (ops agent 2026-12-17)
     await recordEvents(env(f.kv), ['dishes_shown'], 'fb', now);
     const [d] = await readDays(env(f.kv), 1, now);
     expect(d!.c['dishes_shown|library']).toBe(1);
     expect(d!.c['dishes_shown|server']).toBe(1);
-    expect(d!.c['dishes_shown|fb']).toBe(1);
+    expect(d!.c['dishes_shown|unknown']).toBe(1);
+    expect(d!.c['dishes_shown|fb']).toBeUndefined();
     expect(d!.d).toEqual({ shows: 2, dishes: 4, ingredients: 6 });
     // one beacon still costs one KV write
     expect(f.puts()).toBe(3);

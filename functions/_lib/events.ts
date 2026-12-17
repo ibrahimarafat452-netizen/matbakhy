@@ -101,8 +101,10 @@ export async function recordEvents(env: Env, events: EventName[], src: string, n
   const cur = parseDay(await kv.get(key));
   if (cur.w >= cap(env)) return 'capped';
   for (const e of events) {
-    // a dishes_shown count is split by the source that served the page, the same `name|tag` shape as the other counters
-    const k = e === 'dishes_shown' && shown ? `${e}|${shown.from}` : `${e}|${src}`;
+    // a dishes_shown count is split by the source that served the page, the same `name|tag` shape as the other counters.
+    // A beacon that lost its payload is counted as `unknown`, never under the visit's source tag: a show with no source
+    // would otherwise land in `direct` (or whatever ?src= said) and quietly colour the numbers (ops agent 2026-12-17).
+    const k = e === 'dishes_shown' ? `${e}|${shown ? shown.from : 'unknown'}` : `${e}|${src}`;
     cur.c[k] = (cur.c[k] ?? 0) + 1;
   }
   if (shown && events.includes('dishes_shown')) {
