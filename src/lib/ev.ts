@@ -7,8 +7,21 @@ const K_FIRST = 'matbakhy:ev:first';
 const K_SRC = 'matbakhy:ev:src';
 const K_LAST = 'matbakhy:ev:last';
 
-export type EvName = 'first_open' | 'return_visit' | 'ingredients_pick' | 'generate';
+export type EvName = 'first_open' | 'return_visit' | 'ingredients_pick' | 'generate' | 'dishes_shown';
+
+/** What a dishes_shown event carries (Ibrahim via main 2026-12-17): how many dishes reached the screen, which source
+ *  served them, and how many ingredients the cook had picked. Counts only - no dish name, no id, no ingredient name. */
+export type DishesShown = { n: number; from: 'library' | 'server'; ing: number };
+
+/** The payload for one show. `model` is the store's resultsModel: every answer the phone's own library served names
+ *  itself `library-…`, so anything else (an AI model, a server library answer) is counted as `server`. */
+export function dishesShownPayload(count: number, model: string | null | undefined, ingredients: number): DishesShown {
+  const clamp = (v: number) => Math.max(0, Math.min(50, Math.round(v) || 0));
+  return { n: clamp(count), from: (model ?? '').startsWith('library') ? 'library' : 'server', ing: clamp(ingredients) };
+}
+
 let queue: EvName[] = [];
+let shown: DishesShown | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 const ls = {
@@ -22,8 +35,9 @@ export function flushEv(): void {
   if (!queue.length) return;
   // main 2026-12-16 (Ibrahim via main): an anonymous random id, made on this device and stored only here, so the owner can
   // tell unique devices from page views. No account, no phone, no location, and it is never sent anywhere but this beacon.
-  const body = JSON.stringify({ e: queue, src: ls.get(K_SRC) ?? 'direct', d: deviceId() });
+  const body = JSON.stringify({ e: queue, src: ls.get(K_SRC) ?? 'direct', d: deviceId(), ...(shown ? { p: shown } : {}) });
   queue = [];
+  shown = null;
   try { navigator.sendBeacon('/api/ev', new Blob([body], { type: 'text/plain' })); } catch { /* never surface */ }
 }
 
@@ -38,9 +52,12 @@ function deviceId(): string {
   return id;
 }
 
-export function ev(n: EvName): void {
+/** Queue one event. Fire-and-forget: nothing is awaited and nothing can throw. An event name counts once per beacon,
+ *  so `p` is the payload of the first show in that window. */
+export function ev(n: EvName, p?: DishesShown): void {
   if (!ON || queue.includes(n)) return;
   queue.push(n);
+  if (n === 'dishes_shown' && p && !shown) shown = p;
   if (!timer) timer = setTimeout(flushEv, 4000);
 }
 

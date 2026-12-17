@@ -12,7 +12,7 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
   const parsed = parseBeacon(await request.text());
   if (!parsed) return new Response(null, { status: 400, headers: { ...H, ...cors } });
   try {
-    await recordEvents(env, parsed.events, parsed.src);
+    await recordEvents(env, parsed.events, parsed.src, undefined, parsed.p);
     if (parsed.dev) await recordDevice(env, parsed.dev, parsed.events.includes('generate'));
   } catch { /* counting must never surface an error */ }
   return new Response(null, { status: 204, headers: { ...H, ...cors } });

@@ -38,6 +38,7 @@ import { RECIPE_COPY } from '../components/recipe/recipeCopy';
 import { activeShown, timeLines, waitBadge } from '../components/ux2/cookTime';
 import { loadServings } from '../components/ux2/servings';
 import { HEALTHY_UI } from '@/lib/library/healthyGate';
+import { dishesShownPayload, ev } from '@/lib/ev';
 import { dishTip } from '../components/ux2/dishTip';
 import { ingredientAmount } from '../components/ux2/ingredientLine';
 import { U } from '../components/ux2/copy';
@@ -177,6 +178,16 @@ export default function Stove() {
   // until the tags are known the list is empty, never unfiltered; when the chips exclude everything the stove says so
   // in the filter's own words and offers the way back, instead of a blank stage (main 2026-12-05).
   const allowed = !chipsOn ? st.results : chipOk ? st.results.filter((r) => chipOk.has(r.id)) : [];
+  // Ibrahim via main 2026-12-17: one anonymous count for every page of dishes that actually reached the screen, whatever
+  // served it - the phone's own library or the server. It runs after render, is fire-and-forget, and never touches the
+  // generation path: no await, no state, and a failure inside ev() is silent by design.
+  const shownNow = allowed.length;
+  const shownSig = `${st.round}|${st.results.length}|${shownNow}|${st.resultsModel ?? ''}`;
+  useEffect(() => {
+    if (!shownNow) return;
+    const picked = st.lastSelection.length ? st.lastSelection : st.selection;
+    ev('dishes_shown', dishesShownPayload(shownNow, st.resultsModel, picked.length));
+  }, [shownSig]); // eslint-disable-line react-hooks/exhaustive-deps
   const chipsEmpty = chipsOn && !!chipOk && chipOk.size === 0;
   const sorted = UX2 ? stoveOrder(allowed, off, spreadEnd) : allowed.slice(0, 3);
   const recipes = sorted;

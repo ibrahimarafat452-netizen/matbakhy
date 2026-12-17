@@ -3,9 +3,12 @@
 // One KV write per accepted beacon. Writes stop at EV_DAILY_WRITE_CAP (default 300) so the shared free KV budget (1,000/day) is never touched by counting.
 import type { Env } from './types';
 
-export const EVENT_NAMES = ['first_open', 'return_visit', 'ingredients_pick', 'generate'] as const;
+export const EVENT_NAMES = ['first_open', 'return_visit', 'ingredients_pick', 'generate', 'dishes_shown'] as const;
 export type EventName = (typeof EVENT_NAMES)[number];
-export interface DayCounters { w: number; c: Record<string, number> }
+/** The numbers a dishes_shown beacon carries (Ibrahim via main 2026-12-17): dishes on screen, which source served them,
+ *  and how many ingredients were picked. Whitelisted here so nothing else can ride along. */
+export interface ShownPayload { n: number; from: 'library' | 'server'; ing: number }
+export interface DayCounters { w: number; c: Record<string, number>; d?: { shows: number; dishes: number; ingredients: number } }
 
 const parseDay = (raw: string | null): DayCounters => {
   try { const v = raw ? (JSON.parse(raw) as DayCounters) : null; if (v && typeof v.w === 'number' && v.c && typeof v.c === 'object') return v; } catch { /* fall through */ }
@@ -20,17 +23,30 @@ export const dayKey = (d = new Date()): string => `ev:${d.toISOString().slice(0,
 export const evEnabled = (env: Env): boolean => env.EV_ENABLED === '1' && !!env.QUOTA_KV;
 const cap = (env: Env): number => Math.max(0, Number(env.EV_DAILY_WRITE_CAP ?? 300) || 300);
 
-/** Parse and whitelist a beacon body. Unknown names are dropped; at most 5 events, count 1 each. */
-export function parseBeacon(raw: string): { events: EventName[]; src: string; dev: string | null } | null {
+/** Parse and whitelist a beacon body. Unknown names are dropped; at most 5 events, count 1 each. The dishes_shown
+ *  numbers are kept only when that event is actually in the beacon. */
+export function parseBeacon(raw: string): { events: EventName[]; src: string; dev: string | null; p?: ShownPayload } | null {
   if (raw.length > 512) return null;
   let b: unknown;
   try { b = JSON.parse(raw); } catch { return null; }
   if (!b || typeof b !== 'object') return null;
-  const o = b as { e?: unknown; src?: unknown; d?: unknown };
+  const o = b as { e?: unknown; src?: unknown; d?: unknown; p?: unknown };
   if (!Array.isArray(o.e)) return null;
   const events = [...new Set(o.e.filter((n): n is EventName => typeof n === 'string' && (EVENT_NAMES as readonly string[]).includes(n)))].slice(0, 5);
   const dev = typeof o.d === 'string' && /^[0-9a-f-]{36}$/.test(o.d) ? o.d : null;
-  return events.length ? { events, src: cleanSrc(o.src), dev } : null;
+  const p = events.includes('dishes_shown') ? cleanShown(o.p) : null;
+  return events.length ? { events, src: cleanSrc(o.src), dev, ...(p ? { p } : {}) } : null;
+}
+
+const smallInt = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 50 ? Math.round(v) : null);
+/** Only the three numbers, only in range, only the two source names. Anything else is dropped, not repaired. */
+export function cleanShown(p: unknown): ShownPayload | null {
+  if (!p || typeof p !== 'object') return null;
+  const o = p as { n?: unknown; from?: unknown; ing?: unknown };
+  const n = smallInt(o.n);
+  const ing = smallInt(o.ing);
+  const from = o.from === 'library' || o.from === 'server' ? o.from : null;
+  return n === null || ing === null || !from ? null : { n, from, ing };
 }
 
 /** One KV key per device, holding ONLY the random id (as the key) and counters in the key's metadata: first day, last
@@ -78,13 +94,22 @@ export async function readDevices(env: Env): Promise<{ unique: number; returning
   return out;
 }
 
-export async function recordEvents(env: Env, events: EventName[], src: string, now = new Date()): Promise<'ok' | 'capped' | 'off'> {
+export async function recordEvents(env: Env, events: EventName[], src: string, now = new Date(), shown?: ShownPayload): Promise<'ok' | 'capped' | 'off'> {
   if (!evEnabled(env)) return 'off';
   const kv = env.QUOTA_KV!;
   const key = dayKey(now);
   const cur = parseDay(await kv.get(key));
   if (cur.w >= cap(env)) return 'capped';
-  for (const e of events) { const k = `${e}|${src}`; cur.c[k] = (cur.c[k] ?? 0) + 1; }
+  for (const e of events) {
+    // a dishes_shown count is split by the source that served the page, the same `name|tag` shape as the other counters
+    const k = e === 'dishes_shown' && shown ? `${e}|${shown.from}` : `${e}|${src}`;
+    cur.c[k] = (cur.c[k] ?? 0) + 1;
+  }
+  if (shown && events.includes('dishes_shown')) {
+    // the numbers are summed, not stored per event, so the day key keeps one fixed shape and one KV write
+    const d = cur.d ?? { shows: 0, dishes: 0, ingredients: 0 };
+    cur.d = { shows: d.shows + 1, dishes: d.dishes + shown.n, ingredients: d.ingredients + shown.ing };
+  }
   cur.w += 1;
   await kv.put(key, JSON.stringify(cur), { expirationTtl: 60 * 60 * 24 * 90 });
   return 'ok';
