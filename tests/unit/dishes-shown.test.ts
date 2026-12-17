@@ -5,7 +5,8 @@ import { dishesShownPayload } from '../../src/lib/ev';
 describe('dishes_shown payload', () => {
   it('names the phone library and the server', () => {
     expect(dishesShownPayload(3, 'library-phone', 4)).toEqual({ n: 3, from: 'library', ing: 4 });
-    expect(dishesShownPayload(3, 'library-closest', 0)).toEqual({ n: 3, from: 'library', ing: 0 });
+    // the server's own library answer is still the server: only library-phone means the phone served it
+    expect(dishesShownPayload(3, 'library-closest', 0)).toEqual({ n: 3, from: 'server', ing: 0 });
     expect(dishesShownPayload(3, 'groq-gpt-oss-120b', 4)).toEqual({ n: 3, from: 'server', ing: 4 });
     expect(dishesShownPayload(1, null, 2)).toEqual({ n: 1, from: 'server', ing: 2 });
   });

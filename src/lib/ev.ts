@@ -13,11 +13,12 @@ export type EvName = 'first_open' | 'return_visit' | 'ingredients_pick' | 'gener
  *  served them, and how many ingredients the cook had picked. Counts only - no dish name, no id, no ingredient name. */
 export type DishesShown = { n: number; from: 'library' | 'server'; ing: number };
 
-/** The payload for one show. `model` is the store's resultsModel: every answer the phone's own library served names
- *  itself `library-…`, so anything else (an AI model, a server library answer) is counted as `server`. */
+/** The payload for one show. `model` is the store's resultsModel, and only ONE value means the phone served it:
+ *  `library-phone` (useRecipes sets it on both phone paths). The server's own library answers call themselves
+ *  `library-closest`, so counting on a `library-` prefix would have filed server dishes under the phone's library. */
 export function dishesShownPayload(count: number, model: string | null | undefined, ingredients: number): DishesShown {
   const clamp = (v: number) => Math.max(0, Math.min(50, Math.round(v) || 0));
-  return { n: clamp(count), from: (model ?? '').startsWith('library') ? 'library' : 'server', ing: clamp(ingredients) };
+  return { n: clamp(count), from: model === 'library-phone' ? 'library' : 'server', ing: clamp(ingredients) };
 }
 
 let queue: EvName[] = [];
