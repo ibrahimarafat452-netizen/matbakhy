@@ -3,7 +3,7 @@
 import { corsHeaders, json } from '../../_lib/http';
 import { takeBudget, gateClass } from '../../_lib/gate';
 import { validEndpoint } from '../../_lib/webpush';
-import { MEALS, bucketOf, subKey, timeKey } from '../../_lib/pushSchedule';
+import { MEALS, bucketOf, legacyTimeKey, subKey, timeKey } from '../../_lib/pushSchedule';
 import { subId } from './subscribe';
 import type { Env } from '../../_lib/types';
 
@@ -21,7 +21,8 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
   try { slots = (JSON.parse(raw) as { s?: Record<string, number> }).s ?? {}; } catch { /* old record */ }
   const gate = await takeBudget(env, request, gateClass(env, 'ps'), 0, Date.now());
   if (!gate.ok) return json({ error: { code: 'RATE_LIMITED' } }, 429, headers);
-  for (const m of MEALS) if (typeof slots[m] === 'number') await env.QUOTA_KV.delete(timeKey(m, slots[m]!, id));
+  // main 2026-12-16: both key formats go, so an unsubscribed phone cannot be reached through a key left from before the change
+  for (const m of MEALS) if (typeof slots[m] === 'number') { await env.QUOTA_KV.delete(timeKey(m, slots[m]!, id)); await env.QUOTA_KV.delete(legacyTimeKey(m, slots[m]!, id)); }
   await env.QUOTA_KV.delete(key);
   return json({ ok: true }, 200, headers);
 };

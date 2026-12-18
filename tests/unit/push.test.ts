@@ -1,7 +1,7 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { webcrypto } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { dueSlot, ttlSeconds, inQuietHours, bucketOf, BUCKETS, timeKey, wantedSlots, roundToStep, dueMinute } from '../../functions/_lib/pushSchedule';
+import { dueSlot, ttlSeconds, inQuietHours, bucketOf, BUCKETS, legacyTimeKey, timeKey, wantedSlots, roundToStep, dueMinute } from '../../functions/_lib/pushSchedule';
 import { type VapidJwk, publicKeyOf, vapidHeader, validEndpoint, fromB64u, sendEmptyPush } from '../../functions/_lib/webpush';
 import { onRequestPost as subscribe } from '../../functions/api/push/subscribe';
 import { onRequestPost as unsubscribe } from '../../functions/api/push/unsubscribe';
@@ -13,11 +13,11 @@ import type { Env, KV } from '../../functions/_lib/types';
 
 const copy = JSON.parse(readFileSync(new URL('../../src/lib/pushCopy.json', import.meta.url), 'utf8'));
 const mk = async () => { const k = await webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']); const j = await webcrypto.subtle.exportKey('jwk', k.privateKey); return { jwk: { kty: 'EC', crv: 'P-256', x: j.x!, y: j.y!, d: j.d! } as VapidJwk, pub: k.publicKey }; };
-class FakeKV { m = new Map<string, string>(); meta = new Map<string, unknown>(); puts = 0; dels = 0;
+class FakeKV { m = new Map<string, string>(); meta = new Map<string, unknown>(); puts = 0; dels = 0; lists = 0;
   async get(k: string) { return this.m.get(k) ?? null; }
   async put(k: string, v: string, o?: { metadata?: unknown }) { this.puts++; this.m.set(k, v); if (o?.metadata) this.meta.set(k, o.metadata); }
   async delete(k: string) { this.dels++; this.m.delete(k); }
-  async list({ prefix }: { prefix: string; limit?: number }) { return { keys: [...this.m.keys()].filter((n) => n.startsWith(prefix)).map((name) => ({ name, metadata: this.meta.get(name) ?? null })) }; } }
+  async list({ prefix, limit }: { prefix: string; limit?: number }) { this.lists++; const all = [...this.m.keys()].filter((n) => n.startsWith(prefix)); return { keys: (limit ? all.slice(0, limit) : all).map((name) => ({ name, metadata: this.meta.get(name) ?? null })) }; } }
 const EP = 'https://fcm.googleapis.com/fcm/send/abc123';
 const post = (path: string, body: unknown, ip = '1.1.1.1') => new Request(`https://s.test/api/push/${path}`, { method: 'POST', headers: { 'cf-connecting-ip': ip }, body: JSON.stringify(body) });
 
@@ -138,18 +138,21 @@ describe('subscribe API', () => {
   it('unsubscribe deletes (delete quota), nothing else is written', async () => {
     const kv = new FakeKV(); const e = await env(kv);
     await subscribe({ request: post('subscribe', { endpoint: EP }), env: e });
-    const p = kv.puts;
+    const p = kv.puts; const d0 = kv.dels;
     expect((await unsubscribe({ request: post('unsubscribe', { endpoint: EP }), env: e })).status).toBe(200);
-    expect(kv.dels).toBe(1 + 3); // meta + the three meal-slot keys
+    // main 2026-12-16: an unsubscribe now clears both key formats per meal (the current pv2: key and the pt: key it may
+    // still carry from before the changeover), so 1 meta + 3 + 3 - the rule is unchanged, the key set is not
+    expect(kv.dels - d0).toBe(1 + 3 + 3);
     expect(kv.puts - p).toBeLessThanOrEqual(1); // at most the delete-budget counter, never a data write
   });
   it('moving a time deletes the old slot key and writes the new one', async () => {
     const kv = new FakeKV(); const e = await env(kv);
     await subscribe({ request: post('subscribe', { endpoint: EP, times: { breakfast: '08:00', lunch: '14:00', dinner: '20:00' } }), env: e });
-    expect([...kv.m.keys()].filter((k) => k.startsWith('pt:')).length).toBe(3);
+    expect([...kv.m.keys()].filter((k) => k.startsWith('pv2:')).length).toBe(3);
     await subscribe({ request: post('subscribe', { endpoint: EP, times: { breakfast: '08:00', lunch: '14:00', dinner: '20:30' } }), env: e });
-    const keys2 = [...kv.m.keys()].filter((k) => k.startsWith('pt:')).sort();
-    expect(keys2.length).toBe(3); expect(keys2.some((k) => k.startsWith('pt:dinner:2030:'))).toBe(true); expect(keys2.some((k) => k.startsWith('pt:dinner:2000:'))).toBe(false);
+    // main 2026-12-16: the minute comes first and the meal third (pv2:<HHMM>:<meal>:<id>), so one prefix lists every meal
+    const keys2 = [...kv.m.keys()].filter((k) => k.startsWith('pv2:')).sort();
+    expect(keys2.length).toBe(3); expect(keys2.some((k) => k.startsWith('pv2:2030:dinner:'))).toBe(true); expect(keys2.some((k) => k.startsWith('pv2:2000:dinner:'))).toBe(false);
   });
 });
 
@@ -159,6 +162,7 @@ describe('cron worker', () => {
     const now = Date.parse('2026-12-03T18:00:00Z'); // 20:00 Cairo
     const put = (meal: 'breakfast' | 'lunch' | 'dinner', slot: number, id: string, ep = `https://fcm.googleapis.com/fcm/send/${id}`) => { const k = timeKey(meal, slot, id); kv.m.set(k, '1'); kv.meta.set(k, { e: ep }); };
     put('dinner', 1200, 'a'); put('lunch', 1200, 'b'); put('dinner', 1205, 'c'); put('dinner', 1200, 'bad', 'https://evil.example/x');
+    kv.m.set('pv2:migrated', '1'); // steady state: the one-off move of the old keys is already done
     const calls: { url: string; h: Record<string, string> }[] = [];
     const f = (async (u: string, i: RequestInit) => { calls.push({ url: u, h: i.headers as Record<string, string> }); return new Response(null, { status: 201 }); }) as unknown as typeof fetch;
     const env: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
@@ -181,6 +185,38 @@ describe('cron worker', () => {
     expect((await runScheduled(on, Date.parse('2026-12-03T02:00:00Z'), f)).skipped).toBe('no-slot'); // 04:00 Cairo, quiet hours
     expect((await runScheduled(on, Date.parse('2026-12-03T21:10:00Z'), f)).skipped).toBe('no-slot');
     expect(n).toBe(0);
+  });
+  it('a steady-state run costs exactly ONE KV list, whatever the number of meals', async () => {
+    // main 2026-12-16 (Ibrahim via main): the run used to list one prefix per meal - 204 runs x 3 = 612 list operations a
+    // day, 61% of the free 1,000/day list quota with nine devices. One prefix now covers all three meals.
+    const kv = new FakeKV(); const { jwk } = await mk(); const now = Date.parse('2026-12-03T18:00:00Z');
+    kv.m.set('pv2:migrated', '1');
+    for (const meal of ['breakfast', 'lunch', 'dinner'] as const) { const k = timeKey(meal, 1200, meal); kv.m.set(k, '1'); kv.meta.set(k, { e: `https://fcm.googleapis.com/fcm/send/${meal}` }); }
+    const f = (async () => new Response(null, { status: 201 })) as unknown as typeof fetch;
+    const r = await runScheduled({ REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv }, now, f);
+    expect(r.sent).toBe(3);
+    expect(kv.lists).toBe(1);
+    expect(kv.puts).toBe(0); // no marker write, no data write: the run only reads
+  });
+  it('during the changeover an old-format key still fires, then moves to the new format', async () => {
+    // the proof that no reminder is lost: a key written before this deploy is read by the same run that migrates it
+    const kv = new FakeKV(); const { jwk } = await mk(); const now = Date.parse('2026-12-03T18:00:00Z');
+    const oldKey = legacyTimeKey('dinner', 1200, 'a');
+    kv.m.set(oldKey, '1'); kv.meta.set(oldKey, { e: EP });
+    const sent: string[] = [];
+    const f = (async (u: string) => { sent.push(u.split('/').pop()!); return new Response(null, { status: 201 }); }) as unknown as typeof fetch;
+    const env: PushEnv = { REMINDERS_PUSH: '1', VAPID_PRIVATE_JWK: JSON.stringify(jwk), QUOTA_KV: kv };
+    const r = await runScheduled(env, now, f);
+    expect(r.sent).toBe(1);
+    expect(sent.length).toBe(1); // EP's own id rides in the legacy key's metadata: the same run that moves the key still sends it
+    expect(kv.m.has(oldKey)).toBe(false);
+    expect(kv.m.has(timeKey('dinner', 1200, 'a'))).toBe(true);
+    expect(kv.m.get('pv2:migrated')).toBe('1');
+    expect(kv.lists).toBe(5); // the move itself (1) + the new prefix (1) + the three old ones, because a key was still old
+    // the next run reads one prefix and still finds the subscriber
+    const r2 = await runScheduled(env, now, f);
+    expect(r2.sent).toBe(1);
+    expect(kv.lists).toBe(6); // steady state: one more list only
   });
   it('prunes dead endpoints only when PUSH_PRUNE=1', async () => {
     const kv = new FakeKV(); const { jwk } = await mk(); const now = Date.parse('2026-12-03T18:00:00Z');
